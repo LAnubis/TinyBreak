@@ -217,6 +217,13 @@
 
 ## 9. 讨论记录
 
+### 第 6 轮（2026-12-04）
+
+- **图标定稿：A「百宝盒」**（盒中数字方块 2/4/8 跃出，与 2048 玩法同源；矢量 SVG 母版 `design/icons/icon-a-export.html`）。
+- 导出管线（踩坑记录）：直接按小窗口渲染小尺寸 PNG 会出现确定性空白（96/144 复现）→ 改为 **1024 母版 + Pillow LANCZOS 缩放**（`scripts/export-icons.py`），全部密度健康。
+- 产物：`design/icons/export/` 下 ic_launcher 48/72/96/144/192 + store_icon_512 + master-1024；48px 可读性目检通过。
+- 落地位置：Capacitor 工程生成后填入 `android/app/src/main/res/mipmap-*`。
+
 ### 第 5 轮（2026-12-04）
 
 - **App 名称定稿：碎片小盒 ｜ TinyBreak**。命名点：碎片时间打发时间；对外中文显示名 + 英文代号（代码/包名只能英文）。
