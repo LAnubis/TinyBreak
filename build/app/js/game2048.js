@@ -1,0 +1,608 @@
+/**
+ * 2048 游戏模块（小游戏盒内首个游戏）
+ * ═══════════════════════════════════════════════
+ * 经典规则零改动（调查报告 §4.4：动底层规则会被骂"不正宗"）：
+ * 4×4、滑到底、每块每步只并一次、有效移动才生成（90% 2 / 10% 4）、
+ * 合出 2048 胜利可继续、满盘判负。
+ * 金币里程碑：单盘内首次合成 ≥128 的每个档位发放（阶梯表见 coins.js）。
+ *
+ * URL 调试参数：?seed=42 固定随机种子（可复现）、?fast=1 动画加速（验证用）
+ * 测试接口：window.__game2048（见文件末尾；盲玩验收不允许调用）
+ */
+(function () {
+  'use strict';
+
+  /* ═══════ CONFIG：全部玩法参数（调参只改这里） ═══════ */
+  const CONFIG = {
+    size: 4,
+    spawnTwoProb: 0.9,
+    winTile: 2048,
+    coinThreshold: 128,             // 金币里程碑触发下限
+    anim: { slide: 130, pop: 130, appear: 130 },
+    inputThresholdPx: 24,
+    storageKey: 'g2048:v1',
+    bestKey: 'g2048:best',
+  };
+
+  const params = new URLSearchParams(location.search);
+  const SEED_PARAM = params.has('seed') ? (Number(params.get('seed')) >>> 0) : null;
+  if (params.get('fast') === '1') CONFIG.anim = { slide: 20, pop: 20, appear: 20 };
+
+  /* ═══════ 可复现随机数（mulberry32） ═══════ */
+  let rngState = SEED_PARAM ?? ((Date.now() ^ (Math.random() * 0xffffffff)) >>> 0);
+  function rand() {
+    rngState = (rngState + 0x6D2B79F5) | 0;
+    let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function spawnValue() { return rand() < CONFIG.spawnTwoProb ? 2 : 4; }
+
+  /* ═══════ 纯逻辑：单行滑动结算 ═══════ */
+  function slideLine(line) {
+    const src = line.filter(Boolean);
+    const out = [];
+    const moves = [];
+    const merges = [];
+    let gained = 0;
+    let i = 0, target = 0;
+    while (i < src.length) {
+      if (i + 1 < src.length && src[i].value === src[i + 1].value) {
+        const value = src[i].value * 2;
+        out.push({ value, merged: true });
+        merges.push({ target, value });
+        gained += value;
+        moves.push({ index: i, target, mergedWith: i + 1 });
+        moves.push({ index: i + 1, target, mergedWith: i });
+        i += 2;
+      } else {
+        out.push({ value: src[i].value, merged: false });
+        moves.push({ index: i, target, mergedWith: null });
+        i += 1;
+      }
+      target += 1;
+    }
+    return { out, moves, merges, gained };
+  }
+
+  function isDeadBoard(grid, size) {
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const v = grid[r][c];
+        if (v === 0) return false;
+        if (c + 1 < size && v === grid[r][c + 1]) return false;
+        if (r + 1 < size && v === grid[r + 1][c]) return false;
+      }
+    }
+    return true;
+  }
+
+  /* ═══════ DOM ═══════ */
+  const boardEl = document.getElementById('board');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const boxScoreEl = document.getElementById('box-score');
+  const overlayEl = document.getElementById('overlay');
+  const overlayTitleEl = document.getElementById('overlay-title');
+  const overlaySubEl = document.getElementById('overlay-sub');
+  const overlayActionsEl = document.getElementById('overlay-actions');
+  const btnUndo = document.getElementById('btn-undo');
+  const btnRestart = document.getElementById('btn-restart');
+
+  const Game = {
+    hooks: {},           // { onCoinMerge(value, amount), onScore(score) }
+    size: CONFIG.size,
+    tiles: new Map(),
+    grid: [],
+    score: 0,
+    best: 0,
+    moveCount: 0,
+    won: false,
+    keepPlaying: false,
+    over: false,
+    busy: false,
+    nextId: 1,
+    undoSnapshot: null,
+    awardedTiers: new Set(),   // 本盘已发金币档位（防重复发放）
+    coinsEarned: 0,            // 本盘累计金币
+    geom: { cell: 0, gap: 10, pad: 10 },
+    queued: null,
+
+    init(hooks) {
+      this.hooks = hooks || {};
+      this.best = Number(localStorage.getItem(CONFIG.bestKey)) || 0;
+      bestEl.textContent = this.best;
+      this.buildGrid();
+      if (!this.restore()) this.newGame();
+      window.addEventListener('resize', () => this.layout(true));
+      this.bindInput();
+    },
+
+    buildGrid() {
+      boardEl.querySelectorAll('.cell').forEach((e) => e.remove());
+      this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+      for (let r = 0; r < this.size; r++) {
+        for (let c = 0; c < this.size; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          boardEl.appendChild(cell);
+        }
+      }
+      this.layout(true);
+    },
+
+    layout(instant) {
+      const rect = boardEl.getBoundingClientRect();
+      const gap = Math.max(6, rect.width * 0.024);
+      const pad = gap;
+      const cell = (rect.width - pad * 2 - gap * (this.size - 1)) / this.size;
+      this.geom = { cell, gap, pad };
+      const pos = (r, c) => ({ x: pad + c * (cell + gap), y: pad + r * (cell + gap) });
+      const cells = boardEl.querySelectorAll('.cell');
+      let k = 0;
+      for (let r = 0; r < this.size; r++) {
+        for (let c = 0; c < this.size; c++) {
+          const { x, y } = pos(r, c);
+          const el = cells[k++];
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.width = cell + 'px';
+          el.style.height = cell + 'px';
+        }
+      }
+      for (const t of this.tiles.values()) {
+        if (instant) t.el.classList.remove('anim');
+        this.placeTile(t);
+        if (instant) void t.el.offsetWidth;
+      }
+      if (instant) for (const t of this.tiles.values()) t.el.classList.add('anim');
+    },
+
+    placeTile(t) {
+      const { cell, gap, pad } = this.geom;
+      const x = pad + t.c * (cell + gap);
+      const y = pad + t.r * (cell + gap);
+      t.el.style.width = cell + 'px';
+      t.el.style.height = cell + 'px';
+      t.el.style.transform = `translate(${x}px, ${y}px)`;
+      t.face.style.fontSize = (cell * (t.value >= 1024 ? 0.32 : t.value >= 128 ? 0.38 : 0.46)) + 'px';
+      t.face.className = 'face v' + t.value;
+      t.face.textContent = t.value;
+    },
+
+    newGame() {
+      if (SEED_PARAM != null) rngState = SEED_PARAM;
+      for (const t of this.tiles.values()) t.el.remove();
+      this.tiles.clear();
+      this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+      this.score = 0;
+      this.moveCount = 0;
+      this.won = false;
+      this.keepPlaying = false;
+      this.over = false;
+      this.undoSnapshot = null;
+      this.awardedTiers = new Set();
+      this.coinsEarned = 0;
+      hideOverlay();
+      this.spawnTile(true);
+      this.spawnTile(true);
+      this.updateScore();
+      this.persist();
+    },
+
+    spawnTile(instant) {
+      const empty = [];
+      for (let r = 0; r < this.size; r++) {
+        for (let c = 0; c < this.size; c++) {
+          if (!this.grid[r][c]) empty.push({ r, c });
+        }
+      }
+      if (!empty.length) return null;
+      const { r, c } = empty[Math.floor(rand() * empty.length)];
+      const t = this.createTile(spawnValue(), r, c);
+      if (!instant) {
+        t.face.classList.add('appear');
+        setTimeout(() => t.face.classList.remove('appear'), CONFIG.anim.appear + 20);
+      }
+      return t;
+    },
+
+    createTile(value, r, c) {
+      const el = document.createElement('div');
+      el.className = 'tile anim';
+      const face = document.createElement('div');
+      el.appendChild(face);
+      boardEl.appendChild(el);
+      const t = { id: this.nextId++, value, r, c, el, face };
+      this.tiles.set(t.id, t);
+      this.grid[r][c] = t;
+      this.placeTile(t);
+      return t;
+    },
+
+    tryMove(dir) {
+      if (this.busy || this.over) return false;
+      if (!overlayEl.classList.contains('hidden')) return false;
+      const size = this.size;
+      const lines = [];
+      for (let i = 0; i < size; i++) {
+        const line = [];
+        for (let j = 0; j < size; j++) {
+          let r, c;
+          if (dir === 'left')  { r = i; c = j; }
+          if (dir === 'right') { r = i; c = size - 1 - j; }
+          if (dir === 'up')    { r = j; c = i; }
+          if (dir === 'down')  { r = size - 1 - j; c = i; }
+          line.push({ tile: this.grid[r][c], r, c });
+        }
+        lines.push(line);
+      }
+
+      const ops = [];
+      const mergeRemovals = [];
+      const mergeEvents = [];
+      let gained = 0;
+      let changed = false;
+
+      for (const line of lines) {
+        const src = line.filter((x) => x.tile);
+        const res = slideLine(src.map((x) => ({ value: x.tile.value })));
+        for (const m of res.moves) {
+          const from = src[m.index];
+          const to = line[m.target];
+          ops.push({ tile: from.tile, toR: to.r, toC: to.c });
+          if (from.r !== to.r || from.c !== to.c) changed = true;
+          if (m.mergedWith !== null && m.mergedWith < m.index) mergeRemovals.push(from.tile);
+        }
+        for (const mg of res.merges) {
+          const to = line[mg.target];
+          const survMove = res.moves.find((m) => m.target === mg.target);
+          mergeEvents.push({ tile: src[survMove.index].tile, value: mg.value, r: to.r, c: to.c });
+          changed = true;
+        }
+        gained += res.gained;
+      }
+
+      if (!changed) {
+        if (isDeadBoard(this.gridValues(), size)) this.gameOver();
+        return false;
+      }
+
+      this.undoSnapshot = this.snapshotState();
+      this.moveCount += 1;
+      this.score += gained;
+
+      this.busy = true;
+      for (const op of ops) {
+        op.tile.r = op.toR;
+        op.tile.c = op.toC;
+        this.placeTile(op.tile);
+      }
+
+      setTimeout(() => {
+        for (const t of mergeRemovals) {
+          this.tiles.delete(t.id);
+          t.el.remove();
+        }
+        for (const me of mergeEvents) {
+          const t = me.tile;
+          t.value = me.value;
+          t.r = me.r;
+          t.c = me.c;
+          this.placeTile(t);
+          t.face.classList.remove('pop');
+          void t.face.offsetWidth;
+          t.face.classList.add('pop');
+          setTimeout(() => t.face.classList.remove('pop'), CONFIG.anim.pop + 20);
+
+          /* 金币里程碑：本盘首次合成 ≥128 的档位（撤销不重置，防刷） */
+          if (me.value >= CONFIG.coinThreshold && !this.awardedTiers.has(me.value)) {
+            this.awardedTiers.add(me.value);
+            const amount = window.Coins ? window.Coins.ladderCoins(me.value) : 0;
+            if (amount > 0) {
+              this.coinsEarned += amount;
+              window.Coins.earn(amount, 'merge:' + me.value);
+              this.hooks.onCoinMerge?.(me.value, amount);
+            }
+          }
+        }
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            this.grid[r][c] = null;
+          }
+        }
+        for (const t of this.tiles.values()) this.grid[t.r][t.c] = t;
+
+        this.spawnTile(false);
+        this.updateScore();
+        this.busy = false;
+
+        if (!this.won && !this.keepPlaying) {
+          for (const t of this.tiles.values()) {
+            if (t.value >= CONFIG.winTile) { this.won = true; break; }
+          }
+        }
+        this.persist();
+        if (this.won && !this.keepPlaying) {
+          this.showWin();
+        } else if (isDeadBoard(this.gridValues(), size)) {
+          this.gameOver();
+        }
+        this.flushQueue();
+      }, CONFIG.anim.slide);
+      return true;
+    },
+
+    inputMove(dir) {
+      if (this.busy) { this.queued = dir; return; }
+      this.tryMove(dir);
+    },
+    flushQueue() {
+      if (this.queued) {
+        const d = this.queued;
+        this.queued = null;
+        this.tryMove(d);
+      }
+    },
+
+    updateScore() {
+      scoreEl.textContent = this.score;
+      if (this.score > this.best) {
+        this.best = this.score;
+        localStorage.setItem(CONFIG.bestKey, String(this.best));
+      }
+      bestEl.textContent = this.best;
+      boxScoreEl.classList.remove('bump');
+      void boxScoreEl.offsetWidth;
+      boxScoreEl.classList.add('bump');
+      btnUndo.disabled = !this.undoSnapshot;
+      this.hooks.onScore?.(this.score);
+    },
+
+    gridValues() {
+      return this.grid.map((row) => row.map((t) => (t ? t.value : 0)));
+    },
+
+    snapshotState() {
+      return {
+        tiles: [...this.tiles.values()].map((t) => ({ value: t.value, r: t.r, c: t.c })),
+        score: this.score,
+        moveCount: this.moveCount,
+        won: this.won,
+        keepPlaying: this.keepPlaying,
+        over: this.over,
+        rngState,
+        awardedTiers: [...this.awardedTiers],
+        coinsEarned: this.coinsEarned,
+      };
+    },
+
+    undo() {
+      if (!this.undoSnapshot || this.busy) return;
+      const awarded = this.awardedTiers;   // 已发档位不回退（防撤销刷币，Q6）
+      const earned = this.coinsEarned;
+      this.restoreState(this.undoSnapshot);
+      this.awardedTiers = awarded;
+      this.coinsEarned = earned;
+      this.undoSnapshot = null;
+      hideOverlay();
+      this.updateScore();
+      this.persist();
+    },
+
+    restartArm() {
+      if (btnRestart.dataset.armed === '1') {
+        delete btnRestart.dataset.armed;
+        btnRestart.textContent = '重新开始';
+        btnRestart.classList.remove('danger');
+        btnRestart.classList.add('primary');
+        this.newGame();
+      } else {
+        btnRestart.dataset.armed = '1';
+        btnRestart.textContent = '确认重开？';
+        btnRestart.classList.remove('primary');
+        btnRestart.classList.add('danger');
+        clearTimeout(this._armTimer);
+        this._armTimer = setTimeout(() => {
+          delete btnRestart.dataset.armed;
+          btnRestart.textContent = '重新开始';
+          btnRestart.classList.remove('danger');
+          btnRestart.classList.add('primary');
+        }, 3000);
+      }
+    },
+
+    showWin() {
+      overlayEl.className = 'win';
+      overlayTitleEl.textContent = '🎉 你赢了！';
+      overlaySubEl.textContent = `合出 ${CONFIG.winTile}！本局金币 +${this.coinsEarned}`;
+      overlayActionsEl.innerHTML = '';
+      const cont = document.createElement('button');
+      cont.className = 'primary';
+      cont.textContent = '继续挑战';
+      cont.addEventListener('click', () => {
+        this.keepPlaying = true;
+        hideOverlay();
+        this.persist();
+      });
+      const again = document.createElement('button');
+      again.textContent = '重新开始';
+      again.addEventListener('click', () => this.newGame());
+      overlayActionsEl.append(cont, again);
+      overlayEl.classList.remove('hidden');
+      this.persist();
+    },
+
+    gameOver() {
+      this.over = true;
+      overlayEl.className = 'over';
+      overlayTitleEl.textContent = '游戏结束';
+      overlaySubEl.textContent = `分数 ${this.score} · 移动 ${this.moveCount} 步 · 本局金币 +${this.coinsEarned}`;
+      overlayActionsEl.innerHTML = '';
+      const again = document.createElement('button');
+      again.className = 'primary';
+      again.textContent = '再来一局';
+      again.addEventListener('click', () => this.newGame());
+      const back = document.createElement('button');
+      back.textContent = '回大厅';
+      back.addEventListener('click', () => { this.hooks.onBackToHub?.(); });
+      overlayActionsEl.append(again, back);
+      overlayEl.classList.remove('hidden');
+      this.persist();
+    },
+
+    persist() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.snapshotState()));
+      } catch (e) { /* 忽略 */ }
+    },
+
+    restore() {
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        if (!raw) return false;
+        const s = JSON.parse(raw);
+        if (!s || !Array.isArray(s.tiles) || s.tiles.length < 2) return false;
+        this.restoreState(s);
+        this.awardedTiers = new Set(Array.isArray(s.awardedTiers) ? s.awardedTiers : []);
+        this.coinsEarned = s.coinsEarned | 0;
+        if (s.over) this.gameOver();
+        else if (s.won && !s.keepPlaying) this.showWin();
+        return true;
+      } catch (e) { return false; }
+    },
+
+    restoreState(s) {
+      for (const t of this.tiles.values()) t.el.remove();
+      this.tiles.clear();
+      this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+      this.score = s.score | 0;
+      this.moveCount = s.moveCount | 0;
+      this.won = !!s.won;
+      this.keepPlaying = !!s.keepPlaying;
+      this.over = !!s.over;
+      rngState = (s.rngState ?? rngState) >>> 0;
+      for (const t of s.tiles) this.createTile(t.value, t.r, t.c);
+      this.updateScore();
+    },
+
+    bindInput() {
+      document.addEventListener('keydown', (e) => {
+        const map = {
+          ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+          a: 'left', d: 'right', w: 'up', s: 'down',
+          A: 'left', D: 'right', W: 'up', S: 'down',
+        };
+        const dir = map[e.key];
+        if (dir && !document.getElementById('view-game').classList.contains('hidden')) {
+          e.preventDefault();
+          this.inputMove(dir);
+        }
+      });
+
+      let sx = 0, sy = 0, tracking = false;
+      boardEl.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        sx = t.clientX; sy = t.clientY;
+        tracking = true;
+      }, { passive: true });
+      boardEl.addEventListener('touchmove', (e) => { if (tracking) e.preventDefault(); }, { passive: false });
+      boardEl.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        const adx = Math.abs(dx), ady = Math.abs(dy);
+        if (Math.max(adx, ady) < CONFIG.inputThresholdPx) return;
+        if (adx > ady) this.inputMove(dx > 0 ? 'right' : 'left');
+        else this.inputMove(dy > 0 ? 'down' : 'up');
+      }, { passive: true });
+
+      btnUndo.addEventListener('click', () => this.undo());
+      btnRestart.addEventListener('click', () => this.restartArm());
+    },
+  };
+
+  function hideOverlay() { overlayEl.classList.add('hidden'); }
+
+  window.Game2048 = Game;
+  window.Game2048Config = CONFIG;
+
+  /* ═══════ 测试接口（verify / game-qa 的 verify 命令使用；盲玩不允许调用） ═══════ */
+  window.__game2048 = {
+    config: CONFIG,
+    snapshot() {
+      return {
+        size: Game.size,
+        board: Game.gridValues(),
+        score: Game.score,
+        best: Game.best,
+        moveCount: Game.moveCount,
+        won: Game.won,
+        keepPlaying: Game.keepPlaying,
+        over: Game.over,
+        busy: Game.busy,
+        tilesCount: Game.tiles.size,
+        awardedTiers: [...Game.awardedTiers],
+        coinsEarned: Game.coinsEarned,
+      };
+    },
+    slideLine,
+    isDeadBoard,
+    evaluateMove(dir) {
+      const size = Game.size;
+      const before = Game.gridValues();
+      let changed = false, gained = 0;
+      for (let i = 0; i < size; i++) {
+        const line = [];
+        for (let j = 0; j < size; j++) {
+          let r, c;
+          if (dir === 'left')  { r = i; c = j; }
+          if (dir === 'right') { r = i; c = size - 1 - j; }
+          if (dir === 'up')    { r = j; c = i; }
+          if (dir === 'down')  { r = size - 1 - j; c = i; }
+          line.push({ value: before[r][c] });
+        }
+        const src = line.filter((x) => x.value !== 0);
+        const res = slideLine(src.map((x) => ({ value: x.value })));
+        for (const m of res.moves) {
+          if (src[m.index] !== line[m.target]) changed = true;
+        }
+        if (res.merges.length) changed = true;
+        gained += res.gained;
+      }
+      return { changed, gained };
+    },
+    simulateSpawns(n) {
+      let two = 0, four = 0;
+      for (let i = 0; i < n; i++) (spawnValue() === 2 ? two++ : four++);
+      return { two, four, twoRatio: two / n };
+    },
+    setupBoard(board, { score = 0 } = {}) {
+      for (const t of Game.tiles.values()) t.el.remove();
+      Game.tiles.clear();
+      Game.grid = Array.from({ length: Game.size }, () => Array(Game.size).fill(null));
+      for (let r = 0; r < board.length; r++) {
+        for (let c = 0; c < board[r].length; c++) {
+          if (board[r][c]) Game.createTile(board[r][c], r, c);
+        }
+      }
+      Game.score = score;
+      Game.moveCount = 0;
+      Game.won = false;
+      Game.keepPlaying = false;
+      Game.over = false;
+      Game.undoSnapshot = null;
+      Game.awardedTiers = new Set();
+      Game.coinsEarned = 0;
+      hideOverlay();
+      Game.updateScore();
+      Game.persist();
+    },
+    move(dir) { return Game.tryMove(dir); },
+    restart() { return Game.newGame(); },
+    undo() { return Game.undo(); },
+  };
+})();

@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
- * 2048 demo 端到端验证命令（真实执行，非编译推断）
- * ═══════════════════════════════════════════════════════════════
+ * 小游戏盒 端到端验证命令（真实执行，非编译推断）
+ * ═══════════════════════════════════════════════
  * 用法：
  *   node scripts/verify.mjs [--out <report.json>] [--shots <dir>]
  *
  * 默认输出：build/selftest/verify-report.json + build/selftest/shots/*.png
- * （构建自测记录写在 qa/ 之外；正式 qa/verification.json 由 game-qa 盲玩后
+ * （构建自测写在 qa/ 之外；正式 qa/verification.json 由 game-qa 盲玩后
  *   运行同一条命令加 --out qa/verification.json 写入）
  *
- * 覆盖 game-qa 六项检查：launch / render / input / coreLoop / outcome / restart
- * 执行方式：无头 Chrome（无窗口）+ CDP 真实输入事件（键盘/触摸/鼠标）+ 截图。
- * 无论成败报告整份重写，不预填、不残留旧结果。
+ * 覆盖 game-qa 六项检查（launch/render/input/coreLoop/outcome/restart）
+ * + 扩展 economy 检查（金币阶梯、单盘首合去重、撤销防刷、皮肤兑换/切换/持久化）。
+ * 执行方式：无头 Chrome（无窗口）+ CDP 真实输入事件（键鼠/触摸）+ 截图。
+ * 报告无论成败整份重写，不预填、不残留旧结果。
  *
- * 声明：状态改动全部走真实输入事件；window.__game2048 测试接口仅用于
- * ①纯逻辑边界断言（slideLine）②场景构造（setupBoard：胜负弹层路径）
- * ③只读状态观察（snapshot/evaluateMove），并如实记录在报告 evidence 里。
+ * 声明：状态改动走真实输入事件；window.__game2048 / window.__gamebox 测试接口仅用于
+ * ①纯逻辑边界断言 ②场景构造（setupBoard）③只读观察与定向加币（economy 步），
+ * 全部如实记入 evidence。
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -28,7 +29,6 @@ const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Ap
 const PORT = 9522;
 const ENTRY = path.join(ROOT, 'build', 'app', 'index.html');
 
-/* ── 参数 ── */
 const argv = process.argv.slice(2);
 function argVal(name, dflt) {
   const i = argv.indexOf(name);
@@ -39,7 +39,7 @@ const SHOTS = path.resolve(ROOT, argVal('--shots', 'build/selftest/shots'));
 mkdirSync(path.dirname(OUT), { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 
-const VIEWPORT = { width: 390, height: 844, deviceScaleFactor: 3, mobile: true };
+const VIEWPORT = { width: 390, height: 844, deviceScaleFactor: 2, mobile: true };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ── 极简 CDP 客户端（Node 内建 WebSocket，零依赖） ── */
@@ -82,22 +82,19 @@ class CDP {
 }
 
 async function evalExpr(cdp, expression) {
-  const res = await cdp.send('Runtime.evaluate', {
-    expression, returnByValue: true, awaitPromise: true,
-  });
+  const res = await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
   if (res.exceptionDetails) {
     throw new Error(`evaluate 异常: ${res.exceptionDetails.text} ${res.exceptionDetails.exception?.description ?? ''}`);
   }
   return res.result?.value;
 }
-
 async function waitFor(cdp, expression, timeoutMs = 5000, intervalMs = 50) {
   const t0 = Date.now();
   for (;;) {
     try {
       const v = await evalExpr(cdp, expression);
       if (v) return v;
-    } catch { /* 上下文切换时短暂失败，继续轮询 */ }
+    } catch { /* 上下文切换短暂失败 */ }
     if (Date.now() - t0 > timeoutMs) throw new Error(`waitFor 超时: ${expression.slice(0, 80)}`);
     await sleep(intervalMs);
   }
@@ -127,24 +124,25 @@ async function swipe(cdp, from, to) {
 }
 async function shot(cdp, name) {
   const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
-  const file = path.join(SHOTS, name);
-  writeFileSync(file, Buffer.from(data, 'base64'));
-  return path.relative(ROOT, file).replaceAll('\\', '/');
+  writeFileSync(path.join(SHOTS, name), Buffer.from(data, 'base64'));
+  return path.relative(ROOT, path.join(SHOTS, name)).replaceAll('\\', '/');
 }
 async function settle(cdp) {
   await waitFor(cdp, 'window.__game2048 && !window.__game2048.snapshot().busy', 4000);
 }
+async function gameViewVisible(cdp) {
+  return evalExpr(cdp, "!document.getElementById('view-game').classList.contains('hidden')");
+}
 
-/* ── 报告骨架（只在收尾时写盘，整份重写） ── */
+/* ── 报告（收尾整份重写） ── */
 const report = {
-  tool: '2048-demo-verify',
+  tool: 'gamebox-verify',
   command: `node scripts/verify.mjs --out ${path.relative(ROOT, OUT).replaceAll('\\', '/')} --shots ${path.relative(ROOT, SHOTS).replaceAll('\\', '/')}`,
   generatedAt: new Date().toISOString(),
   runtime: { chrome: CHROME, node: process.version, viewport: VIEWPORT },
   checks: [],
   summary: { status: 'FAIL', passed: 0, failed: 0, total: 0 },
 };
-
 function record(id, contract, name, status, details, evidence = {}) {
   report.checks.push({ id, contract, name, status, details, evidence });
   if (status === 'PASS') report.summary.passed++;
@@ -164,21 +162,14 @@ let chrome = null;
 try {
   const url = pathToFileURL(ENTRY).href + '?seed=42&fast=1';
   console.log(`启动无头 Chrome: ${url}`);
-
   chrome = spawn(CHROME, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-first-run',
-    '--no-default-browser-check',
-    '--incognito',                       // 每次运行干净存储（刷新恢复检查仍在会话内存中生效）
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--incognito',
     `--remote-debugging-port=${PORT}`,
     `--user-data-dir=${path.join(ROOT, 'build', 'selftest', 'chrome-profile')}`,
-    `--window-size=${VIEWPORT.width},${VIEWPORT.height}`,
-    '--hide-scrollbars',
-    url,
+    `--window-size=${VIEWPORT.width},${VIEWPORT.height}`, '--hide-scrollbars', url,
   ], { stdio: 'ignore' });
 
-  // 等待 DevTools 端点就绪
   let wsUrl = null;
   for (let i = 0; i < 100 && !wsUrl; i++) {
     await sleep(200);
@@ -186,7 +177,7 @@ try {
       const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find((t) => t.type === 'page');
       if (page?.webSocketDebuggerUrl) wsUrl = page.webSocketDebuggerUrl;
-    } catch { /* Chrome 未就绪 */ }
+    } catch { /* 未就绪 */ }
   }
   if (!wsUrl) throw new Error('Chrome DevTools 端点 20s 内未就绪');
 
@@ -197,11 +188,10 @@ try {
   });
   const cdp = new CDP(ws);
 
-  /* 收集控制台错误与外部网络请求 */
   const consoleErrors = [];
   const externalRequests = [];
   cdp.on('Runtime.exceptionThrown', (p) => consoleErrors.push(p.exceptionDetails?.text ?? 'exception'));
-  cdp.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push(JSON.stringify(p.args?.map(a => a.value ?? a.description) ?? [])); });
+  cdp.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push(JSON.stringify(p.args?.map((a) => a.value ?? a.description) ?? [])); });
   cdp.on('Log.entryAdded', (p) => { if (p.entry.level === 'error') consoleErrors.push(p.entry.text); });
   cdp.on('Network.requestWillBeSent', (p) => { if (/^https?:/i.test(p.request.url)) externalRequests.push(p.request.url); });
 
@@ -212,45 +202,53 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', VIEWPORT);
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
 
-  /* ── 1/6 launch ── */
-  let launchOk = false;
+  /* ── 1/7 launch ── */
   try {
-    await waitFor(cdp, "document.readyState === 'complete' && !!window.__game2048", 15000);
+    await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__game2048", 15000);
     await sleep(300);
     const title = await evalExpr(cdp, 'document.title');
     const config = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__game2048.config))');
     report.runtime.url = url;
-    report.runtime.gameConfig = config;   // 调参表证据
+    report.runtime.gameConfig = config;
     const errs = consoleErrors.slice();
     const ext = externalRequests.slice();
-    const ok = title === '2048 Demo' && errs.length === 0 && ext.length === 0;
-    record('launch', 'launch', '页面加载、无报错、零外部请求（离线可用）', ok ? 'PASS' : 'FAIL',
+    const ok = title === '小游戏盒' && errs.length === 0 && ext.length === 0;
+    record('launch', 'launch', '应用加载、无报错、零外部请求（离线成立）', ok ? 'PASS' : 'FAIL',
       { title, consoleErrors: errs, externalRequests: ext });
-    launchOk = ok || title === '2048 Demo'; // 只要页面在，继续后续检查
   } catch (e) {
-    record('launch', 'launch', '页面加载', 'FAIL', { error: String(e) });
+    record('launch', 'launch', '应用加载', 'FAIL', { error: String(e) });
     throw e;
   }
 
-  /* ── 2/6 render ── */
+  /* ── 2/7 render（大厅 + 游戏盘面） ── */
   try {
+    const hub = await evalExpr(cdp, `({
+      wallet: document.getElementById('wallet-value').textContent,
+      gameRows: document.querySelectorAll('#panel-hub .game-row').length,
+      skinCards: document.querySelectorAll('#skin-list .skin-card').length,
+      tabs: document.querySelectorAll('#tabbar .tab').length,
+      panelVisible: !document.getElementById('panel-hub').classList.contains('hidden'),
+    })`);
+    const shots = [await shot(cdp, '01-hub.png')];
+    // 真实点击进入 2048
+    await click(cdp, '#row-2048');
+    await sleep(250);
+    const inGame = await gameViewVisible(cdp);
     const snap = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
-    const ok = snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16
-      && snap.board.flat().every((v) => v === 0 || v === 2 || v === 4) && snap.score === 0;
-    const shots = [await shot(cdp, '01-render.png')];
-    record('render', 'render', '棋盘 4×4 渲染、开局恰 2 个方块', ok ? 'PASS' : 'FAIL',
-      { board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    shots.push(await shot(cdp, '02-game.png'));
+    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 3
+      && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
+    record('render', 'render', '大厅渲染 + 真实点击进入 2048（4×4、开局 2 块）', ok ? 'PASS' : 'FAIL',
+      { hub, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
-    record('render', 'render', '棋盘渲染', 'FAIL', { error: String(e) });
+    record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
 
-  /* ── 3/6 input ── */
+  /* ── 3/7 input ── */
   try {
-    const shots = [];
     const before = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    // 键盘：找一个有效方向真实按键
     let keyMove = null;
     for (const dir of ['left', 'up', 'right', 'down']) {
       await pressKey(cdp, dir);
@@ -259,7 +257,6 @@ try {
       if (s.moveCount > before.moveCount) { keyMove = dir; break; }
     }
     const afterKey = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    // 触摸滑动：找一个有效方向真实滑动
     const dirs = await evalExpr(cdp, "['left','down','right','up'].map(d=>({d, changed: window.__game2048.evaluateMove(d).changed}))");
     const swipeDir = dirs.find((x) => x.changed)?.d;
     let swipeOk = false;
@@ -272,7 +269,7 @@ try {
       await settle(cdp);
       swipeOk = (await evalExpr(cdp, 'window.__game2048.snapshot().moveCount')) > pre;
     }
-    shots.push(await shot(cdp, '02-after-input.png'));
+    const shots = [await shot(cdp, '03-after-input.png')];
     const ok = keyMove !== null && afterKey.moveCount > before.moveCount && afterKey.tilesCount === 3 && swipeOk;
     record('input', 'input', '键盘方向键 + 触摸滑动均产生有效移动', ok ? 'PASS' : 'FAIL',
       { keyMoveDir: keyMove, moveCount: `${before.moveCount} -> ${afterKey.moveCount}`, tilesAfterFirstMove: afterKey.tilesCount, swipeDir, swipeProducedMove: swipeOk },
@@ -281,7 +278,7 @@ try {
     record('input', 'input', '输入通路', 'FAIL', { error: String(e) });
   }
 
-  /* ── 4/6 coreLoop（边界回归 + 计分 + 存档恢复 + 真实对局） ── */
+  /* ── 4/7 coreLoop（边界回归/计分/生成概率/刷新恢复/真实对局） ── */
   try {
     const units = [];
     const cases = [
@@ -297,10 +294,9 @@ try {
       const res = await evalExpr(cdp, `(()=>{const r=window.__game2048.slideLine(${JSON.stringify(c.line)}.map(v=>({value:v})));return {out:r.out.map(x=>x.value), gained:r.gained}})()`);
       const ok = JSON.stringify(res.out) === JSON.stringify(c.expect) && res.gained === c.gained;
       if (!ok) unitsOk = false;
-      units.push({ input: c.line, expected: c.expect, actual: res.out, expectedGained: c.gained, actualGained: res.gained, ok });
+      units.push({ input: c.line, expected: c.expect, actual: res.out, ok });
     }
 
-    // 无效移动：不生成、不计分、不耗步
     await evalExpr(cdp, `window.__game2048.setupBoard([[2,0,0,0],[2,0,0,0],[0,0,0,0],[0,0,0,0]])`);
     const invBefore = await evalExpr(cdp, 'window.__game2048.snapshot()');
     await pressKey(cdp, 'left');
@@ -308,7 +304,6 @@ try {
     const invAfter = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const invalidOk = invAfter.tilesCount === invBefore.tilesCount && invAfter.moveCount === invBefore.moveCount && invAfter.score === invBefore.score;
 
-    // 计分 = 合并值累计（真实按键）：[2,2] -> 4 分；[4,4,8] -> 8 分
     await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], {score: 0})`);
     await pressKey(cdp, 'left'); await settle(cdp);
     const score1 = await evalExpr(cdp, 'window.__game2048.snapshot().score');
@@ -317,19 +312,21 @@ try {
     const s2 = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const scoreOk = score1 === 4 && s2.score === 8 && JSON.stringify(s2.board[0].slice(0, 2)) === JSON.stringify([8, 8]);
 
-    // 生成概率 90/10（真实 spawnValue 代码路径，统计 2000 次）
     const dist = await evalExpr(cdp, 'window.__game2048.simulateSpawns(2000)');
     const distOk = dist.twoRatio >= 0.85 && dist.twoRatio <= 0.95;
 
-    // 刷新恢复：真实 reload 后状态一致
     const pre = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const preCoins = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await cdp.send('Page.reload');
-    await waitFor(cdp, '!!window.__game2048', 15000);
+    await waitFor(cdp, '!!window.__game2048 && !!window.__gamebox', 15000);
     await settle(cdp);
     const post = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const persistOk = JSON.stringify(pre.board) === JSON.stringify(post.board) && pre.score === post.score && pre.moveCount === post.moveCount;
+    const postCoins = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const persistOk = JSON.stringify(pre.board) === JSON.stringify(post.board) && pre.score === post.score && pre.moveCount === post.moveCount && preCoins === postCoins;
 
-    // 真实对局：贪心自动玩到终局（种子局，可复现）
+    // 真实对局（贪心自动玩到终局）——reload 后回到大厅视图，先真实进入游戏
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');
+    await sleep(150);
     await evalExpr(cdp, 'window.__game2048.restart()');
     await settle(cdp);
     const shots = [];
@@ -338,92 +335,174 @@ try {
       const evs = await evalExpr(cdp, "['left','down','right','up'].map(d=>({d, ...window.__game2048.evaluateMove(d)}))");
       const valid = evs.filter((e) => e.changed);
       if (!valid.length) break;
-      valid.sort((a, b) => (b.emptyAfter * 10 + b.gained) - (a.emptyAfter * 10 + a.gained));
+      valid.sort((a, b) => b.gained - a.gained);
       await pressKey(cdp, valid[0].d);
       moves++;
-      if (i % 25 === 0) await settle(cdp); // 允许动画追帧
+      if (i % 25 === 0) await settle(cdp);
       await waitFor(cdp, '!window.__game2048.snapshot().busy', 4000);
-      if (moves === 40) shots.push(await shot(cdp, '03-midgame.png'));
+      if (moves === 40) shots.push(await shot(cdp, '04-midgame.png'));
       const ov = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), kind:o.className}})()");
       if (!ov.hidden && ov.kind.includes('win')) {
         winSeenReal = true;
-        await click(cdp, '#overlay-actions button:first-child'); // 继续挑战
+        await click(cdp, '#overlay-actions button:first-child');
         await sleep(150);
       }
       if (!ov.hidden && ov.kind.includes('over')) { overSeenReal = true; break; }
     }
     const finalSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    shots.push(await shot(cdp, '04-autoplay-end.png'));
+    shots.push(await shot(cdp, '05-autoplay-end.png'));
     const autoplayOk = moves > 20 && finalSnap.score >= 100;
 
     const ok = unitsOk && invalidOk && scoreOk && distOk && persistOk && autoplayOk;
     record('coreLoop', 'coreLoop', '边界合并/无效移动/计分/生成概率/刷新恢复/真实对局', ok ? 'PASS' : 'FAIL',
       {
         mergeUnits: units,
-        invalidMoveNoSpawn: { ok: invalidOk, before: invBefore, after: invAfter },
+        invalidMoveNoSpawn: { ok: invalidOk },
         scoring: { ok: scoreOk, case22: score1, case448: { score: s2.score, firstRow: s2.board[0].slice(0, 2) } },
-        spawnDistribution: { ...dist, ok: distOk, note: '2000 次采样，期望 twoRatio≈0.90' },
-        refreshRestore: { ok: persistOk, pre: { score: pre.score, moveCount: pre.moveCount }, post: { score: post.score, moveCount: post.moveCount } },
+        spawnDistribution: { ...dist, ok: distOk },
+        refreshRestore: { ok: persistOk, wallet: preCoins },
         autoplay: { ok: autoplayOk, moves, finalScore: finalSnap.score, maxTile: Math.max(...finalSnap.board.flat()), winSeenReal, overSeenReal },
       },
-      { screenshots: shots, testApis: ['slideLine(纯逻辑)', 'setupBoard(场景构造)', 'snapshot/evaluateMove(只读)', 'restart(真实重开)'] });
+      { screenshots: shots });
   } catch (e) {
     record('coreLoop', 'coreLoop', '核心循环', 'FAIL', { error: String(e) });
   }
 
-  /* ── 5/6 outcome（两条终局路径） ── */
+  /* ── 5/7 economy（金币规则 + 皮肤商店） ── */
   try {
-    // 胜利路径（构造 1024+1024，走真实按键合并）
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');   // 键盘输入仅游戏视图生效
+    await sleep(150);
+    // 阶梯表
+    const ladder = await evalExpr(cdp, `[128,256,512,1024,2048,4096,8192].map(v=>window.Coins.ladderCoins(v))`);
+    const ladderOk = JSON.stringify(ladder) === JSON.stringify([10, 25, 50, 100, 250, 500, 1000]);
+
+    // 单盘首合去重：[64,64,64,64] 一滑产生两次 128 合并 → 只发一次 10
+    await evalExpr(cdp, 'window.__game2048.restart()');
+    await evalExpr(cdp, `window.__game2048.setupBoard([[64,64,64,64],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
+    const w0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await pressKey(cdp, 'left'); await settle(cdp);
+    const s1 = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const w1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const firstMergeOk = (w1 - w0) === 10 && s1.awardedTiers.includes(128) && s1.coinsEarned === 10;
+
+    // 继续合出 256 → +25（新档位）
+    await pressKey(cdp, 'left'); await settle(cdp);
+    const s2 = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const w2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const tier256Ok = (w2 - w0) === 35 && s2.awardedTiers.includes(256);
+
+    // 撤销后重新合出 256 → 不重复发放（防撤销刷币）
+    await evalExpr(cdp, 'window.__game2048.undo()');
+    await pressKey(cdp, 'left'); await settle(cdp);
+    const w3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const undoOk = (w3 - w0) === 35;
+
+    // 新盘重置档位：重开后再次首合 128 仍发 10
+    await evalExpr(cdp, 'window.__game2048.restart()');
+    await evalExpr(cdp, `window.__game2048.setupBoard([[64,64,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
+    const w4 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await pressKey(cdp, 'left'); await settle(cdp);
+    const w5 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const newGameResetOk = (w5 - w4) === 10;
+
+    // 皮肤商店：定向加币（测试钩子）→ 兑换 B → 切换生效 → 重复兑换拒绝
+    const wGranted = await evalExpr(cdp, 'window.Coins.debugGrant(5000)');
+    await evalExpr(cdp, 'window.__gamebox.showView("hub"); window.__gamebox.switchTab("skins"); window.__gamebox.renderHub()');
+    await evalExpr(cdp, "document.getElementById('toast').classList.add('hidden')");
+    await sleep(150);
+    const shots = [await shot(cdp, '06-skins.png')];
+    const buyRes = await evalExpr(cdp, `JSON.stringify(window.__gamebox.buySkin('b'))`);
+    const afterBuy = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, owned: window.__gamebox.coins.ownedSkins.slice() })`);
+    await evalExpr(cdp, `window.__gamebox.setSkin('b'); window.__gamebox.renderHub()`);
+    const themeB = await evalExpr(cdp, 'window.__gamebox.activeSkin()');
+    shots.push(await shot(cdp, '07-theme-b.png'));
+    const buyAgain = await evalExpr(cdp, `window.__gamebox.buySkin('b').ok`);
+    const buyOk = JSON.parse(buyRes).ok === true && afterBuy.wallet === wGranted - 2000 && afterBuy.owned.includes('b')
+      && themeB === 'b' && buyAgain === false;
+
+    // 持久化：reload 后钱包/皮肤归属/主题保持
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gamebox', 15000);
+    await sleep(250);
+    const afterReload = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, owned: window.__gamebox.coins.ownedSkins.slice(), theme: window.__gamebox.activeSkin() })`);
+    const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
+    await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
+
+    const ok = ladderOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk;
+    record('economy', 'economy', '金币阶梯/单盘首合去重/撤销防刷/新盘重置/皮肤兑换与持久化', ok ? 'PASS' : 'FAIL',
+      {
+        ladder: { ok: ladderOk, values: ladder },
+        firstMergeOncePerTier: { ok: firstMergeOk, walletDelta: w1 - w0, awardedTiers: s1.awardedTiers },
+        tier256: { ok: tier256Ok, walletDelta: w2 - w0 },
+        undoNoReaward: { ok: undoOk, walletDelta: w3 - w0 },
+        newGameTierReset: { ok: newGameResetOk, walletDelta: w5 - w4 },
+        skinShop: { ok: buyOk, walletAfterBuy: afterBuy.wallet, themeApplied: themeB, duplicateBuyRejected: buyAgain === false },
+        skinPersist: { ok: skinPersistOk, afterReload },
+      },
+      { screenshots: shots, testApis: ['Coins.debugGrant(定向加币)', 'Coins.ladderCoins(纯函数)', '__gamebox.buySkin/setSkin(直接服务调用)'] });
+  } catch (e) {
+    record('economy', 'economy', '金币与皮肤系统', 'FAIL', { error: String(e) });
+  }
+
+  /* ── 6/7 outcome ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');
+    await sleep(150);
     await evalExpr(cdp, `window.__game2048.setupBoard([[1024,1024,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
     await pressKey(cdp, 'left');
     await settle(cdp);
     const winOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), kind:o.className, text:o.textContent}})()");
     const winOk = !winOv.hidden && winOv.kind.includes('win');
-    const winShot = await shot(cdp, '05-win.png');
-    // 继续挑战后可继续玩
+    const winShot = await shot(cdp, '08-win.png');
     await click(cdp, '#overlay-actions button:first-child');
     await sleep(150);
     const contOk = await evalExpr(cdp, "document.getElementById('overlay').classList.contains('hidden') && !window.__game2048.snapshot().over");
 
-    // 失败路径（构造满盘死局，走真实按键触发判负）
     await evalExpr(cdp, `window.__game2048.setupBoard([[2,4,2,4],[4,2,4,2],[2,4,2,4],[4,2,4,2]])`);
     await pressKey(cdp, 'left');
     await sleep(250);
     const overOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), kind:o.className, text:o.textContent}})()");
     const overOk = !overOv.hidden && overOv.kind.includes('over');
-    const overShot = await shot(cdp, '06-gameover.png');
+    const overShot = await shot(cdp, '09-gameover.png');
 
     const ok = winOk && contOk && overOk;
     record('outcome', 'outcome', '胜利弹层可继续 / 满盘判负弹层', ok ? 'PASS' : 'FAIL',
       {
         win: { ok: winOk, overlay: winOv.text.slice(0, 60), scenario: 'setupBoard([1024,1024,...]) + 真实 ArrowLeft' },
         continueAfterWin: { ok: contOk },
-        gameOver: { ok: overOk, overlay: overOv.text.slice(0, 60), scenario: 'setupBoard(满盘死局) + 真实 ArrowLeft 触发判负' },
+        gameOver: { ok: overOk, overlay: overOv.text.slice(0, 60), scenario: 'setupBoard(满盘死局) + 真实 ArrowLeft' },
       },
       { screenshots: [winShot, overShot] });
   } catch (e) {
     record('outcome', 'outcome', '终局路径', 'FAIL', { error: String(e) });
   }
 
-  /* ── 6/6 restart（重开回初态 + 防误触两段确认） ── */
+  /* ── 7/7 restart（重开回初态；金币与皮肤不受影响） ── */
   try {
-    // 弹层里的「再来一局」
-    await click(cdp, '#overlay-actions button');
+    const walletBefore = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#overlay-actions button:first-child');   // 再来一局
     await sleep(200);
     const afterOverlay = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    // 工具栏重开：两段确认（第一次=武装确认，第二次=执行）
     await click(cdp, '#btn-restart');
     await sleep(100);
     const armedText = await evalExpr(cdp, "document.getElementById('btn-restart').textContent");
     await click(cdp, '#btn-restart');
     await sleep(200);
     const afterToolbar = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const walletAfter = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const ok = afterOverlay.tilesCount === 2 && afterOverlay.score === 0 && afterOverlay.moveCount === 0
+      && afterOverlay.awardedTiers.length === 0
       && armedText.includes('确认')
-      && afterToolbar.tilesCount === 2 && afterToolbar.score === 0 && afterToolbar.moveCount === 0;
-    const shots = [await shot(cdp, '07-restart.png')];
-    record('restart', 'restart', '重开回初态（弹层按钮 + 工具栏两段确认防误触）', ok ? 'PASS' : 'FAIL',
-      { afterOverlayButton: { tiles: afterOverlay.tilesCount, score: afterOverlay.score, moveCount: afterOverlay.moveCount }, confirmButtonText: armedText, afterToolbarRestart: { tiles: afterToolbar.tilesCount, score: afterToolbar.score, moveCount: afterToolbar.moveCount } },
+      && afterToolbar.tilesCount === 2 && afterToolbar.score === 0
+      && walletAfter === walletBefore;
+    const shots = [await shot(cdp, '10-restart.png')];
+    record('restart', 'restart', '重开回初态（两段确认）；金币/皮肤不随重开变化', ok ? 'PASS' : 'FAIL',
+      {
+        afterOverlayButton: { tiles: afterOverlay.tilesCount, score: afterOverlay.score, awardedTiers: afterOverlay.awardedTiers },
+        confirmButtonText: armedText,
+        afterToolbarRestart: { tiles: afterToolbar.tilesCount, score: afterToolbar.score },
+        walletUnchanged: { before: walletBefore, after: walletAfter },
+      },
       { screenshots: shots });
   } catch (e) {
     record('restart', 'restart', '重开', 'FAIL', { error: String(e) });

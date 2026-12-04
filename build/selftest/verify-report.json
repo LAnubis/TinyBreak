@@ -1,14 +1,14 @@
 {
-  "tool": "2048-demo-verify",
+  "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T06:15:36.914Z",
+  "generatedAt": "2026-12-04T07:12:38.505Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
     "viewport": {
       "width": 390,
       "height": 844,
-      "deviceScaleFactor": 3,
+      "deviceScaleFactor": 2,
       "mobile": true
     },
     "url": "file:///C:/MyDocument/Project/2048/build/app/index.html?seed=42&fast=1",
@@ -16,13 +16,13 @@
       "size": 4,
       "spawnTwoProb": 0.9,
       "winTile": 2048,
+      "coinThreshold": 128,
       "anim": {
         "slide": 20,
         "pop": 20,
         "appear": 20
       },
       "inputThresholdPx": 24,
-      "undoDepth": 1,
       "storageKey": "g2048:v1",
       "bestKey": "g2048:best"
     }
@@ -31,10 +31,10 @@
     {
       "id": "launch",
       "contract": "launch",
-      "name": "页面加载、无报错、零外部请求（离线可用）",
+      "name": "应用加载、无报错、零外部请求（离线成立）",
       "status": "PASS",
       "details": {
-        "title": "2048 Demo",
+        "title": "小游戏盒",
         "consoleErrors": [],
         "externalRequests": []
       },
@@ -43,9 +43,17 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "棋盘 4×4 渲染、开局恰 2 个方块",
+      "name": "大厅渲染 + 真实点击进入 2048（4×4、开局 2 块）",
       "status": "PASS",
       "details": {
+        "hub": {
+          "wallet": "0",
+          "gameRows": 3,
+          "skinCards": 3,
+          "tabs": 3,
+          "panelVisible": true
+        },
+        "inGame": true,
         "board": [
           [
             0,
@@ -78,7 +86,8 @@
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/01-render.png"
+          "build/selftest/shots/01-hub.png",
+          "build/selftest/shots/02-game.png"
         ]
       }
     },
@@ -96,7 +105,7 @@
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/02-after-input.png"
+          "build/selftest/shots/03-after-input.png"
         ]
       }
     },
@@ -122,8 +131,6 @@
               4,
               4
             ],
-            "expectedGained": 8,
-            "actualGained": 8,
             "ok": true
           },
           {
@@ -140,8 +147,6 @@
               8,
               8
             ],
-            "expectedGained": 8,
-            "actualGained": 8,
             "ok": true
           },
           {
@@ -158,8 +163,6 @@
               4,
               4
             ],
-            "expectedGained": 4,
-            "actualGained": 4,
             "ok": true
           },
           {
@@ -181,8 +184,6 @@
               2,
               4
             ],
-            "expectedGained": 0,
-            "actualGained": 0,
             "ok": true
           },
           {
@@ -199,95 +200,17 @@
               16,
               8
             ],
-            "expectedGained": 16,
-            "actualGained": 16,
             "ok": true
           },
           {
             "input": [],
             "expected": [],
             "actual": [],
-            "expectedGained": 0,
-            "actualGained": 0,
             "ok": true
           }
         ],
         "invalidMoveNoSpawn": {
-          "ok": true,
-          "before": {
-            "size": 4,
-            "board": [
-              [
-                2,
-                0,
-                0,
-                0
-              ],
-              [
-                2,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "score": 0,
-            "best": 0,
-            "moveCount": 0,
-            "won": false,
-            "keepPlaying": false,
-            "over": false,
-            "busy": false,
-            "tilesCount": 2
-          },
-          "after": {
-            "size": 4,
-            "board": [
-              [
-                2,
-                0,
-                0,
-                0
-              ],
-              [
-                2,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "score": 0,
-            "best": 0,
-            "moveCount": 0,
-            "won": false,
-            "keepPlaying": false,
-            "over": false,
-            "busy": false,
-            "tilesCount": 2
-          }
+          "ok": true
         },
         "scoring": {
           "ok": true,
@@ -304,19 +227,11 @@
           "two": 1792,
           "four": 208,
           "twoRatio": 0.896,
-          "ok": true,
-          "note": "2000 次采样，期望 twoRatio≈0.90"
+          "ok": true
         },
         "refreshRestore": {
           "ok": true,
-          "pre": {
-            "score": 8,
-            "moveCount": 1
-          },
-          "post": {
-            "score": 8,
-            "moveCount": 1
-          }
+          "wallet": 0
         },
         "autoplay": {
           "ok": true,
@@ -329,14 +244,75 @@
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/03-midgame.png",
-          "build/selftest/shots/04-autoplay-end.png"
+          "build/selftest/shots/04-midgame.png",
+          "build/selftest/shots/05-autoplay-end.png"
+        ]
+      }
+    },
+    {
+      "id": "economy",
+      "contract": "economy",
+      "name": "金币阶梯/单盘首合去重/撤销防刷/新盘重置/皮肤兑换与持久化",
+      "status": "PASS",
+      "details": {
+        "ladder": {
+          "ok": true,
+          "values": [
+            10,
+            25,
+            50,
+            100,
+            250,
+            500,
+            1000
+          ]
+        },
+        "firstMergeOncePerTier": {
+          "ok": true,
+          "walletDelta": 10,
+          "awardedTiers": [
+            128
+          ]
+        },
+        "tier256": {
+          "ok": true,
+          "walletDelta": 35
+        },
+        "undoNoReaward": {
+          "ok": true,
+          "walletDelta": 35
+        },
+        "newGameTierReset": {
+          "ok": true,
+          "walletDelta": 10
+        },
+        "skinShop": {
+          "ok": true,
+          "walletAfterBuy": 3045,
+          "themeApplied": "b",
+          "duplicateBuyRejected": true
+        },
+        "skinPersist": {
+          "ok": true,
+          "afterReload": {
+            "wallet": 3045,
+            "owned": [
+              "a",
+              "b"
+            ],
+            "theme": "b"
+          }
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/06-skins.png",
+          "build/selftest/shots/07-theme-b.png"
         ],
         "testApis": [
-          "slideLine(纯逻辑)",
-          "setupBoard(场景构造)",
-          "snapshot/evaluateMove(只读)",
-          "restart(真实重开)"
+          "Coins.debugGrant(定向加币)",
+          "Coins.ladderCoins(纯函数)",
+          "__gamebox.buySkin/setSkin(直接服务调用)"
         ]
       }
     },
@@ -348,7 +324,7 @@
       "details": {
         "win": {
           "ok": true,
-          "overlay": "\n      🎉 你赢了！\n      合出 2048！当前分数 2048\n      继续挑战重新开始\n    ",
+          "overlay": "\n        🎉 你赢了！\n        合出 2048！本局金币 +250\n        继续挑战重新开始\n",
           "scenario": "setupBoard([1024,1024,...]) + 真实 ArrowLeft"
         },
         "continueAfterWin": {
@@ -356,46 +332,49 @@
         },
         "gameOver": {
           "ok": true,
-          "overlay": "\n      游戏结束\n      最终分数 0 · 移动 0 步\n      再来一局\n    ",
-          "scenario": "setupBoard(满盘死局) + 真实 ArrowLeft 触发判负"
+          "overlay": "\n        游戏结束\n        分数 0 · 移动 0 步 · 本局金币 +0\n        再来一局回大",
+          "scenario": "setupBoard(满盘死局) + 真实 ArrowLeft"
         }
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/05-win.png",
-          "build/selftest/shots/06-gameover.png"
+          "build/selftest/shots/08-win.png",
+          "build/selftest/shots/09-gameover.png"
         ]
       }
     },
     {
       "id": "restart",
       "contract": "restart",
-      "name": "重开回初态（弹层按钮 + 工具栏两段确认防误触）",
+      "name": "重开回初态（两段确认）；金币/皮肤不随重开变化",
       "status": "PASS",
       "details": {
         "afterOverlayButton": {
           "tiles": 2,
           "score": 0,
-          "moveCount": 0
+          "awardedTiers": []
         },
         "confirmButtonText": "确认重开？",
         "afterToolbarRestart": {
           "tiles": 2,
-          "score": 0,
-          "moveCount": 0
+          "score": 0
+        },
+        "walletUnchanged": {
+          "before": 3295,
+          "after": 3295
         }
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/07-restart.png"
+          "build/selftest/shots/10-restart.png"
         ]
       }
     }
   ],
   "summary": {
     "status": "PASS",
-    "passed": 6,
+    "passed": 7,
     "failed": 0,
-    "total": 6
+    "total": 7
   }
 }
