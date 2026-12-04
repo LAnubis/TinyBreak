@@ -245,6 +245,9 @@ try {
     await click(cdp, '#ach-tabs [data-game="gomoku"]');
     await sleep(150);
     const achGomoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="llk"]');
+    await sleep(150);
+    const achLLK = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -280,11 +283,11 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameRows === 4 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && modesVisible && modeCards === 2
+    const ok = hub.panelVisible && hub.gameRows === 5 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就五标签（9+5+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就六标签（9+5+6+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -1014,6 +1017,91 @@ try {
     record('gomoku', 'gomoku', '五子棋', 'FAIL', { error: String(e) });
   }
 
+  /* ── llk（连连看：可解生成/寻路消除/道具计费/通关/存档） ── */
+  try {
+    const llkShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-llk');
+    await sleep(200);
+    const lkMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-llk').classList.contains('hidden'), cards: document.querySelectorAll('#llk-diff-grid .mode-card').length })`);
+    await click(cdp, '#llk-diff-grid [data-diff="easy"]');
+    await sleep(250);
+    const lkNew = await evalExpr(cdp, `(() => {
+      const s = window.__llk.snapshot();
+      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove() };
+    })()`);
+    // 真实点击一对可连消除
+    const pair1 = await evalExpr(cdp, 'window.__llk.findPair()');
+    const cellSel = (p) => `#llk-board .llk-tile[data-r="${p.r}"][data-c="${p.c}"]`;
+    await click(cdp, cellSel(pair1.a));
+    await sleep(120);
+    await click(cdp, cellSel(pair1.b));
+    await sleep(250);
+    const lkAfter1 = await evalExpr(cdp, 'window.__llk.snapshot()');
+    const lkRemoveOk = lkAfter1.remaining === lkNew.remaining - 1;
+    // 提示（免费 1 次）→ 高亮两块
+    await click(cdp, '#llk-hint');
+    await sleep(150);
+    const lkHint = await evalExpr(cdp, `({ used: window.__llk.snapshot().hintUsed, marked: document.querySelectorAll('#llk-board .llk-tile.hint').length })`);
+    // 洗牌（免费）→ 仍可解
+    await click(cdp, '#llk-shuffle');
+    await sleep(200);
+    const lkShuf = await evalExpr(cdp, `({ used: window.__llk.snapshot().shuffleUsed, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove() })`);
+    // 道具计费：免费额度 3 次用满 → 第 4 次真实点击弹窗确认扣 20
+    await click(cdp, '#llk-hint');
+    await sleep(150);
+    await click(cdp, '#llk-hint');
+    await sleep(150);
+    const wL0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#llk-hint');
+    await sleep(150);
+    await click(cdp, '#confirm-yes');
+    await sleep(200);
+    const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const lkPaidOk = (wL0 - wL1) === 20;
+    // 通关：摆两块同图案 → 真实点击消除 → 弹层
+    const g2 = Array.from({ length: 8 }, () => new Array(8).fill(0));
+    g2[1][1] = 1; g2[1][2] = 1;
+    await evalExpr(cdp, `window.__llk.setupBoard(${JSON.stringify(g2)}, 'easy')`);
+    await sleep(150);
+    await click(cdp, cellSel({ r: 1, c: 1 }));
+    await sleep(120);
+    await click(cdp, cellSel({ r: 1, c: 2 }));
+    await sleep(250);
+    const lkWin = await evalExpr(cdp, `({ ...window.__llk.snapshot(), overlay: !document.getElementById('llk-overlay').classList.contains('hidden') })`);
+    const lkWinOk = lkWin.over === true && lkWin.overlay;
+    llkShots.push(await shot(cdp, '20-llk-win.png'));
+    await click(cdp, '#llk-to-hub');
+    await sleep(150);
+    // 存档：新局 → reload 后保留
+    await evalExpr(cdp, `window.__llk.newGame('medium')`);
+    await sleep(150);
+    const lkBefore = await evalExpr(cdp, 'window.__llk.snapshot()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__llk && !!window.__gamebox', 15000);
+    await sleep(300);
+    const lkRestored = await evalExpr(cdp, 'window.__llk.snapshot()');
+    const lkPersistOk = lkRestored.difficulty === 'medium' && lkRestored.remaining === lkBefore.remaining;
+
+    const ok = lkMenu.visible && lkMenu.cards === 4 && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove
+      && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
+      && lkPaidOk && lkWinOk && lkPersistOk;
+    record('llk', 'llk', '连连看：可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: lkMenu,
+        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove, ...lkNew },
+        remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
+        hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
+        shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },
+        paidTool: { ok: lkPaidOk, charged: wL0 - wL1 },
+        win: { ok: lkWinOk, overlay: lkWin.overlay },
+        persist: { ok: lkPersistOk, difficulty: lkRestored.difficulty },
+      }, { screenshots: llkShots });
+  } catch (e) {
+    record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -1042,8 +1130,11 @@ try {
     steps.push({ nav: '五子棋菜单 → 主页', ok: await enterAndBack('#row-gomoku', '#gm-menu-back', 'view-hub') });
     steps.push({ nav: '五子棋游戏 → 菜单', ok: await enterAndBack('#row-gomoku', '#gm-back', 'view-gomoku', '#gm-mode-grid [data-gmode="ai-easy"]') });
     await click(cdp, '#gm-menu-back'); await sleep(150);
+    steps.push({ nav: '连连看菜单 → 主页', ok: await enterAndBack('#row-llk', '#llk-menu-back', 'view-hub') });
+    steps.push({ nav: '连连看游戏 → 菜单', ok: await enterAndBack('#row-llk', '#llk-back', 'view-llk', '#llk-diff-grid [data-diff="easy"]') });
+    await click(cdp, '#llk-menu-back'); await sleep(150);
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（8 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（10 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

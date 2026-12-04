@@ -223,6 +223,36 @@ html, body {
 .gm-stone.pop { animation: gmPop .13s ease; }
 @keyframes gmPop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: .4; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 
+/* ── 连连看 ── */
+#view-llkgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; position: relative; }
+#view-llkgame .actions { justify-content: center; gap: 8px; }
+#view-llkgame .actions button { flex: 0 1 auto; padding: 11px 12px; font-size: 13px; }
+#llk-board {
+  display: grid; gap: 3px; width: 100%;
+  background: var(--board-bg); border: 1px solid var(--board-border); border-radius: 12px;
+  padding: 6px; touch-action: manipulation;
+}
+.llk-tile {
+  aspect-ratio: 1 / 1; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(14px, 4.6vw, 24px); line-height: 1;
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  user-select: none; transition: transform .12s ease, opacity .12s ease;
+}
+.llk-tile:active { transform: scale(.93); }
+.llk-tile.gone { opacity: 0; pointer-events: none; border-color: transparent; background: transparent; }
+.llk-tile.sel { border-color: var(--accent-solid); box-shadow: var(--accent-glow); transform: scale(1.06); }
+.llk-tile.hint { animation: llkHint .55s ease infinite alternate; }
+@keyframes llkHint { from { transform: scale(1); } to { transform: scale(1.1); box-shadow: var(--accent-glow); } }
+.llk-tile.shake { animation: llkShake .18s ease; }
+@keyframes llkShake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-3px); } 70% { transform: translateX(3px); } }
+#llk-lines { position: absolute; inset: 6px; pointer-events: none; overflow: visible; }
+#llk-lines svg { width: 100%; height: 100%; overflow: visible; }
+#llk-lines polyline {
+  fill: none; stroke: var(--accent-solid); stroke-width: 0.8;
+  stroke-linecap: round; stroke-linejoin: round; opacity: .95;
+}
+
 /* ── 数独 ── */
 #sd-board {
   display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
@@ -605,7 +635,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay, #gm-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;

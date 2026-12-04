@@ -75,6 +75,14 @@
         </div>
         <div class="game-cta">▶</div>
       </div>
+      <div class="game-row" id="row-llk" role="button" tabindex="0">
+        <div class="game-icon emoji">🔗</div>
+        <div class="game-meta">
+          <div class="game-name">连连看</div>
+          <div class="game-desc">可解保证 · 提示洗牌 · 清盘即胜</div>
+        </div>
+        <div class="game-cta">▶</div>
+      </div>
 
       <div class="sec-title"><span>成就</span></div>
       <div class="setting-row" id="row-to-ach"><span>🏆 成就殿堂</span><span class="sec-more" id="ach-count">›</span></div>
@@ -402,6 +410,80 @@
     </div>
   </div>
 
+  <!-- ═══════ 连连看 · 选难度 ═══════ -->
+  <div id="view-llk" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="llk-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">连连看</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="llk-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>选择难度</span><span class="sec-more">全部可解保证</span></div>
+      <div class="mode-grid" id="llk-diff-grid">
+        <button class="mode-card primary wide" data-diff="easy">
+          <div class="mc-ico">🌱</div>
+          <div>
+            <div class="mc-name">简单</div>
+            <div class="mc-desc">6×6 · 6 种图案 · 18 对</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="medium">
+          <div class="mc-ico">🎯</div>
+          <div>
+            <div class="mc-name">中等</div>
+            <div class="mc-desc">8×8 · 9 种图案 · 32 对</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="hard">
+          <div class="mc-ico">🔥</div>
+          <div>
+            <div class="mc-name">困难</div>
+            <div class="mc-desc">8×10 · 12 种图案 · 40 对</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="expert">
+          <div class="mc-ico">💎</div>
+          <div>
+            <div class="mc-name">专家</div>
+            <div class="mc-desc">10×12 · 16 种图案 · 60 对</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 连连看 · 游戏 ═══════ -->
+  <div id="view-llkgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="llk-back" aria-label="返回">‹</button>
+      <div class="game-title">连连看</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="llk-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>难度</b><strong id="llk-diff">简单</strong></div>
+      <div class="score-box"><b>用时</b><strong id="llk-time">00:00</strong></div>
+      <div class="score-box"><b>剩余</b><strong id="llk-remain">18 对</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="llk-coins">+0</strong></div>
+    </div>
+    <div class="board-wrap">
+      <div id="llk-board"></div>
+      <div id="llk-lines"></div>
+      <div id="llk-overlay" class="hidden">
+        <div class="big" id="llk-overlay-big"></div>
+        <div class="sub" id="llk-overlay-sub"></div>
+        <div class="row">
+          <button class="primary" id="llk-again">再来一局</button>
+          <button id="llk-to-hub">回大厅</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="llk-hint">💡 提示 · 免费 3 次</button>
+      <button id="llk-shuffle">🔀 洗牌 · 免费 3 次</button>
+      <button id="llk-restart" class="primary">重新开始</button>
+    </div>
+  </div>
+
   <!-- 通用确认对话框（撤销等付费/不可逆操作） -->
   <div class="prompt hidden" id="confirm-dialog">
     <div class="big" id="confirm-title">确认操作？</div>
@@ -419,6 +501,7 @@
 <script src="js/game2048.js?v=1.6"></script>
 <script src="js/huarong.js?v=1.6"></script>
 <script src="js/gomoku.js?v=1.6"></script>
+<script src="js/llk.js?v=1.6"></script>
 <script src="js/sudoku-bank.js?v=1.6"></script>
 <script src="js/sudoku.js?v=1.6"></script>
 <script src="js/app.js?v=1.6"></script>

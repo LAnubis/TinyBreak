@@ -73,7 +73,7 @@
   let achGameTab = '2048';
   function renderAchTabs() {
     const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
-    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋' };
+    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看' };
     $('#ach-tabs').innerHTML = games
       .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
       .join('');
@@ -169,6 +169,8 @@
     $('#sd-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#gm-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#gm-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#llk-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#llk-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
     renderAchList();
@@ -284,6 +286,16 @@
     window.GameGomoku.newGame(opts);
     showView('gomokugame');
     window.GameGomoku.persist();
+    renderHub();
+  });
+  $('#row-llk').addEventListener('click', () => showView('llk'));
+  $('#llk-menu-back').addEventListener('click', () => showView('hub'));
+  $('#llk-back').addEventListener('click', () => showView('llk'));
+  $('#llk-diff-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    window.GameLLK.newGame(card.dataset.diff);
+    showView('llkgame');
     renderHub();
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
@@ -439,6 +451,25 @@
     window.GameGomoku.newGame();
   });
   $('#gm-to-hub').addEventListener('click', () => showView('hub'));
+
+  /* ── 连连看 ── */
+  window.GameLLK.init({
+    onGameStart() { renderHub(); },
+    onGameEnd({ difficulty, timeMs, coinsEarned, isRecord }) {
+      renderHub();
+      showToast(`🎉 连连看${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+  $('#llk-again').addEventListener('click', () => {
+    window.GameLLK.newGame(window.__llk.snapshot().difficulty);
+  });
+  $('#llk-to-hub').addEventListener('click', () => showView('hub'));
 
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();

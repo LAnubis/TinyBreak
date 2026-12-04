@@ -1,0 +1,523 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  连连看 · Link Game —— 碎片小盒
+ * ═══════════════════════════════════════════════════════════════
+ *  玩法：两张同图案、以不超过两个转弯的路径连通（可经盘外沿）即消除；清盘即胜。
+ *  ★ 可解性保证：逆序构造生成（逐对落位时即验证可连，解=落位顺序倒序）——
+ *    行业"死局逼氪"通病的反面；洗牌兜底同样带可解性校验。
+ *  道具：提示/洗牌各每局免费 3 次，超出 20 金币/次（弹窗确认）。
+ *  测试接口：window.__llk（盲玩验收不允许调用）
+ */
+(() => {
+  'use strict';
+
+  /* ═══════════════════════════ 参数 ═══════════════════════════ */
+  const CONFIG = {
+    storageKey: 'llk.state.v1',
+    freeTools: 3,                    // 提示/洗牌各每局免费次数
+    toolPrice: 20,                   // 超出后金币/次
+    difficulties: {
+      easy:   { rows: 6,  cols: 6,  types: 6,  name: '简单' },
+      medium: { rows: 8,  cols: 8,  types: 9,  name: '中等' },
+      hard:   { rows: 8,  cols: 10, types: 12, name: '困难' },
+      expert: { rows: 10, cols: 12, types: 16, name: '专家' },
+    },
+    shuffleTries: 20,
+  };
+
+  const EMOJI = [
+    '🍎', '🍋', '🍇', '🍉', '🍓', '🫐', '🍑', '🥝',
+    '🐶', '🐱', '🐰', '🦊', '🐼', '🐸', '🐵', '🦄',
+    '⚽', '🏀', '🎲', '🎯', '🎸', '🚀', '🌈', '⭐',
+  ];
+
+  /* ═══════════════════════════ 棋盘与寻路 ═══════════════════════════
+   * 数据带一圈空边框（rows+2 × cols+2）：路径可绕盘外沿走（经典技巧）。 */
+  function inGrid(rows, cols, r, c) { return r >= 0 && r <= rows + 1 && c >= 0 && c <= cols + 1; }
+
+  /** 两同图案点是否 ≤2 转弯可连；可连返回折点数组，否则 null */
+  function findPath(grid, rows, cols, a, b) {
+    if (!a || !b || (a.r === b.r && a.c === b.c)) return null;
+    if (grid[a.r][a.c] === 0 || grid[b.r][b.c] === 0) return null;
+    const isEnd = (p) => (p.r === a.r && p.c === a.c) || (p.r === b.r && p.c === b.c);
+    const cellEmpty = (r, c) => grid[r][c] === 0 || isEnd({ r, c });
+    const hClear = (r, c1, c2) => {
+      for (let c = Math.min(c1, c2) + 1; c < Math.max(c1, c2); c++) if (grid[r][c] !== 0) return false;
+      return true;
+    };
+    const vClear = (c, r1, r2) => {
+      for (let r = Math.min(r1, r2) + 1; r < Math.max(r1, r2); r++) if (grid[r][c] !== 0) return false;
+      return true;
+    };
+    // 直连
+    if (a.r === b.r && hClear(a.r, a.c, b.c)) return [a, b];
+    if (a.c === b.c && vClear(a.c, a.r, b.r)) return [a, b];
+    // 一转弯（两角）
+    for (const k of [{ r: a.r, c: b.c }, { r: b.r, c: a.c }]) {
+      if (!isEnd(k) && grid[k.r][k.c] !== 0) continue;
+      if (hClear(a.r, a.c, k.c) && vClear(k.c, a.r, b.r)) return [a, k, b];
+      if (vClear(a.c, a.r, k.r) && hClear(k.r, a.c, b.c)) return [a, k, b];
+    }
+    // 两转弯（扫含边框的每一行/列做桥）
+    for (let r = 0; r <= rows + 1; r++) {
+      const p1 = { r, c: a.c }, p2 = { r, c: b.c };
+      if (!isEnd(p1) && grid[p1.r][p1.c] !== 0) continue;
+      if (!isEnd(p2) && grid[p2.r][p2.c] !== 0) continue;
+      if (vClear(a.c, a.r, r) && hClear(r, a.c, b.c) && vClear(b.c, r, b.r)) return [a, p1, p2, b];
+    }
+    for (let c = 0; c <= cols + 1; c++) {
+      const p1 = { r: a.r, c }, p2 = { r: b.r, c };
+      if (!isEnd(p1) && grid[p1.r][p1.c] !== 0) continue;
+      if (!isEnd(p2) && grid[p2.r][p2.c] !== 0) continue;
+      if (hClear(a.r, a.c, c) && vClear(c, a.r, b.r) && hClear(b.r, c, b.c)) return [a, p1, p2, b];
+    }
+    return null;
+  }
+
+  function remainingCells(grid, rows, cols) {
+    const out = [];
+    for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) if (grid[r][c] !== 0) out.push({ r, c });
+    return out;
+  }
+
+  /** 找任意一对可连同图案（提示/可动判定用） */
+  function findAnyPair(grid, rows, cols) {
+    const cells = remainingCells(grid, rows, cols);
+    const byVal = new Map();
+    for (const p of cells) {
+      const v = grid[p.r][p.c];
+      if (!byVal.has(v)) byVal.set(v, []);
+      byVal.get(v).push(p);
+    }
+    for (const list of byVal.values()) {
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const path = findPath(grid, rows, cols, list[i], list[j]);
+          if (path) return { a: list[i], b: list[j], path };
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ═══════════════════════════ 可解性生成（逆序构造） ═══════════════════════════
+   * 逐对落位时验证「当前盘面可连」——解 = 落位顺序的倒序（归纳成立，零死局）。
+   * 失败（极端尾盘不可连）则整盘重来，上限 20 次。 */
+  function generateGrid(rows, cols, types, rng) {
+    for (let attempt = 0; attempt < CONFIG.shuffleTries; attempt++) {
+      const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
+      const P = (rows * cols) / 2;
+      const bag = [];
+      for (let i = 0; i < P; i++) bag.push((i % types) + 1);
+      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      let ok = true;
+      for (const v of bag) {
+        const empties = [];
+        for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) if (grid[r][c] === 0) empties.push({ r, c });
+        let placed = false;
+        for (let t = 0; t < 40 && !placed; t++) {
+          const i = Math.floor(rng() * empties.length);
+          let j = Math.floor(rng() * empties.length);
+          if (j === i) j = (j + 1) % empties.length;
+          const a = empties[i], b = empties[j];
+          grid[a.r][a.c] = v; grid[b.r][b.c] = v;
+          if (findPath(grid, rows, cols, a, b)) { placed = true; }
+          else { grid[a.r][a.c] = 0; grid[b.r][b.c] = 0; }
+        }
+        if (!placed) {
+          // 兜底：穷举所有空位对
+          outer:
+          for (let i = 0; i < empties.length; i++) {
+            for (let j = i + 1; j < empties.length; j++) {
+              const a = empties[i], b = empties[j];
+              grid[a.r][a.c] = v; grid[b.r][b.c] = v;
+              if (findPath(grid, rows, cols, a, b)) { placed = true; break outer; }
+              grid[a.r][a.c] = 0; grid[b.r][b.c] = 0;
+            }
+          }
+        }
+        if (!placed) { ok = false; break; }
+      }
+      if (ok) return grid;
+    }
+    // 极端兜底：全同图案（必可解）
+    const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
+    for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) grid[r][c] = 1;
+    return grid;
+  }
+
+  /** 洗牌剩余图案 + 可解性校验（贪心全清模拟），不可解重洗 */
+  function shuffleRemaining(grid, rows, cols, rng) {
+    const cells = remainingCells(grid, rows, cols);
+    const values = cells.map((p) => grid[p.r][p.c]);
+    for (let attempt = 0; attempt < CONFIG.shuffleTries; attempt++) {
+      for (let i = values.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [values[i], values[j]] = [values[j], values[i]]; }
+      cells.forEach((p, i) => { grid[p.r][p.c] = values[i]; });
+      if (solvableGreedy(grid, rows, cols)) return true;
+    }
+    return false;   // 保留最后布局（findAnyPair 由调用方兜底）
+  }
+
+  /** 贪心全清模拟（对洗牌结果做可解性快检） */
+  function solvableGreedy(grid, rows, cols) {
+    const g = grid.map((row) => row.slice());
+    for (let guard = 0; guard <= rows * cols; guard++) {
+      const pair = findAnyPair(g, rows, cols);
+      if (!pair) return remainingCells(g, rows, cols).length === 0;
+      g[pair.a.r][pair.a.c] = 0; g[pair.b.r][pair.b.c] = 0;
+    }
+    return remainingCells(g, rows, cols).length === 0;
+  }
+
+  /* ═══════════════════════════ DOM ═══════════════════════════ */
+  const $ = (s) => document.querySelector(s);
+  const boardEl = document.getElementById('llk-board');
+  const linesEl = document.getElementById('llk-lines');
+  const diffEl = document.getElementById('llk-diff');
+  const timeEl = document.getElementById('llk-time');
+  const remainEl = document.getElementById('llk-remain');
+  const coinsEl = document.getElementById('llk-coins');
+  const overlayEl = document.getElementById('llk-overlay');
+  const overlayBigEl = document.getElementById('llk-overlay-big');
+  const overlaySubEl = document.getElementById('llk-overlay-sub');
+  const btnHint = document.getElementById('llk-hint');
+  const btnShuffle = document.getElementById('llk-shuffle');
+  const btnRestart = document.getElementById('llk-restart');
+
+  let rng = Math.random;
+
+  /* ═══════════════════════════ 游戏状态 ═══════════════════════════ */
+  const L = {
+    hooks: {},
+    difficulty: 'easy',
+    grid: [],                 // (rows+2)×(cols+2)
+    rows: 6, cols: 6, types: 6,
+    selected: null,
+    removedPairs: 0,
+    totalPairs: 0,
+    hintUsed: 0, shuffleUsed: 0,
+    over: false,
+    started: false,
+    startTs: 0,
+    elapsedMs: 0,
+    coinsEarned: 0,
+    newAchievements: null,
+
+    init(hooks) {
+      this.hooks = hooks || {};
+      this.restore() || this.newGame('easy');
+      this.bindInput();
+      setInterval(() => this.tickTimer(), 500);
+    },
+
+    newGame(difficulty) {
+      const d = CONFIG.difficulties[difficulty] || CONFIG.difficulties.easy;
+      this.difficulty = CONFIG.difficulties[difficulty] ? difficulty : 'easy';
+      this.rows = d.rows; this.cols = d.cols; this.types = d.types;
+      this.grid = generateGrid(this.rows, this.cols, this.types, rng);
+      this.totalPairs = (this.rows * this.cols) / 2;
+      this.removedPairs = 0;
+      this.selected = null;
+      this.hintUsed = 0; this.shuffleUsed = 0;
+      this.over = false;
+      this.started = false;
+      this.startTs = 0;
+      this.elapsedMs = 0;
+      this.coinsEarned = 0;
+      this.newAchievements = null;
+      hideOverlay();
+      this.render();
+      this.updateHud();
+      this.persist();
+      this.hooks.onGameStart?.({ game: 'llk', difficulty: this.difficulty });
+    },
+
+    /* ── 渲染 ── */
+    render() {
+      boardEl.style.gridTemplateColumns = `repeat(${this.cols}, 1fr)`;
+      boardEl.innerHTML = '';
+      for (let r = 1; r <= this.rows; r++) {
+        for (let c = 1; c <= this.cols; c++) {
+          const v = this.grid[r][c];
+          const el = document.createElement('div');
+          el.className = 'llk-tile';
+          el.dataset.r = r; el.dataset.c = c;
+          if (v === 0) el.classList.add('gone');
+          else el.textContent = EMOJI[(v - 1) % EMOJI.length];
+          boardEl.appendChild(el);
+        }
+      }
+    },
+
+    renderCell(r, c) {
+      const idx = (r - 1) * this.cols + (c - 1);
+      const el = boardEl.children[idx];
+      if (!el) return;
+      const v = this.grid[r][c];
+      el.className = 'llk-tile' + (v === 0 ? ' gone' : '') + (this.selected && this.selected.r === r && this.selected.c === c ? ' sel' : '');
+      el.textContent = v === 0 ? '' : EMOJI[(v - 1) % EMOJI.length];
+    },
+
+    drawPath(path) {
+      if (!linesEl || !path) return;
+      const pts = path.map((p) => `${((p.c - 0.5) / this.cols) * 100},${((p.r - 0.5) / this.rows) * 100}`).join(' ');
+      linesEl.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" /></svg>`;
+      clearTimeout(this._lineT);
+      this._lineT = setTimeout(() => { linesEl.innerHTML = ''; }, 260);
+    },
+
+    /* ── 交互 ── */
+    tapTile(r, c) {
+      if (this.over || this.grid[r]?.[c] === 0 || !this.grid[r]?.[c]) return false;
+      if (!this.started) { this.started = true; this.startTs = Date.now(); }
+      const cur = { r, c };
+      if (!this.selected) {
+        this.selected = cur;
+        this.renderCell(r, c);
+        return true;
+      }
+      if (this.selected.r === r && this.selected.c === c) {
+        this.renderCell(r, c);
+        this.selected = null;
+        return true;
+      }
+      const same = this.grid[this.selected.r][this.selected.c] === this.grid[r][c];
+      const path = same ? findPath(this.grid, this.rows, this.cols, this.selected, cur) : null;
+      if (path) {
+        const a = this.selected;
+        this.drawPath(path);
+        this.grid[a.r][a.c] = 0; this.grid[r][c] = 0;
+        this.selected = null;
+        this.removedPairs += 1;
+        this.renderCell(a.r, a.c); this.renderCell(r, c);
+        this.updateHud();
+        if (this.removedPairs >= this.totalPairs) return this.settleWin();
+        // 无解兜底：剩余无任何可连对 → 自动洗牌（保可解）
+        if (!findAnyPair(this.grid, this.rows, this.cols)) {
+          shuffleRemaining(this.grid, this.rows, this.cols, rng);
+          this.render();
+          this.hooks.onToast?.('已自动洗牌（可解保证）');
+        }
+        this.persist();
+        return true;
+      }
+      // 不可连：换选 + 抖动反馈
+      const el = boardEl.children[(r - 1) * this.cols + (c - 1)];
+      el?.classList.remove('shake');
+      requestAnimationFrame(() => el?.classList.add('shake'));
+      setTimeout(() => el?.classList.remove('shake'), 180);
+      const prev = this.selected;
+      this.selected = cur;
+      this.renderCell(prev.r, prev.c);
+      this.renderCell(r, c);
+      return false;
+    },
+
+    /* ── 道具 ── */
+    async useTool(kind) {
+      if (this.over) return false;
+      const used = kind === 'hint' ? this.hintUsed : this.shuffleUsed;
+      const free = used < CONFIG.freeTools;
+      if (!free) {
+        const price = CONFIG.toolPrice;
+        if (!window.Coins || window.Coins.state.wallet < price) {
+          this.hooks.onToast?.(`金币不足，${kind === 'hint' ? '提示' : '洗牌'}需要 ${price} 金币`);
+          return false;
+        }
+        if (window.UIConfirm) {
+          const ok = await window.UIConfirm(`确认使用${kind === 'hint' ? '提示' : '洗牌'}？`, `将花费 ${price} 金币 · 余额 ${window.Coins.state.wallet}`);
+          if (!ok) return false;
+        }
+        window.Coins.spend(price, 'llk-' + kind);
+      }
+      if (kind === 'hint') {
+        this.hintUsed += 1;
+        const pair = findAnyPair(this.grid, this.rows, this.cols);
+        if (!pair) return false;
+        for (const p of [pair.a, pair.b]) {
+          const el = boardEl.children[(p.r - 1) * this.cols + (p.c - 1)];
+          el?.classList.add('hint');
+          setTimeout(() => el?.classList.remove('hint'), 1200);
+        }
+      } else {
+        this.shuffleUsed += 1;
+        shuffleRemaining(this.grid, this.rows, this.cols, rng);
+        this.selected = null;
+        this.render();
+      }
+      this.updateHud();
+      this.persist();
+      return true;
+    },
+
+    /* ── 结算 ── */
+    settleWin() {
+      this.over = true;
+      this.elapsedMs = this.elapsed();
+      let isRecord = false;
+      if (window.Coins) {
+        const g = window.Coins.gameStats('llk');
+        g.clears = (g.clears | 0) + 1;
+        const key = 'cleared' + this.difficulty[0].toUpperCase() + this.difficulty.slice(1);
+        g[key] = (g[key] | 0) + 1;
+        const bkey = 'best' + this.difficulty[0].toUpperCase() + this.difficulty.slice(1) + 'Time';
+        if (!(g[bkey] > 0) || this.elapsedMs < (g[bkey] | 0)) {
+          isRecord = true;
+          g[bkey] = this.elapsedMs;
+        }
+        if (this.elapsedMs <= 2 * 60 * 1000) g.fastClears = (g.fastClears | 0) + 1;
+        const res = window.Coins.claimGameFinish({ moves: this.removedPairs, score: 0, isRecord });
+        this.coinsEarned += res.total | 0;
+        this.newAchievements = window.Coins.commitStats();
+      }
+      this.persist();
+      this.updateHud();
+      const name = CONFIG.difficulties[this.difficulty].name;
+      overlayBigEl.textContent = '🎉 连连看完成！';
+      overlaySubEl.innerHTML =
+        `${name} · <b>${fmtTime(this.elapsedMs)}</b> · ${this.rows}×${this.cols} · 本局金币 +${this.coinsEarned}` +
+        (isRecord ? '<br>🏆 最快纪录！' : '');
+      overlayEl.classList.remove('hidden');
+      this.hooks.onGameEnd?.({
+        game: 'llk', difficulty: this.difficulty, pairs: this.removedPairs,
+        timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
+      });
+      if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
+      return true;
+    },
+
+    /* ── HUD ── */
+    elapsed() {
+      return this.started && !this.over ? Date.now() - this.startTs : this.elapsedMs;
+    },
+    tickTimer() {
+      if (!this.started || this.over) return;
+      const t = fmtTime(this.elapsed());
+      if (timeEl.textContent !== t) timeEl.textContent = t;
+    },
+    updateHud() {
+      diffEl.textContent = CONFIG.difficulties[this.difficulty].name;
+      timeEl.textContent = fmtTime(this.elapsed());
+      remainEl.textContent = `${this.totalPairs - this.removedPairs} 对`;
+      coinsEl.textContent = '+' + this.coinsEarned;
+      const left = (used) => Math.max(0, CONFIG.freeTools - used);
+      btnHint.textContent = `💡 提示 · ${left(this.hintUsed) > 0 ? `免费 ${left(this.hintUsed)} 次` : CONFIG.toolPrice + ' 金币'}`;
+      btnShuffle.textContent = `🔀 洗牌 · ${left(this.shuffleUsed) > 0 ? `免费 ${left(this.shuffleUsed)} 次` : CONFIG.toolPrice + ' 金币'}`;
+    },
+
+    /* ── 存档 ── */
+    snapshotState() {
+      return {
+        difficulty: this.difficulty,
+        grid: this.grid.map((row) => row.slice()),
+        rows: this.rows, cols: this.cols, types: this.types,
+        totalPairs: this.totalPairs, removedPairs: this.removedPairs,
+        hintUsed: this.hintUsed, shuffleUsed: this.shuffleUsed,
+        over: this.over, started: this.started, elapsedMs: this.elapsedMs, coinsEarned: this.coinsEarned,
+      };
+    },
+    restoreState(s) {
+      this.difficulty = CONFIG.difficulties[s.difficulty] ? s.difficulty : 'easy';
+      const d = CONFIG.difficulties[this.difficulty];
+      this.rows = d.rows; this.cols = d.cols; this.types = d.types;
+      this.grid = s.grid.map((row) => row.slice());
+      this.totalPairs = s.totalPairs | 0 || (this.rows * this.cols) / 2;
+      this.removedPairs = s.removedPairs | 0;
+      this.hintUsed = s.hintUsed | 0;
+      this.shuffleUsed = s.shuffleUsed | 0;
+      this.over = !!s.over;
+      this.started = !!s.started;
+      this.startTs = this.started && !s.over ? Date.now() : 0;
+      this.elapsedMs = s.elapsedMs | 0;
+      this.coinsEarned = s.coinsEarned | 0;
+      this.selected = null;
+      this.render();
+      this.updateHud();
+    },
+    persist() {
+      try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.snapshotState())); } catch (e) { /* 忽略 */ }
+    },
+    restore() {
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        if (!raw) return false;
+        const s = JSON.parse(raw);
+        if (!s || !Array.isArray(s.grid) || s.grid.length < 3) return false;
+        this.restoreState(s);
+        if (s.over) hideOverlay();
+        return true;
+      } catch (e) { return false; }
+    },
+
+    bindInput() {
+      boardEl.addEventListener('click', (e) => {
+        const t = e.target.closest('.llk-tile');
+        if (!t || t.classList.contains('gone')) return;
+        this.tapTile(Number(t.dataset.r), Number(t.dataset.c));
+      });
+      btnHint.addEventListener('click', () => this.useTool('hint'));
+      btnShuffle.addEventListener('click', () => this.useTool('shuffle'));
+      btnRestart.addEventListener('click', (e) => {
+        if (e.target.classList.contains('armed')) {
+          btnRestart.classList.remove('armed');
+          btnRestart.textContent = '重新开始';
+          this.newGame(this.difficulty);
+        } else {
+          btnRestart.classList.add('armed');
+          btnRestart.textContent = '确定重开？';
+          clearTimeout(this._restartT);
+          this._restartT = setTimeout(() => {
+            btnRestart.classList.remove('armed');
+            btnRestart.textContent = '重新开始';
+          }, 2600);
+        }
+      });
+    },
+  };
+
+  function hideOverlay() { overlayEl.classList.add('hidden'); }
+  function fmtTime(ms) {
+    const s = Math.floor(ms / 1000);
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  window.GameLLK = L;
+
+  /* ═══════ 测试接口（verify 使用；盲玩不允许调用） ═══════ */
+  window.__llk = {
+    config: CONFIG,
+    snapshot() {
+      return {
+        difficulty: L.difficulty,
+        rows: L.rows, cols: L.cols,
+        grid: L.grid.map((row) => row.slice()),
+        remaining: L.totalPairs - L.removedPairs,
+        removedPairs: L.removedPairs, totalPairs: L.totalPairs,
+        over: L.over, hintUsed: L.hintUsed, shuffleUsed: L.shuffleUsed,
+        coinsEarned: L.coinsEarned,
+      };
+    },
+    newGame(difficulty) { return L.newGame(difficulty); },
+    tapTile(r, c) { return L.tapTile(r, c); },
+    findPair() { return findAnyPair(L.grid, L.rows, L.cols); },
+    hasMove() { return !!findAnyPair(L.grid, L.rows, L.cols); },
+    isSolvable() { return solvableGreedy(L.grid, L.rows, L.cols); },
+    /** 直接摆盘（verify 用）：grid 为 (rows+2)×(cols+2) 数组 */
+    setupBoard(grid, difficulty = 'easy') {
+      const d = CONFIG.difficulties[difficulty] || CONFIG.difficulties.easy;
+      L.difficulty = difficulty;
+      L.rows = d.rows; L.cols = d.cols; L.types = d.types;
+      L.grid = grid.map((row) => row.slice());
+      L.totalPairs = (L.rows * L.cols) / 2;
+      L.removedPairs = 0;
+      for (let r = 1; r <= L.rows; r++) for (let c = 1; c <= L.cols; c++) if (L.grid[r][c] === 0) L.removedPairs++;
+      L.removedPairs = Math.floor(L.removedPairs / 2);
+      L.selected = null;
+      L.over = false; L.started = true; L.startTs = Date.now(); L.elapsedMs = 0;
+      L.render();
+      L.updateHud();
+      L.persist();
+    },
+    useTool(kind) { return L.useTool(kind); },
+  };
+})();

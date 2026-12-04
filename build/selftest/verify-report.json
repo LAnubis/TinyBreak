@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T16:05:12.561Z",
+  "generatedAt": "2026-12-04T16:24:42.955Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,12 +43,12 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅/成就五标签（9+5+6+6+6）/模式选择/进入 2048",
+      "name": "大厅/成就六标签（9+5+6+6+6+6）/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
-          "gameRows": 4,
+          "gameRows": 5,
           "skinCards": 6,
           "tabs": 4,
           "panelVisible": true
@@ -58,7 +58,8 @@
           "global": 5,
           "huarong": 6,
           "sudoku": 6,
-          "gomoku": 6
+          "gomoku": 6,
+          "llk": 6
         },
         "settingsSkinEntry": {
           "ok": true,
@@ -230,7 +231,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004600000023841858,
+          "avgMsPerMove": 0.005600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -705,9 +706,60 @@
       }
     },
     {
+      "id": "llk",
+      "contract": "llk",
+      "name": "连连看：可解生成/寻路消除/提示洗牌计费/通关/存档",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "cards": 4
+        },
+        "generate": {
+          "ok": true,
+          "tiles": 36,
+          "remaining": 18,
+          "solvable": true,
+          "hasMove": true
+        },
+        "remove": {
+          "ok": true,
+          "remaining": 17
+        },
+        "hint": {
+          "ok": true,
+          "used": 1,
+          "marked": 2
+        },
+        "shuffle": {
+          "ok": true,
+          "used": 1,
+          "solvable": true,
+          "hasMove": true
+        },
+        "paidTool": {
+          "ok": true,
+          "charged": 20
+        },
+        "win": {
+          "ok": true,
+          "overlay": true
+        },
+        "persist": {
+          "ok": true,
+          "difficulty": "medium"
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/20-llk-win.png"
+        ]
+      }
+    },
+    {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（8 条路径）",
+      "name": "全部返回键导航回归（10 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -741,6 +793,14 @@
           },
           {
             "nav": "五子棋游戏 → 菜单",
+            "ok": true
+          },
+          {
+            "nav": "连连看菜单 → 主页",
+            "ok": true
+          },
+          {
+            "nav": "连连看游戏 → 菜单",
             "ok": true
           }
         ]
@@ -793,8 +853,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6570,
-          "after": 6570
+          "before": 6810,
+          "after": 6810
         }
       },
       "evidence": {
@@ -806,8 +866,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 12,
+    "passed": 13,
     "failed": 0,
-    "total": 12
+    "total": 13
   }
 }

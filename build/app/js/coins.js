@@ -78,6 +78,12 @@
     { id: 'gm-streak3', name: '势如破竹', desc: '达成三连胜', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.bestWinStreak ?? 0) >= 3 },
     { id: 'gm-pvp', name: '以棋会友', desc: '完成一局双人对战', coins: 80, game: 'gomoku', done: (s) => (s.gomoku?.pvpGames ?? 0) > 0 },
     { id: 'gm-fast', name: '速战速决', desc: '30 手内战胜 AI', coins: 120, game: 'gomoku', done: (s) => (s.gomoku?.fastWins ?? 0) > 0 },
+    { id: 'lk-easy', name: '初窥门径', desc: '完成一盘简单连连看', coins: 30, game: 'llk', done: (s) => (s.llk?.clearedEasy ?? 0) > 0 },
+    { id: 'lk-medium', name: '渐入佳境', desc: '完成一盘中等连连看', coins: 60, game: 'llk', done: (s) => (s.llk?.clearedMedium ?? 0) > 0 },
+    { id: 'lk-hard', name: '眼疾手快', desc: '完成一盘困难连连看', coins: 120, game: 'llk', done: (s) => (s.llk?.clearedHard ?? 0) > 0 },
+    { id: 'lk-expert', name: '火眼金睛', desc: '完成一盘专家连连看', coins: 250, game: 'llk', done: (s) => (s.llk?.clearedExpert ?? 0) > 0 },
+    { id: 'lk-fast', name: '一目十行', desc: '2 分钟内完成一盘', coins: 100, game: 'llk', done: (s) => (s.llk?.fastClears ?? 0) > 0 },
+    { id: 'lk-10', name: '消除常客', desc: '累计完成 10 盘连连看', coins: 100, game: 'llk', done: (s) => (s.llk?.clears ?? 0) >= 10 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
