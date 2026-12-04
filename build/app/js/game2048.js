@@ -28,20 +28,20 @@
   const SEED_PARAM = params.has('seed') ? (Number(params.get('seed')) >>> 0) : null;
   if (params.get('fast') === '1') CONFIG.anim = { slide: 20, pop: 20, appear: 20 };
 
-  /* ═══════ 关卡表（M3：目标方块 + 限步；改难度只改这里） ═══════ */
+  /* ═══════ 关卡表（目标方块 + 限步 + 首通金币；越难金币越多；改难度只改这里） ═══════ */
   const LEVELS = [
-    { size: 3, target: 64, moves: 20 },
-    { size: 3, target: 128, moves: 30 },
-    { size: 3, target: 256, moves: 45 },
-    { size: 4, target: 128, moves: 30 },
-    { size: 4, target: 256, moves: 45 },
-    { size: 4, target: 512, moves: 65 },
-    { size: 4, target: 512, moves: 50 },
-    { size: 5, target: 512, moves: 60 },
-    { size: 5, target: 1024, moves: 90 },
-    { size: 4, target: 1024, moves: 110 },
-    { size: 5, target: 1024, moves: 75 },
-    { size: 4, target: 2048, moves: 160 },
+    { size: 4, target: 128, moves: 35, coins: 20 },
+    { size: 4, target: 256, moves: 50, coins: 30 },
+    { size: 4, target: 512, moves: 70, coins: 45 },
+    { size: 4, target: 512, moves: 55, coins: 60 },
+    { size: 5, target: 512, moves: 65, coins: 80 },
+    { size: 4, target: 1024, moves: 110, coins: 100 },
+    { size: 5, target: 1024, moves: 90, coins: 125 },
+    { size: 5, target: 1024, moves: 70, coins: 155 },
+    { size: 4, target: 1024, moves: 90, coins: 190 },
+    { size: 5, target: 2048, moves: 130, coins: 230 },
+    { size: 4, target: 2048, moves: 150, coins: 280 },
+    { size: 6, target: 2048, moves: 120, coins: 340 },
   ];
 
   function hashString(s) {
@@ -207,8 +207,8 @@
       this.levelIndex = options.levelIndex ?? this.levelIndex;
       this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
       this.dailyDate = options.dailyDate ?? this.dailyDate;
-      // 尺寸规则：关卡用关卡表尺寸；每日固定 4×4；经典/无尽取 UI 尺寸（4/5/6）
-      const size = options.size ?? (this.levelCfg ? this.levelCfg.size : (this.mode === 'daily' ? 4 : this.size));
+      // 尺寸规则（第 11 轮定稿）：经典/每日固定 4×4；关卡用关卡表尺寸；无 3×3
+      const size = this.levelCfg ? this.levelCfg.size : 4;
       const sizeChanged = size !== this.size;
       this.size = size;
       if (this.mode === 'daily') rngState = hashString('tinybreak-daily-' + this.dailyDate);  // 同日同盘（?seed 调试参数优先）
@@ -219,7 +219,7 @@
       this.score = 0;
       this.moveCount = 0;
       this.won = false;
-      this.keepPlaying = this.mode === 'endless';   // 无尽：2048 不停
+      this.keepPlaying = this.mode === 'classic';   // 经典即无尽：没有终点
       this.over = false;
       this.movesExhausted = false;
       this.undoSnapshot = null;
@@ -363,7 +363,7 @@
         this.updateScore();
         this.busy = false;
 
-        // 胜利/限步判定（按模式）
+        // 胜利/限步判定（按模式：关卡看目标；每日 2048 可继续；经典无终点）
         if (this.mode === 'level') {
           const cfg = this.levelCfg;
           if (!this.won) {
@@ -372,7 +372,7 @@
             }
             if (!this.won && this.moveCount >= cfg.moves) this.movesExhausted = true;
           }
-        } else if (this.mode !== 'endless' && !this.won && !this.keepPlaying) {
+        } else if (this.mode === 'daily' && !this.won && !this.keepPlaying) {
           for (const t of this.tiles.values()) {
             if (t.value >= CONFIG.winTile) { this.won = true; break; }
           }
@@ -496,9 +496,9 @@
       if (window.Coins) {
         if (this.mode === 'level' && this.won) {
           const stars = this.levelStars();
-          const r = window.Coins.claimLevelClear(this.levelIndex, stars);
+          const r = window.Coins.claimLevelClear(this.levelIndex, stars, this.levelCfg.coins);
           modeReward += r.total;
-          Object.assign(modeInfo, { level: this.levelIndex + 1, stars });
+          Object.assign(modeInfo, { level: this.levelIndex + 1, stars, levelCoins: this.levelCfg.coins });
         } else if (this.mode === 'daily') {
           const r = window.Coins.claimDailyChallenge(this.score, this.dailyDate);
           modeReward += r.coins;

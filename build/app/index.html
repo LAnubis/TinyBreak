@@ -118,25 +118,22 @@
     <div class="panel">
       <div class="sec-title"><span>选择玩法</span><span class="sec-more">四种模式</span></div>
       <div class="mode-grid">
-        <button class="mode-card" data-mode="classic">
+        <button class="mode-card primary wide" data-mode="classic">
           <div class="mc-ico">🔢</div>
-          <div class="mc-name">经典</div>
-          <div class="mc-desc">合出 2048 即获胜<br>尺寸 4×4 / 5×5 / 6×6</div>
+          <div>
+            <div class="mc-name">经典</div>
+            <div class="mc-desc">4×4 · 没有终点 · 追击最大方块</div>
+          </div>
         </button>
         <button class="mode-card" data-mode="level">
           <div class="mc-ico">🎯</div>
           <div class="mc-name">关卡</div>
-          <div class="mc-desc">12 关线性挑战<br>限步目标 · 三星评分</div>
+          <div class="mc-desc">12 关线性挑战<br>限步目标 · 首通金币</div>
         </button>
         <button class="mode-card" data-mode="daily">
           <div class="mc-ico">📅</div>
           <div class="mc-name">每日</div>
           <div class="mc-desc">4×4 · 全球同盘<br>首局按分数结算</div>
-        </button>
-        <button class="mode-card" data-mode="endless">
-          <div class="mc-ico">♾️</div>
-          <div class="mc-name">无尽</div>
-          <div class="mc-desc">不设终点<br>追击最大方块</div>
         </button>
       </div>
     </div>
@@ -154,7 +151,7 @@
 
     <div class="scores">
       <div class="score-box" id="box-score"><b>分数</b><strong id="score">0</strong></div>
-      <div class="score-box"><b>最佳</b><strong id="best">0</strong></div>
+      <div class="score-box" id="box-best"><b>最佳</b><strong id="best">0</strong></div>
       <div class="score-box"><b>本局金币</b><strong id="game-coins">+0</strong></div>
     </div>
 

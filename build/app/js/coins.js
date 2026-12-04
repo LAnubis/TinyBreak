@@ -42,8 +42,6 @@
     { score: 600, coins: 60 },
     { score: 0, coins: 20 },
   ];
-  /** 关卡首通奖励（按星数） */
-  const LEVEL_REWARDS = [0, 50, 80, 120];   // stars 0..3
 
   /** 成就表：达成即自动入账并提示。game: '2048' = 游戏专属；'global' = 全局（跨游戏） */
   const ACHIEVEMENTS = [
@@ -202,21 +200,17 @@
     return unlockedNow;
   }
 
-  /** 关卡首通：按星数一次性奖励（补差额只发一次）；通关推进线性进度 */
-  function claimLevelClear(levelIndex, stars) {
+  /** 关卡首通：固定奖励（越难越多，金额见 LEVELS[].coins）；只在首次通关发放，重打/补星不发 */
+  function claimLevelClear(levelIndex, stars, coins) {
     const prev = state.levels[levelIndex] | 0;
-    if (stars <= prev) {
-      if (levelIndex >= state.levelProgress) state.levelProgress = levelIndex + 1;
-      save();
-      return { total: 0, stars: prev };
-    }
-    const total = LEVEL_REWARDS[stars] - LEVEL_REWARDS[prev];  // 补星差额，只补一次
-    state.levels[levelIndex] = stars;
+    const firstClear = prev === 0;
+    if (stars > prev) state.levels[levelIndex] = stars;
     if (levelIndex >= state.levelProgress) state.levelProgress = levelIndex + 1;
     state.stats.levelsCleared = Object.keys(state.levels).length;
     save();
+    const total = firstClear ? (coins | 0) : 0;
     if (total > 0) earn(total, 'level:' + levelIndex);
-    return { total, stars };
+    return { total, stars: state.levels[levelIndex] };
   }
 
   /** 重打已通关的关卡：扣费门槛（奖励仍按星级差额，无刷） */
@@ -255,7 +249,6 @@
     REWARDS,
     ACHIEVEMENTS,
     DAILY_TIERS,
-    LEVEL_REWARDS,
     get state() { return state; },
     ladderCoins,
     earn,

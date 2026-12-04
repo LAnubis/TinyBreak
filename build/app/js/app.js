@@ -70,60 +70,55 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   }
 
-  /* ── 模式上下文行（尺寸/关卡线性进度/每日） ── */
+  /* ── 模式上下文行（第 11 轮：经典无选项；关卡只显进度；每日 4×4） ── */
   function renderModeContext() {
     const g = window.Game2048;
     const C = window.Coins;
     const ctx = $('#mode-context');
-    if (g.mode === 'classic' || g.mode === 'endless') {
-      ctx.innerHTML = `<div class="chip-row">${[4, 5, 6].map((n) => `<button class="chip${n === g.size ? ' on' : ''}" data-size="${n}">${n}×${n}</button>`).join('')}</div>`;
-      for (const b of ctx.querySelectorAll('[data-size]')) {
-        b.addEventListener('click', () => {
-          g.newGame({ mode: g.mode, size: Number(b.dataset.size) });
-          renderModeContext();
-        });
-      }
+    // 关卡模式不显示分数格（金币格保留）
+    const showScores = g.mode !== 'level';
+    $('#box-score').classList.toggle('hidden', !showScores);
+    $('#box-best').classList.toggle('hidden', !showScores);
+
+    if (g.mode === 'classic') {
+      ctx.innerHTML = `<div class="ctx-text">经典 · 4×4 · 没有终点 —— 追击最大方块与最高分</div>`;
     } else if (g.mode === 'level') {
       const L = window.__game2048.LEVELS;
       const cfg = g.levelCfg || L[g.levelIndex];
       const remain = Math.max(0, cfg.moves - g.moveCount);
       const progress = C.state.levelProgress;
       ctx.innerHTML = `
-        <div class="ctx-text">第 ${g.levelIndex + 1} 关 · 目标 <b>${cfg.target}</b> · 剩余 <b id="ctx-remain">${remain}</b> 步（${cfg.size}×${cfg.size}）· 线性推进 ${progress}/${L.length}</div>
-        <div class="level-strip">${L.map((l, i) => {
-          const st = C.state.levels[i] | 0;
-          const cls = st ? 'cleared' : (i === progress ? 'current' : '');
-          return `<button class="lv-cell ${cls}" data-lv="${i}">${st ? `L${i + 1}<span class="st">${'★'.repeat(st)}</span>` : (i === progress ? `L${i + 1}<span class="st">▶</span>` : `L${i + 1}<span class="st">🔒</span>`)}</button>`;
-        }).join('')}</div>
+        <div class="ctx-text">第 <b>${g.levelIndex + 1}</b> 关 / 共 <b>${L.length}</b> 关 · 目标 <b>${cfg.target}</b> · 限 <b>${cfg.moves}</b> 步（已用 <b id="ctx-used">${g.moveCount}</b>）· 首通 <b>+${cfg.coins}</b> 金币</div>
         <div class="lv-actions">
-          <button id="lv-reset">🗑 重置全部进度 · ${C.REWARDS.levelResetPrice}</button>
+          <button id="lv-replay">↻ 重打已通关 · ${C.REWARDS.levelReplayPrice}</button>
+          <button id="lv-reset">🗑 重置全部 · ${C.REWARDS.levelResetPrice}</button>
+        </div>
+        <div class="level-strip hidden" id="lv-picker">
+          ${L.map((l, i) => {
+            const st = C.state.levels[i] | 0;
+            return st ? `<button class="lv-cell cleared" data-lv="${i}">L${i + 1}<span class="st">${'★'.repeat(st)}</span></button>` : '';
+          }).join('')}
         </div>`;
-      // 已通关格 = 重打（花金币）；当前格 = 直接开打；未解锁 = 无动作
-      for (const b of ctx.querySelectorAll('.lv-cell')) {
+      // 重打选择器：展开已通关格（点格两段确认）
+      const picker = ctx.querySelector('#lv-picker');
+      ctx.querySelector('#lv-replay').addEventListener('click', () => picker.classList.toggle('hidden'));
+      for (const b of picker.querySelectorAll('.lv-cell')) {
         const i = Number(b.dataset.lv);
-        const st = C.state.levels[i] | 0;
-        if (st) {
-          b.addEventListener('click', () => {
-            if (b.dataset.armed === '1') {
-              delete b.dataset.armed;
-              if (C.payLevelReplay()) {
-                g.newGame({ mode: 'level', levelIndex: i });
-                renderModeContext();
-                showToast(`已付费重打第 ${i + 1} 关（-${C.REWARDS.levelReplayPrice} 金币）`);
-              } else showToast('金币不足');
-              renderHub();
-            } else {
-              b.dataset.armed = '1';
-              b.classList.add('current');
-              showToast(`重打第 ${i + 1} 关需 ${C.REWARDS.levelReplayPrice} 金币，再点一次确认`);
-              setTimeout(() => {
-                if (b.dataset.armed === '1') { delete b.dataset.armed; renderModeContext(); }
-              }, 3000);
-            }
-          });
-        } else if (i === progress) {
-          b.addEventListener('click', () => { g.newGame({ mode: 'level', levelIndex: i }); renderModeContext(); });
-        }
+        b.addEventListener('click', () => {
+          if (b.dataset.armed === '1') {
+            delete b.dataset.armed;
+            if (C.payLevelReplay()) {
+              g.newGame({ mode: 'level', levelIndex: i });
+              renderModeContext();
+              showToast(`已付费重打第 ${i + 1} 关（-${C.REWARDS.levelReplayPrice} 金币）`);
+            } else showToast('金币不足');
+            renderHub();
+          } else {
+            b.dataset.armed = '1';
+            showToast(`重打第 ${i + 1} 关需 ${C.REWARDS.levelReplayPrice} 金币，再点一次确认`);
+            setTimeout(() => { if (b.dataset.armed === '1') { delete b.dataset.armed; renderModeContext(); } }, 3000);
+          }
+        });
       }
       // 重置全部进度（两段确认）
       const resetBtn = ctx.querySelector('#lv-reset');
@@ -140,9 +135,7 @@
           resetBtn.dataset.armed = '1';
           resetBtn.classList.add('danger');
           resetBtn.textContent = `确认重置？-${C.REWARDS.levelResetPrice}`;
-          setTimeout(() => {
-            if (resetBtn.dataset.armed === '1') renderModeContext();
-          }, 3000);
+          setTimeout(() => { if (resetBtn.dataset.armed === '1') renderModeContext(); }, 3000);
         }
       });
     } else if (g.mode === 'daily') {
@@ -304,10 +297,8 @@
     },
     onScore() {
       $('#coin-pill-value').textContent = window.Coins.state.wallet.toLocaleString('en-US');
-      const remain = document.getElementById('ctx-remain');
-      if (remain && window.Game2048.levelCfg) {
-        remain.textContent = Math.max(0, window.Game2048.levelCfg.moves - window.Game2048.moveCount);
-      }
+      const used = document.getElementById('ctx-used');
+      if (used && window.Game2048.levelCfg) used.textContent = window.Game2048.moveCount;
     },
     onBackToHub() { showView('hub'); },
   });
