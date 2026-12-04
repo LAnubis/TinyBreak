@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>碎片小盒 TinyBreak · 图标候选</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #dfe3ea;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 22px 16px 14px; min-width: 1080px;
+  }
+  h1 { font-size: 21px; color: #1e293b; letter-spacing: 1px; }
+  .sub { font-size: 12px; color: #64748b; margin: 5px 0 20px; letter-spacing: 1px; }
+  .row { display: flex; gap: 26px; justify-content: center; }
+  .col {
+    width: 330px; background: #fff; border-radius: 20px; padding: 20px 18px 16px;
+    box-shadow: 0 10px 30px rgba(30, 41, 59, .10); text-align: center;
+  }
+  .name { font-size: 16px; font-weight: 800; color: #1e293b; letter-spacing: 1px; }
+  .idea { font-size: 11px; color: #94a3b8; margin: 5px 0 12px; line-height: 1.7; min-height: 36px; }
+  .icon { width: 260px; height: 260px; margin: 0 auto; }
+  .icon svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 14px 26px rgba(15, 23, 42, .28)); }
+  .sizes {
+    display: flex; align-items: flex-end; justify-content: center; gap: 18px;
+    margin-top: 16px; padding-top: 12px; border-top: 1px dashed #e2e8f0;
+  }
+  .sizes figure { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .sizes figcaption { font-size: 10px; color: #94a3b8; }
+  .sizes .s72 { width: 72px; height: 72px; }
+  .sizes .s48 { width: 48px; height: 48px; }
+  .sizes .s32 { width: 32px; height: 32px; }
+  .sizes svg { width: 100%; height: 100%; display: block; border-radius: 22%; }
+  .note { margin-top: 16px; font-size: 11px; color: #94a3b8; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <h1>碎片小盒 TinyBreak · 图标 3 版候选</h1>
+  <div class="sub">矢量绘制 · 512×512 母版 · 下方为 72/48/32px 小尺寸可读性测试</div>
+  <div class="row">
+
+    <!-- ═══ 候选 A · 百宝盒 ═══ -->
+    <div class="col">
+      <div class="name">A · 百宝盒</div>
+      <div class="idea">盒子里装满数字方块，2/4/8 跃出盒口——直白表达"一盒小游戏"，与 2048 玩法同源</div>
+      <div class="icon">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#0a1222"/>
+            </linearGradient>
+            <linearGradient id="aBox" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0d9488"/>
+            </linearGradient>
+            <linearGradient id="aLid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#2dd4bf"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#aBg)"/>
+          <circle cx="256" cy="286" r="168" fill="#2dd4bf" opacity=".10"/>
+          <!-- 跃出的数字方块 -->
+          <g transform="rotate(-11 196 172)">
+            <rect x="150" y="126" width="92" height="92" rx="20" fill="#4ade80"/>
+            <text x="196" y="192" font-size="56" font-weight="800" fill="#052e16" text-anchor="middle" font-family="Arial, sans-serif">2</text>
+          </g>
+          <g transform="rotate(9 322 160)">
+            <rect x="278" y="112" width="88" height="88" rx="19" fill="#fbbf24"/>
+            <text x="322" y="176" font-size="52" font-weight="800" fill="#422006" text-anchor="middle" font-family="Arial, sans-serif">4</text>
+          </g>
+          <g transform="rotate(-3 258 224)">
+            <rect x="226" y="192" width="66" height="66" rx="14" fill="#22d3ee"/>
+            <text x="259" y="239" font-size="40" font-weight="800" fill="#083344" text-anchor="middle" font-family="Arial, sans-serif">8</text>
+          </g>
+          <!-- 盒子 -->
+          <rect x="152" y="292" width="208" height="128" rx="24" fill="url(#aBox)"/>
+          <rect x="132" y="258" width="248" height="56" rx="20" fill="url(#aLid)"/>
+          <rect x="236" y="258" width="40" height="56" rx="6" fill="#0d9488"/>
+          <rect x="176" y="336" width="160" height="14" rx="7" fill="#0f766e" opacity=".55"/>
+          <!-- 星光 -->
+          <path d="M402 236 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7 z" fill="#e8fff9"/>
+          <path d="M112 232 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 z" fill="#e8fff9" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="sizes"><figure><figcaption>72 / 48 / 32px 小尺寸测试见选定后的导出稿</figcaption></figure></div>
+    </div>
+
+    <!-- ═══ 候选 B · 时间沙漏 ═══ -->
+    <div class="col">
+      <div class="name">B · 时间沙漏</div>
+      <div class="idea">沙漏里漏的是彩色方块——"碎片时间"的字面意象，气质文艺，辨识度高</div>
+      <div class="icon">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2a1450"/><stop offset="1" stop-color="#120a28"/>
+            </linearGradient>
+            <linearGradient id="bGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bBg)"/>
+          <circle cx="256" cy="256" r="170" fill="#fbbf24" opacity=".10"/>
+          <!-- 上下金框 -->
+          <rect x="148" y="112" width="216" height="30" rx="15" fill="url(#bGlass)"/>
+          <rect x="148" y="370" width="216" height="30" rx="15" fill="url(#bGlass)"/>
+          <!-- 玻璃体 -->
+          <path d="M186 142 L326 142 L256 250 Z" fill="#fbbf24" opacity=".16"/>
+          <path d="M256 262 L186 370 L326 370 Z" fill="#fbbf24" opacity=".16"/>
+          <path d="M186 142 L326 142 L256 250 Z" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M256 262 L186 370 L326 370 Z" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linejoin="round"/>
+          <!-- 上层方块（待漏） -->
+          <rect x="204" y="158" width="40" height="40" rx="9" fill="#2dd4bf" transform="rotate(-8 224 178)"/>
+          <rect x="258" y="152" width="38" height="38" rx="8" fill="#4ade80" transform="rotate(7 277 171)"/>
+          <rect x="232" y="196" width="34" height="34" rx="7" fill="#22d3ee"/>
+          <!-- 漏下的方块 -->
+          <rect x="246" y="240" width="22" height="22" rx="5" fill="#f472b6" transform="rotate(12 257 251)"/>
+          <!-- 底部堆积 -->
+          <rect x="206" y="316" width="44" height="44" rx="10" fill="#f472b6" transform="rotate(-6 228 338)"/>
+          <rect x="256" y="310" width="42" height="42" rx="9" fill="#2dd4bf" transform="rotate(5 277 331)"/>
+          <rect x="234" y="286" width="36" height="36" rx="8" fill="#4ade80"/>
+          <!-- 星光 -->
+          <path d="M400 200 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6 z" fill="#fef3c7"/>
+          <path d="M112 300 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 z" fill="#fef3c7" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="sizes"><figure><figcaption>72 / 48 / 32px 见导出稿</figcaption></figure></div>
+    </div>
+
+    <!-- ═══ 候选 C · 碎裂方块 ═══ -->
+    <div class="col">
+      <div class="name">C · 碎裂方块</div>
+      <div class="idea">一块大数字砖裂成四片彩色碎片，一片将拼未拼——现代动感，"碎片"最直白的图形化</div>
+      <div class="icon">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#cBg)"/>
+          <circle cx="256" cy="256" r="180" fill="#ffffff" opacity=".08"/>
+          <!-- 四片碎片（一块砖的残片） -->
+          <rect x="128" y="128" width="118" height="118" rx="26" fill="#f1f5f9"/>
+          <rect x="266" y="128" width="118" height="118" rx="26" fill="#4ade80" transform="rotate(7 325 187) translate(8 -10)"/>
+          <rect x="128" y="266" width="118" height="118" rx="26" fill="#fbbf24"/>
+          <rect x="266" y="266" width="118" height="118" rx="26" fill="#0f2b3d"/>
+          <!-- 碎片上的小方块点缀 -->
+          <rect x="164" y="164" width="46" height="46" rx="10" fill="#0e7490" opacity=".18"/>
+          <rect x="302" y="302" width="46" height="46" rx="10" fill="#22d3ee" opacity=".35"/>
+          <!-- 星光 -->
+          <path d="M402 218 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6 z" fill="#e0f7ff"/>
+        </svg>
+      </div>
+      <div class="sizes"><figure><figcaption>72 / 48 / 32px 见导出稿</figcaption></figure></div>
+    </div>
+  </div>
+  <div class="note">选定后：按 Android 规范导出 mipmap 各密度 PNG（48/72/96/144/192）+ 商店 512×512 主图 · 默认主题为「暗色质感」，三版均按其调性绘制</div>
+</body>
+</html>
