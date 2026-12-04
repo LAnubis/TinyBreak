@@ -58,6 +58,13 @@
     { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 2 },
     { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 150, game: 'global', done: (s) => s.dailyClaims >= 7 },
     { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 5000 金币', coins: 200, game: 'global', done: (s) => s.totalEarned >= 5000 },
+    /* ── 数字华容道（huarong）── 首通金币即成就奖励（30/80/200） */
+    { id: 'hr-33', name: '初窥门径', desc: '数字华容道通关 3×3', coins: 30, game: 'huarong', done: (s) => (s.huarong?.cleared3 ?? 0) > 0 },
+    { id: 'hr-44', name: '经典通关', desc: '数字华容道通关 4×4', coins: 80, game: 'huarong', done: (s) => (s.huarong?.cleared4 ?? 0) > 0 },
+    { id: 'hr-55', name: '高手过招', desc: '数字华容道通关 5×5', coins: 200, game: 'huarong', done: (s) => (s.huarong?.cleared5 ?? 0) > 0 },
+    { id: 'hr-fast4', name: '百步穿杨', desc: '4×4 在 100 步内通关', coins: 100, game: 'huarong', done: (s) => (s.huarong?.best4Steps ?? 999) <= 100 },
+    { id: 'hr-noundo', name: '一气呵成', desc: '4×4 无撤销通关', coins: 150, game: 'huarong', done: (s) => (s.huarong?.noUndoClears ?? 0) > 0 },
+    { id: 'hr-10', name: '十全十美', desc: '数字华容道累计通关 10 盘', coins: 100, game: 'huarong', done: (s) => (s.huarong?.clears ?? 0) >= 10 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
@@ -199,6 +206,16 @@
     return unlockedNow;
   }
 
+  /** 各游戏统计容器（成就判定数据源）：gameStats('huarong') 直接改，改完 commitStats() */
+  function gameStats(gameId) {
+    if (!state.stats[gameId] || typeof state.stats[gameId] !== 'object') state.stats[gameId] = {};
+    return state.stats[gameId];
+  }
+  function commitStats() {
+    save();
+    return checkAchievements();
+  }
+
   /** 关卡首通：固定奖励（越难越多，金额见 LEVELS[].coins）；只在首次通关发放，重打/补星不发 */
   function claimLevelClear(levelIndex, stars, coins) {
     const prev = state.levels[levelIndex] | 0;
@@ -246,6 +263,8 @@
     claimGameFinish,
     recordGameEnd,
     checkAchievements,
+    gameStats,
+    commitStats,
     claimLevelClear,
     payLevelReplay,
     resetLevels,

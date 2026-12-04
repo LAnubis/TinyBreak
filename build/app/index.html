@@ -51,13 +51,13 @@
         </div>
         <div class="game-cta">▶</div>
       </div>
-      <div class="game-row">
+      <div class="game-row active" id="row-huarong" role="button" tabindex="0">
         <div class="game-icon emoji">🔢</div>
         <div class="game-meta">
           <div class="game-name">数字华容道</div>
-          <div class="game-desc">益智 · 规划中</div>
+          <div class="game-desc">滑块归位 · 步数/用时双纪录</div>
         </div>
-        <div class="badge">敬请期待</div>
+        <div class="game-cta">▶</div>
       </div>
       <div class="game-row">
         <div class="game-icon emoji">🍉</div>
@@ -75,10 +75,7 @@
     <!-- 面板：成就（按游戏分标签） -->
     <section class="panel hidden" id="panel-achievements">
       <div class="sec-title"><span>成就殿堂</span><span class="sec-more" id="ach-total"></span></div>
-      <div class="chip-row" id="ach-tabs">
-        <button class="chip on" data-game="2048">2048</button>
-        <button class="chip" data-game="global">全局</button>
-      </div>
+      <div class="chip-row" id="ach-tabs"></div>
       <div id="ach-list"></div>
     </section>
 
@@ -181,11 +178,78 @@
     </div>
   </div>
 
+  <!-- ═══════ 数字华容道 · 尺寸选择 ═══════ -->
+  <div id="view-huarong" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="hr-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">数字华容道</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="hr-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>选择棋盘</span><span class="sec-more">三档难度</span></div>
+      <div class="mode-grid" id="hr-size-grid">
+        <button class="mode-card primary wide" data-size="3">
+          <div class="mc-ico">🌱</div>
+          <div>
+            <div class="mc-name">3×3 入门</div>
+            <div class="mc-desc" id="hr-rec-3">8 块 · 儿童与新手友好</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-size="4">
+          <div class="mc-ico">🎯</div>
+          <div>
+            <div class="mc-name">4×4 经典</div>
+            <div class="mc-desc" id="hr-rec-4">15 块 · 140 年经典推盘</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-size="5">
+          <div class="mc-ico">🔥</div>
+          <div>
+            <div class="mc-name">5×5 高手</div>
+            <div class="mc-desc" id="hr-rec-5">24 块 · 空间推理硬仗</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 数字华容道 · 游戏 ═══════ -->
+  <div id="view-huaronggame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="hr-back" aria-label="返回">‹</button>
+      <div class="game-title">数字华容道</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="hr-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>步数</b><strong id="hr-steps">0</strong></div>
+      <div class="score-box"><b>用时</b><strong id="hr-time">00:00</strong></div>
+      <div class="score-box"><b>最佳</b><strong id="hr-best">—</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="hr-coins">+0</strong></div>
+    </div>
+    <div class="board-wrap">
+      <div id="hr-board"></div>
+      <div id="hr-overlay" class="hidden">
+        <div class="big" id="hr-overlay-title"></div>
+        <div class="sub" id="hr-overlay-sub"></div>
+        <div class="row" id="hr-overlay-actions"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="hr-undo">↩ 撤销 · 50</button>
+      <button id="hr-restart" class="primary">重新开始</button>
+    </div>
+    <div class="hint">
+      点击空格旁的方块滑入空格 · 目标：数字升序排列<br>
+      步数越少、用时越短越好 · 通关可得金币
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast"></div>
 </div>
 
 <script src="js/coins.js"></script>
 <script src="js/game2048.js"></script>
+<script src="js/huarong.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

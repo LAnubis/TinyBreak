@@ -20,24 +20,49 @@
     toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
   }
 
-  /* ── 视图切换：大厅 ⇄ 模式选择 ⇄ 游戏 ── */
+  /* ── 视图切换：view-<name> 通用切换 ── */
   function showView(name) {
-    viewHub.classList.toggle('hidden', name !== 'hub');
-    viewModes.classList.toggle('hidden', name !== 'modes');
-    viewGame.classList.toggle('hidden', name !== 'game');
-    if (name === 'game') {
-      window.Game2048.layout(true);   // 从隐藏到可见需要重算几何
-    } else {
-      renderHub();
+    for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
+      v.classList.toggle('hidden', v.id !== 'view-' + name);
     }
+    if (name === 'game') window.Game2048.layout(true);
+    if (name === 'huaronggame') window.Huarong.layout(true);
+    if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'modes') {
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
     }
+    if (name === 'huarong') renderHuarongMenu();
   }
 
-  /* ── 成就（按游戏分标签） ── */
+  /* ── 华容道尺寸菜单（含最佳纪录） ── */
+  function renderHuarongMenu() {
+    const g = window.Coins.gameStats('huarong');
+    $('#hr-menu-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
+    for (const n of [3, 4, 5]) {
+      const bs = g['best' + n + 'Steps'], bt = g['best' + n + 'Time'];
+      const el = $('#hr-rec-' + n);
+      const base = { 3: '8 块 · 儿童与新手友好', 4: '15 块 · 140 年经典推盘', 5: '24 块 · 空间推理硬仗' }[n];
+      el.innerHTML = (bs != null || bt != null)
+        ? `最佳：<b>${bs != null ? bs + ' 步' : '—'}</b> / <b>${bt != null ? fmtMs(bt) : '—'}</b>`
+        : base;
+    }
+  }
+  function fmtMs(ms) {
+    const s = Math.floor(ms / 1000);
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  /* ── 成就（按游戏分标签，标签由成就表动态生成） ── */
   let achGameTab = '2048';
+  function renderAchTabs() {
+    const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
+    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独' };
+    $('#ach-tabs').innerHTML = games
+      .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
+      .join('');
+  }
   function renderAchList() {
+    renderAchTabs();
     const A = window.Coins.ACHIEVEMENTS;
     const unlocked = window.Coins.state.unlocked;
     $('#ach-count').textContent = `${unlocked.length} / ${A.length} ›`;
@@ -101,6 +126,8 @@
     $('#wallet-delta').textContent = `累计获得 ${s.totalEarned.toLocaleString('en-US')}`;
     $('#coin-pill-value').textContent = s.wallet.toLocaleString('en-US');
     $('#modes-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#hr-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#hr-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
     renderAchList();
@@ -184,6 +211,15 @@
   $('#row-2048').addEventListener('click', () => showView('modes'));
   $('#btn-modes-back').addEventListener('click', () => showView('hub'));
   $('#btn-back').addEventListener('click', () => showView('modes'));
+  $('#row-huarong').addEventListener('click', () => showView('huarong'));
+  $('#hr-menu-back').addEventListener('click', () => showView('hub'));
+  $('#hr-back').addEventListener('click', () => showView('huarong'));
+  $('#hr-size-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    window.Huarong.newGame(Number(card.dataset.size));
+    showView('huaronggame');
+  });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
   $('#row-to-ach').addEventListener('click', () => switchTab('achievements'));
@@ -288,6 +324,20 @@
   });
   renderModeContext();
   renderHub();
+
+  /* ── 数字华容道 ── */
+  window.Huarong.init({
+    onGameEnd({ size, steps, coinsEarned, isRecord, noUndo }) {
+      renderHub();
+      showToast(`🎉 华容道 ${size}×${size} 通关：${steps} 步${isRecord ? ' · 🏆 新纪录' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
 
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();

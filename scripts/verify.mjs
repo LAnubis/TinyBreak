@@ -236,6 +236,9 @@ try {
     await click(cdp, '#ach-tabs [data-game="global"]');
     await sleep(150);
     const achGlobal = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="huarong"]');
+    await sleep(150);
+    const achHuarong = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -254,10 +257,10 @@ try {
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
     const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
-      && ach2048 === 9 && achGlobal === 5 && modesVisible && modeCards === 2
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就分标签/模式选择方块/真实点击进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就分标签（2048×9+全局×5+华容道×6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -643,7 +646,106 @@ try {
     record('modes', 'modes', '玩法模式扩展', 'FAIL', { error: String(e) });
   }
 
-  /* ── 7/8 outcome ── */
+  /* ── 7/9 huarong（数字华容道：菜单/移动/付费撤销/通关结算/打乱质量/存档） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-huarong');
+    await sleep(200);
+    const menuVisible = await evalExpr(cdp, "!document.getElementById('view-huarong').classList.contains('hidden')");
+    const sizeCards = await evalExpr(cdp, "document.querySelectorAll('#hr-size-grid .mode-card').length");
+    const shots = [await shot(cdp, '14-huarong-menu.png')];
+
+    // 进 4×4：15 块 + 1 空格，可解且非极简开局
+    await click(cdp, '#hr-size-grid [data-size="4"]');
+    await sleep(250);
+    const start = await evalExpr(cdp, 'window.__huarong.snapshot()');
+    const hrCells = await evalExpr(cdp, "document.querySelectorAll('#hr-board .hr-cell').length");
+    const hrTiles = await evalExpr(cdp, "document.querySelectorAll('#hr-board .hr-tile').length");
+    const boardOk = menuVisible && sizeCards === 3 && start.size === 4 && hrCells === 16 && hrTiles === 15
+      && start.solvable && !start.solved && start.manhattan >= 14 && start.steps === 0;
+
+    // 真实点击空格相邻方块 → 步数 +1
+    const moveInfo = await evalExpr(cdp, `(() => {
+      const s = window.__huarong.snapshot();
+      const n = s.size;
+      let br = -1, bc = -1;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (s.board[r][c] === 0) { br = r; bc = c; }
+      const cand = [[br-1,bc],[br+1,bc],[br,bc-1],[br,bc+1]].find(([r,c]) => r>=0 && c>=0 && r<n && c<n);
+      const v = s.board[cand[0]][cand[1]];
+      const el = [...document.querySelectorAll('#hr-board .hr-tile')].find(t => t.textContent.trim() === String(v));
+      const rc = el.getBoundingClientRect();
+      return { v, x: rc.x + rc.width/2, y: rc.y + rc.height/2 };
+    })()`);
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: moveInfo.x, y: moveInfo.y, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: moveInfo.x, y: moveInfo.y, button: 'left', clickCount: 1 });
+    await sleep(300);
+    const afterMove = await evalExpr(cdp, 'window.__huarong.snapshot()');
+    const moveOk = afterMove.steps === 1 && afterMove.manhattan !== start.manhattan;
+
+    // 付费撤销（真实点击）→ -50 → 步数回 0
+    const wU0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#hr-undo');
+    await sleep(300);
+    const wU1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const undoSnap = await evalExpr(cdp, 'window.__huarong.snapshot()');
+    const undoOk = (wU0 - wU1) === 50 && undoSnap.steps === 0 && undoSnap.undoUsed === true;
+
+    // 通关路径（近完成态场景 + 真实点击最后一步）：结算 = 保底 30 + 纪录 100 + 成就 80/100/150
+    await evalExpr(cdp, `window.__huarong.setupBoard([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,0,15]], { steps: 9, undoUsed: false })`);
+    const wW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const winMove = await evalExpr(cdp, `(() => {
+      const el = [...document.querySelectorAll('#hr-board .hr-tile')].find(t => t.textContent.trim() === '15');
+      const rc = el.getBoundingClientRect();
+      return { x: rc.x + rc.width/2, y: rc.y + rc.height/2 };
+    })()`);
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: winMove.x, y: winMove.y, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: winMove.x, y: winMove.y, button: 'left', clickCount: 1 });
+    await sleep(400);
+    const hrWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('hr-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const hrStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.huarong))');
+    const winOk = !hrWinOv.hidden && hrWinOv.text.includes('通关') && (wW1 - wW0) === 460
+      && hrStats.cleared4 === 1 && hrStats.noUndoClears === 1;
+    shots.push(await shot(cdp, '15-huarong-win.png'));
+
+    // 打乱质量：20 次 4×4 打乱全部可解、非完成态、错位度达标
+    const shuffleQ = await evalExpr(cdp, `(() => {
+      let ok = true;
+      for (let i = 0; i < 20; i++) {
+        const b = window.__huarong.scrambleBoard(4);
+        if (!window.__huarong.isSolvable(b) || window.__huarong.isSolved(b) || window.__huarong.manhattan(b) < 14) ok = false;
+      }
+      return ok;
+    })()`);
+
+    // 存档恢复：reload 后盘面一致
+    await evalExpr(cdp, 'window.__huarong.newGame(4)');
+    await sleep(150);
+    const hrPre = await evalExpr(cdp, 'JSON.stringify(window.__huarong.snapshot().board)');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__huarong && !!window.__gamebox', 15000);
+    await sleep(250);
+    const hrPost = await evalExpr(cdp, 'JSON.stringify(window.__huarong.snapshot().board)');
+    const hrPersistOk = hrPre === hrPost;
+
+    const ok = boardOk && moveOk && undoOk && winOk && shuffleQ && hrPersistOk;
+    record('huarong', 'huarong', '华容道：菜单/移动/付费撤销/通关结算/打乱可解性/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: { ok: menuVisible && sizeCards === 3, sizeCards },
+        board: { ok: boardOk, cells: hrCells, tiles: hrTiles, manhattan: start.manhattan, solvable: start.solvable },
+        move: { ok: moveOk, steps: afterMove.steps, clickedTile: moveInfo.v },
+        paidUndo: { ok: undoOk, price: wU0 - wU1, stepsAfter: undoSnap.steps },
+        win: { ok: winOk, overlay: hrWinOv.text.slice(0, 50), walletDelta: wW1 - wW0, stats: hrStats, note: '结算 = 保底 30 + 纪录 100 + 成就 80/100/150' },
+        shuffleQuality: { ok: shuffleQ, samples: 20 },
+        persist: { ok: hrPersistOk },
+      },
+      { screenshots: shots, testApis: ['真实点击方块/撤销/尺寸卡', 'setupBoard(近完成态场景构造)', 'scrambleBoard/isSolvable(纯逻辑批量校验)'] });
+  } catch (e) {
+    record('huarong', 'huarong', '数字华容道', 'FAIL', { error: String(e) });
+  }
+
+  /* ── 8/9 outcome ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("game")');
     await evalExpr(cdp, "window.__game2048.newGame({ mode: 'level', levelIndex: 0 })");   // 经典已无终点，胜利路径在闯关模式验证

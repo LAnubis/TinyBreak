@@ -109,6 +109,22 @@ html, body {
 }
 .panel { flex: 1; overflow-y: auto; padding: 0 19px 16px; min-height: 0; }
 
+/* ── 数字华容道 ── */
+#hr-board {
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  background: var(--board-bg); border: 1px solid var(--board-border); border-radius: 22px;
+}
+.hr-cell { position: absolute; background: var(--cell-bg); border-radius: 11px; }
+.hr-tile { position: absolute; display: flex; z-index: 2; will-change: transform; }
+.hr-tile.anim { transition: transform var(--slide-ms, 110ms) ease-in-out; }
+.hr-face {
+  width: 100%; height: 100%; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--t128); color: var(--tile-ink-b);
+}
+.hr-tile:active .hr-face { filter: brightness(1.1); }
+
 /* ── 模式选择方块卡片（M3/第 10 轮） ── */
 .mode-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 0 16px;
@@ -403,7 +419,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay {
+#overlay, #hr-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -411,18 +427,19 @@ html, body {
   animation: fade .25s ease;
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-#overlay .big { font-size: 28px; font-weight: 800; }
-#overlay.win .big { color: var(--accent-solid); }
+#overlay .big, #hr-overlay .big { font-size: 28px; font-weight: 800; }
+#overlay.win .big, #hr-overlay .big { color: var(--accent-solid); }
 #overlay.over .big { color: #f87171; }
-#overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
-#overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-#overlay .row button {
+#overlay .sub, #hr-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
+#overlay .sub b, #hr-overlay .sub b { color: var(--text); font-size: 15px; }
+#overlay .row, #hr-overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#overlay .row button, #hr-overlay .row button {
   font: inherit; border: 0; border-radius: var(--radius-btn); padding: 12px 16px;
   font-size: 14px; font-weight: 700; cursor: pointer;
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
 }
-#overlay .row button:disabled { opacity: .45; }
-#overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
+#overlay .row button:disabled, #hr-overlay .row button:disabled { opacity: .45; }
+#overlay .row button.primary, #hr-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
 
 .actions { display: flex; gap: 12px; margin: 20px 0 12px; flex: none; }
 .actions .btn, .actions button {
