@@ -18,7 +18,7 @@
     spawnTwoProb: 0.9,
     winTile: 2048,
     coinThreshold: 128,             // 金币里程碑触发下限
-    anim: { slide: 130, pop: 130, appear: 130 },
+    anim: { slide: 110, pop: 110, appear: 110 },
     inputThresholdPx: 24,
     storageKey: 'g2048:v1',
     bestKey: 'g2048:best',
@@ -666,25 +666,28 @@
         }
       });
 
-      let sx = 0, sy = 0, tracking = false;
+      // 触摸滑动：划过阈值立即触发（跟手），而非等抬手——真机低延迟的关键
+      let sx = 0, sy = 0, tracking = false, fired = false;
       boardEl.addEventListener('touchstart', (e) => {
         const t = e.touches[0];
         if (!t) return;
         sx = t.clientX; sy = t.clientY;
-        tracking = true;
+        tracking = true; fired = false;
       }, { passive: true });
-      boardEl.addEventListener('touchmove', (e) => { if (tracking) e.preventDefault(); }, { passive: false });
-      boardEl.addEventListener('touchend', (e) => {
+      boardEl.addEventListener('touchmove', (e) => {
         if (!tracking) return;
-        tracking = false;
-        const t = e.changedTouches[0];
+        e.preventDefault();
+        if (fired) return;
+        const t = e.touches[0];
         if (!t) return;
         const dx = t.clientX - sx, dy = t.clientY - sy;
         const adx = Math.abs(dx), ady = Math.abs(dy);
         if (Math.max(adx, ady) < CONFIG.inputThresholdPx) return;
+        fired = true;
         if (adx > ady) this.inputMove(dx > 0 ? 'right' : 'left');
         else this.inputMove(dy > 0 ? 'down' : 'up');
-      }, { passive: true });
+      }, { passive: false });
+      boardEl.addEventListener('touchend', () => { tracking = false; }, { passive: true });
 
       btnUndo.addEventListener('click', () => this.undo(this.mode !== 'classic'));
       btnRestart.addEventListener('click', () => this.restartArm());

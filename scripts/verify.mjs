@@ -853,6 +853,38 @@ try {
     record('sudoku', 'sudoku', '数独', 'FAIL', { error: String(e) });
   }
 
+  /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    const steps = [];
+    const enterAndBack = async (entrySel, backSel, expectView, innerSel) => {
+      await click(cdp, entrySel);
+      await sleep(180);
+      if (innerSel) { await click(cdp, innerSel); await sleep(220); }
+      await click(cdp, backSel);
+      await sleep(180);
+      return evalExpr(cdp, `!document.getElementById('${expectView}').classList.contains('hidden')`);
+    };
+    steps.push({ nav: '2048 选玩法 → 主页', ok: await enterAndBack('#row-2048', '#btn-modes-back', 'view-hub') });
+    await click(cdp, '#row-2048'); await sleep(150);
+    await click(cdp, '#view-modes [data-mode="classic"]'); await sleep(220);
+    await click(cdp, '#btn-back'); await sleep(180);
+    steps.push({ nav: '2048 游戏 → 选玩法', ok: await evalExpr(cdp, "!document.getElementById('view-modes').classList.contains('hidden')") });
+    await click(cdp, '#btn-modes-back'); await sleep(150);
+    steps.push({ nav: '华容道菜单 → 主页', ok: await enterAndBack('#row-huarong', '#hr-menu-back', 'view-hub') });
+    steps.push({ nav: '华容道游戏 → 菜单', ok: await enterAndBack('#row-huarong', '#hr-back', 'view-huarong', '#hr-size-grid [data-size="3"]') });
+    await click(cdp, '#hr-menu-back'); await sleep(150);
+    steps.push({ nav: '数独菜单 → 主页', ok: await enterAndBack('#row-sudoku', '#sd-menu-back', 'view-hub') });
+    steps.push({ nav: '数独游戏 → 菜单', ok: await enterAndBack('#row-sudoku', '#sd-back', 'view-sudoku', '#sd-diff-grid [data-diff="easy"]') });
+    await click(cdp, '#sd-menu-back'); await sleep(150);
+    const ok = steps.every((s) => s.ok);
+    record('navigation', 'navigation', '全部返回键导航回归（6 条路径）', ok ? 'PASS' : 'FAIL',
+      { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
+  } catch (e) {
+    record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });
+  }
+
   /* ── 10/10 outcome ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("game")');

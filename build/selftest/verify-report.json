@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T09:31:36.358Z",
+  "generatedAt": "2026-12-04T14:07:33.081Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -605,6 +605,43 @@
       }
     },
     {
+      "id": "navigation",
+      "contract": "navigation",
+      "name": "全部返回键导航回归（6 条路径）",
+      "status": "PASS",
+      "details": {
+        "steps": [
+          {
+            "nav": "2048 选玩法 → 主页",
+            "ok": true
+          },
+          {
+            "nav": "2048 游戏 → 选玩法",
+            "ok": true
+          },
+          {
+            "nav": "华容道菜单 → 主页",
+            "ok": true
+          },
+          {
+            "nav": "华容道游戏 → 菜单",
+            "ok": true
+          },
+          {
+            "nav": "数独菜单 → 主页",
+            "ok": true
+          },
+          {
+            "nav": "数独游戏 → 菜单",
+            "ok": true
+          }
+        ]
+      },
+      "evidence": {
+        "note": "真机刘海屏安全区曾挡住 2048 选玩法页返回键"
+      }
+    },
+    {
       "id": "outcome",
       "contract": "outcome",
       "name": "胜利弹层可继续 / 满盘判负弹层",
@@ -661,8 +698,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 10,
+    "passed": 11,
     "failed": 0,
-    "total": 10
+    "total": 11
   }
 }
