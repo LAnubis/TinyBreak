@@ -57,7 +57,6 @@
   const overlayTitleEl = document.getElementById('sd-overlay-title');
   const overlaySubEl = document.getElementById('sd-overlay-sub');
   const overlayActionsEl = document.getElementById('sd-overlay-actions');
-  const btnUndo = document.getElementById('sd-undo');
   const btnRestart = document.getElementById('sd-restart');
   const btnError = document.getElementById('sd-error-toggle');
 
@@ -252,14 +251,14 @@
         g.clears = (g.clears | 0) + 1;
         g['cleared' + d[0].toUpperCase() + d.slice(1)] = (g['cleared' + d[0].toUpperCase() + d.slice(1)] | 0) + 1;
         if (isRecord) g['best' + d + 'Time'] = this.elapsedMs;
-        if (!this.undoUsed && (d === 'hard' || d === 'expert')) g.noUndoHard = (g.noUndoHard | 0) + 1;
+        if ((d === 'hard' || d === 'expert') && this.elapsedMs < 15 * 60 * 1000) g.fastHard = (g.fastHard | 0) + 1;
         this.newAchievements = window.Coins.commitStats();
       }
       overlayTitleEl.textContent = '🎉 数独完成！';
       overlaySubEl.innerHTML =
         `${DIFF_NAMES[d]} · <b>${fmtTime(this.elapsedMs)}</b> · 填数 <b>${this.entries}</b> · 本局金币 +${this.coinsEarned}` +
         (isRecord ? '<br>🏆 最快纪录！' : '') +
-        (this.undoUsed ? '' : '<br>✨ 无撤销完成');
+        ((d === 'hard' || d === 'expert') && this.elapsedMs < 15 * 60 * 1000 ? '<br>⚡ 15 分钟内速通！' : '');
       overlayActionsEl.innerHTML = '';
       const again = document.createElement('button');
       again.className = 'primary';
@@ -284,7 +283,6 @@
       errEl.textContent = this.errorCheck ? (errs ? `冲突 ${errs}` : '无冲突') : '检查关';
       errEl.classList.toggle('bad', this.errorCheck && errs > 0);
       coinsEl.textContent = '+' + this.coinsEarned;
-      btnUndo.disabled = !this.undoStack.length || this.over;
       this.updatePad();
     },
 
@@ -356,14 +354,6 @@
         else if (b.dataset.erase !== undefined) this.erase();
       });
       btnError.addEventListener('click', () => this.toggleErrorCheck());
-      btnUndo.addEventListener('click', async () => {
-        const price = window.Coins ? window.Coins.REWARDS.undoPrice : 50;
-        if (window.UIConfirm) {
-          const ok = await window.UIConfirm('确认撤销一步？', `将花费 ${price} 金币 · 余额 ${window.Coins.state.wallet}`);
-          if (!ok) return;
-        }
-        this.undo();
-      });
       btnRestart.addEventListener('click', () => this.restartArm());
     },
   };

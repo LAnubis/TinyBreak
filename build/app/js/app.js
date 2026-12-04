@@ -389,9 +389,9 @@
 
   /* ── 数独 ── */
   window.Sudoku.init({
-    onGameEnd({ difficulty, timeMs, coinsEarned, isRecord, noUndo }) {
+    onGameEnd({ difficulty, timeMs, coinsEarned, isRecord }) {
       renderHub();
-      showToast(`🎉 数独${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
+      showToast(`🎉 数独${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}｜本局 +${coinsEarned} 金币`);
     },
     onAchievements(list) {
       renderHub();

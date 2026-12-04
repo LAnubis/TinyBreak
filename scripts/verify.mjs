@@ -823,15 +823,10 @@ try {
     const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0
       && errOn.statusText === '冲突 2' && errOn.statusBad === true;   // 冲突按「一对」双向标红；状态文案「冲突 N」红色
 
-    // 付费撤销（真实点击 → 确认弹窗）→ -50 → 回到空
-    const wS0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '#sd-undo');
-    await sleep(150);
-    await click(cdp, '#confirm-yes');
-    await sleep(200);
-    const wS1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const undoSnap = await evalExpr(cdp, 'window.__sudoku.snapshot()');
-    const undoOk = (wS0 - wS1) === 50 && undoSnap.grid[1] === 0 && undoSnap.undoUsed === true;
+    // 数独无撤销按钮（第 24 轮）+ 棋盘贴近左右边框（>360px）
+    const noUndoBtn = await evalExpr(cdp, "document.getElementById('sd-undo') === null");
+    const boardW = await evalExpr(cdp, "document.getElementById('sd-board').getBoundingClientRect().width");
+    const layoutOk = noUndoBtn && boardW > 360;
 
     // 通关路径（80 空 1 格场景 + 真实点击最后一格）：结算 = 纪录 100 + 成就 30
     const solvedStr = '53467891267219534819834256785976142342685379171392485696153728428741963534528617' + '0';
@@ -858,15 +853,15 @@ try {
     const sdPersistOk = sdPre === sdPost;
 
     const ok = sdMenu && diffCards === 4 && bankOk && sdCells === 81
-      && sdAfterFill.grid[emptyIdx] === 5 && padCountsOk && errOk && undoOk && winOk && sdPersistOk;
-    record('sudoku', 'sudoku', '数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档', ok ? 'PASS' : 'FAIL',
+      && sdAfterFill.grid[emptyIdx] === 5 && padCountsOk && errOk && layoutOk && winOk && sdPersistOk;
+    record('sudoku', 'sudoku', '数独：题库唯一解/填数/余量键盘/错误检查/布局/通关结算/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ok: sdMenu && diffCards === 4, diffCards },
         bank: { ok: bankOk, ...bankInfo },
         fill: { ok: sdCells === 81 && sdAfterFill.grid[emptyIdx] === 5, cells: sdCells, entries: sdAfterFill.entries },
         padCounts: { ok: padCountsOk, format: '3（2）= 该数字还剩 2 个待填；归零置灰' },
         errorCheck: { ok: errOk, on: errOn, off: errOff },
-        paidUndo: { ok: undoOk, price: wS0 - wS1, grid1: undoSnap.grid[1] },
+        layout: { ok: layoutOk, noUndoBtn, boardWidth: boardW, note: '无撤销按钮 + 棋盘贴近边框' },
         win: { ok: winOk, overlay: sdWinOv.text.slice(0, 50), walletDelta: wW1 - wW0, stats: sdStats, note: '结算 = 纪录 100 + 成就 30' },
         persist: { ok: sdPersistOk },
       },

@@ -70,7 +70,7 @@
     { id: 'sd-medium', name: '渐入佳境', desc: '完成一盘中等数独', coins: 60, game: 'sudoku', done: (s) => (s.sudoku?.clearedMedium ?? 0) > 0 },
     { id: 'sd-hard', name: '逻辑硬仗', desc: '完成一盘困难数独', coins: 120, game: 'sudoku', done: (s) => (s.sudoku?.clearedHard ?? 0) > 0 },
     { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 250, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
-    { id: 'sd-noundo', name: '一镜到底', desc: '困难及以上无撤销完成一盘', coins: 150, game: 'sudoku', done: (s) => (s.sudoku?.noUndoHard ?? 0) > 0 },
+    { id: 'sd-fast', name: '争分夺秒', desc: '困难及以上 15 分钟内完成', coins: 150, game: 'sudoku', done: (s) => (s.sudoku?.fastHard ?? 0) > 0 },
     { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 100, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
   ];
 

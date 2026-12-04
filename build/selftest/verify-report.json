@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T14:50:17.460Z",
+  "generatedAt": "2026-12-04T14:54:43.346Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -222,7 +222,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005799999952316284,
+          "avgMsPerMove": 0.004800000011920929,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -543,7 +543,7 @@
     {
       "id": "sudoku",
       "contract": "sudoku",
-      "name": "数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档",
+      "name": "数独：题库唯一解/填数/余量键盘/错误检查/布局/通关结算/存档",
       "status": "PASS",
       "details": {
         "menu": {
@@ -580,10 +580,11 @@
           },
           "off": 0
         },
-        "paidUndo": {
+        "layout": {
           "ok": true,
-          "price": 50,
-          "grid1": 0
+          "noUndoBtn": true,
+          "boardWidth": 416,
+          "note": "无撤销按钮 + 棋盘贴近边框"
         },
         "win": {
           "ok": true,
@@ -693,8 +694,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6490,
-          "after": 6490
+          "before": 6540,
+          "after": 6540
         }
       },
       "evidence": {
