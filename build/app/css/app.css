@@ -186,8 +186,8 @@ html, body {
 #view-sudokugame .score-box strong { font-size: 15px; }
 #sd-errors { font-size: 13px; }
 #sd-errors.bad { color: #f87171; }
-/* 数独棋盘贴近左右边框（只留 6px 空隙） */
-#view-sudokugame .board-wrap { width: calc(100% + 26px); max-width: none; margin: 0 -13px; }
+/* 数独棋盘：两侧各留 12px 空隙（此前无侧边距导致棋盘溢出屏幕贴边） */
+#view-sudokugame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
 /* 数独底部两键：小尺寸居中 */
 #view-sudokugame .actions { justify-content: center; gap: 12px; }
 #view-sudokugame .actions button { flex: 0 1 auto; padding: 12px 26px; font-size: 14px; }

@@ -860,10 +860,10 @@ try {
     const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0
       && errOn.statusText === '冲突 2' && errOn.statusBad === true;   // 冲突按「一对」双向标红；状态文案「冲突 N」红色
 
-    // 数独无撤销按钮（第 24 轮）+ 棋盘贴近左右边框（>360px）
+    // 数独无撤销按钮（第 24 轮）+ 棋盘两侧留白（12px，防溢出/防贴边）
     const noUndoBtn = await evalExpr(cdp, "document.getElementById('sd-undo') === null");
-    const boardW = await evalExpr(cdp, "document.getElementById('sd-board').getBoundingClientRect().width");
-    const layoutOk = noUndoBtn && boardW > 360;
+    const boardBox = await evalExpr(cdp, `(() => { const r = document.getElementById('sd-board').getBoundingClientRect(); return { w: r.width, left: r.left }; })()`);
+    const layoutOk = noUndoBtn && boardBox.w > 350 && boardBox.w < 385 && boardBox.left >= 8 && boardBox.left + boardBox.w <= 382;
 
     // 通关路径（80 空 1 格场景 + 真实点击最后一格）：结算 = 纪录 100 + 成就 30
     const solvedStr = '53467891267219534819834256785976142342685379171392485696153728428741963534528617' + '0';
@@ -898,7 +898,7 @@ try {
         fill: { ok: sdCells === 81 && sdAfterFill.grid[emptyIdx] === 5, cells: sdCells, entries: sdAfterFill.entries },
         padCounts: { ok: padCountsOk, format: '3（2）= 该数字还剩 2 个待填；归零置灰' },
         errorCheck: { ok: errOk, on: errOn, off: errOff },
-        layout: { ok: layoutOk, noUndoBtn, boardWidth: boardW, note: '无撤销按钮 + 棋盘贴近边框' },
+        layout: { ok: layoutOk, noUndoBtn, board: boardBox, note: '无撤销按钮 + 棋盘两侧 12px 留白且不溢出屏幕' },
         win: { ok: winOk, overlay: sdWinOv.text.slice(0, 50), walletDelta: wW1 - wW0, stats: sdStats, note: '结算 = 纪录 100 + 成就 30' },
         persist: { ok: sdPersistOk },
       },

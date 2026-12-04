@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T15:22:00.387Z",
+  "generatedAt": "2026-12-04T15:38:01.567Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -229,7 +229,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.008199999988079071,
+          "avgMsPerMove": 0.008399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -625,8 +625,11 @@
         "layout": {
           "ok": true,
           "noUndoBtn": true,
-          "boardWidth": 416,
-          "note": "无撤销按钮 + 棋盘贴近边框"
+          "board": {
+            "w": 366,
+            "left": 12
+          },
+          "note": "无撤销按钮 + 棋盘两侧 12px 留白且不溢出屏幕"
         },
         "win": {
           "ok": true,
