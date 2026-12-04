@@ -105,6 +105,26 @@
     }
   }
 
+  /* ── 通用确认对话框（撤销等操作必须玩家确认） ── */
+  let pendingConfirm = null;
+  function confirmAction(title, sub) {
+    return new Promise((resolve) => {
+      $('#confirm-title').textContent = title;
+      $('#confirm-sub').textContent = sub;
+      $('#confirm-dialog').classList.remove('hidden');
+      pendingConfirm = resolve;
+    });
+  }
+  function settleConfirm(v) {
+    $('#confirm-dialog').classList.add('hidden');
+    const p = pendingConfirm;
+    pendingConfirm = null;
+    p?.(v);
+  }
+  $('#confirm-yes').addEventListener('click', () => settleConfirm(true));
+  $('#confirm-no').addEventListener('click', () => settleConfirm(false));
+  window.UIConfirm = confirmAction;
+
   /* ── 大厅渲染 ── */
   function todayStr() {
     const d = new Date();

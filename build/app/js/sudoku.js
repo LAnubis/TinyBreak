@@ -400,7 +400,14 @@
       btnNotes.addEventListener('click', () => this.toggleNotes());
       btnAuto.addEventListener('click', () => this.autoNotes());
       btnError.addEventListener('click', () => this.toggleErrorCheck());
-      btnUndo.addEventListener('click', () => this.undo());
+      btnUndo.addEventListener('click', async () => {
+        const price = window.Coins ? window.Coins.REWARDS.undoPrice : 50;
+        if (window.UIConfirm) {
+          const ok = await window.UIConfirm('确认撤销一步？', `将花费 ${price} 金币 · 余额 ${window.Coins.state.wallet}`);
+          if (!ok) return;
+        }
+        this.undo();
+      });
       btnRestart.addEventListener('click', () => this.restartArm());
     },
   };

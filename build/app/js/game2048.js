@@ -699,7 +699,15 @@
       }, { passive: false });
       boardEl.addEventListener('touchend', () => { tracking = false; }, { passive: true });
 
-      btnUndo.addEventListener('click', () => this.undo(this.mode !== 'classic'));
+      btnUndo.addEventListener('click', async () => {
+        const price = window.Coins ? window.Coins.REWARDS.undoPrice : 50;
+        const paid = this.mode === 'classic';
+        if (window.UIConfirm) {
+          const ok = await window.UIConfirm('确认撤销一步？', paid ? `将花费 ${price} 金币 · 余额 ${window.Coins.state.wallet}` : '本模式撤销免费');
+          if (!ok) return;
+        }
+        this.undo(!paid);
+      });
       btnRestart.addEventListener('click', () => this.restartArm());
     },
   };

@@ -550,7 +550,7 @@ try {
     const endOv = await evalExpr(cdp, "document.getElementById('overlay').classList.contains('hidden')");
     const endlessOk = endSnap.mode === 'classic' && endOv && endSnap.board.flat().includes(2048);
 
-    // 撤销计费：经典真实点击撤销 → -50；闯关撤销免费 → 0
+    // 撤销计费+确认弹窗：取消不扣钱；确认后经典 -50 / 闯关免费
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
     await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(200);
@@ -559,6 +559,14 @@ try {
     await settle(cdp);
     const wU0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await click(cdp, '#btn-undo');
+    await sleep(150);
+    const dlgShown = await evalExpr(cdp, "!document.getElementById('confirm-dialog').classList.contains('hidden')");
+    await click(cdp, '#confirm-no');
+    await sleep(150);
+    const wCancel = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#btn-undo');
+    await sleep(150);
+    await click(cdp, '#confirm-yes');
     await sleep(250);
     const wU1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const undoLabel = await evalExpr(cdp, "document.getElementById('btn-undo').textContent");
@@ -569,9 +577,11 @@ try {
     await settle(cdp);
     const wU2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await click(cdp, '#btn-undo');
+    await sleep(150);
+    await click(cdp, '#confirm-yes');
     await sleep(250);
     const wU3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const undoOk = (wU0 - wU1) === 50 && undoLabel.includes('50') && (wU2 - wU3) === 0;
+    const undoOk = dlgShown && wCancel === wU0 && (wU0 - wU1) === 50 && undoLabel.includes('50') && (wU2 - wU3) === 0;
 
     // 关卡：进度行「第 X 关 / 共 12 关」+ 首通金币递增；无分数格；L1 通关（真实按键）→ 进度 1 →「下一关」L2
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
@@ -692,9 +702,11 @@ try {
     const afterMove = await evalExpr(cdp, 'window.__huarong.snapshot()');
     const moveOk = afterMove.steps === 1 && afterMove.manhattan !== start.manhattan;
 
-    // 付费撤销（真实点击）→ -50 → 步数回 0
+    // 付费撤销（真实点击 → 确认弹窗）→ -50 → 步数回 0
     const wU0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await click(cdp, '#hr-undo');
+    await sleep(150);
+    await click(cdp, '#confirm-yes');
     await sleep(300);
     const wU1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const undoSnap = await evalExpr(cdp, 'window.__huarong.snapshot()');
@@ -820,9 +832,11 @@ try {
     await click(cdp, '#sd-error-toggle');
     const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0;   // 冲突按「一对」双向标红
 
-    // 付费撤销（真实点击）→ -50 → 回到空
+    // 付费撤销（真实点击 → 确认弹窗）→ -50 → 回到空
     const wS0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await click(cdp, '#sd-undo');
+    await sleep(150);
+    await click(cdp, '#confirm-yes');
     await sleep(200);
     const wS1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const undoSnap = await evalExpr(cdp, 'window.__sudoku.snapshot()');

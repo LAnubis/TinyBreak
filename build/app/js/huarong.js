@@ -444,7 +444,14 @@
         const t = [...this.tiles.values()].find((t) => t.el === e.target.closest('.hr-tile'));
         if (t) this.moveAt(t.r, t.c);
       });
-      btnUndo.addEventListener('click', () => this.undo(false));
+      btnUndo.addEventListener('click', async () => {
+        const price = window.Coins ? window.Coins.REWARDS.undoPrice : 50;
+        if (window.UIConfirm) {
+          const ok = await window.UIConfirm('确认撤销一步？', `将花费 ${price} 金币 · 余额 ${window.Coins.state.wallet}`);
+          if (!ok) return;
+        }
+        this.undo(false);
+      });
       btnRestart.addEventListener('click', () => this.restartArm());
     },
   };
