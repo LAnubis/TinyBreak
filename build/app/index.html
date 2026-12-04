@@ -108,6 +108,40 @@
     </nav>
   </div>
 
+  <!-- ═══════ 2048 模式选择（方块卡片） ═══════ -->
+  <div id="view-modes" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="btn-modes-back" aria-label="返回">‹</button>
+      <div class="game-title">2048</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="modes-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>选择玩法</span><span class="sec-more">四种模式</span></div>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="classic">
+          <div class="mc-ico">🔢</div>
+          <div class="mc-name">经典</div>
+          <div class="mc-desc">合出 2048 即获胜<br>尺寸 4×4 / 5×5 / 6×6</div>
+        </button>
+        <button class="mode-card" data-mode="level">
+          <div class="mc-ico">🎯</div>
+          <div class="mc-name">关卡</div>
+          <div class="mc-desc">12 关线性挑战<br>限步目标 · 三星评分</div>
+        </button>
+        <button class="mode-card" data-mode="daily">
+          <div class="mc-ico">📅</div>
+          <div class="mc-name">每日</div>
+          <div class="mc-desc">4×4 · 全球同盘<br>首局按分数结算</div>
+        </button>
+        <button class="mode-card" data-mode="endless">
+          <div class="mc-ico">♾️</div>
+          <div class="mc-name">无尽</div>
+          <div class="mc-desc">不设终点<br>追击最大方块</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══════ 2048 游戏 ═══════ -->
   <div id="view-game" class="hidden">
     <header class="game-top">
@@ -116,12 +150,6 @@
       <div class="coin-pill"><span class="coin-dot"></span><span id="coin-pill-value">0</span></div>
     </header>
 
-    <div class="mode-bar" id="mode-bar">
-      <button class="mode on" data-mode="classic">经典</button>
-      <button class="mode" data-mode="level">关卡</button>
-      <button class="mode" data-mode="daily">每日</button>
-      <button class="mode" data-mode="endless">无尽</button>
-    </div>
     <div class="mode-context" id="mode-context"></div>
 
     <div class="scores">

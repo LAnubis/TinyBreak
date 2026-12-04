@@ -207,7 +207,8 @@
       this.levelIndex = options.levelIndex ?? this.levelIndex;
       this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
       this.dailyDate = options.dailyDate ?? this.dailyDate;
-      const size = options.size ?? (this.levelCfg ? this.levelCfg.size : this.size);
+      // 尺寸规则：关卡用关卡表尺寸；每日固定 4×4；经典/无尽取 UI 尺寸（4/5/6）
+      const size = options.size ?? (this.levelCfg ? this.levelCfg.size : (this.mode === 'daily' ? 4 : this.size));
       const sizeChanged = size !== this.size;
       this.size = size;
       if (this.mode === 'daily') rngState = hashString('tinybreak-daily-' + this.dailyDate);  // 同日同盘（?seed 调试参数优先）
@@ -530,7 +531,10 @@
           const next = document.createElement('button');
           next.className = 'primary';
           next.textContent = '下一关';
-          next.addEventListener('click', () => this.newGame({ mode: 'level', levelIndex: this.levelIndex + 1 }));
+          next.addEventListener('click', () => {
+            const idx = window.Coins ? window.Coins.state.levelProgress : this.levelIndex + 1;
+            this.newGame({ mode: 'level', levelIndex: Math.min(idx, LEVELS.length - 1) });
+          });
           overlayActionsEl.append(next);
         }
         const again = document.createElement('button');

@@ -109,6 +109,46 @@ html, body {
 }
 .panel { flex: 1; overflow-y: auto; padding: 0 19px 16px; min-height: 0; }
 
+/* ── 模式选择方块卡片（M3/第 10 轮） ── */
+.mode-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 0 16px;
+}
+.mode-card {
+  font: inherit; cursor: pointer; text-align: left;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+  border-radius: 22px; padding: 20px 16px 16px; color: var(--text);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mode-card:active { transform: scale(.97); }
+.mode-card.primary { border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
+.mc-ico {
+  width: 52px; height: 52px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  background: var(--cell-bg);
+}
+.mc-name { font-size: 19px; font-weight: 800; letter-spacing: 2px; }
+.mc-desc { font-size: 11px; color: var(--text-dim); line-height: 1.8; }
+
+/* ── 关卡进度条（线性推进） ── */
+.level-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 10px; }
+.level-strip::-webkit-scrollbar { display: none; }
+.lv-cell {
+  flex: none; width: 42px; height: 46px; border-radius: 10px; border: 1px solid var(--panel-border);
+  background: var(--panel-bg); color: var(--text-dim);
+  font: inherit; font-size: 11px; font-weight: 700; cursor: default;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.lv-cell .st { font-size: 8px; letter-spacing: 0; color: var(--accent-solid); }
+.lv-cell.cleared { border-color: var(--accent-solid); cursor: pointer; }
+.lv-cell.current { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
+.lv-actions { display: flex; gap: 10px; margin-top: 4px; }
+.lv-actions button {
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--btn-ghost-border); border-radius: 999px;
+  padding: 9px 14px; background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+}
+.lv-actions button.danger { background: var(--t512); color: var(--tile-ink-c); border-color: transparent; }
+
 /* ── 模式栏 / 上下文行（M3） ── */
 .mode-bar { display: flex; gap: 8px; margin-bottom: 10px; flex: none; }
 .mode {

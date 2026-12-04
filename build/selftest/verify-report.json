@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T08:22:08.708Z",
+  "generatedAt": "2026-12-04T08:27:54.020Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,7 +43,7 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅/成就分标签（2048×9 + 全局×5）/ 真实点击进入 2048",
+      "name": "大厅/成就分标签/模式选择方块/真实点击进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
@@ -57,6 +57,8 @@
           "game2048": 9,
           "global": 5
         },
+        "modeCards": 4,
+        "modesVisible": true,
         "inGame": true,
         "board": [
           [
@@ -391,55 +393,79 @@
     {
       "id": "modes",
       "contract": "modes",
-      "name": "尺寸选择/无尽/关卡三星/关卡限步/成就解锁/每日种子",
+      "name": "模式方块/尺寸/无尽/每日/关卡线性/金币重打重置/成就",
       "status": "PASS",
       "details": {
+        "modeCards": {
+          "ok": true,
+          "count": 4
+        },
         "sizeSwitch": {
           "ok": true,
+          "chips": [
+            "4",
+            "5",
+            "6"
+          ],
           "observed": {
-            "size": 3,
-            "cells": 9,
-            "tiles": 2
-          }
+            "size": 5,
+            "cells": 25
+          },
+          "note": "经典/无尽仅 4/5/6（无 3×3）"
         },
         "endless": {
           "ok": true,
           "merged2048": true,
           "overlayHidden": true
         },
+        "daily": {
+          "ok": true,
+          "forcedSize": 4,
+          "sameDayBoardsEqual": true,
+          "diffDayDiffers": true
+        },
         "levelWin": {
           "ok": true,
           "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · ",
           "stars": 3,
+          "progress": 1,
           "walletDelta": 120,
           "coinsBox": "+120",
-          "note": "首通三星奖励 120（LEVEL_REWARDS[3]）+ 本局金币格同步"
+          "nextLevel": 1
+        },
+        "levelReplay": {
+          "ok": true,
+          "price": 50,
+          "levelIndex": 0
+        },
+        "levelFail": {
+          "ok": true,
+          "overlay": "\n        步数用尽\n        第 4 关 · "
         },
         "achievement": {
           "ok": true,
           "id": "tile-256",
           "path": "L3 合出 256 → 终局结算自动解锁"
         },
-        "levelFail": {
+        "levelReset": {
           "ok": true,
-          "overlay": "\n        步数用尽\n        第 4 关 · "
-        },
-        "dailySeed": {
-          "ok": true,
-          "sameDayBoardsEqual": true,
-          "diffDayDiffers": true
+          "price": 2000,
+          "after": {
+            "progress": 0,
+            "levels": 0
+          }
         }
       },
       "evidence": {
         "screenshots": [
+          "build/selftest/shots/13-mode-select.png",
           "build/selftest/shots/11-level-win.png",
-          "build/selftest/shots/12-level-fail.png",
-          "build/selftest/shots/13-daily.png"
+          "build/selftest/shots/12-level-fail.png"
         ],
         "testApis": [
-          "真实点击模式栏/尺寸/关卡 chips",
-          "setupBoard(moveCount/undoFrom 场景构造)",
-          "newGame(dailyDate 种子注入)"
+          "真实点击模式卡片/尺寸/关卡格/重打重置按钮",
+          "setupBoard(moveCount 场景构造)",
+          "newGame(dailyDate/levelIndex 种子与场景注入)"
         ]
       }
     },
@@ -487,8 +513,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6190,
-          "after": 6190
+          "before": 7140,
+          "after": 7140
         }
       },
       "evidence": {

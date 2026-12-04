@@ -31,6 +31,8 @@
     recordBonus: 100,          // 单局刷新历史最高分
     revivePrice: 200,          // 失败「后悔一步」
     reviveLimitPerGame: 1,
+    levelReplayPrice: 50,      // 重打已通关的关卡（刷星）
+    levelResetPrice: 2000,     // 重置全部关卡进度（> 全部首通奖励 1440，防刷）
   };
 
   /** 每日挑战分数档（当日首局结算一次） */
@@ -79,6 +81,7 @@
     stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 1 },
     unlocked: [],                 // 已解锁成就 id
     levels: {},                   // { [levelIndex]: stars }
+    levelProgress: 0,             // 关卡线性进度：下一关索引（不可跳关）
     dailyChallenge: {},           // { [date]: { score, coins } }
   };
 
@@ -101,6 +104,7 @@
       if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
       if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
       if (s.levels && typeof s.levels === 'object') state.levels = s.levels;
+      if (typeof s.levelProgress === 'number') state.levelProgress = s.levelProgress;
       if (s.dailyChallenge && typeof s.dailyChallenge === 'object') state.dailyChallenge = s.dailyChallenge;
     } catch (e) { /* 存档损坏时用默认值 */ }
   }
@@ -198,16 +202,36 @@
     return unlockedNow;
   }
 
-  /** 关卡首通：按星数一次性奖励；返回本次入账（重复通关为 0） */
+  /** 关卡首通：按星数一次性奖励（补差额只发一次）；通关推进线性进度 */
   function claimLevelClear(levelIndex, stars) {
     const prev = state.levels[levelIndex] | 0;
-    if (stars <= prev) return { total: 0, stars: prev };
+    if (stars <= prev) {
+      if (levelIndex >= state.levelProgress) state.levelProgress = levelIndex + 1;
+      save();
+      return { total: 0, stars: prev };
+    }
     const total = LEVEL_REWARDS[stars] - LEVEL_REWARDS[prev];  // 补星差额，只补一次
     state.levels[levelIndex] = stars;
+    if (levelIndex >= state.levelProgress) state.levelProgress = levelIndex + 1;
     state.stats.levelsCleared = Object.keys(state.levels).length;
     save();
     if (total > 0) earn(total, 'level:' + levelIndex);
     return { total, stars };
+  }
+
+  /** 重打已通关的关卡：扣费门槛（奖励仍按星级差额，无刷） */
+  function payLevelReplay() {
+    return spend(REWARDS.levelReplayPrice, 'level-replay');
+  }
+
+  /** 重置全部关卡进度：清星与进度（扣费 > 全部首通奖励总额，无刷） */
+  function resetLevels() {
+    if (!spend(REWARDS.levelResetPrice, 'level-reset')) return false;
+    state.levels = {};
+    state.levelProgress = 0;
+    state.stats.levelsCleared = 0;
+    save();
+    return true;
   }
 
   /** 每日挑战：当日首局按分数档结算一次；返回 {coins, tier}（已结算为 0） */
@@ -245,6 +269,8 @@
     recordGameEnd,
     checkAchievements,
     claimLevelClear,
+    payLevelReplay,
+    resetLevels,
     claimDailyChallenge,
     /** 测试/调试钩子（verify 用；正常游玩不得调用） */
     debugGrant(amount) { state.wallet += amount; state.totalEarned += amount; save(); return state.wallet; },

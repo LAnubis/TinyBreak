@@ -241,8 +241,12 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
     const shots = [await shot(cdp, '01-hub.png')];
-    // 真实点击进入 2048
+    // 真实点击进入 2048 → 模式选择方块 → 经典
     await click(cdp, '#row-2048');
+    await sleep(200);
+    const modeCards = await evalExpr(cdp, "document.querySelectorAll('#view-modes .mode-card').length");
+    const modesVisible = await evalExpr(cdp, "!document.getElementById('view-modes').classList.contains('hidden')");
+    await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(250);
     const inGame = await gameViewVisible(cdp);
     const snap = await evalExpr(cdp, 'window.__game2048.snapshot()');
@@ -250,10 +254,10 @@ try {
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
     const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
-      && ach2048 === 9 && achGlobal === 5
+      && ach2048 === 9 && achGlobal === 5 && modesVisible && modeCards === 4
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就分标签（2048×9 + 全局×5）/ 真实点击进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal }, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就分标签/模式选择方块/真实点击进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -505,22 +509,27 @@ try {
     record('economy', 'economy', '金币与皮肤系统', 'FAIL', { error: String(e) });
   }
 
-  /* ── 6/8 modes（尺寸选择/无尽/关卡/每日/成就） ── */
+  /* ── 6/8 modes（模式方块/尺寸/无尽/关卡线性/重打重置/每日/成就） ── */
   try {
-    await evalExpr(cdp, 'window.__gamebox.showView("game")');
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
     await sleep(150);
-    const shots = [];
+    const shots = [await shot(cdp, '13-mode-select.png')];
+    const cards = await evalExpr(cdp, "document.querySelectorAll('#view-modes .mode-card').length");
 
-    // 尺寸选择：真实点击 3×3 → 棋盘 9 格 → 切回 4×4
-    await click(cdp, '[data-size="3"]');
+    // 经典：尺寸仅 4/5/6（无 3×3）；真实点 5×5 → 25 格
+    await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(200);
-    const s3 = await evalExpr(cdp, `({ size: window.__game2048.snapshot().size, cells: document.querySelectorAll('#board .cell').length, tiles: window.__game2048.snapshot().tilesCount })`);
+    const sizeChips = await evalExpr(cdp, "[...document.querySelectorAll('#mode-context [data-size]')].map(b=>b.dataset.size)");
+    await click(cdp, '[data-size="5"]');
+    await sleep(200);
+    const s5 = await evalExpr(cdp, `({ size: window.__game2048.snapshot().size, cells: document.querySelectorAll('#board .cell').length })`);
+    const sizeOk = cards === 4 && JSON.stringify(sizeChips) === JSON.stringify(['4', '5', '6']) && s5.size === 5 && s5.cells === 25;
+
+    // 无尽：合出 2048 不弹胜利、可继续（真实按键）
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
+    await click(cdp, '#view-modes [data-mode="endless"]');
+    await sleep(200);
     await click(cdp, '[data-size="4"]');
-    await sleep(200);
-    const sizeOk = s3.size === 3 && s3.cells === 9 && s3.tiles === 2;
-
-    // 无尽模式：合出 2048 不弹胜利、可继续（真实按键）
-    await click(cdp, '[data-mode="endless"]');
     await sleep(200);
     await evalExpr(cdp, `window.__game2048.setupBoard([[1024,1024,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
     await pressKey(cdp, 'left');
@@ -529,41 +538,11 @@ try {
     const endOv = await evalExpr(cdp, "document.getElementById('overlay').classList.contains('hidden')");
     const endlessOk = endSnap.mode === 'endless' && endOv && endSnap.board.flat().includes(2048);
 
-    // 关卡 L1（3×3 目标 64 限 20 步）：真实合出 64 → 三星通关 + 首通奖励 120
-    await click(cdp, '[data-mode="level"]');
+    // 每日：固定 4×4（即使经典/无尽是别的尺寸）+ 同日种子确定性
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
+    await click(cdp, '#view-modes [data-mode="daily"]');
     await sleep(200);
-    const wL0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await evalExpr(cdp, `window.__game2048.setupBoard([[32,32,0],[0,0,0],[0,0,0]])`);
-    await pressKey(cdp, 'left');
-    await settle(cdp);
-    const l1Ov = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
-    const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const stars1 = await evalExpr(cdp, 'window.__gamebox.coins.levels[0] | 0');
-    const coinsBox = await evalExpr(cdp, "document.getElementById('game-coins').textContent");
-    shots.push(await shot(cdp, '11-level-win.png'));
-    const levelWinOk = !l1Ov.hidden && l1Ov.text.includes('关卡通过') && l1Ov.text.includes('★★★')
-      && stars1 === 3 && (wL1 - wL0) === 120 && coinsBox === '+120';
-
-    // 成就真实路径：L3（目标 256）合出 256 → 解锁「初登 256」
-    await click(cdp, '[data-level="2"]');
-    await sleep(200);
-    await evalExpr(cdp, `window.__game2048.setupBoard([[128,128,0],[0,0,0],[0,0,0]])`);
-    await pressKey(cdp, 'left');
-    await settle(cdp);
-    const achUnlocked = await evalExpr(cdp, `window.__gamebox.coins.unlocked.includes('tile-256')`);
-    const achOk = achUnlocked;
-
-    // 限步失败：L4（4×4 目标 128 限 30 步）走到第 30 步未达标 → 步数用尽
-    await click(cdp, '[data-level="3"]');
-    await sleep(200);
-    await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,4,2],[4,2,4,2],[2,4,2,4],[4,2,4,2]], { moveCount: 29 })`);
-    await pressKey(cdp, 'left');
-    await settle(cdp);
-    const failOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
-    shots.push(await shot(cdp, '12-level-fail.png'));
-    const failOk = !failOv.hidden && failOv.text.includes('步数用尽');
-
-    // 每日挑战：同日种子确定性（同日同盘、异日不同盘）
+    const dSize = await evalExpr(cdp, 'window.__game2048.snapshot().size');
     await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-02' })`);
     const dA = await evalExpr(cdp, 'JSON.stringify(window.__game2048.snapshot().board)');
     await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-02' })`);
@@ -571,20 +550,83 @@ try {
     await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-03' })`);
     const dC = await evalExpr(cdp, 'JSON.stringify(window.__game2048.snapshot().board)');
     const dSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const dailySeedOk = dA === dB && dA !== dC && dSnap.mode === 'daily' && dSnap.dailyDate === '2026-02-03';
-    shots.push(await shot(cdp, '13-daily.png'));
+    const dailyOk = dSize === 4 && dA === dB && dA !== dC && dSnap.mode === 'daily' && dSnap.size === 4 && dSnap.dailyDate === '2026-02-03';
 
-    const ok = sizeOk && endlessOk && levelWinOk && achOk && failOk && dailySeedOk;
-    record('modes', 'modes', '尺寸选择/无尽/关卡三星/关卡限步/成就解锁/每日种子', ok ? 'PASS' : 'FAIL',
+    // 关卡线性推进：卡片进入 = 当前关 L1 → 真实合成 64 → ★★★ 通关 +120 → 进度 1 →「下一关」进入 L2
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
+    await click(cdp, '#view-modes [data-mode="level"]');
+    await sleep(200);
+    const l1Start = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const wL0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await evalExpr(cdp, `window.__game2048.setupBoard([[32,32,0],[0,0,0],[0,0,0]])`);
+    await pressKey(cdp, 'left');
+    await settle(cdp);
+    const l1Ov = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const stars1 = await evalExpr(cdp, 'window.__gamebox.coins.levels[0] | 0');
+    const progress1 = await evalExpr(cdp, 'window.__gamebox.coins.levelProgress');
+    const coinsBox = await evalExpr(cdp, "document.getElementById('game-coins').textContent");
+    shots.push(await shot(cdp, '11-level-win.png'));
+    await click(cdp, '#overlay-actions button:first-child');   // 下一关
+    await sleep(250);
+    const afterNext = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const levelWinOk = l1Start.levelIndex === 0 && !l1Ov.hidden && l1Ov.text.includes('关卡通过') && l1Ov.text.includes('★★★')
+      && stars1 === 3 && progress1 === 1 && (wL1 - wL0) === 120 && coinsBox === '+120' && afterNext.levelIndex === 1;
+
+    // 重打已通关关卡 = 花金币（两段确认，真实点击）→ -50 → 回到 L1
+    const wReplay0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '.lv-cell[data-lv="0"]');
+    await sleep(120);
+    await click(cdp, '.lv-cell[data-lv="0"]');
+    await sleep(250);
+    const wReplay1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const replaySnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const replayOk = (wReplay0 - wReplay1) === 50 && replaySnap.levelIndex === 0 && replaySnap.mode === 'level';
+
+    // 限步失败：L4（4×4 目标 128 限 30 步）走到第 30 步未达标 → 步数用尽
+    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'level', levelIndex: 3 })`);
+    await sleep(150);
+    await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,4,2],[4,2,4,2],[2,4,2,4],[4,2,4,2]], { moveCount: 29 })`);
+    await pressKey(cdp, 'left');
+    await settle(cdp);
+    const failOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    shots.push(await shot(cdp, '12-level-fail.png'));
+    const failOk = !failOv.hidden && failOv.text.includes('步数用尽');
+
+    // 成就真实路径：L3（目标 256）合出 256 → 解锁「初登 256」
+    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'level', levelIndex: 2 })`);
+    await sleep(150);
+    await evalExpr(cdp, `window.__game2048.setupBoard([[128,128,0],[0,0,0],[0,0,0]])`);
+    await pressKey(cdp, 'left');
+    await settle(cdp);
+    const achUnlocked = await evalExpr(cdp, `window.__gamebox.coins.unlocked.includes('tile-256')`);
+    const achOk = achUnlocked;
+
+    // 重置全部关卡进度 = 花金币（两段确认，真实点击）→ -2000 → 进度 0
+    await evalExpr(cdp, 'window.Coins.debugGrant(3000)');
+    const wReset0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#lv-reset');
+    await sleep(120);
+    await click(cdp, '#lv-reset');
+    await sleep(250);
+    const wReset1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const resetState = await evalExpr(cdp, `({ progress: window.__gamebox.coins.levelProgress, levels: Object.keys(window.__gamebox.coins.levels).length })`);
+    const resetOk = (wReset0 - wReset1) === 2000 && resetState.progress === 0 && resetState.levels === 0;
+
+    const ok = sizeOk && endlessOk && dailyOk && levelWinOk && replayOk && failOk && achOk && resetOk;
+    record('modes', 'modes', '模式方块/尺寸/无尽/每日/关卡线性/金币重打重置/成就', ok ? 'PASS' : 'FAIL',
       {
-        sizeSwitch: { ok: sizeOk, observed: s3 },
+        modeCards: { ok: cards === 4, count: cards },
+        sizeSwitch: { ok: sizeOk, chips: sizeChips, observed: s5, note: '经典/无尽仅 4/5/6（无 3×3）' },
         endless: { ok: endlessOk, merged2048: endSnap.board.flat().includes(2048), overlayHidden: endOv },
-        levelWin: { ok: levelWinOk, overlay: l1Ov.text.slice(0, 40), stars: stars1, walletDelta: wL1 - wL0, coinsBox, note: '首通三星奖励 120（LEVEL_REWARDS[3]）+ 本局金币格同步' },
-        achievement: { ok: achOk, id: 'tile-256', path: 'L3 合出 256 → 终局结算自动解锁' },
+        daily: { ok: dailyOk, forcedSize: dSize, sameDayBoardsEqual: dA === dB, diffDayDiffers: dA !== dC },
+        levelWin: { ok: levelWinOk, overlay: l1Ov.text.slice(0, 40), stars: stars1, progress: progress1, walletDelta: wL1 - wL0, coinsBox, nextLevel: afterNext.levelIndex },
+        levelReplay: { ok: replayOk, price: wReplay0 - wReplay1, levelIndex: replaySnap.levelIndex },
         levelFail: { ok: failOk, overlay: failOv.text.slice(0, 30) },
-        dailySeed: { ok: dailySeedOk, sameDayBoardsEqual: dA === dB, diffDayDiffers: dA !== dC },
+        achievement: { ok: achOk, id: 'tile-256', path: 'L3 合出 256 → 终局结算自动解锁' },
+        levelReset: { ok: resetOk, price: wReset0 - wReset1, after: resetState },
       },
-      { screenshots: shots, testApis: ['真实点击模式栏/尺寸/关卡 chips', 'setupBoard(moveCount/undoFrom 场景构造)', 'newGame(dailyDate 种子注入)'] });
+      { screenshots: shots, testApis: ['真实点击模式卡片/尺寸/关卡格/重打重置按钮', 'setupBoard(moveCount 场景构造)', 'newGame(dailyDate/levelIndex 种子与场景注入)'] });
   } catch (e) {
     record('modes', 'modes', '玩法模式扩展', 'FAIL', { error: String(e) });
   }
