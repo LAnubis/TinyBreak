@@ -1,0 +1,11 @@
+{
+  "appId": "com.tinybreak.games",
+  "appName": "碎片小盒",
+  "webDir": "build/app",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

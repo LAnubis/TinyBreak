@@ -217,6 +217,13 @@
 
 ## 9. 讨论记录
 
+### 第 18 轮（2026-12-04）——首个 APK 打包成功
+
+- Capacitor 9.0.0 接入完成：`capacitor.config.json`（appId `com.tinybreak.games`、appName 碎片小盒、webDir build/app）→ `cap add android` 生成工程 → 图标全量替换（`scripts/gen-android-icons.py`：五密度 ic_launcher/round/自适应前景 72% 安全区，底色改深空蓝 #0E1730）→ Gradle 构建。
+- **构建踩坑与修复**：① gradle.org 发行版下载超时 → wrapper 换腾讯镜像（gradle-9.8.2-bin）；② 依赖仓库加阿里云 google/central/public 镜像（保留官方源兜底）；③ 此前口头误称"cap add 已成功"实为仅装依赖，本轮才真正执行（已补正）。
+- 产物：`dist/TinyBreak-v0.2-debug.apk`（4.43MB，debug 签名，BUILD SUCCESSFUL 2m48s）；Gradle 9.8.2 + AGP 9.4.1 + JBR 25。
+- 待真机安装冒烟（用户执行）：安装 → 首启大厅 → 三游戏各开一局 → 换皮肤 → 杀进程重进验存档。
+
 ### 第 17 轮（2026-12-04）——「合成消除」品类调查
 
 - 大厅占位卡「合成消除」的品类调查完成：[合成消除-调查.md](合成消除-调查.md)。

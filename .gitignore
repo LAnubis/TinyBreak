@@ -5,6 +5,13 @@ build/selftest/chrome-profile/
 # 依赖
 node_modules/
 
+# Gradle / Android 构建产物（android/ 工程本身入库）
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk.unaligned
+
 # 系统杂物
 Thumbs.db
 .DS_Store
