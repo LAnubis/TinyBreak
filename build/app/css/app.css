@@ -158,13 +158,13 @@ html, body {
   color: var(--text-dim); font-weight: 700;
 }
 .sd-pad {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-  margin: 12px 0 4px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  margin: 12px 0 4px; padding: 0 14px;
 }
 .sd-pad button {
-  font: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
-  border: 1px solid var(--panel-border); border-radius: 12px;
-  padding: 11px 0; background: var(--panel-bg); color: var(--text);
+  font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+  border: 1px solid var(--panel-border); border-radius: 10px;
+  padding: 9px 0; background: var(--panel-bg); color: var(--text);
 }
 .sd-pad button:active { transform: scale(.95); }
 .sd-pad button.done { opacity: .38; }
