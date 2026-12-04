@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T07:12:38.505Z",
+  "generatedAt": "2026-12-04T07:23:10.615Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -34,7 +34,7 @@
       "name": "应用加载、无报错、零外部请求（离线成立）",
       "status": "PASS",
       "details": {
-        "title": "小游戏盒",
+        "title": "碎片小盒",
         "consoleErrors": [],
         "externalRequests": []
       },

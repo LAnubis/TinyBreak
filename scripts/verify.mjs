@@ -212,7 +212,7 @@ try {
     report.runtime.gameConfig = config;
     const errs = consoleErrors.slice();
     const ext = externalRequests.slice();
-    const ok = title === '小游戏盒' && errs.length === 0 && ext.length === 0;
+    const ok = title === '碎片小盒' && errs.length === 0 && ext.length === 0;
     record('launch', 'launch', '应用加载、无报错、零外部请求（离线成立）', ok ? 'PASS' : 'FAIL',
       { title, consoleErrors: errs, externalRequests: ext });
   } catch (e) {
