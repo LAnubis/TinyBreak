@@ -142,10 +142,25 @@
       showCoinToast(value, amount);
       showToast(`+${amount} 金币（首次合成 ${value}）`);
     },
+    onGameEnd({ reward, isRecord, coinsEarned }) {
+      renderHub();
+      const parts = [];
+      if (reward > 0) parts.push(`对局奖励 +${reward}`);
+      if (isRecord) parts.push('🏆 新纪录 +100');
+      showToast(parts.length ? `${parts.join(' · ')}｜本局共 +${coinsEarned} 金币` : `本局共 +${coinsEarned} 金币`);
+    },
+    onRevive(price) {
+      renderHub();
+      showToast(`↩ 后悔一步成功（-${price} 金币）`);
+    },
     onScore() { $('#coin-pill-value').textContent = window.Coins.state.wallet.toLocaleString('en-US'); },
     onBackToHub() { showView('hub'); },
   });
   renderHub();
+
+  /* 每日签到：当天首次打开自动领取 */
+  const daily = window.Coins.claimDaily();
+  if (daily) showToast(`📅 今日签到 +${daily.amount} 金币（第 ${daily.day} 天）`);
 
   /* ═══════ 测试接口（verify 使用；盲玩不允许调用） ═══════ */
   window.__gamebox = {

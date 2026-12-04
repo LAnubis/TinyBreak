@@ -251,13 +251,14 @@ html, body {
   background: var(--coin-pill-bg); border: 1px solid var(--coin-pill-border);
   border-radius: 999px; padding: 8px 14px; font-variant-numeric: tabular-nums;
 }
-.scores { display: flex; gap: 12px; margin-bottom: 16px; flex: none; }
+.scores { display: flex; gap: 10px; margin-bottom: 16px; flex: none; }
 .score-box {
   flex: 1; background: var(--panel-bg); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow);
-  border-radius: var(--radius-card); padding: 11px 16px;
+  border-radius: var(--radius-card); padding: 10px 10px;
 }
-.score-box b { display: block; font-size: 10px; color: var(--text-dim); letter-spacing: 3px; font-weight: 500; }
-.score-box strong { font-size: 23px; font-variant-numeric: tabular-nums; }
+.score-box b { display: block; font-size: 10px; color: var(--text-dim); letter-spacing: 2px; font-weight: 500; }
+.score-box strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+#game-coins { color: var(--coin-text); }
 .score-box.bump strong { animation: bump .18s ease; }
 @keyframes bump { 0% { transform: scale(1); } 45% { transform: scale(1.18); color: var(--accent-solid); } 100% { transform: scale(1); } }
 
@@ -309,14 +310,15 @@ html, body {
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 #overlay .big { font-size: 28px; font-weight: 800; }
 #overlay.win .big { color: var(--accent-solid); }
-#overlay.over .big { color: var(--t512); }
+#overlay.over .big { color: #f87171; }
 #overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
-#overlay .row { display: flex; gap: 10px; }
+#overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 #overlay .row button {
-  font: inherit; border: 0; border-radius: var(--radius-btn); padding: 13px 22px;
-  font-size: 15px; font-weight: 700; cursor: pointer;
+  font: inherit; border: 0; border-radius: var(--radius-btn); padding: 12px 16px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
 }
+#overlay .row button:disabled { opacity: .45; }
 #overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
 
 .actions { display: flex; gap: 12px; margin: 20px 0 12px; flex: none; }

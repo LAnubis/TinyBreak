@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T07:23:10.615Z",
+  "generatedAt": "2026-12-04T08:03:59.947Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -231,7 +231,7 @@
         },
         "refreshRestore": {
           "ok": true,
-          "wallet": 0
+          "wallet": 30
         },
         "autoplay": {
           "ok": true,
@@ -239,7 +239,11 @@
           "finalScore": 1088,
           "maxTile": 64,
           "winSeenReal": false,
-          "overSeenReal": true
+          "overSeenReal": true,
+          "gameEndReward": {
+            "ok": true,
+            "coinsEarned": 130
+          }
         }
       },
       "evidence": {
@@ -252,7 +256,7 @@
     {
       "id": "economy",
       "contract": "economy",
-      "name": "金币阶梯/单盘首合去重/撤销防刷/新盘重置/皮肤兑换与持久化",
+      "name": "金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步",
       "status": "PASS",
       "details": {
         "ladder": {
@@ -266,6 +270,28 @@
             500,
             1000
           ]
+        },
+        "dailyCycle": {
+          "ok": true,
+          "day1": {
+            "amount": 30,
+            "day": 1
+          },
+          "sameDay": null,
+          "day2": {
+            "amount": 40,
+            "day": 2
+          },
+          "afterGap": {
+            "amount": 30,
+            "day": 1
+          }
+        },
+        "gameFinishMath": {
+          "ok": true,
+          "moves12": 30,
+          "moves3": 0,
+          "withRecord": 130
         },
         "firstMergeOncePerTier": {
           "ok": true,
@@ -288,31 +314,73 @@
         },
         "skinShop": {
           "ok": true,
-          "walletAfterBuy": 3045,
+          "walletAfterBuy": 3495,
           "themeApplied": "b",
           "duplicateBuyRejected": true
         },
         "skinPersist": {
           "ok": true,
           "afterReload": {
-            "wallet": 3045,
+            "wallet": 3495,
             "owned": [
               "a",
               "b"
             ],
             "theme": "b"
           }
+        },
+        "perGameRewardGuard": {
+          "ok": true,
+          "note": "死盘终局 moveCount=0 <10 步 → 不发保底"
+        },
+        "revive": {
+          "ok": true,
+          "price": 200,
+          "buttonText": "↩ 后悔一步 · 200",
+          "restoredBoard": [
+            [
+              2,
+              2,
+              4,
+              2
+            ],
+            [
+              4,
+              2,
+              4,
+              2
+            ],
+            [
+              2,
+              4,
+              2,
+              4
+            ],
+            [
+              4,
+              2,
+              4,
+              2
+            ]
+          ]
+        },
+        "reviveLimit": {
+          "ok": true,
+          "secondButton": null
         }
       },
       "evidence": {
         "screenshots": [
           "build/selftest/shots/06-skins.png",
-          "build/selftest/shots/07-theme-b.png"
+          "build/selftest/shots/07-theme-b.png",
+          "build/selftest/shots/08-revive.png"
         ],
         "testApis": [
           "Coins.debugGrant(定向加币)",
-          "Coins.ladderCoins(纯函数)",
-          "__gamebox.buySkin/setSkin(直接服务调用)"
+          "Coins.ladderCoins/claimDaily/claimGameFinish(带参日期与统计)",
+          "captureState/setupBoard(undoFrom 场景构造)",
+          "__gamebox.buySkin/setSkin",
+          "真实按键/点击触发终局与复活"
         ]
       }
     },
@@ -360,8 +428,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 3295,
-          "after": 3295
+          "before": 4545,
+          "after": 4545
         }
       },
       "evidence": {

@@ -351,7 +351,8 @@ try {
     }
     const finalSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
     shots.push(await shot(cdp, '05-autoplay-end.png'));
-    const autoplayOk = moves > 20 && finalSnap.score >= 100;
+    const gameEndRewardOk = finalSnap.coinsEarned >= 130 && finalSnap.rewardedThisGame === true;
+    const autoplayOk = moves > 20 && finalSnap.score >= 100 && gameEndRewardOk;
 
     const ok = unitsOk && invalidOk && scoreOk && distOk && persistOk && autoplayOk;
     record('coreLoop', 'coreLoop', '边界合并/无效移动/计分/生成概率/刷新恢复/真实对局', ok ? 'PASS' : 'FAIL',
@@ -361,7 +362,7 @@ try {
         scoring: { ok: scoreOk, case22: score1, case448: { score: s2.score, firstRow: s2.board[0].slice(0, 2) } },
         spawnDistribution: { ...dist, ok: distOk },
         refreshRestore: { ok: persistOk, wallet: preCoins },
-        autoplay: { ok: autoplayOk, moves, finalScore: finalSnap.score, maxTile: Math.max(...finalSnap.board.flat()), winSeenReal, overSeenReal },
+        autoplay: { ok: autoplayOk, moves, finalScore: finalSnap.score, maxTile: Math.max(...finalSnap.board.flat()), winSeenReal, overSeenReal, gameEndReward: { ok: gameEndRewardOk, coinsEarned: finalSnap.coinsEarned } },
       },
       { screenshots: shots });
   } catch (e) {
@@ -375,6 +376,21 @@ try {
     // 阶梯表
     const ladder = await evalExpr(cdp, `[128,256,512,1024,2048,4096,8192].map(v=>window.Coins.ladderCoins(v))`);
     const ladderOk = JSON.stringify(ladder) === JSON.stringify([10, 25, 50, 100, 250, 500, 1000]);
+
+    // 每日签到 7 天循环（指定日期测试；当天重复领取返回 null；断签回第一天）
+    const d1 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-01'))`));
+    const d1again = await evalExpr(cdp, `window.Coins.claimDaily('2026-01-01')`);
+    const d2 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-02'))`));
+    const dGap = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-05'))`));
+    const dailyOk = d1.amount === 30 && d1.day === 1 && d1again === null
+      && d2.amount === 40 && d2.day === 2 && dGap.amount === 30 && dGap.day === 1;
+    await evalExpr(cdp, 'window.Coins.claimDaily()');   // 签到日期同步回真实今天，避免后续 reload 自动签到干扰钱包断言
+
+    // 对局结算奖励数学：≥10 步保底 +30；<10 步 0；刷新纪录 +100
+    const f1 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 12, score: 100, isRecord: false}))`));
+    const f2 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 3, score: 100, isRecord: false}))`));
+    const f3 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 12, score: 100, isRecord: true}))`));
+    const finishMathOk = f1.total === 30 && f2.total === 0 && f3.total === 130;
 
     // 单盘首合去重：[64,64,64,64] 一滑产生两次 128 合并 → 只发一次 10
     await evalExpr(cdp, 'window.__game2048.restart()');
@@ -428,18 +444,51 @@ try {
     const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
-    const ok = ladderOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk;
-    record('economy', 'economy', '金币阶梯/单盘首合去重/撤销防刷/新盘重置/皮肤兑换与持久化', ok ? 'PASS' : 'FAIL',
+    // 失败「后悔一步」：真实点击兑换 → 扣 200 → 恢复终局前盘面 → 每盘限 1 次
+    const aliveBoard = [[2, 2, 4, 2], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
+    const deadBoard = [[2, 4, 2, 4], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');
+    await evalExpr(cdp, `window.__game2048.setupBoard(${JSON.stringify(aliveBoard)})`);
+    const aliveSnap = await evalExpr(cdp, 'window.__game2048.captureState()');
+    await evalExpr(cdp, `window.__game2048.setupBoard(${JSON.stringify(deadBoard)}, { undoFrom: ${JSON.stringify(aliveSnap)} })`);
+    await evalExpr(cdp, 'window.Coins.debugGrant(1000)');
+    const wR0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await pressKey(cdp, 'left');
+    await sleep(250);
+    const overSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const reviveBtnText = await evalExpr(cdp, "document.getElementById('btn-revive')?.textContent ?? ''");
+    const guardOk = overSnap.coinsEarned === 0 && overSnap.moveCount === 0;   // <10 步无保底
+    shots.push(await shot(cdp, '08-revive.png'));
+    await click(cdp, '#btn-revive');
+    await sleep(250);
+    const wR1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const revivedSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    const reviveOk = (wR0 - wR1) === 200 && revivedSnap.over === false
+      && JSON.stringify(revivedSnap.board) === JSON.stringify(aliveBoard) && revivedSnap.revivedThisGame === true;
+    // 每盘限 1 次：再次死亡不提供后悔一步
+    await evalExpr(cdp, `window.__game2048.setupBoard(${JSON.stringify(deadBoard)}, { undoFrom: ${JSON.stringify(aliveSnap)} })`);
+    await pressKey(cdp, 'left');
+    await sleep(250);
+    const reviveBtn2 = await evalExpr(cdp, "document.getElementById('btn-revive')?.textContent ?? null");
+    const reviveLimitOk = reviveBtn2 === null;
+
+    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && guardOk && reviveOk && reviveLimitOk;
+    record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
+        dailyCycle: { ok: dailyOk, day1: d1, sameDay: d1again, day2: d2, afterGap: dGap },
+        gameFinishMath: { ok: finishMathOk, moves12: f1.total, moves3: f2.total, withRecord: f3.total },
         firstMergeOncePerTier: { ok: firstMergeOk, walletDelta: w1 - w0, awardedTiers: s1.awardedTiers },
         tier256: { ok: tier256Ok, walletDelta: w2 - w0 },
         undoNoReaward: { ok: undoOk, walletDelta: w3 - w0 },
         newGameTierReset: { ok: newGameResetOk, walletDelta: w5 - w4 },
         skinShop: { ok: buyOk, walletAfterBuy: afterBuy.wallet, themeApplied: themeB, duplicateBuyRejected: buyAgain === false },
         skinPersist: { ok: skinPersistOk, afterReload },
+        perGameRewardGuard: { ok: guardOk, note: '死盘终局 moveCount=0 <10 步 → 不发保底' },
+        revive: { ok: reviveOk, price: wR0 - wR1, buttonText: reviveBtnText, restoredBoard: revivedSnap.board },
+        reviveLimit: { ok: reviveLimitOk, secondButton: reviveBtn2 },
       },
-      { screenshots: shots, testApis: ['Coins.debugGrant(定向加币)', 'Coins.ladderCoins(纯函数)', '__gamebox.buySkin/setSkin(直接服务调用)'] });
+      { screenshots: shots, testApis: ['Coins.debugGrant(定向加币)', 'Coins.ladderCoins/claimDaily/claimGameFinish(带参日期与统计)', 'captureState/setupBoard(undoFrom 场景构造)', '__gamebox.buySkin/setSkin', '真实按键/点击触发终局与复活'] });
   } catch (e) {
     record('economy', 'economy', '金币与皮肤系统', 'FAIL', { error: String(e) });
   }

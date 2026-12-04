@@ -105,6 +105,9 @@
     undoSnapshot: null,
     awardedTiers: new Set(),   // 本盘已发金币档位（防重复发放）
     coinsEarned: 0,            // 本盘累计金币
+    preGameBest: 0,            // 本盘开始时的历史最高分（判刷新纪录用）
+    rewardedThisGame: false,   // 对局结算奖励只发一次
+    revivedThisGame: false,    // 「后悔一步」每盘限 1 次
     geom: { cell: 0, gap: 10, pad: 10 },
     queued: null,
 
@@ -183,6 +186,9 @@
       this.undoSnapshot = null;
       this.awardedTiers = new Set();
       this.coinsEarned = 0;
+      this.preGameBest = this.best;
+      this.rewardedThisGame = false;
+      this.revivedThisGame = false;
       hideOverlay();
       this.spawnTile(true);
       this.spawnTile(true);
@@ -352,6 +358,8 @@
         localStorage.setItem(CONFIG.bestKey, String(this.best));
       }
       bestEl.textContent = this.best;
+      const gameCoinsEl = document.getElementById('game-coins');
+      if (gameCoinsEl) gameCoinsEl.textContent = '+' + this.coinsEarned;
       boxScoreEl.classList.remove('bump');
       void boxScoreEl.offsetWidth;
       boxScoreEl.classList.add('bump');
@@ -374,6 +382,9 @@
         rngState,
         awardedTiers: [...this.awardedTiers],
         coinsEarned: this.coinsEarned,
+        preGameBest: this.preGameBest,
+        rewardedThisGame: this.rewardedThisGame,
+        revivedThisGame: this.revivedThisGame,
       };
     },
 
@@ -412,7 +423,20 @@
       }
     },
 
+    /** 对局结算：完成一盘保底 + 刷新纪录奖（只发一次） */
+    settleGameReward() {
+      if (this.rewardedThisGame) return;
+      this.rewardedThisGame = true;
+      const isRecord = this.score > 0 && this.score > this.preGameBest;
+      const res = window.Coins
+        ? window.Coins.claimGameFinish({ moves: this.moveCount, score: this.score, isRecord })
+        : { total: 0, breakdown: [] };
+      if (res.total > 0) this.coinsEarned += res.total;
+      this.hooks.onGameEnd?.({ reward: res.total, isRecord, coinsEarned: this.coinsEarned, breakdown: res.breakdown });
+    },
+
     showWin() {
+      this.settleGameReward();
       overlayEl.className = 'win';
       overlayTitleEl.textContent = '🎉 你赢了！';
       overlaySubEl.textContent = `合出 ${CONFIG.winTile}！本局金币 +${this.coinsEarned}`;
@@ -435,12 +459,24 @@
 
     gameOver() {
       this.over = true;
+      this.settleGameReward();
       overlayEl.className = 'over';
       overlayTitleEl.textContent = '游戏结束';
       overlaySubEl.textContent = `分数 ${this.score} · 移动 ${this.moveCount} 步 · 本局金币 +${this.coinsEarned}`;
       overlayActionsEl.innerHTML = '';
+      const R = window.Coins ? window.Coins.REWARDS : { revivePrice: 200 };
+      if (this.undoSnapshot && !this.revivedThisGame) {
+        const canAfford = window.Coins && window.Coins.state.wallet >= R.revivePrice;
+        const rev = document.createElement('button');
+        rev.id = 'btn-revive';
+        rev.className = canAfford ? 'primary' : '';
+        rev.textContent = canAfford ? `↩ 后悔一步 · ${R.revivePrice}` : `后悔一步 · 金币不足`;
+        if (canAfford) rev.addEventListener('click', () => this.revive());
+        else rev.disabled = true;
+        overlayActionsEl.append(rev);
+      }
       const again = document.createElement('button');
-      again.className = 'primary';
+      again.className = overlayActionsEl.children.length ? '' : 'primary';
       again.textContent = '再来一局';
       again.addEventListener('click', () => this.newGame());
       const back = document.createElement('button');
@@ -449,6 +485,18 @@
       overlayActionsEl.append(again, back);
       overlayEl.classList.remove('hidden');
       this.persist();
+    },
+
+    /** 「后悔一步」：金币换一次回到终局前（每盘限 1 次） */
+    revive() {
+      if (!this.undoSnapshot || this.revivedThisGame || this.busy) return false;
+      const price = window.Coins.REWARDS.revivePrice;
+      if (!window.Coins.spend(price, 'revive')) return false;
+      this.revivedThisGame = true;
+      this.undo();
+      this.hooks.onRevive?.(price);
+      this.persist();
+      return true;
     },
 
     persist() {
@@ -466,6 +514,9 @@
         this.restoreState(s);
         this.awardedTiers = new Set(Array.isArray(s.awardedTiers) ? s.awardedTiers : []);
         this.coinsEarned = s.coinsEarned | 0;
+        this.preGameBest = s.preGameBest | 0;
+        this.rewardedThisGame = !!s.rewardedThisGame;
+        this.revivedThisGame = !!s.revivedThisGame;
         if (s.over) this.gameOver();
         else if (s.won && !s.keepPlaying) this.showWin();
         return true;
@@ -547,6 +598,8 @@
         tilesCount: Game.tiles.size,
         awardedTiers: [...Game.awardedTiers],
         coinsEarned: Game.coinsEarned,
+        rewardedThisGame: Game.rewardedThisGame,
+        revivedThisGame: Game.revivedThisGame,
       };
     },
     slideLine,
@@ -580,7 +633,8 @@
       for (let i = 0; i < n; i++) (spawnValue() === 2 ? two++ : four++);
       return { two, four, twoRatio: two / n };
     },
-    setupBoard(board, { score = 0 } = {}) {
+    /** 构造指定盘面（场景测试用）；undoFrom 可传入 captureState() 结果作为撤销快照 */
+    setupBoard(board, { score = 0, undoFrom = null } = {}) {
       for (const t of Game.tiles.values()) t.el.remove();
       Game.tiles.clear();
       Game.grid = Array.from({ length: Game.size }, () => Array(Game.size).fill(null));
@@ -594,13 +648,15 @@
       Game.won = false;
       Game.keepPlaying = false;
       Game.over = false;
-      Game.undoSnapshot = null;
+      Game.undoSnapshot = undoFrom ? JSON.parse(JSON.stringify(undoFrom)) : null;
       Game.awardedTiers = new Set();
       Game.coinsEarned = 0;
       hideOverlay();
       Game.updateScore();
       Game.persist();
     },
+    /** 导出完整对局状态（undoFrom 场景构造用） */
+    captureState() { return JSON.parse(JSON.stringify(Game.snapshotState())); },
     move(dir) { return Game.tryMove(dir); },
     restart() { return Game.newGame(); },
     undo() { return Game.undo(); },
