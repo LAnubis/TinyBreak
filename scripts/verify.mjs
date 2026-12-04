@@ -259,7 +259,7 @@ try {
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
-    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
+    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 6 && hub.tabs === 4
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅/成就四标签（9+5+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
@@ -472,6 +472,20 @@ try {
     const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
+    // 六套皮肤全部可购买并应用（第 26 轮新增 d/e/f）
+    await evalExpr(cdp, 'window.Coins.debugGrant(20000)');
+    const skinCycle = await evalExpr(cdp, `(() => {
+      const out = [];
+      for (const id of ['b','c','d','e','f']) window.__gamebox.buySkin(id);
+      for (const id of ['a','b','c','d','e','f']) {
+        window.__gamebox.setSkin(id);
+        out.push({ id, applied: window.__gamebox.activeSkin() === id });
+      }
+      window.__gamebox.setSkin('a');
+      return out;
+    })()`);
+    const skinsOk = skinCycle.every((s) => s.applied);
+
     // 失败「后悔一步」：真实点击兑换 → 扣 200 → 恢复终局前盘面 → 每盘限 1 次
     const aliveBoard = [[2, 2, 4, 2], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
     const deadBoard = [[2, 4, 2, 4], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
@@ -500,7 +514,7 @@ try {
     const reviveBtn2 = await evalExpr(cdp, "document.getElementById('btn-revive')?.textContent ?? null");
     const reviveLimitOk = reviveBtn2 === null;
 
-    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && guardOk && reviveOk && reviveLimitOk;
+    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && guardOk && reviveOk && reviveLimitOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
@@ -512,6 +526,7 @@ try {
         newGameTierReset: { ok: newGameResetOk, walletDelta: w5 - w4 },
         skinShop: { ok: buyOk, walletAfterBuy: afterBuy.wallet, themeApplied: themeB, duplicateBuyRejected: buyAgain === false },
         skinPersist: { ok: skinPersistOk, afterReload },
+        allSkins: { ok: skinsOk, cycle: skinCycle },
         perGameRewardGuard: { ok: guardOk, note: '死盘终局 moveCount=0 <10 步 → 不发保底' },
         revive: { ok: reviveOk, price: wR0 - wR1, buttonText: reviveBtnText, restoredBoard: revivedSnap.board },
         reviveLimit: { ok: reviveLimitOk, secondButton: reviveBtn2 },

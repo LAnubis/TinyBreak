@@ -79,6 +79,9 @@
     { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 默认主题', price: 0 },
     { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 2000 },
     { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 极光渐变', price: 3000 },
+    { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 2500 },
+    { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 3500 },
+    { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 4500 },
     // 后续皮肤在此追加
   ];
 

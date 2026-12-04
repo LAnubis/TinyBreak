@@ -90,6 +90,76 @@ html, body {
   --tile-ink: #f5f3ff; --tile-ink-b: #f5f3ff; --tile-ink-c: #fff;
 }
 
+[data-skin="d"] {
+  --app-bg: linear-gradient(180deg, #f7f2e7, #efe7d6);
+  --text: #241d15; --text-dim: #8a7f70;
+  --panel-bg: rgba(255, 255, 255, .72); --panel-border: rgba(36, 29, 21, .12); --panel-shadow: 0 8px 20px rgba(36, 29, 21, .08);
+  --wallet-bg: linear-gradient(135deg, #2b2420, #4a3b30);
+  --wallet-border: transparent; --wallet-shadow: 0 12px 28px rgba(36, 29, 21, .22);
+  --accent-bg: #c2412d; --accent-ink: #fff7ed; --accent-solid: #c2412d;
+  --accent-glow: 0 10px 26px rgba(194, 65, 45, .3);
+  --coin-text: #b45309;
+  --coin-pill-bg: linear-gradient(135deg, #fbbf24, #f59e0b); --coin-pill-border: transparent;
+  --coin-pill-ink: #422006;
+  --cell-bg: rgba(36, 29, 21, .07);
+  --board-bg: rgba(255, 255, 255, .5); --board-border: rgba(36, 29, 21, .14);
+  --btn-ghost-bg: rgba(36, 29, 21, .07); --btn-ghost-ink: #57493b; --btn-ghost-border: rgba(36, 29, 21, .14);
+  --badge-bg: #eaddcc; --badge-ink: #8a7f70;
+  --tabbar-bg: rgba(247, 242, 231, .92); --tabbar-border: rgba(36, 29, 21, .1);
+  --toast-bg: rgba(36, 29, 21, .92);
+  --radius-card: 16px; --radius-btn: 14px;
+  --t2: #e9e0d1; --t4: #dbcdb5; --t8: #c4ae8d; --t16: #a98a63; --t32: #8a6844; --t64: #6b4a2f;
+  --t128: #c2412d; --t256: #a6372a; --t512: #7e2b22; --t1024: #3b2f26; --t2048: #b8860b;
+  --tile-ink: #241d15; --tile-ink-b: #fff7ed; --tile-ink-c: #fff7ed;
+}
+[data-skin="e"] {
+  --app-bg:
+    radial-gradient(420px 320px at 15% 10%, rgba(236, 72, 153, .32), transparent 65%),
+    radial-gradient(460px 380px at 90% 85%, rgba(34, 211, 238, .28), transparent 65%),
+    linear-gradient(180deg, #14082c, #0a0616);
+  --text: #f3eaff; --text-dim: rgba(243, 234, 255, .6);
+  --panel-bg: rgba(255, 255, 255, .09); --panel-border: rgba(255, 255, 255, .16); --panel-shadow: none;
+  --wallet-bg: linear-gradient(135deg, #2a1250, #4c1d95);
+  --wallet-border: rgba(236, 72, 153, .35); --wallet-shadow: 0 16px 40px rgba(88, 28, 160, .35);
+  --accent-bg: linear-gradient(135deg, #ec4899, #8b5cf6); --accent-ink: #fff; --accent-solid: #f472b6;
+  --accent-glow: 0 12px 28px rgba(236, 72, 153, .4);
+  --coin-text: #fde68a;
+  --coin-pill-bg: rgba(251, 191, 36, .2); --coin-pill-border: rgba(251, 191, 36, .45);
+  --coin-pill-ink: #fde68a;
+  --cell-bg: rgba(255, 255, 255, .08);
+  --board-bg: rgba(255, 255, 255, .06); --board-border: rgba(255, 255, 255, .16);
+  --btn-ghost-bg: rgba(255, 255, 255, .1); --btn-ghost-ink: #ece5ff; --btn-ghost-border: rgba(255, 255, 255, .18);
+  --badge-bg: rgba(255, 255, 255, .12); --badge-ink: rgba(243, 234, 255, .6);
+  --tabbar-bg: rgba(20, 8, 44, .92); --tabbar-border: rgba(255, 255, 255, .12);
+  --toast-bg: rgba(30, 15, 58, .95);
+  --radius-card: 20px; --radius-btn: 18px;
+  --t2: #2e1065; --t4: #4c1d95; --t8: #6d28d9; --t16: #8b5cf6; --t32: #a855f7; --t64: #d946ef;
+  --t128: #ec4899; --t256: #f43f5e; --t512: #fb7185; --t1024: #d97706; --t2048: #f59e0b;
+  --tile-ink: #f3eaff; --tile-ink-b: #fff; --tile-ink-c: #fff;
+}
+[data-skin="f"] {
+  --app-bg: linear-gradient(180deg, #eef4ea, #dfeadb);
+  --text: #1c2b1e; --text-dim: #6b7f6d;
+  --panel-bg: rgba(255, 255, 255, .75); --panel-border: rgba(28, 43, 30, .12); --panel-shadow: 0 8px 20px rgba(28, 43, 30, .08);
+  --wallet-bg: linear-gradient(135deg, #14532d, #2f7a45);
+  --wallet-border: transparent; --wallet-shadow: 0 12px 28px rgba(28, 43, 30, .2);
+  --accent-bg: #16a34a; --accent-ink: #f0fdf4; --accent-solid: #16a34a;
+  --accent-glow: 0 10px 26px rgba(22, 163, 74, .3);
+  --coin-text: #a16207;
+  --coin-pill-bg: linear-gradient(135deg, #fbbf24, #f59e0b); --coin-pill-border: transparent;
+  --coin-pill-ink: #422006;
+  --cell-bg: rgba(28, 43, 30, .08);
+  --board-bg: rgba(255, 255, 255, .55); --board-border: rgba(28, 43, 30, .14);
+  --btn-ghost-bg: rgba(28, 43, 30, .07); --btn-ghost-ink: #445747; --btn-ghost-border: rgba(28, 43, 30, .14);
+  --badge-bg: #e2efdd; --badge-ink: #6b7f6d;
+  --tabbar-bg: rgba(238, 244, 234, .92); --tabbar-border: rgba(28, 43, 30, .1);
+  --toast-bg: rgba(28, 43, 30, .92);
+  --radius-card: 20px; --radius-btn: 999px;
+  --t2: #dcebd8; --t4: #c3e0bc; --t8: #9fd394; --t16: #74c365; --t32: #4ead4a; --t64: #2f9e44;
+  --t128: #15803d; --t256: #ca8a04; --t512: #b45309; --t1024: #92400e; --t2048: #f59e0b;
+  --tile-ink: #1c2b1e; --tile-ink-b: #fff; --tile-ink-c: #fff;
+}
+
 /* ── 应用骨架 ─────────────────────────────── */
 #app {
   height: 100dvh;
@@ -410,6 +480,12 @@ html, body {
 .pv-b i:nth-child(3) { background: #bbf7d0; } .pv-b i:nth-child(4) { background: #f472b6; }
 .pv-c i:nth-child(1) { background: rgba(103, 232, 249, .6); } .pv-c i:nth-child(2) { background: rgba(167, 139, 250, .6); }
 .pv-c i:nth-child(3) { background: rgba(255, 255, 255, .25); } .pv-c i:nth-child(4) { background: rgba(232, 121, 249, .6); }
+.pv-d i:nth-child(1) { background: #c2412d; } .pv-d i:nth-child(2) { background: #dbcdb5; }
+.pv-d i:nth-child(3) { background: #241d15; } .pv-d i:nth-child(4) { background: #b8860b; }
+.pv-e i:nth-child(1) { background: #8b5cf6; } .pv-e i:nth-child(2) { background: #ec4899; }
+.pv-e i:nth-child(3) { background: #2e1065; } .pv-e i:nth-child(4) { background: #22d3ee; }
+.pv-f i:nth-child(1) { background: #16a34a; } .pv-f i:nth-child(2) { background: #9fd394; }
+.pv-f i:nth-child(3) { background: #14532d; } .pv-f i:nth-child(4) { background: #ca8a04; }
 .skin-meta { flex: 1; }
 .skin-btn {
   font: inherit; font-size: 13px; font-weight: 700; border: 0; cursor: pointer;
