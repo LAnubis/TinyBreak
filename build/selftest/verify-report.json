@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T15:02:52.616Z",
+  "generatedAt": "2026-12-04T15:05:24.498Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -222,7 +222,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.007199999988079071,
+          "avgMsPerMove": 0.005,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -347,27 +347,33 @@
           "cycle": [
             {
               "id": "a",
-              "applied": true
+              "applied": true,
+              "owned": true
             },
             {
               "id": "b",
-              "applied": true
+              "applied": true,
+              "owned": true
             },
             {
               "id": "c",
-              "applied": true
+              "applied": true,
+              "owned": true
             },
             {
               "id": "d",
-              "applied": true
+              "applied": true,
+              "owned": true
             },
             {
               "id": "e",
-              "applied": true
+              "applied": true,
+              "owned": true
             },
             {
               "id": "f",
-              "applied": true
+              "applied": true,
+              "owned": true
             }
           ]
         },
@@ -723,8 +729,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 13040,
-          "after": 13040
+          "before": 6540,
+          "after": 6540
         }
       },
       "evidence": {

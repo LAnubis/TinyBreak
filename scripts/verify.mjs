@@ -449,7 +449,8 @@ try {
     const w5 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const newGameResetOk = (w5 - w4) === 10;
 
-    // 皮肤商店：定向加币（测试钩子）→ 兑换 B → 切换生效 → 重复兑换拒绝
+    // 皮肤商店（正式版口径：先关测试解锁）→ 兑换 B → 切换生效 → 重复兑换拒绝
+    await evalExpr(cdp, 'window.Coins.setTestUnlock(false)');
     const wGranted = await evalExpr(cdp, 'window.Coins.debugGrant(5000)');
     await evalExpr(cdp, 'window.__gamebox.showView("hub"); window.__gamebox.switchTab("skins"); window.__gamebox.renderHub()');
     await evalExpr(cdp, "document.getElementById('toast').classList.add('hidden')");
@@ -472,19 +473,18 @@ try {
     const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
-    // 六套皮肤全部可购买并应用（第 26 轮新增 d/e/f）
-    await evalExpr(cdp, 'window.Coins.debugGrant(20000)');
+    // 测试期口径（第 27 轮）：全皮肤免购买可切换
+    await evalExpr(cdp, 'window.Coins.setTestUnlock(true)');
     const skinCycle = await evalExpr(cdp, `(() => {
       const out = [];
-      for (const id of ['b','c','d','e','f']) window.__gamebox.buySkin(id);
       for (const id of ['a','b','c','d','e','f']) {
         window.__gamebox.setSkin(id);
-        out.push({ id, applied: window.__gamebox.activeSkin() === id });
+        out.push({ id, applied: window.__gamebox.activeSkin() === id, owned: window.Coins.owns(id) });
       }
       window.__gamebox.setSkin('a');
       return out;
     })()`);
-    const skinsOk = skinCycle.every((s) => s.applied);
+    const skinsOk = skinCycle.every((s) => s.applied && s.owned);
 
     // 失败「后悔一步」：真实点击兑换 → 扣 200 → 恢复终局前盘面 → 每盘限 1 次
     const aliveBoard = [[2, 2, 4, 2], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];

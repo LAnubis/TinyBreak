@@ -175,6 +175,9 @@
   }
 
   function renderSkins() {
+    $('#skin-hint').textContent = window.Coins.isTestUnlock()
+      ? '测试期：全部皮肤已解锁、免费切换（正式版需金币兑换）。皮肤只改变视觉，不影响玩法数值。'
+      : '皮肤只改变视觉，不影响玩法与数值；后续将持续加入新皮肤。';
     const list = $('#skin-list');
     list.innerHTML = '';
     for (const skin of window.Coins.SKINS) {

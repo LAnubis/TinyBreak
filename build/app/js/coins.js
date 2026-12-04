@@ -85,6 +85,12 @@
     // 后续皮肤在此追加
   ];
 
+  /** ★ 测试期开关：true = 全部皮肤免购买解锁（当前 debug 测试）。
+   *  正式版打包前必须改为 false（金币兑换生效）。 */
+  let testUnlockAllSkins = true;
+  function setTestUnlock(v) { testUnlockAllSkins = !!v; }
+  function isTestUnlock() { return testUnlockAllSkins; }
+
   const state = {
     wallet: 0,
     totalEarned: 0,
@@ -141,7 +147,7 @@
     return true;
   }
 
-  function owns(skinId) { return state.ownedSkins.includes(skinId); }
+  function owns(skinId) { return testUnlockAllSkins || state.ownedSkins.includes(skinId); }
 
   function buySkin(skinId) {
     const skin = SKINS.find((s) => s.id === skinId);
@@ -271,6 +277,8 @@
     applySkin,
     claimDaily,
     claimGameFinish,
+    setTestUnlock,
+    isTestUnlock,
     recordGameEnd,
     checkAchievements,
     gameStats,
