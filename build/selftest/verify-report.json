@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T15:10:55.788Z",
+  "generatedAt": "2026-12-04T15:22:00.387Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -110,13 +110,13 @@
       "id": "input",
       "contract": "input",
       "name": "键盘方向键 + 触摸滑动均产生有效移动",
-      "status": "FAIL",
+      "status": "PASS",
       "details": {
-        "keyMoveDir": null,
-        "moveCount": "0 -> 0",
-        "tilesAfterFirstMove": 2,
+        "keyMoveDir": "left",
+        "moveCount": "0 -> 1",
+        "tilesAfterFirstMove": 3,
         "swipeDir": "left",
-        "swipeProducedMove": false
+        "swipeProducedMove": true
       },
       "evidence": {
         "screenshots": [
@@ -128,7 +128,7 @@
       "id": "coreLoop",
       "contract": "coreLoop",
       "name": "边界合并/无效移动/计分/生成概率/刷新恢复/真实对局",
-      "status": "FAIL",
+      "status": "PASS",
       "details": {
         "mergeUnits": [
           {
@@ -225,28 +225,28 @@
           }
         ],
         "invalidMoveNoSpawn": {
-          "ok": false,
-          "shakeFeedback": false
+          "ok": true,
+          "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005,
+          "avgMsPerMove": 0.008199999988079071,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
-          "ok": false,
-          "case22": 0,
+          "ok": true,
+          "case22": 4,
           "case448": {
-            "score": 0,
+            "score": 8,
             "firstRow": [
-              4,
-              4
+              8,
+              8
             ]
           }
         },
         "spawnDistribution": {
-          "two": 1794,
-          "four": 206,
-          "twoRatio": 0.897,
+          "two": 1792,
+          "four": 208,
+          "twoRatio": 0.896,
           "ok": true
         },
         "refreshRestore": {
@@ -748,9 +748,9 @@
     }
   ],
   "summary": {
-    "status": "FAIL",
-    "passed": 9,
-    "failed": 2,
+    "status": "PASS",
+    "passed": 11,
+    "failed": 0,
     "total": 11
   }
 }

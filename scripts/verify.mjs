@@ -288,6 +288,8 @@ try {
 
   /* ── 3/7 input ── */
   try {
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');   // 键盘仅游戏视图生效，显式声明上下文
+    await sleep(120);
     const before = await evalExpr(cdp, 'window.__game2048.snapshot()');
     let keyMove = null;
     for (const dir of ['left', 'up', 'right', 'down']) {
@@ -320,6 +322,8 @@ try {
 
   /* ── 4/7 coreLoop（边界回归/计分/生成概率/刷新恢复/真实对局） ── */
   try {
+    await evalExpr(cdp, 'window.__gamebox.showView("game")');
+    await sleep(120);
     const units = [];
     const cases = [
       { line: [2, 2, 2, 2], expect: [4, 4], gained: 8 },
