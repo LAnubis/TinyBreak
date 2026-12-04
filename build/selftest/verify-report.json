@@ -1,0 +1,401 @@
+{
+  "tool": "2048-demo-verify",
+  "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
+  "generatedAt": "2026-12-04T06:15:36.914Z",
+  "runtime": {
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "node": "v24.21.0",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "mobile": true
+    },
+    "url": "file:///C:/MyDocument/Project/2048/build/app/index.html?seed=42&fast=1",
+    "gameConfig": {
+      "size": 4,
+      "spawnTwoProb": 0.9,
+      "winTile": 2048,
+      "anim": {
+        "slide": 20,
+        "pop": 20,
+        "appear": 20
+      },
+      "inputThresholdPx": 24,
+      "undoDepth": 1,
+      "storageKey": "g2048:v1",
+      "bestKey": "g2048:best"
+    }
+  },
+  "checks": [
+    {
+      "id": "launch",
+      "contract": "launch",
+      "name": "页面加载、无报错、零外部请求（离线可用）",
+      "status": "PASS",
+      "details": {
+        "title": "2048 Demo",
+        "consoleErrors": [],
+        "externalRequests": []
+      },
+      "evidence": {}
+    },
+    {
+      "id": "render",
+      "contract": "render",
+      "name": "棋盘 4×4 渲染、开局恰 2 个方块",
+      "status": "PASS",
+      "details": {
+        "board": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "tilesCount": 2,
+        "cells": 16,
+        "tileEls": 2
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/01-render.png"
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "contract": "input",
+      "name": "键盘方向键 + 触摸滑动均产生有效移动",
+      "status": "PASS",
+      "details": {
+        "keyMoveDir": "left",
+        "moveCount": "0 -> 1",
+        "tilesAfterFirstMove": 3,
+        "swipeDir": "left",
+        "swipeProducedMove": true
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/02-after-input.png"
+        ]
+      }
+    },
+    {
+      "id": "coreLoop",
+      "contract": "coreLoop",
+      "name": "边界合并/无效移动/计分/生成概率/刷新恢复/真实对局",
+      "status": "PASS",
+      "details": {
+        "mergeUnits": [
+          {
+            "input": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "expected": [
+              4,
+              4
+            ],
+            "actual": [
+              4,
+              4
+            ],
+            "expectedGained": 8,
+            "actualGained": 8,
+            "ok": true
+          },
+          {
+            "input": [
+              4,
+              4,
+              8
+            ],
+            "expected": [
+              8,
+              8
+            ],
+            "actual": [
+              8,
+              8
+            ],
+            "expectedGained": 8,
+            "actualGained": 8,
+            "ok": true
+          },
+          {
+            "input": [
+              2,
+              2,
+              4
+            ],
+            "expected": [
+              4,
+              4
+            ],
+            "actual": [
+              4,
+              4
+            ],
+            "expectedGained": 4,
+            "actualGained": 4,
+            "ok": true
+          },
+          {
+            "input": [
+              2,
+              4,
+              2,
+              4
+            ],
+            "expected": [
+              2,
+              4,
+              2,
+              4
+            ],
+            "actual": [
+              2,
+              4,
+              2,
+              4
+            ],
+            "expectedGained": 0,
+            "actualGained": 0,
+            "ok": true
+          },
+          {
+            "input": [
+              8,
+              8,
+              8
+            ],
+            "expected": [
+              16,
+              8
+            ],
+            "actual": [
+              16,
+              8
+            ],
+            "expectedGained": 16,
+            "actualGained": 16,
+            "ok": true
+          },
+          {
+            "input": [],
+            "expected": [],
+            "actual": [],
+            "expectedGained": 0,
+            "actualGained": 0,
+            "ok": true
+          }
+        ],
+        "invalidMoveNoSpawn": {
+          "ok": true,
+          "before": {
+            "size": 4,
+            "board": [
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "score": 0,
+            "best": 0,
+            "moveCount": 0,
+            "won": false,
+            "keepPlaying": false,
+            "over": false,
+            "busy": false,
+            "tilesCount": 2
+          },
+          "after": {
+            "size": 4,
+            "board": [
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "score": 0,
+            "best": 0,
+            "moveCount": 0,
+            "won": false,
+            "keepPlaying": false,
+            "over": false,
+            "busy": false,
+            "tilesCount": 2
+          }
+        },
+        "scoring": {
+          "ok": true,
+          "case22": 4,
+          "case448": {
+            "score": 8,
+            "firstRow": [
+              8,
+              8
+            ]
+          }
+        },
+        "spawnDistribution": {
+          "two": 1792,
+          "four": 208,
+          "twoRatio": 0.896,
+          "ok": true,
+          "note": "2000 次采样，期望 twoRatio≈0.90"
+        },
+        "refreshRestore": {
+          "ok": true,
+          "pre": {
+            "score": 8,
+            "moveCount": 1
+          },
+          "post": {
+            "score": 8,
+            "moveCount": 1
+          }
+        },
+        "autoplay": {
+          "ok": true,
+          "moves": 135,
+          "finalScore": 1088,
+          "maxTile": 64,
+          "winSeenReal": false,
+          "overSeenReal": true
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/03-midgame.png",
+          "build/selftest/shots/04-autoplay-end.png"
+        ],
+        "testApis": [
+          "slideLine(纯逻辑)",
+          "setupBoard(场景构造)",
+          "snapshot/evaluateMove(只读)",
+          "restart(真实重开)"
+        ]
+      }
+    },
+    {
+      "id": "outcome",
+      "contract": "outcome",
+      "name": "胜利弹层可继续 / 满盘判负弹层",
+      "status": "PASS",
+      "details": {
+        "win": {
+          "ok": true,
+          "overlay": "\n      🎉 你赢了！\n      合出 2048！当前分数 2048\n      继续挑战重新开始\n    ",
+          "scenario": "setupBoard([1024,1024,...]) + 真实 ArrowLeft"
+        },
+        "continueAfterWin": {
+          "ok": true
+        },
+        "gameOver": {
+          "ok": true,
+          "overlay": "\n      游戏结束\n      最终分数 0 · 移动 0 步\n      再来一局\n    ",
+          "scenario": "setupBoard(满盘死局) + 真实 ArrowLeft 触发判负"
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/05-win.png",
+          "build/selftest/shots/06-gameover.png"
+        ]
+      }
+    },
+    {
+      "id": "restart",
+      "contract": "restart",
+      "name": "重开回初态（弹层按钮 + 工具栏两段确认防误触）",
+      "status": "PASS",
+      "details": {
+        "afterOverlayButton": {
+          "tiles": 2,
+          "score": 0,
+          "moveCount": 0
+        },
+        "confirmButtonText": "确认重开？",
+        "afterToolbarRestart": {
+          "tiles": 2,
+          "score": 0,
+          "moveCount": 0
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/07-restart.png"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "status": "PASS",
+    "passed": 6,
+    "failed": 0,
+    "total": 6
+  }
+}

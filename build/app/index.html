@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f172a">
+<title>2048 Demo</title>
+<!--
+  2048 手机端离线 demo（灰盒阶段）
+  ═══════════════════════════════════════
+  · 单文件、零外部请求：发到手机用浏览器/文件管理器直接打开即可离线游玩
+  · 入口约定：build/app/index.html（DSH 游戏标签页预览入口）
+  · 玩法参数全部集中在 CONFIG，调参请改那里，不要散落魔法数字
+  · URL 调试参数（测试/验证用，不影响正常游玩）：
+      ?seed=42   固定随机种子（可复现对局）
+      ?fast=1    动画加速（供自动化验证用）
+  · 测试接口：window.__game2048（见文件末尾 JSDoc），game-qa 盲玩不允许使用
+-->
+<style>
+  :root {
+    --bg: #0f172a;          /* 页面底色 */
+    --panel: #1e293b;       /* 面板 */
+    --cell: #334155;        /* 空格子 */
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --accent: #2dd4bf;      /* 强调色 */
+    --danger: #f87171;
+    --radius: 12px;
+    --board-pad: 10px;
+    --gap: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  }
+  header {
+    width: min(92vw, 460px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 { font-size: 34px; letter-spacing: 1px; }
+  h1 small { display: block; font-size: 11px; color: var(--text-dim); letter-spacing: 3px; font-weight: 400; }
+  .scores { display: flex; gap: 8px; }
+  .score-box {
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 6px 14px;
+    text-align: center;
+    min-width: 76px;
+  }
+  .score-box .label { font-size: 10px; color: var(--text-dim); letter-spacing: 2px; }
+  .score-box .value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score-box.bump .value { animation: bump .18s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 45% { transform: scale(1.22); color: var(--accent); } 100% { transform: scale(1); } }
+
+  /* ── 棋盘 ─────────────────────────── */
+  #board-wrap { position: relative; width: min(92vw, 460px, 62vh); }
+  #board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--panel);
+    border-radius: var(--radius);
+    touch-action: none;          /* 滑动时不触发页面滚动/缩放 */
+  }
+  .cell {
+    position: absolute;
+    background: var(--cell);
+    border-radius: 8px;
+  }
+  .tile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    z-index: 2;
+    will-change: transform;
+  }
+  .tile.anim { transition: transform var(--slide-ms, 130ms) ease-in-out; }
+  .tile .face {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+  }
+  .tile .face.pop { animation: pop var(--pop-ms, 130ms) ease; }
+  .tile .face.appear { animation: appear var(--appear-ms, 130ms) ease; }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+  @keyframes appear {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── 工具栏 ────────────────────────── */
+  .toolbar {
+    width: min(92vw, 460px);
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  button {
+    font: inherit;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--panel);
+    cursor: pointer;
+  }
+  button:active { transform: scale(.96); }
+  button.primary { background: var(--accent); color: #042f2e; }
+  button.danger { background: var(--danger); color: #450a0a; }
+  button:disabled { opacity: .35; }
+  .hint { width: min(92vw, 460px); text-align: center; color: var(--text-dim); font-size: 12px; line-height: 1.7; }
+
+  /* ── 弹层 ─────────────────────────── */
+  #overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    background: rgba(15, 23, 42, .86);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    animation: fade .25s ease;
+  }
+  #overlay.hidden { display: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  #overlay .big { font-size: 30px; font-weight: 800; }
+  #overlay.win .big { color: var(--accent); }
+  #overlay.over .big { color: var(--danger); }
+  #overlay .sub { color: var(--text-dim); font-size: 14px; }
+  #overlay .row { display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>2048<small>MOBILE DEMO</small></h1>
+    <div class="scores">
+      <div class="score-box" id="box-score"><div class="label">分数</div><div class="value" id="score">0</div></div>
+      <div class="score-box"><div class="label">最佳</div><div class="value" id="best">0</div></div>
+    </div>
+  </header>
+
+  <div id="board-wrap">
+    <div id="board"></div>
+    <div id="overlay" class="hidden">
+      <div class="big" id="overlay-title"></div>
+      <div class="sub" id="overlay-sub"></div>
+      <div class="row" id="overlay-actions"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button id="btn-undo">↩ 撤销一步</button>
+    <button id="btn-restart" class="primary">重新开始</button>
+  </div>
+  <div class="hint">
+    滑动屏幕或按方向键移动方块，相同数字相撞合并。<br>
+    合出 <b>2048</b> 即获胜，可以继续挑战更高分。
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG —— 全部玩法参数（调参只改这里）
+   ═══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  size: 4,                  // 棋盘边长
+  spawnTwoProb: 0.9,        // 新方块为 2 的概率（原版规则 90% 2 / 10% 4）
+  winTile: 2048,            // 胜利目标方块
+  anim: { slide: 130, pop: 130, appear: 130 },   // 动画时长 ms（手感目标：≤150ms）
+  inputThresholdPx: 24,     // 滑动判定阈值（防误触）
+  undoDepth: 1,             // 撤销步数
+  storageKey: 'g2048:v1',   // localStorage 存档键
+  bestKey: 'g2048:best',    // 最高分键
+};
+
+/* URL 调试参数 */
+const params = new URLSearchParams(location.search);
+const SEED_PARAM = params.has('seed') ? (Number(params.get('seed')) >>> 0) : null;
+if (params.get('fast') === '1') CONFIG.anim = { slide: 20, pop: 20, appear: 20 };
+
+/* ═══════════════════════════════════════════════════════════════
+   可复现随机数（mulberry32）：?seed= 固定种子，状态可随存档保存
+   ═══════════════════════════════════════════════════════════════ */
+let rngState = SEED_PARAM ?? ((Date.now() ^ (Math.random() * 0xffffffff)) >>> 0);
+function rand() {
+  rngState = (rngState + 0x6D2B79F5) | 0;
+  let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function spawnValue() { return rand() < CONFIG.spawnTwoProb ? 2 : 4; }
+
+/* ═══════════════════════════════════════════════════════════════
+   纯逻辑（无 DOM）—— 每次移动按“行”结算：
+   压缩 → 相邻同值合并（每块每步只参与一次）→ 再压缩
+   line[0] 是移动方向上最靠墙的一端
+   ═══════════════════════════════════════════════════════════════ */
+function slideLine(line) {
+  const src = line.filter(Boolean);
+  const out = [];        // { value, merged:boolean }
+  const moves = [];      // { index: 源在 src 中的下标, target: 目标下标, mergedWith: 源下标|null }
+  const merges = [];     // { target, value }
+  let gained = 0;
+  let i = 0, target = 0;
+  while (i < src.length) {
+    if (i + 1 < src.length && src[i].value === src[i + 1].value) {
+      const value = src[i].value * 2;
+      out.push({ value, merged: true });
+      merges.push({ target, value });
+      gained += value;
+      moves.push({ index: i, target, mergedWith: i + 1 });
+      moves.push({ index: i + 1, target, mergedWith: i });
+      i += 2;
+    } else {
+      out.push({ value: src[i].value, merged: false });
+      moves.push({ index: i, target, mergedWith: null });
+      i += 1;
+    }
+    target += 1;
+  }
+  return { out, moves, merges, gained };
+}
+
+/* 判断棋盘是否已无可动（满盘且无相邻同值） */
+function isDeadBoard(grid, size) {
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const v = grid[r][c];
+      if (v === 0) return false;
+      if (c + 1 < size && v === grid[r][c + 1]) return false;
+      if (r + 1 < size && v === grid[r + 1][c]) return false;
+    }
+  }
+  return true;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   游戏控制器
+   ═══════════════════════════════════════════════════════════════ */
+const boardEl = document.getElementById('board');
+const scoreEl = document.getElementById('score');
+const bestEl = document.getElementById('best');
+const boxScoreEl = document.getElementById('box-score');
+const overlayEl = document.getElementById('overlay');
+const overlayTitleEl = document.getElementById('overlay-title');
+const overlaySubEl = document.getElementById('overlay-sub');
+const overlayActionsEl = document.getElementById('overlay-actions');
+const btnUndo = document.getElementById('btn-undo');
+const btnRestart = document.getElementById('btn-restart');
+
+const Game = {
+  size: CONFIG.size,
+  tiles: new Map(),     // id -> { id, value, r, c, el, face }
+  grid: [],             // [r][c] -> tile | null
+  score: 0,
+  best: 0,
+  moveCount: 0,
+  won: false,           // 本局是否已达成 2048
+  keepPlaying: false,   // 胜利后选择继续
+  over: false,
+  busy: false,          // 动画中
+  nextId: 1,
+  undoSnapshot: null,
+  geom: { cell: 0, gap: 10, pad: 10 },
+
+  /* ── 初始化 ── */
+  init() {
+    this.best = Number(localStorage.getItem(CONFIG.bestKey)) || 0;
+    bestEl.textContent = this.best;
+    this.buildGrid();
+    if (!this.restore()) this.newGame();
+    window.addEventListener('resize', () => this.layout(true));
+    this.bindInput();
+  },
+
+  buildGrid() {
+    boardEl.querySelectorAll('.cell').forEach(e => e.remove());
+    this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+    // 背景格子
+    for (let r = 0; r < this.size; r++) {
+      for (let c = 0; c < this.size; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        boardEl.appendChild(cell);
+      }
+    }
+    this.layout(true);
+  },
+
+  /* ── 布局：按棋盘像素尺寸摆放格子与方块 ── */
+  layout(instant) {
+    const rect = boardEl.getBoundingClientRect();
+    const gap = Math.max(6, rect.width * 0.024);
+    const pad = gap;
+    const cell = (rect.width - pad * 2 - gap * (this.size - 1)) / this.size;
+    this.geom = { cell, gap, pad };
+    const pos = (r, c) => ({
+      x: pad + c * (cell + gap),
+      y: pad + r * (cell + gap),
+    });
+    // 背景格
+    const cells = boardEl.querySelectorAll('.cell');
+    let k = 0;
+    for (let r = 0; r < this.size; r++) {
+      for (let c = 0; c < this.size; c++) {
+        const { x, y } = pos(r, c);
+        const el = cells[k++];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.width = cell + 'px';
+        el.style.height = cell + 'px';
+      }
+    }
+    // 方块
+    for (const t of this.tiles.values()) {
+      if (instant) t.el.classList.remove('anim');
+      this.placeTile(t);
+      if (instant) void t.el.offsetWidth; // 强制回流，恢复过渡
+    }
+    if (instant) for (const t of this.tiles.values()) t.el.classList.add('anim');
+  },
+
+  placeTile(t) {
+    const { cell, gap, pad } = this.geom;
+    const x = pad + t.c * (cell + gap);
+    const y = pad + t.r * (cell + gap);
+    t.el.style.width = cell + 'px';
+    t.el.style.height = cell + 'px';
+    t.el.style.transform = `translate(${x}px, ${y}px)`;
+    t.face.style.fontSize = (cell * (t.value >= 1024 ? 0.32 : t.value >= 128 ? 0.38 : 0.46)) + 'px';
+    t.face.style.background = tileColor(t.value);
+    t.face.textContent = t.value;
+  },
+
+  /* ── 新局 ── */
+  newGame() {
+    if (SEED_PARAM != null) rngState = SEED_PARAM; // 种子局：每次重开结果一致（测试可复现）
+    for (const t of this.tiles.values()) t.el.remove();
+    this.tiles.clear();
+    this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+    this.score = 0;
+    this.moveCount = 0;
+    this.won = false;
+    this.keepPlaying = false;
+    this.over = false;
+    this.undoSnapshot = null;
+    hideOverlay();
+    this.spawnTile(true);
+    this.spawnTile(true);
+    this.updateScore();
+    this.persist();
+  },
+
+  /* ── 生成新方块 ── */
+  spawnTile(instant) {
+    const empty = [];
+    for (let r = 0; r < this.size; r++) {
+      for (let c = 0; c < this.size; c++) {
+        if (!this.grid[r][c]) empty.push({ r, c });
+      }
+    }
+    if (!empty.length) return null;
+    const { r, c } = empty[Math.floor(rand() * empty.length)];
+    const t = this.createTile(spawnValue(), r, c);
+    if (!instant) {
+      t.face.classList.add('appear');
+      setTimeout(() => t.face.classList.remove('appear'), CONFIG.anim.appear + 20);
+    }
+    return t;
+  },
+
+  createTile(value, r, c) {
+    const el = document.createElement('div');
+    el.className = 'tile anim';
+    const face = document.createElement('div');
+    face.className = 'face';
+    el.appendChild(face);
+    boardEl.appendChild(el);
+    const t = { id: this.nextId++, value, r, c, el, face };
+    this.tiles.set(t.id, t);
+    this.grid[r][c] = t;
+    this.placeTile(t);
+    return t;
+  },
+
+  /* ── 尝试移动；返回是否有效 ── */
+  tryMove(dir) {
+    if (this.busy || this.over) return false;
+    if (!overlayEl.classList.contains('hidden')) return false; // 弹层期间拦截输入
+    const size = this.size;
+    // 收集按移动方向排列的 4 条线（line[0] 靠墙）
+    const lines = [];
+    for (let i = 0; i < size; i++) {
+      const line = [];
+      for (let j = 0; j < size; j++) {
+        let r, c;
+        if (dir === 'left')  { r = i; c = j; }
+        if (dir === 'right') { r = i; c = size - 1 - j; }
+        if (dir === 'up')    { r = j; c = i; }
+        if (dir === 'down')  { r = size - 1 - j; c = i; }
+        line.push({ tile: this.grid[r][c], r, c });
+      }
+      lines.push(line);
+    }
+
+    const ops = [];          // 每个源方块的移动指令
+    const mergeRemovals = []; // 被吸收的方块（动画后移除）
+    const mergeEvents = [];   // 合并结果 { tile: 幸存方块, value, r, c }
+    let gained = 0;
+    let changed = false;
+
+    for (const line of lines) {
+      const src = line.filter(x => x.tile);
+      const res = slideLine(src.map(x => ({ value: x.tile.value })));
+      for (const m of res.moves) {
+        const from = src[m.index];
+        const to = line[m.target];
+        ops.push({ tile: from.tile, toR: to.r, toC: to.c });
+        if (from.r !== to.r || from.c !== to.c) changed = true;
+        if (m.mergedWith !== null && m.mergedWith < m.index) {
+          // 合并对中靠后的一块 → 被吸收
+          mergeRemovals.push(from.tile);
+        }
+      }
+      for (const mg of res.merges) {
+        const to = line[mg.target];
+        // 幸存者 = 合并对中靠前（更靠墙）的那块
+        const survMove = res.moves.find(m => m.target === mg.target);
+        mergeEvents.push({ tile: src[survMove.index].tile, value: mg.value, r: to.r, c: to.c });
+        changed = true;
+      }
+      gained += res.gained;
+    }
+
+    if (!changed) {
+      // 无效移动：不生成、不计分；但要检查死盘
+      if (isDeadBoard(this.gridValues(), size)) this.gameOver();
+      return false;
+    }
+
+    // 撤销快照
+    this.undoSnapshot = this.snapshotState();
+    this.moveCount += 1;
+    this.score += gained;
+
+    // 执行动画
+    this.busy = true;
+    for (const op of ops) {
+      op.tile.r = op.toR;
+      op.tile.c = op.toC;
+      this.placeTile(op.tile);
+    }
+
+    setTimeout(() => {
+      // 清理被吸收方块，更新合并结果
+      for (const t of mergeRemovals) {
+        this.tiles.delete(t.id);
+        t.el.remove();
+      }
+      for (const me of mergeEvents) {
+        const t = me.tile;
+        t.value = me.value;
+        t.r = me.r;
+        t.c = me.c;
+        this.placeTile(t);
+        t.face.classList.remove('pop');
+        void t.face.offsetWidth;
+        t.face.classList.add('pop');
+        setTimeout(() => t.face.classList.remove('pop'), CONFIG.anim.pop + 20);
+      }
+      // 同步 grid（合并后吸收格清空）
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          this.grid[r][c] = null;
+        }
+      }
+      for (const t of this.tiles.values()) this.grid[t.r][t.c] = t;
+
+      this.spawnTile(false);
+      this.updateScore();
+      this.busy = false;
+
+      // 胜利检查
+      if (!this.won && !this.keepPlaying) {
+        for (const t of this.tiles.values()) {
+          if (t.value >= CONFIG.winTile) { this.won = true; break; }
+        }
+      }
+      this.persist();
+      if (this.won && !this.keepPlaying) {
+        this.showWin();
+      } else if (isDeadBoard(this.gridValues(), size)) {
+        this.gameOver();
+      }
+      this.flushQueue();
+    }, CONFIG.anim.slide);
+    return true;
+  },
+
+  /* ── 输入：一格队列（动画中再按键先存一次） ── */
+  queued: null,
+  inputMove(dir) {
+    if (this.busy) { this.queued = dir; return; }
+    this.tryMove(dir);
+  },
+  flushQueue() {
+    if (this.queued) {
+      const d = this.queued;
+      this.queued = null;
+      this.tryMove(d);
+    }
+  },
+
+  /* ── 分数/状态 ── */
+  updateScore() {
+    scoreEl.textContent = this.score;
+    if (this.score > this.best) {
+      this.best = this.score;
+      localStorage.setItem(CONFIG.bestKey, String(this.best));
+    }
+    bestEl.textContent = this.best;
+    boxScoreEl.classList.remove('bump');
+    void boxScoreEl.offsetWidth;
+    boxScoreEl.classList.add('bump');
+    btnUndo.disabled = !this.undoSnapshot;
+  },
+
+  gridValues() {
+    return this.grid.map(row => row.map(t => (t ? t.value : 0)));
+  },
+
+  snapshotState() {
+    return {
+      tiles: [...this.tiles.values()].map(t => ({ value: t.value, r: t.r, c: t.c })),
+      score: this.score,
+      moveCount: this.moveCount,
+      won: this.won,
+      keepPlaying: this.keepPlaying,
+      over: this.over,
+      rngState,
+    };
+  },
+
+  /* ── 撤销一步 ── */
+  undo() {
+    if (!this.undoSnapshot || this.busy) return;
+    this.restoreState(this.undoSnapshot);
+    this.undoSnapshot = null;
+    hideOverlay();
+    this.updateScore();
+    this.persist();
+  },
+
+  /* ── 重开（防误触：两次确认） ── */
+  restartArm() {
+    if (btnRestart.dataset.armed === '1') {
+      delete btnRestart.dataset.armed;
+      btnRestart.textContent = '重新开始';
+      btnRestart.classList.remove('danger');
+      btnRestart.classList.add('primary');
+      this.newGame();
+    } else {
+      btnRestart.dataset.armed = '1';
+      btnRestart.textContent = '确认重开？';
+      btnRestart.classList.remove('primary');
+      btnRestart.classList.add('danger');
+      clearTimeout(this._armTimer);
+      this._armTimer = setTimeout(() => {
+        delete btnRestart.dataset.armed;
+        btnRestart.textContent = '重新开始';
+        btnRestart.classList.remove('danger');
+        btnRestart.classList.add('primary');
+      }, 3000);
+    }
+  },
+
+  /* ── 弹层 ── */
+  showWin() {
+    overlayEl.className = 'win';
+    overlayTitleEl.textContent = '🎉 你赢了！';
+    overlaySubEl.textContent = `合出 ${CONFIG.winTile}！当前分数 ${this.score}`;
+    overlayActionsEl.innerHTML = '';
+    const cont = document.createElement('button');
+    cont.className = 'primary';
+    cont.textContent = '继续挑战';
+    cont.addEventListener('click', () => {
+      this.keepPlaying = true;
+      hideOverlay();
+      this.persist();
+    });
+    const again = document.createElement('button');
+    again.textContent = '重新开始';
+    again.addEventListener('click', () => this.newGame());
+    overlayActionsEl.append(cont, again);
+    overlayEl.classList.remove('hidden');
+    this.persist();
+  },
+
+  gameOver() {
+    this.over = true;
+    overlayEl.className = 'over';
+    overlayTitleEl.textContent = '游戏结束';
+    overlaySubEl.textContent = `最终分数 ${this.score} · 移动 ${this.moveCount} 步`;
+    overlayActionsEl.innerHTML = '';
+    const again = document.createElement('button');
+    again.className = 'primary';
+    again.textContent = '再来一局';
+    again.addEventListener('click', () => this.newGame());
+    overlayActionsEl.append(again);
+    overlayEl.classList.remove('hidden');
+    this.persist();
+  },
+
+  /* ── 存档（刷新恢复） ── */
+  persist() {
+    try {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.snapshotState()));
+    } catch (e) { /* 隐私模式等场景忽略 */ }
+  },
+
+  restore() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return false;
+      const s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.tiles) || s.tiles.length < 2) return false;
+      this.restoreState(s);
+      if (s.over) this.gameOver();
+      else if (s.won && !s.keepPlaying) this.showWin();
+      return true;
+    } catch (e) { return false; }
+  },
+
+  restoreState(s) {
+    for (const t of this.tiles.values()) t.el.remove();
+    this.tiles.clear();
+    this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
+    this.score = s.score | 0;
+    this.moveCount = s.moveCount | 0;
+    this.won = !!s.won;
+    this.keepPlaying = !!s.keepPlaying;
+    this.over = !!s.over;
+    rngState = (s.rngState ?? rngState) >>> 0;
+    for (const t of s.tiles) this.createTile(t.value, t.r, t.c);
+    this.updateScore();
+  },
+
+  /* ── 输入绑定 ── */
+  bindInput() {
+    document.addEventListener('keydown', (e) => {
+      const map = {
+        ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+        a: 'left', d: 'right', w: 'up', s: 'down',
+        A: 'left', D: 'right', W: 'up', S: 'down',
+      };
+      const dir = map[e.key];
+      if (dir) {
+        e.preventDefault();
+        this.inputMove(dir);
+      }
+    });
+
+    // 触摸滑动
+    let sx = 0, sy = 0, tracking = false;
+    const onTouchStart = (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+      sx = t.clientX; sy = t.clientY;
+      tracking = true;
+    };
+    const onTouchMove = (e) => { if (tracking) e.preventDefault(); };
+    const onTouchEnd = (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      const adx = Math.abs(dx), ady = Math.abs(dy);
+      const th = CONFIG.inputThresholdPx;
+      if (Math.max(adx, ady) < th) return;
+      if (adx > ady) this.inputMove(dx > 0 ? 'right' : 'left');
+      else this.inputMove(dy > 0 ? 'down' : 'up');
+    };
+    boardEl.addEventListener('touchstart', onTouchStart, { passive: true });
+    boardEl.addEventListener('touchmove', onTouchMove, { passive: false });
+    boardEl.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    btnUndo.addEventListener('click', () => this.undo());
+    btnRestart.addEventListener('click', () => this.restartArm());
+  },
+};
+
+function hideOverlay() { overlayEl.classList.add('hidden'); }
+
+function tileColor(v) {
+  const map = {
+    2: '#475569', 4: '#52627a', 8: '#0e7490', 16: '#0891b2',
+    32: '#0d9488', 64: '#14b8a6', 128: '#2dd4bf', 256: '#34d399',
+    512: '#4ade80', 1024: '#a3e635', 2048: '#facc15',
+  };
+  return map[v] ?? '#f59e0b';
+}
+
+Game.init();
+
+/* ═══════════════════════════════════════════════════════════════
+   测试接口（供 scripts/verify.mjs 与 game-qa 的 verify 命令使用；
+   盲玩验收不允许调用本接口）
+   ═══════════════════════════════════════════════════════════════ */
+window.__game2048 = {
+  config: CONFIG,
+  /** 当前状态快照（只读） */
+  snapshot() {
+    return {
+      size: Game.size,
+      board: Game.gridValues(),
+      score: Game.score,
+      best: Game.best,
+      moveCount: Game.moveCount,
+      won: Game.won,
+      keepPlaying: Game.keepPlaying,
+      over: Game.over,
+      busy: Game.busy,
+      tilesCount: Game.tiles.size,
+    };
+  },
+  /** 纯逻辑：单行滑动结算（边界回归用） */
+  slideLine,
+  /** 纯逻辑：死盘判定 */
+  isDeadBoard,
+  /** 模拟某方向移动，返回 {changed, gained, emptyAfter}，不改变状态 */
+  evaluateMove(dir) {
+    const size = Game.size;
+    const before = Game.gridValues();
+    let changed = false, gained = 0;
+    for (let i = 0; i < size; i++) {
+      const line = [];
+      for (let j = 0; j < size; j++) {
+        let r, c;
+        if (dir === 'left')  { r = i; c = j; }
+        if (dir === 'right') { r = i; c = size - 1 - j; }
+        if (dir === 'up')    { r = j; c = i; }
+        if (dir === 'down')  { r = size - 1 - j; c = i; }
+        line.push({ value: before[r][c] });
+      }
+      const src = line.filter(x => x.value !== 0);
+      const res = slideLine(src.map(x => ({ value: x.value })));
+      for (const m of res.moves) {
+        const from = src[m.index];
+        const to = line[m.target];
+        if (from !== to) changed = true;
+      }
+      if (res.merges.length) changed = true;
+      gained += res.gained;
+    }
+    const after = simulateBoard(before, dir, size);
+    let emptyAfter = 0;
+    for (const row of after) for (const v of row) if (v === 0) emptyAfter++;
+    return { changed, gained, emptyAfter };
+  },
+  /** 供测试的生成概率采样（走真实 spawnValue/rand 代码路径） */
+  simulateSpawns(n) {
+    let two = 0, four = 0;
+    for (let i = 0; i < n; i++) (spawnValue() === 2 ? two++ : four++);
+    return { two, four, twoRatio: two / n };
+  },
+  /** 构造指定盘面（场景测试用）；board 为二维数组，0 表示空 */
+  setupBoard(board, { score = 0 } = {}) {
+    for (const t of Game.tiles.values()) t.el.remove();
+    Game.tiles.clear();
+    Game.grid = Array.from({ length: Game.size }, () => Array(Game.size).fill(null));
+    for (let r = 0; r < board.length; r++) {
+      for (let c = 0; c < board[r].length; c++) {
+        if (board[r][c]) Game.createTile(board[r][c], r, c);
+      }
+    }
+    Game.score = score;
+    Game.moveCount = 0;
+    Game.won = false;
+    Game.keepPlaying = false;
+    Game.over = false;
+    Game.undoSnapshot = null;
+    hideOverlay();
+    Game.updateScore();
+    Game.persist();
+  },
+  move(dir) { return Game.tryMove(dir); },
+  restart() { return Game.newGame(); },
+  undo() { return Game.undo(); },
+};
+
+/** 供 evaluateMove 用的纯模拟 */
+function simulateBoard(before, dir, size) {
+  const out = Array.from({ length: size }, () => Array(size).fill(0));
+  for (let i = 0; i < size; i++) {
+    const coords = [];
+    for (let j = 0; j < size; j++) {
+      let r, c;
+      if (dir === 'left')  { r = i; c = j; }
+      if (dir === 'right') { r = i; c = size - 1 - j; }
+      if (dir === 'up')    { r = j; c = i; }
+      if (dir === 'down')  { r = size - 1 - j; c = i; }
+      coords.push({ r, c });
+    }
+    const src = coords.filter(p => before[p.r][p.c] !== 0);
+    const res = slideLine(src.map(p => ({ value: before[p.r][p.c] })));
+    coords.forEach((p, idx) => { out[p.r][p.c] = idx < res.out.length ? res.out[idx].value : 0; });
+  }
+  return out;
+}
+</script>
+</body>
+</html>
