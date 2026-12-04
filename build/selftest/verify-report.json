@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T14:33:40.946Z",
+  "generatedAt": "2026-12-04T14:35:55.596Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -565,6 +565,10 @@
           "ok": true,
           "cells": 81,
           "entries": 1
+        },
+        "padCounts": {
+          "ok": true,
+          "format": "3（2）= 该数字还剩 2 个待填；归零置灰"
         },
         "notes": {
           "ok": true

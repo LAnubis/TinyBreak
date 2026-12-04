@@ -326,6 +326,19 @@
       errEl.textContent = this.errorCheck ? (errs ? `${errs} 处冲突` : '无冲突') : '检查关';
       coinsEl.textContent = '+' + this.coinsEarned;
       btnUndo.disabled = !this.undoStack.length || this.over;
+      this.updatePad();
+    },
+
+    /** 数字键余量提示：3（2）= 数字 3 还剩 2 个待填；归零置灰 */
+    updatePad() {
+      const counts = Array(10).fill(0);
+      for (const v of this.grid) if (v) counts[v]++;
+      for (const b of document.querySelectorAll('#sd-pad button[data-d]')) {
+        const d = Number(b.dataset.d);
+        const left = 9 - counts[d];
+        b.textContent = `${d}（${left}）`;
+        b.classList.toggle('done', left <= 0);
+      }
     },
 
     /* ── 存档 ── */

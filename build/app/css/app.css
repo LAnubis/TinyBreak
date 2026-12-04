@@ -159,6 +159,7 @@ html, body {
   padding: 11px 0; background: var(--panel-bg); color: var(--text);
 }
 .sd-pad button:active { transform: scale(.95); }
+.sd-pad button.done { opacity: .38; }
 .actions button.on { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
 
 /* ── 数字华容道 ── */

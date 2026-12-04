@@ -787,6 +787,17 @@ try {
     await click(cdp, '#sd-pad [data-d="5"]');
     await sleep(150);
     const sdAfterFill = await evalExpr(cdp, 'window.__sudoku.snapshot()');
+    // 数字键余量提示：3（2）格式 —— 每键显示 9-盘面计数
+    const padCountsOk = await evalExpr(cdp, `(() => {
+      const g = window.__sudoku.snapshot().grid;
+      for (let d = 1; d <= 9; d++) {
+        const left = 9 - g.filter(v => v === d).length;
+        const btn = document.querySelector('#sd-pad button[data-d="' + d + '"]');
+        if (!btn || btn.textContent.trim() !== d + '（' + left + '）') return false;
+        if (left > 0 && btn.classList.contains('done')) return false;
+      }
+      return true;
+    })()`);
     // 笔记：开笔记开关 → 点另一空格 → 点 3 → 记为候选
     await click(cdp, '#sd-notes');
     const noteIdx = await evalExpr(cdp, `window.__sudoku.snapshot().grid.findIndex((v, i) => v === 0 && i !== ${emptyIdx})`);
@@ -842,12 +853,13 @@ try {
     const sdPersistOk = sdPre === sdPost;
 
     const ok = sdMenu && diffCards === 4 && bankOk && sdCells === 81
-      && sdAfterFill.grid[emptyIdx] === 5 && notesOk && errOk && undoOk && winOk && sdPersistOk;
+      && sdAfterFill.grid[emptyIdx] === 5 && padCountsOk && notesOk && errOk && undoOk && winOk && sdPersistOk;
     record('sudoku', 'sudoku', '数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ok: sdMenu && diffCards === 4, diffCards },
         bank: { ok: bankOk, ...bankInfo },
         fill: { ok: sdCells === 81 && sdAfterFill.grid[emptyIdx] === 5, cells: sdCells, entries: sdAfterFill.entries },
+        padCounts: { ok: padCountsOk, format: '3（2）= 该数字还剩 2 个待填；归零置灰' },
         notes: { ok: notesOk },
         errorCheck: { ok: errOk, on: errOn, off: errOff },
         paidUndo: { ok: undoOk, price: wS0 - wS1, grid1: undoSnap.grid[1] },
