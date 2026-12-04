@@ -73,7 +73,7 @@
   let achGameTab = '2048';
   function renderAchTabs() {
     const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
-    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看' };
+    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看', tetris: '方块' };
     $('#ach-tabs').innerHTML = games
       .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
       .join('');
@@ -171,6 +171,8 @@
     $('#gm-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#llk-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#llk-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#tt-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
     renderAchList();
@@ -296,6 +298,16 @@
     if (!card) return;
     window.GameLLK.newGame(card.dataset.diff);
     showView('llkgame');
+    renderHub();
+  });
+  $('#row-tetris').addEventListener('click', () => showView('tetris'));
+  $('#tt-menu-back').addEventListener('click', () => showView('hub'));
+  $('#tt-back').addEventListener('click', () => showView('tetris'));
+  $('#tt-diff-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    window.GameTetris.newGame(card.dataset.diff);
+    showView('tetrisgame');
     renderHub();
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
@@ -470,6 +482,25 @@
     window.GameLLK.newGame(window.__llk.snapshot().difficulty);
   });
   $('#llk-to-hub').addEventListener('click', () => showView('hub'));
+
+  /* ── 俄罗斯方块 ── */
+  window.GameTetris.init({
+    onGameStart() { renderHub(); },
+    onGameEnd({ score, lines, level, coinsEarned, isRecord }) {
+      renderHub();
+      showToast(`🧱 俄罗斯方块结束：${score.toLocaleString('en-US')} 分 · ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+  $('#tt-again').addEventListener('click', () => {
+    window.GameTetris.newGame(window.GameTetris.difficulty);
+  });
+  $('#tt-to-hub').addEventListener('click', () => showView('hub'));
 
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();

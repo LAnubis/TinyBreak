@@ -105,6 +105,7 @@ const KEYS = {
   right: { key: 'ArrowRight', code: 'ArrowRight', vk: 39 },
   up: { key: 'ArrowUp', code: 'ArrowUp', vk: 38 },
   down: { key: 'ArrowDown', code: 'ArrowDown', vk: 40 },
+  space: { key: ' ', code: 'Space', vk: 32 },
 };
 async function pressKey(cdp, dir) {
   const k = KEYS[dir];
@@ -112,7 +113,10 @@ async function pressKey(cdp, dir) {
   await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k.key, code: k.code, windowsVirtualKeyCode: k.vk, nativeVirtualKeyCode: k.vk });
 }
 async function click(cdp, selector) {
-  const pt = await evalExpr(cdp, `(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw new Error('no element ${selector}');const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  // 先滚动到目标（大厅 6+ 行后元素可能在折叠区外，直接按坐标点会点空）
+  await evalExpr(cdp, `(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw new Error('no element ${selector}');if(e.scrollIntoView)e.scrollIntoView({block:'center',inline:'center'});return true})()`);
+  await sleep(80);
+  const pt = await evalExpr(cdp, `(()=>{const e=document.querySelector(${JSON.stringify(selector)});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
   await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
 }
@@ -248,6 +252,9 @@ try {
     await click(cdp, '#ach-tabs [data-game="llk"]');
     await sleep(150);
     const achLLK = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="tetris"]');
+    await sleep(150);
+    const achTetris = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -283,11 +290,11 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameRows === 5 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && modesVisible && modeCards === 2
+    const ok = hub.panelVisible && hub.gameRows === 6 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就六标签（9+5+6+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就七标签（9+5+6+6+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -1102,6 +1109,71 @@ try {
     record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });
   }
 
+  /* ── tetris（俄罗斯方块：移动/旋转/硬降消行/结束结算/存档） ── */
+  try {
+    const ttShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-tetris');
+    await sleep(200);
+    const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), cards: document.querySelectorAll('#tt-diff-grid .mode-card').length })`);
+    await click(cdp, '#tt-diff-grid [data-diff="easy"]');
+    await sleep(250);
+    const ttNew = await evalExpr(cdp, `(() => { const s = window.__tetris.snapshot(); return { cells: document.querySelectorAll('#tt-board .tt-cell').length, piece: !!s.piece, level: s.level }; })()`);
+    // 键盘：左移/旋转/软降
+    const p0 = await evalExpr(cdp, 'window.__tetris.snapshot().piece');
+    await pressKey(cdp, 'left');
+    await sleep(120);
+    await pressKey(cdp, 'up');
+    await sleep(120);
+    await pressKey(cdp, 'down');
+    await sleep(120);
+    const p1 = await evalExpr(cdp, 'window.__tetris.snapshot().piece');
+    const ttMoveOk = !!p1 && (p1.c !== p0.c || p1.r !== p0.r || p1.rot !== p0.rot);
+    // 消行：底行缺口 + O 块硬降 → 消 1 行（真实键盘空格）
+    const b = Array.from({ length: 20 }, () => new Array(10).fill(''));
+    for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b[19][c] = 'T';
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
+    await sleep(120);
+    await pressKey(cdp, 'space');
+    await sleep(250);
+    const ttAfterClear = await evalExpr(cdp, 'window.__tetris.snapshot()');
+    const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100;
+    // 结束：出生点被堵 → 弹层 + 结算入账
+    const b2 = Array.from({ length: 20 }, () => new Array(10).fill(''));
+    for (let c = 3; c <= 6; c++) b2[0][c] = 'T';
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b2)}, null, { score: 500, lines: 3, level: 1, piecesPlaced: 12 }); window.__tetris.spawn();`);
+    await sleep(250);
+    const ttOver = await evalExpr(cdp, `({ ...window.__tetris.snapshot(), overlay: !document.getElementById('tt-overlay').classList.contains('hidden') })`);
+    const ttOverOk = ttOver.over === true && ttOver.overlay;
+    ttShots.push(await shot(cdp, '21-tetris-over.png'));
+    await click(cdp, '#tt-to-hub');
+    await sleep(150);
+    // 存档：重开中等 → reload 保留
+    await evalExpr(cdp, `window.__tetris.newGame('medium')`);
+    await sleep(150);
+    const ttBefore = await evalExpr(cdp, 'window.__tetris.snapshot()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__tetris && !!window.__gamebox', 15000);
+    await sleep(300);
+    const ttRestored = await evalExpr(cdp, 'window.__tetris.snapshot()');
+    const ttPersistOk = ttRestored.level === ttBefore.level && ttRestored.score === ttBefore.score;
+
+    const ok = ttMenu.visible && ttMenu.cards === 4 && ttNew.cells === 200 && ttNew.piece
+      && ttMoveOk && ttClearOk && ttOverOk && ttPersistOk;
+    record('tetris', 'tetris', '俄罗斯方块：移动/旋转/硬降消行/结束结算/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: ttMenu,
+        board: { ok: ttNew.cells === 200 && ttNew.piece, ...ttNew },
+        moveRotate: { ok: ttMoveOk, before: p0, after: p1 },
+        lineClear: { ok: ttClearOk, lines: ttAfterClear.lines, score: ttAfterClear.score },
+        gameOver: { ok: ttOverOk, overlay: ttOver.overlay },
+        persist: { ok: ttPersistOk, level: ttRestored.level },
+      }, { screenshots: ttShots });
+  } catch (e) {
+    record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -1133,8 +1205,11 @@ try {
     steps.push({ nav: '连连看菜单 → 主页', ok: await enterAndBack('#row-llk', '#llk-menu-back', 'view-hub') });
     steps.push({ nav: '连连看游戏 → 菜单', ok: await enterAndBack('#row-llk', '#llk-back', 'view-llk', '#llk-diff-grid [data-diff="easy"]') });
     await click(cdp, '#llk-menu-back'); await sleep(150);
+    steps.push({ nav: '方块菜单 → 主页', ok: await enterAndBack('#row-tetris', '#tt-menu-back', 'view-hub') });
+    steps.push({ nav: '方块游戏 → 菜单', ok: await enterAndBack('#row-tetris', '#tt-back', 'view-tetris', '#tt-diff-grid [data-diff="easy"]') });
+    await click(cdp, '#tt-menu-back'); await sleep(150);
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（10 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（12 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

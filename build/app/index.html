@@ -83,6 +83,14 @@
         </div>
         <div class="game-cta">▶</div>
       </div>
+      <div class="game-row" id="row-tetris" role="button" tabindex="0">
+        <div class="game-icon emoji">🧱</div>
+        <div class="game-meta">
+          <div class="game-name">俄罗斯方块</div>
+          <div class="game-desc">10×20 · 消行升级 · 最高分挑战</div>
+        </div>
+        <div class="game-cta">▶</div>
+      </div>
 
       <div class="sec-title"><span>成就</span></div>
       <div class="setting-row" id="row-to-ach"><span>🏆 成就殿堂</span><span class="sec-more" id="ach-count">›</span></div>
@@ -484,6 +492,88 @@
     </div>
   </div>
 
+  <!-- ═══════ 俄罗斯方块 · 选难度 ═══════ -->
+  <div id="view-tetris" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="tt-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">俄罗斯方块</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="tt-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>选择难度</span><span class="sec-more">10×20 标准棋盘</span></div>
+      <div class="mode-grid" id="tt-diff-grid">
+        <button class="mode-card primary wide" data-diff="easy">
+          <div class="mc-ico">🌱</div>
+          <div>
+            <div class="mc-name">简单</div>
+            <div class="mc-desc">1 级起步 · 慢速熟悉</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="medium">
+          <div class="mc-ico">🎯</div>
+          <div>
+            <div class="mc-name">中等</div>
+            <div class="mc-desc">3 级起步 · 标准节奏</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="hard">
+          <div class="mc-ico">🔥</div>
+          <div>
+            <div class="mc-name">困难</div>
+            <div class="mc-desc">5 级起步 · 手速考验</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-diff="expert">
+          <div class="mc-ico">💎</div>
+          <div>
+            <div class="mc-name">专家</div>
+            <div class="mc-desc">7 级起步 · 极速炼狱</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 俄罗斯方块 · 游戏 ═══════ -->
+  <div id="view-tetrisgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="tt-back" aria-label="返回">‹</button>
+      <div class="game-title">俄罗斯方块</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="tt-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>分数</b><strong id="tt-score">0</strong></div>
+      <div class="score-box"><b>消行</b><strong id="tt-lines">0</strong></div>
+      <div class="score-box"><b>等级</b><strong id="tt-level">1</strong></div>
+      <div class="score-box"><b>最高</b><strong id="tt-best">0</strong></div>
+    </div>
+    <div class="tt-main">
+      <div id="tt-board"></div>
+      <div class="tt-side">
+        <div class="tt-next-label">下一个</div>
+        <div id="tt-next"></div>
+      </div>
+      <div id="tt-overlay" class="hidden">
+        <div class="big" id="tt-overlay-big"></div>
+        <div class="sub" id="tt-overlay-sub"></div>
+        <div class="row">
+          <button class="primary" id="tt-again">再来一局</button>
+          <button id="tt-to-hub">回大厅</button>
+        </div>
+      </div>
+    </div>
+    <div class="tt-controls">
+      <button id="tt-left">←</button>
+      <button id="tt-rotate">⟳</button>
+      <button id="tt-right">→</button>
+      <button id="tt-soft">↓</button>
+      <button id="tt-hard" class="primary">⤓</button>
+    </div>
+    <div class="actions">
+      <button id="tt-restart" class="primary">重新开始</button>
+    </div>
+  </div>
+
   <!-- 通用确认对话框（撤销等付费/不可逆操作） -->
   <div class="prompt hidden" id="confirm-dialog">
     <div class="big" id="confirm-title">确认操作？</div>
@@ -502,6 +592,7 @@
 <script src="js/huarong.js?v=1.6"></script>
 <script src="js/gomoku.js?v=1.6"></script>
 <script src="js/llk.js?v=1.6"></script>
+<script src="js/tetris.js?v=1.6"></script>
 <script src="js/sudoku-bank.js?v=1.6"></script>
 <script src="js/sudoku.js?v=1.6"></script>
 <script src="js/app.js?v=1.6"></script>

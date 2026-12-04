@@ -253,6 +253,42 @@ html, body {
   stroke-linecap: round; stroke-linejoin: round; opacity: .95;
 }
 
+/* ── 俄罗斯方块 ── */
+#view-tetrisgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
+.tt-main { position: relative; display: flex; gap: 10px; margin: 0 12px; align-items: flex-start; }
+#tt-board {
+  flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+  aspect-ratio: 10 / 20; background: var(--board-bg);
+  border: 1px solid var(--board-border); border-radius: 12px; padding: 5px;
+  touch-action: none;
+}
+.tt-side { flex: 0 0 76px; }
+.tt-next-label { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; margin: 4px 0 6px; text-align: center; }
+#tt-next {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  background: var(--board-bg); border: 1px solid var(--board-border); border-radius: 10px; padding: 6px;
+}
+.tt-cell { aspect-ratio: 1 / 1; border-radius: 4px; background: var(--cell-bg); }
+#tt-next .tt-cell { aspect-ratio: 1 / 1; }
+.tt-I { background: #22d3ee; } .tt-O { background: #fde047; } .tt-T { background: #a78bfa; }
+.tt-S { background: #4ade80; } .tt-Z { background: #f87171; } .tt-J { background: #60a5fa; }
+.tt-L { background: #fb923c; }
+.tt-ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--text-dim); opacity: .55; }
+.tt-controls { display: flex; gap: 8px; justify-content: center; margin: 12px 0 4px; }
+.tt-controls button {
+  font: inherit; font-size: 19px; font-weight: 800; cursor: pointer;
+  width: 56px; height: 48px; border-radius: 12px;
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); border: 1px solid var(--btn-ghost-border);
+  touch-action: manipulation;
+}
+.tt-controls button:active { transform: scale(.93); }
+.tt-controls button.primary {
+  background: var(--accent-bg); color: var(--accent-ink); border-color: transparent;
+  box-shadow: var(--accent-glow);
+}
+#view-tetrisgame .actions { justify-content: center; }
+#view-tetrisgame .actions button { flex: 0 1 auto; padding: 11px 30px; font-size: 14px; }
+
 /* ── 数独 ── */
 #sd-board {
   display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
@@ -635,7 +671,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;

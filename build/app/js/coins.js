@@ -84,6 +84,12 @@
     { id: 'lk-expert', name: '火眼金睛', desc: '完成一盘专家连连看', coins: 250, game: 'llk', done: (s) => (s.llk?.clearedExpert ?? 0) > 0 },
     { id: 'lk-fast', name: '一目十行', desc: '2 分钟内完成一盘', coins: 100, game: 'llk', done: (s) => (s.llk?.fastClears ?? 0) > 0 },
     { id: 'lk-10', name: '消除常客', desc: '累计完成 10 盘连连看', coins: 100, game: 'llk', done: (s) => (s.llk?.clears ?? 0) >= 10 },
+    { id: 'tm-line', name: '初露锋芒', desc: '消除第一行', coins: 30, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) > 0 },
+    { id: 'tm-100', name: '百行铁臂', desc: '累计消除 100 行', coins: 100, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) >= 100 },
+    { id: 'tm-tetris', name: '完美四连', desc: '单次消除 4 行', coins: 120, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) > 0 },
+    { id: 'tm-tetris5', name: '四连老手', desc: '累计 5 次四行消除', coins: 150, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) >= 5 },
+    { id: 'tm-level5', name: '节节高升', desc: '单局达到 5 级', coins: 120, game: 'tetris', done: (s) => (s.tetris?.maxLevel ?? 0) >= 5 },
+    { id: 'tm-score', name: '万分选手', desc: '单局达到 10,000 分', coins: 150, game: 'tetris', done: (s) => (s.tetris?.bestScore ?? 0) >= 10000 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
