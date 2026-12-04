@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>风格 B · 明亮糖果 —— UI 视觉稿</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #dfe3ea;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 18px 12px 12px; min-width: 900px;
+  }
+  .page-head { text-align: center; margin-bottom: 14px; }
+  .page-head h1 { font-size: 21px; color: #1e293b; letter-spacing: 1px; }
+  .page-head p { font-size: 12px; color: #64748b; margin-top: 4px; letter-spacing: 1px; }
+  .stage { display: flex; gap: 40px; justify-content: center; }
+  .page-note { margin-top: 12px; font-size: 11px; color: #94a3b8; letter-spacing: 1px; }
+
+  /* ── 手机外壳 ── */
+  .phone {
+    width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(165deg, #fff1f2 0%, #fef9c3 52%, #ecfdf5 100%);
+    color: #5b3a3a; box-shadow: 0 24px 60px rgba(244, 114, 182, .28);
+  }
+  .status {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 26px 6px; font-size: 12px; color: #b08585;
+    letter-spacing: .5px; flex: none;
+  }
+  .screen { flex: 1; padding: 8px 19px 0; display: flex; flex-direction: column; }
+
+  /* ── 大厅 ── */
+  .hub-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: linear-gradient(135deg, #fb7185, #f472b6);
+    box-shadow: 0 8px 22px rgba(244, 114, 182, .35);
+  }
+  .app-name {
+    font-size: 25px; font-weight: 800; letter-spacing: 2px;
+    background: linear-gradient(90deg, #fb7185, #f472b6, #a78bfa);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .app-sub { font-size: 10px; color: #b08585; letter-spacing: 3px; margin-top: 3px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .8); box-shadow: 0 6px 16px rgba(244, 114, 182, .16); font-size: 16px;
+  }
+
+  .wallet {
+    background: rgba(255, 255, 255, .82); border-radius: 24px; padding: 18px 20px; margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(244, 114, 182, .18);
+  }
+  .coin-dot {
+    display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    vertical-align: -1px; margin-right: 5px; box-shadow: 0 0 8px rgba(245, 158, 11, .45);
+  }
+  .wallet-label { font-size: 12px; color: #b08585; letter-spacing: 2px; }
+  .wallet-value { font-size: 36px; font-weight: 800; color: #f43f5e; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .wallet-delta { font-size: 11px; color: #c08a8a; }
+
+  .sec-title {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; color: #b08585; letter-spacing: 3px; margin: 4px 2px 10px;
+  }
+  .sec-more { color: #f43f5e; letter-spacing: 1px; }
+
+  .game-row {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255, 255, 255, .85); border-radius: 22px; padding: 13px 15px; margin-bottom: 12px;
+    box-shadow: 0 8px 20px rgba(244, 114, 182, .12);
+  }
+  .game-row.active { border: 2px solid #fda4af; box-shadow: 0 12px 28px rgba(244, 114, 182, .22); }
+  .game-icon {
+    width: 52px; height: 52px; border-radius: 17px; flex: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 6px;
+    background: #fff1f2;
+  }
+  .game-icon i {
+    border-radius: 6px; font-style: normal; font-size: 9px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; color: #7c2d12;
+  }
+  .game-icon i:nth-child(1) { background: #f9a8d4; }
+  .game-icon i:nth-child(2) { background: #fde68a; }
+  .game-icon i:nth-child(3) { background: #bbf7d0; }
+  .game-icon i:nth-child(4) { background: #a5f3fc; }
+  .game-icon.emoji { display: flex; align-items: center; justify-content: center; font-size: 24px; background: #fff1f2; }
+  .game-meta { flex: 1; }
+  .game-name { font-size: 17px; font-weight: 800; letter-spacing: .5px; color: #6b3f3f; }
+  .game-desc { font-size: 11px; color: #b08585; margin-top: 3px; }
+  .game-cta {
+    width: 38px; height: 38px; border-radius: 50%; flex: none;
+    background: linear-gradient(135deg, #fb7185, #f472b6); color: #fff; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px rgba(244, 114, 182, .4);
+  }
+  .badge {
+    font-size: 10px; color: #c08a8a; letter-spacing: 1px; flex: none;
+    background: #ffe4e6; border-radius: 999px; padding: 6px 12px;
+  }
+
+  .ach-row {
+    background: rgba(255, 255, 255, .85); border-radius: 18px; padding: 13px 16px;
+    font-size: 12px; color: #8b5a5a; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 8px 20px rgba(244, 114, 182, .12);
+  }
+  .progress { height: 8px; border-radius: 999px; background: #ffe4e6; overflow: hidden; }
+  .progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #fb7185, #fbbf24); }
+
+  .tabbar {
+    flex: none; height: 78px; display: flex; align-items: center; justify-content: space-around;
+    background: rgba(255, 255, 255, .85); border-top: 1px solid rgba(244, 114, 182, .15);
+    padding-bottom: 12px;
+  }
+  .tab { font-size: 11px; color: #c08a8a; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .tab .ico { font-size: 19px; }
+  .tab.on { color: #f43f5e; }
+
+  /* ── 2048 游戏内 ── */
+  .game-top { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 16px; }
+  .game-title {
+    font-size: 22px; font-weight: 800; letter-spacing: 3px;
+    background: linear-gradient(90deg, #fb7185, #f472b6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .coin-pill {
+    font-size: 13px; font-weight: 800; color: #b45309;
+    background: linear-gradient(135deg, #fde68a, #fbbf24); border-radius: 999px;
+    padding: 8px 14px; font-variant-numeric: tabular-nums;
+    box-shadow: 0 8px 18px rgba(245, 158, 11, .3);
+  }
+  .scores { display: flex; gap: 12px; margin-bottom: 18px; }
+  .score-box {
+    flex: 1; background: rgba(255, 255, 255, .85); border-radius: 20px; padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(244, 114, 182, .12);
+  }
+  .score-box b { display: block; font-size: 10px; color: #b08585; letter-spacing: 3px; font-weight: 500; }
+  .score-box strong { font-size: 24px; color: #6b3f3f; font-variant-numeric: tabular-nums; }
+
+  .board-wrap { position: relative; width: 352px; margin: 0 auto; }
+  .board {
+    position: relative; width: 352px; height: 352px;
+    background: rgba(255, 255, 255, .62); border-radius: 24px;
+    box-shadow: 0 16px 36px rgba(244, 114, 182, .18);
+  }
+  .cell { position: absolute; width: 75px; height: 75px; border-radius: 14px; background: rgba(255, 255, 255, .75); }
+  .tile {
+    position: absolute; width: 75px; height: 75px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; color: #7c2d12;
+    box-shadow: 0 6px 14px rgba(180, 83, 9, .12);
+  }
+  .v2 { background: #ffe4e6; } .v4 { background: #fed7aa; }
+  .v8 { background: #fde68a; } .v16 { background: #bbf7d0; }
+  .v32 { background: #a5f3fc; } .v64 { background: #c4b5fd; }
+  .v128 { background: #f9a8d4; }
+  .v256 {
+    background: linear-gradient(135deg, #f472b6, #fb7185); color: #fff;
+    box-shadow: 0 12px 28px rgba(244, 114, 182, .45); font-size: 25px;
+  }
+  .coin-toast {
+    position: absolute; top: -16px; right: -10px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #fff;
+    border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 12px 28px rgba(245, 158, 11, .45); transform: rotate(2deg);
+  }
+  .coin-toast b { font-size: 15px; }
+
+  .actions { display: flex; gap: 12px; margin: 26px 0 14px; }
+  .btn {
+    flex: 1; border: 0; border-radius: 999px; padding: 16px 0; font-size: 15px; font-weight: 800;
+    letter-spacing: 1px; font-family: inherit;
+  }
+  .btn.ghost {
+    background: rgba(255, 255, 255, .85); color: #b0575f;
+    box-shadow: 0 8px 20px rgba(244, 114, 182, .12);
+  }
+  .btn.primary {
+    background: linear-gradient(135deg, #fb7185, #f472b6); color: #fff;
+    box-shadow: 0 12px 26px rgba(244, 114, 182, .4);
+  }
+  .hint { text-align: center; font-size: 11px; color: #b08585; letter-spacing: 1px; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>风格 B · 明亮糖果（Candy Pop）</h1>
+    <p>大厅屏 ｜ 2048 游戏内屏 · 390×844 · 静态视觉稿（无游戏逻辑）</p>
+  </div>
+  <div class="stage">
+
+    <!-- 手机 1：大厅 -->
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>📶 🔋 100%</span></div>
+      <div class="screen">
+        <div class="hub-head">
+          <div class="brand">
+            <div class="logo">🍬</div>
+            <div>
+              <div class="app-name">小游戏盒</div>
+              <div class="app-sub">OFFLINE GAME BOX · 名称待定</div>
+            </div>
+          </div>
+          <div class="icon-btn">⚙️</div>
+        </div>
+
+        <div class="wallet">
+          <div class="wallet-label"><span class="coin-dot"></span>我的金币</div>
+          <div class="wallet-value">1,286</div>
+          <div class="wallet-delta">今日 +435 ｜ 累计获得 2,431</div>
+        </div>
+
+        <div class="sec-title"><span>游戏</span></div>
+        <div class="game-row active">
+          <div class="game-icon"><i>2</i><i>4</i><i>8</i><i>16</i></div>
+          <div class="game-meta">
+            <div class="game-name">2048</div>
+            <div class="game-desc">经典数字合成 · 已安装</div>
+          </div>
+          <div class="game-cta">▶</div>
+        </div>
+        <div class="game-row">
+          <div class="game-icon emoji">🔢</div>
+          <div class="game-meta">
+            <div class="game-name">数字华容道</div>
+            <div class="game-desc">益智 · 开发中</div>
+          </div>
+          <div class="badge">敬请期待</div>
+        </div>
+        <div class="game-row">
+          <div class="game-icon emoji">🍉</div>
+          <div class="game-meta">
+            <div class="game-name">合成消除</div>
+            <div class="game-desc">休闲 · 规划中</div>
+          </div>
+          <div class="badge">敬请期待</div>
+        </div>
+
+        <div class="sec-title"><span>成就</span><span class="sec-more">12 / 40 ›</span></div>
+        <div class="ach-row">
+          <span>🏆 距离「首次合成 256」还差 3 次</span>
+          <div class="progress"><i style="width: 70%"></i></div>
+        </div>
+
+        <div style="flex:1"></div>
+        <div class="tabbar">
+          <div class="tab on"><span class="ico">🏠</span>大厅</div>
+          <div class="tab"><span class="ico">🏆</span>成就</div>
+          <div class="tab"><span class="ico">⚙️</span>设置</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机 2：2048 游戏内 -->
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>📶 🔋 100%</span></div>
+      <div class="screen">
+        <div class="game-top">
+          <div class="icon-btn">‹</div>
+          <div class="game-title">2048</div>
+          <div class="coin-pill"><span class="coin-dot"></span>1,286</div>
+        </div>
+
+        <div class="scores">
+          <div class="score-box"><b>分数</b><strong>4,320</strong></div>
+          <div class="score-box"><b>最佳</b><strong>12,880</strong></div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board">
+            <div class="cell" style="left:10px;   top:10px;"></div>
+            <div class="cell" style="left:95px;  top:10px;"></div>
+            <div class="cell" style="left:180px; top:10px;"></div>
+            <div class="cell" style="left:265px; top:10px;"></div>
+            <div class="cell" style="left:10px;   top:95px;"></div>
+            <div class="cell" style="left:95px;  top:95px;"></div>
+            <div class="cell" style="left:180px; top:95px;"></div>
+            <div class="cell" style="left:265px; top:95px;"></div>
+            <div class="cell" style="left:10px;   top:180px;"></div>
+            <div class="cell" style="left:95px;  top:180px;"></div>
+            <div class="cell" style="left:180px; top:180px;"></div>
+            <div class="cell" style="left:265px; top:180px;"></div>
+            <div class="cell" style="left:10px;   top:265px;"></div>
+            <div class="cell" style="left:95px;  top:265px;"></div>
+            <div class="cell" style="left:180px; top:265px;"></div>
+            <div class="cell" style="left:265px; top:265px;"></div>
+
+            <div class="tile v256" style="left:10px;  top:10px;">256</div>
+            <div class="tile v128" style="left:95px; top:10px;">128</div>
+            <div class="tile v64"  style="left:180px;top:10px;">64</div>
+            <div class="tile v32"  style="left:265px;top:10px;">32</div>
+            <div class="tile v16"  style="left:180px;top:95px;">16</div>
+            <div class="tile v8"   style="left:265px;top:95px;">8</div>
+            <div class="tile v4"   style="left:180px;top:180px;">4</div>
+            <div class="tile v2"   style="left:265px;top:180px;">2</div>
+            <div class="tile v2"   style="left:265px;top:265px;">2</div>
+          </div>
+          <div class="coin-toast">🏆 首次合成 256！ <b>+25 金币</b></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn ghost">↩ 撤销一步</button>
+          <button class="btn primary">重新开始</button>
+        </div>
+        <div class="hint">
+          滑动合并相同数字 · 合出 <b>2048</b> 获胜<br>
+          首次合成 ≥128 的数字可获得金币
+        </div>
+        <div style="flex:1"></div>
+        <div class="tabbar">
+          <div class="tab"><span class="ico">🏠</span>大厅</div>
+          <div class="tab on"><span class="ico">🎮</span>游戏中</div>
+          <div class="tab"><span class="ico">⚙️</span>设置</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-note">静态视觉稿 · 与 A/C 两套同内容同布局，仅换皮肤 · 选定后进入实现</div>
+</body>
+</html>
