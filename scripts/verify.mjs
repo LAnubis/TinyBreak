@@ -239,6 +239,9 @@ try {
     await click(cdp, '#ach-tabs [data-game="huarong"]');
     await sleep(150);
     const achHuarong = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="sudoku"]');
+    await sleep(150);
+    const achSudoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -256,11 +259,11 @@ try {
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
-    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && modesVisible && modeCards === 2
+    const ok = hub.panelVisible && hub.gameRows === 4 && hub.skinCards === 3 && hub.tabs === 4
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就分标签（2048×9+全局×5+华容道×6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就四标签（9+5+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -745,7 +748,112 @@ try {
     record('huarong', 'huarong', '数字华容道', 'FAIL', { error: String(e) });
   }
 
-  /* ── 8/9 outcome ── */
+  /* ── 9/10 sudoku（题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-sudoku');
+    await sleep(200);
+    const sdMenu = await evalExpr(cdp, "!document.getElementById('view-sudoku').classList.contains('hidden')");
+    const diffCards = await evalExpr(cdp, "document.querySelectorAll('#sd-diff-grid .mode-card').length");
+    // 题库完整性：四档各 ≥50、构建期已校验、抽查每档 5 题唯一解
+    const bankInfo = await evalExpr(cdp, `(() => {
+      const b = window.SUDOKU_BANK;
+      let uniqueOk = true;
+      for (const d of ['easy','medium','hard','expert']) {
+        for (const p of b.puzzles[d].slice(0, 5)) {
+          if (window.__sudoku.countSolutions(p, 2) !== 1) uniqueOk = false;
+        }
+      }
+      return { counts: b.counts, verified: b.verified, uniqueOk };
+    })()`);
+    const bankOk = bankInfo.verified && bankInfo.uniqueOk
+      && bankInfo.counts.easy >= 50 && bankInfo.counts.medium >= 50 && bankInfo.counts.hard >= 50 && bankInfo.counts.expert >= 50;
+    const shots = [await shot(cdp, '16-sudoku-menu.png')];
+
+    // 真实点击进简单局：81 格；点空格 + 点数字 → 填数；笔记开关
+    await click(cdp, '#sd-diff-grid [data-diff="easy"]');
+    await sleep(250);
+    const sdStart = await evalExpr(cdp, 'window.__sudoku.snapshot()');
+    const sdCells = await evalExpr(cdp, "document.querySelectorAll('#sd-board .sd-cell').length");
+    const emptyIdx = await evalExpr(cdp, 'window.__sudoku.snapshot().grid.findIndex(v => v === 0)');
+    await click(cdp, `#sd-board .sd-cell[data-i="${'$'}{emptyIdx}"]`.replace('${emptyIdx}', emptyIdx));
+    await click(cdp, '#sd-pad [data-d="5"]');
+    await sleep(150);
+    const sdAfterFill = await evalExpr(cdp, 'window.__sudoku.snapshot()');
+    // 笔记：开笔记开关 → 点另一空格 → 点 3 → 记为候选
+    await click(cdp, '#sd-notes');
+    const noteIdx = await evalExpr(cdp, `window.__sudoku.snapshot().grid.findIndex((v, i) => v === 0 && i !== ${emptyIdx})`);
+    await click(cdp, `#sd-board .sd-cell[data-i="${noteIdx}"]`);
+    await click(cdp, '#sd-pad [data-d="3"]');
+    await sleep(150);
+    const sdAfterNote = await evalExpr(cdp, 'window.__sudoku.snapshot()');
+    const notesOk = sdAfterNote.notesMode && (sdAfterNote.notes[noteIdx] & (1 << 2)) > 0 && sdAfterNote.grid[noteIdx] === 0;
+
+    // 错误检查：构造两同数冲突 → 标红；关掉检查 → 红消
+    await evalExpr(cdp, `window.__sudoku.setupPuzzle('5' + '0'.repeat(80), 'easy')`);
+    await click(cdp, '#sd-notes');   // 关掉笔记模式
+    await click(cdp, '#sd-board .sd-cell[data-i="1"]');
+    await click(cdp, '#sd-pad [data-d="5"]');
+    await sleep(150);
+    const errOn = await evalExpr(cdp, `({ conflicts: window.__sudoku.snapshot().conflicts, errCells: document.querySelectorAll('#sd-board .sd-cell.error').length })`);
+    await click(cdp, '#sd-error-toggle');
+    await sleep(150);
+    const errOff = await evalExpr(cdp, "document.querySelectorAll('#sd-board .sd-cell.error').length");
+    await click(cdp, '#sd-error-toggle');
+    const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0;   // 冲突按「一对」双向标红
+
+    // 付费撤销（真实点击）→ -50 → 回到空
+    const wS0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#sd-undo');
+    await sleep(200);
+    const wS1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const undoSnap = await evalExpr(cdp, 'window.__sudoku.snapshot()');
+    const undoOk = (wS0 - wS1) === 50 && undoSnap.grid[1] === 0 && undoSnap.undoUsed === true;
+
+    // 通关路径（80 空 1 格场景 + 真实点击最后一格）：结算 = 纪录 100 + 成就 30
+    const solvedStr = '53467891267219534819834256785976142342685379171392485696153728428741963534528617' + '0';
+    await evalExpr(cdp, `window.__sudoku.setupPuzzle('${solvedStr}', 'easy')`);
+    const wW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#sd-board .sd-cell[data-i="80"]');
+    await click(cdp, '#sd-pad [data-d="9"]');
+    await sleep(400);
+    const sdWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('sd-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const sdStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.sudoku))');
+    const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 130
+      && sdStats.clearedEasy === 1;
+    shots.push(await shot(cdp, '17-sudoku-win.png'));
+
+    // 存档恢复：reload 后盘面一致
+    await evalExpr(cdp, `window.__sudoku.newGame('medium')`);
+    await sleep(150);
+    const sdPre = await evalExpr(cdp, 'JSON.stringify(window.__sudoku.snapshot().grid)');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__sudoku && !!window.__gamebox', 15000);
+    await sleep(250);
+    const sdPost = await evalExpr(cdp, 'JSON.stringify(window.__sudoku.snapshot().grid)');
+    const sdPersistOk = sdPre === sdPost;
+
+    const ok = sdMenu && diffCards === 4 && bankOk && sdCells === 81
+      && sdAfterFill.grid[emptyIdx] === 5 && notesOk && errOk && undoOk && winOk && sdPersistOk;
+    record('sudoku', 'sudoku', '数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: { ok: sdMenu && diffCards === 4, diffCards },
+        bank: { ok: bankOk, ...bankInfo },
+        fill: { ok: sdCells === 81 && sdAfterFill.grid[emptyIdx] === 5, cells: sdCells, entries: sdAfterFill.entries },
+        notes: { ok: notesOk },
+        errorCheck: { ok: errOk, on: errOn, off: errOff },
+        paidUndo: { ok: undoOk, price: wS0 - wS1, grid1: undoSnap.grid[1] },
+        win: { ok: winOk, overlay: sdWinOv.text.slice(0, 50), walletDelta: wW1 - wW0, stats: sdStats, note: '结算 = 纪录 100 + 成就 30' },
+        persist: { ok: sdPersistOk },
+      },
+      { screenshots: shots, testApis: ['真实点击格子/数字键盘/开关/撤销', 'setupPuzzle(场景构造)', 'countSolutions(题库唯一解抽查)'] });
+  } catch (e) {
+    record('sudoku', 'sudoku', '数独', 'FAIL', { error: String(e) });
+  }
+
+  /* ── 10/10 outcome ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("game")');
     await evalExpr(cdp, "window.__game2048.newGame({ mode: 'level', levelIndex: 0 })");   // 经典已无终点，胜利路径在闯关模式验证

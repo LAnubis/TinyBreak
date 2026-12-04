@@ -32,6 +32,23 @@
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
     }
     if (name === 'huarong') renderHuarongMenu();
+    if (name === 'sudoku') renderSudokuMenu();
+  }
+
+  /* ── 数独难度菜单（含最佳用时） ── */
+  function renderSudokuMenu() {
+    const g = window.Coins.gameStats('sudoku');
+    $('#sd-menu-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
+    const base = {
+      easy: '唯余/排除即可解 · 首通 +30',
+      medium: '需要数对技巧 · 首通 +60',
+      hard: '指向排除/X-Wing · 首通 +120',
+      expert: '高级技巧/试数 · 首通 +250',
+    };
+    for (const d of ['easy', 'medium', 'hard', 'expert']) {
+      const bt = g['best' + d + 'Time'];
+      $('#sd-rec-' + d).innerHTML = bt != null ? `最佳用时：<b>${fmtMs(bt)}</b>` : base[d];
+    }
   }
 
   /* ── 华容道尺寸菜单（含最佳纪录） ── */
@@ -128,6 +145,8 @@
     $('#modes-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#hr-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#hr-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#sd-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#sd-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
     renderAchList();
@@ -219,6 +238,15 @@
     if (!card) return;
     window.Huarong.newGame(Number(card.dataset.size));
     showView('huaronggame');
+  });
+  $('#row-sudoku').addEventListener('click', () => showView('sudoku'));
+  $('#sd-menu-back').addEventListener('click', () => showView('hub'));
+  $('#sd-back').addEventListener('click', () => showView('sudoku'));
+  $('#sd-diff-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    window.Sudoku.newGame(card.dataset.diff);
+    showView('sudokugame');
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
@@ -330,6 +358,20 @@
     onGameEnd({ size, steps, coinsEarned, isRecord, noUndo }) {
       renderHub();
       showToast(`🎉 华容道 ${size}×${size} 通关：${steps} 步${isRecord ? ' · 🏆 新纪录' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+
+  /* ── 数独 ── */
+  window.Sudoku.init({
+    onGameEnd({ difficulty, timeMs, coinsEarned, isRecord, noUndo }) {
+      renderHub();
+      showToast(`🎉 数独${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
     },
     onAchievements(list) {
       renderHub();

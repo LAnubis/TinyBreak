@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T09:11:19.752Z",
+  "generatedAt": "2026-12-04T09:23:54.383Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,12 +43,12 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅/成就分标签（2048×9+全局×5+华容道×6）/模式选择/进入 2048",
+      "name": "大厅/成就四标签（9+5+6+6）/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
-          "gameRows": 3,
+          "gameRows": 4,
           "skinCards": 3,
           "tabs": 4,
           "panelVisible": true
@@ -56,7 +56,8 @@
         "achTabs": {
           "game2048": 9,
           "global": 5,
-          "huarong": 6
+          "huarong": 6,
+          "sudoku": 6
         },
         "modeCards": 2,
         "modesVisible": true,
@@ -535,6 +536,75 @@
       }
     },
     {
+      "id": "sudoku",
+      "contract": "sudoku",
+      "name": "数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "ok": true,
+          "diffCards": 4
+        },
+        "bank": {
+          "ok": true,
+          "counts": {
+            "easy": 50,
+            "medium": 50,
+            "hard": 50,
+            "expert": 50
+          },
+          "verified": true,
+          "uniqueOk": true
+        },
+        "fill": {
+          "ok": true,
+          "cells": 81,
+          "entries": 1
+        },
+        "notes": {
+          "ok": true
+        },
+        "errorCheck": {
+          "ok": true,
+          "on": {
+            "conflicts": 2,
+            "errCells": 2
+          },
+          "off": 0
+        },
+        "paidUndo": {
+          "ok": true,
+          "price": 50,
+          "grid1": 0
+        },
+        "win": {
+          "ok": true,
+          "overlay": "\n        🎉 数独完成！\n        简单 · 00:00 · 填数 1 · 本局金币",
+          "walletDelta": 130,
+          "stats": {
+            "clears": 1,
+            "clearedEasy": 1,
+            "besteasyTime": 0
+          },
+          "note": "结算 = 纪录 100 + 成就 30"
+        },
+        "persist": {
+          "ok": true
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/16-sudoku-menu.png",
+          "build/selftest/shots/17-sudoku-win.png"
+        ],
+        "testApis": [
+          "真实点击格子/数字键盘/开关/撤销",
+          "setupPuzzle(场景构造)",
+          "countSolutions(题库唯一解抽查)"
+        ]
+      }
+    },
+    {
       "id": "outcome",
       "contract": "outcome",
       "name": "胜利弹层可继续 / 满盘判负弹层",
@@ -578,8 +648,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6410,
-          "after": 6410
+          "before": 6490,
+          "after": 6490
         }
       },
       "evidence": {
@@ -591,8 +661,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 9,
+    "passed": 10,
     "failed": 0,
-    "total": 9
+    "total": 10
   }
 }

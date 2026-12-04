@@ -65,6 +65,13 @@
     { id: 'hr-fast4', name: '百步穿杨', desc: '4×4 在 100 步内通关', coins: 100, game: 'huarong', done: (s) => (s.huarong?.best4Steps ?? 999) <= 100 },
     { id: 'hr-noundo', name: '一气呵成', desc: '4×4 无撤销通关', coins: 150, game: 'huarong', done: (s) => (s.huarong?.noUndoClears ?? 0) > 0 },
     { id: 'hr-10', name: '十全十美', desc: '数字华容道累计通关 10 盘', coins: 100, game: 'huarong', done: (s) => (s.huarong?.clears ?? 0) >= 10 },
+    /* ── 数独（sudoku）── 首通金币即成就奖励（30/60/120/250） */
+    { id: 'sd-easy', name: '数独入门', desc: '完成一盘简单数独', coins: 30, game: 'sudoku', done: (s) => (s.sudoku?.clearedEasy ?? 0) > 0 },
+    { id: 'sd-medium', name: '渐入佳境', desc: '完成一盘中等数独', coins: 60, game: 'sudoku', done: (s) => (s.sudoku?.clearedMedium ?? 0) > 0 },
+    { id: 'sd-hard', name: '逻辑硬仗', desc: '完成一盘困难数独', coins: 120, game: 'sudoku', done: (s) => (s.sudoku?.clearedHard ?? 0) > 0 },
+    { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 250, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
+    { id: 'sd-noundo', name: '一镜到底', desc: '困难及以上无撤销完成一盘', coins: 150, game: 'sudoku', done: (s) => (s.sudoku?.noUndoHard ?? 0) > 0 },
+    { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 100, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
