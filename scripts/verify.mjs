@@ -259,11 +259,29 @@ try {
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
-    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 6 && hub.tabs === 4
+    // 设置页 → 主题皮肤入口与跳转（用户反馈：设置里看不到皮肤）
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');   // 标签栏只在大厅可见，必须先回大厅
+    await sleep(150);
+    await click(cdp, '[data-tab="settings"]');
+    await sleep(150);
+    const settingsRow = await evalExpr(cdp, `(() => {
+      const row = document.getElementById('row-to-skins');
+      return { exists: !!row, visible: !!row && row.getBoundingClientRect().height > 0,
+               skinName: (document.getElementById('active-skin-name')?.textContent || '').trim() };
+    })()`);
+    await click(cdp, '#row-to-skins');
+    await sleep(150);
+    const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
+    const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
+    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 6 && skinsPanelVisible;
+    await click(cdp, '[data-tab="hub"]');
+    await sleep(150);
+
+    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅/成就四标签（9+5+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }

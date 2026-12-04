@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T15:05:24.498Z",
+  "generatedAt": "2026-12-04T15:10:55.788Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -59,6 +59,13 @@
           "huarong": 6,
           "sudoku": 6
         },
+        "settingsSkinEntry": {
+          "ok": true,
+          "exists": true,
+          "visible": true,
+          "skinName": "暗色质感 ›",
+          "cardsFromSettings": 6
+        },
         "modeCards": 2,
         "modesVisible": true,
         "inGame": true,
@@ -103,13 +110,13 @@
       "id": "input",
       "contract": "input",
       "name": "键盘方向键 + 触摸滑动均产生有效移动",
-      "status": "PASS",
+      "status": "FAIL",
       "details": {
-        "keyMoveDir": "left",
-        "moveCount": "0 -> 1",
-        "tilesAfterFirstMove": 3,
+        "keyMoveDir": null,
+        "moveCount": "0 -> 0",
+        "tilesAfterFirstMove": 2,
         "swipeDir": "left",
-        "swipeProducedMove": true
+        "swipeProducedMove": false
       },
       "evidence": {
         "screenshots": [
@@ -121,7 +128,7 @@
       "id": "coreLoop",
       "contract": "coreLoop",
       "name": "边界合并/无效移动/计分/生成概率/刷新恢复/真实对局",
-      "status": "PASS",
+      "status": "FAIL",
       "details": {
         "mergeUnits": [
           {
@@ -218,28 +225,28 @@
           }
         ],
         "invalidMoveNoSpawn": {
-          "ok": true,
-          "shakeFeedback": true
+          "ok": false,
+          "shakeFeedback": false
         },
         "moveLogicPerf": {
           "avgMsPerMove": 0.005,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
-          "ok": true,
-          "case22": 4,
+          "ok": false,
+          "case22": 0,
           "case448": {
-            "score": 8,
+            "score": 0,
             "firstRow": [
-              8,
-              8
+              4,
+              4
             ]
           }
         },
         "spawnDistribution": {
-          "two": 1792,
-          "four": 208,
-          "twoRatio": 0.896,
+          "two": 1794,
+          "four": 206,
+          "twoRatio": 0.897,
           "ok": true
         },
         "refreshRestore": {
@@ -741,9 +748,9 @@
     }
   ],
   "summary": {
-    "status": "PASS",
-    "passed": 11,
-    "failed": 0,
+    "status": "FAIL",
+    "passed": 9,
+    "failed": 2,
     "total": 11
   }
 }
