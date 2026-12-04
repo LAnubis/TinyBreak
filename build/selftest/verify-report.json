@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T15:38:01.567Z",
+  "generatedAt": "2026-12-04T16:05:12.561Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,12 +43,12 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅/成就四标签（9+5+6+6）/模式选择/进入 2048",
+      "name": "大厅/成就五标签（9+5+6+6+6）/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
-          "gameRows": 3,
+          "gameRows": 4,
           "skinCards": 6,
           "tabs": 4,
           "panelVisible": true
@@ -57,7 +57,8 @@
           "game2048": 9,
           "global": 5,
           "huarong": 6,
-          "sudoku": 6
+          "sudoku": 6,
+          "gomoku": 6
         },
         "settingsSkinEntry": {
           "ok": true,
@@ -229,7 +230,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.008399999976158142,
+          "avgMsPerMove": 0.004600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -659,9 +660,54 @@
       }
     },
     {
+      "id": "gomoku",
+      "contract": "gomoku",
+      "name": "五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "cards": 4
+        },
+        "turnAlternation": {
+          "ok": true,
+          "moves": 4,
+          "turn": 1
+        },
+        "undo": {
+          "ok": true,
+          "charged": 50,
+          "moves": 0,
+          "undoUsed": 4
+        },
+        "win": {
+          "ok": true,
+          "winner": 1,
+          "overlay": true
+        },
+        "ai": {
+          "ok": true,
+          "winOk": true,
+          "blockOk": true,
+          "legal": true,
+          "realMoves": 2
+        },
+        "persist": {
+          "ok": true,
+          "restoredMoves": 2
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/18-gomoku-menu.png",
+          "build/selftest/shots/19-gomoku-game.png"
+        ]
+      }
+    },
+    {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（6 条路径）",
+      "name": "全部返回键导航回归（8 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -687,6 +733,14 @@
           },
           {
             "nav": "数独游戏 → 菜单",
+            "ok": true
+          },
+          {
+            "nav": "五子棋菜单 → 主页",
+            "ok": true
+          },
+          {
+            "nav": "五子棋游戏 → 菜单",
             "ok": true
           }
         ]
@@ -739,8 +793,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6540,
-          "after": 6540
+          "before": 6570,
+          "after": 6570
         }
       },
       "evidence": {
@@ -752,8 +806,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 11,
+    "passed": 12,
     "failed": 0,
-    "total": 11
+    "total": 12
   }
 }

@@ -73,7 +73,7 @@
   let achGameTab = '2048';
   function renderAchTabs() {
     const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
-    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独' };
+    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋' };
     $('#ach-tabs').innerHTML = games
       .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
       .join('');
@@ -167,6 +167,8 @@
     $('#hr-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#sd-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#sd-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#gm-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#gm-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
     renderAchList();
@@ -270,6 +272,19 @@
     if (!card) return;
     window.Sudoku.newGame(card.dataset.diff);
     showView('sudokugame');
+  });
+  $('#row-gomoku').addEventListener('click', () => showView('gomoku'));
+  $('#gm-menu-back').addEventListener('click', () => showView('hub'));
+  $('#gm-back').addEventListener('click', () => showView('gomoku'));
+  $('#gm-mode-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    const g = card.dataset.gmode || 'ai-easy';
+    const opts = g === 'pvp' ? { mode: 'pvp', aiLevel: 'easy' } : { mode: 'ai', aiLevel: g.replace('ai-', '') };
+    window.GameGomoku.newGame(opts);
+    showView('gomokugame');
+    window.GameGomoku.persist();
+    renderHub();
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
@@ -403,6 +418,27 @@
     onToast(msg) { showToast(msg); },
     onBackToHub() { showView('hub'); },
   });
+
+  /* ── 五子棋 ── */
+  window.GameGomoku.init({
+    onGameStart() { renderHub(); },
+    onGameEnd({ winner, mode, aiLevel, moves, timeMs, coinsEarned, isRecord }) {
+      renderHub();
+      const name = { easy: '普通', medium: '中级', hard: '高级' }[aiLevel] || '';
+      const res = winner === 0 ? '平局' : mode === 'pvp' ? (winner === 1 ? '黑方胜' : '白方胜') : (winner === 1 ? '🎉 你赢了' : '😔 AI 获胜');
+      showToast(`${res} · ${mode === 'pvp' ? '双人对战' : `人机·${name}`} ${moves} 手${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+  $('#gm-again').addEventListener('click', () => {
+    window.GameGomoku.newGame();
+  });
+  $('#gm-to-hub').addEventListener('click', () => showView('hub'));
 
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();

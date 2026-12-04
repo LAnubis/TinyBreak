@@ -192,6 +192,37 @@ html, body {
 #view-sudokugame .actions { justify-content: center; gap: 12px; }
 #view-sudokugame .actions button { flex: 0 1 auto; padding: 12px 26px; font-size: 14px; }
 
+/* ── 五子棋 ── */
+#view-gomokugame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
+#view-gomokugame .actions { justify-content: center; gap: 12px; }
+#view-gomokugame .actions button { flex: 0 1 auto; padding: 12px 26px; font-size: 14px; }
+#gm-board {
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  background: var(--board-bg);   /* 旧内核兜底 */
+  background:
+    radial-gradient(120% 120% at 30% 25%, color-mix(in srgb, var(--board-bg) 88%, #d9a441), var(--board-bg) 70%);
+  border: 1px solid var(--board-border); border-radius: 14px;
+  touch-action: manipulation; cursor: pointer; overflow: hidden;
+}
+.gm-line-h { position: absolute; left: 6.25%; right: 6.25%; height: 1px; background: var(--text-dim); opacity: .38; }
+.gm-line-v { position: absolute; top: 6.25%; bottom: 6.25%; width: 1px; background: var(--text-dim); opacity: .38; }
+.gm-star { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); opacity: .55; transform: translate(-50%, -50%); }
+.gm-stone, .gm-ghost {
+  position: absolute; width: 5.4%; aspect-ratio: 1 / 1; border-radius: 50%;
+  transform: translate(-50%, -50%); pointer-events: none;
+}
+.gm-stone.p1, .gm-ghost.p1 {
+  background: radial-gradient(circle at 32% 28%, #9ca3af, #111827 32%, #030712 75%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .45);
+}
+.gm-stone.p2, .gm-ghost.p2 {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #e5e7eb 55%, #9ca3af);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .3);
+}
+.gm-ghost { opacity: .38; }
+.gm-stone.pop { animation: gmPop .13s ease; }
+@keyframes gmPop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: .4; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+
 /* ── 数独 ── */
 #sd-board {
   display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
@@ -574,7 +605,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;

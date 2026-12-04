@@ -16,7 +16,7 @@
   · URL 调试参数：?seed=42 固定种子；?fast=1 动画加速（验证用）
   · 测试接口：window.__gamebox / window.__game2048（盲玩验收不允许调用）
 -->
-<link rel="stylesheet" href="css/app.css?v=1.5">
+<link rel="stylesheet" href="css/app.css?v=1.6">
 </head>
 <body>
 <div id="app">
@@ -64,6 +64,14 @@
         <div class="game-meta">
           <div class="game-name">数独 9×9</div>
           <div class="game-desc">四档难度 · 笔记 · 逻辑推理</div>
+        </div>
+        <div class="game-cta">▶</div>
+      </div>
+      <div class="game-row" id="row-gomoku" role="button" tabindex="0">
+        <div class="game-icon emoji">⚫</div>
+        <div class="game-meta">
+          <div class="game-name">五子棋</div>
+          <div class="game-desc">三档 AI · 同机双人 · 五连取胜</div>
         </div>
         <div class="game-cta">▶</div>
       </div>
@@ -319,6 +327,81 @@
     </div>
   </div>
 
+  <!-- ═══════ 五子棋 · 选模式 ═══════ -->
+  <div id="view-gomoku" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="gm-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">五子棋</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="gm-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>选择对局</span><span class="sec-more">15×15 自由规则</span></div>
+      <div class="mode-grid" id="gm-mode-grid">
+        <button class="mode-card primary wide" data-gmode="ai-easy">
+          <div class="mc-ico">🌱</div>
+          <div>
+            <div class="mc-name">人机 · 普通</div>
+            <div class="mc-desc">会堵明棋的新手伙伴</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-gmode="ai-medium">
+          <div class="mc-ico">🎯</div>
+          <div>
+            <div class="mc-name">人机 · 中级</div>
+            <div class="mc-desc">会设局、会反击的对手</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-gmode="ai-hard">
+          <div class="mc-ico">🔥</div>
+          <div>
+            <div class="mc-name">人机 · 高级</div>
+            <div class="mc-desc">几乎不出错的本地强手</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-gmode="pvp">
+          <div class="mc-ico">👥</div>
+          <div>
+            <div class="mc-name">双人对战</div>
+            <div class="mc-desc">同机轮流落子 · 黑先</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 五子棋 · 游戏 ═══════ -->
+  <div id="view-gomokugame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="gm-back" aria-label="返回">‹</button>
+      <div class="game-title">五子棋</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="gm-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>状态</b><strong id="gm-status">轮到你（黑）</strong></div>
+      <div class="score-box"><b>用时</b><strong id="gm-time">00:00</strong></div>
+      <div class="score-box"><b>悔棋</b><strong id="gm-undo-left">剩 3 次免费</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="gm-coins">+0</strong></div>
+    </div>
+    <div class="board-wrap">
+      <div id="gm-board">
+        <div id="gm-stones"></div>
+        <div id="gm-ghost" class="gm-ghost hidden"></div>
+      </div>
+      <div id="gm-overlay" class="hidden">
+        <div class="big" id="gm-overlay-big"></div>
+        <div class="sub" id="gm-overlay-sub"></div>
+        <div class="row">
+          <button class="primary" id="gm-again">再来一局</button>
+          <button id="gm-to-hub">回大厅</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="gm-undo">↩ 悔棋 · 免费 3 次</button>
+      <button id="gm-restart" class="primary">重新开始</button>
+    </div>
+  </div>
+
   <!-- 通用确认对话框（撤销等付费/不可逆操作） -->
   <div class="prompt hidden" id="confirm-dialog">
     <div class="big" id="confirm-title">确认操作？</div>
@@ -332,11 +415,12 @@
   <div class="toast hidden" id="toast"></div>
 </div>
 
-<script src="js/coins.js?v=1.5"></script>
-<script src="js/game2048.js?v=1.5"></script>
-<script src="js/huarong.js?v=1.5"></script>
-<script src="js/sudoku-bank.js?v=1.5"></script>
-<script src="js/sudoku.js?v=1.5"></script>
-<script src="js/app.js?v=1.5"></script>
+<script src="js/coins.js?v=1.6"></script>
+<script src="js/game2048.js?v=1.6"></script>
+<script src="js/huarong.js?v=1.6"></script>
+<script src="js/gomoku.js?v=1.6"></script>
+<script src="js/sudoku-bank.js?v=1.6"></script>
+<script src="js/sudoku.js?v=1.6"></script>
+<script src="js/app.js?v=1.6"></script>
 </body>
 </html>

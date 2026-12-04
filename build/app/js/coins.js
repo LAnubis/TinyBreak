@@ -72,6 +72,12 @@
     { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 250, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
     { id: 'sd-fast', name: '争分夺秒', desc: '困难及以上 15 分钟内完成', coins: 150, game: 'sudoku', done: (s) => (s.sudoku?.fastHard ?? 0) > 0 },
     { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 100, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
+    { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 50, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
+    { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 100, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },
+    { id: 'gm-beathard', name: '登峰造极', desc: '击败高级 AI', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.beatHard ?? 0) > 0 },
+    { id: 'gm-streak3', name: '势如破竹', desc: '达成三连胜', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.bestWinStreak ?? 0) >= 3 },
+    { id: 'gm-pvp', name: '以棋会友', desc: '完成一局双人对战', coins: 80, game: 'gomoku', done: (s) => (s.gomoku?.pvpGames ?? 0) > 0 },
+    { id: 'gm-fast', name: '速战速决', desc: '30 手内战胜 AI', coins: 120, game: 'gomoku', done: (s) => (s.gomoku?.fastWins ?? 0) > 0 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */

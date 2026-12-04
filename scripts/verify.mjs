@@ -242,6 +242,9 @@ try {
     await click(cdp, '#ach-tabs [data-game="sudoku"]');
     await sleep(150);
     const achSudoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="gomoku"]');
+    await sleep(150);
+    const achGomoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -277,11 +280,11 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && modesVisible && modeCards === 2
+    const ok = hub.panelVisible && hub.gameRows === 4 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就四标签（9+5+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就五标签（9+5+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -907,6 +910,110 @@ try {
     record('sudoku', 'sudoku', '数独', 'FAIL', { error: String(e) });
   }
 
+  /* ── gomoku（五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档） ── */
+  try {
+    const clickAt = async (x, y) => {
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+    };
+    const gmShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-gomoku');
+    await sleep(200);
+    const gmMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-gomoku').classList.contains('hidden'), cards: document.querySelectorAll('#gm-mode-grid .mode-card').length })`);
+    gmShots.push(await shot(cdp, '18-gomoku-menu.png'));
+
+    // 双人：真实坐标轮流落子
+    await click(cdp, '#gm-mode-grid [data-gmode="pvp"]');
+    await sleep(250);
+    let box = await evalExpr(cdp, `(() => { const r = document.getElementById('gm-board').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; })()`);
+    const stepPx = box.w / 16;
+    const pts = [[7, 7], [7, 8], [8, 7], [8, 8]];
+    for (const [r, c] of pts) {
+      await clickAt(box.x + stepPx * (c + 1), box.y + stepPx * (r + 1));
+      await sleep(120);
+    }
+    const gmAfter4 = await evalExpr(cdp, 'window.__gomoku.snapshot()');
+    const gmTurnOk = gmAfter4.moves === 4 && gmAfter4.turn === 1;   // 黑白交替 4 手后轮黑
+
+    // 悔棋：前 3 次免费，第 4 次扣 50（真实点击 → 弹窗确认）
+    const wG0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    for (let i = 0; i < 4; i++) {
+      await click(cdp, '#gm-undo');
+      await sleep(120);
+      await click(cdp, '#confirm-yes');
+      await sleep(150);
+    }
+    const wG1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const gmUndoSnap = await evalExpr(cdp, 'window.__gomoku.snapshot()');
+    const gmUndoOk = (wG0 - wG1) === 50 && gmUndoSnap.moves === 0 && gmUndoSnap.undoUsed === 4;
+
+    // 五连判胜（摆四连 + 真实点第 5 子）→ 弹层
+    const zeros = Array.from({ length: 15 }, () => new Array(15).fill(0));
+    for (let c = 3; c <= 6; c++) zeros[7][c] = 1;
+    await evalExpr(cdp, `window.__gomoku.setupBoard(${JSON.stringify(zeros)}, 1, { mode: 'pvp' })`);
+    await sleep(150);
+    box = await evalExpr(cdp, `(() => { const r = document.getElementById('gm-board').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; })()`);
+    await clickAt(box.x + (box.w / 16) * 8, box.y + (box.w / 16) * 8);   // (7,7) 成五
+    await sleep(250);
+    const gmWin = await evalExpr(cdp, `({ ...window.__gomoku.snapshot(), overlay: !document.getElementById('gm-overlay').classList.contains('hidden') })`);
+    const gmWinOk = gmWin.over === true && gmWin.winner === 1 && gmWin.overlay;
+    await click(cdp, '#gm-to-hub');
+    await sleep(150);
+
+    // AI：成五必取 / 必堵 / 各档落子合法（纯逻辑）+ 真实对局应手
+    const gmAi = await evalExpr(cdp, `(() => {
+      const G = window.__gomoku;
+      const mk = () => Array.from({ length: 15 }, () => new Array(15).fill(0));
+      const b1 = mk(); for (let c = 1; c <= 4; c++) b1[7][c] = 2;
+      G.setupBoard(b1, 2, { mode: 'ai', aiLevel: 'hard' });
+      const w = G.aiMove('hard');
+      const winOk = !!w && w.r === 7 && (w.c === 0 || w.c === 5);
+      const b2 = mk(); for (let c = 1; c <= 4; c++) b2[7][c] = 1;
+      G.setupBoard(b2, 2, { mode: 'ai', aiLevel: 'medium' });
+      const bk = G.aiMove('medium');
+      const blockOk = !!bk && bk.r === 7 && (bk.c === 0 || bk.c === 5);
+      let legal = true;
+      for (const lv of ['easy', 'medium', 'hard']) {
+        const b3 = mk(); b3[7][7] = 1; b3[6][6] = 2;
+        G.setupBoard(b3, 2, { mode: 'ai', aiLevel: lv });
+        const m = G.aiMove(lv);
+        if (!m || b3[m.r][m.c] !== 0) { legal = false; break; }
+      }
+      return { winOk, blockOk, legal };
+    })()`);
+    await evalExpr(cdp, `window.__gomoku.newGame({ mode: 'ai', aiLevel: 'medium' }); window.__gamebox.showView('gomokugame')`);
+    await sleep(150);
+    box = await evalExpr(cdp, `(() => { const r = document.getElementById('gm-board').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; })()`);
+    await clickAt(box.x + (box.w / 16) * 8, box.y + (box.w / 16) * 8);
+    await waitFor(cdp, 'window.__gomoku.snapshot().moves === 2 && !window.__gomoku.snapshot().busy', 5000);
+    const gmAiReal = await evalExpr(cdp, 'window.__gomoku.snapshot()');
+    const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAiReal.moves === 2 && gmAiReal.turn === 1;
+    gmShots.push(await shot(cdp, '19-gomoku-game.png'));
+
+    // 存档：reload 后对局保留
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gomoku && !!window.__gamebox', 15000);
+    await sleep(300);
+    const gmRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
+    const gmPersistOk = gmRestored.moves === gmAiReal.moves && gmRestored.mode === 'ai';
+
+    const ok = gmMenu.visible && gmMenu.cards === 4 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
+    record('gomoku', 'gomoku', '五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: gmMenu,
+        turnAlternation: { ok: gmTurnOk, moves: gmAfter4.moves, turn: gmAfter4.turn },
+        undo: { ok: gmUndoOk, charged: wG0 - wG1, moves: gmUndoSnap.moves, undoUsed: gmUndoSnap.undoUsed },
+        win: { ok: gmWinOk, winner: gmWin.winner, overlay: gmWin.overlay },
+        ai: { ok: gmAiOk, ...gmAi, realMoves: gmAiReal.moves },
+        persist: { ok: gmPersistOk, restoredMoves: gmRestored.moves },
+      }, { screenshots: gmShots });
+  } catch (e) {
+    record('gomoku', 'gomoku', '五子棋', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -932,8 +1039,11 @@ try {
     steps.push({ nav: '数独菜单 → 主页', ok: await enterAndBack('#row-sudoku', '#sd-menu-back', 'view-hub') });
     steps.push({ nav: '数独游戏 → 菜单', ok: await enterAndBack('#row-sudoku', '#sd-back', 'view-sudoku', '#sd-diff-grid [data-diff="easy"]') });
     await click(cdp, '#sd-menu-back'); await sleep(150);
+    steps.push({ nav: '五子棋菜单 → 主页', ok: await enterAndBack('#row-gomoku', '#gm-menu-back', 'view-hub') });
+    steps.push({ nav: '五子棋游戏 → 菜单', ok: await enterAndBack('#row-gomoku', '#gm-back', 'view-gomoku', '#gm-mode-grid [data-gmode="ai-easy"]') });
+    await click(cdp, '#gm-menu-back'); await sleep(150);
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（6 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（8 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });
