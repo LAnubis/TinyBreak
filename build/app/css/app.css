@@ -114,15 +114,22 @@ html, body {
   display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
   width: 100%; aspect-ratio: 1 / 1;
   background: var(--board-bg); border: 1px solid var(--board-border); border-radius: 14px;
-  padding: 6px;
+  padding: 8px;
 }
 .sd-cell {
   position: relative; display: flex; align-items: center; justify-content: center;
   background: var(--cell-bg); border-radius: 5px; cursor: pointer; min-width: 0;
 }
-.sd-cell:nth-child(9n + 3), .sd-cell:nth-child(9n + 6) { border-right: 2px solid var(--panel-border); }
+/* 3×3 宫分界：加粗高对比线 + 拉开宫间距 */
+.sd-cell:nth-child(9n + 3), .sd-cell:nth-child(9n + 6) {
+  border-right: 3px solid var(--text-dim);
+  margin-right: 3px;
+}
 .sd-cell:nth-child(n + 19):nth-child(-n + 27),
-.sd-cell:nth-child(n + 46):nth-child(-n + 54) { border-bottom: 2px solid var(--panel-border); }
+.sd-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 3px solid var(--text-dim);
+  margin-bottom: 3px;
+}
 .sd-val {
   font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums;
   color: var(--accent-solid);

@@ -1,0 +1,19 @@
+{
+  "name": "tinybreak",
+  "version": "0.2.0",
+  "private": true,
+  "description": "碎片小盒 TinyBreak · 离线小游戏合集（2048 / 数字华容道 / 数独）",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "gen:sudoku": "node scripts/gen-sudoku-bank.mjs",
+    "gen:icons": "python scripts/export-icons.py",
+    "cap:sync": "node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "cap:open": "node node_modules/@capacitor/cli/bin/capacitor open android",
+    "build:apk": "cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  }
+}
