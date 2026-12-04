@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T09:26:33.195Z",
+  "generatedAt": "2026-12-04T09:31:36.358Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -48,7 +48,7 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameRows": 4,
+          "gameRows": 3,
           "skinCards": 3,
           "tabs": 4,
           "panelVisible": true

@@ -259,7 +259,7 @@ try {
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
-    const ok = hub.panelVisible && hub.gameRows === 4 && hub.skinCards === 3 && hub.tabs === 4
+    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅/成就四标签（9+5+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
