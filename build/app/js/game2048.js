@@ -182,22 +182,29 @@
       }
       for (const t of this.tiles.values()) {
         if (instant) t.el.classList.remove('anim');
-        this.placeTile(t);
+        this.styleTile(t);
         if (instant) void t.el.offsetWidth;
       }
       if (instant) for (const t of this.tiles.values()) t.el.classList.add('anim');
     },
 
+    /** 尺寸+字号+位置（布局/取值变化时调用） */
+    styleTile(t) {
+      const { cell } = this.geom;
+      t.el.style.width = cell + 'px';
+      t.el.style.height = cell + 'px';
+      t.face.className = 'face v' + t.value;
+      t.face.textContent = t.value;
+      t.face.style.fontSize = (cell * (t.value >= 1024 ? 0.32 : t.value >= 128 ? 0.38 : 0.46)) + 'px';
+      this.placeTile(t);
+    },
+
+    /** 仅位移（滑动动画高频路径：不做布局、不刷字号） */
     placeTile(t) {
       const { cell, gap, pad } = this.geom;
       const x = pad + t.c * (cell + gap);
       const y = pad + t.r * (cell + gap);
-      t.el.style.width = cell + 'px';
-      t.el.style.height = cell + 'px';
-      t.el.style.transform = `translate(${x}px, ${y}px)`;
-      t.face.style.fontSize = (cell * (t.value >= 1024 ? 0.32 : t.value >= 128 ? 0.38 : 0.46)) + 'px';
-      t.face.className = 'face v' + t.value;
-      t.face.textContent = t.value;
+      t.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     },
 
     /* ── 新局（支持模式：classic/level/daily/endless） ── */
@@ -262,7 +269,7 @@
       const t = { id: this.nextId++, value, r, c, el, face };
       this.tiles.set(t.id, t);
       this.grid[r][c] = t;
-      this.placeTile(t);
+      this.styleTile(t);
       return t;
     },
 
@@ -310,6 +317,10 @@
       }
 
       if (!changed) {
+        // 无效滑动：给即时震动反馈——满盘死滑多，没有反馈会觉得"卡"
+        boardEl.classList.remove('shake');
+        requestAnimationFrame(() => boardEl.classList.add('shake'));
+        setTimeout(() => boardEl.classList.remove('shake'), 160);
         if (isDeadBoard(this.gridValues(), size)) this.gameOver();
         return false;
       }
@@ -335,10 +346,10 @@
           t.value = me.value;
           t.r = me.r;
           t.c = me.c;
-          this.placeTile(t);
+          this.styleTile(t);
+          // 弹跳动画重启：用 rAF，避免 offsetWidth 强制同步回流（满盘合并多时的卡顿源）
           t.face.classList.remove('pop');
-          void t.face.offsetWidth;
-          t.face.classList.add('pop');
+          requestAnimationFrame(() => t.face.classList.add('pop'));
           setTimeout(() => t.face.classList.remove('pop'), CONFIG.anim.pop + 20);
 
           /* 金币里程碑：本盘首次合成 ≥128 的档位（撤销不重置，防刷） */
@@ -406,8 +417,7 @@
       const gameCoinsEl = document.getElementById('game-coins');
       if (gameCoinsEl) gameCoinsEl.textContent = '+' + this.coinsEarned;
       boxScoreEl.classList.remove('bump');
-      void boxScoreEl.offsetWidth;
-      boxScoreEl.classList.add('bump');
+      requestAnimationFrame(() => boxScoreEl.classList.add('bump'));
       btnUndo.disabled = !this.undoSnapshot;
       this.hooks.onScore?.(this.score);
     },

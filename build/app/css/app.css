@@ -448,7 +448,13 @@ html, body {
 .cell { position: absolute; background: var(--cell-bg); border-radius: 11px; }
 .tile {
   position: absolute; display: flex; align-items: center; justify-content: center;
-  border-radius: 11px; z-index: 2; will-change: transform;
+  border-radius: 11px; z-index: 2;
+}
+#board.shake { animation: boardShake .16s ease; }
+@keyframes boardShake {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  70% { transform: translateX(5px); }
 }
 .tile.anim { transition: transform var(--slide-ms, 110ms) cubic-bezier(.2, .7, .3, 1); }
 .face {

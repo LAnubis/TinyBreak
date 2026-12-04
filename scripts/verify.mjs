@@ -322,9 +322,14 @@ try {
     await evalExpr(cdp, `window.__game2048.setupBoard([[2,0,0,0],[2,0,0,0],[0,0,0,0],[0,0,0,0]])`);
     const invBefore = await evalExpr(cdp, 'window.__game2048.snapshot()');
     await pressKey(cdp, 'left');
-    await sleep(250);
+    await sleep(60);
+    const shakeOn = await evalExpr(cdp, "document.getElementById('board').classList.contains('shake')");
+    await sleep(200);
     const invAfter = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const invalidOk = invAfter.tilesCount === invBefore.tilesCount && invAfter.moveCount === invBefore.moveCount && invAfter.score === invBefore.score;
+    const invalidOk = invAfter.tilesCount === invBefore.tilesCount && invAfter.moveCount === invBefore.moveCount && invAfter.score === invBefore.score && shakeOn;
+
+    // 每步逻辑开销基准（纯 evaluateMove ×500，回归护栏）
+    const moveLogicAvgMs = await evalExpr(cdp, '(() => { const t0 = performance.now(); for (let i = 0; i < 500; i++) window.__game2048.evaluateMove("left"); return (performance.now() - t0) / 500; })()');
 
     await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], {score: 0})`);
     await pressKey(cdp, 'left'); await settle(cdp);
@@ -380,7 +385,8 @@ try {
     record('coreLoop', 'coreLoop', '边界合并/无效移动/计分/生成概率/刷新恢复/真实对局', ok ? 'PASS' : 'FAIL',
       {
         mergeUnits: units,
-        invalidMoveNoSpawn: { ok: invalidOk },
+        invalidMoveNoSpawn: { ok: invalidOk, shakeFeedback: shakeOn },
+        moveLogicPerf: { avgMsPerMove: moveLogicAvgMs, note: '纯逻辑基准；>2ms 视为性能回归' },
         scoring: { ok: scoreOk, case22: score1, case448: { score: s2.score, firstRow: s2.board[0].slice(0, 2) } },
         spawnDistribution: { ...dist, ok: distOk },
         refreshRestore: { ok: persistOk, wallet: preCoins },

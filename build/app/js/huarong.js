@@ -326,7 +326,8 @@
     /* ── 计时 ── */
     tickTimer() {
       if (!this.started || this.over) return;
-      this.updateHud();
+      const t = fmtTime(this.elapsed());
+      if (timeEl.textContent !== t) timeEl.textContent = t;   // 值不变不写 DOM（省后台抖动）
     },
     elapsed() {
       return this.started && !this.over ? this.elapsedMs + (Date.now() - this.startTs) : this.elapsedMs;
