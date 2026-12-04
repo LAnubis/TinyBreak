@@ -254,7 +254,7 @@ try {
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
     const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
-      && ach2048 === 9 && achGlobal === 5 && modesVisible && modeCards === 3
+      && ach2048 === 9 && achGlobal === 5 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅/成就分标签/模式选择方块/真实点击进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, achTabs: { game2048: ach2048, global: achGlobal }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -528,7 +528,7 @@ try {
     await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(200);
     const c2 = await evalExpr(cdp, 'window.__game2048.snapshot().size');
-    const sizeOk = cards === 3 && c1.size === 4 && c1.cells === 16 && c1.chips === 0 && no3x3 && c2 === 4;
+    const sizeOk = cards === 2 && c1.size === 4 && c1.cells === 16 && c1.chips === 0 && no3x3 && c2 === 4;
 
     // 经典即无尽：合出 2048 不弹胜利（真实按键）
     await evalExpr(cdp, `window.__game2048.setupBoard([[1024,1024,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
@@ -538,19 +538,28 @@ try {
     const endOv = await evalExpr(cdp, "document.getElementById('overlay').classList.contains('hidden')");
     const endlessOk = endSnap.mode === 'classic' && endOv && endSnap.board.flat().includes(2048);
 
-    // 每日：固定 4×4（即使经典/无尽是别的尺寸）+ 同日种子确定性
+    // 撤销计费：经典真实点击撤销 → -50；闯关撤销免费 → 0
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
-    await click(cdp, '#view-modes [data-mode="daily"]');
+    await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(200);
-    const dSize = await evalExpr(cdp, 'window.__game2048.snapshot().size');
-    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-02' })`);
-    const dA = await evalExpr(cdp, 'JSON.stringify(window.__game2048.snapshot().board)');
-    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-02' })`);
-    const dB = await evalExpr(cdp, 'JSON.stringify(window.__game2048.snapshot().board)');
-    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-02-03' })`);
-    const dC = await evalExpr(cdp, 'JSON.stringify(window.__game2048.snapshot().board)');
-    const dSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const dailyOk = dSize === 4 && dA === dB && dA !== dC && dSnap.mode === 'daily' && dSnap.size === 4 && dSnap.dailyDate === '2026-02-03';
+    await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
+    await pressKey(cdp, 'left');
+    await settle(cdp);
+    const wU0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#btn-undo');
+    await sleep(250);
+    const wU1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const undoLabel = await evalExpr(cdp, "document.getElementById('btn-undo').textContent");
+    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'level', levelIndex: 0 })`);
+    await sleep(150);
+    await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
+    await pressKey(cdp, 'left');
+    await settle(cdp);
+    const wU2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#btn-undo');
+    await sleep(250);
+    const wU3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const undoOk = (wU0 - wU1) === 50 && undoLabel.includes('50') && (wU2 - wU3) === 0;
 
     // 关卡：进度行「第 X 关 / 共 12 关」+ 首通金币递增；无分数格；L1 通关（真实按键）→ 进度 1 →「下一关」L2
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
@@ -578,18 +587,24 @@ try {
       && !l1Ov.hidden && l1Ov.text.includes('关卡通过') && l1Ov.text.includes('★★★')
       && stars1 === 3 && progress1 === 1 && (wL1 - wL0) === 30 && coinsBox === '+30' && afterNext.levelIndex === 1;
 
-    // 重打已通关 = 展开选择器后付费（两段确认，真实点击）→ -50 → 回到 L1
-    const wReplay0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '#lv-replay');
-    await sleep(150);
-    const pickerShown = await evalExpr(cdp, "!document.getElementById('lv-picker').classList.contains('hidden')");
-    await click(cdp, '#lv-picker .lv-cell[data-lv="0"]');
-    await sleep(120);
-    await click(cdp, '#lv-picker .lv-cell[data-lv="0"]');
+    // 闯关入口提示（进度 >0）：真实点击关卡卡 → 弹窗 →「继续」进当前关 → 再进 →「重新开始」回第 1 关（免费）
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
+    await click(cdp, '#view-modes [data-mode="level"]');
+    await sleep(200);
+    const promptShown = await evalExpr(cdp, "!document.getElementById('level-prompt').classList.contains('hidden')");
+    const wP0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#lp-continue');
     await sleep(250);
-    const wReplay1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const replaySnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const replayOk = pickerShown && (wReplay0 - wReplay1) === 50 && replaySnap.levelIndex === 0 && replaySnap.mode === 'level';
+    const contSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
+    await evalExpr(cdp, 'window.__gamebox.showView("modes")');
+    await click(cdp, '#view-modes [data-mode="level"]');
+    await sleep(200);
+    await click(cdp, '#lp-restart');
+    await sleep(250);
+    const wP1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const restartSnap = await evalExpr(cdp, `({ progress: window.__gamebox.coins.levelProgress, levelIndex: window.__game2048.snapshot().levelIndex, mode: window.__game2048.snapshot().mode })`);
+    const promptOk = promptShown && contSnap.mode === 'level' && contSnap.levelIndex === 1
+      && wP1 === wP0 && restartSnap.progress === 0 && restartSnap.levelIndex === 0 && restartSnap.mode === 'level';
 
     // 限步失败：L4（目标 512 限 55 步）走到第 55 步未达标 → 步数用尽
     await evalExpr(cdp, `window.__game2048.newGame({ mode: 'level', levelIndex: 3 })`);
@@ -610,32 +625,20 @@ try {
     const achUnlocked = await evalExpr(cdp, `window.__gamebox.coins.unlocked.includes('tile-256')`);
     const achOk = achUnlocked;
 
-    // 重置全部关卡进度 = 花金币（两段确认，真实点击）→ -2000 → 进度 0
-    await evalExpr(cdp, 'window.Coins.debugGrant(3000)');
-    const wReset0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '#lv-reset');
-    await sleep(120);
-    await click(cdp, '#lv-reset');
-    await sleep(250);
-    const wReset1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const resetState = await evalExpr(cdp, `({ progress: window.__gamebox.coins.levelProgress, levels: Object.keys(window.__gamebox.coins.levels).length })`);
-    const resetOk = (wReset0 - wReset1) === 2000 && resetState.progress === 0 && resetState.levels === 0;
-
-    const ok = sizeOk && endlessOk && dailyOk && levelWinOk && replayOk && failOk && achOk && resetOk;
-    record('modes', 'modes', '模式方块/经典 4×4 无终点/每日/关卡线性/金币重打重置/成就', ok ? 'PASS' : 'FAIL',
+    const ok = sizeOk && endlessOk && undoOk && levelWinOk && promptOk && failOk && achOk;
+    record('modes', 'modes', '模式方块/经典 4×4 无终点/撤销计费/闯关线性与提示/成就', ok ? 'PASS' : 'FAIL',
       {
-        modeCards: { ok: cards === 3, count: cards },
+        modeCards: { ok: cards === 2, count: cards },
         classicFixed4x4: { ok: sizeOk, first: c1, afterLevelSwitch: c2, no3x3InLevels: no3x3, note: '经典无尺寸选项；关卡切回经典仍 4×4' },
         endless: { ok: endlessOk, merged2048: endSnap.board.flat().includes(2048), overlayHidden: endOv, note: '经典即无终点' },
-        daily: { ok: dailyOk, forcedSize: dSize, sameDayBoardsEqual: dA === dB, diffDayDiffers: dA !== dC },
+        undoCost: { ok: undoOk, classicDelta: wU0 - wU1, label: undoLabel, levelDelta: wU2 - wU3, note: '经典撤销 -50 / 闯关免费' },
+        levelPrompt: { ok: promptOk, promptShown, continueLevel: contSnap.levelIndex, restart: restartSnap, walletUnchanged: wP1 === wP0 },
         levelWin: { ok: levelWinOk, overlay: l1Ov.text.slice(0, 40), stars: stars1, progress: progress1, walletDelta: wL1 - wL0, coinsBox, nextLevel: afterNext.levelIndex, note: '首通金币 20 + 里程碑 10' },
         levelCoins: { monotonic: coinsMonotonic, ctxShown: lvCtx.slice(0, 60), scoreBoxHidden: scoreHidden },
-        levelReplay: { ok: replayOk, price: wReplay0 - wReplay1, pickerShown, levelIndex: replaySnap.levelIndex },
         levelFail: { ok: failOk, overlay: failOv.text.slice(0, 30) },
         achievement: { ok: achOk, id: 'tile-256', path: 'L3 合出 512 → 终局结算自动解锁' },
-        levelReset: { ok: resetOk, price: wReset0 - wReset1, after: resetState },
       },
-      { screenshots: shots, testApis: ['真实点击模式卡片/重打选择器/重打重置按钮', 'setupBoard(moveCount 场景构造)', 'newGame(dailyDate/levelIndex 种子与场景注入)'] });
+      { screenshots: shots, testApis: ['真实点击模式卡片/撤销/提示弹窗按钮', 'setupBoard(moveCount 场景构造)', 'newGame(levelIndex 场景注入)'] });
   } catch (e) {
     record('modes', 'modes', '玩法模式扩展', 'FAIL', { error: String(e) });
   }
@@ -643,7 +646,7 @@ try {
   /* ── 7/8 outcome ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("game")');
-    await evalExpr(cdp, "window.__game2048.newGame({ mode: 'daily', dailyDate: '2026-03-03' })");   // 经典已无终点，胜利路径在每日模式验证
+    await evalExpr(cdp, "window.__game2048.newGame({ mode: 'level', levelIndex: 0 })");   // 经典已无终点，胜利路径在闯关模式验证
     await sleep(150);
     await evalExpr(cdp, `window.__game2048.setupBoard([[1024,1024,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
     await pressKey(cdp, 'left');

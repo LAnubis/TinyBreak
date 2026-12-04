@@ -75,7 +75,9 @@
     const g = window.Game2048;
     const C = window.Coins;
     const ctx = $('#mode-context');
-    // 关卡模式不显示分数格（金币格保留）
+    // 撤销价签：经典收费 / 闯关免费（重开始终免费）
+    $('#btn-undo').textContent = g.mode === 'classic' ? `↩ 撤销一步 · ${C.REWARDS.undoPrice}` : '↩ 撤销一步';
+    // 闯关模式不显示分数格（金币格保留）
     const showScores = g.mode !== 'level';
     $('#box-score').classList.toggle('hidden', !showScores);
     $('#box-best').classList.toggle('hidden', !showScores);
@@ -85,59 +87,8 @@
     } else if (g.mode === 'level') {
       const L = window.__game2048.LEVELS;
       const cfg = g.levelCfg || L[g.levelIndex];
-      const remain = Math.max(0, cfg.moves - g.moveCount);
-      const progress = C.state.levelProgress;
       ctx.innerHTML = `
-        <div class="ctx-text">第 <b>${g.levelIndex + 1}</b> 关 / 共 <b>${L.length}</b> 关 · 目标 <b>${cfg.target}</b> · 限 <b>${cfg.moves}</b> 步（已用 <b id="ctx-used">${g.moveCount}</b>）· 首通 <b>+${cfg.coins}</b> 金币</div>
-        <div class="lv-actions">
-          <button id="lv-replay">↻ 重打已通关 · ${C.REWARDS.levelReplayPrice}</button>
-          <button id="lv-reset">🗑 重置全部 · ${C.REWARDS.levelResetPrice}</button>
-        </div>
-        <div class="level-strip hidden" id="lv-picker">
-          ${L.map((l, i) => {
-            const st = C.state.levels[i] | 0;
-            return st ? `<button class="lv-cell cleared" data-lv="${i}">L${i + 1}<span class="st">${'★'.repeat(st)}</span></button>` : '';
-          }).join('')}
-        </div>`;
-      // 重打选择器：展开已通关格（点格两段确认）
-      const picker = ctx.querySelector('#lv-picker');
-      ctx.querySelector('#lv-replay').addEventListener('click', () => picker.classList.toggle('hidden'));
-      for (const b of picker.querySelectorAll('.lv-cell')) {
-        const i = Number(b.dataset.lv);
-        b.addEventListener('click', () => {
-          if (b.dataset.armed === '1') {
-            delete b.dataset.armed;
-            if (C.payLevelReplay()) {
-              g.newGame({ mode: 'level', levelIndex: i });
-              renderModeContext();
-              showToast(`已付费重打第 ${i + 1} 关（-${C.REWARDS.levelReplayPrice} 金币）`);
-            } else showToast('金币不足');
-            renderHub();
-          } else {
-            b.dataset.armed = '1';
-            showToast(`重打第 ${i + 1} 关需 ${C.REWARDS.levelReplayPrice} 金币，再点一次确认`);
-            setTimeout(() => { if (b.dataset.armed === '1') { delete b.dataset.armed; renderModeContext(); } }, 3000);
-          }
-        });
-      }
-      // 重置全部进度（两段确认）
-      const resetBtn = ctx.querySelector('#lv-reset');
-      resetBtn.addEventListener('click', () => {
-        if (resetBtn.dataset.armed === '1') {
-          delete resetBtn.dataset.armed;
-          if (C.resetLevels()) {
-            g.newGame({ mode: 'level', levelIndex: 0 });
-            showToast(`已重置全部关卡进度（-${C.REWARDS.levelResetPrice} 金币）`);
-          } else showToast('金币不足');
-          renderModeContext();
-          renderHub();
-        } else {
-          resetBtn.dataset.armed = '1';
-          resetBtn.classList.add('danger');
-          resetBtn.textContent = `确认重置？-${C.REWARDS.levelResetPrice}`;
-          setTimeout(() => { if (resetBtn.dataset.armed === '1') renderModeContext(); }, 3000);
-        }
-      });
+        <div class="ctx-text">第 <b>${g.levelIndex + 1}</b> 关 / 共 <b>${L.length}</b> 关 · 目标 <b>${cfg.target}</b> · 限 <b>${cfg.moves}</b> 步（已用 <b id="ctx-used">${g.moveCount}</b>）· 首通 <b>+${cfg.coins}</b> 金币</div>`;
     } else if (g.mode === 'daily') {
       const done = window.Coins.state.dailyChallenge[todayStr()];
       ctx.innerHTML = `<div class="ctx-text">每日挑战 · 固定 <b>4×4</b> · 今日种子（全球同盘） · ${done ? `今日已结算：<b>${done.score}</b> 分 / +${done.coins} 金币` : '首局结束按分数结算金币（3000 分 → 150）'}</div>`;
@@ -245,17 +196,49 @@
   for (const tab of document.querySelectorAll('#tabbar .tab')) {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   }
-  $('#view-modes .mode-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.mode-card');
-    if (!card) return;
-    const mode = card.dataset.mode;
+  function startMode(mode, levelIndex) {
     window.Game2048.newGame({
       mode,
-      levelIndex: mode === 'level' ? window.Coins.state.levelProgress : 0,
+      levelIndex: levelIndex ?? (mode === 'level' ? window.Coins.state.levelProgress : 0),
       dailyDate: todayStr(),
     });
     showView('game');
     renderModeContext();
+  }
+
+  $('#view-modes .mode-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    const mode = card.dataset.mode;
+    // 闯关已有进度 → 提示 继续 / 重新开始（免费）
+    if (mode === 'level' && window.Coins.state.levelProgress > 0) {
+      $('#lp-sub').textContent = `当前进度：第 ${window.Coins.state.levelProgress + 1} 关 / 共 12 关（已通关 ${window.Coins.state.levelProgress} 关）`;
+      $('#level-prompt').classList.remove('hidden');
+      return;
+    }
+    startMode(mode);
+  });
+
+  $('#lp-continue').addEventListener('click', () => {
+    $('#level-prompt').classList.add('hidden');
+    const g = window.Game2048;
+    const snap = window.__game2048.snapshot();
+    const progress = window.Coins.state.levelProgress;
+    // 进行中的闯关局直接续盘；否则开当前进度关
+    if (g.mode === 'level' && !snap.over && !snap.won && g.levelIndex === progress) {
+      showView('game');
+      renderModeContext();
+    } else {
+      startMode('level', progress);
+    }
+  });
+
+  $('#lp-restart').addEventListener('click', () => {
+    $('#level-prompt').classList.add('hidden');
+    window.Coins.restartLevelProgress();   // 进度回第 1 关；星记录保留（防重开刷奖励）
+    startMode('level', 0);
+    showToast('已重新开始闯关（从第 1 关）');
+    renderHub();
   });
 
   /* ── 金币提示（游戏内飘字） ── */
@@ -295,6 +278,7 @@
       renderHub();
       showToast(`↩ 后悔一步成功（-${price} 金币）`);
     },
+    onToast(msg) { showToast(msg); },
     onScore() {
       $('#coin-pill-value').textContent = window.Coins.state.wallet.toLocaleString('en-US');
       const used = document.getElementById('ctx-used');

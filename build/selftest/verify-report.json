@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T08:40:20.455Z",
+  "generatedAt": "2026-12-04T08:51:10.739Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -57,7 +57,7 @@
           "game2048": 9,
           "global": 5
         },
-        "modeCards": 3,
+        "modeCards": 2,
         "modesVisible": true,
         "inGame": true,
         "board": [
@@ -393,12 +393,12 @@
     {
       "id": "modes",
       "contract": "modes",
-      "name": "模式方块/经典 4×4 无终点/每日/关卡线性/金币重打重置/成就",
+      "name": "模式方块/经典 4×4 无终点/撤销计费/闯关线性与提示/成就",
       "status": "PASS",
       "details": {
         "modeCards": {
           "ok": true,
-          "count": 3
+          "count": 2
         },
         "classicFixed4x4": {
           "ok": true,
@@ -417,11 +417,23 @@
           "overlayHidden": true,
           "note": "经典即无终点"
         },
-        "daily": {
+        "undoCost": {
           "ok": true,
-          "forcedSize": 4,
-          "sameDayBoardsEqual": true,
-          "diffDayDiffers": true
+          "classicDelta": 50,
+          "label": "↩ 撤销一步 · 50",
+          "levelDelta": 0,
+          "note": "经典撤销 -50 / 闯关免费"
+        },
+        "levelPrompt": {
+          "ok": true,
+          "promptShown": true,
+          "continueLevel": 1,
+          "restart": {
+            "progress": 0,
+            "levelIndex": 0,
+            "mode": "level"
+          },
+          "walletUnchanged": true
         },
         "levelWin": {
           "ok": true,
@@ -435,14 +447,8 @@
         },
         "levelCoins": {
           "monotonic": true,
-          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 128 · 限 35 步（已用 0）· 首通 +20 金币\n ",
+          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 128 · 限 35 步（已用 0）· 首通 +20 金币",
           "scoreBoxHidden": true
-        },
-        "levelReplay": {
-          "ok": true,
-          "price": 50,
-          "pickerShown": true,
-          "levelIndex": 0
         },
         "levelFail": {
           "ok": true,
@@ -452,14 +458,6 @@
           "ok": true,
           "id": "tile-256",
           "path": "L3 合出 512 → 终局结算自动解锁"
-        },
-        "levelReset": {
-          "ok": true,
-          "price": 2000,
-          "after": {
-            "progress": 0,
-            "levels": 0
-          }
         }
       },
       "evidence": {
@@ -469,9 +467,9 @@
           "build/selftest/shots/12-level-fail.png"
         ],
         "testApis": [
-          "真实点击模式卡片/重打选择器/重打重置按钮",
+          "真实点击模式卡片/撤销/提示弹窗按钮",
           "setupBoard(moveCount 场景构造)",
-          "newGame(dailyDate/levelIndex 种子与场景注入)"
+          "newGame(levelIndex 场景注入)"
         ]
       }
     },
@@ -483,7 +481,7 @@
       "details": {
         "win": {
           "ok": true,
-          "overlay": "\n        🎉 你赢了！\n        合出 2048！本局金币 +350\n        继续挑战重新开始\n",
+          "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · 本局金币 +250\n        下一",
           "scenario": "setupBoard([1024,1024,...]) + 真实 ArrowLeft"
         },
         "continueAfterWin": {
@@ -491,7 +489,7 @@
         },
         "gameOver": {
           "ok": true,
-          "overlay": "\n        游戏结束\n        分数 0 · 移动 0 步 · 本局金币 +0\n        再来一局回大",
+          "overlay": "\n        游戏结束\n        第 4 关 · 目标 512 · 本局金币 +0\n        再来一局回",
           "scenario": "setupBoard(满盘死局) + 真实 ArrowLeft"
         }
       },
@@ -519,8 +517,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 7100,
-          "after": 7100
+          "before": 6000,
+          "after": 6000
         }
       },
       "evidence": {

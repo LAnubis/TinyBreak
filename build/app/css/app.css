@@ -126,6 +126,24 @@ html, body {
   padding: 22px 18px;
 }
 .mode-card.wide .mc-ico { width: 62px; height: 62px; font-size: 32px; }
+
+/* ── 闯关进度提示弹窗 ── */
+.prompt {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(10, 15, 30, .86);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; text-align: center; padding: 20px;
+  animation: fade .2s ease;
+}
+.prompt .big { font-size: 26px; font-weight: 800; color: var(--accent-solid); }
+.prompt .sub { font-size: 13px; color: var(--text-dim); line-height: 1.9; }
+.prompt .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.prompt .row button {
+  font: inherit; border: 0; border-radius: 18px; padding: 13px 22px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+}
+.prompt .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
 .mc-ico {
   width: 52px; height: 52px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center; font-size: 26px;

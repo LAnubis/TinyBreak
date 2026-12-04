@@ -363,7 +363,7 @@
         this.updateScore();
         this.busy = false;
 
-        // 胜利/限步判定（按模式：关卡看目标；每日 2048 可继续；经典无终点）
+        // 胜利/限步判定（第 12 轮：只有闯关有胜利；经典无终点；每日模式已下线）
         if (this.mode === 'level') {
           const cfg = this.levelCfg;
           if (!this.won) {
@@ -371,10 +371,6 @@
               if (t.value >= cfg.target) { this.won = true; break; }
             }
             if (!this.won && this.moveCount >= cfg.moves) this.movesExhausted = true;
-          }
-        } else if (this.mode === 'daily' && !this.won && !this.keepPlaying) {
-          for (const t of this.tiles.values()) {
-            if (t.value >= CONFIG.winTile) { this.won = true; break; }
           }
         }
         this.persist();
@@ -441,8 +437,16 @@
       };
     },
 
-    undo() {
-      if (!this.undoSnapshot || this.busy) return;
+    /** 撤销一步：经典模式收费（undoPrice），闯关/测试免费；金币不足拒绝 */
+    undo(free = true) {
+      if (!this.undoSnapshot || this.busy) return false;
+      if (!free) {
+        const price = window.Coins ? window.Coins.REWARDS.undoPrice : 0;
+        if (price > 0 && !window.Coins.spend(price, 'undo')) {
+          this.hooks.onToast?.(`金币不足，撤销需要 ${price} 金币`);
+          return false;
+        }
+      }
       const awarded = this.awardedTiers;   // 已发档位不回退（防撤销刷币，Q6）
       const earned = this.coinsEarned;
       this.restoreState(this.undoSnapshot);
@@ -452,6 +456,7 @@
       hideOverlay();
       this.updateScore();
       this.persist();
+      return true;
     },
 
     restartArm() {
@@ -499,10 +504,6 @@
           const r = window.Coins.claimLevelClear(this.levelIndex, stars, this.levelCfg.coins);
           modeReward += r.total;
           Object.assign(modeInfo, { level: this.levelIndex + 1, stars, levelCoins: this.levelCfg.coins });
-        } else if (this.mode === 'daily') {
-          const r = window.Coins.claimDailyChallenge(this.score, this.dailyDate);
-          modeReward += r.coins;
-          Object.assign(modeInfo, { daily: true, tier: r.tier, already: r.already });
         }
         if (modeReward > 0) this.coinsEarned += modeReward;
         this.newAchievements = window.Coins.recordGameEnd({
@@ -602,7 +603,7 @@
       const price = window.Coins.REWARDS.revivePrice;
       if (!window.Coins.spend(price, 'revive')) return false;
       this.revivedThisGame = true;
-      this.undo();
+      this.undo(true);   // 复活已付费，撤销本身免费
       this.hooks.onRevive?.(price);
       this.persist();
       return true;
@@ -685,7 +686,7 @@
         else this.inputMove(dy > 0 ? 'down' : 'up');
       }, { passive: true });
 
-      btnUndo.addEventListener('click', () => this.undo());
+      btnUndo.addEventListener('click', () => this.undo(this.mode !== 'classic'));
       btnRestart.addEventListener('click', () => this.restartArm());
     },
   };

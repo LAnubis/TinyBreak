@@ -116,7 +116,7 @@
       <div class="coin-pill"><span class="coin-dot"></span><span id="modes-coin">0</span></div>
     </header>
     <div class="panel">
-      <div class="sec-title"><span>选择玩法</span><span class="sec-more">四种模式</span></div>
+      <div class="sec-title"><span>选择玩法</span><span class="sec-more">两种模式</span></div>
       <div class="mode-grid">
         <button class="mode-card primary wide" data-mode="classic">
           <div class="mc-ico">🔢</div>
@@ -125,16 +125,22 @@
             <div class="mc-desc">4×4 · 没有终点 · 追击最大方块</div>
           </div>
         </button>
-        <button class="mode-card" data-mode="level">
+        <button class="mode-card primary wide" data-mode="level">
           <div class="mc-ico">🎯</div>
-          <div class="mc-name">关卡</div>
-          <div class="mc-desc">12 关线性挑战<br>限步目标 · 首通金币</div>
+          <div>
+            <div class="mc-name">闯关</div>
+            <div class="mc-desc">12 关线性挑战 · 限步目标 · 首通金币</div>
+          </div>
         </button>
-        <button class="mode-card" data-mode="daily">
-          <div class="mc-ico">📅</div>
-          <div class="mc-name">每日</div>
-          <div class="mc-desc">4×4 · 全球同盘<br>首局按分数结算</div>
-        </button>
+      </div>
+      <!-- 闯关进度提示：继续 / 重新开始 -->
+      <div class="prompt hidden" id="level-prompt">
+        <div class="big">继续闯关？</div>
+        <div class="sub" id="lp-sub"></div>
+        <div class="row">
+          <button class="primary" id="lp-continue">继续这一关</button>
+          <button id="lp-restart">重新开始</button>
+        </div>
       </div>
     </div>
   </div>

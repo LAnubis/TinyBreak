@@ -31,8 +31,7 @@
     recordBonus: 100,          // 单局刷新历史最高分
     revivePrice: 200,          // 失败「后悔一步」
     reviveLimitPerGame: 1,
-    levelReplayPrice: 50,      // 重打已通关的关卡（刷星）
-    levelResetPrice: 2000,     // 重置全部关卡进度（> 全部首通奖励 1440，防刷）
+    undoPrice: 50,             // 经典模式撤销一步（重开免费；闯关模式撤销免费）
   };
 
   /** 每日挑战分数档（当日首局结算一次） */
@@ -53,7 +52,7 @@
     { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 300, game: '2048', done: (s) => s.bestScore >= 10000 },
     { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 150, game: '2048', done: (s) => s.levelsCleared >= 6 },
     { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 500, game: '2048', done: (s) => s.levelsCleared >= 12 },
-    { id: 'daily-3', name: '三日之约', desc: '累计完成 3 次每日挑战', coins: 100, game: '2048', done: (s) => s.dailyPlayed >= 3 },
+    { id: 'tile-4096', name: '4096 传说', desc: '任意一盘合成 4096', coins: 300, game: '2048', done: (s) => s.maxTile >= 4096 },
     { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 50, game: 'global', done: (s) => s.games >= 10 },
     { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 500, game: 'global', done: (s) => s.games >= 100 },
     { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 2 },
@@ -213,33 +212,19 @@
     return { total, stars: state.levels[levelIndex] };
   }
 
-  /** 重打已通关的关卡：扣费门槛（奖励仍按星级差额，无刷） */
-  function payLevelReplay() {
-    return spend(REWARDS.levelReplayPrice, 'level-replay');
-  }
-
-  /** 重置全部关卡进度：清星与进度（扣费 > 全部首通奖励总额，无刷） */
-  function resetLevels() {
-    if (!spend(REWARDS.levelResetPrice, 'level-reset')) return false;
-    state.levels = {};
+  /** 重打已通关的关卡：已下线（第 12 轮），保留函数位以免存档字段漂移 */
+  function payLevelReplay() { return false; }
+  /** 重置全部关卡进度：已下线（第 12 轮） */
+  function resetLevels() { return false; }
+  /** 闯关「重新开始」：进度回第 1 关；星记录与首通奖励保留（防重开刷奖励） */
+  function restartLevelProgress() {
     state.levelProgress = 0;
-    state.stats.levelsCleared = 0;
     save();
     return true;
   }
 
-  /** 每日挑战：当日首局按分数档结算一次；返回 {coins, tier}（已结算为 0） */
-  function claimDailyChallenge(score, dateStr) {
-    const today = dateStr || localDateStr();
-    if (state.dailyChallenge[today]) return { coins: 0, tier: null, already: true };
-    const tier = DAILY_TIERS.find((t) => score >= t.score);
-    state.dailyChallenge[today] = { score, coins: tier.coins };
-    state.stats.dailyPlayed += 1;
-    save();
-    earn(tier.coins, 'daily-challenge');
-    checkAchievements();
-    return { coins: tier.coins, tier: tier.score, already: false };
-  }
+  /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
+  function claimDailyChallenge() { return { coins: 0, tier: null, already: true }; }
 
   load();
 
@@ -264,6 +249,7 @@
     claimLevelClear,
     payLevelReplay,
     resetLevels,
+    restartLevelProgress,
     claimDailyChallenge,
     /** 测试/调试钩子（verify 用；正常游玩不得调用） */
     debugGrant(amount) { state.wallet += amount; state.totalEarned += amount; save(); return state.wallet; },
