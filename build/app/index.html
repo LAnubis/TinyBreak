@@ -68,11 +68,8 @@
         <div class="badge">敬请期待</div>
       </div>
 
-      <div class="sec-title"><span>成就</span><span class="sec-more">敬请期待 ›</span></div>
-      <div class="ach-row">
-        <span>🏆 成就系统开发中：首合 256 / 单局 3000 分 / 累计 100 盘…</span>
-        <div class="progress"><i style="width: 12%"></i></div>
-      </div>
+      <div class="sec-title"><span>成就</span><span class="sec-more" id="ach-count"></span></div>
+      <div id="ach-list"></div>
     </section>
 
     <!-- 面板：皮肤 -->
@@ -107,6 +104,14 @@
       <div class="game-title">2048</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="coin-pill-value">0</span></div>
     </header>
+
+    <div class="mode-bar" id="mode-bar">
+      <button class="mode on" data-mode="classic">经典</button>
+      <button class="mode" data-mode="level">关卡</button>
+      <button class="mode" data-mode="daily">每日</button>
+      <button class="mode" data-mode="endless">无尽</button>
+    </div>
+    <div class="mode-context" id="mode-context"></div>
 
     <div class="scores">
       <div class="score-box" id="box-score"><b>分数</b><strong id="score">0</strong></div>

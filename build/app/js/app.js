@@ -32,6 +32,68 @@
   }
 
   /* ── 大厅渲染 ── */
+  function todayStr() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  function renderAchList() {
+    const list = $('#ach-list');
+    const A = window.Coins.ACHIEVEMENTS;
+    const unlocked = window.Coins.state.unlocked;
+    $('#ach-count').textContent = `${unlocked.length} / ${A.length} ›`;
+    list.innerHTML = '';
+    for (const a of A) {
+      const done = unlocked.includes(a.id);
+      const item = document.createElement('div');
+      item.className = 'ach-item' + (done ? ' done' : '');
+      item.innerHTML = `
+        <div class="ach-ico">${done ? '🏆' : '🔒'}</div>
+        <div class="ach-meta">
+          <div class="ach-name">${a.name}</div>
+          <div class="ach-desc">${a.desc}</div>
+        </div>
+        <div class="ach-reward">${done ? '✓ +' + a.coins : '+' + a.coins + ' 金币'}</div>`;
+      list.appendChild(item);
+    }
+  }
+
+  /* ── 模式上下文行（尺寸/关卡/每日） ── */
+  function renderModeContext() {
+    const g = window.Game2048;
+    const ctx = $('#mode-context');
+    for (const b of document.querySelectorAll('#mode-bar .mode')) {
+      b.classList.toggle('on', b.dataset.mode === g.mode);
+    }
+    if (g.mode === 'classic' || g.mode === 'endless') {
+      ctx.innerHTML = `<div class="chip-row">${[3, 4, 5, 6].map((n) => `<button class="chip${n === g.size ? ' on' : ''}" data-size="${n}">${n}×${n}</button>`).join('')}</div>`;
+      for (const b of ctx.querySelectorAll('[data-size]')) {
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.size);
+          g.newGame({ mode: g.mode, size: n });
+          renderModeContext();
+        });
+      }
+    } else if (g.mode === 'level') {
+      const L = window.__game2048.LEVELS;
+      const cfg = g.levelCfg || L[g.levelIndex];
+      const remain = Math.max(0, cfg.moves - g.moveCount);
+      ctx.innerHTML = `
+        <div class="ctx-text">第 ${g.levelIndex + 1} 关 · 目标 <b>${cfg.target}</b> · 剩余 <b id="ctx-remain">${remain}</b> 步（${cfg.size}×${cfg.size}）</div>
+        <div class="chip-row">${L.map((l, i) => `<button class="chip${i === g.levelIndex ? ' on' : ''}" data-level="${i}">L${i + 1}${'★'.repeat(window.Coins.state.levels[i] | 0)}</button>`).join('')}</div>`;
+      for (const b of ctx.querySelectorAll('[data-level]')) {
+        b.addEventListener('click', () => {
+          g.newGame({ mode: 'level', levelIndex: Number(b.dataset.level) });
+          renderModeContext();
+        });
+      }
+    } else if (g.mode === 'daily') {
+      const done = window.Coins.state.dailyChallenge[todayStr()];
+      ctx.innerHTML = `<div class="ctx-text">每日挑战 · 今日种子（全球同盘） · ${done ? `今日已结算：<b>${done.score}</b> 分 / +${done.coins} 金币` : '首局结束按分数结算金币（3000 分 → 150）'}</div>`;
+    }
+  }
+
   function renderHub() {
     const s = window.Coins.state;
     $('#wallet-value').textContent = s.wallet.toLocaleString('en-US');
@@ -39,6 +101,7 @@
     $('#coin-pill-value').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     renderSkins();
+    renderAchList();
     const skin = window.Coins.SKINS.find((x) => x.id === s.activeSkin);
     $('#active-skin-name').textContent = (skin ? skin.name : '') + ' ›';
   }
@@ -123,6 +186,17 @@
   for (const tab of document.querySelectorAll('#tabbar .tab')) {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   }
+  $('#mode-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.mode');
+    if (!btn || btn.dataset.mode === window.Game2048.mode) return;
+    const mode = btn.dataset.mode;
+    window.Game2048.newGame({
+      mode,
+      levelIndex: mode === 'level' ? 0 : window.Game2048.levelIndex,
+      dailyDate: todayStr(),
+    });
+    renderModeContext();
+  });
 
   /* ── 金币提示（游戏内飘字） ── */
   const coinToast = $('#coin-toast');
@@ -138,24 +212,39 @@
   /* ── 启动 ── */
   window.Coins.applySkin();
   window.Game2048.init({
+    onGameStart() { renderModeContext(); },
     onCoinMerge(value, amount) {
       showCoinToast(value, amount);
       showToast(`+${amount} 金币（首次合成 ${value}）`);
     },
-    onGameEnd({ reward, isRecord, coinsEarned }) {
+    onGameEnd({ reward, isRecord, coinsEarned, mode, level, stars, daily, tier, already }) {
       renderHub();
+      renderModeContext();
       const parts = [];
-      if (reward > 0) parts.push(`对局奖励 +${reward}`);
-      if (isRecord) parts.push('🏆 新纪录 +100');
+      if (reward > 0) parts.push(`奖励 +${reward}`);
+      if (isRecord) parts.push('🏆 新纪录');
+      if (mode === 'level' && stars) parts.push(`★ ×${stars}`);
+      if (mode === 'daily' && daily) parts.push(already ? '今日已结算' : `每日结算（档 ${tier}）`);
       showToast(parts.length ? `${parts.join(' · ')}｜本局共 +${coinsEarned} 金币` : `本局共 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
     },
     onRevive(price) {
       renderHub();
       showToast(`↩ 后悔一步成功（-${price} 金币）`);
     },
-    onScore() { $('#coin-pill-value').textContent = window.Coins.state.wallet.toLocaleString('en-US'); },
+    onScore() {
+      $('#coin-pill-value').textContent = window.Coins.state.wallet.toLocaleString('en-US');
+      const remain = document.getElementById('ctx-remain');
+      if (remain && window.Game2048.levelCfg) {
+        remain.textContent = Math.max(0, window.Game2048.levelCfg.moves - window.Game2048.moveCount);
+      }
+    },
     onBackToHub() { showView('hub'); },
   });
+  renderModeContext();
   renderHub();
 
   /* 每日签到：当天首次打开自动领取 */

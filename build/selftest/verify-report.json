@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T08:03:59.947Z",
+  "generatedAt": "2026-12-04T08:15:15.528Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -385,6 +385,61 @@
       }
     },
     {
+      "id": "modes",
+      "contract": "modes",
+      "name": "尺寸选择/无尽/关卡三星/关卡限步/成就解锁/每日种子",
+      "status": "PASS",
+      "details": {
+        "sizeSwitch": {
+          "ok": true,
+          "observed": {
+            "size": 3,
+            "cells": 9,
+            "tiles": 2
+          }
+        },
+        "endless": {
+          "ok": true,
+          "merged2048": true,
+          "overlayHidden": true
+        },
+        "levelWin": {
+          "ok": true,
+          "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · ",
+          "stars": 3,
+          "walletDelta": 120,
+          "coinsBox": "+120",
+          "note": "首通三星奖励 120（LEVEL_REWARDS[3]）+ 本局金币格同步"
+        },
+        "achievement": {
+          "ok": true,
+          "id": "tile-256",
+          "path": "L3 合出 256 → 终局结算自动解锁"
+        },
+        "levelFail": {
+          "ok": true,
+          "overlay": "\n        步数用尽\n        第 4 关 · "
+        },
+        "dailySeed": {
+          "ok": true,
+          "sameDayBoardsEqual": true,
+          "diffDayDiffers": true
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/11-level-win.png",
+          "build/selftest/shots/12-level-fail.png",
+          "build/selftest/shots/13-daily.png"
+        ],
+        "testApis": [
+          "真实点击模式栏/尺寸/关卡 chips",
+          "setupBoard(moveCount/undoFrom 场景构造)",
+          "newGame(dailyDate 种子注入)"
+        ]
+      }
+    },
+    {
       "id": "outcome",
       "contract": "outcome",
       "name": "胜利弹层可继续 / 满盘判负弹层",
@@ -428,8 +483,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 4545,
-          "after": 4545
+          "before": 5990,
+          "after": 5990
         }
       },
       "evidence": {
@@ -441,8 +496,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 7,
+    "passed": 8,
     "failed": 0,
-    "total": 7
+    "total": 8
   }
 }

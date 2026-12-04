@@ -28,6 +28,28 @@
   const SEED_PARAM = params.has('seed') ? (Number(params.get('seed')) >>> 0) : null;
   if (params.get('fast') === '1') CONFIG.anim = { slide: 20, pop: 20, appear: 20 };
 
+  /* ═══════ 关卡表（M3：目标方块 + 限步；改难度只改这里） ═══════ */
+  const LEVELS = [
+    { size: 3, target: 64, moves: 20 },
+    { size: 3, target: 128, moves: 30 },
+    { size: 3, target: 256, moves: 45 },
+    { size: 4, target: 128, moves: 30 },
+    { size: 4, target: 256, moves: 45 },
+    { size: 4, target: 512, moves: 65 },
+    { size: 4, target: 512, moves: 50 },
+    { size: 5, target: 512, moves: 60 },
+    { size: 5, target: 1024, moves: 90 },
+    { size: 4, target: 1024, moves: 110 },
+    { size: 5, target: 1024, moves: 75 },
+    { size: 4, target: 2048, moves: 160 },
+  ];
+
+  function hashString(s) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
   /* ═══════ 可复现随机数（mulberry32） ═══════ */
   let rngState = SEED_PARAM ?? ((Date.now() ^ (Math.random() * 0xffffffff)) >>> 0);
   function rand() {
@@ -108,6 +130,11 @@
     preGameBest: 0,            // 本盘开始时的历史最高分（判刷新纪录用）
     rewardedThisGame: false,   // 对局结算奖励只发一次
     revivedThisGame: false,    // 「后悔一步」每盘限 1 次
+    mode: 'classic',           // classic | level | daily | endless
+    levelIndex: 0,
+    levelCfg: null,
+    dailyDate: '',
+    movesExhausted: false,     // 关卡限步用尽
     geom: { cell: 0, gap: 10, pad: 10 },
     queued: null,
 
@@ -173,16 +200,27 @@
       t.face.textContent = t.value;
     },
 
-    newGame() {
+    /* ── 新局（支持模式：classic/level/daily/endless） ── */
+    newGame(options = {}) {
       if (SEED_PARAM != null) rngState = SEED_PARAM;
+      this.mode = options.mode ?? this.mode;
+      this.levelIndex = options.levelIndex ?? this.levelIndex;
+      this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
+      this.dailyDate = options.dailyDate ?? this.dailyDate;
+      const size = options.size ?? (this.levelCfg ? this.levelCfg.size : this.size);
+      const sizeChanged = size !== this.size;
+      this.size = size;
+      if (this.mode === 'daily') rngState = hashString('tinybreak-daily-' + this.dailyDate);  // 同日同盘（?seed 调试参数优先）
       for (const t of this.tiles.values()) t.el.remove();
       this.tiles.clear();
+      if (sizeChanged) this.buildGrid();
       this.grid = Array.from({ length: this.size }, () => Array(this.size).fill(null));
       this.score = 0;
       this.moveCount = 0;
       this.won = false;
-      this.keepPlaying = false;
+      this.keepPlaying = this.mode === 'endless';   // 无尽：2048 不停
       this.over = false;
+      this.movesExhausted = false;
       this.undoSnapshot = null;
       this.awardedTiers = new Set();
       this.coinsEarned = 0;
@@ -194,6 +232,7 @@
       this.spawnTile(true);
       this.updateScore();
       this.persist();
+      this.hooks.onGameStart?.({ mode: this.mode, levelIndex: this.levelIndex, dailyDate: this.dailyDate, size: this.size });
     },
 
     spawnTile(instant) {
@@ -323,7 +362,16 @@
         this.updateScore();
         this.busy = false;
 
-        if (!this.won && !this.keepPlaying) {
+        // 胜利/限步判定（按模式）
+        if (this.mode === 'level') {
+          const cfg = this.levelCfg;
+          if (!this.won) {
+            for (const t of this.tiles.values()) {
+              if (t.value >= cfg.target) { this.won = true; break; }
+            }
+            if (!this.won && this.moveCount >= cfg.moves) this.movesExhausted = true;
+          }
+        } else if (this.mode !== 'endless' && !this.won && !this.keepPlaying) {
           for (const t of this.tiles.values()) {
             if (t.value >= CONFIG.winTile) { this.won = true; break; }
           }
@@ -331,7 +379,7 @@
         this.persist();
         if (this.won && !this.keepPlaying) {
           this.showWin();
-        } else if (isDeadBoard(this.gridValues(), size)) {
+        } else if (this.movesExhausted || isDeadBoard(this.gridValues(), size)) {
           this.gameOver();
         }
         this.flushQueue();
@@ -385,6 +433,10 @@
         preGameBest: this.preGameBest,
         rewardedThisGame: this.rewardedThisGame,
         revivedThisGame: this.revivedThisGame,
+        size: this.size,
+        mode: this.mode,
+        levelIndex: this.levelIndex,
+        dailyDate: this.dailyDate,
       };
     },
 
@@ -423,7 +475,13 @@
       }
     },
 
-    /** 对局结算：完成一盘保底 + 刷新纪录奖（只发一次） */
+    /** 关卡星数：剩余步数越多星越高 */
+    levelStars() {
+      const used = this.moveCount / this.levelCfg.moves;
+      return used <= 0.5 ? 3 : used <= 0.75 ? 2 : 1;
+    },
+
+    /** 对局结算：保底 + 纪录 + 模式奖励 + 统计/成就（只发一次） */
     settleGameReward() {
       if (this.rewardedThisGame) return;
       this.rewardedThisGame = true;
@@ -432,27 +490,72 @@
         ? window.Coins.claimGameFinish({ moves: this.moveCount, score: this.score, isRecord })
         : { total: 0, breakdown: [] };
       if (res.total > 0) this.coinsEarned += res.total;
-      this.hooks.onGameEnd?.({ reward: res.total, isRecord, coinsEarned: this.coinsEarned, breakdown: res.breakdown });
+      let modeReward = 0;
+      const modeInfo = { mode: this.mode };
+      if (window.Coins) {
+        if (this.mode === 'level' && this.won) {
+          const stars = this.levelStars();
+          const r = window.Coins.claimLevelClear(this.levelIndex, stars);
+          modeReward += r.total;
+          Object.assign(modeInfo, { level: this.levelIndex + 1, stars });
+        } else if (this.mode === 'daily') {
+          const r = window.Coins.claimDailyChallenge(this.score, this.dailyDate);
+          modeReward += r.coins;
+          Object.assign(modeInfo, { daily: true, tier: r.tier, already: r.already });
+        }
+        if (modeReward > 0) this.coinsEarned += modeReward;
+        this.newAchievements = window.Coins.recordGameEnd({
+          maxTile: Math.max(...this.gridValues().flat()),
+          score: this.score,
+        });
+      }
+      this.hooks.onGameEnd?.({
+        reward: res.total + modeReward, isRecord, coinsEarned: this.coinsEarned,
+        breakdown: res.breakdown, ...modeInfo,
+      });
+      const gameCoinsEl = document.getElementById('game-coins');
+      if (gameCoinsEl) gameCoinsEl.textContent = '+' + this.coinsEarned;
+      if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
     },
 
     showWin() {
       this.settleGameReward();
       overlayEl.className = 'win';
-      overlayTitleEl.textContent = '🎉 你赢了！';
-      overlaySubEl.textContent = `合出 ${CONFIG.winTile}！本局金币 +${this.coinsEarned}`;
       overlayActionsEl.innerHTML = '';
-      const cont = document.createElement('button');
-      cont.className = 'primary';
-      cont.textContent = '继续挑战';
-      cont.addEventListener('click', () => {
-        this.keepPlaying = true;
-        hideOverlay();
-        this.persist();
-      });
-      const again = document.createElement('button');
-      again.textContent = '重新开始';
-      again.addEventListener('click', () => this.newGame());
-      overlayActionsEl.append(cont, again);
+      if (this.mode === 'level') {
+        const stars = this.levelStars();
+        overlayTitleEl.textContent = '🎉 关卡通过！';
+        overlaySubEl.textContent = `第 ${this.levelIndex + 1} 关 · ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} · 本局金币 +${this.coinsEarned}`;
+        if (this.levelIndex + 1 < LEVELS.length) {
+          const next = document.createElement('button');
+          next.className = 'primary';
+          next.textContent = '下一关';
+          next.addEventListener('click', () => this.newGame({ mode: 'level', levelIndex: this.levelIndex + 1 }));
+          overlayActionsEl.append(next);
+        }
+        const again = document.createElement('button');
+        again.textContent = '再来一次';
+        again.addEventListener('click', () => this.newGame({ mode: 'level', levelIndex: this.levelIndex }));
+        const back = document.createElement('button');
+        back.textContent = '回大厅';
+        back.addEventListener('click', () => { this.hooks.onBackToHub?.(); });
+        overlayActionsEl.append(again, back);
+      } else {
+        overlayTitleEl.textContent = '🎉 你赢了！';
+        overlaySubEl.textContent = `合出 ${CONFIG.winTile}！本局金币 +${this.coinsEarned}`;
+        const cont = document.createElement('button');
+        cont.className = 'primary';
+        cont.textContent = '继续挑战';
+        cont.addEventListener('click', () => {
+          this.keepPlaying = true;
+          hideOverlay();
+          this.persist();
+        });
+        const again = document.createElement('button');
+        again.textContent = '重新开始';
+        again.addEventListener('click', () => this.newGame({ mode: this.mode }));
+        overlayActionsEl.append(cont, again);
+      }
       overlayEl.classList.remove('hidden');
       this.persist();
     },
@@ -461,8 +564,10 @@
       this.over = true;
       this.settleGameReward();
       overlayEl.className = 'over';
-      overlayTitleEl.textContent = '游戏结束';
-      overlaySubEl.textContent = `分数 ${this.score} · 移动 ${this.moveCount} 步 · 本局金币 +${this.coinsEarned}`;
+      overlayTitleEl.textContent = this.movesExhausted ? '步数用尽' : '游戏结束';
+      overlaySubEl.textContent = this.mode === 'level'
+        ? `第 ${this.levelIndex + 1} 关 · 目标 ${this.levelCfg.target} · 本局金币 +${this.coinsEarned}`
+        : `分数 ${this.score} · 移动 ${this.moveCount} 步 · 本局金币 +${this.coinsEarned}`;
       overlayActionsEl.innerHTML = '';
       const R = window.Coins ? window.Coins.REWARDS : { revivePrice: 200 };
       if (this.undoSnapshot && !this.revivedThisGame) {
@@ -511,6 +616,11 @@
         if (!raw) return false;
         const s = JSON.parse(raw);
         if (!s || !Array.isArray(s.tiles) || s.tiles.length < 2) return false;
+        if (s.mode) this.mode = s.mode;
+        this.levelIndex = s.levelIndex | 0;
+        this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
+        if (s.dailyDate) this.dailyDate = s.dailyDate;
+        if (s.size && s.size !== this.size) { this.size = s.size; this.buildGrid(); }
         this.restoreState(s);
         this.awardedTiers = new Set(Array.isArray(s.awardedTiers) ? s.awardedTiers : []);
         this.coinsEarned = s.coinsEarned | 0;
@@ -600,8 +710,14 @@
         coinsEarned: Game.coinsEarned,
         rewardedThisGame: Game.rewardedThisGame,
         revivedThisGame: Game.revivedThisGame,
+        mode: Game.mode,
+        levelIndex: Game.levelIndex,
+        movesExhausted: Game.movesExhausted,
+        dailyDate: Game.dailyDate,
       };
     },
+    newGame(options) { return Game.newGame(options || {}); },
+    LEVELS,
     slideLine,
     isDeadBoard,
     evaluateMove(dir) {
@@ -634,7 +750,7 @@
       return { two, four, twoRatio: two / n };
     },
     /** 构造指定盘面（场景测试用）；undoFrom 可传入 captureState() 结果作为撤销快照 */
-    setupBoard(board, { score = 0, undoFrom = null } = {}) {
+    setupBoard(board, { score = 0, undoFrom = null, moveCount = 0 } = {}) {
       for (const t of Game.tiles.values()) t.el.remove();
       Game.tiles.clear();
       Game.grid = Array.from({ length: Game.size }, () => Array(Game.size).fill(null));
@@ -644,7 +760,7 @@
         }
       }
       Game.score = score;
-      Game.moveCount = 0;
+      Game.moveCount = moveCount;
       Game.won = false;
       Game.keepPlaying = false;
       Game.over = false;

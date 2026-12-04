@@ -33,6 +33,32 @@
     reviveLimitPerGame: 1,
   };
 
+  /** 每日挑战分数档（当日首局结算一次） */
+  const DAILY_TIERS = [
+    { score: 3000, coins: 150 },
+    { score: 1500, coins: 100 },
+    { score: 600, coins: 60 },
+    { score: 0, coins: 20 },
+  ];
+  /** 关卡首通奖励（按星数） */
+  const LEVEL_REWARDS = [0, 50, 80, 120];   // stars 0..3
+
+  /** 成就表：达成即自动入账并提示（加成就加一项） */
+  const ACHIEVEMENTS = [
+    { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 50, done: (s) => s.maxTile >= 256 },
+    { id: 'tile-512', name: '登顶 512', desc: '任意一盘合成 512', coins: 100, done: (s) => s.maxTile >= 512 },
+    { id: 'tile-1024', name: '千分王者', desc: '任意一盘合成 1024', coins: 200, done: (s) => s.maxTile >= 1024 },
+    { id: 'tile-2048', name: '传说 2048', desc: '任意一盘合成 2048', coins: 500, done: (s) => s.maxTile >= 2048 },
+    { id: 'score-3000', name: '三千分', desc: '单局达到 3000 分', coins: 100, done: (s) => s.bestScore >= 3000 },
+    { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 300, done: (s) => s.bestScore >= 10000 },
+    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘', coins: 50, done: (s) => s.games >= 10 },
+    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘', coins: 500, done: (s) => s.games >= 100 },
+    { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 150, done: (s) => s.levelsCleared >= 6 },
+    { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 500, done: (s) => s.levelsCleared >= 12 },
+    { id: 'daily-3', name: '三日之约', desc: '累计完成 3 次每日挑战', coins: 100, done: (s) => s.dailyPlayed >= 3 },
+    { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, done: (s) => s.skinsOwned >= 2 },
+  ];
+
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
   const SKINS = [
     { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 默认主题', price: 0 },
@@ -48,6 +74,10 @@
     activeSkin: 'a',
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
+    stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, skinsOwned: 1 },
+    unlocked: [],                 // 已解锁成就 id
+    levels: {},                   // { [levelIndex]: stars }
+    dailyChallenge: {},           // { [date]: { score, coins } }
   };
 
   function localDateStr(d = new Date()) {
@@ -66,6 +96,10 @@
       if (typeof s.activeSkin === 'string' && state.ownedSkins.includes(s.activeSkin)) state.activeSkin = s.activeSkin;
       if (typeof s.lastDailyDate === 'string') state.lastDailyDate = s.lastDailyDate;
       if (typeof s.dailyStreak === 'number') state.dailyStreak = s.dailyStreak;
+      if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
+      if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
+      if (s.levels && typeof s.levels === 'object') state.levels = s.levels;
+      if (s.dailyChallenge && typeof s.dailyChallenge === 'object') state.dailyChallenge = s.dailyChallenge;
     } catch (e) { /* 存档损坏时用默认值 */ }
   }
   function save() {
@@ -136,12 +170,64 @@
     return { total, breakdown };
   }
 
+  /** 对局终局入账统计（成就判定的数据源） */
+  function recordGameEnd({ maxTile = 0, score = 0 } = {}) {
+    state.stats.games += 1;
+    if (maxTile > state.stats.maxTile) state.stats.maxTile = maxTile;
+    if (score > state.stats.bestScore) state.stats.bestScore = score;
+    save();
+    return checkAchievements();
+  }
+
+  /** 成就检查：返回本次新解锁列表 [{id, name, coins}] */
+  function checkAchievements() {
+    const view = { ...state.stats, skinsOwned: state.ownedSkins.length };
+    const unlockedNow = [];
+    for (const a of ACHIEVEMENTS) {
+      if (!state.unlocked.includes(a.id) && a.done(view)) {
+        state.unlocked.push(a.id);
+        earn(a.coins, 'achievement:' + a.id);
+        unlockedNow.push({ id: a.id, name: a.name, coins: a.coins });
+      }
+    }
+    if (unlockedNow.length) save();
+    return unlockedNow;
+  }
+
+  /** 关卡首通：按星数一次性奖励；返回本次入账（重复通关为 0） */
+  function claimLevelClear(levelIndex, stars) {
+    const prev = state.levels[levelIndex] | 0;
+    if (stars <= prev) return { total: 0, stars: prev };
+    const total = LEVEL_REWARDS[stars] - LEVEL_REWARDS[prev];  // 补星差额，只补一次
+    state.levels[levelIndex] = stars;
+    state.stats.levelsCleared = Object.keys(state.levels).length;
+    save();
+    if (total > 0) earn(total, 'level:' + levelIndex);
+    return { total, stars };
+  }
+
+  /** 每日挑战：当日首局按分数档结算一次；返回 {coins, tier}（已结算为 0） */
+  function claimDailyChallenge(score, dateStr) {
+    const today = dateStr || localDateStr();
+    if (state.dailyChallenge[today]) return { coins: 0, tier: null, already: true };
+    const tier = DAILY_TIERS.find((t) => score >= t.score);
+    state.dailyChallenge[today] = { score, coins: tier.coins };
+    state.stats.dailyPlayed += 1;
+    save();
+    earn(tier.coins, 'daily-challenge');
+    checkAchievements();
+    return { coins: tier.coins, tier: tier.score, already: false };
+  }
+
   load();
 
   window.Coins = {
     STORAGE_KEY,
     SKINS,
     REWARDS,
+    ACHIEVEMENTS,
+    DAILY_TIERS,
+    LEVEL_REWARDS,
     get state() { return state; },
     ladderCoins,
     earn,
@@ -152,6 +238,10 @@
     applySkin,
     claimDaily,
     claimGameFinish,
+    recordGameEnd,
+    checkAchievements,
+    claimLevelClear,
+    claimDailyChallenge,
     /** 测试/调试钩子（verify 用；正常游玩不得调用） */
     debugGrant(amount) { state.wallet += amount; state.totalEarned += amount; save(); return state.wallet; },
   };
