@@ -59,8 +59,6 @@
   const overlayActionsEl = document.getElementById('sd-overlay-actions');
   const btnUndo = document.getElementById('sd-undo');
   const btnRestart = document.getElementById('sd-restart');
-  const btnNotes = document.getElementById('sd-notes');
-  const btnAuto = document.getElementById('sd-auto');
   const btnError = document.getElementById('sd-error-toggle');
 
   const S = {
@@ -69,9 +67,7 @@
     puzzleIdx: 0,
     given: [],           // 81，题面线索
     grid: [],            // 81，当前填数
-    notes: [],           // 81 bitmask
     selected: -1,
-    notesMode: false,
     errorCheck: true,
     entries: 0,
     elapsedMs: 0,
@@ -99,9 +95,7 @@
       const puzzle = (list[this.puzzleIdx] ?? '0'.repeat(81)).split('').map(Number);
       this.given = puzzle.slice();
       this.grid = puzzle.slice();
-      this.notes = Array(81).fill(0);
       this.selected = -1;
-      this.notesMode = false;
       this.entries = 0;
       this.elapsedMs = 0;
       this.startTs = 0;
@@ -128,13 +122,6 @@
         const val = document.createElement('div');
         val.className = 'sd-val';
         cell.appendChild(val);
-        const note = document.createElement('div');
-        note.className = 'sd-note';
-        for (let k = 0; k < 9; k++) {
-          const n = document.createElement('span');
-          note.appendChild(n);
-        }
-        cell.appendChild(note);
         boardEl.appendChild(cell);
         this.cells.push(cell);
       }
@@ -148,7 +135,6 @@
         const cell = this.cells[i];
         const v = this.grid[i];
         const valEl = cell.firstChild;
-        const noteEl = cell.lastChild;
         const given = this.given[i] > 0;
         valEl.textContent = v || '';
         cell.className = 'sd-cell';
@@ -160,14 +146,6 @@
         if (selUnit) {
           const u = unitOf(i);
           if (i !== sel && (u.r === selUnit.r || u.c === selUnit.c || u.box === selUnit.box)) cell.classList.add('hl');
-        }
-        // 笔记
-        if (!v && this.notes[i]) {
-          noteEl.style.display = 'grid';
-          const bits = this.notes[i];
-          for (let k = 0; k < 9; k++) noteEl.children[k].textContent = (bits & (1 << k)) ? (k + 1) : '';
-        } else {
-          noteEl.style.display = 'none';
         }
       }
     },
@@ -182,25 +160,18 @@
       if (this.over || this.selected < 0) return false;
       const i = this.selected;
       if (this.given[i]) return false;
-      this.undoStack.push({ i, value: this.grid[i], notes: this.notes[i] });
-      if (this.notesMode) {
-        this.notes[i] ^= 1 << (digit - 1);
-        this.grid[i] = 0;
-      } else {
-        this.grid[i] = this.grid[i] === digit ? 0 : digit;
-        this.notes[i] = 0;
-        if (this.grid[i]) this.entries += 1;
-      }
+      this.undoStack.push({ i, value: this.grid[i] });
+      this.grid[i] = this.grid[i] === digit ? 0 : digit;
+      if (this.grid[i]) this.entries += 1;
       this.afterEdit();
       return true;
     },
     erase() {
       if (this.over || this.selected < 0) return false;
       const i = this.selected;
-      if (this.given[i] || (!this.grid[i] && !this.notes[i])) return false;
-      this.undoStack.push({ i, value: this.grid[i], notes: this.notes[i] });
+      if (this.given[i] || !this.grid[i]) return false;
+      this.undoStack.push({ i, value: this.grid[i] });
       this.grid[i] = 0;
-      this.notes[i] = 0;
       this.afterEdit();
       return true;
     },
@@ -211,21 +182,9 @@
       this.persist();
       if (this.grid.every((v) => v > 0) && !this.grid.some((v, i) => isConflicting(this.grid, i))) this.win();
     },
-    toggleNotes() {
-      this.notesMode = !this.notesMode;
-      btnNotes.classList.toggle('on', this.notesMode);
-    },
-    autoNotes() {
-      if (this.over) return;
-      this.undoStack.push({ i: -1, value: 0, notes: 0, snapshotNotes: this.notes.slice() });
-      for (let i = 0; i < 81; i++) {
-        if (!this.grid[i]) this.notes[i] = candidatesFor(this.grid, i);
-      }
-      this.afterEdit();
-    },
     toggleErrorCheck() {
       this.errorCheck = !this.errorCheck;
-      btnError.textContent = this.errorCheck ? '⚠ 错误检查：开' : '⚠ 错误检查：关';
+      btnError.textContent = this.errorCheck ? '⚠ 检查：开' : '⚠ 检查：关';
       btnError.classList.toggle('on', this.errorCheck);
       this.render();
     },
@@ -240,8 +199,7 @@
       }
       this.undoUsed = true;
       const last = this.undoStack.pop();
-      if (last.snapshotNotes) this.notes = last.snapshotNotes;
-      else { this.grid[last.i] = last.value; this.notes[last.i] = last.notes; }
+      this.grid[last.i] = last.value;
       this.render();
       this.updateHud();
       this.persist();
@@ -323,7 +281,8 @@
       diffEl.textContent = DIFF_NAMES[this.difficulty];
       timeEl.textContent = fmtTime(this.elapsed());
       const errs = this.errorCheck ? this.grid.reduce((n, v, i) => n + (v && isConflicting(this.grid, i) ? 1 : 0), 0) : 0;
-      errEl.textContent = this.errorCheck ? (errs ? `${errs} 处冲突` : '无冲突') : '检查关';
+      errEl.textContent = this.errorCheck ? (errs ? `冲突 ${errs}` : '无冲突') : '检查关';
+      errEl.classList.toggle('bad', this.errorCheck && errs > 0);
       coinsEl.textContent = '+' + this.coinsEarned;
       btnUndo.disabled = !this.undoStack.length || this.over;
       this.updatePad();
@@ -345,7 +304,7 @@
     snapshotState() {
       return {
         difficulty: this.difficulty, puzzleIdx: this.puzzleIdx,
-        given: this.given.slice(), grid: this.grid.slice(), notes: this.notes.slice(),
+        given: this.given.slice(), grid: this.grid.slice(),
         entries: this.entries, elapsedMs: this.elapsed(), started: this.started,
         over: this.over, undoUsed: this.undoUsed, coinsEarned: this.coinsEarned,
         errorCheck: this.errorCheck,
@@ -356,7 +315,6 @@
       this.puzzleIdx = s.puzzleIdx | 0;
       this.given = s.given.slice();
       this.grid = s.grid.slice();
-      this.notes = s.notes.slice();
       this.entries = s.entries | 0;
       this.elapsedMs = s.elapsedMs | 0;
       this.started = !!s.started;
@@ -397,8 +355,6 @@
         if (b.dataset.d) this.input(Number(b.dataset.d));
         else if (b.dataset.erase !== undefined) this.erase();
       });
-      btnNotes.addEventListener('click', () => this.toggleNotes());
-      btnAuto.addEventListener('click', () => this.autoNotes());
       btnError.addEventListener('click', () => this.toggleErrorCheck());
       btnUndo.addEventListener('click', async () => {
         const price = window.Coins ? window.Coins.REWARDS.undoPrice : 50;
@@ -427,8 +383,8 @@
     snapshot() {
       return {
         difficulty: S.difficulty, puzzleIdx: S.puzzleIdx,
-        grid: S.grid.slice(), given: S.given.slice(), notes: S.notes.slice(),
-        selected: S.selected, notesMode: S.notesMode, errorCheck: S.errorCheck,
+        grid: S.grid.slice(), given: S.given.slice(),
+        selected: S.selected, errorCheck: S.errorCheck,
         entries: S.entries, over: S.over, undoUsed: S.undoUsed, coinsEarned: S.coinsEarned,
         conflicts: S.grid.reduce((n, v, i) => n + (v && isConflicting(S.grid, i) ? 1 : 0), 0),
       };
@@ -446,7 +402,6 @@
       const puzzle = puzzleStr.split('').map(Number);
       S.given = puzzle.slice();
       S.grid = puzzle.slice();
-      S.notes = Array(81).fill(0);
       S.entries = 0;
       S.elapsedMs = 0;
       S.started = false;

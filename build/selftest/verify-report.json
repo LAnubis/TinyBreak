@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T14:42:34.937Z",
+  "generatedAt": "2026-12-04T14:47:40.706Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -222,7 +222,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005800000011920929,
+          "avgMsPerMove": 0.009,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -570,14 +570,13 @@
           "ok": true,
           "format": "3（2）= 该数字还剩 2 个待填；归零置灰"
         },
-        "notes": {
-          "ok": true
-        },
         "errorCheck": {
           "ok": true,
           "on": {
             "conflicts": 2,
-            "errCells": 2
+            "errCells": 2,
+            "statusText": "冲突 2",
+            "statusBad": true
           },
           "off": 0
         },

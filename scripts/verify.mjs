@@ -810,27 +810,18 @@ try {
       }
       return true;
     })()`);
-    // 笔记：开笔记开关 → 点另一空格 → 点 3 → 记为候选
-    await click(cdp, '#sd-notes');
-    const noteIdx = await evalExpr(cdp, `window.__sudoku.snapshot().grid.findIndex((v, i) => v === 0 && i !== ${emptyIdx})`);
-    await click(cdp, `#sd-board .sd-cell[data-i="${noteIdx}"]`);
-    await click(cdp, '#sd-pad [data-d="3"]');
-    await sleep(150);
-    const sdAfterNote = await evalExpr(cdp, 'window.__sudoku.snapshot()');
-    const notesOk = sdAfterNote.notesMode && (sdAfterNote.notes[noteIdx] & (1 << 2)) > 0 && sdAfterNote.grid[noteIdx] === 0;
-
-    // 错误检查：构造两同数冲突 → 标红；关掉检查 → 红消
+    // 状态文案：冲突 N 红色小字（用户规格）
     await evalExpr(cdp, `window.__sudoku.setupPuzzle('5' + '0'.repeat(80), 'easy')`);
-    await click(cdp, '#sd-notes');   // 关掉笔记模式
     await click(cdp, '#sd-board .sd-cell[data-i="1"]');
     await click(cdp, '#sd-pad [data-d="5"]');
     await sleep(150);
-    const errOn = await evalExpr(cdp, `({ conflicts: window.__sudoku.snapshot().conflicts, errCells: document.querySelectorAll('#sd-board .sd-cell.error').length })`);
+    const errOn = await evalExpr(cdp, `({ conflicts: window.__sudoku.snapshot().conflicts, errCells: document.querySelectorAll('#sd-board .sd-cell.error').length, statusText: document.getElementById('sd-errors').textContent, statusBad: document.getElementById('sd-errors').classList.contains('bad') })`);
     await click(cdp, '#sd-error-toggle');
     await sleep(150);
     const errOff = await evalExpr(cdp, "document.querySelectorAll('#sd-board .sd-cell.error').length");
     await click(cdp, '#sd-error-toggle');
-    const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0;   // 冲突按「一对」双向标红
+    const errOk = errOn.conflicts === 2 && errOn.errCells === 2 && errOff === 0
+      && errOn.statusText === '冲突 2' && errOn.statusBad === true;   // 冲突按「一对」双向标红；状态文案「冲突 N」红色
 
     // 付费撤销（真实点击 → 确认弹窗）→ -50 → 回到空
     const wS0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
@@ -867,14 +858,13 @@ try {
     const sdPersistOk = sdPre === sdPost;
 
     const ok = sdMenu && diffCards === 4 && bankOk && sdCells === 81
-      && sdAfterFill.grid[emptyIdx] === 5 && padCountsOk && notesOk && errOk && undoOk && winOk && sdPersistOk;
+      && sdAfterFill.grid[emptyIdx] === 5 && padCountsOk && errOk && undoOk && winOk && sdPersistOk;
     record('sudoku', 'sudoku', '数独：题库唯一解/填数/笔记/错误检查/付费撤销/通关结算/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ok: sdMenu && diffCards === 4, diffCards },
         bank: { ok: bankOk, ...bankInfo },
         fill: { ok: sdCells === 81 && sdAfterFill.grid[emptyIdx] === 5, cells: sdCells, entries: sdAfterFill.entries },
         padCounts: { ok: padCountsOk, format: '3（2）= 该数字还剩 2 个待填；归零置灰' },
-        notes: { ok: notesOk },
         errorCheck: { ok: errOk, on: errOn, off: errOff },
         paidUndo: { ok: undoOk, price: wS0 - wS1, grid1: undoSnap.grid[1] },
         win: { ok: winOk, overlay: sdWinOv.text.slice(0, 50), walletDelta: wW1 - wW0, stats: sdStats, note: '结算 = 纪录 100 + 成就 30' },
