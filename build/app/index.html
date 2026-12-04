@@ -68,7 +68,17 @@
         <div class="badge">敬请期待</div>
       </div>
 
-      <div class="sec-title"><span>成就</span><span class="sec-more" id="ach-count"></span></div>
+      <div class="sec-title"><span>成就</span></div>
+      <div class="setting-row" id="row-to-ach"><span>🏆 成就殿堂</span><span class="sec-more" id="ach-count">›</span></div>
+    </section>
+
+    <!-- 面板：成就（按游戏分标签） -->
+    <section class="panel hidden" id="panel-achievements">
+      <div class="sec-title"><span>成就殿堂</span><span class="sec-more" id="ach-total"></span></div>
+      <div class="chip-row" id="ach-tabs">
+        <button class="chip on" data-game="2048">2048</button>
+        <button class="chip" data-game="global">全局</button>
+      </div>
       <div id="ach-list"></div>
     </section>
 
@@ -92,6 +102,7 @@
 
     <nav class="tabbar" id="tabbar">
       <button class="tab on" data-tab="hub"><span class="ico">🏠</span>大厅</button>
+      <button class="tab" data-tab="achievements"><span class="ico">🏆</span>成就</button>
       <button class="tab" data-tab="skins"><span class="ico">🎨</span>皮肤</button>
       <button class="tab" data-tab="settings"><span class="ico">⚙️</span>设置</button>
     </nav>

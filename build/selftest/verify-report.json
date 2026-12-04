@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T08:15:15.528Z",
+  "generatedAt": "2026-12-04T08:22:08.708Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,15 +43,19 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅渲染 + 真实点击进入 2048（4×4、开局 2 块）",
+      "name": "大厅/成就分标签（2048×9 + 全局×5）/ 真实点击进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
           "gameRows": 3,
           "skinCards": 3,
-          "tabs": 3,
+          "tabs": 4,
           "panelVisible": true
+        },
+        "achTabs": {
+          "game2048": 9,
+          "global": 5
         },
         "inGame": true,
         "board": [
@@ -483,8 +487,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 5990,
-          "after": 5990
+          "before": 6190,
+          "after": 6190
         }
       },
       "evidence": {

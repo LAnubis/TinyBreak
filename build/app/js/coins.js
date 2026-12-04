@@ -43,20 +43,22 @@
   /** 关卡首通奖励（按星数） */
   const LEVEL_REWARDS = [0, 50, 80, 120];   // stars 0..3
 
-  /** 成就表：达成即自动入账并提示（加成就加一项） */
+  /** 成就表：达成即自动入账并提示。game: '2048' = 游戏专属；'global' = 全局（跨游戏） */
   const ACHIEVEMENTS = [
-    { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 50, done: (s) => s.maxTile >= 256 },
-    { id: 'tile-512', name: '登顶 512', desc: '任意一盘合成 512', coins: 100, done: (s) => s.maxTile >= 512 },
-    { id: 'tile-1024', name: '千分王者', desc: '任意一盘合成 1024', coins: 200, done: (s) => s.maxTile >= 1024 },
-    { id: 'tile-2048', name: '传说 2048', desc: '任意一盘合成 2048', coins: 500, done: (s) => s.maxTile >= 2048 },
-    { id: 'score-3000', name: '三千分', desc: '单局达到 3000 分', coins: 100, done: (s) => s.bestScore >= 3000 },
-    { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 300, done: (s) => s.bestScore >= 10000 },
-    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘', coins: 50, done: (s) => s.games >= 10 },
-    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘', coins: 500, done: (s) => s.games >= 100 },
-    { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 150, done: (s) => s.levelsCleared >= 6 },
-    { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 500, done: (s) => s.levelsCleared >= 12 },
-    { id: 'daily-3', name: '三日之约', desc: '累计完成 3 次每日挑战', coins: 100, done: (s) => s.dailyPlayed >= 3 },
-    { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, done: (s) => s.skinsOwned >= 2 },
+    { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 50, game: '2048', done: (s) => s.maxTile >= 256 },
+    { id: 'tile-512', name: '登顶 512', desc: '任意一盘合成 512', coins: 100, game: '2048', done: (s) => s.maxTile >= 512 },
+    { id: 'tile-1024', name: '千分王者', desc: '任意一盘合成 1024', coins: 200, game: '2048', done: (s) => s.maxTile >= 1024 },
+    { id: 'tile-2048', name: '传说 2048', desc: '任意一盘合成 2048', coins: 500, game: '2048', done: (s) => s.maxTile >= 2048 },
+    { id: 'score-3000', name: '三千分', desc: '单局达到 3000 分', coins: 100, game: '2048', done: (s) => s.bestScore >= 3000 },
+    { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 300, game: '2048', done: (s) => s.bestScore >= 10000 },
+    { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 150, game: '2048', done: (s) => s.levelsCleared >= 6 },
+    { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 500, game: '2048', done: (s) => s.levelsCleared >= 12 },
+    { id: 'daily-3', name: '三日之约', desc: '累计完成 3 次每日挑战', coins: 100, game: '2048', done: (s) => s.dailyPlayed >= 3 },
+    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 50, game: 'global', done: (s) => s.games >= 10 },
+    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 500, game: 'global', done: (s) => s.games >= 100 },
+    { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 2 },
+    { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 150, game: 'global', done: (s) => s.dailyClaims >= 7 },
+    { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 5000 金币', coins: 200, game: 'global', done: (s) => s.totalEarned >= 5000 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
@@ -74,7 +76,7 @@
     activeSkin: 'a',
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
-    stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, skinsOwned: 1 },
+    stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 1 },
     unlocked: [],                 // 已解锁成就 id
     levels: {},                   // { [levelIndex]: stars }
     dailyChallenge: {},           // { [date]: { score, coins } }
@@ -155,8 +157,10 @@
     const day = state.dailyStreak % REWARDS.dailyCycle.length;
     const amount = REWARDS.dailyCycle[day];
     state.lastDailyDate = today;
+    state.stats.dailyClaims += 1;
     save();
     earn(amount, 'daily');
+    checkAchievements();
     return { amount, day: day + 1 };
   }
 
@@ -181,7 +185,7 @@
 
   /** 成就检查：返回本次新解锁列表 [{id, name, coins}] */
   function checkAchievements() {
-    const view = { ...state.stats, skinsOwned: state.ownedSkins.length };
+    const view = { ...state.stats, skinsOwned: state.ownedSkins.length, totalEarned: state.totalEarned };
     const unlockedNow = [];
     for (const a of ACHIEVEMENTS) {
       if (!state.unlocked.includes(a.id) && a.done(view)) {

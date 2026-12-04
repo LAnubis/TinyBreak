@@ -31,20 +31,20 @@
     }
   }
 
-  /* ── 大厅渲染 ── */
-  function todayStr() {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  }
-
+  /* ── 成就（按游戏分标签） ── */
+  let achGameTab = '2048';
   function renderAchList() {
-    const list = $('#ach-list');
     const A = window.Coins.ACHIEVEMENTS;
     const unlocked = window.Coins.state.unlocked;
     $('#ach-count').textContent = `${unlocked.length} / ${A.length} ›`;
-    list.innerHTML = '';
-    for (const a of A) {
+    $('#ach-total').textContent = `${unlocked.length} / ${A.length}`;
+    for (const b of document.querySelectorAll('#ach-tabs .chip')) {
+      b.classList.toggle('on', b.dataset.game === achGameTab);
+    }
+    const list = $('#ach-list');
+    const items = A.filter((a) => a.game === achGameTab);
+    list.innerHTML = items.length ? '' : '<div class="hint">该游戏暂无成就，敬请期待</div>';
+    for (const a of items) {
       const done = unlocked.includes(a.id);
       const item = document.createElement('div');
       item.className = 'ach-item' + (done ? ' done' : '');
@@ -57,6 +57,13 @@
         <div class="ach-reward">${done ? '✓ +' + a.coins : '+' + a.coins + ' 金币'}</div>`;
       list.appendChild(item);
     }
+  }
+
+  /* ── 大厅渲染 ── */
+  function todayStr() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   }
 
   /* ── 模式上下文行（尺寸/关卡/每日） ── */
@@ -169,13 +176,13 @@
 
   /* ── 标签页 ── */
   function switchTab(name) {
-    for (const id of ['hub', 'skins', 'settings']) {
+    for (const id of ['hub', 'achievements', 'skins', 'settings']) {
       $('#panel-' + id).classList.toggle('hidden', id !== name);
     }
     for (const tab of document.querySelectorAll('#tabbar .tab')) {
       tab.classList.toggle('on', tab.dataset.tab === name);
     }
-    if (name === 'skins' || name === 'hub') renderHub();
+    if (name === 'skins' || name === 'hub' || name === 'achievements') renderHub();
   }
 
   /* ── 事件绑定 ── */
@@ -183,6 +190,13 @@
   $('#btn-back').addEventListener('click', () => showView('hub'));
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
+  $('#row-to-ach').addEventListener('click', () => switchTab('achievements'));
+  $('#ach-tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    achGameTab = btn.dataset.game;
+    renderAchList();
+  });
   for (const tab of document.querySelectorAll('#tabbar .tab')) {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   }

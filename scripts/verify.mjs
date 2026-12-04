@@ -229,6 +229,17 @@ try {
       tabs: document.querySelectorAll('#tabbar .tab').length,
       panelVisible: !document.getElementById('panel-hub').classList.contains('hidden'),
     })`);
+    // 成就页：真实点击底部「成就」Tab → 2048/全局 分标签显示
+    await click(cdp, '[data-tab="achievements"]');
+    await sleep(150);
+    const ach2048 = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="global"]');
+    await sleep(150);
+    const achGlobal = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-tabs [data-game="2048"]');
+    await sleep(150);
+    await click(cdp, '[data-tab="hub"]');
+    await sleep(150);
     const shots = [await shot(cdp, '01-hub.png')];
     // 真实点击进入 2048
     await click(cdp, '#row-2048');
@@ -238,10 +249,11 @@ try {
     const cells = await evalExpr(cdp, "document.querySelectorAll('#board .cell').length");
     const tiles = await evalExpr(cdp, "document.querySelectorAll('#board .tile').length");
     shots.push(await shot(cdp, '02-game.png'));
-    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 3
+    const ok = hub.panelVisible && hub.gameRows === 3 && hub.skinCards === 3 && hub.tabs === 4
+      && ach2048 === 9 && achGlobal === 5
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅渲染 + 真实点击进入 2048（4×4、开局 2 块）', ok ? 'PASS' : 'FAIL',
-      { hub, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅/成就分标签（2048×9 + 全局×5）/ 真实点击进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, achTabs: { game2048: ach2048, global: achGlobal }, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
