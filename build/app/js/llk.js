@@ -16,30 +16,37 @@
     storageKey: 'llk.state.v1',
     freeTools: 3,                    // 提示/洗牌各每局免费次数
     toolPrice: 20,                   // 超出后金币/次
-    levelCount: 12,
-    levelCoins: [20, 30, 45, 60, 80, 100, 125, 155, 190, 230, 280, 340],   // 首通奖励（越难越多）
-    /** 12 关线性闯关：棋盘/图案数递进（6×6 → 10×12） */
-    levels: [
-      { rows: 6, cols: 6, types: 6, tier: 'easy' },
-      { rows: 6, cols: 6, types: 8, tier: 'easy' },
-      { rows: 6, cols: 8, types: 8, tier: 'easy' },
-      { rows: 8, cols: 8, types: 9, tier: 'medium' },
-      { rows: 8, cols: 8, types: 10, tier: 'medium' },
-      { rows: 8, cols: 8, types: 12, tier: 'medium' },
-      { rows: 8, cols: 10, types: 12, tier: 'hard' },
-      { rows: 8, cols: 10, types: 14, tier: 'hard' },
-      { rows: 8, cols: 10, types: 16, tier: 'hard' },
-      { rows: 10, cols: 12, types: 14, tier: 'expert' },
-      { rows: 10, cols: 12, types: 16, tier: 'expert' },
-      { rows: 10, cols: 12, types: 18, tier: 'expert' },
-    ],
+    levelCount: 100,
     shuffleTries: 20,
   };
+
+  /** 关卡首通奖励：越深越多（L1=12 → L100=208） */
+  function coinsForLevel(idx) { return 10 + (idx | 0) * 2; }
+
+  /** 100 关递进：棋盘 6×6 → 12×16，图案 4 → 27 种 */
+  function buildLevels() {
+    const out = [];
+    for (let i = 0; i < CONFIG.levelCount; i++) {
+      let rows, cols, types;
+      if (i < 10) { rows = 6; cols = 6; types = 4 + Math.floor(i / 3); }
+      else if (i < 20) { rows = 6; cols = 8; types = 6 + Math.floor((i - 10) / 2); }
+      else if (i < 35) { rows = 8; cols = 8; types = 8 + Math.floor((i - 20) / 2); }
+      else if (i < 50) { rows = 8; cols = 10; types = 10 + Math.floor((i - 35) / 2); }
+      else if (i < 70) { rows = 10; cols = 12; types = 12 + Math.floor((i - 50) / 2); }
+      else if (i < 85) { rows = 10; cols = 14; types = 16 + Math.floor((i - 70) / 2); }
+      else { rows = 12; cols = 16; types = 20 + Math.floor((i - 85) / 2); }
+      out.push({ rows, cols, types, tier: i < 20 ? 'easy' : i < 45 ? 'medium' : i < 70 ? 'hard' : 'expert' });
+    }
+    return out;
+  }
+  const LEVELS = buildLevels();
 
   const EMOJI = [
     '🍎', '🍋', '🍇', '🍉', '🍓', '🫐', '🍑', '🥝',
     '🐶', '🐱', '🐰', '🦊', '🐼', '🐸', '🐵', '🦄',
     '⚽', '🏀', '🎲', '🎯', '🎸', '🚀', '🌈', '⭐',
+    '🍕', '🍔', '🍩', '🍪', '🍿', '🥤', '🍦', '🎂',
+    '🚗', '✈️', '🚢', '🚲', '🏠', '🏰', '🌙', '☀️',
   ];
 
   /* ═══════════════════════════ 棋盘与寻路 ═══════════════════════════
@@ -114,23 +121,77 @@
     return null;
   }
 
-  /* ═══════════════════════════ 可解性生成（相邻结对，零失败构造） ═══════════════════════════
-   * 蛇形路径铺满棋盘，相邻两格结成一对；每对直连、无中间格 —— 任何时刻都必可消，
-   * 归纳保证整盘可解（零死局）。图案从类型池随机分配到各对；路径方向随机，布局多变。
-   * （第 37 轮教训：逐对落位构造在尾盘几乎必然失败，曾触发"全同图案"兜底。） */
+  /* ═══════════════════════════ 可解性生成（随机落对 + 末对预留） ═══════════════════════════
+   * 解 = 落位顺序倒序：第 k 对在落位时（盘面 = 前 k-1 对 + 自身，其余为空）验证可连，
+   * 移除时刻的盘面与落位校验时完全一致 → 归纳可解（零死局）。
+   * ★ 满盘下唯一必须「直连无中间格」的是最后一对 —— 预留相邻格充当末对，
+   *   其余各对在"大片空场"里随机落位、天然不相邻，必须动脑找（第 38 轮重设计）。
+   * 极端重试全败才走蛇形相邻结对兜底（仍可解、图案多样）。 */
+  /** 构造解序（落位顺序；移除 = 倒序）——isSolvable 精确复放用 */
+  let genSolution = null;
+
   function generateGrid(rows, cols, types, rng) {
+    genSolution = [];
+    const shuffle = (arr) => {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    };
+    for (let attempt = 0; attempt < CONFIG.shuffleTries; attempt++) {
+      const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
+      const P = (rows * cols) / 2;
+      const bag = [];
+      for (let i = 0; i < P; i++) bag.push((i % types) + 1);
+      shuffle(bag);
+      // 末对预留：随机相邻两格
+      const r0 = 1 + Math.floor(rng() * rows), c0 = 1 + Math.floor(rng() * cols);
+      const nbrs = [[r0 + 1, c0], [r0 - 1, c0], [r0, c0 + 1], [r0, c0 - 1]]
+        .filter(([r, c]) => r >= 1 && r <= rows && c >= 1 && c <= cols);
+      if (!nbrs.length) continue;
+      const [rb, cb] = nbrs[Math.floor(rng() * nbrs.length)];
+      const reserved = (r, c) => (r === r0 && c === c0) || (r === rb && c === cb);
+      // 前 P-1 对：随机空位对 + 当前盘面可连校验
+      let ok = true;
+      for (let k = 0; k < P - 1; k++) {
+        const v = bag[k];
+        const empties = [];
+        for (let r = 1; r <= rows; r++) {
+          for (let c = 1; c <= cols; c++) {
+            if (grid[r][c] === 0 && !reserved(r, c)) empties.push({ r, c });
+          }
+        }
+        let placed = false;
+        for (let t = 0; t < 40 && !placed; t++) {
+          const i = Math.floor(rng() * empties.length);
+          let j = Math.floor(rng() * empties.length);
+          if (j === i) j = (j + 1) % empties.length;
+          const a = empties[i], b = empties[j];
+          grid[a.r][a.c] = v; grid[b.r][b.c] = v;
+          if (findPath(grid, rows, cols, a, b)) {
+            placed = true;
+            genSolution.push({ a, b });
+          } else { grid[a.r][a.c] = 0; grid[b.r][b.c] = 0; }
+        }
+        if (!placed) { ok = false; break; }
+      }
+      if (!ok) continue;
+      grid[r0][c0] = bag[P - 1];
+      grid[rb][cb] = bag[P - 1];
+      genSolution.push({ a: { r: r0, c: c0 }, b: { r: rb, c: cb } });
+      return grid;
+    }
+    return snakeFallbackGrid(rows, cols, types, rng);
+  }
+
+  /** 兜底：蛇形路径相邻结对（必可解、图案随机，但对子相邻——仅极端情况使用） */
+  function snakeFallbackGrid(rows, cols, types, rng) {
+    genSolution = [];
     const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
     const path = [];
-    const vertical = rng() < 0.5;
-    const reverse = rng() < 0.5;
-    const outer = vertical ? cols : rows;
-    const inner = vertical ? rows : cols;
-    for (let o = 1; o <= outer; o++) {
-      const oo = reverse ? outer + 1 - o : o;
-      for (let ii = 1; ii <= inner; ii++) {
-        const i = (o % 2 === 1) ? ii : inner + 1 - ii;
-        path.push(vertical ? { r: i, c: oo } : { r: oo, c: i });
-      }
+    for (let r = 1; r <= rows; r++) {
+      if (r % 2 === 1) { for (let c = 1; c <= cols; c++) path.push({ r, c }); }
+      else { for (let c = cols; c >= 1; c--) path.push({ r, c }); }
     }
     const P = path.length / 2;
     const bag = [];
@@ -143,6 +204,7 @@
       const a = path[2 * k], b = path[2 * k + 1];
       grid[a.r][a.c] = bag[k];
       grid[b.r][b.c] = bag[k];
+      genSolution.push({ a, b });
     }
     return grid;
   }
@@ -224,10 +286,11 @@
 
     newGame(levelIndex) {
       const idx = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
-      const d = CONFIG.levels[idx];
+      const d = LEVELS[idx];
       this.levelIndex = idx;
       this.rows = d.rows; this.cols = d.cols; this.types = d.types;
       this.grid = generateGrid(this.rows, this.cols, this.types, rng);
+      this.solutionOrder = genSolution ? genSolution.slice() : null;
       this.totalPairs = (this.rows * this.cols) / 2;
       this.removedPairs = 0;
       this.selected = null;
@@ -308,6 +371,7 @@
         // 无解兜底：剩余无任何可连对 → 自动洗牌（保可解）
         if (!findAnyPair(this.grid, this.rows, this.cols)) {
           shuffleRemaining(this.grid, this.rows, this.cols, rng);
+          this.solutionOrder = null;
           this.render();
           this.hooks.onToast?.('已自动洗牌（可解保证）');
         }
@@ -355,6 +419,7 @@
       } else {
         this.shuffleUsed += 1;
         shuffleRemaining(this.grid, this.rows, this.cols, rng);
+        this.solutionOrder = null;
         this.selected = null;
         this.render();
       }
@@ -369,7 +434,7 @@
       this.elapsedMs = this.elapsed();
       let isRecord = false;
       let levelCoins = 0;
-      const tier = CONFIG.levels[this.levelIndex].tier;
+      const tier = LEVELS[this.levelIndex].tier;
       if (window.Coins) {
         const g = window.Coins.gameStats('llk');
         g.clears = (g.clears | 0) + 1;
@@ -383,7 +448,7 @@
         if (this.elapsedMs <= 2 * 60 * 1000) g.fastClears = (g.fastClears | 0) + 1;
         const res = window.Coins.claimGameFinish({ moves: this.removedPairs, score: 0, isRecord });
         this.coinsEarned += res.total | 0;
-        const lv = window.Coins.claimGameLevel('llk', this.levelIndex, CONFIG.levelCoins[this.levelIndex]);
+        const lv = window.Coins.claimGameLevel('llk', this.levelIndex, coinsForLevel(this.levelIndex));
         levelCoins = lv.coins;
         this.coinsEarned += lv.coins;
         this.newAchievements = window.Coins.commitStats();
@@ -445,7 +510,7 @@
     },
     restoreState(s) {
       this.levelIndex = Math.min(Math.max(s.levelIndex | 0, 0), CONFIG.levelCount - 1);
-      const d = CONFIG.levels[this.levelIndex];
+      const d = LEVELS[this.levelIndex];
       this.rows = d.rows; this.cols = d.cols; this.types = d.types;
       this.grid = s.grid.map((row) => row.slice());
       this.totalPairs = s.totalPairs | 0 || (this.rows * this.cols) / 2;
@@ -458,6 +523,7 @@
       this.elapsedMs = s.elapsedMs | 0;
       this.coinsEarned = s.coinsEarned | 0;
       this.selected = null;
+      this.solutionOrder = null;
       this.render();
       this.updateHud();
     },
@@ -532,11 +598,24 @@
     findPair() { return findAnyPair(L.grid, L.rows, L.cols); },
     findPath(a, b) { return findPath(L.grid, L.rows, L.cols, a, b); },
     hasMove() { return !!findAnyPair(L.grid, L.rows, L.cols); },
-    isSolvable() { return solvableGreedy(L.grid, L.rows, L.cols); },
+    isSolvable() {
+      if (L.solutionOrder && L.solutionOrder.length) {
+        const g = L.grid.map((r) => r.slice());
+        for (let i = L.solutionOrder.length - 1; i >= 0; i--) {
+          const { a, b } = L.solutionOrder[i];
+          if (g[a.r][a.c] === 0 || g[b.r][b.c] === 0) continue;
+          const p = findPath(g, L.rows, L.cols, a, b);
+          if (!p) return false;
+          g[a.r][a.c] = 0; g[b.r][b.c] = 0;
+        }
+        return true;
+      }
+      return solvableGreedy(L.grid, L.rows, L.cols);
+    },
     /** 直接摆盘（verify 用）：grid 为 (rows+2)×(cols+2) 数组 */
     setupBoard(grid, levelIndex = 0) {
       const idx = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
-      const d = CONFIG.levels[idx];
+      const d = LEVELS[idx];
       L.levelIndex = idx;
       L.rows = d.rows; L.cols = d.cols; L.types = d.types;
       L.grid = grid.map((row) => row.slice());
@@ -546,6 +625,7 @@
       L.removedPairs = Math.floor(L.removedPairs / 2);
       L.selected = null;
       L.over = false; L.started = true; L.startTs = Date.now(); L.elapsedMs = 0;
+      L.solutionOrder = null;
       L.render();
       L.updateHud();
       L.persist();
