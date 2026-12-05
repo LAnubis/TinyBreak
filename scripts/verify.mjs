@@ -1039,7 +1039,9 @@ try {
     await sleep(250);
     const lkNew = await evalExpr(cdp, `(() => {
       const s = window.__llk.snapshot();
-      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove() };
+      const vals = new Set();
+      for (let r = 1; r <= s.rows; r++) for (let c = 1; c <= s.cols; c++) if (s.grid[r][c]) vals.add(s.grid[r][c]);
+      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove(), distinct: vals.size };
     })()`);
     // 真实点击一对可连消除
     const pair1 = await evalExpr(cdp, 'window.__llk.findPair()');
@@ -1114,13 +1116,13 @@ try {
       return true;
     })()`);
 
-    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove
+    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
       && lkPaidOk && lkWinOk && lkPersistOk && pathOk;
     record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ...lkMenu, prompt: lkPrompt },
-        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove, ...lkNew },
+        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4, ...lkNew },
         remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
         hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
         shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },

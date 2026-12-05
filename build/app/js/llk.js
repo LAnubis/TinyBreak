@@ -114,49 +114,36 @@
     return null;
   }
 
-  /* ═══════════════════════════ 可解性生成（逆序构造） ═══════════════════════════
-   * 逐对落位时验证「当前盘面可连」——解 = 落位顺序的倒序（归纳成立，零死局）。
-   * 失败（极端尾盘不可连）则整盘重来，上限 20 次。 */
+  /* ═══════════════════════════ 可解性生成（相邻结对，零失败构造） ═══════════════════════════
+   * 蛇形路径铺满棋盘，相邻两格结成一对；每对直连、无中间格 —— 任何时刻都必可消，
+   * 归纳保证整盘可解（零死局）。图案从类型池随机分配到各对；路径方向随机，布局多变。
+   * （第 37 轮教训：逐对落位构造在尾盘几乎必然失败，曾触发"全同图案"兜底。） */
   function generateGrid(rows, cols, types, rng) {
-    for (let attempt = 0; attempt < CONFIG.shuffleTries; attempt++) {
-      const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
-      const P = (rows * cols) / 2;
-      const bag = [];
-      for (let i = 0; i < P; i++) bag.push((i % types) + 1);
-      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
-      let ok = true;
-      for (const v of bag) {
-        const empties = [];
-        for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) if (grid[r][c] === 0) empties.push({ r, c });
-        let placed = false;
-        for (let t = 0; t < 40 && !placed; t++) {
-          const i = Math.floor(rng() * empties.length);
-          let j = Math.floor(rng() * empties.length);
-          if (j === i) j = (j + 1) % empties.length;
-          const a = empties[i], b = empties[j];
-          grid[a.r][a.c] = v; grid[b.r][b.c] = v;
-          if (findPath(grid, rows, cols, a, b)) { placed = true; }
-          else { grid[a.r][a.c] = 0; grid[b.r][b.c] = 0; }
-        }
-        if (!placed) {
-          // 兜底：穷举所有空位对
-          outer:
-          for (let i = 0; i < empties.length; i++) {
-            for (let j = i + 1; j < empties.length; j++) {
-              const a = empties[i], b = empties[j];
-              grid[a.r][a.c] = v; grid[b.r][b.c] = v;
-              if (findPath(grid, rows, cols, a, b)) { placed = true; break outer; }
-              grid[a.r][a.c] = 0; grid[b.r][b.c] = 0;
-            }
-          }
-        }
-        if (!placed) { ok = false; break; }
-      }
-      if (ok) return grid;
-    }
-    // 极端兜底：全同图案（必可解）
     const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
-    for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) grid[r][c] = 1;
+    const path = [];
+    const vertical = rng() < 0.5;
+    const reverse = rng() < 0.5;
+    const outer = vertical ? cols : rows;
+    const inner = vertical ? rows : cols;
+    for (let o = 1; o <= outer; o++) {
+      const oo = reverse ? outer + 1 - o : o;
+      for (let ii = 1; ii <= inner; ii++) {
+        const i = (o % 2 === 1) ? ii : inner + 1 - ii;
+        path.push(vertical ? { r: i, c: oo } : { r: oo, c: i });
+      }
+    }
+    const P = path.length / 2;
+    const bag = [];
+    for (let i = 0; i < P; i++) bag.push((i % types) + 1);
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [bag[i], bag[j]] = [bag[j], bag[i]];
+    }
+    for (let k = 0; k < P; k++) {
+      const a = path[2 * k], b = path[2 * k + 1];
+      grid[a.r][a.c] = bag[k];
+      grid[b.r][b.c] = bag[k];
+    }
     return grid;
   }
 
