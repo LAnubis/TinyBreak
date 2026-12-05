@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T02:12:37.616Z",
+  "generatedAt": "2026-12-05T02:15:37.629Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -49,7 +49,7 @@
         "hub": {
           "wallet": "0",
           "gameRows": 6,
-          "skinCards": 6,
+          "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
         },
@@ -67,7 +67,7 @@
           "exists": true,
           "visible": true,
           "skinName": "暗色质感 ›",
-          "cardsFromSettings": 6
+          "cardsFromSettings": 9
         },
         "modeCards": 2,
         "modesVisible": true,
@@ -232,7 +232,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999988079071,
+          "avgMsPerMove": 0.003,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -382,6 +382,21 @@
             },
             {
               "id": "f",
+              "applied": true,
+              "owned": true
+            },
+            {
+              "id": "g",
+              "applied": true,
+              "owned": true
+            },
+            {
+              "id": "h",
+              "applied": true,
+              "owned": true
+            },
+            {
+              "id": "i",
               "applied": true,
               "owned": true
             }
@@ -783,13 +798,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2

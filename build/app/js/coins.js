@@ -100,6 +100,9 @@
     { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 2500 },
     { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 3500 },
     { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 4500 },
+    { id: 'g', name: '奶油慕斯', desc: 'Cream Mousse · 暖奶油淡彩', price: 5000 },
+    { id: 'h', name: '樱花奶昔', desc: 'Sakura Milkshake · 樱花淡粉', price: 5500 },
+    { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 6000 },
     // 后续皮肤在此追加
   ];
 

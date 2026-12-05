@@ -286,11 +286,11 @@ try {
     await sleep(150);
     const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
     const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
-    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 6 && skinsPanelVisible;
+    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 9 && skinsPanelVisible;
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameRows === 6 && hub.skinCards === 6 && hub.tabs === 4 && settingsOk
+    const ok = hub.panelVisible && hub.gameRows === 6 && hub.skinCards === 9 && hub.tabs === 4 && settingsOk
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅/成就七标签（9+5+6+6+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
@@ -508,11 +508,11 @@ try {
     const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
-    // 测试期口径（第 27 轮）：全皮肤免购买可切换
+    // 测试期口径（第 27 轮）：全皮肤免购买可切换（现 9 套）
     await evalExpr(cdp, 'window.Coins.setTestUnlock(true)');
     const skinCycle = await evalExpr(cdp, `(() => {
       const out = [];
-      for (const id of ['a','b','c','d','e','f']) {
+      for (const id of ['a','b','c','d','e','f','g','h','i']) {
         window.__gamebox.setSkin(id);
         out.push({ id, applied: window.__gamebox.activeSkin() === id, owned: window.Coins.owns(id) });
       }
