@@ -82,7 +82,8 @@
     renderAchTabs();
     const A = window.Coins.ACHIEVEMENTS;
     const unlocked = window.Coins.state.unlocked;
-    $('#ach-count').textContent = `${unlocked.length} / ${A.length} ›`;
+    const achCountEl = $('#ach-count');
+    if (achCountEl) achCountEl.textContent = `${unlocked.length} / ${A.length} ›`;
     $('#ach-total').textContent = `${unlocked.length} / ${A.length}`;
     for (const b of document.querySelectorAll('#ach-tabs .chip')) {
       b.classList.toggle('on', b.dataset.game === achGameTab);
@@ -200,14 +201,6 @@
       el.innerHTML = `<div class="em">${d.em}</div><div class="nm">${d.name}${d.tag ? `<span class="tag">${d.tag}</span>` : ''}</div><div class="ds">${d.desc}</div><div class="best">${gameBadge(d.id)}</div>`;
       grid.appendChild(el);
     }
-    const A = window.Coins.ACHIEVEMENTS;
-    const ach = document.createElement('div');
-    ach.className = 'game-card';
-    ach.id = 'row-to-ach';
-    ach.dataset.go = 'tab:achievements';
-    ach.setAttribute('role', 'button');
-    ach.innerHTML = `<div class="em">🏆</div><div class="nm">成就殿堂</div><div class="ds">七款游戏 · ${A.length} 枚成就</div><div class="best" id="ach-count">${window.Coins.state.unlocked.length} / ${A.length} ›</div>`;
-    grid.appendChild(ach);
   }
 
   $('#game-chips').addEventListener('click', (e) => {
