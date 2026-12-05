@@ -42,58 +42,13 @@
         <div class="wallet-delta" id="wallet-delta">累计获得 0</div>
       </div>
 
-      <div class="sec-title"><span>游戏</span></div>
-      <div class="game-row" id="row-2048" role="button" tabindex="0">
-        <div class="game-icon"><i>2</i><i>4</i><i>8</i><i>16</i></div>
-        <div class="game-meta">
-          <div class="game-name">2048</div>
-          <div class="game-desc">经典数字合成 · 首次合成 ≥128 得金币</div>
-        </div>
-        <div class="game-cta">▶</div>
+      <div class="chips" id="game-chips">
+        <button class="chip on" data-cat="all">全部</button>
+        <button class="chip" data-cat="zhi">益智</button>
+        <button class="chip" data-cat="qi">棋类</button>
+        <button class="chip" data-cat="xian">休闲</button>
       </div>
-      <div class="game-row" id="row-huarong" role="button" tabindex="0">
-        <div class="game-icon emoji">🔢</div>
-        <div class="game-meta">
-          <div class="game-name">数字华容道</div>
-          <div class="game-desc">滑块归位 · 步数/用时双纪录</div>
-        </div>
-        <div class="game-cta">▶</div>
-      </div>
-      <div class="game-row" id="row-sudoku" role="button" tabindex="0">
-        <div class="game-icon emoji">🧩</div>
-        <div class="game-meta">
-          <div class="game-name">数独 9×9</div>
-          <div class="game-desc">四档难度 · 笔记 · 逻辑推理</div>
-        </div>
-        <div class="game-cta">▶</div>
-      </div>
-      <div class="game-row" id="row-gomoku" role="button" tabindex="0">
-        <div class="game-icon emoji">⚫</div>
-        <div class="game-meta">
-          <div class="game-name">五子棋</div>
-          <div class="game-desc">三档 AI · 同机双人 · 五连取胜</div>
-        </div>
-        <div class="game-cta">▶</div>
-      </div>
-      <div class="game-row" id="row-llk" role="button" tabindex="0">
-        <div class="game-icon emoji">🔗</div>
-        <div class="game-meta">
-          <div class="game-name">连连看</div>
-          <div class="game-desc">可解保证 · 提示洗牌 · 清盘即胜</div>
-        </div>
-        <div class="game-cta">▶</div>
-      </div>
-      <div class="game-row" id="row-tetris" role="button" tabindex="0">
-        <div class="game-icon emoji">🧱</div>
-        <div class="game-meta">
-          <div class="game-name">俄罗斯方块</div>
-          <div class="game-desc">10×20 · 消行升级 · 最高分挑战</div>
-        </div>
-        <div class="game-cta">▶</div>
-      </div>
-
-      <div class="sec-title"><span>成就</span></div>
-      <div class="setting-row" id="row-to-ach"><span>🏆 成就殿堂</span><span class="sec-more" id="ach-count">›</span></div>
+      <div class="grid2" id="game-grid"></div>
     </section>
 
     <!-- 面板：成就（按游戏分标签） -->

@@ -124,6 +124,7 @@
     levels: {},                   // { [levelIndex]: stars }（2048 闯关）
     levelProgress: 0,             // 关卡线性进度：下一关索引（不可跳关）
     gameLevels: {},               // 每游戏闯关进度：{ [gameId]: { progress, cleared:{idx:1} } }
+    lastGame: null,               // 最近在玩（首页"继续"卡）
     dailyChallenge: {},           // { [date]: { score, coins } }
   };
 
@@ -148,6 +149,7 @@
       if (s.levels && typeof s.levels === 'object') state.levels = s.levels;
       if (typeof s.levelProgress === 'number') state.levelProgress = s.levelProgress;
       if (s.gameLevels && typeof s.gameLevels === 'object') state.gameLevels = s.gameLevels;
+      if (typeof s.lastGame === 'string') state.lastGame = s.lastGame;
       if (s.dailyChallenge && typeof s.dailyChallenge === 'object') state.dailyChallenge = s.dailyChallenge;
     } catch (e) { /* 存档损坏时用默认值 */ }
   }
@@ -256,6 +258,12 @@
   }
 
   /** 关卡首通：固定奖励（越难越多，金额见 LEVELS[].coins）；只在首次通关发放，重打/补星不发 */
+  /** 记录最近在玩（首页"继续"卡） */
+  function markLastGame(gameId) {
+    state.lastGame = gameId;
+    save();
+  }
+
   /** 每游戏闯关进度容器（连连看/俄罗斯方块等）：gameLevels('llk') 直接读 */
   function gameLevels(gameId) {
     if (!state.gameLevels[gameId]) state.gameLevels[gameId] = { progress: 0, cleared: {} };
@@ -337,6 +345,7 @@
     gameLevels,
     claimGameLevel,
     resetGameLevel,
+    markLastGame,
     payLevelReplay,
     resetLevels,
     restartLevelProgress,

@@ -262,6 +262,43 @@ html, body {
 #view-sudokugame .actions { justify-content: center; gap: 12px; }
 #view-sudokugame .actions button { flex: 0 1 auto; padding: 12px 26px; font-size: 14px; }
 
+/* ── 首页方案 B：分类芯片 + 双列卡片 ── */
+#game-chips { display: flex; gap: 8px; margin: 2px 3px 12px; }
+#game-chips .chip {
+  font: inherit; font-size: 12.5px; padding: 7px 15px; border-radius: 999px; cursor: pointer;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-dim);
+}
+#game-chips .chip.on {
+  background: var(--accent-bg); color: var(--accent-ink); font-weight: 800; border-color: transparent;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.game-card {
+  border-radius: 16px; padding: 13px 12px 11px; cursor: pointer;
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  transition: transform .12s ease;
+}
+.game-card:active { transform: scale(.97); }
+.game-card .em { font-size: 23px; line-height: 1; }
+.game-card .nm { font-size: 14px; font-weight: 800; margin-top: 8px; }
+.game-card .ds { font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }
+.game-card .best { font-size: 9.5px; color: var(--coin-text); margin-top: 7px; font-weight: 600; }
+.game-card .tag {
+  display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+  background: var(--badge-bg); color: var(--badge-ink); vertical-align: 2px;
+}
+.game-card.gc-continue {
+  grid-column: span 2; display: flex; align-items: center; gap: 12px;
+  background: var(--accent-bg); color: var(--accent-ink); border-color: transparent;
+  box-shadow: var(--accent-glow);
+}
+.game-card.gc-continue .em { font-size: 28px; }
+.game-card.gc-continue .nm { margin-top: 0; }
+.game-card.gc-continue .ds { color: inherit; opacity: .85; }
+.game-card.gc-continue .go {
+  margin-left: auto; background: rgba(255, 255, 255, .22); color: inherit;
+  font-size: 12px; font-weight: 800; padding: 8px 16px; border-radius: 999px;
+}
+
 /* ── 五子棋 ── */
 #view-gomokugame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
 #view-gomokugame .actions { justify-content: center; gap: 12px; }

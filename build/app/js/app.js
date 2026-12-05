@@ -146,6 +146,85 @@
   $('#lvlp-cancel').addEventListener('click', () => settleLvlp('cancel'));
   window.UILevelPrompt = levelPrompt;
 
+  /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩 ── */
+  const GAME_DEFS = [
+    { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
+    { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
+    { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
+    { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
+    { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
+    { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+  ];
+  let currentCat = 'all';
+
+  function gameBadge(id) {
+    const S = window.Coins.state.stats;
+    const g = S[id] || {};
+    switch (id) {
+      case '2048': return (S.bestScore | 0) > 0 ? `🏆 最高 ${S.bestScore.toLocaleString('en-US')}` : '首次合成 ≥128 得金币';
+      case 'sudoku': {
+        const ts = ['bestEasyTime', 'bestMediumTime', 'bestHardTime', 'bestExpertTime'].map((k) => g[k] | 0).filter((v) => v > 0);
+        return ts.length ? `🏆 最快 ${fmtMs(Math.min(...ts))}` : '首次通关得金币';
+      }
+      case 'huarong': return (g.bestSteps | 0) > 0 ? `🏆 最少 ${g.bestSteps} 步` : '步数/用时双纪录';
+      case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局` : '五连取胜得金币';
+      case 'llk': {
+        const p = window.Coins.gameLevels('llk').progress | 0;
+        return p > 0 ? `已通过 ${p} / 100 关` : '100 关 · 首通得金币';
+      }
+      case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
+      default: return '';
+    }
+  }
+
+  function renderGames() {
+    const grid = $('#game-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const lastDef = GAME_DEFS.find((d) => d.id === window.Coins.state.lastGame);
+    if (lastDef && currentCat === 'all') {
+      const c = document.createElement('div');
+      c.className = 'game-card gc-continue';
+      c.dataset.go = lastDef.go;
+      c.innerHTML = `<div class="em">${lastDef.em}</div><div><div class="nm">最近在玩 · ${lastDef.name}</div><div class="ds">${gameBadge(lastDef.id)}</div></div><div class="go">继续</div>`;
+      grid.appendChild(c);
+    }
+    for (const d of GAME_DEFS) {
+      if (currentCat !== 'all' && d.cat !== currentCat) continue;
+      const el = document.createElement('div');
+      el.className = 'game-card';
+      el.id = 'row-' + d.id;
+      el.dataset.go = d.go;
+      el.dataset.game = d.id;
+      el.setAttribute('role', 'button');
+      el.innerHTML = `<div class="em">${d.em}</div><div class="nm">${d.name}${d.tag ? `<span class="tag">${d.tag}</span>` : ''}</div><div class="ds">${d.desc}</div><div class="best">${gameBadge(d.id)}</div>`;
+      grid.appendChild(el);
+    }
+    const A = window.Coins.ACHIEVEMENTS;
+    const ach = document.createElement('div');
+    ach.className = 'game-card';
+    ach.id = 'row-to-ach';
+    ach.dataset.go = 'tab:achievements';
+    ach.setAttribute('role', 'button');
+    ach.innerHTML = `<div class="em">🏆</div><div class="nm">成就殿堂</div><div class="ds">七款游戏 · ${A.length} 枚成就</div><div class="best" id="ach-count">${window.Coins.state.unlocked.length} / ${A.length} ›</div>`;
+    grid.appendChild(ach);
+  }
+
+  $('#game-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    for (const c of $('#game-chips').querySelectorAll('.chip')) c.classList.toggle('on', c === chip);
+    currentCat = chip.dataset.cat;
+    renderGames();
+  });
+  $('#game-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-go]');
+    if (!card) return;
+    const go = card.dataset.go;
+    if (go.startsWith('tab:')) switchTab(go.slice(4));
+    else showView(go);
+  });
+
   /* ── 大厅渲染 ── */
   function todayStr() {
     const d = new Date();
@@ -204,6 +283,7 @@
     if (ttl) {
       $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
     }
+    renderGames();
     renderSkins();
     renderAchList();
     const skin = window.Coins.SKINS.find((x) => x.id === s.activeSkin);
@@ -285,11 +365,9 @@
     if (name === 'skins' || name === 'hub' || name === 'achievements') renderHub();
   }
 
-  /* ── 事件绑定 ── */
-  $('#row-2048').addEventListener('click', () => showView('modes'));
+  /* ── 事件绑定（首页卡片由 #game-grid 委托处理，见上） ── */
   $('#btn-modes-back').addEventListener('click', () => showView('hub'));
   $('#btn-back').addEventListener('click', () => showView('modes'));
-  $('#row-huarong').addEventListener('click', () => showView('huarong'));
   $('#hr-menu-back').addEventListener('click', () => showView('hub'));
   $('#hr-back').addEventListener('click', () => showView('huarong'));
   $('#hr-size-grid').addEventListener('click', (e) => {
@@ -298,7 +376,6 @@
     window.Huarong.newGame(Number(card.dataset.size));
     showView('huaronggame');
   });
-  $('#row-sudoku').addEventListener('click', () => showView('sudoku'));
   $('#sd-menu-back').addEventListener('click', () => showView('hub'));
   $('#sd-back').addEventListener('click', () => showView('sudoku'));
   $('#sd-diff-grid').addEventListener('click', (e) => {
@@ -307,7 +384,6 @@
     window.Sudoku.newGame(card.dataset.diff);
     showView('sudokugame');
   });
-  $('#row-gomoku').addEventListener('click', () => showView('gomoku'));
   $('#gm-menu-back').addEventListener('click', () => showView('hub'));
   $('#gm-back').addEventListener('click', () => showView('gomoku'));
   $('#gm-mode-grid').addEventListener('click', (e) => {
@@ -320,7 +396,6 @@
     window.GameGomoku.persist();
     renderHub();
   });
-  $('#row-llk').addEventListener('click', () => showView('llk'));
   $('#llk-menu-back').addEventListener('click', () => showView('hub'));
   $('#llk-back').addEventListener('click', () => showView('llk'));
   $('#llk-start').addEventListener('click', async () => {
@@ -334,7 +409,6 @@
     showView('llkgame');
     renderHub();
   });
-  $('#row-tetris').addEventListener('click', () => showView('tetris'));
   $('#tt-menu-back').addEventListener('click', () => showView('hub'));
   $('#tt-back').addEventListener('click', () => showView('tetris'));
   $('#tt-start').addEventListener('click', () => {
@@ -344,7 +418,6 @@
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
-  $('#row-to-ach').addEventListener('click', () => switchTab('achievements'));
   $('#ach-tabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
     if (!btn) return;
@@ -413,7 +486,7 @@
   /* ── 启动 ── */
   window.Coins.applySkin();
   window.Game2048.init({
-    onGameStart() { renderModeContext(); },
+    onGameStart() { window.Coins.markLastGame('2048'); renderModeContext(); },
     onCoinMerge(value, amount) {
       showCoinToast(value, amount);
       showToast(`+${amount} 金币（首次合成 ${value}）`);
@@ -449,6 +522,7 @@
 
   /* ── 数字华容道 ── */
   window.Huarong.init({
+    onGameStart() { window.Coins.markLastGame('huarong'); },
     onGameEnd({ size, steps, coinsEarned, isRecord, noUndo }) {
       renderHub();
       showToast(`🎉 华容道 ${size}×${size} 通关：${steps} 步${isRecord ? ' · 🏆 新纪录' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
@@ -463,6 +537,7 @@
 
   /* ── 数独 ── */
   window.Sudoku.init({
+    onGameStart() { window.Coins.markLastGame('sudoku'); },
     onGameEnd({ difficulty, timeMs, coinsEarned, isRecord }) {
       renderHub();
       showToast(`🎉 数独${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}｜本局 +${coinsEarned} 金币`);
@@ -477,7 +552,7 @@
 
   /* ── 五子棋 ── */
   window.GameGomoku.init({
-    onGameStart() { renderHub(); },
+    onGameStart() { window.Coins.markLastGame('gomoku'); renderHub(); },
     onGameEnd({ winner, mode, aiLevel, moves, timeMs, coinsEarned, isRecord }) {
       renderHub();
       const name = { easy: '普通', medium: '中级', hard: '高级' }[aiLevel] || '';
@@ -498,7 +573,7 @@
 
   /* ── 连连看 ── */
   window.GameLLK.init({
-    onGameStart() { renderHub(); },
+    onGameStart() { window.Coins.markLastGame('llk'); renderHub(); },
     onGameEnd({ levelIndex, timeMs, coinsEarned, isRecord }) {
       renderHub();
       showToast(`🎉 连连看第 ${levelIndex + 1} 关完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
@@ -518,7 +593,7 @@
 
   /* ── 俄罗斯方块 ── */
   window.GameTetris.init({
-    onGameStart() { renderHub(); },
+    onGameStart() { window.Coins.markLastGame('tetris'); renderHub(); },
     onGameEnd({ score, lines, level, coinsEarned, isRecord }) {
       renderHub();
       showToast(`🧱 俄罗斯方块结束：${score.toLocaleString('en-US')} 分 · 消除 ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);

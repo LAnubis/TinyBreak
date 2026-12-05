@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T02:51:29.912Z",
+  "generatedAt": "2026-12-05T03:03:12.655Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,15 +43,21 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅/成就七标签（9+5+6+6+6+6+6）/模式选择/进入 2048",
+      "name": "大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
-          "gameRows": 6,
+          "gameCards": 6,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
+        },
+        "chipCounts": {
+          "all": 6,
+          "zhi": 3,
+          "qi": 1,
+          "xian": 2
         },
         "achTabs": {
           "game2048": 9,
@@ -232,7 +238,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999988079071,
+          "avgMsPerMove": 0.003800000011920929,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -739,7 +745,9 @@
           "remaining": 18,
           "solvable": true,
           "hasMove": true,
-          "distinct": 4
+          "distinct": 6,
+          "adjEqual": 4,
+          "note": "环形走廊构造：相邻同图案仅结构性小边例外（≤8）"
         },
         "remove": {
           "ok": true,
@@ -802,13 +810,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2

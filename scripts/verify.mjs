@@ -228,11 +228,21 @@ try {
   try {
     const hub = await evalExpr(cdp, `({
       wallet: document.getElementById('wallet-value').textContent,
-      gameRows: document.querySelectorAll('#panel-hub .game-row').length,
+      gameCards: document.querySelectorAll('#game-grid [data-game]').length,
       skinCards: document.querySelectorAll('#skin-list .skin-card').length,
       tabs: document.querySelectorAll('#tabbar .tab').length,
       panelVisible: !document.getElementById('panel-hub').classList.contains('hidden'),
     })`);
+    // 分类芯片筛选（首页方案 B）
+    const chipCounts = await evalExpr(cdp, `(() => {
+      const out = {};
+      for (const cat of ['all', 'zhi', 'qi', 'xian']) {
+        document.querySelector('#game-chips [data-cat="' + cat + '"]').click();
+        out[cat] = document.querySelectorAll('#game-grid [data-game]').length;
+      }
+      document.querySelector('#game-chips [data-cat="all"]').click();
+      return out;
+    })()`);
     // 成就页：真实点击底部「成就」Tab → 2048/全局 分标签显示
     await click(cdp, '[data-tab="achievements"]');
     await sleep(150);
@@ -290,11 +300,12 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameRows === 6 && hub.skinCards === 9 && hub.tabs === 4 && settingsOk
+    const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
+      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅/成就七标签（9+5+6+6+6+6+6）/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, chipCounts, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -1040,8 +1051,15 @@ try {
     const lkNew = await evalExpr(cdp, `(() => {
       const s = window.__llk.snapshot();
       const vals = new Set();
-      for (let r = 1; r <= s.rows; r++) for (let c = 1; c <= s.cols; c++) if (s.grid[r][c]) vals.add(s.grid[r][c]);
-      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove(), distinct: vals.size };
+      let adj = 0;
+      for (let r = 1; r <= s.rows; r++) {
+        for (let c = 1; c <= s.cols; c++) {
+          vals.add(s.grid[r][c]);
+          if (c < s.cols && s.grid[r][c] === s.grid[r][c + 1]) adj++;
+          if (r < s.rows && s.grid[r][c] === s.grid[r + 1][c]) adj++;
+        }
+      }
+      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove(), distinct: vals.size, adjEqual: adj };
     })()`);
     // 真实点击一对可连消除
     const pair1 = await evalExpr(cdp, 'window.__llk.findPair()');
@@ -1116,13 +1134,13 @@ try {
       return true;
     })()`);
 
-    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4
+    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
       && lkPaidOk && lkWinOk && lkPersistOk && pathOk;
     record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ...lkMenu, prompt: lkPrompt },
-        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4, ...lkNew },
+        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8, ...lkNew, note: '环形走廊构造：相邻同图案仅结构性小边例外（≤8）' },
         remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
         hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
         shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },

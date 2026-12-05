@@ -23,16 +23,16 @@
   /** 关卡首通奖励：越深越多（L1=12 → L100=208） */
   function coinsForLevel(idx) { return 10 + (idx | 0) * 2; }
 
-  /** 100 关递进：棋盘 6×6 → 12×16，图案 4 → 27 种 */
+  /** 100 关递进：棋盘 6×6 → 12×16，图案 6 → 27 种（种类下限高 → 相邻同图罕见） */
   function buildLevels() {
     const out = [];
     for (let i = 0; i < CONFIG.levelCount; i++) {
       let rows, cols, types;
-      if (i < 10) { rows = 6; cols = 6; types = 4 + Math.floor(i / 3); }
-      else if (i < 20) { rows = 6; cols = 8; types = 6 + Math.floor((i - 10) / 2); }
-      else if (i < 35) { rows = 8; cols = 8; types = 8 + Math.floor((i - 20) / 2); }
-      else if (i < 50) { rows = 8; cols = 10; types = 10 + Math.floor((i - 35) / 2); }
-      else if (i < 70) { rows = 10; cols = 12; types = 12 + Math.floor((i - 50) / 2); }
+      if (i < 10) { rows = 6; cols = 6; types = 6 + Math.floor(i / 3); }
+      else if (i < 20) { rows = 6; cols = 8; types = 8 + Math.floor((i - 10) / 2); }
+      else if (i < 35) { rows = 8; cols = 8; types = 10 + Math.floor((i - 20) / 2); }
+      else if (i < 50) { rows = 8; cols = 10; types = 12 + Math.floor((i - 35) / 2); }
+      else if (i < 70) { rows = 10; cols = 12; types = 14 + Math.floor((i - 50) / 2); }
       else if (i < 85) { rows = 10; cols = 14; types = 16 + Math.floor((i - 70) / 2); }
       else { rows = 12; cols = 16; types = 20 + Math.floor((i - 85) / 2); }
       out.push({ rows, cols, types, tier: i < 20 ? 'easy' : i < 45 ? 'medium' : i < 70 ? 'hard' : 'expert' });
@@ -121,92 +121,96 @@
     return null;
   }
 
-  /* ═══════════════════════════ 可解性生成（随机落对 + 末对预留） ═══════════════════════════
-   * 解 = 落位顺序倒序：第 k 对在落位时（盘面 = 前 k-1 对 + 自身，其余为空）验证可连，
-   * 移除时刻的盘面与落位校验时完全一致 → 归纳可解（零死局）。
-   * ★ 满盘下唯一必须「直连无中间格」的是最后一对 —— 预留相邻格充当末对，
-   *   其余各对在"大片空场"里随机落位、天然不相邻，必须动脑找（第 38 轮重设计）。
-   * 极端重试全败才走蛇形相邻结对兜底（仍可解、图案多样）。 */
-  /** 构造解序（落位顺序；移除 = 倒序）——isSolvable 精确复放用 */
+  /* ═══════════════════════════ 可解性生成（v4：环形走廊构造，必成零死局） ═══════════════════════════
+   * 格位：棋盘分「环」，环内**同边结对**（边长恒偶数；对子隔 ≥2 格，非相邻）。
+   * 走廊：每对的两格经**外侧一格的空廊**连通（[a, 外, 外, b]，恰两转弯）。
+   * 消除顺序 = 外环先、内环后（落位顺序倒序）：轮到某环时，外侧环已清空 → 空廊必然畅通
+   *   → 归纳可解，零死局，全程无需试错。
+   * 图案：整对换值贪心赋值，规避「相邻同图案」（不动格位与配对 → 可解性不变）。
+   * 残余邻同仅来自个别 2 格小边（结构性无法避免，占比极小）。 */
+  /** 构造解序（落位顺序=内→外；移除 = 倒序 = 外→内）——isSolvable 精确复放用 */
   let genSolution = null;
 
   function generateGrid(rows, cols, types, rng) {
     genSolution = [];
-    const shuffle = (arr) => {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-    };
-    for (let attempt = 0; attempt < CONFIG.shuffleTries; attempt++) {
-      const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
-      const P = (rows * cols) / 2;
-      const bag = [];
-      for (let i = 0; i < P; i++) bag.push((i % types) + 1);
-      shuffle(bag);
-      // 末对预留：随机相邻两格
-      const r0 = 1 + Math.floor(rng() * rows), c0 = 1 + Math.floor(rng() * cols);
-      const nbrs = [[r0 + 1, c0], [r0 - 1, c0], [r0, c0 + 1], [r0, c0 - 1]]
-        .filter(([r, c]) => r >= 1 && r <= rows && c >= 1 && c <= cols);
-      if (!nbrs.length) continue;
-      const [rb, cb] = nbrs[Math.floor(rng() * nbrs.length)];
-      const reserved = (r, c) => (r === r0 && c === c0) || (r === rb && c === cb);
-      // 前 P-1 对：随机空位对 + 当前盘面可连校验
-      let ok = true;
-      for (let k = 0; k < P - 1; k++) {
-        const v = bag[k];
-        const empties = [];
-        for (let r = 1; r <= rows; r++) {
-          for (let c = 1; c <= cols; c++) {
-            if (grid[r][c] === 0 && !reserved(r, c)) empties.push({ r, c });
-          }
-        }
-        let placed = false;
-        for (let t = 0; t < 40 && !placed; t++) {
-          const i = Math.floor(rng() * empties.length);
-          let j = Math.floor(rng() * empties.length);
-          if (j === i) j = (j + 1) % empties.length;
-          const a = empties[i], b = empties[j];
-          grid[a.r][a.c] = v; grid[b.r][b.c] = v;
-          if (findPath(grid, rows, cols, a, b)) {
-            placed = true;
-            genSolution.push({ a, b });
-          } else { grid[a.r][a.c] = 0; grid[b.r][b.c] = 0; }
-        }
-        if (!placed) { ok = false; break; }
-      }
-      if (!ok) continue;
-      grid[r0][c0] = bag[P - 1];
-      grid[rb][cb] = bag[P - 1];
-      genSolution.push({ a: { r: r0, c: c0 }, b: { r: rb, c: cb } });
-      return grid;
+    const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
+    // 分环：每环四边（蛇序格位）
+    const rings = [];
+    let r1 = 1, r2 = rows, c1 = 1, c2 = cols;
+    while (r1 <= r2 && c1 <= c2) {
+      const top = [], right = [], bottom = [], left = [];
+      for (let c = c1; c <= c2; c++) top.push({ r: r1, c });
+      for (let c = c2; c >= c1; c--) bottom.push({ r: r2, c });
+      for (let r = r1 + 1; r <= r2 - 1; r++) left.push({ r, c: c1 });
+      for (let r = r2 - 1; r >= r1 + 1; r--) right.push({ r, c: c2 });
+      rings.push([top, right, bottom, left].filter((e) => e.length));
+      r1++; r2--; c1++; c2--;
     }
-    return snakeFallbackGrid(rows, cols, types, rng);
+    // 落位顺序：内环 → 外环（移除倒序 = 外环先）
+    const pairs = [];
+    for (let ri = rings.length - 1; ri >= 0; ri--) {
+      for (const edge of rings[ri]) {
+        const n = edge.length;
+        if (n % 2 === 1) continue;                       // 边长恒偶；异常跳过（不会发生）
+        const half = n / 2;
+        for (let i = 0; i < half; i++) {
+          const a = edge[i], b = edge[i + half];          // 同边对：间隔 ≥1（n=2 时相邻，结构性例外）
+          pairs.push({ a, b });
+        }
+      }
+    }
+    for (const p of pairs) { grid[p.a.r][p.a.c] = 1; grid[p.b.r][p.b.c] = 1; genSolution.push({ a: p.a, b: p.b }); }
+    assignPairValues(grid, pairs, types, rows, cols, rng);
+    return grid;
   }
 
-  /** 兜底：蛇形路径相邻结对（必可解、图案随机，但对子相邻——仅极端情况使用） */
-  function snakeFallbackGrid(rows, cols, types, rng) {
-    genSolution = [];
-    const grid = Array.from({ length: rows + 2 }, () => new Array(cols + 2).fill(0));
-    const path = [];
-    for (let r = 1; r <= rows; r++) {
-      if (r % 2 === 1) { for (let c = 1; c <= cols; c++) path.push({ r, c }); }
-      else { for (let c = cols; c >= 1; c--) path.push({ r, c }); }
-    }
-    const P = path.length / 2;
-    const bag = [];
-    for (let i = 0; i < P; i++) bag.push((i % types) + 1);
-    for (let i = bag.length - 1; i > 0; i--) {
+  /** 整对换值赋值器：目标 = 任意正交相邻两格图案不同（不影响可解性） */
+  function assignPairValues(grid, pairs, types, rows, cols, rng) {
+    for (const p of pairs) { grid[p.a.r][p.a.c] = 0; grid[p.b.r][p.b.c] = 0; }
+    const conflictCount = (p, v) => {
+      let n = 0;
+      for (const cell of [p.a, p.b]) {
+        for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+          const r = cell.r + dr, c = cell.c + dc;
+          if (r >= 1 && r <= rows && c >= 1 && c <= cols && grid[r][c] === v) n++;
+        }
+      }
+      return n;
+    };
+    const order = pairs.slice();
+    for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
-      [bag[i], bag[j]] = [bag[j], bag[i]];
+      [order[i], order[j]] = [order[j], order[i]];
     }
-    for (let k = 0; k < P; k++) {
-      const a = path[2 * k], b = path[2 * k + 1];
-      grid[a.r][a.c] = bag[k];
-      grid[b.r][b.c] = bag[k];
-      genSolution.push({ a, b });
+    for (const p of order) {
+      let best = [], bestN = Infinity;
+      for (let v = 1; v <= types; v++) {
+        const n = conflictCount(p, v);
+        if (n < bestN) { bestN = n; best = [v]; }
+        else if (n === bestN) best.push(v);
+      }
+      const v = best[Math.floor(rng() * best.length)];
+      grid[p.a.r][p.a.c] = v; grid[p.b.r][p.b.c] = v;
     }
-    return grid;
+    // 残余邻同：整对换值修复（不动格位与配对 → 可解性不变）
+    for (let pass = 0; pass < 40; pass++) {
+      let fixed = 0;
+      for (const p of pairs) {
+        const v = grid[p.a.r][p.a.c];
+        if (conflictCount(p, v) === 0) continue;
+        for (const q of pairs) {
+          if (q === p) continue;
+          const w = grid[q.a.r][q.a.c];
+          if (w === v) continue;
+          grid[p.a.r][p.a.c] = w; grid[p.b.r][p.b.c] = w;
+          grid[q.a.r][q.a.c] = v; grid[q.b.r][q.b.c] = v;
+          if (conflictCount(p, w) + conflictCount(q, v) === 0) { fixed++; break; }
+          grid[p.a.r][p.a.c] = v; grid[p.b.r][p.b.c] = v;
+          grid[q.a.r][q.a.c] = w; grid[q.b.r][q.b.c] = w;
+        }
+      }
+      if (!fixed) break;
+    }
   }
 
   /** 洗牌剩余图案 + 可解性校验（贪心全清模拟），不可解重洗 */
