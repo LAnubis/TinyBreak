@@ -1162,10 +1162,23 @@ try {
       }
       return true;
     })()`);
+    // 折线取短回归：可走贴身桥时不得绕外沿（第 46 轮"折线翻顶"修复）
+    const pathShortOk = await evalExpr(cdp, `(() => {
+      const G = window.__llk;
+      const g = Array.from({ length: 8 }, () => new Array(8).fill(0));
+      g[4][2] = 1; g[4][7] = 1;
+      for (let c = 3; c <= 6; c++) g[4][c] = 2;   // 同行被挡
+      G.setupBoard(g, 0);
+      const p = G.findPath({ r: 4, c: 2 }, { r: 4, c: 7 });
+      if (!p || p.length < 2) return false;
+      let len = 0;
+      for (let i = 0; i < p.length - 1; i++) len += Math.abs(p[i].r - p[i + 1].r) + Math.abs(p[i].c - p[i + 1].c);
+      return len <= 8;   // 贴身桥总长 7；翻到上/下边框要 13+
+    })()`);
 
     const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
-      && lkPaidOk && lkWinOk && lkPersistOk && pathOk;
+      && lkPaidOk && lkWinOk && lkPersistOk && pathOk && pathShortOk;
     record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ...lkMenu, prompt: lkPrompt },
@@ -1177,6 +1190,7 @@ try {
         win: { ok: lkWinOk, overlay: lkWin.overlay },
         persist: { ok: lkPersistOk, levelIndex: lkRestored.levelIndex },
         pathNoCross: { ok: pathOk, note: '连线任意段不得穿越方块（一转弯横段漏检修复锁定）' },
+        pathShortest: { ok: pathShortOk, note: '折线取最短桥（不翻边框）' },
       }, { screenshots: llkShots });
   } catch (e) {
     record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });

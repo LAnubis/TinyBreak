@@ -79,20 +79,27 @@
       const k = { r: b.r, c: a.c };   // 竖 a→k，横 k→b
       if ((isEnd(k) || grid[k.r][k.c] === 0) && vClear(a.c, a.r, b.r) && hClear(b.r, a.c, b.c)) return [a, k, b];
     }
-    // 两转弯（扫含边框的每一行/列做桥）
+    // 两转弯：枚举所有可行桥，取总长最短（此前从上边框顺序扫，线爱翻到棋盘顶上）
+    let best = null, bestLen = Infinity;
     for (let r = 0; r <= rows + 1; r++) {
       const p1 = { r, c: a.c }, p2 = { r, c: b.c };
       if (!isEnd(p1) && grid[p1.r][p1.c] !== 0) continue;
       if (!isEnd(p2) && grid[p2.r][p2.c] !== 0) continue;
-      if (vClear(a.c, a.r, r) && hClear(r, a.c, b.c) && vClear(b.c, r, b.r)) return [a, p1, p2, b];
+      if (vClear(a.c, a.r, r) && hClear(r, a.c, b.c) && vClear(b.c, r, b.r)) {
+        const len = Math.abs(a.r - r) + Math.abs(a.c - b.c) + Math.abs(b.r - r);
+        if (len < bestLen) { bestLen = len; best = [a, p1, p2, b]; }
+      }
     }
     for (let c = 0; c <= cols + 1; c++) {
       const p1 = { r: a.r, c }, p2 = { r: b.r, c };
       if (!isEnd(p1) && grid[p1.r][p1.c] !== 0) continue;
       if (!isEnd(p2) && grid[p2.r][p2.c] !== 0) continue;
-      if (hClear(a.r, a.c, c) && vClear(c, a.r, b.r) && hClear(b.r, c, b.c)) return [a, p1, p2, b];
+      if (hClear(a.r, a.c, c) && vClear(c, a.r, b.r) && hClear(b.r, c, b.c)) {
+        const len = Math.abs(a.c - c) + Math.abs(a.r - b.r) + Math.abs(b.c - c);
+        if (len < bestLen) { bestLen = len; best = [a, p1, p2, b]; }
+      }
     }
-    return null;
+    return best;
   }
 
   function remainingCells(grid, rows, cols) {

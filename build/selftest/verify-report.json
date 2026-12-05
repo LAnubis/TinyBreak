@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T05:43:18.536Z",
+  "generatedAt": "2026-12-05T05:48:45.455Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -241,7 +241,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.007199999988079071,
+          "avgMsPerMove": 0.008599999964237213,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -717,7 +717,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.7666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -784,6 +784,10 @@
         "pathNoCross": {
           "ok": true,
           "note": "连线任意段不得穿越方块（一转弯横段漏检修复锁定）"
+        },
+        "pathShortest": {
+          "ok": true,
+          "note": "折线取最短桥（不翻边框）"
         }
       },
       "evidence": {
@@ -815,13 +819,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
