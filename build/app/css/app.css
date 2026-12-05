@@ -320,8 +320,8 @@ html, body {
   transform: translate(-50%, -50%); pointer-events: none;
 }
 .gm-stone.p1, .gm-ghost.p1 {
-  background: radial-gradient(circle at 32% 28%, #9ca3af, #111827 32%, #030712 75%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, .45), 0 0 0 1.5px rgba(255, 255, 255, .32);   /* 亮边：深底主题下黑子可辨 */
+  background: radial-gradient(circle at 32% 28%, #4a5468, #0a0f1c 26%, #000205 70%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .5), 0 0 0 1.5px rgba(255, 255, 255, .32);   /* 亮边：深底下与棋盘分离；球体保持深黑 */
 }
 .gm-stone.p2, .gm-ghost.p2 {
   background: radial-gradient(circle at 32% 28%, #ffffff, #e5e7eb 55%, #9ca3af);
