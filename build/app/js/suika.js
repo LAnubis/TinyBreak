@@ -34,38 +34,39 @@
   const CONFIG = {
     storageKey: 'suika.state.v1',
     W: 360, H: 580,               // 逻辑画布（第 62 轮 600→580：宽高比配屏，两侧贴边+下探按钮上沿）
-    dangerY: 174,                 // 危险线（距顶部 px≈箱高 30%；第 62 轮用户反馈"线再往上"225→174）
+    dangerY: 133,                 // 危险线（距顶部 px≈箱高 23%；第 63 轮用户反馈"线再往上"174→133）
     dangerMs: 1500,               // 越线持续判负
     dangerFlashMs: 500,           // 判负前闪烁警告
     dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
     gravity: 2200,                // px/s²
-    restitution: 0.15,
-    friction: 0.05,
+    restitution: 0.05,
+    friction: 0.28,               // 第 63 轮调参 0.05→0.28：堆叠更陡、落点更黏（高位线判负压力由物理承担）
     fixedDt: 1 / 120,
     maxSubSteps: 4,
     sleepSpeed: 8,                // 低于此速度强阻尼帮助稳定
     maxSpeed: 2500,
     dropCooldownMs: 420,
     spawnMaxLevel: 5,             // 可投放的最低 5 级
-    spawnWeights: [8, 16, 26, 28, 22], // 第 62 轮调参：线位再上移后大果再压一档（历史→[18,22,24,20,16]→[12,20,26,24,18]）
+    spawnWeights: [12, 20, 26, 24, 18], // 第 63 轮回退：大果过量反而简单（合成清场快）且西瓜不稀有；判负改由摩擦承担
     milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
     maxLevel: 11,
     watermelonScore: 2048,        // 两西瓜相触同消的奖励分
   };
 
-  /* ── 水果链（数值=等级分；半径 px） ── */
+  /* ── 水果链（数值=等级分；半径 px。第 63 轮物理果径 ×1.08 抬填充高度，
+       绘制 0.85 折算净视觉 ≈ 原 0.92，观感更小巧） ── */
   const FRUITS = [
-    { name: '樱桃', value: 2, r: 16, color: '#e5484d', emoji: '🍒' },
-    { name: '草莓', value: 4, r: 22, color: '#ee5a6b', emoji: '🍓' },
-    { name: '葡萄', value: 8, r: 28, color: '#8e5bd8', emoji: '🍇' },
-    { name: '柠檬', value: 16, r: 33, color: '#f5d33f', emoji: '🍋' },
-    { name: '橘子', value: 32, r: 40, color: '#f79226', emoji: '🍊' },
-    { name: '苹果', value: 64, r: 48, color: '#e8443a', emoji: '🍎' },
-    { name: '梨', value: 128, r: 55, color: '#c6d64a', emoji: '🍐' },
-    { name: '桃子', value: 256, r: 62, color: '#f7a1c4', emoji: '🍑' },
-    { name: '菠萝', value: 512, r: 72, color: '#f2c33c', emoji: '🍍' },
-    { name: '哈密瓜', value: 1024, r: 82, color: '#8fd14f', emoji: '🍈' },
-    { name: '西瓜', value: 2048, r: 95, color: '#4faf52', emoji: '🍉' },
+    { name: '樱桃', value: 2, r: 17, color: '#e5484d', emoji: '🍒' },
+    { name: '草莓', value: 4, r: 24, color: '#ee5a6b', emoji: '🍓' },
+    { name: '葡萄', value: 8, r: 30, color: '#8e5bd8', emoji: '🍇' },
+    { name: '柠檬', value: 16, r: 36, color: '#f5d33f', emoji: '🍋' },
+    { name: '橘子', value: 32, r: 43, color: '#f79226', emoji: '🍊' },
+    { name: '苹果', value: 64, r: 52, color: '#e8443a', emoji: '🍎' },
+    { name: '梨', value: 128, r: 59, color: '#c6d64a', emoji: '🍐' },
+    { name: '桃子', value: 256, r: 67, color: '#f7a1c4', emoji: '🍑' },
+    { name: '菠萝', value: 512, r: 78, color: '#f2c33c', emoji: '🍍' },
+    { name: '哈密瓜', value: 1024, r: 89, color: '#8fd14f', emoji: '🍈' },
+    { name: '西瓜', value: 2048, r: 103, color: '#4faf52', emoji: '🍉' },
   ];
   const W = CONFIG.W, H = CONFIG.H;
 
@@ -133,7 +134,7 @@
       if (f.y + f.r > H) {
         f.y = H - f.r;
         f.vy = -Math.abs(f.vy) * CONFIG.restitution;
-        f.vx *= 0.92;
+        f.vx *= 0.80;
       }
       // 低速强阻尼帮助堆叠稳定
       if (Math.hypot(f.vx, f.vy) < CONFIG.sleepSpeed) { f.vx *= 0.85; f.vy *= 0.85; }
@@ -185,20 +186,23 @@
       persist(); // 过滤死果后再存档（否则存进待删果）
     }
 
-    // 危险线判定：果子已存在且几乎静止地停在线上方才计时
+    // 危险线判定：存在 age>1s 的果子顶在线上方即计时（age 天然排除飞掠的投放果；
+    // 不看速度——活堆顶的大果抖动会让速度条件长期凑不齐，第 63 轮修正）。
+    // 短闪断（合成生成新果 age 清零等）不清零，线区安全超过 600ms 才复位。
     let danger = false;
     for (const f of S.fruits) {
-      if (f.y - f.r < CONFIG.dangerY && f.age > 0.5 &&
-          Math.abs(f.vx) < CONFIG.dangerSpeed && Math.abs(f.vy) < CONFIG.dangerSpeed) {
+      if (f.y - f.r < CONFIG.dangerY && f.age > 1.0) {
         danger = true;
         break;
       }
     }
     if (danger) {
       S.dangerMs += dt * 1000;
+      S.safeMs = 0;
       if (S.dangerMs >= CONFIG.dangerMs && !S.over) settleGameOver();
     } else {
-      S.dangerMs = 0;
+      S.safeMs = (S.safeMs || 0) + dt * 1000;
+      if (S.safeMs > 600) S.dangerMs = 0;
     }
   }
 
@@ -375,12 +379,13 @@
     const r = fr.r * scale;
     const img = FRUIT_IMGS[idx];
     if (img && img.complete && img.naturalWidth > 0) {
-      // 精灵图（RGBA，内容已充满方形画框，边长=直径）
+      // 精灵图（RGBA）；0.85 倍绘制留出果间气口（第 63 轮用户反馈"图片稍微小一些"）
+      const dr = r * 0.85;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.30)';
       ctx.shadowBlur = r * 0.30;
       ctx.shadowOffsetY = r * 0.10;
-      ctx.drawImage(img, x - r, y - r, r * 2, r * 2);
+      ctx.drawImage(img, x - dr, y - dr, dr * 2, dr * 2);
       ctx.restore();
       return;
     }

@@ -86,13 +86,13 @@ for (let g = 0; g < GAMES; g++) {
     const s = await ev('window.__suika.snapshot()');
     if (s.error) { nanOk = false; break; }
     if (s.over) break;
-    const RADII0 = [16, 22, 28, 33, 40, 48, 55, 62, 72, 82, 95];
-    const top0 = s.fruits.length ? Math.round(Math.min(...s.fruits.map((f) => f.y - RADII0[f.level - 1]))) : 620;
+    const RADII0 = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103];
+    const top0 = s.fruits.length ? Math.round(Math.min(...s.fruits.map((f) => f.y - RADII0[f.level - 1]))) : 580;
     traj.push({ d: drop, top: top0 });
     if (TRAJ && drop % 20 === 0) console.log(`  [G${g + 1}] 投 ${drop} · 堆顶 ${top0} · 果 ${s.fruits.length}`);
     const x = chooseX(s);
     await ev(`window.__suika.drop(${x.toFixed(1)})`);
-    await ev('window.__suika.step(1500)');
+    await ev('window.__suika.step(1800)'); // 真人投放节奏 ≈1.8s/投（判负缓冲 1.5s 需要余量）
     if (drop % 10 === 9) {
       const chk = await ev(`(() => { const s = window.__suika.snapshot(); return s.fruits.every((f) => Number.isFinite(f.x) && Number.isFinite(f.y) && f.x > -60 && f.x < 420 && f.y > -80 && f.y < 700); })()`);
       if (chk !== true) { nanOk = false; break; }
@@ -100,7 +100,7 @@ for (let g = 0; g < GAMES; g++) {
   }
   const s = await ev('window.__suika.snapshot()');
   const name = ['', '樱桃', '草莓', '葡萄', '柠檬', '橘子', '苹果', '梨', '桃子', '菠萝', '哈密瓜', '西瓜'][Math.log2(s.maxFruit)] || String(s.maxFruit);
-  const RADII = [16, 22, 28, 33, 40, 48, 55, 62, 72, 82, 95];
+  const RADII = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103];
   const topY = s.fruits.length ? Math.round(Math.min(...s.fruits.map((f) => f.y - RADII[f.level - 1]))) : -1;
   const r = { score: s.score, maxFruit: s.maxFruit, merges: s.totalMerges, drops: s.drops, over: s.over, nanOk };
   results.push(r);
