@@ -218,6 +218,15 @@
 
 ## 9. 讨论记录
 
+### 第 67 轮（2026-12-05）——打包 APK v1.26
+
+- **用户明示「打包」** → `dist/TinyBreak-v1.26-debug.apk`（5.99MB，较 v1.25 +830KB = 11 张水果精灵图；SHA256 `5975D06B…61A8`）。包含第 59~66 轮全部内容：合成大西瓜（第 8 款）+ 生图立绘 + 一触即合/判负机制/假间隙修复 + 箱体与线位调优。
+- **构建链踩坑实录**（与任务书命令的三处偏差，均已绕过）：
+  ① `node_modules/@capacitor/cli/bin/capacitor.js` 在 pnpm 布局下不存在——真实入口 `node_modules/.pnpm/@capacitor+cli@9.0.0/.../bin/capacitor`；
+  ② `gradlew assembleDebug` 必须在 **`android/` 目录**下跑（gradle 以 cwd 为工程根）；
+  ③ ANDROID_HOME 环境变量未被 gradle 采纳 → 按报错建议写 `android/local.properties` 钉死 `sdk.dir`（机器本地文件，**已加入 .gitignore**）。
+- 构建产物仅 debug 签名；未动 versionCode/versionName（历史惯例 1/1.0，版本递增在 dist 文件名）。未做正式发布检查单（本轮非正式发布）。
+
 ### 第 66 轮（2026-12-05）——果间假间隙修复（真机反馈 #7）
 
 - **用户反馈**：水果之间还有间隙，并没有发生碰撞。
