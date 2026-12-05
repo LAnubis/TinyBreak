@@ -307,8 +307,24 @@
       <div class="coin-pill"><span class="coin-dot"></span><span id="gm-menu-coin">0</span></div>
     </header>
     <div class="panel">
-      <div class="sec-title"><span>选择对局</span><span class="sec-more">15×15 自由规则</span></div>
-      <div class="mode-grid" id="gm-mode-grid">
+      <div class="sec-title"><span id="gm-sub-title">选择玩法</span><span class="sec-more"><button class="chip hidden" id="gm-sub-back">‹ 返回</button>15×15 自由规则</span></div>
+      <div class="mode-grid" id="gm-variant-grid">
+        <button class="mode-card primary wide" data-gv="classic">
+          <div class="mc-ico">🀄</div>
+          <div>
+            <div class="mc-name">经典五子棋</div>
+            <div class="mc-desc">三档 AI · 同机双人 · 纯粹较量</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-gv="skill">
+          <div class="mc-ico">⚡</div>
+          <div>
+            <div class="mc-name">技能五子棋</div>
+            <div class="mc-desc">内力蓄技 · 技能搅局 · 欢乐对战</div>
+          </div>
+        </button>
+      </div>
+      <div class="mode-grid hidden" id="gm-mode-grid">
         <button class="mode-card primary wide" data-gmode="ai-easy">
           <div class="mc-ico">🌱</div>
           <div>
@@ -337,6 +353,8 @@
             <div class="mc-desc">同机轮流落子 · 黑先</div>
           </div>
         </button>
+      </div>
+      <div class="mode-grid hidden" id="gm-skill-grid">
         <button class="mode-card primary wide" data-gmode="skill-ai">
           <div class="mc-ico">⚡</div>
           <div>
@@ -372,6 +390,7 @@
       <div id="gm-board">
         <div id="gm-stones"></div>
         <div id="gm-ghost" class="gm-ghost hidden"></div>
+        <div id="gm-fx"></div>
       </div>
       <div id="gm-overlay" class="hidden">
         <div class="big" id="gm-overlay-big"></div>

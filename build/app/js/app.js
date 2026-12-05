@@ -215,7 +215,10 @@
     if (!card) return;
     const go = card.dataset.go;
     if (go.startsWith('tab:')) switchTab(go.slice(4));
-    else showView(go);
+    else {
+      showView(go);
+      if (go === 'gomoku' && window.__gmResetMenu) window.__gmResetMenu();   // 进五子棋菜单回到"选择玩法"层
+    }
   });
 
   /* ── 大厅渲染 ── */
@@ -379,7 +382,27 @@
   });
   $('#gm-menu-back').addEventListener('click', () => showView('hub'));
   $('#gm-back').addEventListener('click', () => showView('gomoku'));
-  $('#gm-mode-grid').addEventListener('click', (e) => {
+  $('#gm-variant-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.mode-card');
+    if (!card) return;
+    const gv = card.dataset.gv;
+    $('#gm-variant-grid').classList.add('hidden');
+    $('#gm-sub-back').classList.remove('hidden');
+    const classic = gv === 'classic';
+    $('#gm-mode-grid').classList.toggle('hidden', !classic);
+    $('#gm-skill-grid').classList.toggle('hidden', classic);
+    $('#gm-sub-title').textContent = classic ? '经典五子棋' : '技能五子棋';
+  });
+  $('#gm-sub-back').addEventListener('click', () => resetGomokuMenu());
+  function resetGomokuMenu() {
+    $('#gm-variant-grid').classList.remove('hidden');
+    $('#gm-mode-grid').classList.add('hidden');
+    $('#gm-skill-grid').classList.add('hidden');
+    $('#gm-sub-back').classList.add('hidden');
+    $('#gm-sub-title').textContent = '选择玩法';
+  }
+  window.__gmResetMenu = resetGomokuMenu;
+  const gmStartHandler = (e) => {
     const card = e.target.closest('.mode-card');
     if (!card) return;
     const g = card.dataset.gmode || 'ai-easy';
@@ -392,7 +415,9 @@
     showView('gomokugame');
     window.GameGomoku.persist();
     renderHub();
-  });
+  };
+  $('#gm-mode-grid').addEventListener('click', gmStartHandler);
+  $('#gm-skill-grid').addEventListener('click', gmStartHandler);
   $('#llk-menu-back').addEventListener('click', () => showView('hub'));
   $('#llk-back').addEventListener('click', () => showView('llk'));
   $('#llk-start').addEventListener('click', async () => {

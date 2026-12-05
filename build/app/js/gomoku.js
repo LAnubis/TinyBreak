@@ -352,10 +352,12 @@
         }
         this.turn = this.moves.length ? (3 - this.moves[this.moves.length - 1].player) : 1;
         this.mana[p] -= s.cost;
+        this.playSkillFx('rewind', null);
         this.hooks.onToast?.('⏪ 时光倒流：双方各退一手');
       } else if (id === 'freeze') {
         this.skipNext = true;
         this.mana[p] -= s.cost;
+        this.playSkillFx('freeze', null);
         this.hooks.onToast?.('🧊 静如止水：对手下一手将被跳过');
       } else if (id === 'blast') {
         if (!target || !inB(target.r, target.c)) return false;
@@ -365,6 +367,11 @@
         }
         this.mana[p] -= s.cost;
         this.blastUses += 1;
+        this.playSkillFx('blast', target);
+        boardEl.classList.remove('fx-shake');
+        void boardEl.offsetWidth;
+        boardEl.classList.add('fx-shake');
+        setTimeout(() => boardEl.classList.remove('fx-shake'), 260);
         this.hooks.onToast?.('💥 力拔山兮：十字五格已炸毁');
       } else if (id === 'move') {
         const from = target && target.from, to = target && target.to;
@@ -375,6 +382,8 @@
         this.board[to.r][to.c] = v;
         this.renderStone(to.r, to.c, v);
         this.mana[p] -= s.cost;
+        this.playSkillFx('move', from);
+        this.playSkillFx('move', to);
         this.hooks.onToast?.('🌪 飞沙走石：对手一子已被搬走');
         if (makesFive(this.board, to.r, to.c, v)) return this.settleWin(v);   // 搬出五连也算（罕见彩蛋）
       } else return false;
@@ -384,6 +393,28 @@
       this.persist();
       this.updateHud();
       return true;
+    },
+
+    /** 技能发动动画：pos=目标点扩散环；无 pos=整盘闪光 */
+    playSkillFx(kind, pos) {
+      const fx = document.getElementById('gm-fx');
+      if (!fx) return;
+      if (pos) {
+        const el = document.createElement('div');
+        el.className = 'gm-fx-ring ' + kind;
+        el.style.left = (((pos.c + 1) / (N + 1)) * 100) + '%';
+        el.style.top = (((pos.r + 1) / (N + 1)) * 100) + '%';
+        fx.appendChild(el);
+        setTimeout(() => el.remove(), 650);
+      } else {
+        fx.style.background = kind === 'freeze'
+          ? 'radial-gradient(circle at 50% 40%, rgba(147, 197, 253, .85), rgba(59, 130, 246, 0) 70%)'
+          : 'radial-gradient(circle at 50% 40%, rgba(192, 132, 252, .75), rgba(109, 40, 217, 0) 70%)';
+        fx.classList.remove('flash');
+        void fx.offsetWidth;
+        fx.classList.add('flash');
+        setTimeout(() => fx.classList.remove('flash'), 650);
+      }
     },
 
     /** AI 技能策略（回合内、落子前）：威胁驱动 + 概率触发 */

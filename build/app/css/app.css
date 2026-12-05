@@ -334,7 +334,7 @@ html, body {
 /* ⚡ 五子棋·技能对战 */
 .gm-skillbar { margin: 10px 12px 2px; }
 .gm-mana {
-  position: relative; height: 18px; border-radius: 999px; overflow: hidden;
+  position: relative; height: 24px; border-radius: 999px; overflow: hidden;
   background: var(--cell-bg); border: 1px solid var(--panel-border); margin-bottom: 8px;
 }
 .gm-mana-fill {
@@ -344,8 +344,34 @@ html, body {
 }
 .gm-mana-text {
   position: relative; z-index: 1; display: block; text-align: center;
-  font-size: 10.5px; line-height: 18px; font-weight: 700; color: var(--text);
+  font-size: 11px; line-height: 24px; font-weight: 700; color: var(--text);
 }
+#gm-sub-back {
+  font: inherit; font-size: 11px; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); border: 1px solid var(--btn-ghost-border);
+}
+.sec-more { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ⚡ 技能发动动画 */
+#gm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; border-radius: 14px; }
+.gm-fx-ring {
+  position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.3); border: 3px solid var(--accent-solid);
+  animation: gmRing .55s ease-out forwards;
+}
+.gm-fx-ring.move { border-color: #7dd3fc; }
+.gm-fx-ring.freeze { border-color: #93c5fd; }
+@keyframes gmRing {
+  0% { transform: translate(-50%, -50%) scale(.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+#gm-fx.flash { animation: gmFlash .55s ease forwards; }
+@keyframes gmFlash {
+  0% { opacity: 0; }
+  25% { opacity: .6; }
+  100% { opacity: 0; }
+}
+#gm-board.fx-shake { animation: boardShake .18s ease; }
 .gm-skill-row { display: flex; gap: 8px; }
 .gm-skill {
   flex: 1 1 0; min-width: 0; cursor: pointer; font: inherit;

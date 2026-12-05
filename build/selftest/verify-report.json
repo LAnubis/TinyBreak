@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T06:56:45.396Z",
+  "generatedAt": "2026-12-05T07:08:14.129Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -241,7 +241,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.006399999976158142,
+          "avgMsPerMove": 0.003600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,8 @@
       "details": {
         "menu": {
           "visible": true,
-          "cards": 6
+          "variantVisible": true,
+          "cards": 8
         },
         "turnAlternation": {
           "ok": true,
@@ -717,7 +718,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -819,13 +820,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "T",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "T",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -902,7 +903,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -952,7 +953,7 @@
             "ok": true
           },
           {
-            "nav": "五子棋游戏 → 菜单",
+            "nav": "五子棋流程（玩法选择→技能→游戏→菜单→主页）",
             "ok": true
           },
           {

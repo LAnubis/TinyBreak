@@ -962,8 +962,14 @@ try {
     await sleep(150);
     await click(cdp, '#row-gomoku');
     await sleep(200);
-    const gmMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-gomoku').classList.contains('hidden'), cards: document.querySelectorAll('#gm-mode-grid .mode-card').length })`);
+    const gmMenu = await evalExpr(cdp, `({
+      visible: !document.getElementById('view-gomoku').classList.contains('hidden'),
+      variantVisible: !document.getElementById('gm-variant-grid').classList.contains('hidden'),
+      cards: document.querySelectorAll('#gm-variant-grid .mode-card').length + document.querySelectorAll('#gm-mode-grid .mode-card').length + document.querySelectorAll('#gm-skill-grid .mode-card').length,
+    })`);
     gmShots.push(await shot(cdp, '18-gomoku-menu.png'));
+    await click(cdp, '#gm-variant-grid [data-gv="classic"]');
+    await sleep(150);
 
     // 双人：真实坐标轮流落子
     await click(cdp, '#gm-mode-grid [data-gmode="pvp"]');
@@ -1049,7 +1055,7 @@ try {
     const gmRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const gmPersistOk = gmRestored.moves === gmAiReal.moves && gmRestored.mode === 'ai';
 
-    const ok = gmMenu.visible && gmMenu.cards === 6 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
+    const ok = gmMenu.visible && gmMenu.variantVisible && gmMenu.cards === 8 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
     record('gomoku', 'gomoku', '五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: gmMenu,
@@ -1287,7 +1293,9 @@ try {
     await sleep(150);
     await click(cdp, '#row-gomoku');
     await sleep(200);
-    await click(cdp, '#gm-mode-grid [data-gmode="skill-ai"]');
+    await click(cdp, '#gm-variant-grid [data-gv="skill"]');
+    await sleep(150);
+    await click(cdp, '#gm-skill-grid [data-gmode="skill-ai"]');
     await sleep(250);
     const sk0 = await evalExpr(cdp, `(() => {
       const s = window.__gomoku.snapshot();
@@ -1432,8 +1440,14 @@ try {
     steps.push({ nav: '数独游戏 → 菜单', ok: await enterAndBack('#row-sudoku', '#sd-back', 'view-sudoku', '#sd-diff-grid [data-diff="easy"]') });
     await click(cdp, '#sd-menu-back'); await sleep(150);
     steps.push({ nav: '五子棋菜单 → 主页', ok: await enterAndBack('#row-gomoku', '#gm-menu-back', 'view-hub') });
-    steps.push({ nav: '五子棋游戏 → 菜单', ok: await enterAndBack('#row-gomoku', '#gm-back', 'view-gomoku', '#gm-mode-grid [data-gmode="ai-easy"]') });
+    await click(cdp, '#row-gomoku'); await sleep(200);
+    await click(cdp, '#gm-variant-grid [data-gv="skill"]'); await sleep(150);
+    await click(cdp, '#gm-skill-grid [data-gmode="skill-ai"]'); await sleep(250);
+    const gmInGame2 = await evalExpr(cdp, "!document.getElementById('view-gomokugame').classList.contains('hidden')");
+    await click(cdp, '#gm-back'); await sleep(150);
+    const gmBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-gomoku').classList.contains('hidden')");
     await click(cdp, '#gm-menu-back'); await sleep(150);
+    steps.push({ nav: '五子棋流程（玩法选择→技能→游戏→菜单→主页）', ok: gmInGame2 && gmBackMenu2 });
     // 连连看/方块闯关流程：菜单 → 提示框 → 继续 → 游戏 → 返回
     await click(cdp, '#row-llk'); await sleep(200);
     await click(cdp, '#llk-start'); await sleep(150);
