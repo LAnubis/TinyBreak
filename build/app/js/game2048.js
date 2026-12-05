@@ -30,18 +30,21 @@
 
   /* ═══════ 关卡表（目标方块 + 限步 + 首通金币；越难金币越多；改难度只改这里） ═══════ */
   const LEVELS = [
-    { size: 4, target: 128, moves: 35, coins: 2 },
-    { size: 4, target: 256, moves: 50, coins: 3 },
-    { size: 4, target: 512, moves: 70, coins: 4 },
-    { size: 4, target: 512, moves: 55, coins: 5 },
-    { size: 5, target: 512, moves: 65, coins: 6 },
-    { size: 4, target: 1024, moves: 110, coins: 7 },
-    { size: 5, target: 1024, moves: 90, coins: 8 },
-    { size: 5, target: 1024, moves: 70, coins: 9 },
-    { size: 4, target: 1024, moves: 90, coins: 10 },
-    { size: 5, target: 2048, moves: 130, coins: 12 },
-    { size: 4, target: 2048, moves: 150, coins: 15 },
-    { size: 6, target: 2048, moves: 120, coins: 20 },
+    /* 第 58 轮难度重定标：300 局/组合模拟校准（scripts/probe-2048-difficulty.mjs）。
+       规律：4×4 盘对休闲玩家极苛刻（256 达成率仅 15%），大盘宽容——
+       低目标配小盘、高目标配大盘；限步 ≈ 休闲玩家 P90，认真玩家 P50~P75。 */
+    { size: 4, target: 32, moves: 40, coins: 2 },
+    { size: 4, target: 64, moves: 72, coins: 3 },
+    { size: 5, target: 64, moves: 88, coins: 4 },
+    { size: 4, target: 128, moves: 118, coins: 5 },
+    { size: 5, target: 128, moves: 152, coins: 6 },
+    { size: 5, target: 256, moves: 270, coins: 7 },
+    { size: 6, target: 256, moves: 282, coins: 8 },
+    { size: 5, target: 512, moves: 440, coins: 9 },
+    { size: 6, target: 512, moves: 519, coins: 10 },
+    { size: 6, target: 1024, moves: 960, coins: 12 },   // 试玩 890 步尽 → 放宽至休闲 P95
+    { size: 5, target: 1024, moves: 690, coins: 15 },
+    { size: 6, target: 2048, moves: 1580, coins: 20 },
   ];
 
   function hashString(s) {
@@ -135,6 +138,7 @@
     levelCfg: null,
     dailyDate: '',
     movesExhausted: false,     // 关卡限步用尽
+    levelFails: {},            // 每关连败计数（连败辅助数据源，第 58 轮）
     geom: { cell: 0, gap: 10, pad: 10 },
     queued: null,
 
@@ -213,6 +217,15 @@
       this.mode = options.mode ?? this.mode;
       this.levelIndex = options.levelIndex ?? this.levelIndex;
       this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
+      // 连败辅助（第 58 轮）：同一关连败 ≥2 次起限步 +10%/次，封顶 +30%（动态降难）
+      if (this.levelCfg) {
+        const fails = this.levelFails[this.levelIndex] | 0;
+        const bonus = fails >= 2 ? Math.min(0.3, (fails - 1) * 0.1) : 0;
+        this.levelBonusMoves = Math.round(this.levelCfg.moves * bonus);
+        this.levelCfg = { ...this.levelCfg, moves: this.levelCfg.moves + this.levelBonusMoves };
+      } else {
+        this.levelBonusMoves = 0;
+      }
       this.dailyDate = options.dailyDate ?? this.dailyDate;
       // 尺寸规则（第 11 轮定稿）：经典/每日固定 4×4；关卡用关卡表尺寸；无 3×3
       const size = this.levelCfg ? this.levelCfg.size : 4;
@@ -445,6 +458,7 @@
         size: this.size,
         mode: this.mode,
         levelIndex: this.levelIndex,
+        levelFails: this.levelFails,
         dailyDate: this.dailyDate,
       };
     },
@@ -496,7 +510,7 @@
     /** 关卡星数：剩余步数越多星越高 */
     levelStars() {
       const used = this.moveCount / this.levelCfg.moves;
-      return used <= 0.5 ? 3 : used <= 0.75 ? 2 : 1;
+      return used <= 0.6 ? 3 : used <= 0.85 ? 2 : 1;   // 第 58 轮：3★≈认真玩家水平
     },
 
     /** 对局结算：保底 + 纪录 + 模式奖励 + 统计/成就（只发一次） */
@@ -533,6 +547,7 @@
     },
 
     showWin() {
+      if (this.mode === 'level') this.levelFails[this.levelIndex] = 0;   // 连败辅助清零（第 58 轮）
       this.settleGameReward();
       overlayEl.className = 'win';
       overlayActionsEl.innerHTML = '';
@@ -579,6 +594,9 @@
 
     gameOver() {
       this.over = true;
+      if (this.mode === 'level' && !this.won) {
+        this.levelFails[this.levelIndex] = (this.levelFails[this.levelIndex] | 0) + 1;   // 连败辅助计数
+      }
       this.settleGameReward();
       overlayEl.className = 'over';
       overlayTitleEl.textContent = this.movesExhausted ? '步数用尽' : '游戏结束';
@@ -635,7 +653,17 @@
         if (!s || !Array.isArray(s.tiles) || s.tiles.length < 2) return false;
         if (s.mode) this.mode = s.mode;
         this.levelIndex = s.levelIndex | 0;
+        this.levelFails = (s.levelFails && typeof s.levelFails === 'object') ? s.levelFails : {};
         this.levelCfg = this.mode === 'level' ? (LEVELS[this.levelIndex] ?? LEVELS[0]) : null;
+      // 连败辅助（第 58 轮）：同一关连败 ≥2 次起限步 +10%/次，封顶 +30%（动态降难）
+      if (this.levelCfg) {
+        const fails = this.levelFails[this.levelIndex] | 0;
+        const bonus = fails >= 2 ? Math.min(0.3, (fails - 1) * 0.1) : 0;
+        this.levelBonusMoves = Math.round(this.levelCfg.moves * bonus);
+        this.levelCfg = { ...this.levelCfg, moves: this.levelCfg.moves + this.levelBonusMoves };
+      } else {
+        this.levelBonusMoves = 0;
+      }
         if (s.dailyDate) this.dailyDate = s.dailyDate;
         if (s.size && s.size !== this.size) { this.size = s.size; this.buildGrid(); }
         this.restoreState(s);

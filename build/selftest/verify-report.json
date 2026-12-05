@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T08:41:27.273Z",
+  "generatedAt": "2026-12-05T11:23:32.159Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004799999952316284,
+          "avgMsPerMove": 0.004800000011920929,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -555,7 +555,7 @@
         },
         "levelCoins": {
           "monotonic": true,
-          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 128 · 限 35 步（已用 0）· 首通 +2 金币",
+          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 32 · 限 40 步（已用 0）· 首通 +2 金币",
           "scoreBoxHidden": true
         },
         "levelFail": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.6666666666666666,
           "realMoves": 2
         },
         "persist": {
@@ -854,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -946,7 +946,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1029,7 +1029,7 @@
         },
         "gameOver": {
           "ok": true,
-          "overlay": "\n        游戏结束\n        第 4 关 · 目标 512 · 本局金币 +0\n        再来一局回",
+          "overlay": "\n        游戏结束\n        第 4 关 · 目标 128 · 本局金币 +0\n        再来一局回",
           "scenario": "setupBoard(满盘死局) + 真实 ArrowLeft"
         }
       },

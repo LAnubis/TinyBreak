@@ -798,7 +798,7 @@ try {
     // 限步失败：L4（目标 512 限 55 步）走到第 55 步未达标 → 步数用尽
     await evalExpr(cdp, `window.__game2048.newGame({ mode: 'level', levelIndex: 3 })`);
     await sleep(150);
-    await evalExpr(cdp, `window.__game2048.setupBoard([[2,2,4,2],[4,2,4,2],[2,4,2,4],[4,2,4,2]], { moveCount: 54 })`);
+    await evalExpr(cdp, `(() => { const L = window.__game2048.LEVELS[3]; window.__game2048.setupBoard([[2,2,4,2],[4,2,4,2],[2,4,2,4],[4,2,4,2]], { moveCount: L.moves - 1 }); return true; })()`);
     await pressKey(cdp, 'left');
     await settle(cdp);
     const failOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
