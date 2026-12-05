@@ -1,17 +1,4 @@
-# 运行期产物（不入库）
-build/selftest/chrome-profile/
-*.log
-
-# 依赖
+# 测试产物：浏览器缓存不入库（shots/verify-report 保留作记录）
+build/selftest/chrome-profile*/
+build/selftest/*.log
 node_modules/
-
-# Gradle / Android 构建产物（android/ 工程本身入库）
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-*.apk.unaligned
-
-# 系统杂物
-Thumbs.db
-.DS_Store
