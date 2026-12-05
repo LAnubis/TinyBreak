@@ -82,10 +82,18 @@ const b = await scenario('B 低位合成对照（远离危险线）', [
   { level: 11, x: 180, y: 477 }, { level: 9, x: 145, y: 296 }, { level: 9, x: 215, y: 296 },
 ]);
 
+// C：慢速贴边必须合成（第 65 轮回归：overlap 0.4px 曾被旧阈值 >0.5 弹开，"碰不到"）
+await ev(`window.__suika.setupState({ fruits: [{ level: 3, x: 150, y: 500 }, { level: 3, x: 209.6, y: 500 }], queue: [1, 2], drops: 5 })`);
+await ev('window.__suika.step(1000)');
+const c = await ev('window.__suika.snapshot()');
+const cOk = c.fruits.some((f) => f.level === 4) && !c.fruits.some((f) => f.level === 3);
+console.log(`C 慢速贴边（重叠仅 0.4px）：${cOk ? '已合成 ✓（一触即合）' : '未合成 ✗（仍被弹开）'} · 果数=${c.fruits.length} · 合成次数=${c.totalMerges}`);
+
 console.log('结论：');
 console.log(`  A（堆顶合成）: ${a != null ? `判负 ✓（符合规则，t≈${a}ms = 1s 新果宽限 + 1.5s 缓冲，非合成瞬间死）` : '未判负（压线未触发，需查）'}`);
 console.log(`  B（低位合成）: ${b == null ? '未判负 ✓ 正常' : `判负 ✗ 疑似误判 t≈${b}ms`}`);
+console.log(`  C（慢速贴边）: ${cOk ? '一触即合 ✓' : '被弹开 ✗ 需修'}`);
 
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null ? 0 : 1);
+process.exit(a != null && b == null && cOk ? 0 : 1);

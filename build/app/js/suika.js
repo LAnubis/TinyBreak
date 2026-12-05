@@ -150,8 +150,10 @@
         const dist = Math.hypot(dx, dy) || 0.001;
         const overlap = a.r + b.r - dist;
         if (overlap <= 0) continue;
-        // 合成：同级且轻微以上重叠（贴边静置不算）
-        if (a.level === b.level && !a.noMerge && !b.noMerge && overlap > 0.5) {
+        // 合成：同级相触即合成（一触即合，Suika 口径）。第 65 轮修复：
+        // 原 overlap>0.5 阈值会把慢速贴近的同级果反复弹开（每步位移 <0.5px 永远够不到阈值），
+        // 表现为"两个水果碰不到就被挤开"。
+        if (a.level === b.level && !a.noMerge && !b.noMerge && overlap > 0) {
           merges.push([a, b]);
           continue;
         }
@@ -379,8 +381,8 @@
     const r = fr.r * scale;
     const img = FRUIT_IMGS[idx];
     if (img && img.complete && img.naturalWidth > 0) {
-      // 精灵图（RGBA）；0.85 倍绘制留出果间气口（第 63 轮用户反馈"图片稍微小一些"）
-      const dr = r * 0.85;
+      // 精灵图（RGBA）；0.9 倍绘制留气口且贴近碰撞圈（第 65 轮：0.85 视觉差偏大）
+      const dr = r * 0.9;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.30)';
       ctx.shadowBlur = r * 0.30;
