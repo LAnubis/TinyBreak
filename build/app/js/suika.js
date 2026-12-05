@@ -34,7 +34,7 @@
   const CONFIG = {
     storageKey: 'suika.state.v1',
     W: 360, H: 600,               // 逻辑画布（第 60 轮调参 360×430→360×600：框子放大到按钮上沿）
-    dangerY: 270,                 // 危险线（距顶部 px；随箱体同步下调保堆叠空间≈330px，见设计文档）
+    dangerY: 225,                 // 危险线（距顶部 px≈箱高 37.5%；第 61 轮用户反馈"线太靠中间"上调 270→225）
     dangerMs: 1500,               // 越线持续判负
     dangerFlashMs: 500,           // 判负前闪烁警告
     dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
@@ -47,7 +47,7 @@
     maxSpeed: 2500,
     dropCooldownMs: 420,
     spawnMaxLevel: 5,             // 可投放的最低 5 级
-    spawnWeights: [18, 22, 24, 20, 16], // 第 59 轮调参：向大果倾斜（原 [28,25,20,15,12]）
+    spawnWeights: [12, 20, 26, 24, 18], // 第 61 轮调参：线位上调后向大果再压一档（历史 [28,25,20,15,12]→[18,22,24,20,16]）
     milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
     maxLevel: 11,
     watermelonScore: 2048,        // 两西瓜相触同消的奖励分
@@ -68,6 +68,13 @@
     { name: '西瓜', value: 2048, r: 95, color: '#4faf52', emoji: '🍉' },
   ];
   const W = CONFIG.W, H = CONFIG.H;
+
+  /* ── 水果精灵图（第 61 轮：生图 API 立绘替换 emoji 位图；未就绪时回落色盘+emoji） ── */
+  const FRUIT_IMGS = FRUITS.map((_, i) => {
+    const img = new Image();
+    img.src = 'img/fruit-' + (i + 1) + '.png?v=1.9';
+    return img;
+  });
 
   /* ── DOM ── */
   const canvas = document.getElementById('suika-canvas');
@@ -362,9 +369,22 @@
   }
 
   function drawFruit(x, y, level, anim, mul = 1) {
-    const fr = FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1];
+    const idx = Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1;
+    const fr = FRUITS[idx];
     const scale = (1 + (anim > 0 ? anim * 0.18 : 0)) * mul;
     const r = fr.r * scale;
+    const img = FRUIT_IMGS[idx];
+    if (img && img.complete && img.naturalWidth > 0) {
+      // 精灵图（RGBA，内容已充满方形画框，边长=直径）
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.30)';
+      ctx.shadowBlur = r * 0.30;
+      ctx.shadowOffsetY = r * 0.10;
+      ctx.drawImage(img, x - r, y - r, r * 2, r * 2);
+      ctx.restore();
+      return;
+    }
+    // 兜底：色盘 + emoji
     ctx.save();
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);

@@ -2,3 +2,4 @@
 build/selftest/chrome-profile*/
 build/selftest/*.log
 node_modules/
+build/fruit-raw/
