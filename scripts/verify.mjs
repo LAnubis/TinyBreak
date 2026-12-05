@@ -304,15 +304,23 @@ try {
     const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
     const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
     const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 9 && skinsPanelVisible;
+    // 安全区回归：所有视图顶距 ≥30px（真机返回键曾因漏配不可点）
+    const viewsPadOk = await evalExpr(cdp, `(() => {
+      for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
+        const pt = parseFloat(getComputedStyle(v).paddingTop);
+        if (!(pt >= 30)) return { ok: false, view: v.id, pt };
+      }
+      return { ok: true };
+    })()`);
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
-      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk
+      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }

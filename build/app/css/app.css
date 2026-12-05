@@ -321,7 +321,7 @@ html, body {
 }
 .gm-stone.p1, .gm-ghost.p1 {
   background: radial-gradient(circle at 32% 28%, #9ca3af, #111827 32%, #030712 75%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, .45);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .45), 0 0 0 1.5px rgba(255, 255, 255, .32);   /* 亮边：深底主题下黑子可辨 */
 }
 .gm-stone.p2, .gm-ghost.p2 {
   background: radial-gradient(circle at 32% 28%, #ffffff, #e5e7eb 55%, #9ca3af);
@@ -471,8 +471,9 @@ html, body {
 .hr-tile:active .hr-face { filter: brightness(1.1); }
 
 /* ── 安全区（Android WebView 的 env(safe-area) 常为 0，必须给足最小顶距
-      防摄像头/状态栏遮挡；iOS 刘海机由 env() 自适应加大） ── */
-#view-hub, #view-modes, #view-game, #view-huarong, #view-huaronggame, #view-sudoku, #view-sudokugame {
+      防摄像头/状态栏遮挡；iOS 刘海机由 env() 自适应加大）
+      通配所有视图（含未来新增游戏）——此前逐个列举漏掉后建视图致返回键不可点 ── */
+#app > div[id^="view-"] {
   padding-top: max(36px, env(safe-area-inset-top));
   padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
