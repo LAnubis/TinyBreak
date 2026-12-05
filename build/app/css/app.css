@@ -790,6 +790,12 @@ html, body {
 }
 .skin-btn:disabled { opacity: .45; cursor: default; }
 .skin-btn.danger { background: var(--t512); color: var(--tile-ink-c); }
+.skin-actions { display: flex; gap: 8px; margin-top: 10px; }
+.skin-actions .skin-btn { flex: 1 1 0; padding: 10px 8px; font-size: 13px; }
+.skin-btn.ghost {
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+  border: 1px solid var(--btn-ghost-border);
+}
 
 /* ── 底部导航 ─────────────────────────────── */
 .tabbar {

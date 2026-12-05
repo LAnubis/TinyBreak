@@ -616,7 +616,22 @@ try {
     const reviveBtn2 = await evalExpr(cdp, "document.getElementById('btn-revive')?.textContent ?? null");
     const reviveLimitOk = reviveBtn2 === null;
 
-    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && guardOk && reviveOk && reviveLimitOk;
+    // 皮肤试用（第 53 轮）：兑换区测试期也展示；试用即整肤、焦点离开恢复
+    const trialCheck = await evalExpr(cdp, `(() => {
+      try {
+        window.Coins.setTestUnlock(false);
+        window.__gamebox.renderHub();
+        window.__gamebox.switchTab('skins');
+        const buyBtns = document.querySelectorAll('#skin-list [data-act="buy"]').length;
+        const before = document.documentElement.dataset.skin;
+        document.querySelector('#skin-list [data-act="trial"]').click();
+        const during = document.documentElement.dataset.skin;
+        window.__gamebox.switchTab('hub');                 // 焦点离开 → 恢复
+        const after = document.documentElement.dataset.skin;
+        return { ok: buyBtns >= 6 && during !== before && after === before, buyBtns, before, during, after };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
+    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
@@ -629,6 +644,7 @@ try {
         skinShop: { ok: buyOk, walletAfterBuy: afterBuy.wallet, themeApplied: themeB, duplicateBuyRejected: buyAgain === false },
         skinPersist: { ok: skinPersistOk, afterReload },
         allSkins: { ok: skinsOk, cycle: skinCycle },
+        skinTrial: trialCheck,
         perGameRewardGuard: { ok: guardOk, note: '死盘终局 moveCount=0 <10 步 → 不发保底' },
         revive: { ok: reviveOk, price: wR0 - wR1, buttonText: reviveBtnText, restoredBoard: revivedSnap.board },
         reviveLimit: { ok: reviveLimitOk, secondButton: reviveBtn2 },

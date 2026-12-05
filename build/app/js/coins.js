@@ -110,9 +110,9 @@
     // 后续皮肤在此追加
   ];
 
-  /** ★ 测试期开关：true = 全部皮肤免购买解锁（当前 debug 测试）。
-   *  正式版打包前必须改为 false（金币兑换生效）。 */
-  let testUnlockAllSkins = true;
+  /** ★ 测试期开关：true = 全部皮肤免购买解锁。第 53 轮起默认 false
+   *  （测试期也展示金币兑换区；任意皮肤可用「试用」预览）。 */
+  let testUnlockAllSkins = false;
   function setTestUnlock(v) { testUnlockAllSkins = !!v; }
   function isTestUnlock() { return testUnlockAllSkins; }
 
@@ -180,6 +180,22 @@
     return true;
   }
 
+  /** ★ 皮肤试用（第 53 轮）：试用=整肤预览；不点「使用」则焦点离开即恢复原主题 */
+  let trialSkinId = null;
+  function trialSkin(skinId) {
+    if (!SKINS.some((s) => s.id === skinId)) return false;
+    trialSkinId = skinId;
+    document.documentElement.dataset.skin = skinId;
+    return true;
+  }
+  function endTrial() {
+    if (!trialSkinId) return false;
+    trialSkinId = null;
+    document.documentElement.dataset.skin = state.activeSkin;
+    return true;
+  }
+  function inTrial() { return trialSkinId; }
+
   function owns(skinId) { return testUnlockAllSkins || state.ownedSkins.includes(skinId); }
 
   function buySkin(skinId) {
@@ -194,6 +210,7 @@
   function setSkin(skinId) {
     if (!owns(skinId)) return false;
     state.activeSkin = skinId;
+    trialSkinId = null;
     save();
     document.documentElement.dataset.skin = skinId;
     return true;
@@ -360,6 +377,9 @@
     claimGameFinish,
     setTestUnlock,
     isTestUnlock,
+    trialSkin,
+    endTrial,
+    inTrial,
     recordGameEnd,
     checkAchievements,
     gameStats,

@@ -22,8 +22,12 @@
 
   /* ── 视图切换：view-<name> 通用切换 ── */
   function showView(name) {
-    // 退出任何视图都清干净：技能特效/瞄准态/提示条（第 51 轮）
+    // 退出任何视图都清干净：技能特效/瞄准态/提示条/皮肤试用（第 51/53 轮）
     try {
+      if (window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
+        window.Coins.endTrial();
+        renderSkins();
+      }
       $('#toast')?.classList.add('hidden');
       window.GameGomoku && window.GameGomoku.clearFx && window.GameGomoku.clearFx();
       const ll = document.getElementById('llk-lines');
@@ -294,9 +298,7 @@
   }
 
   function renderSkins() {
-    $('#skin-hint').textContent = window.Coins.isTestUnlock()
-      ? '测试期：全部皮肤已解锁、免费切换（正式版需金币兑换）。皮肤只改变视觉，不影响玩法数值。'
-      : '皮肤只改变视觉，不影响玩法与数值；后续将持续加入新皮肤。';
+    $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';
     for (const skin of window.Coins.SKINS) {
@@ -310,23 +312,47 @@
           <div class="game-name">${skin.name}</div>
           <div class="game-desc">${skin.desc}</div>
         </div>`;
-      const btn = document.createElement('button');
-      btn.className = 'skin-btn';
+      const row = document.createElement('div');
+      row.className = 'skin-actions';
       if (active) {
-        btn.textContent = '使用中';
-        btn.disabled = true;
-      } else if (owned) {
-        btn.textContent = '使用';
-        btn.addEventListener('click', () => {
-          window.Coins.setSkin(skin.id);
-          renderHub();
-          showToast(`已切换主题：${skin.name}`);
-        });
+        const b = document.createElement('button');
+        b.className = 'skin-btn';
+        b.textContent = '使用中';
+        b.disabled = true;
+        row.appendChild(b);
       } else {
-        btn.textContent = `兑换 ${skin.price.toLocaleString('en-US')}`;
-        btn.addEventListener('click', () => buyFlow(btn, skin));
+        // 试用：整肤预览，焦点离开恢复
+        const trial = document.createElement('button');
+        trial.className = 'skin-btn ghost';
+        trial.dataset.act = 'trial';
+        trial.textContent = '试用';
+        trial.addEventListener('click', () => {
+          window.Coins.trialSkin(skin.id);
+          renderSkins();
+          showToast(`👀 试用中：${skin.name}（不点「使用」离开即恢复）`);
+        });
+        row.appendChild(trial);
+        if (owned) {
+          const use = document.createElement('button');
+          use.className = 'skin-btn';
+          use.dataset.act = 'use';
+          use.textContent = '使用';
+          use.addEventListener('click', () => {
+            window.Coins.setSkin(skin.id);
+            renderHub();
+            showToast(`已切换主题：${skin.name}`);
+          });
+          row.appendChild(use);
+        } else {
+          const buy = document.createElement('button');
+          buy.className = 'skin-btn';
+          buy.dataset.act = 'buy';
+          buy.textContent = `兑换 ${skin.price.toLocaleString('en-US')}`;
+          buy.addEventListener('click', () => buyFlow(buy, skin));
+          row.appendChild(buy);
+        }
       }
-      card.appendChild(btn);
+      card.appendChild(row);
       list.appendChild(card);
     }
   }
@@ -359,6 +385,11 @@
 
   /* ── 标签页 ── */
   function switchTab(name) {
+    // 焦点离开皮肤店 → 结束试用、恢复原主题（第 53 轮）
+    if (name !== 'skins' && window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
+      window.Coins.endTrial();
+      renderSkins();
+    }
     for (const id of ['hub', 'achievements', 'skins', 'settings']) {
       $('#panel-' + id).classList.toggle('hidden', id !== name);
     }
