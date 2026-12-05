@@ -22,6 +22,13 @@
 
   /* ── 视图切换：view-<name> 通用切换 ── */
   function showView(name) {
+    // 退出任何视图都清干净：技能特效/瞄准态/提示条（第 51 轮）
+    try {
+      $('#toast')?.classList.add('hidden');
+      window.GameGomoku && window.GameGomoku.clearFx && window.GameGomoku.clearFx();
+      const ll = document.getElementById('llk-lines');
+      if (ll) ll.innerHTML = '';
+    } catch (e) { /* 忽略 */ }
     for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
       v.classList.toggle('hidden', v.id !== 'view-' + name);
     }

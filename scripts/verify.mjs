@@ -324,6 +324,25 @@ try {
         return { ok: has && off && on };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
+    // 退出清场（第 51 轮）：技能特效/横幅/瞄准态随视图切换清除
+    const cleanCheck = await evalExpr(cdp, `(() => {
+      try {
+        const board = Array.from({ length: 15 }, () => new Array(15).fill(0));
+        board[7][7] = 1; board[6][6] = 2;
+        window.__gomoku.setupBoard(board, 1, { mode: 'ai', aiLevel: 'easy', skills: true });
+        window.__gomoku.setMana(1, 200);
+        window.__gomoku.useSkill('freeze');                    // 触发横幅/闪光
+        document.getElementById('gm-sk-blast').click();        // 进入瞄准
+        window.__gamebox.showView('hub');                      // 退出游戏
+        const banner = document.getElementById('gm-skill-banner');
+        const fx = document.getElementById('gm-fx');
+        return {
+          ok: banner.textContent === '' && !banner.classList.contains('show')
+            && (fx.style.background === 'none' || fx.style.background === '')
+            && window.__gomoku.snapshot().pendingSkill === null,
+        };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
     // 安全区回归：所有视图顶距 ≥30px（真机返回键曾因漏配不可点）
     const viewsPadOk = await evalExpr(cdp, `(() => {
       for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
@@ -336,11 +355,11 @@ try {
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
-      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok
+      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -1570,6 +1589,23 @@ try {
       { screenshots: shots });
   } catch (e) {
     record('restart', 'restart', '重开', 'FAIL', { error: String(e) });
+  }
+
+  /* ── release-policy（发版清档策略：放最后执行，避免污染其它用例） ── */
+  try {
+    const verCheck = await evalExpr(cdp, `(() => {
+      try {
+        window.TBStorage.set('tinybreak.__probe', 'x');
+        const wiped = window.TBStorage.applyVersionPolicy('9.99').then(() => window.TBStorage.get('tinybreak.__probe') == null);
+        return wiped.then((w) => {
+          window.TBStorage.applyVersionPolicy(window.TBStorage.APP_VERSION);
+          return { ok: w, version: window.TBStorage.APP_VERSION };
+        });
+      } catch (e) { return Promise.resolve({ ok: false, error: String(e) }); }
+    })()`);
+    record('release-policy', 'storage', '发版清档策略（版本变更即清档；同版本保留）', verCheck.ok ? 'PASS' : 'FAIL', verCheck, {});
+  } catch (e) {
+    record('release-policy', 'storage', '发版清档策略', 'FAIL', { error: String(e) });
   }
 } catch (e) {
   report.fatalError = String(e);

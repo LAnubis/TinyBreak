@@ -19,6 +19,15 @@
   const DB_VERSION = 1;
   const FLUSH_DELAY = 150;
 
+  /** ★ 发版策略（第 51 轮）：
+   *  - 每次发布新版本 → 数据清除（新版本=全新体验，测试期默认）
+   *  - 同版本覆盖安装 → 数据保留（不会覆盖/丢失进度）
+   *  - 卸载后重装 → 天然全新
+   *  正式发布前请把 WIPE_ON_VERSION_CHANGE 改为 false（升级保留用户进度），
+   *  并把 APP_VERSION 随每次发版递增。 */
+  const APP_VERSION = '1.19';
+  const WIPE_ON_VERSION_CHANGE = true;
+
   const cache = new Map();        // key -> string（同步读源）
   let db = null;
   let pending = new Map();        // 待落库 key -> string
@@ -57,7 +66,16 @@
     });
   }
 
-  const backend = { open: openIdb, loadAll: idbLoadAll, putAll: idbPutAll };
+  function idbClear() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  const backend = { open: openIdb, loadAll: idbLoadAll, putAll: idbPutAll, clear: idbClear };
 
   /* ── 旧 localStorage 一次性迁移（迁完即清，不再依赖） ── */
   function migrateLegacy() {
@@ -90,12 +108,29 @@
     flushTimer = setTimeout(() => { flushTimer = null; flush(); }, FLUSH_DELAY);
   }
 
+  /** 版本策略：版本变更即清档（见顶部策略注释） */
+  async function applyVersionPolicy(version) {
+    const saved = cache.get('tinybreak.version');
+    if (saved === version) return false;
+    if (WIPE_ON_VERSION_CHANGE && saved != null) {
+      cache.clear();
+      pending = new Map();
+      await backend.clear();
+    }
+    cache.set('tinybreak.version', version);
+    pending.set('tinybreak.version', version);
+    scheduleFlush();
+    return true;
+  }
+
   window.TBStorage = {
+    APP_VERSION,
     /** 打开数据库并全量载入缓存（应用引导必须先 await 它） */
     async init() {
       db = await backend.open();
       for (const row of await backend.loadAll()) cache.set(row.k, row.v);
       migrateLegacy();
+      await applyVersionPolicy(APP_VERSION);
       await flush();
       window.addEventListener('pagehide', () => { flush(); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
@@ -115,5 +150,7 @@
     has(key) { return cache.has(key); },
     /** 强制落库（退出/切后台时自动调用，也可手动） */
     flush,
+    /** 版本策略（verify 用）：版本变更 → 清档 */
+    applyVersionPolicy,
   };
 })();

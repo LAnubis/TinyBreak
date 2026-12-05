@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T07:44:32.411Z",
+  "generatedAt": "2026-12-05T07:51:37.188Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -63,6 +63,9 @@
           "ok": true
         },
         "audio": {
+          "ok": true
+        },
+        "cleanExit": {
           "ok": true
         },
         "achTabs": {
@@ -244,7 +247,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003800000011920929,
+          "avgMsPerMove": 0.004400000035762787,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -721,7 +724,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.6666666666666666,
           "realMoves": 2
         },
         "persist": {
@@ -918,7 +921,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1038,12 +1041,23 @@
           "build/selftest/shots/10-restart.png"
         ]
       }
+    },
+    {
+      "id": "release-policy",
+      "contract": "storage",
+      "name": "发版清档策略（版本变更即清档；同版本保留）",
+      "status": "PASS",
+      "details": {
+        "ok": true,
+        "version": "1.19"
+      },
+      "evidence": {}
     }
   ],
   "summary": {
     "status": "PASS",
-    "passed": 15,
+    "passed": 16,
     "failed": 0,
-    "total": 15
+    "total": 16
   }
 }

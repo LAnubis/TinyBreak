@@ -297,6 +297,7 @@
       this.pendingPick = null;
       this.skillUses = 0;
       this.blastUses = 0;
+      this.clearFx();
       hideOverlay();
       this.rerender();
       this.updateHud();
@@ -398,6 +399,23 @@
       this.persist();
       this.updateHud();
       return true;
+    },
+
+    /** 退出清场：技能特效/横幅/瞄准态/幽灵全部清除（第 51 轮"干干净净"） */
+    clearFx() {
+      this.pendingSkill = null;
+      this.pendingPick = null;
+      const b = document.getElementById('gm-skill-banner');
+      if (b) { b.classList.remove('show'); b.textContent = ''; }
+      const fx = document.getElementById('gm-fx');
+      if (fx) {
+        clearTimeout(this._flashT);
+        fx.classList.remove('flash');
+        fx.style.background = 'none';
+        fx.innerHTML = '';
+      }
+      if (ghostEl) ghostEl.className = 'gm-ghost hidden';
+      if (boardEl) boardEl.classList.remove('fx-shake');
     },
 
     /** 技能发动提示：屏幕中央横幅（AI/玩家均用） */
