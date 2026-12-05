@@ -1391,7 +1391,7 @@ try {
     const skDrop = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { drops: s.drops, fruits: s.fruits.length, level: s.fruits[0] && s.fruits[0].level }; })()`);
     skShots.push(await shot(cdp, '22-suika-game.png'));
     // 合成 + 里程碑：两个葡萄(8 分果)相触 → 柠檬(16 分果) 得 16 分 + 1 金币
-    await evalExpr(cdp, `window.__suika.setupState({ fruits: [{ level: 3, x: 150, y: 395 }, { level: 3, x: 178, y: 395 }], queue: [1, 2], drops: 12 })`);
+    await evalExpr(cdp, `window.__suika.setupState({ fruits: [{ level: 3, x: 150, y: 565 }, { level: 3, x: 178, y: 565 }], queue: [1, 2], drops: 12 })`);
     await sleep(80);
     await evalExpr(cdp, 'window.__suika.step(300)');
     const skMerge = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { score: s.score, coins: s.coinsEarned, merges: s.totalMerges, maxFruit: s.maxFruit, hasL4: s.fruits.some((f) => f.level === 4) }; })()`);
@@ -1411,7 +1411,7 @@ try {
     // 判负：果塔顶果越过危险线静止 → 1.5s 缓冲判负 + 弹层 + 保底 2/纪录 5 入账
     const skWalletBefore = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await evalExpr(cdp, `window.__suika.setupState({ fruits: [
-      { level: 9, x: 180, y: 358 }, { level: 8, x: 180, y: 224 }, { level: 7, x: 180, y: 107 },
+      { level: 10, x: 180, y: 518 }, { level: 9, x: 180, y: 364 }, { level: 8, x: 180, y: 230 },
     ], queue: [1, 2], drops: 12, score: 500 })`);
     await sleep(80);
     await evalExpr(cdp, 'window.__suika.step(3200)');

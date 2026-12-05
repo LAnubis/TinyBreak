@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T11:52:34.239Z",
+  "generatedAt": "2026-12-05T12:00:56.545Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.007,
+          "avgMsPerMove": 0.004599999964237213,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8,
+          "easyBlockRate": 0.6666666666666666,
           "realMoves": 2
         },
         "persist": {
@@ -854,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -913,8 +913,8 @@
           "queue": 2,
           "score": 0,
           "started": true,
-          "canvasW": 366,
-          "canvasH": 437
+          "canvasW": 341,
+          "canvasH": 568
         },
         "realDrop": {
           "ok": true,
@@ -942,7 +942,7 @@
           "records": {
             "bestScore": 500,
             "games": 1,
-            "maxFruit": 512
+            "maxFruit": 1024
           },
           "walletDelta": 7
         },
@@ -1014,7 +1014,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,

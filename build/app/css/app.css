@@ -528,10 +528,10 @@ html, body {
 #view-tetrisgame .actions button { flex: 0 1 auto; padding: 9px 30px; font-size: 14px; }
 
 /* ── 合成大西瓜（suika） ── */
-/* 容器宽度随视口高度收缩（360×430 逻辑画布等比），按钮永不被顶出屏 */
+/* 容器纵向撑到按钮上沿（360×600 逻辑画布等比；275px=顶部工具条+底部按钮区），按钮永不被顶出屏 */
 #view-suikagame .board-wrap {
-  width: min(calc(100% - 24px), calc((100vh - 300px) * 360 / 430), calc((100dvh - 300px) * 360 / 430));
-  max-width: 380px; margin: 0 auto;
+  width: min(calc(100% - 24px), calc((100vh - 275px) * 3 / 5), calc((100dvh - 275px) * 3 / 5));
+  max-width: 400px; margin: 0 auto;
 }
 #suika-canvas {
   display: block; width: 100%; height: auto; border-radius: 16px;
