@@ -279,6 +279,24 @@ html, body {
   transition: transform .12s ease;
 }
 .game-card:active { transform: scale(.97); }
+.game-card { position: relative; }
+/* 待领取红点数字（第 55 轮） */
+.tab { position: relative; }
+.tab-badge {
+  position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px;
+  padding: 0 4px; border-radius: 999px; background: #ef4444; color: #fff;
+  font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;
+}
+.game-card .card-badge {
+  position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 999px; background: #ef4444; color: #fff;
+  font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, .4);
+}
+.card-badge.inline {
+  position: static; display: inline-block; min-width: 15px; height: 15px;
+  font-size: 10px; line-height: 15px; vertical-align: middle; box-shadow: none;
+}
 .game-card .em { font-size: 23px; line-height: 1; }
 .game-card .nm { font-size: 14px; font-weight: 800; margin-top: 8px; }
 .game-card .ds { font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }

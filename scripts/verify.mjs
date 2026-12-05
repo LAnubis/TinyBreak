@@ -283,6 +283,23 @@ try {
         return { ok: after - before === 2 && window.Coins.state.claimed.includes('games-10'), delta: after - before };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
+    // 待领取红点数字（第 55 轮）：菜单总数 + 游戏卡分计数，增量断言
+    const badgeCheck = await evalExpr(cdp, `(() => {
+      try {
+        const read = () => {
+          const tab = document.getElementById('ach-tab-badge');
+          const cards = [...document.querySelectorAll('#ach-list .game-card')];
+          const c = cards.find((x) => x.dataset.game === 'tetris');
+          const b = c ? c.querySelector('.card-badge') : null;
+          return { tab: (tab && !tab.classList.contains('hidden')) ? Number(tab.textContent) : 0, card: b ? Number(b.textContent) : 0 };
+        };
+        const before = read();
+        window.Coins.state.unlocked.push('tm-score', 'tm-level5');
+        window.__gamebox.renderHub();
+        const after = read();
+        return { ok: after.tab - before.tab === 2 && after.card - before.card === 2, before, after };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
     const shots = [await shot(cdp, '01-hub.png')];
@@ -357,10 +374,10 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 5 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && modesVisible && modeCards === 2
+      && achHome.globalRows === 5 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }

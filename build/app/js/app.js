@@ -104,6 +104,17 @@
     const list = $('#ach-list');
     list.innerHTML = '';
 
+    // ★ 待领取红点数字（第 55 轮）：菜单总数 + 各游戏卡分计数
+    const unclaimedByGame = {};
+    for (const a of A) {
+      if (unlocked.has(a.id) && !claimed.has(a.id)) unclaimedByGame[a.game] = (unclaimedByGame[a.game] | 0) + 1;
+    }
+    const tabBadge = $('#ach-tab-badge');
+    if (tabBadge) {
+      tabBadge.textContent = unclaimed;
+      tabBadge.classList.toggle('hidden', !unclaimed);
+    }
+
     const rowOf = (a) => {
       const done = unlocked.has(a.id);
       const got = claimed.has(a.id);
@@ -155,7 +166,8 @@
 
     const t0 = document.createElement('div');
     t0.className = 'sec-title';
-    t0.innerHTML = '<span>全局</span><span class="sec-more">跨游戏 · 置顶</span>';
+    const gUn = unclaimedByGame.global | 0;
+    t0.innerHTML = `<span>全局${gUn ? ` <span class="card-badge inline">${gUn}</span>` : ''}</span><span class="sec-more">跨游戏 · 置顶</span>`;
     list.appendChild(t0);
     for (const a of A.filter((x) => x.game === 'global')) list.appendChild(rowOf(a));
 
@@ -175,7 +187,8 @@
         card.className = 'game-card';
         card.dataset.game = g.id;
         card.setAttribute('role', 'button');
-        card.innerHTML = `<div class="em">${g.em}</div><div class="nm">${g.name}</div><div class="ds">${done} / ${items.length} 枚达成</div><div class="best">点开领取金币</div>`;
+        const un = unclaimedByGame[g.id] | 0;
+        card.innerHTML = `<div class="em">${g.em}</div><div class="nm">${g.name}</div><div class="ds">${done} / ${items.length} 枚达成</div><div class="best">点开领取金币</div>${un ? `<div class="card-badge">${un}</div>` : ''}`;
         card.addEventListener('click', () => { achDetail = g.id; renderAchList(); });
         grid.appendChild(card);
       }
