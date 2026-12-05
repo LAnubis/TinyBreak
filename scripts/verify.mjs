@@ -372,9 +372,9 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
+    const ok = hub.panelVisible && hub.gameCards === 7 && chipCounts.all === 7 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 3
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
+      && achHome.globalRows === 6 && achHome.gameCards === 7 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1374,6 +1374,81 @@ try {
     record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });
   }
 
+  /* ── suika（合成大西瓜：真实点按投放/合成分成/里程碑金币/果塔判负/存档） ── */
+  try {
+    const skShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-suika');
+    await sleep(200);
+    const skMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-suika').classList.contains('hidden'), start: !!document.getElementById('suika-start'), info: (document.getElementById('suika-info') || {}).textContent || '' })`);
+    await click(cdp, '#suika-start');
+    await sleep(250);
+    const skNew = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); const r = document.getElementById('suika-canvas').getBoundingClientRect(); return { fruits: s.fruits.length, queue: s.queue.length, score: s.score, started: s.started, canvasW: Math.round(r.width), canvasH: Math.round(r.height) }; })()`);
+    // 真实点按投放（CDP 鼠标 → pointerup → drop）
+    await click(cdp, '#suika-canvas');
+    await sleep(200);
+    const skDrop = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { drops: s.drops, fruits: s.fruits.length, level: s.fruits[0] && s.fruits[0].level }; })()`);
+    skShots.push(await shot(cdp, '22-suika-game.png'));
+    // 合成 + 里程碑：两个葡萄(8 分果)相触 → 柠檬(16 分果) 得 16 分 + 1 金币
+    await evalExpr(cdp, `window.__suika.setupState({ fruits: [{ level: 3, x: 150, y: 395 }, { level: 3, x: 178, y: 395 }], queue: [1, 2], drops: 12 })`);
+    await sleep(80);
+    await evalExpr(cdp, 'window.__suika.step(300)');
+    const skMerge = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { score: s.score, coins: s.coinsEarned, merges: s.totalMerges, maxFruit: s.maxFruit, hasL4: s.fruits.some((f) => f.level === 4) }; })()`);
+    const skMergeOk = skMerge.score === 16 && skMerge.coins === 1 && skMerge.merges === 1 && skMerge.maxFruit === 16 && skMerge.hasL4;
+    // 存档：flush + reload 保留盘面与分数
+    const skBefore = await evalExpr(cdp, 'window.__suika.snapshot()');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__suika && !!window.__gamebox', 15000);
+    await sleep(300);
+    const skRestored = await evalExpr(cdp, 'window.__suika.snapshot()');
+    const skPersistOk = skRestored.score === skBefore.score && skRestored.fruits.length === skBefore.fruits.length;
+    // reload 回大厅 → 重新进游戏视图再测判负（弹层/按钮都在游戏视图内，视图不可见时点击无效）
+    await evalExpr(cdp, 'window.__gamebox.showView("suikagame")');
+    await sleep(150);
+    const skViewOk = await evalExpr(cdp, `!document.getElementById('view-suikagame').classList.contains('hidden')`);
+    // 判负：果塔顶果越过危险线静止 → 1.5s 缓冲判负 + 弹层 + 保底 2/纪录 5 入账
+    const skWalletBefore = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await evalExpr(cdp, `window.__suika.setupState({ fruits: [
+      { level: 9, x: 180, y: 358 }, { level: 8, x: 180, y: 224 }, { level: 7, x: 180, y: 107 },
+    ], queue: [1, 2], drops: 12, score: 500 })`);
+    await sleep(80);
+    await evalExpr(cdp, 'window.__suika.step(3200)');
+    const skOver = await evalExpr(cdp, `({ ...window.__suika.snapshot(), overlay: !document.getElementById('suika-overlay').classList.contains('hidden'), records: window.__suika.records(), wallet: window.__gamebox.coins.wallet })`);
+    skShots.push(await shot(cdp, '23-suika-over.png'));
+    const skOverOk = skViewOk && skOver.over === true && skOver.overlay && skOver.records.bestScore >= 500 && (skOver.wallet - skWalletBefore) === 7;
+    // 弹层「再来一局」回初态 + 返回路径（游戏→菜单→大厅）
+    await click(cdp, '#suika-again');
+    await sleep(150);
+    const skAgain = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { score: s.score, drops: s.drops, over: s.over, fruits: s.fruits.length }; })()`);
+    await click(cdp, '#suika-back');
+    await sleep(150);
+    const skBackOk = await evalExpr(cdp, `!document.getElementById('view-suika').classList.contains('hidden')`);
+    await click(cdp, '#suika-menu-back');
+    await sleep(150);
+    const skHubOk = await evalExpr(cdp, `!document.getElementById('view-hub').classList.contains('hidden')`);
+
+    const ok = skMenu.visible && skMenu.start && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
+      && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
+      && skMergeOk && skPersistOk && skOverOk
+      && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
+      && skBackOk && skHubOk;
+    record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: skMenu,
+        newGame: skNew,
+        realDrop: { ok: skDrop.drops === 1 && skDrop.fruits === 1, ...skDrop },
+        merge: { ok: skMergeOk, ...skMerge },
+        persist: { ok: skPersistOk, score: skRestored.score, fruits: skRestored.fruits.length },
+        gameOver: { ok: skOverOk, view: skViewOk, overlay: skOver.overlay, records: skOver.records, walletDelta: skOver.wallet - skWalletBefore },
+        restart: { ok: skAgain.score === 0 && skAgain.fruits === 0, ...skAgain },
+        nav: { back: skBackOk, hub: skHubOk },
+      }, { screenshots: skShots });
+  } catch (e) {
+    record('suika', 'suika', '合成大西瓜', 'FAIL', { error: String(e) });
+  }
+
   /* ── gomoku-skill（技能对战：内力经济/四技能/AI 用技能/存档） ── */
   try {
     const clickAt2 = async (x, y) => {
@@ -1569,8 +1644,15 @@ try {
     const ttBackMenu = await evalExpr(cdp, "!document.getElementById('view-tetris').classList.contains('hidden')");
     await click(cdp, '#tt-menu-back'); await sleep(150);
     steps.push({ nav: '方块闯关流程（提示框→游戏→菜单→主页）', ok: ttInGame && ttBackMenu });
+    await click(cdp, '#row-suika'); await sleep(200);
+    await click(cdp, '#suika-start'); await sleep(250);
+    const skInGame2 = await evalExpr(cdp, "!document.getElementById('view-suikagame').classList.contains('hidden')");
+    await click(cdp, '#suika-back'); await sleep(150);
+    const skBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-suika').classList.contains('hidden')");
+    await click(cdp, '#suika-menu-back'); await sleep(150);
+    steps.push({ nav: '合成大西瓜流程（游戏→菜单→主页）', ok: skInGame2 && skBackMenu2 });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（12 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（13 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

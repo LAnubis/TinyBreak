@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T11:26:15.333Z",
+  "generatedAt": "2026-12-05T11:52:34.239Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -48,16 +48,16 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 6,
+          "gameCards": 7,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
         },
         "chipCounts": {
-          "all": 6,
+          "all": 7,
           "zhi": 3,
           "qi": 1,
-          "xian": 2
+          "xian": 3
         },
         "safeArea": {
           "ok": true
@@ -71,7 +71,7 @@
         "achHierarchy": {
           "home": {
             "globalRows": 6,
-            "gameCards": 6
+            "gameCards": 7
           },
           "detail2048": 9,
           "claim": {
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.006800000011920929,
+          "avgMsPerMove": 0.007,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -854,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -894,6 +894,74 @@
       "evidence": {
         "screenshots": [
           "build/selftest/shots/21-tetris-over.png"
+        ]
+      }
+    },
+    {
+      "id": "suika",
+      "contract": "suika",
+      "name": "合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "start": true,
+          "info": "最高分 0 · 累计 0 盘"
+        },
+        "newGame": {
+          "fruits": 0,
+          "queue": 2,
+          "score": 0,
+          "started": true,
+          "canvasW": 366,
+          "canvasH": 437
+        },
+        "realDrop": {
+          "ok": true,
+          "drops": 1,
+          "fruits": 1,
+          "level": 3
+        },
+        "merge": {
+          "ok": true,
+          "score": 16,
+          "coins": 1,
+          "merges": 1,
+          "maxFruit": 16,
+          "hasL4": true
+        },
+        "persist": {
+          "ok": true,
+          "score": 16,
+          "fruits": 1
+        },
+        "gameOver": {
+          "ok": true,
+          "view": true,
+          "overlay": true,
+          "records": {
+            "bestScore": 500,
+            "games": 1,
+            "maxFruit": 512
+          },
+          "walletDelta": 7
+        },
+        "restart": {
+          "ok": true,
+          "score": 0,
+          "drops": 0,
+          "over": false,
+          "fruits": 0
+        },
+        "nav": {
+          "back": true,
+          "hub": true
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/22-suika-game.png",
+          "build/selftest/shots/23-suika-over.png"
         ]
       }
     },
@@ -963,7 +1031,7 @@
     {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（12 条路径）",
+      "name": "全部返回键导航回归（13 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -1005,6 +1073,10 @@
           },
           {
             "nav": "方块闯关流程（提示框→游戏→菜单→主页）",
+            "ok": true
+          },
+          {
+            "nav": "合成大西瓜流程（游戏→菜单→主页）",
             "ok": true
           }
         ]
@@ -1057,8 +1129,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6050,
-          "after": 6050
+          "before": 6058,
+          "after": 6058
         }
       },
       "evidence": {
@@ -1082,8 +1154,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 16,
+    "passed": 17,
     "failed": 0,
-    "total": 16
+    "total": 17
   }
 }

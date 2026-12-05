@@ -1,0 +1,588 @@
+/* ═══════════════════════════════════════════════════════════════════
+ * 水果合成（suika）—— 物理堆叠合成，第 8 款游戏（第 59 轮拍板立项）
+ *
+ * 玩法：点/触投放水果 → 物理堆叠 → 两同级相触合成高一级 →
+ *       追求合成大西瓜与高分；任一水果停在危险线上方 1.5 秒判负。
+ * 水果链 11 级：樱桃(2)→草莓(4)→葡萄(8)→柠檬(16)→橘子(32)→苹果(64)→
+ *               梨(128)→桃子(256)→菠萝(512)→哈密瓜(1024)→西瓜(2048)。
+ *
+ * 金币（对齐第 54 轮经济口径）：
+ *   合成里程碑（每盘每档首次，即时入账）16→1 · 32→2 · 64→4 · 128→8 · 256→20 · 512+→50
+ *   每盘保底 +2（落果 ≥10）· 破纪录 +5（settle 经 Coins.claimGameFinish）。
+ *
+ * 物理：固定步长 1/120s，圆-圆冲量法 + 位置修正；数值全部在 CONFIG。
+ * 设计依据：docs/水果合成-设计与参数.md（调参留痕写回该文档）。
+ * ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* ── URL 调试参数（同 game2048 约定）：?seed=42 固定种子、?fast=1 加速 ── */
+  const params = new URLSearchParams(location.search);
+  const SEED = params.has('seed') ? (parseInt(params.get('seed'), 10) | 0) : null;
+  const FAST = params.get('fast') === '1';
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  let rng = SEED != null ? mulberry32(SEED) : Math.random;
+
+  /* ── 玩法/物理参数（可调，改动请记入设计文档调参记录） ── */
+  const CONFIG = {
+    storageKey: 'suika.state.v1',
+    W: 360, H: 430,               // 逻辑画布（第 59 轮调参 360×620→360×430，箱型对齐真实 Suika 1:1.2）
+    dangerY: 130,                 // 危险线（距顶部 px，约箱高 30%；调参 110→180→130，见设计文档）
+    dangerMs: 1500,               // 越线持续判负
+    dangerFlashMs: 500,           // 判负前闪烁警告
+    dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
+    gravity: 2200,                // px/s²
+    restitution: 0.15,
+    friction: 0.05,
+    fixedDt: 1 / 120,
+    maxSubSteps: 4,
+    sleepSpeed: 8,                // 低于此速度强阻尼帮助稳定
+    maxSpeed: 2500,
+    dropCooldownMs: 420,
+    spawnMaxLevel: 5,             // 可投放的最低 5 级
+    spawnWeights: [18, 22, 24, 20, 16], // 第 59 轮调参：向大果倾斜（原 [28,25,20,15,12]）
+    milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
+    maxLevel: 11,
+    watermelonScore: 2048,        // 两西瓜相触同消的奖励分
+  };
+
+  /* ── 水果链（数值=等级分；半径 px） ── */
+  const FRUITS = [
+    { name: '樱桃', value: 2, r: 16, color: '#e5484d', emoji: '🍒' },
+    { name: '草莓', value: 4, r: 22, color: '#ee5a6b', emoji: '🍓' },
+    { name: '葡萄', value: 8, r: 28, color: '#8e5bd8', emoji: '🍇' },
+    { name: '柠檬', value: 16, r: 33, color: '#f5d33f', emoji: '🍋' },
+    { name: '橘子', value: 32, r: 40, color: '#f79226', emoji: '🍊' },
+    { name: '苹果', value: 64, r: 48, color: '#e8443a', emoji: '🍎' },
+    { name: '梨', value: 128, r: 55, color: '#c6d64a', emoji: '🍐' },
+    { name: '桃子', value: 256, r: 62, color: '#f7a1c4', emoji: '🍑' },
+    { name: '菠萝', value: 512, r: 72, color: '#f2c33c', emoji: '🍍' },
+    { name: '哈密瓜', value: 1024, r: 82, color: '#8fd14f', emoji: '🍈' },
+    { name: '西瓜', value: 2048, r: 95, color: '#4faf52', emoji: '🍉' },
+  ];
+  const W = CONFIG.W, H = CONFIG.H;
+
+  /* ── DOM ── */
+  const canvas = document.getElementById('suika-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const viewEl = document.getElementById('view-suikagame');
+  const overlayEl = document.getElementById('suika-overlay');
+  const overlayBigEl = document.getElementById('suika-overlay-big');
+  const overlaySubEl = document.getElementById('suika-overlay-sub');
+  const scoreEl = document.getElementById('suika-score');
+  const maxEl = document.getElementById('suika-max');
+  const earnEl = document.getElementById('suika-earn');
+  const bestEl = document.getElementById('suika-best');
+  const btnRestart = document.getElementById('suika-restart');
+
+  function hideOverlay() { overlayEl && overlayEl.classList.add('hidden'); }
+
+  /* ── 运行状态 ── */
+  const S = {
+    fruits: [], score: 0, drops: 0, coinsEarned: 0,
+    queue: [], pointerX: W / 2,
+    runMilestones: new Set(), dangerMs: 0,
+    maxFruit: 2, totalMerges: 0,
+    over: false, started: false, startTs: 0, elapsedMs: 0,
+    hooks: {}, newAchievements: null,
+    lastDropTs: 0,
+  };
+
+  function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1].r; }
+  function randomSpawnLevel() {
+    const total = CONFIG.spawnWeights.reduce((a, b) => a + b, 0);
+    let roll = rng() * total;
+    for (let i = 0; i < CONFIG.spawnMaxLevel; i++) {
+      roll -= CONFIG.spawnWeights[i];
+      if (roll <= 0) return i + 1;
+    }
+    return CONFIG.spawnMaxLevel;
+  }
+  function makeFruit(level, x, y, vx = 0, vy = 0) {
+    return { level, x, y, vx, vy, r: fruitRadius(level), age: 0, noMerge: false, anim: 1 };
+  }
+
+  /* ── 物理：固定步长 ── */
+  function stepPhysics(dt) {
+    for (const f of S.fruits) {
+      f.noMerge = false;
+      f.age += dt;
+      if (f.anim > 0) f.anim = Math.max(0, f.anim - dt * 3);
+      f.vy += CONFIG.gravity * dt;
+      const sp = Math.hypot(f.vx, f.vy);
+      if (sp > CONFIG.maxSpeed) { f.vx *= CONFIG.maxSpeed / sp; f.vy *= CONFIG.maxSpeed / sp; }
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      // 墙壁/地面
+      if (f.x - f.r < 0) { f.x = f.r; f.vx = Math.abs(f.vx) * CONFIG.restitution; }
+      if (f.x + f.r > W) { f.x = W - f.r; f.vx = -Math.abs(f.vx) * CONFIG.restitution; }
+      if (f.y + f.r > H) {
+        f.y = H - f.r;
+        f.vy = -Math.abs(f.vy) * CONFIG.restitution;
+        f.vx *= 0.92;
+      }
+      // 低速强阻尼帮助堆叠稳定
+      if (Math.hypot(f.vx, f.vy) < CONFIG.sleepSpeed) { f.vx *= 0.85; f.vy *= 0.85; }
+    }
+
+    // 圆-圆碰撞 + 合同检测
+    const merges = [];
+    for (let i = 0; i < S.fruits.length; i++) {
+      const a = S.fruits[i];
+      for (let j = i + 1; j < S.fruits.length; j++) {
+        const b = S.fruits[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const overlap = a.r + b.r - dist;
+        if (overlap <= 0) continue;
+        // 合成：同级且轻微以上重叠（贴边静置不算）
+        if (a.level === b.level && !a.noMerge && !b.noMerge && overlap > 0.5) {
+          merges.push([a, b]);
+          continue;
+        }
+        const nx = dx / dist, ny = dy / dist;
+        const ma = a.r * a.r, mb = b.r * b.r, mt = ma + mb;
+        const corr = overlap * 0.8;
+        a.x -= nx * corr * (mb / mt); a.y -= ny * corr * (mb / mt);
+        b.x += nx * corr * (ma / mt); b.y += ny * corr * (ma / mt);
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+        const vn = rvx * nx + rvy * ny;
+        if (vn < 0) {
+          const jimp = -(1 + CONFIG.restitution) * vn / (1 / ma + 1 / mb);
+          a.vx -= (jimp / ma) * nx; a.vy -= (jimp / ma) * ny;
+          b.vx += (jimp / mb) * nx; b.vy += (jimp / mb) * ny;
+          // 切向摩擦
+          const tvx = rvx - vn * nx, tvy = rvy - vn * ny;
+          a.vx += tvx * CONFIG.friction * (mb / mt); a.vy += tvy * CONFIG.friction * (mb / mt);
+          b.vx -= tvx * CONFIG.friction * (ma / mt); b.vy -= tvy * CONFIG.friction * (ma / mt);
+        }
+      }
+    }
+
+    // 处理合成（每果每步至多一次）
+    if (merges.length) {
+      const used = new Set();
+      for (const [a, b] of merges) {
+        if (used.has(a) || used.has(b)) continue;
+        used.add(a); used.add(b);
+        doMerge(a, b);
+      }
+      S.fruits = S.fruits.filter((f) => !f.dead);
+      persist(); // 过滤死果后再存档（否则存进待删果）
+    }
+
+    // 危险线判定：果子已存在且几乎静止地停在线上方才计时
+    let danger = false;
+    for (const f of S.fruits) {
+      if (f.y - f.r < CONFIG.dangerY && f.age > 0.5 &&
+          Math.abs(f.vx) < CONFIG.dangerSpeed && Math.abs(f.vy) < CONFIG.dangerSpeed) {
+        danger = true;
+        break;
+      }
+    }
+    if (danger) {
+      S.dangerMs += dt * 1000;
+      if (S.dangerMs >= CONFIG.dangerMs && !S.over) settleGameOver();
+    } else {
+      S.dangerMs = 0;
+    }
+  }
+
+  function doMerge(a, b) {
+    a.dead = b.dead = true;
+    const lv = a.level + 1;
+    const ma = a.r * a.r, mb = b.r * b.r, mt = ma + mb;
+    const x = (a.x * ma + b.x * mb) / mt, y = (a.y * ma + b.y * mb) / mt;
+    const vx = (a.vx + b.vx) / 2 * 0.4, vy = (a.vy + b.vy) / 2 * 0.4;
+    S.totalMerges++;
+    if (lv > CONFIG.maxLevel) {
+      // 两西瓜相触同消 + 奖励分
+      S.score += CONFIG.watermelonScore;
+      window.TBAudio?.play('win');
+      S.hooks.onToast?.('🍉 两西瓜同消 +' + CONFIG.watermelonScore);
+      return;
+    }
+    const f = makeFruit(lv, x, y, vx, vy);
+    f.noMerge = true;
+    S.fruits.push(f);
+    const val = FRUITS[lv - 1].value;
+    S.score += val;
+    if (val > S.maxFruit) S.maxFruit = val;
+    window.TBAudio?.play('merge');
+    creditMilestone(val);
+    if (val === 2048) {
+      window.TBAudio?.play('win');
+      S.hooks.onToast?.('🍉 合成大西瓜！');
+    }
+    render();
+  }
+
+  /* ── 合成里程碑（每盘每档首次，即时入账，对齐 2048 里程碑形态） ── */
+  function milestoneTier(v) {
+    if (v >= 512) return 512;
+    return CONFIG.milestoneCoins[v] ? v : 0;
+  }
+  function creditMilestone(v) {
+    const tier = milestoneTier(v);
+    if (!tier || S.runMilestones.has(tier)) return;
+    S.runMilestones.add(tier);
+    const coins = CONFIG.milestoneCoins[tier] || 0;
+    if (coins > 0 && window.Coins) {
+      window.Coins.earn(coins, 'suika-merge:' + tier);
+      S.coinsEarned += coins;
+      window.TBAudio?.play('coin');
+    }
+  }
+
+  /* ── 投放 ── */
+  function drop(x) {
+    if (S.over || !S.started || !S.queue.length) return false;
+    const now = Date.now();
+    const cd = FAST ? 0 : CONFIG.dropCooldownMs;
+    if (now - S.lastDropTs < cd) return false;
+    S.lastDropTs = now;
+    const level = S.queue.shift();
+    S.queue.push(randomSpawnLevel());
+    const r = fruitRadius(level);
+    const px = Math.min(Math.max(x, r + 1), W - r - 1);
+    S.fruits.push(makeFruit(level, px, r + 6));
+    S.drops++;
+    window.TBAudio?.play('stone');
+    render();
+    persist();
+    return true;
+  }
+
+  /* ── 结算（照 tetris.settleGameOver 契约） ── */
+  function settleGameOver() {
+    S.over = true;
+    S.elapsedMs = S.started ? Date.now() - S.startTs : S.elapsedMs;
+    let isRecord = false;
+    if (window.Coins) {
+      const g = window.Coins.gameStats('suika');
+      g.games = (g.games | 0) + 1;
+      g.totalMerges = (g.totalMerges | 0) + S.totalMerges;
+      g.drops = (g.drops | 0) + S.drops;
+      if (S.maxFruit > (g.maxFruit | 0)) g.maxFruit = S.maxFruit;
+      let recParts = [];
+      if (!(g.bestScore > 0) || S.score > (g.bestScore | 0)) {
+        g.bestScore = S.score;
+        recParts.push('积分');
+        isRecord = true;
+      }
+      S._recParts = recParts;
+      const res = window.Coins.claimGameFinish({ moves: S.drops, score: S.score, isRecord });
+      S.coinsEarned += res.total | 0;
+      S.newAchievements = window.Coins.commitStats();
+    }
+    persist();
+    render();
+    if (overlayBigEl) overlayBigEl.textContent = '游戏结束';
+    if (overlaySubEl) {
+      overlaySubEl.innerHTML =
+        `积分 <b>${S.score.toLocaleString('en-US')}</b> · 合成 <b>${S.totalMerges}</b> 次 · ` +
+        `最大果 <b>${fruitName(S.maxFruit)}</b> · 本局金币 +${S.coinsEarned}` +
+        (isRecord ? `<br>🏆 新纪录：${(S._recParts || []).join(' / ')}` : '');
+    }
+    overlayEl && overlayEl.classList.remove('hidden');
+    window.TBAudio?.play('error');
+    S.hooks.onGameEnd?.({
+      game: 'suika', score: S.score, merges: S.totalMerges, drops: S.drops,
+      maxFruit: S.maxFruit, timeMs: S.elapsedMs, coinsEarned: S.coinsEarned, isRecord,
+    });
+    if (S.newAchievements?.length) S.hooks.onAchievements?.(S.newAchievements);
+  }
+
+  function fruitName(v) {
+    const i = FRUITS.findIndex((f) => f.value === v);
+    return i >= 0 ? FRUITS[i].name : String(v);
+  }
+
+  /* ── 渲染 ── */
+  function render() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    // 容器
+    ctx.fillStyle = 'rgba(127,127,127,0.10)';
+    roundRect(0, 0, W, H, 14);
+    ctx.fill();
+    // 危险线
+    const warning = S.dangerMs > CONFIG.dangerMs - CONFIG.dangerFlashMs && S.dangerMs > 0;
+    ctx.save();
+    ctx.strokeStyle = warning ? 'rgba(230,60,60,0.95)' : 'rgba(230,60,60,0.45)';
+    ctx.lineWidth = warning ? 3 : 2;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(0, CONFIG.dangerY);
+    ctx.lineTo(W, CONFIG.dangerY);
+    ctx.stroke();
+    ctx.restore();
+    // 果实
+    for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim);
+    // 当前投放果 + 引导线
+    if (!S.over && S.started && S.queue.length) {
+      const level = S.queue[0];
+      const r = fruitRadius(level);
+      const x = Math.min(Math.max(S.pointerX, r + 1), W - r - 1);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(127,127,127,0.35)';
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(x, r * 2 + 10);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+      ctx.restore();
+      drawFruit(x, r + 6, level, 0);
+      // 队列预览（右上角，下一个）
+      if (S.queue.length > 1) {
+        const nx = S.queue[1];
+        ctx.save();
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = 'rgba(127,127,127,0.9)';
+        ctx.fillText('下一个', W - 10, 10);
+        ctx.restore();
+        drawFruit(W - 28, 42, nx, 0, 0.5);
+      }
+    }
+    // HUD 格
+    if (scoreEl) scoreEl.textContent = S.score.toLocaleString('en-US');
+    if (maxEl) maxEl.textContent = fruitName(S.maxFruit);
+    if (earnEl) earnEl.textContent = '+' + S.coinsEarned;
+    const rec = Svc.records();
+    if (bestEl) bestEl.textContent = Math.max(rec.bestScore, S.score).toLocaleString('en-US');
+  }
+
+  function drawFruit(x, y, level, anim, mul = 1) {
+    const fr = FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1];
+    const scale = (1 + (anim > 0 ? anim * 0.18 : 0)) * mul;
+    const r = fr.r * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fr.color;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.stroke();
+    ctx.font = Math.round(r * 1.15) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(fr.emoji, x, y + r * 0.06);
+    ctx.restore();
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ── rAF 主循环（视图隐藏/后台自动暂停物理） ── */
+  let lastTs = 0, acc = 0;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    const hidden = !viewEl || viewEl.classList.contains('hidden') || document.hidden;
+    const dtMs = lastTs ? Math.min(50, ts - lastTs) : 16;
+    lastTs = ts;
+    if (hidden) { acc = 0; return; }
+    if (!S.over && S.started) {
+      acc += dtMs / 1000;
+      let steps = 0;
+      while (acc >= CONFIG.fixedDt && steps < CONFIG.maxSubSteps) {
+        stepPhysics(CONFIG.fixedDt);
+        acc -= CONFIG.fixedDt;
+        steps++;
+      }
+      if (acc > 0.25) acc = 0;
+    }
+    render();
+  }
+
+  /* ── 存档 ── */
+  function snapshotState() {
+    return {
+      fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy })),
+      score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
+      queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
+      dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
+      over: S.over, started: S.started, elapsedMs: S.elapsedMs,
+    };
+  }
+  function restoreState(s) {
+    S.fruits = (s.fruits || []).map((f) => {
+      const level = f.level | 0;
+      return makeFruit(level, +f.x || 0, +f.y || 0, +f.vx || 0, +f.vy || 0);
+    });
+    S.score = s.score | 0;
+    S.drops = s.drops | 0;
+    S.coinsEarned = s.coinsEarned | 0;
+    S.queue = Array.isArray(s.queue) && s.queue.length ? s.queue.map((l) => l | 0) : [randomSpawnLevel(), randomSpawnLevel()];
+    S.runMilestones = new Set(Array.isArray(s.runMilestones) ? s.runMilestones : []);
+    S.dangerMs = s.dangerMs | 0;
+    S.maxFruit = s.maxFruit | 0 || 2;
+    S.totalMerges = s.totalMerges | 0;
+    S.over = !!s.over;
+    S.started = !!s.started;
+    S.elapsedMs = s.elapsedMs | 0;
+    render();
+  }
+
+  /* ── 公开接口 ── */
+  const Svc = {
+    init(hooks) {
+      S.hooks = hooks || {};
+      this.resize();
+      if (!S.started) {
+        if (!restore()) Svc.newGame();
+      }
+      bindInput();
+      requestAnimationFrame(frame);
+      window.addEventListener('resize', () => this.resize());
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) persist();
+      });
+    },
+    resize() {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render();
+    },
+    newGame() {
+      S.fruits = [];
+      S.score = 0; S.drops = 0; S.coinsEarned = 0;
+      S.queue = [randomSpawnLevel(), randomSpawnLevel()];
+      S.pointerX = W / 2;
+      S.runMilestones = new Set();
+      S.dangerMs = 0;
+      S.maxFruit = 2; S.totalMerges = 0;
+      S.over = false; S.started = true;
+      S.startTs = Date.now(); S.elapsedMs = 0;
+      S.lastDropTs = 0;
+      hideOverlay();
+      render();
+      persist();
+      S.hooks.onGameStart?.();
+    },
+    drop,
+    records() {
+      const g = window.Coins?.state?.stats?.suika;
+      return {
+        bestScore: (g?.bestScore | 0),
+        games: (g?.games | 0),
+        maxFruit: (g?.maxFruit | 0),
+      };
+    },
+    render, persist,
+  };
+
+  function persist() {
+    try { window.TBStorage.set(CONFIG.storageKey, JSON.stringify(snapshotState())); } catch (e) { /* 忽略 */ }
+  }
+  function restore() {
+    try {
+      const raw = window.TBStorage.get(CONFIG.storageKey);
+      if (!raw) return false;
+      const s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.fruits) || s.fruits.some((f) => !(f.level >= 1 && f.level <= CONFIG.maxLevel))) return false;
+      restoreState(s);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ── 输入：拖动落点、松手投放（鼠标悬停+点击等价） ── */
+  function bindInput() {
+    if (!canvas) return;
+    const evX = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return (e.clientX - rect.left) * (W / rect.width);
+    };
+    canvas.addEventListener('pointermove', (e) => {
+      S.pointerX = evX(e);
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (S.over || viewEl.classList.contains('hidden')) return;
+      S.pointerX = evX(e);
+      drop(S.pointerX);
+    });
+    if (btnRestart) {
+      btnRestart.addEventListener('click', (e) => {
+        if (e.target.classList.contains('armed')) {
+          btnRestart.classList.remove('armed');
+          btnRestart.textContent = '重新开始';
+          Svc.newGame();
+        } else {
+          btnRestart.classList.add('armed');
+          btnRestart.textContent = '确定重开？';
+          clearTimeout(S._restartT);
+          S._restartT = setTimeout(() => {
+            btnRestart.classList.remove('armed');
+            btnRestart.textContent = '重新开始';
+          }, 2600);
+        }
+      });
+    }
+  }
+
+  window.GameSuika = Svc;
+
+  /* ═══════ 测试接口（verify/探针使用；盲玩不允许调用） ═══════ */
+  window.__suika = {
+    config: CONFIG,
+    fruits: FRUITS,
+    snapshot() {
+      return {
+        fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy })),
+        score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
+        queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
+        dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
+        over: S.over, started: S.started,
+      };
+    },
+    records() { return Svc.records(); },
+    newGame() { return Svc.newGame(); },
+    drop(x) { return drop(x); },
+    setPointer(x) { S.pointerX = x; },
+    /** 同步推进物理 ms 毫秒（固定步长，确定性） */
+    step(ms) {
+      const n = Math.round((ms / 1000) / CONFIG.fixedDt);
+      for (let i = 0; i < n && !S.over; i++) stepPhysics(CONFIG.fixedDt);
+      render();
+      return S.over;
+    },
+    /** 直接摆盘（verify 构造合成交汇/溢出判负用） */
+    setupState(opts = {}) {
+      S.fruits = (opts.fruits || []).map((f) => makeFruit(f.level | 0, +f.x || 0, +f.y || 0, +f.vx || 0, +f.vy || 0));
+      S.score = opts.score | 0;
+      S.drops = opts.drops | 0;
+      S.coinsEarned = opts.coinsEarned | 0;
+      S.queue = Array.isArray(opts.queue) && opts.queue.length ? opts.queue.map((l) => l | 0) : [randomSpawnLevel(), randomSpawnLevel()];
+      S.runMilestones = new Set(opts.runMilestones || []);
+      S.dangerMs = opts.dangerMs | 0;
+      S.maxFruit = opts.maxFruit | 0 || Math.max(2, ...S.fruits.map((f) => FRUITS[f.level - 1].value));
+      S.totalMerges = opts.totalMerges | 0;
+      S.over = false; S.started = true;
+      S.startTs = Date.now(); S.elapsedMs = 0;
+      S.lastDropTs = 0;
+      hideOverlay();
+      render();
+      persist();
+    },
+    settleNow() { return settleGameOver(); },
+  };
+})();

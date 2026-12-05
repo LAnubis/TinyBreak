@@ -16,8 +16,8 @@
   · URL 调试参数：?seed=42 固定种子；?fast=1 动画加速（验证用）
   · 测试接口：window.__gamebox / window.__game2048（盲玩验收不允许调用）
 -->
-<link rel="icon" type="image/png" href="favicon.png?v=1.7">
-<link rel="stylesheet" href="css/app.css?v=1.7">
+<link rel="icon" type="image/png" href="favicon.png?v=1.8">
+<link rel="stylesheet" href="css/app.css?v=1.8">
 </head>
 <body>
 <div id="app">
@@ -537,6 +537,57 @@
     </div>
   </div>
 
+  <!-- ═══════ 合成大西瓜 · 菜单 ═══════ -->
+  <div id="view-suika" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="suika-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">合成大西瓜</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="suika-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>经典模式</span><span class="sec-more" id="suika-info">最高分 0 · 累计 0 盘</span></div>
+      <div class="mode-grid">
+        <button class="mode-card primary wide" id="suika-start">
+          <div class="mc-ico">🍉</div>
+          <div>
+            <div class="mc-name">开始游戏</div>
+            <div class="mc-desc">拖放水果 · 两同级合成 · 合成大西瓜</div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="hint">点按或拖动松手投放水果，两个同级水果相触即合成高一级；任一水果停在红色危险线上方 1.5 秒判负。</div>
+  </div>
+
+  <!-- ═══════ 合成大西瓜 · 游戏 ═══════ -->
+  <div id="view-suikagame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="suika-back" aria-label="返回">‹</button>
+      <div class="game-title">合成大西瓜</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="suika-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>分数</b><strong id="suika-score">0</strong></div>
+      <div class="score-box"><b>最大果</b><strong id="suika-max">樱桃</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="suika-earn">+0</strong></div>
+      <div class="score-box"><b>最高</b><strong id="suika-best">0</strong></div>
+    </div>
+    <div class="board-wrap">
+      <canvas id="suika-canvas" width="360" height="430"></canvas>
+      <div id="suika-overlay" class="hidden">
+        <div class="big" id="suika-overlay-big"></div>
+        <div class="sub" id="suika-overlay-sub"></div>
+        <div class="row">
+          <button class="primary" id="suika-again">再来一局</button>
+          <button id="suika-to-hub">回大厅</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="suika-restart" class="primary">重新开始</button>
+    </div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -561,16 +612,17 @@
   <div class="toast hidden" id="toast"></div>
 </div>
 
-<script src="js/storage.js?v=1.7"></script>
-<script src="js/audio.js?v=1.7"></script>
-<script src="js/coins.js?v=1.7"></script>
-<script src="js/game2048.js?v=1.7"></script>
-<script src="js/huarong.js?v=1.7"></script>
-<script src="js/gomoku.js?v=1.7"></script>
-<script src="js/llk.js?v=1.7"></script>
-<script src="js/tetris.js?v=1.7"></script>
-<script src="js/sudoku-bank.js?v=1.7"></script>
-<script src="js/sudoku.js?v=1.7"></script>
-<script src="js/app.js?v=1.7"></script>
+<script src="js/storage.js?v=1.8"></script>
+<script src="js/audio.js?v=1.8"></script>
+<script src="js/coins.js?v=1.8"></script>
+<script src="js/game2048.js?v=1.8"></script>
+<script src="js/huarong.js?v=1.8"></script>
+<script src="js/gomoku.js?v=1.8"></script>
+<script src="js/llk.js?v=1.8"></script>
+<script src="js/tetris.js?v=1.8"></script>
+<script src="js/suika.js?v=1.8"></script>
+<script src="js/sudoku-bank.js?v=1.8"></script>
+<script src="js/sudoku.js?v=1.8"></script>
+<script src="js/app.js?v=1.8"></script>
 </body>
 </html>

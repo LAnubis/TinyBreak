@@ -38,6 +38,7 @@
     }
     if (name === 'game') window.Game2048.layout(true);
     if (name === 'huaronggame') window.Huarong.layout(true);
+    if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'modes') {
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
@@ -249,6 +250,7 @@
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+    { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
   ];
   let currentCat = 'all';
 
@@ -268,6 +270,7 @@
         return p > 0 ? `已通过 ${p} / 100 关` : '100 关 · 首通得金币';
       }
       case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
+      case 'suika': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')}` : '合成大西瓜得金币';
       default: return '';
     }
   }
@@ -363,6 +366,8 @@
     $('#llk-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#suika-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#suika-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
     if (lkl) {
@@ -372,6 +377,10 @@
     const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
       $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
+    }
+    const ski = window.GameSuika && window.GameSuika.records ? window.GameSuika.records() : null;
+    if (ski) {
+      $('#suika-info').textContent = `最高分 ${ski.bestScore.toLocaleString('en-US')} · 累计 ${ski.games} 盘`;
     }
     // 每日签到条（第 56 轮：手动签到）
     const di = window.Coins.dailyInfo();
@@ -589,6 +598,13 @@
     showView('tetrisgame');
     renderHub();
   });
+  $('#suika-menu-back').addEventListener('click', () => showView('hub'));
+  $('#suika-back').addEventListener('click', () => showView('suika'));
+  $('#suika-start').addEventListener('click', () => {
+    window.GameSuika.newGame();
+    showView('suikagame');
+    renderHub();
+  });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-audio').addEventListener('click', () => {
     window.TBAudio.setEnabled(!window.TBAudio.enabled);
@@ -792,6 +808,26 @@
     renderHub();
   });
   $('#tt-to-hub').addEventListener('click', () => showView('hub'));
+
+  /* ── 合成大西瓜（第 59 轮新增） ── */
+  window.GameSuika.init({
+    onGameStart() { window.Coins.markLastGame('suika'); renderHub(); },
+    onGameEnd({ score, merges, coinsEarned, isRecord }) {
+      renderHub();
+      showToast(`🍉 合成大西瓜结束：${score.toLocaleString('en-US')} 分 · 合成 ${merges} 次${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+  $('#suika-again').addEventListener('click', () => {
+    window.GameSuika.newGame();
+    renderHub();
+  });
+  $('#suika-to-hub').addEventListener('click', () => showView('hub'));
 
   /* 每日签到：第 56 轮改手动——大厅「签到条」点击领取（不再静默自动领） */
   /* 离线回归礼：离开 ≥4 小时回来领取 */
