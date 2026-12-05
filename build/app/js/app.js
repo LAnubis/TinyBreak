@@ -125,6 +125,27 @@
   $('#confirm-no').addEventListener('click', () => settleConfirm(false));
   window.UIConfirm = confirmAction;
 
+  /* ── 通用关卡提示（闯关模式：继续/重新开始/取消） ── */
+  let pendingLvlp = null;
+  function levelPrompt(title, sub) {
+    return new Promise((resolve) => {
+      $('#lvlp-title').textContent = title;
+      $('#lvlp-sub').textContent = sub;
+      $('#lvlp-dialog').classList.remove('hidden');
+      pendingLvlp = resolve;
+    });
+  }
+  function settleLvlp(v) {
+    $('#lvlp-dialog').classList.add('hidden');
+    const p = pendingLvlp;
+    pendingLvlp = null;
+    p?.(v);
+  }
+  $('#lvlp-continue').addEventListener('click', () => settleLvlp('continue'));
+  $('#lvlp-restart').addEventListener('click', () => settleLvlp('restart'));
+  $('#lvlp-cancel').addEventListener('click', () => settleLvlp('cancel'));
+  window.UILevelPrompt = levelPrompt;
+
   /* ── 大厅渲染 ── */
   function todayStr() {
     const d = new Date();
@@ -174,6 +195,16 @@
     $('#tt-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
+    const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
+    if (lkl) {
+      $('#llk-level-info').textContent = `第 ${lkl.next + 1} 关 / 共 ${lkl.total} 关`;
+      $('#llk-level-desc').textContent = `已通过 ${lkl.cleared} 关 · 首通得金币 · 全部可解保证`;
+    }
+    const ttl = window.GameTetris && window.GameTetris.levelInfo ? window.GameTetris.levelInfo() : null;
+    if (ttl) {
+      $('#tt-level-info').textContent = `第 ${ttl.next + 1} 关 / 共 ${ttl.total} 关`;
+      $('#tt-level-desc').textContent = `已通过 ${ttl.cleared} 关 · 速度与目标递进`;
+    }
     renderSkins();
     renderAchList();
     const skin = window.Coins.SKINS.find((x) => x.id === s.activeSkin);
@@ -293,20 +324,28 @@
   $('#row-llk').addEventListener('click', () => showView('llk'));
   $('#llk-menu-back').addEventListener('click', () => showView('hub'));
   $('#llk-back').addEventListener('click', () => showView('llk'));
-  $('#llk-diff-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.mode-card');
-    if (!card) return;
-    window.GameLLK.newGame(card.dataset.diff);
+  $('#llk-start').addEventListener('click', async () => {
+    const info = window.GameLLK.levelInfo();
+    const choice = window.UILevelPrompt
+      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
+      : 'continue';
+    if (choice === 'cancel') return;
+    if (choice === 'restart') window.Coins.resetGameLevel('llk');
+    window.GameLLK.newGame(choice === 'restart' ? 0 : info.next);
     showView('llkgame');
     renderHub();
   });
   $('#row-tetris').addEventListener('click', () => showView('tetris'));
   $('#tt-menu-back').addEventListener('click', () => showView('hub'));
   $('#tt-back').addEventListener('click', () => showView('tetris'));
-  $('#tt-diff-grid').addEventListener('click', (e) => {
-    const card = e.target.closest('.mode-card');
-    if (!card) return;
-    window.GameTetris.newGame(card.dataset.diff);
+  $('#tt-start').addEventListener('click', async () => {
+    const info = window.GameTetris.levelInfo();
+    const choice = window.UILevelPrompt
+      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
+      : 'continue';
+    if (choice === 'cancel') return;
+    if (choice === 'restart') window.Coins.resetGameLevel('tetris');
+    window.GameTetris.newGame(choice === 'restart' ? 0 : info.next);
     showView('tetrisgame');
     renderHub();
   });
@@ -467,9 +506,9 @@
   /* ── 连连看 ── */
   window.GameLLK.init({
     onGameStart() { renderHub(); },
-    onGameEnd({ difficulty, timeMs, coinsEarned, isRecord }) {
+    onGameEnd({ levelIndex, timeMs, coinsEarned, isRecord }) {
       renderHub();
-      showToast(`🎉 连连看${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+      showToast(`🎉 连连看第 ${levelIndex + 1} 关完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },
     onAchievements(list) {
       renderHub();
@@ -478,17 +517,18 @@
     onToast(msg) { showToast(msg); },
     onBackToHub() { showView('hub'); },
   });
-  $('#llk-again').addEventListener('click', () => {
-    window.GameLLK.newGame(window.__llk.snapshot().difficulty);
+  $('#llk-next').addEventListener('click', () => {
+    window.GameLLK.nextLevel();
+    renderHub();
   });
   $('#llk-to-hub').addEventListener('click', () => showView('hub'));
 
   /* ── 俄罗斯方块 ── */
   window.GameTetris.init({
     onGameStart() { renderHub(); },
-    onGameEnd({ score, lines, level, coinsEarned, isRecord }) {
+    onGameEnd({ score, lines, level, levelIndex, cleared, coinsEarned, isRecord }) {
       renderHub();
-      showToast(`🧱 俄罗斯方块结束：${score.toLocaleString('en-US')} 分 · ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+      showToast(`${cleared ? '🎉 第 ' + (levelIndex + 1) + ' 关通过' : '🧱 俄罗斯方块结束'}：${score.toLocaleString('en-US')} 分 · ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },
     onAchievements(list) {
       renderHub();
@@ -497,8 +537,9 @@
     onToast(msg) { showToast(msg); },
     onBackToHub() { showView('hub'); },
   });
-  $('#tt-again').addEventListener('click', () => {
-    window.GameTetris.newGame(window.GameTetris.difficulty);
+  $('#tt-nextlevel').addEventListener('click', () => {
+    window.GameTetris.nextLevel();
+    renderHub();
   });
   $('#tt-to-hub').addEventListener('click', () => showView('hub'));
 

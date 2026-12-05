@@ -118,8 +118,9 @@
     dailyStreak: 0,      // 连签序号（0 = 第一天）
     stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 1 },
     unlocked: [],                 // 已解锁成就 id
-    levels: {},                   // { [levelIndex]: stars }
+    levels: {},                   // { [levelIndex]: stars }（2048 闯关）
     levelProgress: 0,             // 关卡线性进度：下一关索引（不可跳关）
+    gameLevels: {},               // 每游戏闯关进度：{ [gameId]: { progress, cleared:{idx:1} } }
     dailyChallenge: {},           // { [date]: { score, coins } }
   };
 
@@ -143,6 +144,7 @@
       if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
       if (s.levels && typeof s.levels === 'object') state.levels = s.levels;
       if (typeof s.levelProgress === 'number') state.levelProgress = s.levelProgress;
+      if (s.gameLevels && typeof s.gameLevels === 'object') state.gameLevels = s.gameLevels;
       if (s.dailyChallenge && typeof s.dailyChallenge === 'object') state.dailyChallenge = s.dailyChallenge;
     } catch (e) { /* 存档损坏时用默认值 */ }
   }
@@ -251,6 +253,33 @@
   }
 
   /** 关卡首通：固定奖励（越难越多，金额见 LEVELS[].coins）；只在首次通关发放，重打/补星不发 */
+  /** 每游戏闯关进度容器（连连看/俄罗斯方块等）：gameLevels('llk') 直接读 */
+  function gameLevels(gameId) {
+    if (!state.gameLevels[gameId]) state.gameLevels[gameId] = { progress: 0, cleared: {} };
+    return state.gameLevels[gameId];
+  }
+
+  /** 闯关首通结算：首次通关发 coins（线性推进，不可跳关） */
+  function claimGameLevel(gameId, levelIndex, coins) {
+    const gl = gameLevels(gameId);
+    const first = !gl.cleared[levelIndex];
+    if (first) {
+      gl.cleared[levelIndex] = 1;
+      if (levelIndex >= gl.progress) gl.progress = levelIndex + 1;
+      save();
+      if (coins > 0) earn(coins, 'game-level');
+      checkAchievements();
+    }
+    return { first, coins: first ? coins : 0, progress: gl.progress };
+  }
+
+  /** 闯关进度重置（重新开始：成就/金币/首通记录不回退） */
+  function resetGameLevel(gameId) {
+    const gl = gameLevels(gameId);
+    gl.progress = 0;
+    save();
+  }
+
   function claimLevelClear(levelIndex, stars, coins) {
     const prev = state.levels[levelIndex] | 0;
     const firstClear = prev === 0;
@@ -302,6 +331,9 @@
     gameStats,
     commitStats,
     claimLevelClear,
+    gameLevels,
+    claimGameLevel,
+    resetGameLevel,
     payLevelReplay,
     resetLevels,
     restartLevelProgress,

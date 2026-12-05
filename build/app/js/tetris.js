@@ -22,8 +22,24 @@
     dropMsBase: 800,
     dropMsStep: 70,                           // 每级提速
     dropMsMin: 80,
-    startLevels: { easy: 1, medium: 3, hard: 5, expert: 7 },
-    diffNames: { easy: '简单', medium: '中等', hard: '困难', expert: '专家' },
+    startLevels: { easy: 1, medium: 3, hard: 5, expert: 7 },   // 兼容旧存档
+    levelCount: 12,
+    levelCoins: [20, 30, 45, 60, 80, 100, 125, 155, 190, 230, 280, 340],   // 首通奖励
+    /** 12 关线性闯关：起始速度与目标行数递进 */
+    levels: [
+      { startLevel: 1, targetLines: 5 },
+      { startLevel: 1, targetLines: 8 },
+      { startLevel: 2, targetLines: 8 },
+      { startLevel: 2, targetLines: 10 },
+      { startLevel: 3, targetLines: 10 },
+      { startLevel: 3, targetLines: 12 },
+      { startLevel: 4, targetLines: 12 },
+      { startLevel: 4, targetLines: 15 },
+      { startLevel: 5, targetLines: 15 },
+      { startLevel: 5, targetLines: 18 },
+      { startLevel: 6, targetLines: 20 },
+      { startLevel: 7, targetLines: 20 },
+    ],
   };
 
   /* 七种块 × 4 旋转态（4×4 预置帧，防旋转漂移） */
@@ -52,7 +68,7 @@
   const nextEl = document.getElementById('tt-next');
   const scoreEl = document.getElementById('tt-score');
   const linesEl = document.getElementById('tt-lines');
-  const levelEl = document.getElementById('tt-level');
+  const targetEl = document.getElementById('tt-target');
   const bestEl = document.getElementById('tt-best');
   const overlayEl = document.getElementById('tt-overlay');
   const overlayBigEl = document.getElementById('tt-overlay-big');
@@ -71,13 +87,14 @@
     next: null,
     score: 0, lines: 0, level: 1, maxLevel: 1,
     piecesPlaced: 0,
+    levelIndex: 0,
+    targetLines: 5,
     over: false,
     started: false,
     startTs: 0,
     elapsedMs: 0,
     coinsEarned: 0,
     newAchievements: null,
-    difficulty: 'easy',
 
     init(hooks) {
       this.hooks = hooks || {};
@@ -107,11 +124,25 @@
       }
     },
 
+    /** 关卡信息（菜单显示用） */
+    levelInfo() {
+      const gl = window.Coins ? window.Coins.gameLevels('tetris') : { progress: 0 };
+      return {
+        progress: gl.progress | 0,
+        next: Math.min(gl.progress | 0, CONFIG.levelCount - 1),
+        total: CONFIG.levelCount,
+        cleared: Object.keys(gl.cleared || {}).length,
+      };
+    },
+
     /* ── 对局流程 ── */
-    newGame(difficulty) {
-      this.difficulty = CONFIG.startLevels[difficulty] ? difficulty : 'easy';
+    newGame(levelIndex) {
+      const idx = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
+      const d = CONFIG.levels[idx];
+      this.levelIndex = idx;
+      this.targetLines = d.targetLines;
       this.board = Array.from({ length: CONFIG.rows }, () => new Array(CONFIG.cols).fill(''));
-      this.level = CONFIG.startLevels[this.difficulty];
+      this.level = d.startLevel;
       this.maxLevel = this.level;
       this.score = 0; this.lines = 0; this.piecesPlaced = 0;
       this.over = false;
@@ -126,7 +157,7 @@
       this.render();
       this.startTimer();
       this.persist();
-      this.hooks.onGameStart?.({ game: 'tetris', difficulty: this.difficulty });
+      this.hooks.onGameStart?.({ game: 'tetris', levelIndex: idx });
     },
 
     spawn() {
@@ -211,7 +242,7 @@
       if (cleared > 0) {
         this.lines += cleared;
         this.score += (CONFIG.lineScores[cleared] || 800) * this.level;
-        const lv = Math.floor(this.lines / CONFIG.linesPerLevel) + CONFIG.startLevels[this.difficulty];
+        const lv = Math.floor(this.lines / CONFIG.linesPerLevel) + CONFIG.levels[this.levelIndex].startLevel;
         if (lv > this.level) {
           this.level = lv;
           this.maxLevel = Math.max(this.maxLevel, lv);
@@ -219,9 +250,58 @@
           this.hooks.onToast?.(`🎉 升级！等级 ${lv}`);
         }
       }
+      if (this.lines >= this.targetLines) { this.settleLevelClear(); return; }
       this.spawn();
       this.render();
       this.persist();
+    },
+
+    /** 闯关达标：目标行数达成 */
+    settleLevelClear() {
+      this.over = true;
+      this.stopTimer();
+      this.elapsedMs = Date.now() - this.startTs;
+      let isRecord = false;
+      let levelCoins = 0;
+      if (window.Coins) {
+        const g = window.Coins.gameStats('tetris');
+        g.games = (g.games | 0) + 1;
+        g.totalLines = (g.totalLines | 0) + this.lines;
+        g.maxLevel = Math.max(g.maxLevel | 0, this.maxLevel);
+        if (!(g.bestScore > 0) || this.score > (g.bestScore | 0)) {
+          isRecord = true;
+          g.bestScore = this.score;
+        }
+        const res = window.Coins.claimGameFinish({ moves: this.piecesPlaced, score: this.score, isRecord });
+        this.coinsEarned += res.total | 0;
+        const lv = window.Coins.claimGameLevel('tetris', this.levelIndex, CONFIG.levelCoins[this.levelIndex]);
+        levelCoins = lv.coins;
+        this.coinsEarned += lv.coins;
+        this.newAchievements = window.Coins.commitStats();
+      }
+      this.persist();
+      this.render();
+      const isLast = this.levelIndex >= CONFIG.levelCount - 1;
+      overlayBigEl.textContent = isLast ? '🎉 闯关全通！' : `🎉 第 ${this.levelIndex + 1} 关通过！`;
+      overlaySubEl.innerHTML =
+        `得分 <b>${this.score.toLocaleString('en-US')}</b> · 消行 ${this.lines}/${this.targetLines} · 本局金币 +${this.coinsEarned}` +
+        (levelCoins ? `<br>🎁 首通奖励 +${levelCoins}` : '') +
+        (isRecord ? ' · 🏆 新纪录！' : '');
+      const nextBtn = document.getElementById('tt-nextlevel');
+      if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+      overlayEl.classList.remove('hidden');
+      this.hooks.onGameEnd?.({
+        game: 'tetris', levelIndex: this.levelIndex, cleared: true,
+        score: this.score, lines: this.lines, level: this.level,
+        pieces: this.piecesPlaced, timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
+      });
+      if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
+    },
+
+    nextLevel() {
+      if (this.levelIndex >= CONFIG.levelCount - 1) return false;
+      this.newGame(this.levelIndex + 1);
+      return true;
     },
 
     settleGameOver() {
@@ -245,12 +325,14 @@
       this.persist();
       this.render();
       overlayBigEl.textContent = '游戏结束';
+      const nextBtn = document.getElementById('tt-nextlevel');
+      if (nextBtn) nextBtn.classList.add('hidden');
       overlaySubEl.innerHTML =
         `得分 <b>${this.score.toLocaleString('en-US')}</b> · ${this.lines} 行 · 等级 ${this.level} · 本局金币 +${this.coinsEarned}` +
         (isRecord ? '<br>🏆 新纪录！' : '');
       overlayEl.classList.remove('hidden');
       this.hooks.onGameEnd?.({
-        game: 'tetris', score: this.score, lines: this.lines, level: this.level,
+        game: 'tetris', levelIndex: this.levelIndex, cleared: false, score: this.score, lines: this.lines, level: this.level,
         pieces: this.piecesPlaced, timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
       });
       if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
@@ -294,7 +376,7 @@
       }
       scoreEl.textContent = this.score.toLocaleString('en-US');
       linesEl.textContent = this.lines;
-      levelEl.textContent = this.level;
+      targetEl.textContent = Math.max(0, this.targetLines - this.lines) + ' 行';
       bestEl.textContent = (window.Coins && (window.Coins.gameStats('tetris').bestScore | 0) > this.score
         ? window.Coins.gameStats('tetris').bestScore : this.score).toLocaleString('en-US');
     },
@@ -323,7 +405,8 @@
         score: this.score, lines: this.lines, level: this.level, maxLevel: this.maxLevel,
         piecesPlaced: this.piecesPlaced, over: this.over,
         started: this.started, elapsedMs: this.elapsedMs, coinsEarned: this.coinsEarned,
-        difficulty: this.difficulty,
+        levelIndex: this.levelIndex,
+        targetLines: this.targetLines,
       };
     },
     restoreState(s) {
@@ -338,7 +421,8 @@
       this.startTs = this.started && !s.over ? Date.now() : 0;
       this.elapsedMs = s.elapsedMs | 0;
       this.coinsEarned = s.coinsEarned | 0;
-      this.difficulty = CONFIG.startLevels[s.difficulty] ? s.difficulty : 'easy';
+      this.levelIndex = Math.min(Math.max(s.levelIndex | 0, 0), CONFIG.levelCount - 1);
+      this.targetLines = s.targetLines | 0 || CONFIG.levels[this.levelIndex].targetLines;
       if (!this.piece && !this.over) this.spawn();
       this.render();
     },
@@ -409,7 +493,7 @@
         if (e.target.classList.contains('armed')) {
           btnRestart.classList.remove('armed');
           btnRestart.textContent = '重新开始';
-          this.newGame(this.difficulty);
+          this.newGame(this.levelIndex);
         } else {
           btnRestart.classList.add('armed');
           btnRestart.textContent = '确定重开？';
@@ -437,15 +521,20 @@
         next: T.next,
         score: T.score, lines: T.lines, level: T.level, maxLevel: T.maxLevel,
         piecesPlaced: T.piecesPlaced, over: T.over,
+        levelIndex: T.levelIndex, targetLines: T.targetLines,
       };
     },
-    newGame(difficulty) { return T.newGame(difficulty); },
+    newGame(levelIndex) { return T.newGame(levelIndex); },
+    nextLevel() { return T.nextLevel(); },
+    levelInfo() { return T.levelInfo(); },
     move(d) { return T.move(d); },
     rotate() { return T.rotate(); },
     softDrop() { return T.softDrop(); },
     hardDrop() { return T.hardDrop(); },
     /** 直接摆盘 + 指定当前块（verify 用） */
     setupBoard(board, piece = null, opts = {}) {
+      T.levelIndex = Math.min(Math.max(opts.levelIndex | 0, 0), CONFIG.levelCount - 1);
+      T.targetLines = opts.targetLines | 0 || CONFIG.levels[T.levelIndex].targetLines;
       T.board = board.map((row) => row.slice());
       T.piece = piece ? { ...piece } : null;
       T.next = opts.next || 'T';

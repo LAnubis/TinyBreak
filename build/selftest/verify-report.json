@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-04T16:29:34.008Z",
+  "generatedAt": "2026-12-05T02:12:37.616Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -232,7 +232,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003800000011920929,
+          "avgMsPerMove": 0.003199999988079071,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -709,12 +709,14 @@
     {
       "id": "llk",
       "contract": "llk",
-      "name": "连连看：可解生成/寻路消除/提示洗牌计费/通关/存档",
+      "name": "连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档",
       "status": "PASS",
       "details": {
         "menu": {
           "visible": true,
-          "cards": 4
+          "start": true,
+          "info": "第 1 关 / 共 12 关",
+          "prompt": true
         },
         "generate": {
           "ok": true,
@@ -748,7 +750,11 @@
         },
         "persist": {
           "ok": true,
-          "difficulty": "medium"
+          "levelIndex": 5
+        },
+        "pathNoCross": {
+          "ok": true,
+          "note": "连线任意段不得穿越方块（一转弯横段漏检修复锁定）"
         }
       },
       "evidence": {
@@ -760,12 +766,13 @@
     {
       "id": "tetris",
       "contract": "tetris",
-      "name": "俄罗斯方块：移动/旋转/硬降消行/结束结算/存档",
+      "name": "俄罗斯方块：闯关模式/移动旋转/硬降消行/过关/结束结算/存档",
       "status": "PASS",
       "details": {
         "menu": {
           "visible": true,
-          "cards": 4
+          "start": true,
+          "prompt": true
         },
         "board": {
           "ok": true,
@@ -793,13 +800,18 @@
           "lines": 1,
           "score": 118
         },
+        "levelClear": {
+          "ok": true,
+          "overlay": true,
+          "progress": 1
+        },
         "gameOver": {
           "ok": true,
           "overlay": true
         },
         "persist": {
           "ok": true,
-          "level": 3
+          "levelIndex": 4
         }
       },
       "evidence": {
@@ -848,19 +860,11 @@
             "ok": true
           },
           {
-            "nav": "连连看菜单 → 主页",
+            "nav": "连连看闯关流程（提示框→游戏→菜单→主页）",
             "ok": true
           },
           {
-            "nav": "连连看游戏 → 菜单",
-            "ok": true
-          },
-          {
-            "nav": "方块菜单 → 主页",
-            "ok": true
-          },
-          {
-            "nav": "方块游戏 → 菜单",
+            "nav": "方块闯关流程（提示框→游戏→菜单→主页）",
             "ok": true
           }
         ]
@@ -913,8 +917,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6970,
-          "after": 6970
+          "before": 7140,
+          "after": 7140
         }
       },
       "evidence": {

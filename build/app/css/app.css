@@ -179,11 +179,11 @@ html, body {
 }
 .panel { flex: 1; overflow-y: auto; padding: 0 19px 16px; min-height: 0; }
 
-/* 数独 HUD：四框缩小 + 两侧留白 */
-#view-sudokugame .scores { padding: 0 10px; gap: 8px; }
-#view-sudokugame .score-box { padding: 8px 6px; }
-#view-sudokugame .score-box b { font-size: 9px; letter-spacing: 1px; }
-#view-sudokugame .score-box strong { font-size: 15px; }
+/* 数独 HUD：四框缩小 + 两侧留白（五子棋/连连看/俄罗斯方块同款） */
+#view-sudokugame .scores, #view-gomokugame .scores, #view-llkgame .scores, #view-tetrisgame .scores { padding: 0 10px; gap: 8px; }
+#view-sudokugame .score-box, #view-gomokugame .score-box, #view-llkgame .score-box, #view-tetrisgame .score-box { padding: 8px 6px; }
+#view-sudokugame .score-box b, #view-gomokugame .score-box b, #view-llkgame .score-box b, #view-tetrisgame .score-box b { font-size: 9px; letter-spacing: 1px; }
+#view-sudokugame .score-box strong, #view-gomokugame .score-box strong, #view-llkgame .score-box strong, #view-tetrisgame .score-box strong { font-size: 15px; }
 #sd-errors { font-size: 13px; }
 #sd-errors.bad { color: #f87171; }
 /* 数独棋盘：两侧各留 12px 空隙（此前无侧边距导致棋盘溢出屏幕贴边） */

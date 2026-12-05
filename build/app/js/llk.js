@@ -16,12 +16,23 @@
     storageKey: 'llk.state.v1',
     freeTools: 3,                    // 提示/洗牌各每局免费次数
     toolPrice: 20,                   // 超出后金币/次
-    difficulties: {
-      easy:   { rows: 6,  cols: 6,  types: 6,  name: '简单' },
-      medium: { rows: 8,  cols: 8,  types: 9,  name: '中等' },
-      hard:   { rows: 8,  cols: 10, types: 12, name: '困难' },
-      expert: { rows: 10, cols: 12, types: 16, name: '专家' },
-    },
+    levelCount: 12,
+    levelCoins: [20, 30, 45, 60, 80, 100, 125, 155, 190, 230, 280, 340],   // 首通奖励（越难越多）
+    /** 12 关线性闯关：棋盘/图案数递进（6×6 → 10×12） */
+    levels: [
+      { rows: 6, cols: 6, types: 6, tier: 'easy' },
+      { rows: 6, cols: 6, types: 8, tier: 'easy' },
+      { rows: 6, cols: 8, types: 8, tier: 'easy' },
+      { rows: 8, cols: 8, types: 9, tier: 'medium' },
+      { rows: 8, cols: 8, types: 10, tier: 'medium' },
+      { rows: 8, cols: 8, types: 12, tier: 'medium' },
+      { rows: 8, cols: 10, types: 12, tier: 'hard' },
+      { rows: 8, cols: 10, types: 14, tier: 'hard' },
+      { rows: 8, cols: 10, types: 16, tier: 'hard' },
+      { rows: 10, cols: 12, types: 14, tier: 'expert' },
+      { rows: 10, cols: 12, types: 16, tier: 'expert' },
+      { rows: 10, cols: 12, types: 18, tier: 'expert' },
+    ],
     shuffleTries: 20,
   };
 
@@ -52,11 +63,14 @@
     // 直连
     if (a.r === b.r && hClear(a.r, a.c, b.c)) return [a, b];
     if (a.c === b.c && vClear(a.c, a.r, b.r)) return [a, b];
-    // 一转弯（两角）
-    for (const k of [{ r: a.r, c: b.c }, { r: b.r, c: a.c }]) {
-      if (!isEnd(k) && grid[k.r][k.c] !== 0) continue;
-      if (hClear(a.r, a.c, k.c) && vClear(k.c, a.r, b.r)) return [a, k, b];
-      if (vClear(a.c, a.r, k.r) && hClear(k.r, a.c, b.c)) return [a, k, b];
+    // 一转弯（两角）：横→竖 / 竖→横 两段分别严格校验，杜绝穿块
+    {
+      const k = { r: a.r, c: b.c };   // 横 a→k，竖 k→b
+      if ((isEnd(k) || grid[k.r][k.c] === 0) && hClear(a.r, a.c, b.c) && vClear(b.c, a.r, b.r)) return [a, k, b];
+    }
+    {
+      const k = { r: b.r, c: a.c };   // 竖 a→k，横 k→b
+      if ((isEnd(k) || grid[k.r][k.c] === 0) && vClear(a.c, a.r, b.r) && hClear(b.r, a.c, b.c)) return [a, k, b];
     }
     // 两转弯（扫含边框的每一行/列做桥）
     for (let r = 0; r <= rows + 1; r++) {
@@ -189,7 +203,7 @@
   /* ═══════════════════════════ 游戏状态 ═══════════════════════════ */
   const L = {
     hooks: {},
-    difficulty: 'easy',
+    levelIndex: 0,
     grid: [],                 // (rows+2)×(cols+2)
     rows: 6, cols: 6, types: 6,
     selected: null,
@@ -205,14 +219,26 @@
 
     init(hooks) {
       this.hooks = hooks || {};
-      this.restore() || this.newGame('easy');
+      this.restore() || this.newGame(0);
       this.bindInput();
       setInterval(() => this.tickTimer(), 500);
     },
 
-    newGame(difficulty) {
-      const d = CONFIG.difficulties[difficulty] || CONFIG.difficulties.easy;
-      this.difficulty = CONFIG.difficulties[difficulty] ? difficulty : 'easy';
+    /** 关卡信息（菜单显示用） */
+    levelInfo() {
+      const gl = window.Coins ? window.Coins.gameLevels('llk') : { progress: 0 };
+      return {
+        progress: gl.progress | 0,
+        next: Math.min(gl.progress | 0, CONFIG.levelCount - 1),
+        total: CONFIG.levelCount,
+        cleared: Object.keys(gl.cleared || {}).length,
+      };
+    },
+
+    newGame(levelIndex) {
+      const idx = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
+      const d = CONFIG.levels[idx];
+      this.levelIndex = idx;
       this.rows = d.rows; this.cols = d.cols; this.types = d.types;
       this.grid = generateGrid(this.rows, this.cols, this.types, rng);
       this.totalPairs = (this.rows * this.cols) / 2;
@@ -229,7 +255,7 @@
       this.render();
       this.updateHud();
       this.persist();
-      this.hooks.onGameStart?.({ game: 'llk', difficulty: this.difficulty });
+      this.hooks.onGameStart?.({ game: 'llk', levelIndex: this.levelIndex });
     },
 
     /* ── 渲染 ── */
@@ -355,12 +381,14 @@
       this.over = true;
       this.elapsedMs = this.elapsed();
       let isRecord = false;
+      let levelCoins = 0;
+      const tier = CONFIG.levels[this.levelIndex].tier;
       if (window.Coins) {
         const g = window.Coins.gameStats('llk');
         g.clears = (g.clears | 0) + 1;
-        const key = 'cleared' + this.difficulty[0].toUpperCase() + this.difficulty.slice(1);
+        const key = 'cleared' + tier[0].toUpperCase() + tier.slice(1);
         g[key] = (g[key] | 0) + 1;
-        const bkey = 'best' + this.difficulty[0].toUpperCase() + this.difficulty.slice(1) + 'Time';
+        const bkey = 'best' + tier[0].toUpperCase() + tier.slice(1) + 'Time';
         if (!(g[bkey] > 0) || this.elapsedMs < (g[bkey] | 0)) {
           isRecord = true;
           g[bkey] = this.elapsedMs;
@@ -368,21 +396,33 @@
         if (this.elapsedMs <= 2 * 60 * 1000) g.fastClears = (g.fastClears | 0) + 1;
         const res = window.Coins.claimGameFinish({ moves: this.removedPairs, score: 0, isRecord });
         this.coinsEarned += res.total | 0;
+        const lv = window.Coins.claimGameLevel('llk', this.levelIndex, CONFIG.levelCoins[this.levelIndex]);
+        levelCoins = lv.coins;
+        this.coinsEarned += lv.coins;
         this.newAchievements = window.Coins.commitStats();
       }
       this.persist();
       this.updateHud();
-      const name = CONFIG.difficulties[this.difficulty].name;
-      overlayBigEl.textContent = '🎉 连连看完成！';
+      const isLast = this.levelIndex >= CONFIG.levelCount - 1;
+      overlayBigEl.textContent = isLast ? '🎉 闯关全通！' : `🎉 第 ${this.levelIndex + 1} 关通过！`;
       overlaySubEl.innerHTML =
-        `${name} · <b>${fmtTime(this.elapsedMs)}</b> · ${this.rows}×${this.cols} · 本局金币 +${this.coinsEarned}` +
-        (isRecord ? '<br>🏆 最快纪录！' : '');
+        `用时 <b>${fmtTime(this.elapsedMs)}</b> · ${this.rows}×${this.cols} · 本局金币 +${this.coinsEarned}` +
+        (levelCoins ? `<br>🎁 首通奖励 +${levelCoins}` : '') +
+        (isRecord ? ' · 🏆 最快纪录！' : '');
+      const nextBtn = document.getElementById('llk-next');
+      if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
       overlayEl.classList.remove('hidden');
       this.hooks.onGameEnd?.({
-        game: 'llk', difficulty: this.difficulty, pairs: this.removedPairs,
+        game: 'llk', levelIndex: this.levelIndex, pairs: this.removedPairs,
         timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
       });
       if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
+      return true;
+    },
+
+    nextLevel() {
+      if (this.levelIndex >= CONFIG.levelCount - 1) return false;
+      this.newGame(this.levelIndex + 1);
       return true;
     },
 
@@ -396,7 +436,7 @@
       if (timeEl.textContent !== t) timeEl.textContent = t;
     },
     updateHud() {
-      diffEl.textContent = CONFIG.difficulties[this.difficulty].name;
+      diffEl.textContent = `第 ${this.levelIndex + 1} 关`;
       timeEl.textContent = fmtTime(this.elapsed());
       remainEl.textContent = `${this.totalPairs - this.removedPairs} 对`;
       coinsEl.textContent = '+' + this.coinsEarned;
@@ -408,7 +448,7 @@
     /* ── 存档 ── */
     snapshotState() {
       return {
-        difficulty: this.difficulty,
+        levelIndex: this.levelIndex,
         grid: this.grid.map((row) => row.slice()),
         rows: this.rows, cols: this.cols, types: this.types,
         totalPairs: this.totalPairs, removedPairs: this.removedPairs,
@@ -417,8 +457,8 @@
       };
     },
     restoreState(s) {
-      this.difficulty = CONFIG.difficulties[s.difficulty] ? s.difficulty : 'easy';
-      const d = CONFIG.difficulties[this.difficulty];
+      this.levelIndex = Math.min(Math.max(s.levelIndex | 0, 0), CONFIG.levelCount - 1);
+      const d = CONFIG.levels[this.levelIndex];
       this.rows = d.rows; this.cols = d.cols; this.types = d.types;
       this.grid = s.grid.map((row) => row.slice());
       this.totalPairs = s.totalPairs | 0 || (this.rows * this.cols) / 2;
@@ -461,7 +501,7 @@
         if (e.target.classList.contains('armed')) {
           btnRestart.classList.remove('armed');
           btnRestart.textContent = '重新开始';
-          this.newGame(this.difficulty);
+          this.newGame(this.levelIndex);
         } else {
           btnRestart.classList.add('armed');
           btnRestart.textContent = '确定重开？';
@@ -488,7 +528,8 @@
     config: CONFIG,
     snapshot() {
       return {
-        difficulty: L.difficulty,
+        difficulty: L.levelIndex,
+        levelIndex: L.levelIndex,
         rows: L.rows, cols: L.cols,
         grid: L.grid.map((row) => row.slice()),
         remaining: L.totalPairs - L.removedPairs,
@@ -497,15 +538,19 @@
         coinsEarned: L.coinsEarned,
       };
     },
-    newGame(difficulty) { return L.newGame(difficulty); },
+    newGame(levelIndex) { return L.newGame(levelIndex); },
+    nextLevel() { return L.nextLevel(); },
+    levelInfo() { return L.levelInfo(); },
     tapTile(r, c) { return L.tapTile(r, c); },
     findPair() { return findAnyPair(L.grid, L.rows, L.cols); },
+    findPath(a, b) { return findPath(L.grid, L.rows, L.cols, a, b); },
     hasMove() { return !!findAnyPair(L.grid, L.rows, L.cols); },
     isSolvable() { return solvableGreedy(L.grid, L.rows, L.cols); },
     /** 直接摆盘（verify 用）：grid 为 (rows+2)×(cols+2) 数组 */
-    setupBoard(grid, difficulty = 'easy') {
-      const d = CONFIG.difficulties[difficulty] || CONFIG.difficulties.easy;
-      L.difficulty = difficulty;
+    setupBoard(grid, levelIndex = 0) {
+      const idx = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
+      const d = CONFIG.levels[idx];
+      L.levelIndex = idx;
       L.rows = d.rows; L.cols = d.cols; L.types = d.types;
       L.grid = grid.map((row) => row.slice());
       L.totalPairs = (L.rows * L.cols) / 2;

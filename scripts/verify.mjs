@@ -1031,8 +1031,11 @@ try {
     await sleep(150);
     await click(cdp, '#row-llk');
     await sleep(200);
-    const lkMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-llk').classList.contains('hidden'), cards: document.querySelectorAll('#llk-diff-grid .mode-card').length })`);
-    await click(cdp, '#llk-diff-grid [data-diff="easy"]');
+    const lkMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-llk').classList.contains('hidden'), start: !!document.getElementById('llk-start'), info: (document.getElementById('llk-level-info') || {}).textContent || '' })`);
+    await click(cdp, '#llk-start');
+    await sleep(150);
+    const lkPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
+    await click(cdp, '#lvlp-continue');
     await sleep(250);
     const lkNew = await evalExpr(cdp, `(() => {
       const s = window.__llk.snapshot();
@@ -1067,43 +1070,64 @@ try {
     await sleep(200);
     const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const lkPaidOk = (wL0 - wL1) === 20;
-    // 通关：摆两块同图案 → 真实点击消除 → 弹层
+    // 通关：摆两块同图案（边框环格式 8×8 = 6×6 盘 + 一圈空沿）→ 真实点击消除 → 弹层 + 关卡进度推进
     const g2 = Array.from({ length: 8 }, () => new Array(8).fill(0));
     g2[1][1] = 1; g2[1][2] = 1;
-    await evalExpr(cdp, `window.__llk.setupBoard(${JSON.stringify(g2)}, 'easy')`);
+    await evalExpr(cdp, `window.__llk.setupBoard(${JSON.stringify(g2)}, 0)`);
     await sleep(150);
     await click(cdp, cellSel({ r: 1, c: 1 }));
     await sleep(120);
     await click(cdp, cellSel({ r: 1, c: 2 }));
     await sleep(250);
-    const lkWin = await evalExpr(cdp, `({ ...window.__llk.snapshot(), overlay: !document.getElementById('llk-overlay').classList.contains('hidden') })`);
-    const lkWinOk = lkWin.over === true && lkWin.overlay;
+    const lkWin = await evalExpr(cdp, `({ ...window.__llk.snapshot(), overlay: !document.getElementById('llk-overlay').classList.contains('hidden'), progress: window.__llk.levelInfo().progress })`);
+    const lkWinOk = lkWin.over === true && lkWin.overlay && lkWin.progress >= 1;
     llkShots.push(await shot(cdp, '20-llk-win.png'));
     await click(cdp, '#llk-to-hub');
     await sleep(150);
-    // 存档：新局 → reload 后保留
-    await evalExpr(cdp, `window.__llk.newGame('medium')`);
+    // 存档：新关 → reload 后保留
+    await evalExpr(cdp, `window.__llk.newGame(5)`);
     await sleep(150);
     const lkBefore = await evalExpr(cdp, 'window.__llk.snapshot()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__llk && !!window.__gamebox', 15000);
     await sleep(300);
     const lkRestored = await evalExpr(cdp, 'window.__llk.snapshot()');
-    const lkPersistOk = lkRestored.difficulty === 'medium' && lkRestored.remaining === lkBefore.remaining;
+    const lkPersistOk = lkRestored.levelIndex === 5 && lkRestored.remaining === lkBefore.remaining;
 
-    const ok = lkMenu.visible && lkMenu.cards === 4 && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove
+    // 寻路回归锁定：连线任何一段都不得穿越方块（第 35 轮一转弯横段漏检 bug）
+    const pathOk = await evalExpr(cdp, `(() => {
+      const G = window.__llk;
+      const g = Array.from({ length: 8 }, () => new Array(8).fill(0));
+      g[2][2] = 1; g[4][4] = 1;
+      g[2][3] = 2; g[2][4] = 2; g[3][4] = 2; g[4][3] = 3;
+      G.setupBoard(g, 0);
+      const p = G.findPath({ r: 2, c: 2 }, { r: 4, c: 4 });
+      if (!p || p.length < 2) return false;
+      for (let i = 0; i < p.length - 1; i++) {
+        const A = p[i], B = p[i + 1];
+        if (A.r === B.r) {
+          for (let c = Math.min(A.c, B.c) + 1; c < Math.max(A.c, B.c); c++) if (g[A.r][c] !== 0) return false;
+        } else if (A.c === B.c) {
+          for (let r = Math.min(A.r, B.r) + 1; r < Math.max(A.r, B.r); r++) if (g[r][A.c] !== 0) return false;
+        } else return false;
+      }
+      return true;
+    })()`);
+
+    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
-      && lkPaidOk && lkWinOk && lkPersistOk;
-    record('llk', 'llk', '连连看：可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
+      && lkPaidOk && lkWinOk && lkPersistOk && pathOk;
+    record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
-        menu: lkMenu,
+        menu: { ...lkMenu, prompt: lkPrompt },
         generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove, ...lkNew },
         remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
         hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
         shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },
         paidTool: { ok: lkPaidOk, charged: wL0 - wL1 },
         win: { ok: lkWinOk, overlay: lkWin.overlay },
-        persist: { ok: lkPersistOk, difficulty: lkRestored.difficulty },
+        persist: { ok: lkPersistOk, levelIndex: lkRestored.levelIndex },
+        pathNoCross: { ok: pathOk, note: '连线任意段不得穿越方块（一转弯横段漏检修复锁定）' },
       }, { screenshots: llkShots });
   } catch (e) {
     record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });
@@ -1116,8 +1140,11 @@ try {
     await sleep(150);
     await click(cdp, '#row-tetris');
     await sleep(200);
-    const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), cards: document.querySelectorAll('#tt-diff-grid .mode-card').length })`);
-    await click(cdp, '#tt-diff-grid [data-diff="easy"]');
+    const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), start: !!document.getElementById('tt-start') })`);
+    await click(cdp, '#tt-start');
+    await sleep(150);
+    const ttPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
+    await click(cdp, '#lvlp-continue');
     await sleep(250);
     const ttNew = await evalExpr(cdp, `(() => { const s = window.__tetris.snapshot(); return { cells: document.querySelectorAll('#tt-board .tt-cell').length, piece: !!s.piece, level: s.level }; })()`);
     // 键盘：左移/旋转/软降
@@ -1133,12 +1160,23 @@ try {
     // 消行：底行缺口 + O 块硬降 → 消 1 行（真实键盘空格）
     const b = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b[19][c] = 'T';
-    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12, levelIndex: 0, targetLines: 20 })`);
     await sleep(120);
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttAfterClear = await evalExpr(cdp, 'window.__tetris.snapshot()');
     const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100;
+    // 闯关达标：4/5 行再消 1 行 → 通关弹层 + 进度推进 + 下一关
+    const b3 = Array.from({ length: 20 }, () => new Array(10).fill(''));
+    for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b3[19][c] = 'T';
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b3)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 4, level: 1, piecesPlaced: 12, levelIndex: 0, targetLines: 5 })`);
+    await sleep(120);
+    await pressKey(cdp, 'space');
+    await sleep(250);
+    const ttClear = await evalExpr(cdp, `({ ...window.__tetris.snapshot(), overlay: !document.getElementById('tt-overlay').classList.contains('hidden'), progress: window.__tetris.levelInfo().progress })`);
+    const ttLevelOk = ttClear.over === true && ttClear.overlay && ttClear.progress >= 1;
+    await click(cdp, '#tt-nextlevel');
+    await sleep(250);
     // 结束：出生点被堵 → 弹层 + 结算入账
     const b2 = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 3; c <= 6; c++) b2[0][c] = 'T';
@@ -1149,26 +1187,27 @@ try {
     ttShots.push(await shot(cdp, '21-tetris-over.png'));
     await click(cdp, '#tt-to-hub');
     await sleep(150);
-    // 存档：重开中等 → reload 保留
-    await evalExpr(cdp, `window.__tetris.newGame('medium')`);
+    // 存档：重开第 5 关 → reload 保留
+    await evalExpr(cdp, `window.__tetris.newGame(4)`);
     await sleep(150);
     const ttBefore = await evalExpr(cdp, 'window.__tetris.snapshot()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__tetris && !!window.__gamebox', 15000);
     await sleep(300);
     const ttRestored = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttPersistOk = ttRestored.level === ttBefore.level && ttRestored.score === ttBefore.score;
+    const ttPersistOk = ttRestored.levelIndex === 4 && ttRestored.level === ttBefore.level && ttRestored.score === ttBefore.score;
 
-    const ok = ttMenu.visible && ttMenu.cards === 4 && ttNew.cells === 200 && ttNew.piece
-      && ttMoveOk && ttClearOk && ttOverOk && ttPersistOk;
-    record('tetris', 'tetris', '俄罗斯方块：移动/旋转/硬降消行/结束结算/存档', ok ? 'PASS' : 'FAIL',
+    const ok = ttMenu.visible && ttMenu.start && ttPrompt && ttNew.cells === 200 && ttNew.piece
+      && ttMoveOk && ttClearOk && ttLevelOk && ttOverOk && ttPersistOk;
+    record('tetris', 'tetris', '俄罗斯方块：闯关模式/移动旋转/硬降消行/过关/结束结算/存档', ok ? 'PASS' : 'FAIL',
       {
-        menu: ttMenu,
+        menu: { ...ttMenu, prompt: ttPrompt },
         board: { ok: ttNew.cells === 200 && ttNew.piece, ...ttNew },
         moveRotate: { ok: ttMoveOk, before: p0, after: p1 },
         lineClear: { ok: ttClearOk, lines: ttAfterClear.lines, score: ttAfterClear.score },
+        levelClear: { ok: ttLevelOk, overlay: ttClear.overlay, progress: ttClear.progress },
         gameOver: { ok: ttOverOk, overlay: ttOver.overlay },
-        persist: { ok: ttPersistOk, level: ttRestored.level },
+        persist: { ok: ttPersistOk, levelIndex: ttRestored.levelIndex },
       }, { screenshots: ttShots });
   } catch (e) {
     record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });
@@ -1202,12 +1241,23 @@ try {
     steps.push({ nav: '五子棋菜单 → 主页', ok: await enterAndBack('#row-gomoku', '#gm-menu-back', 'view-hub') });
     steps.push({ nav: '五子棋游戏 → 菜单', ok: await enterAndBack('#row-gomoku', '#gm-back', 'view-gomoku', '#gm-mode-grid [data-gmode="ai-easy"]') });
     await click(cdp, '#gm-menu-back'); await sleep(150);
-    steps.push({ nav: '连连看菜单 → 主页', ok: await enterAndBack('#row-llk', '#llk-menu-back', 'view-hub') });
-    steps.push({ nav: '连连看游戏 → 菜单', ok: await enterAndBack('#row-llk', '#llk-back', 'view-llk', '#llk-diff-grid [data-diff="easy"]') });
+    // 连连看/方块闯关流程：菜单 → 提示框 → 继续 → 游戏 → 返回
+    await click(cdp, '#row-llk'); await sleep(200);
+    await click(cdp, '#llk-start'); await sleep(150);
+    await click(cdp, '#lvlp-continue'); await sleep(250);
+    const lkInGame = await evalExpr(cdp, "!document.getElementById('view-llkgame').classList.contains('hidden')");
+    await click(cdp, '#llk-back'); await sleep(150);
+    const lkBackMenu = await evalExpr(cdp, "!document.getElementById('view-llk').classList.contains('hidden')");
     await click(cdp, '#llk-menu-back'); await sleep(150);
-    steps.push({ nav: '方块菜单 → 主页', ok: await enterAndBack('#row-tetris', '#tt-menu-back', 'view-hub') });
-    steps.push({ nav: '方块游戏 → 菜单', ok: await enterAndBack('#row-tetris', '#tt-back', 'view-tetris', '#tt-diff-grid [data-diff="easy"]') });
+    steps.push({ nav: '连连看闯关流程（提示框→游戏→菜单→主页）', ok: lkInGame && lkBackMenu });
+    await click(cdp, '#row-tetris'); await sleep(200);
+    await click(cdp, '#tt-start'); await sleep(150);
+    await click(cdp, '#lvlp-continue'); await sleep(250);
+    const ttInGame = await evalExpr(cdp, "!document.getElementById('view-tetrisgame').classList.contains('hidden')");
+    await click(cdp, '#tt-back'); await sleep(150);
+    const ttBackMenu = await evalExpr(cdp, "!document.getElementById('view-tetris').classList.contains('hidden')");
     await click(cdp, '#tt-menu-back'); await sleep(150);
+    steps.push({ nav: '方块闯关流程（提示框→游戏→菜单→主页）', ok: ttInGame && ttBackMenu });
     const ok = steps.every((s) => s.ok);
     record('navigation', 'navigation', '全部返回键导航回归（12 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
