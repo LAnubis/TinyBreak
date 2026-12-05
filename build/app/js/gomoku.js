@@ -139,28 +139,25 @@
       board[cd.r][cd.c] = 0;
       if (w) return cd;
     }
-    // 2. 堵对方一步成五
+    // 2. 堵对方一步成五（普通档 35% 漏堵 —— 新手也要赢得着）
     for (const cd of near) {
       board[cd.r][cd.c] = opp;
       const w = makesFive(board, cd.r, cd.c, opp);
       board[cd.r][cd.c] = 0;
-      if (w) return cd;
+      if (w) {
+        if (level === 'easy' && Math.random() < 0.35) break;   // 看漏了
+        return cd;
+      }
     }
 
-    const defW = level === 'easy' ? 0.55 : 0.95;
+    const defW = level === 'easy' ? 0.2 : 0.95;
     const depth = CONFIG.searchDepth[level] ?? 0;
-    const cands = candidates(board, me, depth > 0 ? CONFIG.candidateK : 5, defW);
+    const cands = candidates(board, me, depth > 0 ? CONFIG.candidateK : 10, defW);
     if (!cands.length) return near[0];
 
     if (depth === 0) {
-      // 普通档：top-5 加权随机（不把新手打死）
-      const weights = [0.45, 0.25, 0.15, 0.1, 0.05];
-      let r = Math.random();
-      for (let i = 0; i < cands.length; i++) {
-        r -= weights[i] ?? 0.02;
-        if (r <= 0) return cands[i];
-      }
-      return cands[0];
+      // 普通档：top-10 均匀随机 —— 只顾自己连线、不做防守陷阱（像刚会规则的新手）
+      return cands[Math.floor(Math.random() * Math.min(10, cands.length))];
     }
 
     let best = null, bestV = -Infinity;

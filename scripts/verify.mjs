@@ -1003,7 +1003,7 @@ try {
     await click(cdp, '#gm-to-hub');
     await sleep(150);
 
-    // AI：成五必取 / 必堵 / 各档落子合法（纯逻辑）+ 真实对局应手
+    // AI：成五必取 / 必堵 / 各档落子合法（纯逻辑）+ 普通档"软"断言（漏堵率合理）+ 真实对局应手
     const gmAi = await evalExpr(cdp, `(() => {
       const G = window.__gomoku;
       const mk = () => Array.from({ length: 15 }, () => new Array(15).fill(0));
@@ -1022,7 +1022,15 @@ try {
         const m = G.aiMove(lv);
         if (!m || b3[m.r][m.c] !== 0) { legal = false; break; }
       }
-      return { winOk, blockOk, legal };
+      // 普通档软度：对"被叫杀"局面 30 次决策的堵杀率应明显 <100% 且不为 0（第 45 轮调难度）
+      let blocked = 0;
+      for (let t = 0; t < 30; t++) {
+        const b4 = mk(); for (let c = 1; c <= 4; c++) b4[7][c] = 1;
+        G.setupBoard(b4, 2, { mode: 'ai', aiLevel: 'easy' });
+        const m = G.aiMove('easy');
+        if (m && m.r === 7 && (m.c === 0 || m.c === 5)) blocked++;
+      }
+      return { winOk, blockOk, legal, easyBlockRate: blocked / 30 };
     })()`);
     await evalExpr(cdp, `window.__gomoku.newGame({ mode: 'ai', aiLevel: 'medium' }); window.__gamebox.showView('gomokugame')`);
     await sleep(150);
@@ -1030,7 +1038,7 @@ try {
     await clickAt(box.x + (box.w / 16) * 8, box.y + (box.w / 16) * 8);
     await waitFor(cdp, 'window.__gomoku.snapshot().moves === 2 && !window.__gomoku.snapshot().busy', 5000);
     const gmAiReal = await evalExpr(cdp, 'window.__gomoku.snapshot()');
-    const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAiReal.moves === 2 && gmAiReal.turn === 1;
+    const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAi.easyBlockRate > 0.3 && gmAi.easyBlockRate < 0.9 && gmAiReal.moves === 2 && gmAiReal.turn === 1;
     gmShots.push(await shot(cdp, '19-gomoku-game.png'));
 
     // 存档：reload 后对局保留
