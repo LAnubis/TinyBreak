@@ -73,7 +73,7 @@
   let achGameTab = '2048';
   function renderAchTabs() {
     const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
-    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看', tetris: '方块' };
+    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看', tetris: '方块', merge: '合成' };
     $('#ach-tabs').innerHTML = games
       .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
       .join('');
@@ -154,6 +154,7 @@
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
+    { id: 'merge', go: 'merge', cat: 'xian', em: '🍰', name: '合成小厨房', desc: '合成食材 · 完成订单', tag: '12 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
@@ -269,6 +270,8 @@
     $('#llk-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#mg-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#mg-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
     if (lkl) {
@@ -278,6 +281,11 @@
     const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
       $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
+    }
+    const mgl = window.MergeGame && window.MergeGame.levelInfo ? window.MergeGame.levelInfo() : null;
+    if (mgl) {
+      $('#mg-level-info').textContent = `第 ${mgl.next + 1} 关 / 共 ${mgl.total} 关`;
+      $('#mg-level-desc').textContent = `已通过 ${mgl.cleared} 关 · 合成食材完成订单`;
     }
     renderGames();
     renderSkins();
@@ -622,6 +630,42 @@
   });
   $('#llk-to-hub').addEventListener('click', () => showView('hub'));
 
+  /* ── 合成小厨房 ── */
+  window.MergeGame.init({
+    onGameStart() { window.Coins.markLastGame('merge'); renderHub(); },
+    onGameEnd({ levelIndex, merges, spawnsUsed, coinsEarned, isRecord }) {
+      renderHub();
+      showToast(`🍰 合成小厨房第 ${levelIndex + 1} 关：合成 ${merges} 次 · 用料 ${spawnsUsed}${isRecord ? ' · 🏆 最省' : ''}${coinsEarned ? `｜+${coinsEarned} 金币` : ''}`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+  $('#mg-menu-back').addEventListener('click', () => showView('hub'));
+  $('#mg-back').addEventListener('click', () => showView('merge'));
+  $('#mg-start').addEventListener('click', async () => {
+    const info = window.MergeGame.levelInfo();
+    const choice = window.UILevelPrompt
+      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
+      : 'continue';
+    if (choice === 'cancel') return;
+    if (choice === 'restart') window.Coins.resetGameLevel('merge');
+    window.MergeGame.newGame(choice === 'restart' ? 0 : info.next);
+    showView('mergegame');
+    renderHub();
+  });
+  $('#mg-next').addEventListener('click', () => {
+    window.MergeGame.nextLevel();
+    renderHub();
+  });
+  $('#mg-again').addEventListener('click', () => {
+    window.MergeGame.newGame(window.MergeGame.levelIndex);
+  });
+  $('#mg-to-hub').addEventListener('click', () => showView('hub'));
+
   /* ── 俄罗斯方块 ── */
   window.GameTetris.init({
     onGameStart() { window.Coins.markLastGame('tetris'); renderHub(); },
@@ -645,6 +689,9 @@
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();
   if (daily) showToast(`📅 今日签到 +${daily.amount} 金币（第 ${daily.day} 天）`);
+  /* 离线回归礼：离开 ≥4 小时回来领取 */
+  const rb = window.Coins.claimReturnBonus();
+  if (rb) showToast(`🎁 离线回归礼 +${rb.amount} 金币`);
   }).catch((e) => {
     console.error('存储初始化失败：', e);
     window.Coins.init();   // 兜底：内存模式仍可玩（仅不落盘）

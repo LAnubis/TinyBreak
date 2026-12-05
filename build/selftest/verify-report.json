@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T07:23:00.560Z",
+  "generatedAt": "2026-12-05T07:29:27.224Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,21 +43,21 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048",
+      "name": "大厅方案B（分类芯片+双列卡片）/成就八标签/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 6,
+          "gameCards": 7,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
         },
         "chipCounts": {
-          "all": 6,
+          "all": 7,
           "zhi": 3,
           "qi": 1,
-          "xian": 2
+          "xian": 3
         },
         "safeArea": {
           "ok": true
@@ -72,7 +72,8 @@
           "sudoku": 6,
           "gomoku": 10,
           "llk": 6,
-          "tetris": 6
+          "tetris": 6,
+          "merge": 6
         },
         "settingsSkinEntry": {
           "ok": true,
@@ -244,7 +245,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005399999976158142,
+          "avgMsPerMove": 0.004199999988079071,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -721,7 +722,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.6333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -915,7 +916,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -930,9 +931,50 @@
       }
     },
     {
+      "id": "merge",
+      "contract": "merge",
+      "name": "合成小厨房：闯关/合成链/订单完成/存档/离线回归礼",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "start": true,
+          "info": "第 1 关 / 共 12 关",
+          "prompt": true
+        },
+        "spawn": {
+          "ok": true,
+          "ones": 2,
+          "used": 2
+        },
+        "merge": {
+          "ok": true,
+          "a": 0,
+          "b": 2,
+          "merges": 1
+        },
+        "win": {
+          "ok": true,
+          "overlay": true,
+          "progress": 1,
+          "coins": 110
+        },
+        "persist": {
+          "ok": true,
+          "levelIndex": 5
+        },
+        "returnBonus": {
+          "ok": true
+        }
+      },
+      "evidence": {
+        "screenshots": []
+      }
+    },
+    {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（12 条路径）",
+      "name": "全部返回键导航回归（14 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -974,6 +1016,10 @@
           },
           {
             "nav": "方块闯关流程（提示框→游戏→菜单→主页）",
+            "ok": true
+          },
+          {
+            "nav": "合成厨房流程（提示框→游戏→菜单→主页）",
             "ok": true
           }
         ]
@@ -1026,8 +1072,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6980,
-          "after": 6980
+          "before": 7260,
+          "after": 7260
         }
       },
       "evidence": {
@@ -1039,8 +1085,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 15,
+    "passed": 16,
     "failed": 0,
-    "total": 15
+    "total": 16
   }
 }
