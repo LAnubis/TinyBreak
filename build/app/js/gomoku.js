@@ -19,6 +19,17 @@
     aiDelayMs: { easy: 260, medium: 340, hard: 460 },   // AI 应手节奏（含"思考感"）
     searchDepth: { easy: 0, medium: 2, hard: 4 },       // 搜索深度：普通不搜
     candidateK: 6,                   // 每层候选点宽度
+    /* ⚡ 技能对战（第 45 轮）：内力经济 + 4 技能（数值集中可调）
+       规则：技能是回合内【免费动作】（不消耗落子）；落子 +20 内力；开局各 40。 */
+    skillManaStart: 40,
+    skillManaGain: 20,
+    skillManaCap: 200,
+    skills: [
+      { id: 'rewind', icon: '⏪', name: '时光倒流', cost: 40, desc: '双方各退一手' },
+      { id: 'blast', icon: '💥', name: '力拔山兮', cost: 60, desc: '炸毁十字五格' },
+      { id: 'move', icon: '🌪', name: '飞沙走石', cost: 100, desc: '搬走对手一子' },
+      { id: 'freeze', icon: '🧊', name: '静如止水', cost: 140, desc: '对手跳过一手' },
+    ],
   };
 
   const N = CONFIG.size;
@@ -186,6 +197,9 @@
   const overlaySubEl = document.getElementById('gm-overlay-sub');
   const btnUndo = document.getElementById('gm-undo');
   const btnRestart = document.getElementById('gm-restart');
+  const skillBarEl = document.getElementById('gm-skills');
+  const manaFillEl = document.getElementById('gm-mana-fill');
+  const manaTextEl = document.getElementById('gm-mana-text');
 
   /* ═══════════════════════════ 游戏状态 ═══════════════════════════ */
   const G = {
@@ -205,6 +219,14 @@
     thinking: false,
     newAchievements: null,
     stones: new Map(),
+    /* ⚡ 技能对战 */
+    skillMode: false,
+    mana: { 1: CONFIG.skillManaStart, 2: CONFIG.skillManaStart },
+    skipNext: false,
+    pendingSkill: null,      // 'blast' | 'move'（瞄准中）
+    pendingPick: null,       // 飞沙走石：已选中的对手子
+    skillUses: 0,
+    blastUses: 0,
 
     init(hooks) {
       this.hooks = hooks || {};
@@ -257,6 +279,7 @@
     newGame(opts = {}) {
       if (opts.mode) this.mode = opts.mode;
       if (opts.aiLevel) this.aiLevel = opts.aiLevel;
+      this.skillMode = !!opts.skills;
       this.board = Array.from({ length: N }, () => new Array(N).fill(0));
       this.turn = 1;
       this.moves = [];
@@ -269,26 +292,140 @@
       this.coinsEarned = 0;
       this.thinking = false;
       this.newAchievements = null;
+      this.mana = { 1: CONFIG.skillManaStart, 2: CONFIG.skillManaStart };
+      this.skipNext = false;
+      this.pendingSkill = null;
+      this.pendingPick = null;
+      this.skillUses = 0;
+      this.blastUses = 0;
       hideOverlay();
       this.rerender();
       this.updateHud();
       this.persist();
-      this.hooks.onGameStart?.({ game: 'gomoku', mode: this.mode, aiLevel: this.aiLevel });
+      this.hooks.onGameStart?.({ game: 'gomoku', mode: this.mode, aiLevel: this.aiLevel, skills: this.skillMode });
     },
 
     placeAt(r, c) {
       if (this.over || this.thinking || !inB(r, c) || this.board[r][c] !== 0) return false;
       if (!this.started) { this.started = true; this.startTs = Date.now(); }
-      this.board[r][c] = this.turn;
-      this.moves.push({ r, c, player: this.turn });
-      this.renderStone(r, c, this.turn);
-      if (makesFive(this.board, r, c, this.turn)) return this.settleWin(this.turn);
+      const me = this.turn;
+      this.board[r][c] = me;
+      this.moves.push({ r, c, player: me });
+      if (this.skillMode) this.mana[me] = Math.min(CONFIG.skillManaCap, this.mana[me] + CONFIG.skillManaGain);
+      this.renderStone(r, c, me);
+      if (makesFive(this.board, r, c, me)) return this.settleWin(me);
       if (this.moves.length >= N * N) return this.settleWin(0);
-      this.turn = 3 - this.turn;
+      this.turn = 3 - me;
+      if (this.skillMode && this.skipNext) {
+        this.skipNext = false;
+        this.turn = me;                       // 静如止水：对手跳过一手
+        this.hooks.onToast?.('🧊 静如止水生效：对手跳过一手');
+      }
       this.persist();
       this.updateHud();
       if (this.mode === 'ai' && this.turn === 2) this.scheduleAi();
       return true;
+    },
+
+    /* ── ⚡ 技能（回合内免费动作：先放技能再落子；内力消耗见 CONFIG.skills） ── */
+    canUseSkill(id) {
+      const s = CONFIG.skills.find((x) => x.id === id);
+      return !!(s && this.skillMode && !this.over && this.mana[this.turn] >= s.cost);
+    },
+
+    useSkill(id, target) {
+      if (!this.canUseSkill(id)) return false;
+      const s = CONFIG.skills.find((x) => x.id === id);
+      const p = this.turn;
+      const removeStone = (r, c) => {
+        this.board[r][c] = 0;
+        const key = r * N + c;
+        this.stones.get(key)?.remove();
+        this.stones.delete(key);
+      };
+      if (id === 'rewind') {
+        let n = 0;
+        while (n < 2 && this.moves.length) {
+          const m = this.moves.pop();
+          removeStone(m.r, m.c);
+          n++;
+        }
+        this.turn = this.moves.length ? (3 - this.moves[this.moves.length - 1].player) : 1;
+        this.mana[p] -= s.cost;
+        this.hooks.onToast?.('⏪ 时光倒流：双方各退一手');
+      } else if (id === 'freeze') {
+        this.skipNext = true;
+        this.mana[p] -= s.cost;
+        this.hooks.onToast?.('🧊 静如止水：对手下一手将被跳过');
+      } else if (id === 'blast') {
+        if (!target || !inB(target.r, target.c)) return false;
+        for (const [dr, dc] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const r = target.r + dr, c = target.c + dc;
+          if (inB(r, c)) removeStone(r, c);
+        }
+        this.mana[p] -= s.cost;
+        this.blastUses += 1;
+        this.hooks.onToast?.('💥 力拔山兮：十字五格已炸毁');
+      } else if (id === 'move') {
+        const from = target && target.from, to = target && target.to;
+        if (!from || !to || !inB(from.r, from.c) || !inB(to.r, to.c)) return false;
+        const v = this.board[from.r][from.c];
+        if (!v || v === p || this.board[to.r][to.c] !== 0) return false;   // 只能搬对手的子到空位
+        removeStone(from.r, from.c);
+        this.board[to.r][to.c] = v;
+        this.renderStone(to.r, to.c, v);
+        this.mana[p] -= s.cost;
+        this.hooks.onToast?.('🌪 飞沙走石：对手一子已被搬走');
+        if (makesFive(this.board, to.r, to.c, v)) return this.settleWin(v);   // 搬出五连也算（罕见彩蛋）
+      } else return false;
+      this.skillUses += 1;
+      this.pendingSkill = null;
+      this.pendingPick = null;
+      this.persist();
+      this.updateHud();
+      return true;
+    },
+
+    /** AI 技能策略（回合内、落子前）：威胁驱动 + 概率触发 */
+    aiSkillDecision() {
+      if (!this.skillMode || this.over) return;
+      const me = 2, opp = 1;
+      const m = this.mana[me];
+      if (m >= 140 && Math.random() < 0.7) {
+        for (const cd of candidates(this.board, me, 3, 0.9)) {
+          if (cd.s >= 1e4) { this.useSkill('freeze'); return; }   // 自己有成型攻击 → 连下两手
+        }
+      }
+      if (m >= 60 && Math.random() < 0.6) {
+        const oppBest = candidates(this.board, opp, 1, 0)[0];
+        if (oppBest && oppBest.s >= 1e4) { this.useSkill('blast', { r: oppBest.r, c: oppBest.c }); return; }   // 炸对手威胁中心
+      }
+      if (m >= 100 && Math.random() < 0.6) {
+        const mine = candidates(this.board, me, 1, 0)[0];
+        if (mine && mine.s >= 1e5) {
+          for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+              if (this.board[r][c] === opp) {
+                const to = this.findFarEmpty();
+                if (to) { this.useSkill('move', { from: { r, c }, to }); return; }   // 搬走挡路子
+              }
+            }
+          }
+        }
+      }
+      if (m >= 40 && Math.random() < 0.35) {
+        const oppBest = candidates(this.board, opp, 1, 0)[0];
+        if (oppBest && oppBest.s >= 1e4) this.useSkill('rewind');
+      }
+    },
+
+    findFarEmpty() {
+      for (let ring = 6; ring >= 2; ring--) {
+        const r = 7 + (Math.random() < 0.5 ? -ring : ring);
+        const c = 7 + (Math.random() < 0.5 ? -ring : ring);
+        if (inB(r, c) && this.board[r][c] === 0) return { r, c };
+      }
+      return null;
     },
 
     scheduleAi() {
@@ -297,6 +434,7 @@
       const delay = CONFIG.aiDelayMs[this.aiLevel] ?? 300;
       setTimeout(() => {
         if (this.over) { this.thinking = false; return; }
+        this.aiSkillDecision();
         const cd = pickMove(this.board, 2, this.aiLevel);
         this.thinking = false;
         if (cd) this.placeAt(cd.r, cd.c);
@@ -313,6 +451,9 @@
       if (window.Coins) {
         const g = window.Coins.gameStats('gomoku');
         g.totalMoves = (g.totalMoves | 0) + this.moves.length;
+        g.skillUses = (g.skillUses | 0) + this.skillUses;
+        g.blastUses = (g.blastUses | 0) + this.blastUses;
+        if (this.skillMode && winner === 1 && this.mode === 'ai') g.winsSkill = (g.winsSkill | 0) + 1;
         if (this.mode === 'pvp') {
           g.pvpGames = (g.pvpGames | 0) + 1;
         } else if (winner === 1) {
@@ -411,6 +552,21 @@
     },
     updateHud() {
       const freeLeft = Math.max(0, CONFIG.freeUndos - this.undoUsed);
+      if (skillBarEl) {
+        skillBarEl.classList.toggle('hidden', !this.skillMode);
+        if (this.skillMode) {
+          const m = this.mana[this.turn] | 0;
+          if (manaFillEl) manaFillEl.style.width = Math.round((m / CONFIG.skillManaCap) * 100) + '%';
+          if (manaTextEl) manaTextEl.textContent = `内力 ${m}`;
+          for (const s of CONFIG.skills) {
+            const btn = document.getElementById('gm-sk-' + s.id);
+            if (btn) {
+              btn.classList.toggle('afford', m >= s.cost && !this.over);
+              btn.classList.toggle('aiming', this.pendingSkill === s.id);
+            }
+          }
+        }
+      }
       statusEl.textContent = this.over
         ? (this.winner === 0 ? '平局' : this.mode === 'pvp' ? (this.winner === 1 ? '黑方胜' : '白方胜') : (this.winner === 1 ? '你赢了' : 'AI 胜'))
         : this.thinking ? 'AI 思考中…'
@@ -430,6 +586,10 @@
         moves: this.moves.slice(),
         undoUsed: this.undoUsed, over: this.over, winner: this.winner,
         started: this.started, elapsedMs: this.elapsedMs, coinsEarned: this.coinsEarned,
+        skillMode: this.skillMode,
+        mana: { 1: this.mana[1], 2: this.mana[2] },
+        skipNext: this.skipNext,
+        skillUses: this.skillUses, blastUses: this.blastUses,
       };
     },
     restoreState(s) {
@@ -445,6 +605,13 @@
       this.startTs = this.started && !s.over ? Date.now() : 0;
       this.elapsedMs = s.elapsedMs | 0;
       this.coinsEarned = s.coinsEarned | 0;
+      this.skillMode = !!s.skillMode;
+      this.mana = { 1: s.mana?.[1] | 0 || CONFIG.skillManaStart, 2: s.mana?.[2] | 0 || CONFIG.skillManaStart };
+      this.skipNext = !!s.skipNext;
+      this.skillUses = s.skillUses | 0;
+      this.blastUses = s.blastUses | 0;
+      this.pendingSkill = null;
+      this.pendingPick = null;
       this.rerender();
       this.updateHud();
     },
@@ -474,7 +641,24 @@
       };
       boardEl.addEventListener('click', (e) => {
         const { r, c } = pick(e);
-        if (inB(r, c)) this.placeAt(r, c);
+        if (!inB(r, c)) return;
+        // ⚡ 技能瞄准流程：爆炸=点目标；飞沙=先点对手子再点空位
+        if (this.skillMode && this.pendingSkill) {
+          if (this.pendingSkill === 'blast') { this.useSkill('blast', { r, c }); return; }
+          if (this.pendingSkill === 'move') {
+            if (!this.pendingPick) {
+              if (this.board[r][c] !== 0 && this.board[r][c] !== this.turn) {
+                this.pendingPick = { r, c };
+                this.hooks.onToast?.('🌪 已选中棋子，点击空位放置');
+                this.updateHud();
+              }
+              return;
+            }
+            this.useSkill('move', { from: this.pendingPick, to: { r, c } });
+            return;
+          }
+        }
+        this.placeAt(r, c);
       });
       // 落子预览（桌面指针）
       boardEl.addEventListener('mousemove', (e) => {
@@ -507,6 +691,23 @@
           this.newGame();
         } else this.restartArm();
       });
+      // ⚡ 技能按钮：爆炸/飞沙进入瞄准态；时光倒流/静如止水即时释放
+      for (const s of CONFIG.skills) {
+        document.getElementById('gm-sk-' + s.id)?.addEventListener('click', () => {
+          if (!this.skillMode || this.over || this.thinking) return;
+          if ((this.mana[this.turn] | 0) < s.cost) {
+            this.hooks.onToast?.(`内力不足：${s.name} 需 ${s.cost}，当前 ${this.mana[this.turn]}`);
+            return;
+          }
+          if (s.id === 'blast' || s.id === 'move') {
+            this.pendingSkill = this.pendingSkill === s.id ? null : s.id;
+            this.pendingPick = null;
+            this.updateHud();
+          } else {
+            this.useSkill(s.id);
+          }
+        });
+      }
     },
   };
 
@@ -528,14 +729,22 @@
         turn: G.turn, mode: G.mode, aiLevel: G.aiLevel,
         moves: G.moves.length, over: G.over, winner: G.winner,
         busy: G.thinking, undoUsed: G.undoUsed, coinsEarned: G.coinsEarned,
+        skillMode: G.skillMode, mana: { 1: G.mana[1], 2: G.mana[2] },
+        skipNext: G.skipNext, pendingSkill: G.pendingSkill, pendingPick: G.pendingPick,
+        skillUses: G.skillUses, blastUses: G.blastUses,
       };
     },
     newGame(opts) { return G.newGame(opts); },
     placeAt(r, c) { return G.placeAt(r, c); },
+    /** 技能接口（verify 用） */
+    useSkill(id, target) { return G.useSkill(id, target); },
+    canUseSkill(id) { return G.canUseSkill(id); },
+    aiSkillOnce() { return G.aiSkillDecision(); },
+    setMana(p, v) { G.mana[p] = v; G.updateHud(); G.persist(); },
     undo(free) { return G.undo(free); },
     /** 直接摆盘（verify 用）：board=15 行数组（0/1/2） */
     setupBoard(board, turn = 1, opts = {}) {
-      G.newGame({ mode: opts.mode || 'pvp', aiLevel: opts.aiLevel || 'easy' });
+      G.newGame({ mode: opts.mode || 'pvp', aiLevel: opts.aiLevel || 'easy', skills: !!opts.skills });
       G.board = board.map((row) => row.slice());
       G.moves = [];
       for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (G.board[r][c]) G.moves.push({ r, c, player: G.board[r][c] });

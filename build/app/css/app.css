@@ -331,6 +331,41 @@ html, body {
 .gm-stone.pop { animation: gmPop .13s ease; }
 @keyframes gmPop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: .4; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 
+/* ⚡ 五子棋·技能对战 */
+.gm-skillbar { margin: 10px 12px 2px; }
+.gm-mana {
+  position: relative; height: 18px; border-radius: 999px; overflow: hidden;
+  background: var(--cell-bg); border: 1px solid var(--panel-border); margin-bottom: 8px;
+}
+.gm-mana-fill {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 20%;
+  background: linear-gradient(90deg, var(--accent-bg), var(--accent-solid));
+  transition: width .25s ease;
+}
+.gm-mana-text {
+  position: relative; z-index: 1; display: block; text-align: center;
+  font-size: 10.5px; line-height: 18px; font-weight: 700; color: var(--text);
+}
+.gm-skill-row { display: flex; gap: 8px; }
+.gm-skill {
+  flex: 1 1 0; min-width: 0; cursor: pointer; font: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 8px 2px 7px; border-radius: 12px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-dim);
+  transition: transform .12s ease;
+}
+.gm-skill .ic { font-size: 17px; line-height: 1; }
+.gm-skill .nm { font-size: 9.5px; font-weight: 700; }
+.gm-skill .ct { font-size: 9px; opacity: .75; }
+.gm-skill.afford { color: var(--text); border-color: var(--accent-solid); }
+.gm-skill.afford .ct { color: var(--coin-text); opacity: 1; }
+.gm-skill.aiming {
+  background: var(--accent-bg); color: var(--accent-ink); border-color: transparent;
+  box-shadow: var(--accent-glow); animation: gmPulse .9s ease infinite alternate;
+}
+@keyframes gmPulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+.gm-skill:active { transform: scale(.94); }
+
 /* ── 连连看 ── */
 #view-llkgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; position: relative; }
 #view-llkgame .actions { justify-content: center; gap: 8px; }

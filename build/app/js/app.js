@@ -383,7 +383,11 @@
     const card = e.target.closest('.mode-card');
     if (!card) return;
     const g = card.dataset.gmode || 'ai-easy';
-    const opts = g === 'pvp' ? { mode: 'pvp', aiLevel: 'easy' } : { mode: 'ai', aiLevel: g.replace('ai-', '') };
+    let opts;
+    if (g === 'pvp') opts = { mode: 'pvp', aiLevel: 'easy' };
+    else if (g === 'skill-ai') opts = { mode: 'ai', aiLevel: 'medium', skills: true };
+    else if (g === 'skill-pvp') opts = { mode: 'pvp', aiLevel: 'easy', skills: true };
+    else opts = { mode: 'ai', aiLevel: g.replace('ai-', '') };
     window.GameGomoku.newGame(opts);
     showView('gomokugame');
     window.GameGomoku.persist();
@@ -564,7 +568,6 @@
     window.GameGomoku.newGame();
   });
   $('#gm-to-hub').addEventListener('click', () => showView('hub'));
-
   /* ── 连连看 ── */
   window.GameLLK.init({
     onGameStart() { window.Coins.markLastGame('llk'); renderHub(); },

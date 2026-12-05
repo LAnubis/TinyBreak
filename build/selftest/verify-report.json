@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T05:48:45.455Z",
+  "generatedAt": "2026-12-05T06:56:45.396Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -67,7 +67,7 @@
           "global": 5,
           "huarong": 6,
           "sudoku": 6,
-          "gomoku": 6,
+          "gomoku": 10,
           "llk": 6,
           "tetris": 6
         },
@@ -241,7 +241,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.008599999964237213,
+          "avgMsPerMove": 0.006399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
       "details": {
         "menu": {
           "visible": true,
-          "cards": 4
+          "cards": 6
         },
         "turnAlternation": {
           "ok": true,
@@ -717,7 +717,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -819,13 +819,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -860,6 +860,60 @@
         "screenshots": [
           "build/selftest/shots/21-tetris-over.png"
         ]
+      }
+    },
+    {
+      "id": "gomoku-skill",
+      "contract": "gomoku",
+      "name": "技能对战：内力/四技能/AI 用技能/存档",
+      "status": "PASS",
+      "details": {
+        "entry": {
+          "skillMode": true,
+          "mana1": 40,
+          "bar": true
+        },
+        "blast": {
+          "ok": true,
+          "center": 0,
+          "cross": 0,
+          "far": 1,
+          "mana": 140,
+          "blastUses": 1
+        },
+        "rewind": {
+          "ok": true,
+          "moves": 2,
+          "mana": 160,
+          "skillUses": 1
+        },
+        "freeze": {
+          "ok": true,
+          "turn": 1,
+          "skipNext": false,
+          "moves": 4
+        },
+        "move": {
+          "ok": true,
+          "from": 0,
+          "to": 2,
+          "mana": 100,
+          "skillUses": 1
+        },
+        "aiSkill": {
+          "ok": true,
+          "used": 8
+        },
+        "persist": {
+          "ok": true,
+          "mana": {
+            "1": 123,
+            "2": 40
+          }
+        }
+      },
+      "evidence": {
+        "screenshots": []
       }
     },
     {
@@ -972,8 +1026,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 14,
+    "passed": 15,
     "failed": 0,
-    "total": 14
+    "total": 15
   }
 }

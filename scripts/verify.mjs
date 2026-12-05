@@ -317,7 +317,7 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 6 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1049,7 +1049,7 @@ try {
     const gmRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const gmPersistOk = gmRestored.moves === gmAiReal.moves && gmRestored.mode === 'ai';
 
-    const ok = gmMenu.visible && gmMenu.cards === 4 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
+    const ok = gmMenu.visible && gmMenu.cards === 6 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
     record('gomoku', 'gomoku', '五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: gmMenu,
@@ -1273,6 +1273,137 @@ try {
       }, { screenshots: ttShots });
   } catch (e) {
     record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });
+  }
+
+  /* ── gomoku-skill（技能对战：内力经济/四技能/AI 用技能/存档） ── */
+  try {
+    const clickAt2 = async (x, y) => {
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+    };
+    const skShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-gomoku');
+    await sleep(200);
+    await click(cdp, '#gm-mode-grid [data-gmode="skill-ai"]');
+    await sleep(250);
+    const sk0 = await evalExpr(cdp, `(() => {
+      const s = window.__gomoku.snapshot();
+      return { skillMode: s.skillMode, mana1: s.mana[1], bar: !document.getElementById('gm-skills').classList.contains('hidden') };
+    })()`);
+    const box2 = await evalExpr(cdp, `(() => { const r = document.getElementById('gm-board').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width }; })()`);
+    const P2 = (r, c) => ({ x: box2.x + (box2.w / 16) * (c + 1), y: box2.y + (box2.w / 16) * (r + 1) });
+
+    // 力拔山兮：真实按钮瞄准 + 真实点目标 → 十字五格炸毁、扣 60
+    await evalExpr(cdp, `(() => {
+      const b = Array.from({ length: 15 }, () => new Array(15).fill(0));
+      for (const [r, c] of [[7,7],[6,7],[8,7],[7,6],[7,8],[3,3]]) b[r][c] = 1;
+      window.__gomoku.setupBoard(b, 1, { mode: 'ai', aiLevel: 'easy', skills: true });
+      window.__gomoku.setMana(1, 200);
+      return true;
+    })()`);
+    await sleep(150);
+    await click(cdp, '#gm-sk-blast');
+    await sleep(120);
+    await clickAt2(P2(7, 7).x, P2(7, 7).y);
+    await sleep(200);
+    const skBlast = await evalExpr(cdp, `(() => {
+      const s = window.__gomoku.snapshot();
+      const b = s.board;
+      return { center: b[7][7], cross: b[6][7] + b[8][7] + b[7][6] + b[7][8], far: b[3][3], mana: s.mana[1], blastUses: s.blastUses };
+    })()`);
+    const skBlastOk = skBlast.center === 0 && skBlast.cross === 0 && skBlast.far === 1 && skBlast.mana === 140 && skBlast.blastUses === 1;
+
+    // 时光倒流：双方各退一手
+    await evalExpr(cdp, `(() => {
+      const b = Array.from({ length: 15 }, () => new Array(15).fill(0));
+      b[5][5] = 1; b[5][6] = 2; b[6][5] = 1; b[6][6] = 2;
+      window.__gomoku.setupBoard(b, 1, { mode: 'ai', aiLevel: 'easy', skills: true });
+      window.__gomoku.setMana(1, 200);
+      return true;
+    })()`);
+    await sleep(120);
+    await click(cdp, '#gm-sk-rewind');
+    await sleep(200);
+    const skRewind = await evalExpr(cdp, '(() => { const s = window.__gomoku.snapshot(); return { moves: s.moves, mana: s.mana[1], skillUses: s.skillUses }; })()');
+    const skRewindOk = skRewind.moves === 2 && skRewind.mana === 160;
+
+    // 静如止水：对手跳过一手（落子后仍轮到自己）
+    await evalExpr(cdp, `(() => {
+      const b = Array.from({ length: 15 }, () => new Array(15).fill(0));
+      b[5][5] = 1; b[5][6] = 2; b[6][5] = 1;
+      window.__gomoku.setupBoard(b, 1, { mode: 'ai', aiLevel: 'easy', skills: true });
+      window.__gomoku.setMana(1, 200);
+      return true;
+    })()`);
+    await sleep(120);
+    await click(cdp, '#gm-sk-freeze');
+    await sleep(150);
+    await clickAt2(P2(8, 8).x, P2(8, 8).y);
+    await sleep(250);
+    const skFreeze = await evalExpr(cdp, '(() => { const s = window.__gomoku.snapshot(); return { turn: s.turn, skipNext: s.skipNext, moves: s.moves }; })()');
+    const skFreezeOk = skFreeze.turn === 1 && skFreeze.skipNext === false && skFreeze.moves === 4;
+
+    // 飞沙走石：点对手子 → 点空位（真实两段点击）
+    await evalExpr(cdp, `(() => {
+      const b = Array.from({ length: 15 }, () => new Array(15).fill(0));
+      b[5][5] = 1; b[5][6] = 2;
+      window.__gomoku.setupBoard(b, 1, { mode: 'ai', aiLevel: 'easy', skills: true });
+      window.__gomoku.setMana(1, 200);
+      return true;
+    })()`);
+    await sleep(120);
+    await click(cdp, '#gm-sk-move');
+    await sleep(120);
+    await clickAt2(P2(5, 6).x, P2(5, 6).y);   // 选对手子
+    await sleep(120);
+    await clickAt2(P2(10, 10).x, P2(10, 10).y);   // 放到空位
+    await sleep(200);
+    const skMove = await evalExpr(cdp, `(() => { const s = window.__gomoku.snapshot(); return { from: s.board[5][6], to: s.board[10][10], mana: s.mana[1], skillUses: s.skillUses }; })()`);
+    const skMoveOk = skMove.from === 0 && skMove.to === 2 && skMove.mana === 100;
+
+    // AI 用技能：给 AI 满内力 + 对手威胁局面，10 次决策至少触发一次
+    const skAi = await evalExpr(cdp, `(() => {
+      let used = 0;
+      for (let t = 0; t < 10; t++) {
+        const b = Array.from({ length: 15 }, () => new Array(15).fill(0));
+        for (let c = 1; c <= 3; c++) b[7][c] = 1;   // 对手活三威胁
+        b[2][2] = 2; b[3][3] = 2;
+        window.__gomoku.setupBoard(b, 2, { mode: 'ai', aiLevel: 'easy', skills: true });
+        window.__gomoku.setMana(2, 200);
+        const before = window.__gomoku.snapshot().skillUses;
+        window.__gomoku.aiSkillOnce();
+        if (window.__gomoku.snapshot().skillUses > before) used++;
+      }
+      return { used };
+    })()`);
+    const skAiOk = skAi.used >= 1;
+
+    // 存档：技能模式状态保留
+    await evalExpr(cdp, `(() => { window.__gomoku.setupBoard(${JSON.stringify(Array.from({ length: 15 }, (_, r) => Array.from({ length: 15 }, (_, c) => (r === 5 && c === 5 ? 1 : 0))))}, 1, { mode: 'ai', aiLevel: 'easy', skills: true }); window.__gomoku.setMana(1, 123); return true; })()`);
+    await sleep(150);
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gomoku && !!window.__gamebox', 15000);
+    await sleep(300);
+    const skRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
+    const skPersistOk = skRestored.skillMode === true && skRestored.mana[1] === 123;
+
+    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 40 && skBlastOk && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
+    record('gomoku-skill', 'gomoku', '技能对战：内力/四技能/AI 用技能/存档', ok ? 'PASS' : 'FAIL',
+      {
+        entry: sk0,
+        blast: { ok: skBlastOk, ...skBlast },
+        rewind: { ok: skRewindOk, ...skRewind },
+        freeze: { ok: skFreezeOk, ...skFreeze },
+        move: { ok: skMoveOk, ...skMove },
+        aiSkill: { ok: skAiOk, ...skAi },
+        persist: { ok: skPersistOk, mana: skRestored.mana },
+      }, { screenshots: skShots });
+  } catch (e) {
+    record('gomoku-skill', 'gomoku', '技能对战', 'FAIL', { error: String(e) });
   }
 
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */

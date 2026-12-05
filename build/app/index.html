@@ -337,6 +337,20 @@
             <div class="mc-desc">同机轮流落子 · 黑先</div>
           </div>
         </button>
+        <button class="mode-card primary wide" data-gmode="skill-ai">
+          <div class="mc-ico">⚡</div>
+          <div>
+            <div class="mc-name">技能对战 · 人机</div>
+            <div class="mc-desc">内力蓄技 · 对手也会放技能</div>
+          </div>
+        </button>
+        <button class="mode-card primary wide" data-gmode="skill-pvp">
+          <div class="mc-ico">⚡</div>
+          <div>
+            <div class="mc-name">技能对战 · 双人</div>
+            <div class="mc-desc">同机互丢技能 · 欢乐搅局</div>
+          </div>
+        </button>
       </div>
     </div>
   </div>
@@ -366,6 +380,18 @@
           <button class="primary" id="gm-again">再来一局</button>
           <button id="gm-to-hub">回大厅</button>
         </div>
+      </div>
+    </div>
+    <div class="gm-skillbar hidden" id="gm-skills">
+      <div class="gm-mana">
+        <div class="gm-mana-fill" id="gm-mana-fill"></div>
+        <span id="gm-mana-text">内力 40</span>
+      </div>
+      <div class="gm-skill-row">
+        <button class="gm-skill" id="gm-sk-rewind"><span class="ic">⏪</span><span class="nm">时光倒流</span><span class="ct">40</span></button>
+        <button class="gm-skill" id="gm-sk-blast"><span class="ic">💥</span><span class="nm">力拔山兮</span><span class="ct">60</span></button>
+        <button class="gm-skill" id="gm-sk-move"><span class="ic">🌪</span><span class="nm">飞沙走石</span><span class="ct">100</span></button>
+        <button class="gm-skill" id="gm-sk-freeze"><span class="ic">🧊</span><span class="nm">静如止水</span><span class="ct">140</span></button>
       </div>
     </div>
     <div class="actions">
