@@ -104,6 +104,9 @@
     const list = $('#ach-list');
     list.innerHTML = '';
 
+    // 成就进度（第 56 轮：如 七日之约 3/7）
+    const achView = { ...st.stats, skinsOwned: st.ownedSkins.length, totalEarned: st.totalEarned };
+
     // ★ 待领取红点数字（第 55 轮）：菜单总数 + 各游戏卡分计数
     const unclaimedByGame = {};
     for (const a of A) {
@@ -120,10 +123,11 @@
       const got = claimed.has(a.id);
       const row = document.createElement('div');
       row.className = 'ach-item' + (done ? ' done' : '');
+      const prog = (!done && a.progress) ? a.progress(achView) : null;
       row.innerHTML = `
         <div class="ach-ico">${done ? '🏆' : '🔒'}</div>
         <div class="ach-meta">
-          <div class="ach-name">${a.name}</div>
+          <div class="ach-name">${a.name}${prog ? ` <span class="ach-prog">${prog.cur}/${prog.total}</span>` : ''}</div>
           <div class="ach-desc">${a.desc}</div>
         </div>`;
       const side = document.createElement('div');
@@ -368,6 +372,20 @@
     const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
       $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
+    }
+    // 每日签到条（第 56 轮：手动签到）
+    const di = window.Coins.dailyInfo();
+    const ds = $('#daily-strip');
+    if (ds) {
+      ds.innerHTML = `
+        <div class="ds-label">📅 每日签到<span class="ds-day">第 ${di.day}/7 天 · 连续 ${di.totalClaims} 天</span></div>
+        <div class="ds-dots">${Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('')}</div>
+        <button id="daily-claim-btn" class="ds-btn${di.claimed ? ' done' : ''}" ${di.claimed ? 'disabled' : ''}>${di.claimed ? '今日已签 ✓' : `签到 +${di.amount}`}</button>`;
+      $('#daily-claim-btn')?.addEventListener('click', () => {
+        const r = window.Coins.claimDaily();
+        if (r) showToast(`📅 签到成功 +${r.amount} 金币（第 ${r.day} 天）`);
+        renderHub();
+      });
     }
     renderGames();
     renderSkins();
@@ -775,9 +793,7 @@
   });
   $('#tt-to-hub').addEventListener('click', () => showView('hub'));
 
-  /* 每日签到：当天首次打开自动领取 */
-  const daily = window.Coins.claimDaily();
-  if (daily) showToast(`📅 今日签到 +${daily.amount} 金币（第 ${daily.day} 天）`);
+  /* 每日签到：第 56 轮改手动——大厅「签到条」点击领取（不再静默自动领） */
   /* 离线回归礼：离开 ≥4 小时回来领取 */
   const rb = window.Coins.claimReturnBonus();
   if (rb) showToast(`🎁 离线回归礼 +${rb.amount} 金币`);

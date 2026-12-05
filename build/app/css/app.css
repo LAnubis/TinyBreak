@@ -297,6 +297,35 @@ html, body {
   position: static; display: inline-block; min-width: 15px; height: 15px;
   font-size: 10px; line-height: 15px; vertical-align: middle; box-shadow: none;
 }
+
+/* 每日签到条（第 56 轮：手动签到） */
+.daily-strip {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px;
+  padding: 12px 14px; margin-bottom: 12px;
+}
+.ds-label { font-size: 13px; font-weight: 800; flex: 1 1 100%; }
+.ds-day { font-size: 10.5px; font-weight: 600; color: var(--text-dim); margin-left: 8px; }
+.ds-dots { display: flex; gap: 5px; }
+.ds-dots i {
+  width: 21px; height: 21px; border-radius: 999px; font-style: normal;
+  font-size: 10px; font-weight: 700; line-height: 21px; text-align: center;
+  background: var(--cell-bg); color: var(--text-dim); border: 1px solid var(--panel-border);
+}
+.ds-dots i.on { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
+.ds-btn {
+  margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  padding: 10px 18px; border-radius: 999px; border: 0;
+  background: var(--accent-bg); color: var(--accent-ink); box-shadow: var(--accent-glow);
+}
+.ds-btn.done { background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); box-shadow: none; cursor: default; }
+.ds-btn:active:not(:disabled) { transform: scale(.95); }
+
+/* 成就进度数字 */
+.ach-prog {
+  font-size: 10px; font-weight: 700; color: var(--coin-text);
+  background: var(--cell-bg); border-radius: 999px; padding: 2px 8px;
+}
 .game-card .em { font-size: 23px; line-height: 1; }
 .game-card .nm { font-size: 14px; font-weight: 800; margin-top: 8px; }
 .game-card .ds { font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }

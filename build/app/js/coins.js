@@ -44,10 +44,11 @@
    *  game: '2048' 等 = 游戏专属；'global' = 全局（跨游戏） */
   const ACHIEVEMENTS = [
     /* 全局（成就页置顶） */
-    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 2, game: 'global', done: (s) => s.games >= 10 },
-    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 15, game: 'global', done: (s) => s.games >= 100 },
-    { id: 'skin-2', name: '换新装', desc: '解锁 4 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 4 },
-    { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 5, game: 'global', done: (s) => s.dailyClaims >= 7 },
+    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 2, game: 'global', done: (s) => s.games >= 10, progress: (s) => ({ cur: Math.min(s.games | 0, 10), total: 10 }) },
+    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 15, game: 'global', done: (s) => s.games >= 100, progress: (s) => ({ cur: Math.min(s.games | 0, 100), total: 100 }) },
+    { id: 'skin-2', name: '换新装', desc: '解锁 4 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 4, progress: (s) => ({ cur: Math.min(s.skinsOwned | 0, 4), total: 4 }) },
+    { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 5, game: 'global', done: (s) => s.dailyClaims >= 7, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 7), total: 7 }) },
+    { id: 'sign-30', name: '月度之约', desc: '累计签到 30 天', coins: 30, game: 'global', done: (s) => s.dailyClaims >= 30, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 30), total: 30 }) },
     { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 1000 金币', coins: 10, game: 'global', done: (s) => s.totalEarned >= 1000 },
     /* 2048 */
     { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 2, game: '2048', done: (s) => s.maxTile >= 256 },
@@ -227,6 +228,14 @@
   function applySkin() { document.documentElement.dataset.skin = state.activeSkin; }
 
   /** 每日签到：每天首次领取返回 {amount, day}，当天重复领取返回 null */
+  /** 签到状态（大厅签到条用；第 56 轮手动签到） */
+  function dailyInfo() {
+    const today = localDateStr();
+    const claimed = state.lastDailyDate === today;
+    const day = (state.dailyStreak % REWARDS.dailyCycle.length) + 1;
+    return { claimed, day, amount: REWARDS.dailyCycle[day - 1], totalClaims: state.stats.dailyClaims | 0 };
+  }
+
   function claimDaily(dateStr) {
     const today = dateStr || localDateStr();
     if (state.lastDailyDate === today) return null;
@@ -392,6 +401,7 @@
     setSkin,
     applySkin,
     claimDaily,
+    dailyInfo,
     claimGameFinish,
     claimAchievement,
     FREE_SKINS,

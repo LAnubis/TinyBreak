@@ -374,7 +374,7 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 5 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
+      && achHome.globalRows === 6 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -531,6 +531,21 @@ try {
     const dGap = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-05'))`));
     const dailyOk = d1.amount === 1 && d1.day === 1 && d1again === null
       && d2.amount === 2 && d2.day === 2 && dGap.amount === 1 && dGap.day === 1;
+    // 签到条（第 56 轮手动签到）：真实点击按钮签到 → 变"已签"
+    const stripCheck = await evalExpr(cdp, `(async () => {
+      try {
+        window.__gamebox.renderHub();
+        const btn = document.getElementById('daily-claim-btn');
+        if (!btn) return { ok: false, reason: 'no strip' };
+        if (!btn.textContent.includes('已签')) {
+          btn.click();
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        window.__gamebox.renderHub();
+        const btn2 = document.getElementById('daily-claim-btn');
+        return { ok: !!btn2 && btn2.textContent.includes('已签'), text: btn2 ? btn2.textContent.slice(0, 16) : '' };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
     await evalExpr(cdp, 'window.Coins.claimDaily()');   // 签到日期同步回真实今天，避免后续 reload 自动签到干扰钱包断言
 
     // 对局结算奖励数学：≥10 步保底 +30；<10 步 0；刷新纪录 +100
@@ -649,11 +664,12 @@ try {
         return { ok: buyBtns === 5 && during !== before && after === before, buyBtns, before, during, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
-    const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk;
+    const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
         dailyCycle: { ok: dailyOk, day1: d1, sameDay: d1again, day2: d2, afterGap: dGap },
+        dailyStrip: stripCheck,
         gameFinishMath: { ok: finishMathOk, moves12: f1.total, moves3: f2.total, withRecord: f3.total },
         firstMergeOncePerTier: { ok: firstMergeOk, walletDelta: w1 - w0, awardedTiers: s1.awardedTiers },
         tier256: { ok: tier256Ok, walletDelta: w2 - w0 },

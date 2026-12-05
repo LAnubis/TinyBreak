@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T08:27:36.687Z",
+  "generatedAt": "2026-12-05T08:34:47.806Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -70,13 +70,24 @@
         },
         "achHierarchy": {
           "home": {
-            "globalRows": 5,
+            "globalRows": 6,
             "gameCards": 6
           },
           "detail2048": 9,
           "claim": {
             "ok": true,
             "delta": 2
+          },
+          "badge": {
+            "ok": true,
+            "before": {
+              "tab": 0,
+              "card": 0
+            },
+            "after": {
+              "tab": 2,
+              "card": 2
+            }
           }
         },
         "settingsSkinEntry": {
@@ -271,7 +282,7 @@
         },
         "refreshRestore": {
           "ok": true,
-          "wallet": 3
+          "wallet": 2
         },
         "autoplay": {
           "ok": true,
@@ -327,6 +338,10 @@
             "day": 1
           }
         },
+        "dailyStrip": {
+          "ok": true,
+          "text": "今日已签 ✓"
+        },
         "gameFinishMath": {
           "ok": true,
           "moves12": 2,
@@ -354,14 +369,14 @@
         },
         "skinShop": {
           "ok": true,
-          "walletAfterBuy": 5008,
+          "walletAfterBuy": 5007,
           "themeApplied": "b",
           "duplicateBuyRejected": true
         },
         "skinPersist": {
           "ok": true,
           "afterReload": {
-            "wallet": 5008,
+            "wallet": 5007,
             "owned": [
               "a",
               "c",
@@ -734,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8333333333333334,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -839,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "J",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "J",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1042,8 +1057,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6051,
-          "after": 6051
+          "before": 6050,
+          "after": 6050
         }
       },
       "evidence": {
