@@ -204,7 +204,15 @@ try {
   cdp.on('Runtime.exceptionThrown', (p) => consoleErrors.push(p.exceptionDetails?.text ?? 'exception'));
   cdp.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push(JSON.stringify(p.args?.map((a) => a.value ?? a.description) ?? [])); });
   cdp.on('Log.entryAdded', (p) => { if (p.entry.level === 'error') consoleErrors.push(p.entry.text); });
-  cdp.on('Network.requestWillBeSent', (p) => { if (/^https?:/i.test(p.request.url)) externalRequests.push(p.request.url); });
+  cdp.on('Network.requestWillBeSent', (p) => {
+    const u = p.request.url;
+    if (!/^https?:/i.test(u)) return;
+    try {
+      const h = new URL(u).host;
+      if (h === '127.0.0.1:8322' || h === 'localhost:8322') return;   // 同源 = 自身资源（非外部）
+    } catch (e) { /* 忽略 */ }
+    externalRequests.push(u);
+  });
 
   await cdp.send('Runtime.enable');
   await cdp.send('Log.enable');
@@ -304,6 +312,18 @@ try {
     const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
     const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
     const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 9 && skinsPanelVisible;
+    // 音效层 + 设置开关（第 47 轮）
+    const audioCheck = await evalExpr(cdp, `(() => {
+      try {
+        const has = !!window.TBAudio && typeof window.TBAudio.play === 'function';
+        window.TBAudio.play('tap');
+        document.getElementById('row-audio').click();
+        const off = window.TBAudio.enabled === false;
+        document.getElementById('row-audio').click();
+        const on = window.TBAudio.enabled === true;
+        return { ok: has && off && on };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
     // 安全区回归：所有视图顶距 ≥30px（真机返回键曾因漏配不可点）
     const viewsPadOk = await evalExpr(cdp, `(() => {
       for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
@@ -316,11 +336,11 @@ try {
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
-      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok
+      && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok
       && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }

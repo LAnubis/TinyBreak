@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T07:08:14.129Z",
+  "generatedAt": "2026-12-05T07:16:26.685Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -60,6 +60,9 @@
           "xian": 2
         },
         "safeArea": {
+          "ok": true
+        },
+        "audio": {
           "ok": true
         },
         "achTabs": {
@@ -241,7 +244,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.004200000047683716,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -718,7 +721,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8,
+          "easyBlockRate": 0.7666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -820,13 +823,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2

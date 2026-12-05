@@ -1,0 +1,65 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  TBAudio —— 碎片小盒统一音效层
+ * ═══════════════════════════════════════════════════════════════
+ *  音源：audio/*.wav（sfxr 风格程序化合成，离线内置，毫秒级短音）。
+ *  播放：预载 + cloneNode 叠放（同音连续触发不吞声）；首次用户手势后解锁。
+ *  开关：设置页「🔊 音效」，持久化于 TBStorage。
+ */
+(() => {
+  'use strict';
+
+  const FILES = {
+    tap: 'tap.wav',            // 按钮/选中
+    move: 'move.wav',          // 移动/滑块/悔棋
+    stone: 'stone.wav',        // 落子/落块/锁块
+    merge: 'merge.wav',        // 合并/消除一对
+    coin: 'coin.wav',          // 金币入账
+    error: 'error.wav',        // 错误/无效操作
+    win: 'win.wav',            // 通关/胜利/破纪录
+    'skill-blast': 'skill-blast.wav',      // 💥 力拔山兮
+    'skill-whoosh': 'skill-whoosh.wav',    // 🌪 飞沙走石 / ⏪ 时光倒流
+    'skill-freeze': 'skill-freeze.wav',    // 🧊 静如止水
+    shuffle: 'shuffle.wav',    // 洗牌
+    line: 'line.wav',          // 消行/升级
+  };
+  const VOLUME = {
+    tap: 0.5, move: 0.35, stone: 0.7, merge: 0.7, coin: 0.7, error: 0.55,
+    win: 0.85, 'skill-blast': 0.9, 'skill-whoosh': 0.75, 'skill-freeze': 0.8,
+    shuffle: 0.6, line: 0.7,
+  };
+
+  const pool = {};
+  let enabled = true;
+
+  for (const [name, file] of Object.entries(FILES)) {
+    const a = new Audio('audio/' + file);
+    a.preload = 'auto';
+    a.volume = VOLUME[name] ?? 0.6;
+    pool[name] = a;
+  }
+
+  function play(name) {
+    if (!enabled || !pool[name]) return;
+    try {
+      const node = pool[name].cloneNode(true);
+      node.play().catch(() => { /* 自动播放限制等静默 */ });
+    } catch (e) { /* 忽略 */ }
+  }
+
+  window.TBAudio = {
+    play,
+    get enabled() { return enabled; },
+    setEnabled(v) {
+      enabled = !!v;
+      try { window.TBStorage.set('tinybreak.audio', enabled ? '1' : '0'); } catch (e) { /* 忽略 */ }
+    },
+    /** 引导时恢复开关状态（TBStorage 就绪后调用） */
+    init() {
+      try {
+        const v = window.TBStorage.get('tinybreak.audio');
+        if (v != null) enabled = v !== '0';
+      } catch (e) { /* 忽略 */ }
+    },
+  };
+})();

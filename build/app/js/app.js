@@ -439,6 +439,11 @@
     renderHub();
   });
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
+  $('#row-audio').addEventListener('click', () => {
+    window.TBAudio.setEnabled(!window.TBAudio.enabled);
+    $('#audio-toggle').textContent = window.TBAudio.enabled ? '开' : '关';
+    if (window.TBAudio.enabled) window.TBAudio.play('tap');
+  });
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
   $('#ach-tabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
@@ -498,6 +503,7 @@
   const coinToast = $('#coin-toast');
   let coinToastTimer = null;
   function showCoinToast(value, amount) {
+    window.TBAudio?.play('coin');
     coinToast.innerHTML = `🏆 首次合成 ${value}！ <b>+${amount} 金币</b>`;
     coinToast.classList.remove('hidden');
     clearTimeout(coinToastTimer);
@@ -508,6 +514,9 @@
   /* ── 启动：数据库就绪后引导（TBStorage/IndexedDB） ── */
   TBStorage.init().then(() => {
   window.Coins.init();
+  window.TBAudio.init();
+  const audioToggleEl = $('#audio-toggle');
+  if (audioToggleEl) audioToggleEl.textContent = window.TBAudio.enabled ? '开' : '关';
   window.Game2048.init({
     onGameStart() { window.Coins.markLastGame('2048'); renderModeContext(); },
     onCoinMerge(value, amount) {

@@ -318,6 +318,7 @@
 
       if (!changed) {
         // 无效滑动：给即时震动反馈——满盘死滑多，没有反馈会觉得"卡"
+        window.TBAudio?.play('error');
         boardEl.classList.remove('shake');
         requestAnimationFrame(() => boardEl.classList.add('shake'));
         setTimeout(() => boardEl.classList.remove('shake'), 160);
@@ -350,6 +351,7 @@
           // 弹跳动画重启：用 rAF，避免 offsetWidth 强制同步回流（满盘合并多时的卡顿源）
           t.face.classList.remove('pop');
           requestAnimationFrame(() => t.face.classList.add('pop'));
+          window.TBAudio?.play('merge');
           setTimeout(() => t.face.classList.remove('pop'), CONFIG.anim.pop + 20);
 
           /* 金币里程碑：本盘首次合成 ≥128 的档位（撤销不重置，防刷） */

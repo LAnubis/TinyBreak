@@ -361,6 +361,7 @@
       if (!this.selected) {
         this.selected = cur;
         this.renderCell(r, c);
+        window.TBAudio?.play('tap');
         return true;
       }
       if (this.selected.r === r && this.selected.c === c) {
@@ -376,6 +377,7 @@
         this.grid[a.r][a.c] = 0; this.grid[r][c] = 0;
         this.selected = null;
         this.removedPairs += 1;
+        window.TBAudio?.play('merge');
         this.renderCell(a.r, a.c); this.renderCell(r, c);
         this.updateHud();
         if (this.removedPairs >= this.totalPairs) return this.settleWin();
@@ -390,6 +392,7 @@
         return true;
       }
       // 不可连：换选 + 抖动反馈
+      window.TBAudio?.play('error');
       const el = boardEl.children[(r - 1) * this.cols + (c - 1)];
       el?.classList.remove('shake');
       requestAnimationFrame(() => el?.classList.add('shake'));
@@ -420,6 +423,7 @@
       }
       if (kind === 'hint') {
         this.hintUsed += 1;
+        window.TBAudio?.play('tap');
         const pair = findAnyPair(this.grid, this.rows, this.cols);
         if (!pair) return false;
         for (const p of [pair.a, pair.b]) {
@@ -429,6 +433,7 @@
         }
       } else {
         this.shuffleUsed += 1;
+        window.TBAudio?.play('shuffle');
         shuffleRemaining(this.grid, this.rows, this.cols, rng);
         this.solutionOrder = null;
         this.selected = null;
@@ -475,6 +480,7 @@
       const nextBtn = document.getElementById('llk-next');
       if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
       overlayEl.classList.remove('hidden');
+      window.TBAudio?.play('win');
       this.hooks.onGameEnd?.({
         game: 'llk', levelIndex: this.levelIndex, pairs: this.removedPairs,
         timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,

@@ -313,6 +313,7 @@
       this.moves.push({ r, c, player: me });
       if (this.skillMode) this.mana[me] = Math.min(CONFIG.skillManaCap, this.mana[me] + CONFIG.skillManaGain);
       this.renderStone(r, c, me);
+      window.TBAudio?.play('stone');
       if (makesFive(this.board, r, c, me)) return this.settleWin(me);
       if (this.moves.length >= N * N) return this.settleWin(0);
       this.turn = 3 - me;
@@ -353,11 +354,13 @@
         this.turn = this.moves.length ? (3 - this.moves[this.moves.length - 1].player) : 1;
         this.mana[p] -= s.cost;
         this.playSkillFx('rewind', null);
+        window.TBAudio?.play('skill-whoosh');
         this.hooks.onToast?.('⏪ 时光倒流：双方各退一手');
       } else if (id === 'freeze') {
         this.skipNext = true;
         this.mana[p] -= s.cost;
         this.playSkillFx('freeze', null);
+        window.TBAudio?.play('skill-freeze');
         this.hooks.onToast?.('🧊 静如止水：对手下一手将被跳过');
       } else if (id === 'blast') {
         if (!target || !inB(target.r, target.c)) return false;
@@ -368,6 +371,7 @@
         this.mana[p] -= s.cost;
         this.blastUses += 1;
         this.playSkillFx('blast', target);
+        window.TBAudio?.play('skill-blast');
         boardEl.classList.remove('fx-shake');
         void boardEl.offsetWidth;
         boardEl.classList.add('fx-shake');
@@ -384,6 +388,7 @@
         this.mana[p] -= s.cost;
         this.playSkillFx('move', from);
         this.playSkillFx('move', to);
+        window.TBAudio?.play('skill-whoosh');
         this.hooks.onToast?.('🌪 飞沙走石：对手一子已被搬走');
         if (makesFive(this.board, to.r, to.c, v)) return this.settleWin(v);   // 搬出五连也算（罕见彩蛋）
       } else return false;
@@ -525,6 +530,7 @@
         overlaySubEl.innerHTML = `人机·${name} · 共 <b>${this.moves.length}</b> 手 · 再接再厉！`;
       }
       overlayEl.classList.remove('hidden');
+      window.TBAudio?.play('win');
       this.hooks.onGameEnd?.({
         game: 'gomoku', winner, mode: this.mode, aiLevel: this.aiLevel,
         moves: this.moves.length, timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
@@ -547,6 +553,7 @@
         this.hooks.onToast?.(`已花费 ${price} 金币悔棋`);
       }
       this.undoUsed += 1;
+      window.TBAudio?.play('move');
       const pops = (this.mode === 'ai' && this.moves.length >= 2) ? 2 : 1;
       for (let k = 0; k < pops; k++) {
         const m = this.moves.pop();

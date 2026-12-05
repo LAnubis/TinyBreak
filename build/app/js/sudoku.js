@@ -161,6 +161,7 @@
       if (this.given[i]) return false;
       this.undoStack.push({ i, value: this.grid[i] });
       this.grid[i] = this.grid[i] === digit ? 0 : digit;
+      window.TBAudio?.play('tap');
       if (this.grid[i]) this.entries += 1;
       this.afterEdit();
       return true;
@@ -271,6 +272,7 @@
       overlayEl.classList.remove('hidden');
       this.updateHud();
       this.persist();
+      window.TBAudio?.play('win');
       this.hooks.onGameEnd?.({ game: 'sudoku', difficulty: d, timeMs: this.elapsedMs, entries: this.entries, coinsEarned: this.coinsEarned, isRecord, noUndo: !this.undoUsed });
       if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
     },

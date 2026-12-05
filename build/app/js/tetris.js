@@ -160,6 +160,7 @@
       if (this.over || !this.piece) return false;
       if (this.collide(this.piece, 0, dc, this.piece.rot)) return false;
       this.piece.c += dc;
+      window.TBAudio?.play('move');
       this.render();
       return true;
     },
@@ -170,6 +171,7 @@
       for (const [dr, dc] of KICKS) {
         if (!this.collide(this.piece, dr, dc, target)) {
           this.piece.r += dr; this.piece.c += dc; this.piece.rot = target;
+          window.TBAudio?.play('tap');
           this.render();
           return true;
         }
@@ -209,6 +211,7 @@
       }
       this.piece = null;
       this.piecesPlaced += 1;
+      window.TBAudio?.play('stone');
 
       const kept = this.board.filter((row) => !row.every((v) => v));
       const cleared = CONFIG.rows - kept.length;
@@ -222,15 +225,20 @@
         this.coinsEarned += coins;
         if (cleared === 4) {
           this.tetrisCount += 1;
+          window.TBAudio?.play('skill-blast');
           this.hooks.onToast?.(`🔥 完美四连！+${coins} 金币`);
         } else if (cleared === 3) {
+          window.TBAudio?.play('line');
           this.hooks.onToast?.(`✨ 三消！+${coins} 金币`);
+        } else {
+          window.TBAudio?.play('line');
         }
         const lv = Math.floor(this.lines / CONFIG.linesPerLevel) + 1;
         if (lv > this.level) {
           this.level = lv;
           this.maxLevel = Math.max(this.maxLevel, lv);
           this.startTimer();
+          window.TBAudio?.play('coin');
           this.hooks.onToast?.(`🎉 升级！等级 ${lv}`);
         }
       }
@@ -273,6 +281,7 @@
         `积分 <b>${this.score.toLocaleString('en-US')}</b> · 消除 <b>${this.lines}</b> 行 · 等级 ${this.level} · 本局金币 +${this.coinsEarned}` +
         (isRecord ? `<br>🏆 新纪录：${(this._recParts || []).join(' / ')}` : '');
       overlayEl.classList.remove('hidden');
+      window.TBAudio?.play('error');
       this.hooks.onGameEnd?.({
         game: 'tetris', score: this.score, lines: this.lines, level: this.level,
         pieces: this.piecesPlaced, timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord,
