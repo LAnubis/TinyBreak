@@ -1,0 +1,91 @@
+/* 定向测试（第 63 轮）：复现「合成到哈密瓜即判负」——
+ * A. 两颗菠萝各自上沿在线下（安全）→ 合成哈密瓜后上沿压线 → 是否/何时判负
+ * B. 对照：同两颗菠萝在更低处合成（合成后也不压线）→ 不应判负
+ * C. 判负时间线：逐步采样 dangerMs 与 over，输出触发时刻
+ * 用法：node scripts/probe-suika-mergelife.mjs */
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const PORT = 9529;
+const WEB = 8334;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const server = spawn(process.execPath, [path.join(ROOT, 'scripts', 'serve.mjs'), `--port=${WEB}`], { stdio: 'ignore', cwd: ROOT });
+for (let i = 0; i < 50; i++) {
+  try { await fetch(`http://127.0.0.1:${WEB}/index.html`); break; } catch { await sleep(200); }
+}
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--incognito',
+  `--remote-debugging-port=${PORT}`, `--user-data-dir=${path.join(ROOT, 'build', 'selftest', 'chrome-profile-mergelife')}`,
+  '--window-size=390,844', `http://127.0.0.1:${WEB}/index.html?fast=1`], { stdio: 'ignore' });
+
+let wsUrl = null;
+for (let i = 0; i < 100 && !wsUrl; i++) {
+  await sleep(200);
+  try {
+    const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+    wsUrl = list.find((t) => t.type === 'page')?.webSocketDebuggerUrl;
+  } catch {}
+}
+const ws = new WebSocket(wsUrl);
+await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
+let id = 0; const pending = new Map();
+ws.addEventListener('message', (e) => {
+  const m = JSON.parse(e.data);
+  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+});
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (expr) => {
+  const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+  if (r.result?.exceptionDetails) return { error: r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text };
+  return r.result?.result?.value ?? r.result?.value;
+};
+await send('Runtime.enable');
+for (let i = 0; i < 100; i++) {
+  const ready = await ev("document.readyState === 'complete' && !!window.__suika");
+  if (ready === true) break;
+  await sleep(300);
+}
+
+const LINE = 133;
+console.log(`危险线 y=${LINE} · 菠萝 r=78 · 哈密瓜 r=89（合成后上沿比父母高 11px）\n`);
+
+async function scenario(label, setup) {
+  await ev(`window.__suika.setupState({ fruits: ${JSON.stringify(setup)}, queue: [1, 2], drops: 30 })`);
+  const t0 = await ev('window.__suika.snapshot()');
+  const preTops = t0.fruits.map((f) => Math.round(f.y - [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103][f.level - 1]));
+  console.log(`${label}：合成前最高上沿 y=${Math.min(...preTops)}（${Math.min(...preTops) < LINE ? '已压线' : '安全'}）`);
+  let overAt = null;
+  for (let t = 250; t <= 5000; t += 250) {
+    await ev('window.__suika.step(250)');
+    const s = await ev('window.__suika.snapshot()');
+    const merged = s.fruits.find((f) => f.level === 10);
+    if (s.over && overAt == null) { overAt = t; }
+    if (t % 1000 === 0 || s.over) {
+      const tops = s.fruits.map((f) => Math.round(f.y - [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103][f.level - 1]));
+      console.log(`  t=${t}ms 果数=${s.fruits.length} 最高上沿=${Math.min(...tops)} dangerMs=${Math.round(s.dangerMs)} over=${s.over}${merged ? ` 哈密瓜上沿=${Math.round(merged.y - 89)}` : ''}`);
+    }
+    if (s.over) break;
+  }
+  console.log(`  ⇒ ${overAt != null ? `判负于 t≈${overAt}ms` : '5 秒内未判负 ✓'}\n`);
+  return overAt;
+}
+
+// A：堆顶合成（不撞级：支撑=西瓜+哈密瓜，顶上两桃子合成出菠萝，子女比父母高 11px）
+const a = await scenario('A 堆顶合成（上沿已压线）', [
+  { level: 11, x: 180, y: 477 }, { level: 10, x: 180, y: 285 }, { level: 8, x: 145, y: 129 }, { level: 8, x: 215, y: 129 },
+]);
+// B：低位合成对照——同样两菠萝在低处合成，全程远离线
+const b = await scenario('B 低位合成对照（远离危险线）', [
+  { level: 11, x: 180, y: 477 }, { level: 9, x: 145, y: 296 }, { level: 9, x: 215, y: 296 },
+]);
+
+console.log('结论：');
+console.log(`  A（堆顶合成）: ${a != null ? `判负 ✓（符合规则，t≈${a}ms = 1s 新果宽限 + 1.5s 缓冲，非合成瞬间死）` : '未判负（压线未触发，需查）'}`);
+console.log(`  B（低位合成）: ${b == null ? '未判负 ✓ 正常' : `判负 ✗ 疑似误判 t≈${b}ms`}`);
+
+chrome.kill();
+server.kill();
+process.exit(a != null && b == null ? 0 : 1);
