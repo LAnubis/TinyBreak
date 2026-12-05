@@ -280,9 +280,6 @@ try {
     await click(cdp, '#ach-tabs [data-game="tetris"]');
     await sleep(150);
     const achTetris = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="merge"]');
-    await sleep(150);
-    const achMerge = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
     await click(cdp, '#ach-tabs [data-game="2048"]');
     await sleep(150);
     await click(cdp, '[data-tab="hub"]');
@@ -338,12 +335,12 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 7 && chipCounts.all === 7 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 3
+    const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && achMerge === 6 && modesVisible && modeCards === 2
+      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就八标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris, merge: achMerge }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -1436,7 +1433,7 @@ try {
     const skRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const skPersistOk = skRestored.skillMode === true && skRestored.mana[1] === 123;
 
-    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 40 && skBlastOk && skBanner && skAim.on && skAim.off && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
+    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 20 && skBlastOk && skBanner && skAim.on && skAim.off && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
     record('gomoku-skill', 'gomoku', '技能对战：内力/四技能/中央横幅/瞄准取消/AI 用技能/存档', ok ? 'PASS' : 'FAIL',
       {
         entry: sk0,
@@ -1451,89 +1448,6 @@ try {
       }, { screenshots: skShots });
   } catch (e) {
     record('gomoku-skill', 'gomoku', '技能对战', 'FAIL', { error: String(e) });
-  }
-
-  /* ── merge（合成小厨房：闯关/合成链/订单完成/省料纪录/存档/回归礼） ── */
-  try {
-    const mgShots = [];
-    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
-    await sleep(150);
-    await click(cdp, '#row-merge');
-    await sleep(200);
-    const mgMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-merge').classList.contains('hidden'), start: !!document.getElementById('mg-start'), info: (document.getElementById('mg-level-info') || {}).textContent || '' })`);
-    await click(cdp, '#mg-start');
-    await sleep(250);
-    const mgPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");   // 无进度 → 不弹提示
-    const mgNew = await evalExpr(cdp, `(() => {
-      const s = window.__merge.snapshot();
-      return { cells: document.querySelectorAll('#mg-board .mg-cell').length, target: s.targetTier, spawns: s.spawns };
-    })()`);
-    // 生成：真实按钮两次 → 两格 1 级
-    await click(cdp, '#mg-spawn');
-    await sleep(120);
-    await click(cdp, '#mg-spawn');
-    await sleep(150);
-    const mgSpawn = await evalExpr(cdp, '(() => { const s = window.__merge.snapshot(); return { ones: s.grid.flat().filter((v) => v === 1).length, used: s.spawnsUsed }; })()');
-    // 合成链：摆两个 1 → 真实点击两次 → 产出 2 级
-    await evalExpr(cdp, `window.__merge.setupBoard(${JSON.stringify([[1, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])}, { levelIndex: 0 })`);
-    await sleep(150);
-    await click(cdp, '#mg-board .mg-cell[data-r="0"][data-c="0"]');
-    await sleep(120);
-    await click(cdp, '#mg-board .mg-cell[data-r="0"][data-c="1"]');
-    await sleep(200);
-    const mgMerge = await evalExpr(cdp, '(() => { const s = window.__merge.snapshot(); return { a: s.grid[0][0], b: s.grid[0][1], merges: s.merges }; })()');
-    const mgMergeOk = mgMerge.a === 0 && mgMerge.b === 2 && mgMerge.merges === 1;
-    // 通关：摆两个 2（目标 3）→ 点击合成 → 弹层 + 进度推进
-    await evalExpr(cdp, `window.__merge.setupBoard(${JSON.stringify([[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])}, { levelIndex: 0, spawnsUsed: 5 })`);
-    await sleep(150);
-    await click(cdp, '#mg-board .mg-cell[data-r="0"][data-c="0"]');
-    await sleep(120);
-    await click(cdp, '#mg-board .mg-cell[data-r="0"][data-c="1"]');
-    await sleep(250);
-    const mgWin = await evalExpr(cdp, `({ ...window.__merge.snapshot(), overlay: !document.getElementById('mg-overlay').classList.contains('hidden'), progress: window.__merge.levelInfo().progress })`);
-    const mgWinOk = mgWin.over === true && mgWin.win === true && mgWin.overlay && mgWin.progress >= 1 && mgWin.coinsEarned > 0;
-    await click(cdp, '#mg-to-hub');
-    await sleep(150);
-    // 有进度后重进 → 提示框此时才出现（第 49 轮双向锁定）
-    await click(cdp, '#row-merge'); await sleep(200);
-    await click(cdp, '#mg-start'); await sleep(200);
-    const mgPromptAfter = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
-    await click(cdp, '#lvlp-cancel'); await sleep(150);
-    // 存档：重开第 6 关 → 加一份食材 → reload 保留
-    await evalExpr(cdp, 'window.__merge.newGame(5)');
-    await sleep(150);
-    await click(cdp, '#mg-spawn');
-    await sleep(150);
-    const mgBefore = await evalExpr(cdp, 'window.__merge.snapshot()');
-    await evalExpr(cdp, 'window.TBStorage.flush()');
-    await cdp.send('Page.reload');
-    await waitFor(cdp, '!!window.__merge && !!window.__gamebox', 15000);
-    await sleep(300);
-    const mgRestored = await evalExpr(cdp, 'window.__merge.snapshot()');
-    const mgPersistOk = mgRestored.levelIndex === 5 && mgRestored.spawnsUsed === mgBefore.spawnsUsed;
-    // 离线回归礼（留存机制）：接口存在且落库
-    const mgReturn = await evalExpr(cdp, `(() => {
-      try {
-        window.Coins.state.lastSeenAt = Date.now() - 5 * 3600 * 1000;
-        const r = window.Coins.claimReturnBonus();
-        return { ok: !!r && r.amount > 0 };
-      } catch (e) { return { ok: false, error: String(e) }; }
-    })()`);
-
-    const ok = mgMenu.visible && mgMenu.start && !mgPrompt && mgNew.cells === 16 && mgNew.target === 3
-      && mgSpawn.ones === 2 && mgSpawn.used === 2 && mgMergeOk && mgWinOk && mgPromptAfter && mgPersistOk && mgReturn.ok;
-    record('merge', 'merge', '合成小厨房：闯关/合成链/订单完成/存档/离线回归礼', ok ? 'PASS' : 'FAIL',
-      {
-        menu: { ...mgMenu, noPromptWhenFresh: !mgPrompt },
-        spawn: { ok: mgSpawn.ones === 2 && mgSpawn.used === 2, ...mgSpawn },
-        merge: { ok: mgMergeOk, ...mgMerge },
-        win: { ok: mgWinOk, overlay: mgWin.overlay, progress: mgWin.progress, coins: mgWin.coinsEarned },
-        promptAfterProgress: { ok: mgPromptAfter },
-        persist: { ok: mgPersistOk, levelIndex: mgRestored.levelIndex },
-        returnBonus: mgReturn,
-      }, { screenshots: mgShots });
-  } catch (e) {
-    record('merge', 'merge', '合成小厨房', 'FAIL', { error: String(e) });
   }
 
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
@@ -1586,16 +1500,8 @@ try {
     const ttBackMenu = await evalExpr(cdp, "!document.getElementById('view-tetris').classList.contains('hidden')");
     await click(cdp, '#tt-menu-back'); await sleep(150);
     steps.push({ nav: '方块闯关流程（提示框→游戏→菜单→主页）', ok: ttInGame && ttBackMenu });
-    await click(cdp, '#row-merge'); await sleep(200);
-    await click(cdp, '#mg-start'); await sleep(150);
-    await click(cdp, '#lvlp-continue'); await sleep(250);
-    const mgInGame2 = await evalExpr(cdp, "!document.getElementById('view-mergegame').classList.contains('hidden')");
-    await click(cdp, '#mg-back'); await sleep(150);
-    const mgBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-merge').classList.contains('hidden')");
-    await click(cdp, '#mg-menu-back'); await sleep(150);
-    steps.push({ nav: '合成厨房流程（提示框→游戏→菜单→主页）', ok: mgInGame2 && mgBackMenu2 });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（14 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（12 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

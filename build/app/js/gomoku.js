@@ -19,10 +19,9 @@
     aiDelayMs: { easy: 260, medium: 340, hard: 460 },   // AI 应手节奏（含"思考感"）
     searchDepth: { easy: 0, medium: 2, hard: 4 },       // 搜索深度：普通不搜
     candidateK: 6,                   // 每层候选点宽度
-    /* ⚡ 技能对战（第 45 轮）：内力经济 + 4 技能（数值集中可调）
-       规则：技能是回合内【免费动作】（不消耗落子）；落子 +20 内力；开局各 40。 */
-    skillManaStart: 40,
-    skillManaGain: 20,
+    /* ⚡ 技能对战（第 45 轮；第 50 轮调经济：初值/增速放慢，防技能刷屏拖死对局） */
+    skillManaStart: 20,
+    skillManaGain: 10,
     skillManaCap: 200,
     skills: [
       { id: 'rewind', icon: '⏪', name: '时光倒流', cost: 40, desc: '双方各退一手' },
@@ -429,7 +428,12 @@
         fx.classList.remove('flash');
         void fx.offsetWidth;
         fx.classList.add('flash');
-        setTimeout(() => fx.classList.remove('flash'), 650);
+        // 动画结束必须清内联背景，否则光效残留屏幕（第 50 轮修复）
+        clearTimeout(this._flashT);
+        this._flashT = setTimeout(() => {
+          fx.classList.remove('flash');
+          fx.style.background = 'none';
+        }, 650);
       }
     },
 

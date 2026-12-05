@@ -353,7 +353,7 @@ html, body {
 .sec-more { display: inline-flex; align-items: center; gap: 8px; }
 
 /* ⚡ 技能发动动画 */
-#gm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; border-radius: 14px; }
+#gm-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; border-radius: 14px; background: none; }
 .gm-fx-ring {
   position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%;
   transform: translate(-50%, -50%) scale(.3); border: 3px solid var(--accent-solid);
@@ -439,32 +439,6 @@ html, body {
   fill: none; stroke: var(--accent-solid); stroke-width: 0.8;
   stroke-linecap: round; stroke-linejoin: round; opacity: .95;
 }
-
-/* ── 合成小厨房 ── */
-#view-mergegame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
-#view-mergegame .actions { justify-content: center; gap: 12px; }
-#view-mergegame .actions button { flex: 0 1 auto; padding: 12px 22px; font-size: 14px; }
-#mg-board {
-  display: grid; gap: 8px; width: 100%;
-  background: var(--board-bg); border: 1px solid var(--board-border); border-radius: 14px;
-  padding: 10px; touch-action: manipulation;
-}
-.mg-cell {
-  aspect-ratio: 1 / 1; border-radius: 10px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: var(--cell-bg); border: 1px solid var(--panel-border);
-  transition: transform .12s ease;
-}
-.mg-cell:active { transform: scale(.93); }
-.mg-cell.sel { border-color: var(--accent-solid); box-shadow: var(--accent-glow); transform: scale(1.05); }
-.mg-cell .ic { font-size: clamp(15px, 5vw, 25px); line-height: 1; }
-.mg-cell .nm { font-size: 8.5px; color: var(--text-dim); }
-.mg-t1 { background: rgba(251, 191, 36, .12); }
-.mg-t2 { background: rgba(251, 146, 60, .16); }
-.mg-t3 { background: rgba(249, 115, 22, .18); }
-.mg-t4 { background: rgba(236, 72, 153, .18); }
-.mg-t5 { background: rgba(168, 85, 247, .2); }
-.mg-t6 { background: linear-gradient(135deg, rgba(250, 204, 21, .3), rgba(249, 115, 22, .22)); border-color: rgba(250, 204, 21, .5); }
 
 /* ── 俄罗斯方块 ── */
 #view-tetrisgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
@@ -898,7 +872,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay, #mg-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
