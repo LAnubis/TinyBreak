@@ -381,8 +381,9 @@
     const r = fr.r * scale;
     const img = FRUIT_IMGS[idx];
     if (img && img.complete && img.naturalWidth > 0) {
-      // 精灵图（RGBA）；0.9 倍绘制留气口且贴近碰撞圈（第 65 轮：0.85 视觉差偏大）
-      const dr = r * 0.9;
+      // 精灵图（RGBA）：按碰撞圈满幅绘制 +2% 微叠——物理接触处图边相接，
+      // 消除"果与果之间有间隙、看着像没碰撞"的视觉脱节（第 66 轮）
+      const dr = r * 1.02;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.30)';
       ctx.shadowBlur = r * 0.30;

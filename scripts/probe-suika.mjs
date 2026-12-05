@@ -3,6 +3,7 @@
  * 验证物理稳定（无 NaN/飞出）、合成链可玩性（≥1 局合成 128+）、判负节奏。
  * 用法：node scripts/probe-suika.mjs [局数]   （默认 5 局） */
 import { spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -116,6 +117,16 @@ const best = results.reduce((a, r) => Math.max(a, r.maxFruit), 0);
 const stable = results.every((r) => r.nanOk);
 const pass = stable && (RANDOM || best >= 128);
 console.log(`\n最大合成: ${best} · 稳定性: ${stable ? '全绿' : '有异常'} · 验收(${RANDOM ? '仅稳定性' : '≥1 局合成 128+'}): ${pass ? '✅ PASS' : '❌ FAIL'}`);
+
+// 终局果堆实景（验证果与果接触无缝、碰撞视觉一致）
+try {
+  const msg = await send('Page.captureScreenshot', { format: 'png' });
+  const data = msg.result && msg.result.data;
+  if (!data) throw new Error('no data: ' + JSON.stringify(msg).slice(0, 120));
+  const shotPath = path.join(ROOT, 'build', 'selftest', 'shots', '26-suika-pile.png');
+  writeFileSync(shotPath, Buffer.from(data, 'base64'));
+  console.log('果堆实景: build/selftest/shots/26-suika-pile.png');
+} catch (e) { console.log('截图失败: ' + e); }
 
 chrome.kill();
 server.kill();
