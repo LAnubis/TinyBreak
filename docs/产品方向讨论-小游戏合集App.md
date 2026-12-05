@@ -665,6 +665,19 @@
 - 技术路线：用户要求五条路线的原理/优劣势详解（已写入 §5），**下一轮拍板**。
 - 约束确认：**讨论定稿前不写游戏代码**；每轮讨论结论更新入本文件。
 
+## 10. 关键规则（第 59 轮固化 · 源自历轮铁律）
+
+1. **全量回归**：任何改动完成即跑 `node scripts/verify.mjs`（16 项）全绿才算完成；报告输出 `build/selftest/verify-report.json`。
+2. **逐步提交**：每完成一步 git 提交（中文消息），提交前查 diff；不 push、不改签名身份与凭据。
+3. **打包规则**：改动只更新 web；**用户明说"打包"才打 APK**。命令链：JAVA_HOME=Android Studio\jbr、ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk → `capacitor sync android` → `gradlew assembleDebug --no-daemon` → 复制到 `dist\TinyBreak-vX-debug.apk`（X 递增）。
+4. **流程**：讨论 → 文档 → 拍板 → 实现 → 验证 → 提交；每轮结论追加到「9. 讨论记录」**顶部**。
+5. **经济耦合**：改金币数值必须同步 `docs/金币收支全表.md`，verify 期望值一并修改。
+6. **测试接口红线**：`window.__gamebox/__game2048/__huarong/__sudoku/__gomoku/__llk/__tetris` 仅供 verify/探针；真机盲玩验收不得调用。
+7. **数据策略**：升级永不清理，仅卸载重装=全新（第 52 轮定稿，禁止再加版本清档逻辑）。
+8. **离线铁律**：零外部请求（verify launch 项断言）。
+9. **发布前置**：正式发布按 `docs/发布检查单.md`（第 59 轮补建）逐项核对：关测试开关、签名与版本号、真机盲玩。
+10. **调参留痕**：数值改动记录改前/改后与观察结果（模拟/试玩数据）；随机断言留宽容边界防抖动。
+
 ---
 
 ### 附：本轮已执行的环境变更记录
