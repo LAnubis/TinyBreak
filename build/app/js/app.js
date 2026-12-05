@@ -430,11 +430,13 @@
   $('#llk-back').addEventListener('click', () => showView('llk'));
   $('#llk-start').addEventListener('click', async () => {
     const info = window.GameLLK.levelInfo();
-    const choice = window.UILevelPrompt
-      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
-      : 'continue';
-    if (choice === 'cancel') return;
-    if (choice === 'restart') window.Coins.resetGameLevel('llk');
+    let choice = 'continue';
+    // 无进度或仍在第一关 → 直接开局，不打扰（第 49 轮）
+    if (info.next > 0 && window.UILevelPrompt) {
+      choice = await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`);
+      if (choice === 'cancel') return;
+      if (choice === 'restart') window.Coins.resetGameLevel('llk');
+    }
     window.GameLLK.newGame(choice === 'restart' ? 0 : info.next);
     showView('llkgame');
     renderHub();
@@ -648,11 +650,13 @@
   $('#mg-back').addEventListener('click', () => showView('merge'));
   $('#mg-start').addEventListener('click', async () => {
     const info = window.MergeGame.levelInfo();
-    const choice = window.UILevelPrompt
-      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
-      : 'continue';
-    if (choice === 'cancel') return;
-    if (choice === 'restart') window.Coins.resetGameLevel('merge');
+    let choice = 'continue';
+    // 无进度或仍在第一关 → 直接开局，不打扰（第 49 轮）
+    if (info.next > 0 && window.UILevelPrompt) {
+      choice = await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`);
+      if (choice === 'cancel') return;
+      if (choice === 'restart') window.Coins.resetGameLevel('merge');
+    }
     window.MergeGame.newGame(choice === 'restart' ? 0 : info.next);
     showView('mergegame');
     renderHub();

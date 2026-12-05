@@ -1101,10 +1101,8 @@ try {
     await sleep(200);
     const lkMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-llk').classList.contains('hidden'), start: !!document.getElementById('llk-start'), info: (document.getElementById('llk-level-info') || {}).textContent || '' })`);
     await click(cdp, '#llk-start');
-    await sleep(150);
-    const lkPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
-    await click(cdp, '#lvlp-continue');
     await sleep(250);
+    const lkPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");   // 无进度 → 不弹提示（第 49 轮）
     const lkNew = await evalExpr(cdp, `(() => {
       const s = window.__llk.snapshot();
       const vals = new Set();
@@ -1161,6 +1159,11 @@ try {
     llkShots.push(await shot(cdp, '20-llk-win.png'));
     await click(cdp, '#llk-to-hub');
     await sleep(150);
+    // 有进度后重进 → 提示框此时才出现（第 49 轮双向锁定）
+    await click(cdp, '#row-llk'); await sleep(200);
+    await click(cdp, '#llk-start'); await sleep(200);
+    const lkPromptAfter = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
+    await click(cdp, '#lvlp-cancel'); await sleep(150);
     // 存档：新关 → reload 后保留
     await evalExpr(cdp, `window.__llk.newGame(5)`);
     await sleep(150);
@@ -1205,18 +1208,19 @@ try {
       return len <= 8;   // 贴身桥总长 7；翻到上/下边框要 13+
     })()`);
 
-    const ok = lkMenu.visible && lkMenu.start && lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
+    const ok = lkMenu.visible && lkMenu.start && !lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
-      && lkPaidOk && lkWinOk && lkPersistOk && pathOk && pathShortOk;
+      && lkPaidOk && lkWinOk && lkPromptAfter && lkPersistOk && pathOk && pathShortOk;
     record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
-        menu: { ...lkMenu, prompt: lkPrompt },
+        menu: { ...lkMenu, noPromptWhenFresh: !lkPrompt },
         generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8, ...lkNew, note: '环形走廊构造：相邻同图案仅结构性小边例外（≤8）' },
         remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
         hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
         shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },
         paidTool: { ok: lkPaidOk, charged: wL0 - wL1 },
         win: { ok: lkWinOk, overlay: lkWin.overlay },
+        promptAfterProgress: { ok: lkPromptAfter },
         persist: { ok: lkPersistOk, levelIndex: lkRestored.levelIndex },
         pathNoCross: { ok: pathOk, note: '连线任意段不得穿越方块（一转弯横段漏检修复锁定）' },
         pathShortest: { ok: pathShortOk, note: '折线取最短桥（不翻边框）' },
@@ -1458,10 +1462,8 @@ try {
     await sleep(200);
     const mgMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-merge').classList.contains('hidden'), start: !!document.getElementById('mg-start'), info: (document.getElementById('mg-level-info') || {}).textContent || '' })`);
     await click(cdp, '#mg-start');
-    await sleep(150);
-    const mgPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
-    await click(cdp, '#lvlp-continue');
     await sleep(250);
+    const mgPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");   // 无进度 → 不弹提示
     const mgNew = await evalExpr(cdp, `(() => {
       const s = window.__merge.snapshot();
       return { cells: document.querySelectorAll('#mg-board .mg-cell').length, target: s.targetTier, spawns: s.spawns };
@@ -1492,6 +1494,11 @@ try {
     const mgWinOk = mgWin.over === true && mgWin.win === true && mgWin.overlay && mgWin.progress >= 1 && mgWin.coinsEarned > 0;
     await click(cdp, '#mg-to-hub');
     await sleep(150);
+    // 有进度后重进 → 提示框此时才出现（第 49 轮双向锁定）
+    await click(cdp, '#row-merge'); await sleep(200);
+    await click(cdp, '#mg-start'); await sleep(200);
+    const mgPromptAfter = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
+    await click(cdp, '#lvlp-cancel'); await sleep(150);
     // 存档：重开第 6 关 → 加一份食材 → reload 保留
     await evalExpr(cdp, 'window.__merge.newGame(5)');
     await sleep(150);
@@ -1513,14 +1520,15 @@ try {
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
 
-    const ok = mgMenu.visible && mgMenu.start && mgPrompt && mgNew.cells === 16 && mgNew.target === 3
-      && mgSpawn.ones === 2 && mgSpawn.used === 2 && mgMergeOk && mgWinOk && mgPersistOk && mgReturn.ok;
+    const ok = mgMenu.visible && mgMenu.start && !mgPrompt && mgNew.cells === 16 && mgNew.target === 3
+      && mgSpawn.ones === 2 && mgSpawn.used === 2 && mgMergeOk && mgWinOk && mgPromptAfter && mgPersistOk && mgReturn.ok;
     record('merge', 'merge', '合成小厨房：闯关/合成链/订单完成/存档/离线回归礼', ok ? 'PASS' : 'FAIL',
       {
-        menu: { ...mgMenu, prompt: mgPrompt },
+        menu: { ...mgMenu, noPromptWhenFresh: !mgPrompt },
         spawn: { ok: mgSpawn.ones === 2 && mgSpawn.used === 2, ...mgSpawn },
         merge: { ok: mgMergeOk, ...mgMerge },
         win: { ok: mgWinOk, overlay: mgWin.overlay, progress: mgWin.progress, coins: mgWin.coinsEarned },
+        promptAfterProgress: { ok: mgPromptAfter },
         persist: { ok: mgPersistOk, levelIndex: mgRestored.levelIndex },
         returnBonus: mgReturn,
       }, { screenshots: mgShots });
