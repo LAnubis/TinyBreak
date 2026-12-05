@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T07:16:26.685Z",
+  "generatedAt": "2026-12-05T07:23:00.560Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -244,7 +244,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004200000047683716,
+          "avgMsPerMove": 0.005399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -721,7 +721,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -823,13 +823,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "T",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "T",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -869,7 +869,7 @@
     {
       "id": "gomoku-skill",
       "contract": "gomoku",
-      "name": "技能对战：内力/四技能/AI 用技能/存档",
+      "name": "技能对战：内力/四技能/中央横幅/瞄准取消/AI 用技能/存档",
       "status": "PASS",
       "details": {
         "entry": {
@@ -885,11 +885,20 @@
           "mana": 140,
           "blastUses": 1
         },
+        "banner": {
+          "ok": true
+        },
+        "aimCancel": {
+          "ok": true,
+          "on": true,
+          "off": true
+        },
         "rewind": {
           "ok": true,
           "moves": 2,
           "mana": 160,
-          "skillUses": 1
+          "skillUses": 1,
+          "turn": 1
         },
         "freeze": {
           "ok": true,
@@ -906,7 +915,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,

@@ -1342,7 +1342,17 @@ try {
       const b = s.board;
       return { center: b[7][7], cross: b[6][7] + b[8][7] + b[7][6] + b[7][8], far: b[3][3], mana: s.mana[1], blastUses: s.blastUses };
     })()`);
+    const skBanner = await evalExpr(cdp, "document.getElementById('gm-skill-banner').classList.contains('show')");
     const skBlastOk = skBlast.center === 0 && skBlast.cross === 0 && skBlast.far === 1 && skBlast.mana === 140 && skBlast.blastUses === 1;
+    // 瞄准可取消：再点技能卡退出瞄准态（曾致"技能卡住"）
+    const skAim = await evalExpr(cdp, `(() => {
+      const btn = document.getElementById('gm-sk-blast');
+      btn.click();
+      const on = window.__gomoku.snapshot().pendingSkill === 'blast';
+      btn.click();
+      const off = window.__gomoku.snapshot().pendingSkill === null;
+      return { on, off };
+    })()`);
 
     // 时光倒流：双方各退一手
     await evalExpr(cdp, `(() => {
@@ -1355,8 +1365,8 @@ try {
     await sleep(120);
     await click(cdp, '#gm-sk-rewind');
     await sleep(200);
-    const skRewind = await evalExpr(cdp, '(() => { const s = window.__gomoku.snapshot(); return { moves: s.moves, mana: s.mana[1], skillUses: s.skillUses }; })()');
-    const skRewindOk = skRewind.moves === 2 && skRewind.mana === 160;
+    const skRewind = await evalExpr(cdp, '(() => { const s = window.__gomoku.snapshot(); return { moves: s.moves, mana: s.mana[1], skillUses: s.skillUses, turn: s.turn }; })()');
+    const skRewindOk = skRewind.moves === 2 && skRewind.mana === 160 && skRewind.turn === 1;   // 回合不漂移（曾致卡死）
 
     // 静如止水：对手跳过一手（落子后仍轮到自己）
     await evalExpr(cdp, `(() => {
@@ -1419,11 +1429,13 @@ try {
     const skRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const skPersistOk = skRestored.skillMode === true && skRestored.mana[1] === 123;
 
-    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 40 && skBlastOk && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
-    record('gomoku-skill', 'gomoku', '技能对战：内力/四技能/AI 用技能/存档', ok ? 'PASS' : 'FAIL',
+    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 40 && skBlastOk && skBanner && skAim.on && skAim.off && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
+    record('gomoku-skill', 'gomoku', '技能对战：内力/四技能/中央横幅/瞄准取消/AI 用技能/存档', ok ? 'PASS' : 'FAIL',
       {
         entry: sk0,
         blast: { ok: skBlastOk, ...skBlast },
+        banner: { ok: skBanner },
+        aimCancel: { ok: skAim.on && skAim.off, ...skAim },
         rewind: { ok: skRewindOk, ...skRewind },
         freeze: { ok: skFreezeOk, ...skFreeze },
         move: { ok: skMoveOk, ...skMove },

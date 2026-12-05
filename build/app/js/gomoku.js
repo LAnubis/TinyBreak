@@ -338,6 +338,7 @@
       if (!this.canUseSkill(id)) return false;
       const s = CONFIG.skills.find((x) => x.id === id);
       const p = this.turn;
+      const who = (this.mode === 'ai' && p === 2) ? '🤖 对手 · ' : '';
       const removeStone = (r, c) => {
         this.board[r][c] = 0;
         const key = r * N + c;
@@ -351,17 +352,17 @@
           removeStone(m.r, m.c);
           n++;
         }
-        this.turn = this.moves.length ? (3 - this.moves[this.moves.length - 1].player) : 1;
+        // 回合不变（技能是自己回合内的免费动作）——重算行棋方曾致对局卡死
         this.mana[p] -= s.cost;
         this.playSkillFx('rewind', null);
         window.TBAudio?.play('skill-whoosh');
-        this.hooks.onToast?.('⏪ 时光倒流：双方各退一手');
+        this.showSkillBanner(`${who}⏪ 时光倒流 · 双方各退一手`);
       } else if (id === 'freeze') {
         this.skipNext = true;
         this.mana[p] -= s.cost;
         this.playSkillFx('freeze', null);
         window.TBAudio?.play('skill-freeze');
-        this.hooks.onToast?.('🧊 静如止水：对手下一手将被跳过');
+        this.showSkillBanner(`${who}🧊 静如止水 · 对手跳过一手`);
       } else if (id === 'blast') {
         if (!target || !inB(target.r, target.c)) return false;
         for (const [dr, dc] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -376,7 +377,7 @@
         void boardEl.offsetWidth;
         boardEl.classList.add('fx-shake');
         setTimeout(() => boardEl.classList.remove('fx-shake'), 260);
-        this.hooks.onToast?.('💥 力拔山兮：十字五格已炸毁');
+        this.showSkillBanner(`${who}💥 力拔山兮`);
       } else if (id === 'move') {
         const from = target && target.from, to = target && target.to;
         if (!from || !to || !inB(from.r, from.c) || !inB(to.r, to.c)) return false;
@@ -389,7 +390,7 @@
         this.playSkillFx('move', from);
         this.playSkillFx('move', to);
         window.TBAudio?.play('skill-whoosh');
-        this.hooks.onToast?.('🌪 飞沙走石：对手一子已被搬走');
+        this.showSkillBanner(`${who}🌪 飞沙走石`);
         if (makesFive(this.board, to.r, to.c, v)) return this.settleWin(v);   // 搬出五连也算（罕见彩蛋）
       } else return false;
       this.skillUses += 1;
@@ -398,6 +399,16 @@
       this.persist();
       this.updateHud();
       return true;
+    },
+
+    /** 技能发动提示：屏幕中央横幅（AI/玩家均用） */
+    showSkillBanner(text) {
+      const b = document.getElementById('gm-skill-banner');
+      if (!b) return;
+      b.textContent = text;
+      b.classList.remove('show');
+      void b.offsetWidth;
+      b.classList.add('show');
     },
 
     /** 技能发动动画：pos=目标点扩散环；无 pos=整盘闪光 */
@@ -689,6 +700,8 @@
                 this.pendingPick = { r, c };
                 this.hooks.onToast?.('🌪 已选中棋子，点击空位放置');
                 this.updateHud();
+              } else {
+                this.hooks.onToast?.('请点对手的棋子（再点技能卡取消）');
               }
               return;
             }
@@ -741,6 +754,9 @@
             this.pendingSkill = this.pendingSkill === s.id ? null : s.id;
             this.pendingPick = null;
             this.updateHud();
+            if (this.pendingSkill) {
+              this.hooks.onToast?.(s.id === 'blast' ? '💥 点棋盘目标释放 · 再点技能卡取消' : '🌪 先点对手的棋子 · 再点技能卡取消');
+            }
           } else {
             this.useSkill(s.id);
           }

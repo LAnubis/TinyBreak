@@ -392,6 +392,24 @@ html, body {
 @keyframes gmPulse { from { transform: scale(1); } to { transform: scale(1.05); } }
 .gm-skill:active { transform: scale(.94); }
 
+/* 技能发动提示：屏幕中央横幅 */
+#gm-skill-banner {
+  position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  z-index: 80; max-width: 86vw; text-align: center;
+  padding: 14px 28px; border-radius: 18px;
+  background: var(--accent-bg); color: var(--accent-ink);
+  box-shadow: var(--accent-glow); font-size: 18px; font-weight: 800;
+  opacity: 0; pointer-events: none;
+}
+#gm-skill-banner.show { animation: gmBanner 1.1s ease forwards; }
+@keyframes gmBanner {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.82); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  26% { transform: translate(-50%, -50%) scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.98); }
+}
+
 /* ── 连连看 ── */
 #view-llkgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; position: relative; }
 #view-llkgame .actions { justify-content: center; gap: 8px; }
