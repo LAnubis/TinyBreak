@@ -714,8 +714,10 @@ html, body {
 /* ── 底部导航 ─────────────────────────────── */
 .tabbar {
   flex: none; height: 76px; display: flex; align-items: center; justify-content: space-around;
-  background: var(--tabbar-bg); border-top: 1px solid var(--tabbar-border);
-  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: var(--tabbar-bg); border: 1px solid var(--tabbar-border);
+  border-radius: 24px;
+  margin: 0 12px max(12px, env(safe-area-inset-bottom));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
 }
 .tab {
   font: inherit; font-size: 11px; letter-spacing: 1px; border: 0; cursor: pointer;

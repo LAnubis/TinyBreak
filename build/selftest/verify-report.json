@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T03:17:08.246Z",
+  "generatedAt": "2026-12-05T03:24:03.182Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -72,7 +72,7 @@
           "ok": true,
           "exists": true,
           "visible": true,
-          "skinName": "暗色质感 ›",
+          "skinName": "玻璃拟态 ›",
           "cardsFromSettings": 9
         },
         "modeCards": 2,
@@ -238,7 +238,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003800000011920929,
+          "avgMsPerMove": 0.007400000035762787,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -353,6 +353,7 @@
             "wallet": 3495,
             "owned": [
               "a",
+              "c",
               "b"
             ],
             "theme": "b"
@@ -810,13 +811,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2

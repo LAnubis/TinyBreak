@@ -55,7 +55,7 @@
     { id: 'tile-4096', name: '4096 传说', desc: '任意一盘合成 4096', coins: 300, game: '2048', done: (s) => s.maxTile >= 4096 },
     { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 50, game: 'global', done: (s) => s.games >= 10 },
     { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 500, game: 'global', done: (s) => s.games >= 100 },
-    { id: 'skin-2', name: '换新装', desc: '解锁 2 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 2 },
+    { id: 'skin-2', name: '换新装', desc: '解锁 3 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 3 },
     { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 150, game: 'global', done: (s) => s.dailyClaims >= 7 },
     { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 5000 金币', coins: 200, game: 'global', done: (s) => s.totalEarned >= 5000 },
     /* ── 数字华容道（huarong）── 首通金币即成就奖励（30/80/200） */
@@ -94,9 +94,9 @@
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
   const SKINS = [
-    { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 默认主题', price: 0 },
+    { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 经典暗色', price: 0 },
     { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 2000 },
-    { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 极光渐变', price: 3000 },
+    { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 默认主题', price: 0 },
     { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 2500 },
     { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 3500 },
     { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 4500 },
@@ -115,11 +115,11 @@
   const state = {
     wallet: 0,
     totalEarned: 0,
-    ownedSkins: ['a'],
-    activeSkin: 'a',
+    activeSkin: 'c',               // 默认皮肤：玻璃拟态
+    ownedSkins: ['a', 'c'],        // A/C 双免费（C 为默认）
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
-    stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 1 },
+    stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 2 },
     unlocked: [],                 // 已解锁成就 id
     levels: {},                   // { [levelIndex]: stars }（2048 闯关）
     levelProgress: 0,             // 关卡线性进度：下一关索引（不可跳关）
@@ -142,6 +142,9 @@
       if (typeof s.totalEarned === 'number') state.totalEarned = s.totalEarned;
       if (Array.isArray(s.ownedSkins) && s.ownedSkins.includes('a')) state.ownedSkins = s.ownedSkins;
       if (typeof s.activeSkin === 'string' && state.ownedSkins.includes(s.activeSkin)) state.activeSkin = s.activeSkin;
+      // 旧默认 A 视为未显式选择 → 迁移到新默认 C 玻璃拟态
+      if (state.activeSkin === 'a' && !(s.activeSkin === 'a' && Array.isArray(s.ownedSkins) && s.ownedSkins.length > 2)) state.activeSkin = 'c';
+      if (Array.isArray(s.ownedSkins) && s.ownedSkins.length) state.ownedSkins = Array.from(new Set([...s.ownedSkins, 'a', 'c']));
       if (typeof s.lastDailyDate === 'string') state.lastDailyDate = s.lastDailyDate;
       if (typeof s.dailyStreak === 'number') state.dailyStreak = s.dailyStreak;
       if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
