@@ -378,7 +378,7 @@
     const ds = $('#daily-strip');
     if (ds) {
       ds.innerHTML = `
-        <div class="ds-label">📅 每日签到<span class="ds-day">第 ${di.day}/7 天 · 连续 ${di.totalClaims} 天</span></div>
+        <div class="ds-day">📅 第 ${di.day}/7 天 · 累计 ${di.totalClaims} 天</div>
         <div class="ds-dots">${Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('')}</div>
         <button id="daily-claim-btn" class="ds-btn${di.claimed ? ' done' : ''}" ${di.claimed ? 'disabled' : ''}>${di.claimed ? '今日已签 ✓' : `签到 +${di.amount}`}</button>`;
       $('#daily-claim-btn')?.addEventListener('click', () => {

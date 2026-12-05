@@ -298,24 +298,24 @@ html, body {
   font-size: 10px; line-height: 15px; vertical-align: middle; box-shadow: none;
 }
 
-/* 每日签到条（第 56 轮：手动签到） */
+/* 每日签到（第 57 轮：并入钱包卡右列，首页不再空一截） */
+.wallet { display: flex; align-items: center; gap: 12px; }
+.wallet-left { flex: 1 1 auto; min-width: 0; }
 .daily-strip {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px;
-  padding: 12px 14px; margin-bottom: 12px;
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
+  background: none; border: 0; padding: 0; margin: 0;
 }
-.ds-label { font-size: 13px; font-weight: 800; flex: 1 1 100%; }
-.ds-day { font-size: 10.5px; font-weight: 600; color: var(--text-dim); margin-left: 8px; }
-.ds-dots { display: flex; gap: 5px; }
+.ds-day { font-size: 10.5px; font-weight: 700; color: var(--text-dim); }
+.ds-dots { display: flex; gap: 4px; }
 .ds-dots i {
-  width: 21px; height: 21px; border-radius: 999px; font-style: normal;
-  font-size: 10px; font-weight: 700; line-height: 21px; text-align: center;
+  width: 18px; height: 18px; border-radius: 999px; font-style: normal;
+  font-size: 9.5px; font-weight: 700; line-height: 18px; text-align: center;
   background: var(--cell-bg); color: var(--text-dim); border: 1px solid var(--panel-border);
 }
 .ds-dots i.on { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
 .ds-btn {
-  margin-left: auto; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  padding: 10px 18px; border-radius: 999px; border: 0;
+  font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  padding: 9px 16px; border-radius: 999px; border: 0;
   background: var(--accent-bg); color: var(--accent-ink); box-shadow: var(--accent-glow);
 }
 .ds-btn.done { background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); box-shadow: none; cursor: default; }
