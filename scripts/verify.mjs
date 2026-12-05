@@ -1591,21 +1591,20 @@ try {
     record('restart', 'restart', '重开', 'FAIL', { error: String(e) });
   }
 
-  /* ── release-policy（发版清档策略：放最后执行，避免污染其它用例） ── */
+  /* ── release-policy（数据策略：升级永不清理，仅卸载重装=全新） ── */
   try {
-    const verCheck = await evalExpr(cdp, `(() => {
+    const verCheck = await evalExpr(cdp, `(async () => {
       try {
-        window.TBStorage.set('tinybreak.__probe', 'x');
-        const wiped = window.TBStorage.applyVersionPolicy('9.99').then(() => window.TBStorage.get('tinybreak.__probe') == null);
-        return wiped.then((w) => {
-          window.TBStorage.applyVersionPolicy(window.TBStorage.APP_VERSION);
-          return { ok: w, version: window.TBStorage.APP_VERSION };
-        });
-      } catch (e) { return Promise.resolve({ ok: false, error: String(e) }); }
+        window.TBStorage.set('tinybreak.__probe', 'keep-me');
+        await window.TBStorage.applyVersionPolicy('9.99');      // 模拟升到新版本
+        const kept = window.TBStorage.get('tinybreak.__probe') === 'keep-me';
+        await window.TBStorage.applyVersionPolicy(window.TBStorage.APP_VERSION);
+        return { ok: kept, version: window.TBStorage.APP_VERSION, policy: '升级不清档（仅卸载重装全新）' };
+      } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
-    record('release-policy', 'storage', '发版清档策略（版本变更即清档；同版本保留）', verCheck.ok ? 'PASS' : 'FAIL', verCheck, {});
+    record('release-policy', 'storage', '数据策略（升级保留/卸载重装全新）', verCheck.ok ? 'PASS' : 'FAIL', verCheck, {});
   } catch (e) {
-    record('release-policy', 'storage', '发版清档策略', 'FAIL', { error: String(e) });
+    record('release-policy', 'storage', '数据策略', 'FAIL', { error: String(e) });
   }
 } catch (e) {
   report.fatalError = String(e);

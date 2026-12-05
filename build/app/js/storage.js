@@ -19,14 +19,11 @@
   const DB_VERSION = 1;
   const FLUSH_DELAY = 150;
 
-  /** ★ 发版策略（第 51 轮）：
-   *  - 每次发布新版本 → 数据清除（新版本=全新体验，测试期默认）
-   *  - 同版本覆盖安装 → 数据保留（不会覆盖/丢失进度）
-   *  - 卸载后重装 → 天然全新
-   *  正式发布前请把 WIPE_ON_VERSION_CHANGE 改为 false（升级保留用户进度），
-   *  并把 APP_VERSION 随每次发版递增。 */
-  const APP_VERSION = '1.19';
-  const WIPE_ON_VERSION_CHANGE = true;
+  /** ★ 数据策略（第 52 轮修订，用户定稿）：
+   *  - 无论新旧版本 → 数据永远保留（升级不清档、不覆盖）
+   *  - 只有【卸载后重装】才是全新数据
+   *  APP_VERSION 仅作版本戳（记录这份存档来自哪个版本），不参与任何清除逻辑。 */
+  const APP_VERSION = '1.20';
 
   const cache = new Map();        // key -> string（同步读源）
   let db = null;
@@ -108,15 +105,9 @@
     flushTimer = setTimeout(() => { flushTimer = null; flush(); }, FLUSH_DELAY);
   }
 
-  /** 版本策略：版本变更即清档（见顶部策略注释） */
+  /** 版本策略（第 52 轮）：只记录版本戳，**永不清理数据**（卸载重装才全新） */
   async function applyVersionPolicy(version) {
-    const saved = cache.get('tinybreak.version');
-    if (saved === version) return false;
-    if (WIPE_ON_VERSION_CHANGE && saved != null) {
-      cache.clear();
-      pending = new Map();
-      await backend.clear();
-    }
+    if (cache.get('tinybreak.version') === version) return false;
     cache.set('tinybreak.version', version);
     pending.set('tinybreak.version', version);
     scheduleFlush();

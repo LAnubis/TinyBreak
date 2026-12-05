@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T07:51:37.188Z",
+  "generatedAt": "2026-12-05T07:54:53.860Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -247,7 +247,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004400000035762787,
+          "avgMsPerMove": 0.004199999988079071,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -724,7 +724,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -829,13 +829,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "Z",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "Z",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -921,7 +921,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1045,11 +1045,12 @@
     {
       "id": "release-policy",
       "contract": "storage",
-      "name": "发版清档策略（版本变更即清档；同版本保留）",
+      "name": "数据策略（升级保留/卸载重装全新）",
       "status": "PASS",
       "details": {
         "ok": true,
-        "version": "1.19"
+        "version": "1.20",
+        "policy": "升级不清档（仅卸载重装全新）"
       },
       "evidence": {}
     }
