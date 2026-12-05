@@ -1135,18 +1135,15 @@ try {
     record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });
   }
 
-  /* ── tetris（俄罗斯方块：移动/旋转/硬降消行/结束结算/存档） ── */
+  /* ── tetris（俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档） ── */
   try {
     const ttShots = [];
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
     await sleep(150);
     await click(cdp, '#row-tetris');
     await sleep(200);
-    const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), start: !!document.getElementById('tt-start') })`);
+    const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), start: !!document.getElementById('tt-start'), info: (document.getElementById('tt-info') || {}).textContent || '' })`);
     await click(cdp, '#tt-start');
-    await sleep(150);
-    const ttPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
-    await click(cdp, '#lvlp-continue');
     await sleep(250);
     const ttNew = await evalExpr(cdp, `(() => { const s = window.__tetris.snapshot(); return { cells: document.querySelectorAll('#tt-board .tt-cell').length, piece: !!s.piece, level: s.level }; })()`);
     // 键盘：左移/旋转/软降
@@ -1162,54 +1159,54 @@ try {
     // 消行：底行缺口 + O 块硬降 → 消 1 行（真实键盘空格）
     const b = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b[19][c] = 'T';
-    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12, levelIndex: 0, targetLines: 20 })`);
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
     await sleep(120);
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttAfterClear = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100;
-    // 闯关达标：4/5 行再消 1 行 → 通关弹层 + 进度推进 + 下一关
+    const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100 && ttAfterClear.coinsEarned === 1;
+    // 四连奖励：四行缺口同列 + 竖 I 硬降 → +15 金币 + tetrisCount
     const b3 = Array.from({ length: 20 }, () => new Array(10).fill(''));
-    for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b3[19][c] = 'T';
-    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b3)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 4, level: 1, piecesPlaced: 12, levelIndex: 0, targetLines: 5 })`);
+    for (let r = 16; r <= 19; r++) for (let c = 0; c < 10; c++) if (c !== 5) b3[r][c] = 'T';
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b3)}, { type: 'I', rot: 1, r: 0, c: 3 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
     await sleep(120);
     await pressKey(cdp, 'space');
     await sleep(250);
-    const ttClear = await evalExpr(cdp, `({ ...window.__tetris.snapshot(), overlay: !document.getElementById('tt-overlay').classList.contains('hidden'), progress: window.__tetris.levelInfo().progress })`);
-    const ttLevelOk = ttClear.over === true && ttClear.overlay && ttClear.progress >= 1;
-    await click(cdp, '#tt-nextlevel');
-    await sleep(250);
-    // 结束：出生点被堵 → 弹层 + 结算入账
+    const ttTetris = await evalExpr(cdp, 'window.__tetris.snapshot()');
+    const ttTetrisOk = ttTetris.lines === 4 && ttTetris.tetrisCount === 1 && ttTetris.coinsEarned === 15;
+    // 结束：出生点被堵 → 弹层 + 最高行/最高分纪录入账
     const b2 = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 3; c <= 6; c++) b2[0][c] = 'T';
-    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b2)}, null, { score: 500, lines: 3, level: 1, piecesPlaced: 12 }); window.__tetris.spawn();`);
+    await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b2)}, null, { score: 500, lines: 6, level: 1, piecesPlaced: 12 }); window.__tetris.spawn();`);
     await sleep(250);
-    const ttOver = await evalExpr(cdp, `({ ...window.__tetris.snapshot(), overlay: !document.getElementById('tt-overlay').classList.contains('hidden') })`);
-    const ttOverOk = ttOver.over === true && ttOver.overlay;
+    const ttOver = await evalExpr(cdp, `({ ...window.__tetris.snapshot(), overlay: !document.getElementById('tt-overlay').classList.contains('hidden'), records: window.__tetris.records() })`);
+    const ttOverOk = ttOver.over === true && ttOver.overlay && ttOver.records.bestLines >= 6 && ttOver.records.bestScore >= 500;
     ttShots.push(await shot(cdp, '21-tetris-over.png'));
     await click(cdp, '#tt-to-hub');
     await sleep(150);
-    // 存档：重开第 5 关 → reload 保留
-    await evalExpr(cdp, `window.__tetris.newGame(4)`);
+    // 存档：重开 → 落一子 → reload 保留
+    await evalExpr(cdp, `window.__tetris.newGame()`);
     await sleep(150);
+    await pressKey(cdp, 'space');
+    await sleep(250);
     const ttBefore = await evalExpr(cdp, 'window.__tetris.snapshot()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__tetris && !!window.__gamebox', 15000);
     await sleep(300);
     const ttRestored = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttPersistOk = ttRestored.levelIndex === 4 && ttRestored.level === ttBefore.level && ttRestored.score === ttBefore.score;
+    const ttPersistOk = ttRestored.score === ttBefore.score && ttRestored.piecesPlaced === ttBefore.piecesPlaced;
 
-    const ok = ttMenu.visible && ttMenu.start && ttPrompt && ttNew.cells === 200 && ttNew.piece
-      && ttMoveOk && ttClearOk && ttLevelOk && ttOverOk && ttPersistOk;
-    record('tetris', 'tetris', '俄罗斯方块：闯关模式/移动旋转/硬降消行/过关/结束结算/存档', ok ? 'PASS' : 'FAIL',
+    const ok = ttMenu.visible && ttMenu.start && ttNew.cells === 200 && ttNew.piece
+      && ttMoveOk && ttClearOk && ttTetrisOk && ttOverOk && ttPersistOk;
+    record('tetris', 'tetris', '俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档', ok ? 'PASS' : 'FAIL',
       {
-        menu: { ...ttMenu, prompt: ttPrompt },
+        menu: ttMenu,
         board: { ok: ttNew.cells === 200 && ttNew.piece, ...ttNew },
         moveRotate: { ok: ttMoveOk, before: p0, after: p1 },
-        lineClear: { ok: ttClearOk, lines: ttAfterClear.lines, score: ttAfterClear.score },
-        levelClear: { ok: ttLevelOk, overlay: ttClear.overlay, progress: ttClear.progress },
-        gameOver: { ok: ttOverOk, overlay: ttOver.overlay },
-        persist: { ok: ttPersistOk, levelIndex: ttRestored.levelIndex },
+        lineCoin: { ok: ttClearOk, lines: ttAfterClear.lines, score: ttAfterClear.score, coins: ttAfterClear.coinsEarned },
+        tetrisReward: { ok: ttTetrisOk, lines: ttTetris.lines, tetrisCount: ttTetris.tetrisCount, coins: ttTetris.coinsEarned },
+        gameOver: { ok: ttOverOk, overlay: ttOver.overlay, records: ttOver.records },
+        persist: { ok: ttPersistOk, score: ttRestored.score },
       }, { screenshots: ttShots });
   } catch (e) {
     record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });
@@ -1253,8 +1250,7 @@ try {
     await click(cdp, '#llk-menu-back'); await sleep(150);
     steps.push({ nav: '连连看闯关流程（提示框→游戏→菜单→主页）', ok: lkInGame && lkBackMenu });
     await click(cdp, '#row-tetris'); await sleep(200);
-    await click(cdp, '#tt-start'); await sleep(150);
-    await click(cdp, '#lvlp-continue'); await sleep(250);
+    await click(cdp, '#tt-start'); await sleep(250);
     const ttInGame = await evalExpr(cdp, "!document.getElementById('view-tetrisgame').classList.contains('hidden')");
     await click(cdp, '#tt-back'); await sleep(150);
     const ttBackMenu = await evalExpr(cdp, "!document.getElementById('view-tetris').classList.contains('hidden')");

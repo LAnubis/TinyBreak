@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T02:32:54.912Z",
+  "generatedAt": "2026-12-05T02:36:52.192Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -782,13 +782,13 @@
     {
       "id": "tetris",
       "contract": "tetris",
-      "name": "俄罗斯方块：闯关模式/移动旋转/硬降消行/过关/结束结算/存档",
+      "name": "俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档",
       "status": "PASS",
       "details": {
         "menu": {
           "visible": true,
           "start": true,
-          "prompt": true
+          "info": "最高分 0 · 最高 0 行"
         },
         "board": {
           "ok": true,
@@ -799,35 +799,41 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "J",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "J",
             "rot": 1,
             "r": 1,
             "c": 2
           }
         },
-        "lineClear": {
+        "lineCoin": {
           "ok": true,
           "lines": 1,
-          "score": 118
+          "score": 118,
+          "coins": 1
         },
-        "levelClear": {
+        "tetrisReward": {
           "ok": true,
-          "overlay": true,
-          "progress": 1
+          "lines": 4,
+          "tetrisCount": 1,
+          "coins": 15
         },
         "gameOver": {
           "ok": true,
-          "overlay": true
+          "overlay": true,
+          "records": {
+            "bestScore": 500,
+            "bestLines": 6
+          }
         },
         "persist": {
           "ok": true,
-          "levelIndex": 4
+          "score": 0
         }
       },
       "evidence": {
@@ -933,8 +939,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 7130,
-          "after": 7130
+          "before": 6980,
+          "after": 6980
         }
       },
       "evidence": {

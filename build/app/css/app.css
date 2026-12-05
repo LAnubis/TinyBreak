@@ -325,10 +325,11 @@ html, body {
 
 /* ── 俄罗斯方块 ── */
 #view-tetrisgame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }
-.tt-main { position: relative; display: flex; gap: 10px; margin: 0 12px; align-items: flex-start; }
+.tt-main { position: relative; display: flex; gap: 10px; margin: 0 12px; align-items: flex-start; justify-content: center; }
 #tt-board {
-  flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
-  aspect-ratio: 10 / 20; background: var(--board-bg);
+  flex: 0 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+  aspect-ratio: 10 / 20; max-height: 52vh; width: auto;
+  background: var(--board-bg);
   border: 1px solid var(--board-border); border-radius: 12px; padding: 5px;
   touch-action: none;
 }

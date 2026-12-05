@@ -200,10 +200,9 @@
       $('#llk-level-info').textContent = `第 ${lkl.next + 1} 关 / 共 ${lkl.total} 关`;
       $('#llk-level-desc').textContent = `已通过 ${lkl.cleared} 关 · 首通得金币 · 全部可解保证`;
     }
-    const ttl = window.GameTetris && window.GameTetris.levelInfo ? window.GameTetris.levelInfo() : null;
+    const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
-      $('#tt-level-info').textContent = `第 ${ttl.next + 1} 关 / 共 ${ttl.total} 关`;
-      $('#tt-level-desc').textContent = `已通过 ${ttl.cleared} 关 · 速度与目标递进`;
+      $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
     }
     renderSkins();
     renderAchList();
@@ -338,14 +337,8 @@
   $('#row-tetris').addEventListener('click', () => showView('tetris'));
   $('#tt-menu-back').addEventListener('click', () => showView('hub'));
   $('#tt-back').addEventListener('click', () => showView('tetris'));
-  $('#tt-start').addEventListener('click', async () => {
-    const info = window.GameTetris.levelInfo();
-    const choice = window.UILevelPrompt
-      ? await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`)
-      : 'continue';
-    if (choice === 'cancel') return;
-    if (choice === 'restart') window.Coins.resetGameLevel('tetris');
-    window.GameTetris.newGame(choice === 'restart' ? 0 : info.next);
+  $('#tt-start').addEventListener('click', () => {
+    window.GameTetris.newGame();
     showView('tetrisgame');
     renderHub();
   });
@@ -526,9 +519,9 @@
   /* ── 俄罗斯方块 ── */
   window.GameTetris.init({
     onGameStart() { renderHub(); },
-    onGameEnd({ score, lines, level, levelIndex, cleared, coinsEarned, isRecord }) {
+    onGameEnd({ score, lines, level, coinsEarned, isRecord }) {
       renderHub();
-      showToast(`${cleared ? '🎉 第 ' + (levelIndex + 1) + ' 关通过' : '🧱 俄罗斯方块结束'}：${score.toLocaleString('en-US')} 分 · ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
+      showToast(`🧱 俄罗斯方块结束：${score.toLocaleString('en-US')} 分 · 消除 ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },
     onAchievements(list) {
       renderHub();
@@ -537,8 +530,8 @@
     onToast(msg) { showToast(msg); },
     onBackToHub() { showView('hub'); },
   });
-  $('#tt-nextlevel').addEventListener('click', () => {
-    window.GameTetris.nextLevel();
+  $('#tt-again').addEventListener('click', () => {
+    window.GameTetris.newGame();
     renderHub();
   });
   $('#tt-to-hub').addEventListener('click', () => showView('hub'));
