@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-05T08:04:15.465Z",
+  "generatedAt": "2026-12-05T08:20:52.599Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -68,14 +68,16 @@
         "cleanExit": {
           "ok": true
         },
-        "achTabs": {
-          "game2048": 9,
-          "global": 5,
-          "huarong": 6,
-          "sudoku": 6,
-          "gomoku": 10,
-          "llk": 6,
-          "tetris": 6
+        "achHierarchy": {
+          "home": {
+            "globalRows": 5,
+            "gameCards": 6
+          },
+          "detail2048": 9,
+          "claim": {
+            "ok": true,
+            "delta": 2
+          }
         },
         "settingsSkinEntry": {
           "ok": true,
@@ -247,7 +249,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004,
+          "avgMsPerMove": 0.004800000011920929,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -269,7 +271,7 @@
         },
         "refreshRestore": {
           "ok": true,
-          "wallet": 30
+          "wallet": 3
         },
         "autoplay": {
           "ok": true,
@@ -280,7 +282,7 @@
           "overSeenReal": true,
           "gameEndReward": {
             "ok": true,
-            "coinsEarned": 130
+            "coinsEarned": 7
           }
         }
       },
@@ -300,69 +302,70 @@
         "ladder": {
           "ok": true,
           "values": [
-            10,
-            25,
+            1,
+            2,
+            4,
+            8,
+            20,
             50,
-            100,
-            250,
-            500,
-            1000
+            50
           ]
         },
         "dailyCycle": {
           "ok": true,
           "day1": {
-            "amount": 30,
+            "amount": 1,
             "day": 1
           },
           "sameDay": null,
           "day2": {
-            "amount": 40,
+            "amount": 2,
             "day": 2
           },
           "afterGap": {
-            "amount": 30,
+            "amount": 1,
             "day": 1
           }
         },
         "gameFinishMath": {
           "ok": true,
-          "moves12": 30,
+          "moves12": 2,
           "moves3": 0,
-          "withRecord": 130
+          "withRecord": 7
         },
         "firstMergeOncePerTier": {
           "ok": true,
-          "walletDelta": 10,
+          "walletDelta": 1,
           "awardedTiers": [
             128
           ]
         },
         "tier256": {
           "ok": true,
-          "walletDelta": 35
+          "walletDelta": 3
         },
         "undoNoReaward": {
           "ok": true,
-          "walletDelta": 35
+          "walletDelta": 3
         },
         "newGameTierReset": {
           "ok": true,
-          "walletDelta": 10
+          "walletDelta": 1
         },
         "skinShop": {
           "ok": true,
-          "walletAfterBuy": 3495,
+          "walletAfterBuy": 5008,
           "themeApplied": "b",
           "duplicateBuyRejected": true
         },
         "skinPersist": {
           "ok": true,
           "afterReload": {
-            "wallet": 3495,
+            "wallet": 5008,
             "owned": [
               "a",
               "c",
+              "h",
               "b"
             ],
             "theme": "b"
@@ -420,7 +423,7 @@
         },
         "skinTrial": {
           "ok": true,
-          "buyBtns": 6,
+          "buyBtns": 5,
           "before": "a",
           "during": "b",
           "after": "a"
@@ -431,8 +434,8 @@
         },
         "revive": {
           "ok": true,
-          "price": 200,
-          "buttonText": "↩ 后悔一步 · 200",
+          "price": 20,
+          "buttonText": "↩ 后悔一步 · 20",
           "restoredBoard": [
             [
               2,
@@ -509,8 +512,8 @@
         },
         "undoCost": {
           "ok": true,
-          "classicDelta": 50,
-          "label": "↩ 撤销一步 · 50",
+          "classicDelta": 5,
+          "label": "↩ 撤销一步 · 5",
           "levelDelta": 0,
           "note": "经典撤销 -50 / 闯关免费"
         },
@@ -530,14 +533,14 @@
           "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · ",
           "stars": 3,
           "progress": 1,
-          "walletDelta": 30,
-          "coinsBox": "+30",
+          "walletDelta": 3,
+          "coinsBox": "+3",
           "nextLevel": 1,
           "note": "首通金币 20 + 里程碑 10"
         },
         "levelCoins": {
           "monotonic": true,
-          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 128 · 限 35 步（已用 0）· 首通 +20 金币",
+          "ctxShown": "\n        第 1 关 / 共 12 关 · 目标 128 · 限 35 步（已用 0）· 首通 +2 金币",
           "scoreBoxHidden": true
         },
         "levelFail": {
@@ -587,13 +590,13 @@
         },
         "paidUndo": {
           "ok": true,
-          "price": 50,
+          "price": 5,
           "stepsAfter": 0
         },
         "win": {
           "ok": true,
           "overlay": "\n        🎉 通关！\n        4×4 · 10 步 · 00:00 · 本局金币 ",
-          "walletDelta": 460,
+          "walletDelta": 7,
           "stats": {
             "clears": 1,
             "cleared4": 1,
@@ -675,7 +678,7 @@
         "win": {
           "ok": true,
           "overlay": "\n        🎉 数独完成！\n        简单 · 00:00 · 填数 1 · 本局金币",
-          "walletDelta": 130,
+          "walletDelta": 5,
           "stats": {
             "clears": 1,
             "clearedEasy": 1,
@@ -717,7 +720,7 @@
         },
         "undo": {
           "ok": true,
-          "charged": 50,
+          "charged": 5,
           "moves": 0,
           "undoUsed": 4
         },
@@ -731,7 +734,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -785,7 +788,7 @@
         },
         "paidTool": {
           "ok": true,
-          "charged": 20
+          "charged": 2
         },
         "win": {
           "ok": true,
@@ -836,13 +839,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -858,7 +861,7 @@
           "ok": true,
           "lines": 4,
           "tetrisCount": 1,
-          "coins": 15
+          "coins": 5
         },
         "gameOver": {
           "ok": true,
@@ -928,7 +931,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1003,7 +1006,7 @@
       "details": {
         "win": {
           "ok": true,
-          "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · 本局金币 +250\n        下一",
+          "overlay": "\n        🎉 关卡通过！\n        第 1 关 · ★★★ · 本局金币 +20\n        下一关",
           "scenario": "setupBoard([1024,1024,...]) + 真实 ArrowLeft"
         },
         "continueAfterWin": {
@@ -1039,8 +1042,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6980,
-          "after": 6980
+          "before": 6051,
+          "after": 6051
         }
       },
       "evidence": {

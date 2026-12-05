@@ -15,13 +15,13 @@
   const CONFIG = {
     storageKey: 'llk.state.v1',
     freeTools: 3,                    // 提示/洗牌各每局免费次数
-    toolPrice: 20,                   // 超出后金币/次
+    toolPrice: 2,                   // 超出后金币/次
     levelCount: 100,
     shuffleTries: 20,
   };
 
   /** 关卡首通奖励：越深越多（L1=12 → L100=208） */
-  function coinsForLevel(idx) { return 10 + (idx | 0) * 2; }
+  function coinsForLevel(idx) { return 1 + Math.floor((idx | 0) / 10); }   // 第 54 轮缩放：1~10
 
   /** 100 关递进：棋盘 6×6 → 12×16，图案 6 → 27 种（种类下限高 → 相邻同图罕见） */
   function buildLevels() {

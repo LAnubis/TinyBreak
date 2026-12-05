@@ -30,18 +30,18 @@
 
   /* ═══════ 关卡表（目标方块 + 限步 + 首通金币；越难金币越多；改难度只改这里） ═══════ */
   const LEVELS = [
-    { size: 4, target: 128, moves: 35, coins: 20 },
-    { size: 4, target: 256, moves: 50, coins: 30 },
-    { size: 4, target: 512, moves: 70, coins: 45 },
-    { size: 4, target: 512, moves: 55, coins: 60 },
-    { size: 5, target: 512, moves: 65, coins: 80 },
-    { size: 4, target: 1024, moves: 110, coins: 100 },
-    { size: 5, target: 1024, moves: 90, coins: 125 },
-    { size: 5, target: 1024, moves: 70, coins: 155 },
-    { size: 4, target: 1024, moves: 90, coins: 190 },
-    { size: 5, target: 2048, moves: 130, coins: 230 },
-    { size: 4, target: 2048, moves: 150, coins: 280 },
-    { size: 6, target: 2048, moves: 120, coins: 340 },
+    { size: 4, target: 128, moves: 35, coins: 2 },
+    { size: 4, target: 256, moves: 50, coins: 3 },
+    { size: 4, target: 512, moves: 70, coins: 4 },
+    { size: 4, target: 512, moves: 55, coins: 5 },
+    { size: 5, target: 512, moves: 65, coins: 6 },
+    { size: 4, target: 1024, moves: 110, coins: 7 },
+    { size: 5, target: 1024, moves: 90, coins: 8 },
+    { size: 5, target: 1024, moves: 70, coins: 9 },
+    { size: 4, target: 1024, moves: 90, coins: 10 },
+    { size: 5, target: 2048, moves: 130, coins: 12 },
+    { size: 4, target: 2048, moves: 150, coins: 15 },
+    { size: 6, target: 2048, moves: 120, coins: 20 },
   ];
 
   function hashString(s) {

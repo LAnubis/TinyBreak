@@ -22,7 +22,7 @@
     storageKey: 'tetris.state.v1',
     linesPerLevel: 10,
     lineScores: [0, 100, 300, 500, 800],     // × 等级
-    lineCoins: [0, 1, 3, 7, 15],             // ★ 消行金币：单/双/三/四消（方案 B，可调）
+    lineCoins: [0, 1, 2, 3, 5],             // ★ 消行金币：单/双/三/四消（方案 B，可调）
     dropMsBase: 800,
     dropMsStep: 70,
     dropMsMin: 80,

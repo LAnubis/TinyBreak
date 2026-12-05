@@ -796,6 +796,18 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
   border: 1px solid var(--btn-ghost-border);
 }
+.skin-card.clickable { cursor: pointer; }
+.skin-card.clickable:active { transform: scale(.97); }
+
+/* 成就领取（第 54 轮） */
+.ach-claim {
+  font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  padding: 9px 14px; border-radius: 999px; border: 0; white-space: nowrap;
+  background: var(--accent-bg); color: var(--accent-ink); box-shadow: var(--accent-glow);
+}
+.ach-claim:active { transform: scale(.95); }
+.ach-state { font-size: 10px; color: var(--text-dim); }
+.ach-reward { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
 
 /* ── 底部导航 ─────────────────────────────── */
 .tabbar {

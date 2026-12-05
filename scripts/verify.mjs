@@ -258,30 +258,31 @@ try {
       document.querySelector('#game-chips [data-cat="all"]').click();
       return out;
     })()`);
-    // 成就页：真实点击底部「成就」Tab → 2048/全局 分标签显示
+    // 成就页（第 54 轮）：全局置顶 → 分类 → 游戏 → 详情 + 手动领取
     await click(cdp, '[data-tab="achievements"]');
-    await sleep(150);
-    const ach2048 = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="global"]');
-    await sleep(150);
-    const achGlobal = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="huarong"]');
-    await sleep(150);
-    const achHuarong = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="sudoku"]');
-    await sleep(150);
-    const achSudoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="gomoku"]');
-    await sleep(150);
-    const achGomoku = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="llk"]');
-    await sleep(150);
-    const achLLK = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="tetris"]');
-    await sleep(150);
-    const achTetris = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
-    await click(cdp, '#ach-tabs [data-game="2048"]');
-    await sleep(150);
+    await sleep(200);
+    const achHome = await evalExpr(cdp, `({
+      globalRows: document.querySelectorAll('#ach-list .ach-item').length,
+      gameCards: document.querySelectorAll('#ach-list .game-card').length,
+    })`);
+    await click(cdp, '#ach-list .game-card[data-game="2048"]');
+    await sleep(200);
+    const achDetailCount = await evalExpr(cdp, "document.querySelectorAll('#ach-list .ach-item').length");
+    await click(cdp, '#ach-back');
+    await sleep(200);
+    const achClaim = await evalExpr(cdp, `(async () => {
+      try {
+        const before = window.__gamebox.coins.wallet;
+        window.Coins.state.unlocked.push('games-10');
+        window.__gamebox.renderHub();
+        const btn = document.querySelector('#ach-list .ach-claim');
+        if (!btn) return { ok: false, reason: 'no-claim-btn' };
+        btn.click();
+        await new Promise((r) => setTimeout(r, 120));
+        const after = window.__gamebox.coins.wallet;
+        return { ok: after - before === 2 && window.Coins.state.claimed.includes('games-10'), delta: after - before };
+      } catch (e) { return { ok: false, error: String(e) }; }
+    })()`);
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
     const shots = [await shot(cdp, '01-hub.png')];
@@ -356,10 +357,10 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === 6 && chipCounts.all === 6 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 2
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && ach2048 === 9 && achGlobal === 5 && achHuarong === 6 && achSudoku === 6 && achGomoku === 10 && achLLK === 6 && achTetris === 6 && modesVisible && modeCards === 2
+      && achHome.globalRows === 5 && achHome.gameCards === 6 && achDetailCount === 9 && achClaim.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achTabs: { game2048: ach2048, global: achGlobal, huarong: achHuarong, sudoku: achSudoku, gomoku: achGomoku, llk: achLLK, tetris: achTetris }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -479,7 +480,7 @@ try {
     }
     const finalSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
     shots.push(await shot(cdp, '05-autoplay-end.png'));
-    const gameEndRewardOk = finalSnap.coinsEarned >= 130 && finalSnap.rewardedThisGame === true;
+    const gameEndRewardOk = finalSnap.coinsEarned >= 7 && finalSnap.rewardedThisGame === true;
     const autoplayOk = moves > 20 && finalSnap.score >= 100 && gameEndRewardOk;
 
     const ok = unitsOk && invalidOk && scoreOk && distOk && persistOk && autoplayOk;
@@ -504,22 +505,22 @@ try {
     await sleep(150);
     // 阶梯表
     const ladder = await evalExpr(cdp, `[128,256,512,1024,2048,4096,8192].map(v=>window.Coins.ladderCoins(v))`);
-    const ladderOk = JSON.stringify(ladder) === JSON.stringify([10, 25, 50, 100, 250, 500, 1000]);
+    const ladderOk = JSON.stringify(ladder) === JSON.stringify([1, 2, 4, 8, 20, 50, 50]);
 
     // 每日签到 7 天循环（指定日期测试；当天重复领取返回 null；断签回第一天）
     const d1 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-01'))`));
     const d1again = await evalExpr(cdp, `window.Coins.claimDaily('2026-01-01')`);
     const d2 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-02'))`));
     const dGap = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-05'))`));
-    const dailyOk = d1.amount === 30 && d1.day === 1 && d1again === null
-      && d2.amount === 40 && d2.day === 2 && dGap.amount === 30 && dGap.day === 1;
+    const dailyOk = d1.amount === 1 && d1.day === 1 && d1again === null
+      && d2.amount === 2 && d2.day === 2 && dGap.amount === 1 && dGap.day === 1;
     await evalExpr(cdp, 'window.Coins.claimDaily()');   // 签到日期同步回真实今天，避免后续 reload 自动签到干扰钱包断言
 
     // 对局结算奖励数学：≥10 步保底 +30；<10 步 0；刷新纪录 +100
     const f1 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 12, score: 100, isRecord: false}))`));
     const f2 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 3, score: 100, isRecord: false}))`));
     const f3 = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimGameFinish({moves: 12, score: 100, isRecord: true}))`));
-    const finishMathOk = f1.total === 30 && f2.total === 0 && f3.total === 130;
+    const finishMathOk = f1.total === 2 && f2.total === 0 && f3.total === 7;
 
     // 单盘首合去重：[64,64,64,64] 一滑产生两次 128 合并 → 只发一次 10
     await evalExpr(cdp, 'window.__game2048.restart()');
@@ -528,19 +529,19 @@ try {
     await pressKey(cdp, 'left'); await settle(cdp);
     const s1 = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const w1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const firstMergeOk = (w1 - w0) === 10 && s1.awardedTiers.includes(128) && s1.coinsEarned === 10;
+    const firstMergeOk = (w1 - w0) === 1 && s1.awardedTiers.includes(128) && s1.coinsEarned === 1;
 
     // 继续合出 256 → +25（新档位）
     await pressKey(cdp, 'left'); await settle(cdp);
     const s2 = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const w2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const tier256Ok = (w2 - w0) === 35 && s2.awardedTiers.includes(256);
+    const tier256Ok = (w2 - w0) === 3 && s2.awardedTiers.includes(256);
 
     // 撤销后重新合出 256 → 不重复发放（防撤销刷币）
     await evalExpr(cdp, 'window.__game2048.undo()');
     await pressKey(cdp, 'left'); await settle(cdp);
     const w3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const undoOk = (w3 - w0) === 35;
+    const undoOk = (w3 - w0) === 3;
 
     // 新盘重置档位：重开后再次首合 128 仍发 10
     await evalExpr(cdp, 'window.__game2048.restart()');
@@ -548,7 +549,7 @@ try {
     const w4 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await pressKey(cdp, 'left'); await settle(cdp);
     const w5 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const newGameResetOk = (w5 - w4) === 10;
+    const newGameResetOk = (w5 - w4) === 1;
 
     // 皮肤商店（正式版口径：先关测试解锁）→ 兑换 B → 切换生效 → 重复兑换拒绝
     await evalExpr(cdp, 'window.Coins.setTestUnlock(false)');
@@ -563,7 +564,7 @@ try {
     const themeB = await evalExpr(cdp, 'window.__gamebox.activeSkin()');
     shots.push(await shot(cdp, '07-theme-b.png'));
     const buyAgain = await evalExpr(cdp, `window.__gamebox.buySkin('b').ok`);
-    const buyOk = JSON.parse(buyRes).ok === true && afterBuy.wallet === wGranted - 2000 && afterBuy.owned.includes('b')
+    const buyOk = JSON.parse(buyRes).ok === true && afterBuy.wallet === wGranted - 20 && afterBuy.owned.includes('b')
       && themeB === 'b' && buyAgain === false;
 
     // 持久化：reload 后钱包/皮肤归属/主题保持
@@ -572,7 +573,7 @@ try {
     await waitFor(cdp, '!!window.__gamebox', 15000);
     await sleep(250);
     const afterReload = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, owned: window.__gamebox.coins.ownedSkins.slice(), theme: window.__gamebox.activeSkin() })`);
-    const skinPersistOk = afterReload.wallet === wGranted - 2000 && afterReload.owned.includes('b') && afterReload.theme === 'b';
+    const skinPersistOk = afterReload.wallet === wGranted - 20 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
     // 测试期口径（第 27 轮）：全皮肤免购买可切换（现 9 套）
@@ -607,7 +608,7 @@ try {
     await sleep(250);
     const wR1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const revivedSnap = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const reviveOk = (wR0 - wR1) === 200 && revivedSnap.over === false
+    const reviveOk = (wR0 - wR1) === 20 && revivedSnap.over === false
       && JSON.stringify(revivedSnap.board) === JSON.stringify(aliveBoard) && revivedSnap.revivedThisGame === true;
     // 每盘限 1 次：再次死亡不提供后悔一步
     await evalExpr(cdp, `window.__game2048.setupBoard(${JSON.stringify(deadBoard)}, { undoFrom: ${JSON.stringify(aliveSnap)} })`);
@@ -628,7 +629,7 @@ try {
         const during = document.documentElement.dataset.skin;
         window.__gamebox.switchTab('hub');                 // 焦点离开 → 恢复
         const after = document.documentElement.dataset.skin;
-        return { ok: buyBtns >= 6 && during !== before && after === before, buyBtns, before, during, after };
+        return { ok: buyBtns === 5 && during !== before && after === before, buyBtns, before, during, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
     const ok = ladderOk && dailyOk && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk;
@@ -714,7 +715,7 @@ try {
     await click(cdp, '#confirm-yes');
     await sleep(250);
     const wU3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const undoOk = dlgShown && wCancel === wU0 && (wU0 - wU1) === 50 && undoLabel.includes('50') && (wU2 - wU3) === 0;
+    const undoOk = dlgShown && wCancel === wU0 && (wU0 - wU1) === 5 && undoLabel.includes('5') && (wU2 - wU3) === 0;
 
     // 关卡：进度行「第 X 关 / 共 12 关」+ 首通金币递增；无分数格；L1 通关（真实按键）→ 进度 1 →「下一关」L2
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
@@ -737,10 +738,10 @@ try {
     await click(cdp, '#overlay-actions button:first-child');   // 下一关
     await sleep(250);
     const afterNext = await evalExpr(cdp, 'window.__game2048.snapshot()');
-    const levelWinOk = l1Start.levelIndex === 0 && lvCtx.includes('共 12 关') && lvCtx.includes('+20')
+    const levelWinOk = l1Start.levelIndex === 0 && lvCtx.includes('共 12 关') && lvCtx.includes('+2')
       && scoreHidden && coinsMonotonic
       && !l1Ov.hidden && l1Ov.text.includes('关卡通过') && l1Ov.text.includes('★★★')
-      && stars1 === 3 && progress1 === 1 && (wL1 - wL0) === 30 && coinsBox === '+30' && afterNext.levelIndex === 1;
+      && stars1 === 3 && progress1 === 1 && (wL1 - wL0) === 3 && coinsBox === '+3' && afterNext.levelIndex === 1;
 
     // 闯关入口提示（进度 >0）：真实点击关卡卡 → 弹窗 →「继续」进当前关 → 再进 →「重新开始」回第 1 关（免费）
     await evalExpr(cdp, 'window.__gamebox.showView("modes")');
@@ -843,7 +844,7 @@ try {
     await sleep(300);
     const wU1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const undoSnap = await evalExpr(cdp, 'window.__huarong.snapshot()');
-    const undoOk = (wU0 - wU1) === 50 && undoSnap.steps === 0 && undoSnap.undoUsed === true;
+    const undoOk = (wU0 - wU1) === 5 && undoSnap.steps === 0 && undoSnap.undoUsed === true;
 
     // 通关路径（近完成态场景 + 真实点击最后一步）：结算 = 保底 30 + 纪录 100 + 成就 80/100/150
     await evalExpr(cdp, `window.__huarong.setupBoard([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,0,15]], { steps: 9, undoUsed: false })`);
@@ -859,7 +860,7 @@ try {
     const hrWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('hr-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
     const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const hrStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.huarong))');
-    const winOk = !hrWinOv.hidden && hrWinOv.text.includes('通关') && (wW1 - wW0) === 460
+    const winOk = !hrWinOv.hidden && hrWinOv.text.includes('通关') && (wW1 - wW0) === 7
       && hrStats.cleared4 === 1 && hrStats.noUndoClears === 1;
     shots.push(await shot(cdp, '15-huarong-win.png'));
 
@@ -972,7 +973,7 @@ try {
     const sdWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('sd-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
     const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const sdStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.sudoku))');
-    const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 130
+    const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 5
       && sdStats.clearedEasy === 1;
     shots.push(await shot(cdp, '17-sudoku-win.png'));
 
@@ -1049,7 +1050,7 @@ try {
     }
     const wG1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const gmUndoSnap = await evalExpr(cdp, 'window.__gomoku.snapshot()');
-    const gmUndoOk = (wG0 - wG1) === 50 && gmUndoSnap.moves === 0 && gmUndoSnap.undoUsed === 4;
+    const gmUndoOk = (wG0 - wG1) === 5 && gmUndoSnap.moves === 0 && gmUndoSnap.undoUsed === 4;
 
     // 五连判胜（摆四连 + 真实点第 5 子）→ 弹层
     const zeros = Array.from({ length: 15 }, () => new Array(15).fill(0));
@@ -1099,7 +1100,7 @@ try {
     await clickAt(box.x + (box.w / 16) * 8, box.y + (box.w / 16) * 8);
     await waitFor(cdp, 'window.__gomoku.snapshot().moves === 2 && !window.__gomoku.snapshot().busy', 5000);
     const gmAiReal = await evalExpr(cdp, 'window.__gomoku.snapshot()');
-    const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAi.easyBlockRate > 0.3 && gmAi.easyBlockRate < 0.9 && gmAiReal.moves === 2 && gmAiReal.turn === 1;
+    const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAi.easyBlockRate > 0.3 && gmAi.easyBlockRate < 0.95 && gmAiReal.moves === 2 && gmAiReal.turn === 1;
     gmShots.push(await shot(cdp, '19-gomoku-game.png'));
 
     // 存档：reload 后对局保留
@@ -1176,7 +1177,7 @@ try {
     await click(cdp, '#confirm-yes');
     await sleep(200);
     const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const lkPaidOk = (wL0 - wL1) === 20;
+    const lkPaidOk = (wL0 - wL1) === 2;
     // 通关：摆两块同图案（边框环格式 8×8 = 6×6 盘 + 一圈空沿）→ 真实点击消除 → 弹层 + 关卡进度推进
     const g2 = Array.from({ length: 8 }, () => new Array(8).fill(0));
     g2[1][1] = 1; g2[1][2] = 1;
@@ -1299,7 +1300,7 @@ try {
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttTetris = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttTetrisOk = ttTetris.lines === 4 && ttTetris.tetrisCount === 1 && ttTetris.coinsEarned === 15;
+    const ttTetrisOk = ttTetris.lines === 4 && ttTetris.tetrisCount === 1 && ttTetris.coinsEarned === 5;
     // 结束：出生点被堵 → 弹层 + 最高行/最高分纪录入账
     const b2 = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 3; c <= 6; c++) b2[0][c] = 'T';

@@ -81,39 +81,105 @@
   }
 
   /* ── 成就（按游戏分标签，标签由成就表动态生成） ── */
-  let achGameTab = '2048';
-  function renderAchTabs() {
-    const games = [...new Set(window.Coins.ACHIEVEMENTS.map((a) => a.game))];
-    const labels = { 2048: '2048', global: '全局', huarong: '华容道', sudoku: '数独', gomoku: '五子棋', llk: '连连看', tetris: '方块', merge: '合成' };
-    $('#ach-tabs').innerHTML = games
-      .map((g) => `<button class="chip${g === achGameTab ? ' on' : ''}" data-game="${g}">${labels[g] || g}</button>`)
-      .join('');
-  }
+  /* ── 成就页（第 54 轮改版）：全局置顶 → 分类 → 游戏 → 详情；金币手动领取 ── */
+  const ACH_CATS = [
+    { cat: 'zhi', name: '益智数字' },
+    { cat: 'qi', name: '棋类对弈' },
+    { cat: 'xian', name: '休闲娱乐' },
+  ];
+  let achDetail = null;
+
   function renderAchList() {
-    renderAchTabs();
     const A = window.Coins.ACHIEVEMENTS;
-    const unlocked = window.Coins.state.unlocked;
+    const st = window.Coins.state;
+    const unlocked = new Set(st.unlocked || []);
+    const claimed = new Set(st.claimed || []);
+    $('#ach-tabs').innerHTML = '';   // 旧分页芯片退役（改分层导航）
+    const unclaimed = A.filter((a) => unlocked.has(a.id) && !claimed.has(a.id)).length;
+    const suffix = unclaimed ? ` · ${unclaimed} 待领取` : '';
     const achCountEl = $('#ach-count');
-    if (achCountEl) achCountEl.textContent = `${unlocked.length} / ${A.length} ›`;
-    $('#ach-total').textContent = `${unlocked.length} / ${A.length}`;
-    for (const b of document.querySelectorAll('#ach-tabs .chip')) {
-      b.classList.toggle('on', b.dataset.game === achGameTab);
-    }
+    if (achCountEl) achCountEl.textContent = `${unlocked.size} / ${A.length} ›${suffix}`;
+    $('#ach-total').textContent = `${unlocked.size} / ${A.length}${suffix}`;
+
     const list = $('#ach-list');
-    const items = A.filter((a) => a.game === achGameTab);
-    list.innerHTML = items.length ? '' : '<div class="hint">该游戏暂无成就，敬请期待</div>';
-    for (const a of items) {
-      const done = unlocked.includes(a.id);
-      const item = document.createElement('div');
-      item.className = 'ach-item' + (done ? ' done' : '');
-      item.innerHTML = `
+    list.innerHTML = '';
+
+    const rowOf = (a) => {
+      const done = unlocked.has(a.id);
+      const got = claimed.has(a.id);
+      const row = document.createElement('div');
+      row.className = 'ach-item' + (done ? ' done' : '');
+      row.innerHTML = `
         <div class="ach-ico">${done ? '🏆' : '🔒'}</div>
         <div class="ach-meta">
           <div class="ach-name">${a.name}</div>
           <div class="ach-desc">${a.desc}</div>
-        </div>
-        <div class="ach-reward">${done ? '✓ +' + a.coins : '+' + a.coins + ' 金币'}</div>`;
-      list.appendChild(item);
+        </div>`;
+      const side = document.createElement('div');
+      side.className = 'ach-reward';
+      if (!done) {
+        side.innerHTML = `<span class="badge">+${a.coins}</span><span class="ach-state">未达成</span>`;
+      } else if (got) {
+        side.innerHTML = `<span class="badge">+${a.coins}</span><span class="ach-state">已领取</span>`;
+      } else {
+        const b = document.createElement('button');
+        b.className = 'ach-claim';
+        b.dataset.id = a.id;
+        b.textContent = `领取 +${a.coins}`;
+        b.addEventListener('click', () => {
+          const r = window.Coins.claimAchievement(a.id);
+          if (r.ok) showToast(`🎁 成就金币 +${r.coins}`);
+          renderHub();
+        });
+        side.appendChild(b);
+      }
+      row.appendChild(side);
+      return row;
+    };
+
+    if (achDetail) {
+      const back = document.createElement('button');
+      back.className = 'chip';
+      back.id = 'ach-back';
+      back.textContent = '‹ 返回';
+      back.addEventListener('click', () => { achDetail = null; renderAchList(); });
+      list.appendChild(back);
+      const t = document.createElement('div');
+      t.className = 'sec-title';
+      const gdef = GAME_DEFS.find((g) => g.id === achDetail);
+      t.innerHTML = `<span>${gdef ? gdef.name : achDetail}成就</span>`;
+      list.appendChild(t);
+      for (const a of A.filter((x) => x.game === achDetail)) list.appendChild(rowOf(a));
+      return;
+    }
+
+    const t0 = document.createElement('div');
+    t0.className = 'sec-title';
+    t0.innerHTML = '<span>全局</span><span class="sec-more">跨游戏 · 置顶</span>';
+    list.appendChild(t0);
+    for (const a of A.filter((x) => x.game === 'global')) list.appendChild(rowOf(a));
+
+    for (const c of ACH_CATS) {
+      const games = GAME_DEFS.filter((g) => g.cat === c.cat);
+      if (!games.length) continue;
+      const t = document.createElement('div');
+      t.className = 'sec-title';
+      t.innerHTML = `<span>${c.name}</span>`;
+      list.appendChild(t);
+      const grid = document.createElement('div');
+      grid.className = 'grid2';
+      for (const g of games) {
+        const items = A.filter((x) => x.game === g.id);
+        const done = items.filter((x) => unlocked.has(x.id)).length;
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.dataset.game = g.id;
+        card.setAttribute('role', 'button');
+        card.innerHTML = `<div class="em">${g.em}</div><div class="nm">${g.name}</div><div class="ds">${done} / ${items.length} 枚达成</div><div class="best">点开领取金币</div>`;
+        card.addEventListener('click', () => { achDetail = g.id; renderAchList(); });
+        grid.appendChild(card);
+      }
+      list.appendChild(grid);
     }
   }
 
@@ -305,7 +371,15 @@
       const owned = window.Coins.owns(skin.id);
       const active = window.Coins.state.activeSkin === skin.id;
       const card = document.createElement('div');
-      card.className = 'skin-card' + (active ? ' active' : '');
+      const isFree = window.Coins.FREE_SKINS.includes(skin.id);
+      card.className = 'skin-card' + (active ? ' active' : '') + (isFree && !active ? ' clickable' : '');
+      if (isFree && !active) {
+        card.addEventListener('click', () => {
+          window.Coins.setSkin(skin.id);
+          renderHub();
+          showToast(`已切换主题：${skin.name}`);
+        });
+      }
       card.innerHTML = `
         <div class="skin-preview pv-${skin.id}"><i></i><i></i><i></i><i></i></div>
         <div class="skin-meta">
@@ -320,6 +394,12 @@
         b.textContent = '使用中';
         b.disabled = true;
         row.appendChild(b);
+      } else if (isFree) {
+        // 免费三件套：无按钮，点卡即用
+        const tag = document.createElement('span');
+        tag.className = 'badge';
+        tag.textContent = '免费 · 点卡即用';
+        row.appendChild(tag);
       } else {
         // 试用：整肤预览，焦点离开恢复
         const trial = document.createElement('button');

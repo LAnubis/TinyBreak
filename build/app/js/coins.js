@@ -12,103 +12,109 @@
 
   const STORAGE_KEY = 'gamebox:coins:v1';
 
-  /** 档位金币表（阶梯定值，Q5=C；4096 起每档翻倍，Q6b） */
-  const LADDER = { 128: 10, 256: 25, 512: 50, 1024: 100, 2048: 250, 4096: 500 };
+  /** 档位金币表（第 54 轮缩放：个位数级；最高 50 封顶） */
+  const LADDER = { 128: 1, 256: 2, 512: 4, 1024: 8, 2048: 20, 4096: 50 };
   function ladderCoins(value) {
     if (value < 128) return 0;
     if (LADDER[value]) return LADDER[value];
-    // 4096 以上：每升一档（×2）翻倍
-    let v = 4096, coins = LADDER[4096];
-    while (v < value) { v *= 2; coins *= 2; }
-    return coins;
+    return LADDER[4096];   // 4096 以上封顶 50
   }
 
-  /** 收益与消耗参数（第 7 轮定稿；调参只改这里） */
+  /** 收益与消耗参数（第 54 轮缩放：收入个位数、支出小两位数；调参只改这里） */
   const REWARDS = {
-    dailyCycle: [30, 40, 50, 60, 80, 100, 150], // 每日签到 7 天循环；断签回第一天
-    perGame: 30,               // 完成一盘保底
-    perGameMinMoves: 10,       // 有效移动 ≥10 步才发保底（防开局退出刷金币）
-    recordBonus: 100,          // 单局刷新历史最高分
-    revivePrice: 200,          // 失败「后悔一步」
+    dailyCycle: [1, 2, 3, 4, 5, 6, 7], // 每日签到 7 天循环；断签回第一天
+    perGame: 2,                // 完成一盘保底
+    perGameMinMoves: 10,       // 有效移动 ≥10 才发保底（防开局退出刷金币）
+    recordBonus: 5,            // 单局刷新历史最高
+    revivePrice: 20,           // 失败「后悔一步」
     reviveLimitPerGame: 1,
-    undoPrice: 50,             // 经典模式撤销一步（重开免费；闯关模式撤销免费）
+    undoPrice: 5,              // 撤销一步（重开免费；闯关撤销免费）
+    returnBonus: 3,            // 离线回归礼（离开 ≥4 小时）
   };
 
-  /** 每日挑战分数档（当日首局结算一次） */
+  /** 每日挑战分数档（预留未启用） */
   const DAILY_TIERS = [
-    { score: 3000, coins: 150 },
-    { score: 1500, coins: 100 },
-    { score: 600, coins: 60 },
-    { score: 0, coins: 20 },
+    { score: 3000, coins: 10 },
+    { score: 1500, coins: 6 },
+    { score: 600, coins: 3 },
+    { score: 0, coins: 1 },
   ];
 
-  /** 成就表：达成即自动入账并提示。game: '2048' = 游戏专属；'global' = 全局（跨游戏） */
+  /** 成就表：达成入"未领取"；金币由玩家在成就页手动领取（第 54 轮）。
+   *  game: '2048' 等 = 游戏专属；'global' = 全局（跨游戏） */
   const ACHIEVEMENTS = [
-    { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 50, game: '2048', done: (s) => s.maxTile >= 256 },
-    { id: 'tile-512', name: '登顶 512', desc: '任意一盘合成 512', coins: 100, game: '2048', done: (s) => s.maxTile >= 512 },
-    { id: 'tile-1024', name: '千分王者', desc: '任意一盘合成 1024', coins: 200, game: '2048', done: (s) => s.maxTile >= 1024 },
-    { id: 'tile-2048', name: '传说 2048', desc: '任意一盘合成 2048', coins: 500, game: '2048', done: (s) => s.maxTile >= 2048 },
-    { id: 'score-3000', name: '三千分', desc: '单局达到 3000 分', coins: 100, game: '2048', done: (s) => s.bestScore >= 3000 },
-    { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 300, game: '2048', done: (s) => s.bestScore >= 10000 },
-    { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 150, game: '2048', done: (s) => s.levelsCleared >= 6 },
-    { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 500, game: '2048', done: (s) => s.levelsCleared >= 12 },
-    { id: 'tile-4096', name: '4096 传说', desc: '任意一盘合成 4096', coins: 300, game: '2048', done: (s) => s.maxTile >= 4096 },
-    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 50, game: 'global', done: (s) => s.games >= 10 },
-    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 500, game: 'global', done: (s) => s.games >= 100 },
-    { id: 'skin-2', name: '换新装', desc: '解锁 3 款皮肤', coins: 50, game: 'global', done: (s) => s.skinsOwned >= 3 },
-    { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 150, game: 'global', done: (s) => s.dailyClaims >= 7 },
-    { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 5000 金币', coins: 200, game: 'global', done: (s) => s.totalEarned >= 5000 },
-    /* ── 数字华容道（huarong）── 首通金币即成就奖励（30/80/200） */
-    { id: 'hr-33', name: '初窥门径', desc: '数字华容道通关 3×3', coins: 30, game: 'huarong', done: (s) => (s.huarong?.cleared3 ?? 0) > 0 },
-    { id: 'hr-44', name: '经典通关', desc: '数字华容道通关 4×4', coins: 80, game: 'huarong', done: (s) => (s.huarong?.cleared4 ?? 0) > 0 },
-    { id: 'hr-55', name: '高手过招', desc: '数字华容道通关 5×5', coins: 200, game: 'huarong', done: (s) => (s.huarong?.cleared5 ?? 0) > 0 },
-    { id: 'hr-fast4', name: '百步穿杨', desc: '4×4 在 100 步内通关', coins: 100, game: 'huarong', done: (s) => (s.huarong?.best4Steps ?? 999) <= 100 },
-    { id: 'hr-noundo', name: '一气呵成', desc: '4×4 无撤销通关', coins: 150, game: 'huarong', done: (s) => (s.huarong?.noUndoClears ?? 0) > 0 },
-    { id: 'hr-10', name: '十全十美', desc: '数字华容道累计通关 10 盘', coins: 100, game: 'huarong', done: (s) => (s.huarong?.clears ?? 0) >= 10 },
-    /* ── 数独（sudoku）── 首通金币即成就奖励（30/60/120/250） */
-    { id: 'sd-easy', name: '数独入门', desc: '完成一盘简单数独', coins: 30, game: 'sudoku', done: (s) => (s.sudoku?.clearedEasy ?? 0) > 0 },
-    { id: 'sd-medium', name: '渐入佳境', desc: '完成一盘中等数独', coins: 60, game: 'sudoku', done: (s) => (s.sudoku?.clearedMedium ?? 0) > 0 },
-    { id: 'sd-hard', name: '逻辑硬仗', desc: '完成一盘困难数独', coins: 120, game: 'sudoku', done: (s) => (s.sudoku?.clearedHard ?? 0) > 0 },
-    { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 250, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
-    { id: 'sd-fast', name: '争分夺秒', desc: '困难及以上 15 分钟内完成', coins: 150, game: 'sudoku', done: (s) => (s.sudoku?.fastHard ?? 0) > 0 },
-    { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 100, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
-    { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 50, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
-    { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 100, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },
-    { id: 'gm-beathard', name: '登峰造极', desc: '击败高级 AI', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.beatHard ?? 0) > 0 },
-    { id: 'gm-streak3', name: '势如破竹', desc: '达成三连胜', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.bestWinStreak ?? 0) >= 3 },
-    { id: 'gm-pvp', name: '以棋会友', desc: '完成一局双人对战', coins: 80, game: 'gomoku', done: (s) => (s.gomoku?.pvpGames ?? 0) > 0 },
-    { id: 'gm-fast', name: '速战速决', desc: '30 手内战胜 AI', coins: 120, game: 'gomoku', done: (s) => (s.gomoku?.fastWins ?? 0) > 0 },
-    { id: 'gm-skill1', name: '技能初体验', desc: '技能对战中使用一次技能', coins: 50, game: 'gomoku', done: (s) => (s.gomoku?.skillUses ?? 0) >= 1 },
-    { id: 'gm-skillwin', name: '技高一筹', desc: '赢得一局技能对战', coins: 80, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 1 },
-    { id: 'gm-blast', name: '爆破专家', desc: '使用力拔山兮', coins: 60, game: 'gomoku', done: (s) => (s.gomoku?.blastUses ?? 0) >= 1 },
-    { id: 'gm-skill3', name: '技能大师', desc: '赢得 3 局技能对战', coins: 150, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 3 },
-    { id: 'lk-easy', name: '初窥门径', desc: '完成一盘简单连连看', coins: 30, game: 'llk', done: (s) => (s.llk?.clearedEasy ?? 0) > 0 },
-    { id: 'lk-medium', name: '渐入佳境', desc: '完成一盘中等连连看', coins: 60, game: 'llk', done: (s) => (s.llk?.clearedMedium ?? 0) > 0 },
-    { id: 'lk-hard', name: '眼疾手快', desc: '完成一盘困难连连看', coins: 120, game: 'llk', done: (s) => (s.llk?.clearedHard ?? 0) > 0 },
-    { id: 'lk-expert', name: '火眼金睛', desc: '完成一盘专家连连看', coins: 250, game: 'llk', done: (s) => (s.llk?.clearedExpert ?? 0) > 0 },
-    { id: 'lk-fast', name: '一目十行', desc: '2 分钟内完成一盘', coins: 100, game: 'llk', done: (s) => (s.llk?.fastClears ?? 0) > 0 },
-    { id: 'lk-10', name: '消除常客', desc: '累计完成 10 盘连连看', coins: 100, game: 'llk', done: (s) => (s.llk?.clears ?? 0) >= 10 },
-    { id: 'tm-line', name: '初露锋芒', desc: '消除第一行', coins: 30, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) > 0 },
-    { id: 'tm-100', name: '百行铁臂', desc: '累计消除 100 行', coins: 100, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) >= 100 },
-    { id: 'tm-tetris', name: '完美四连', desc: '单次消除 4 行', coins: 120, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) > 0 },
-    { id: 'tm-tetris5', name: '四连老手', desc: '累计 5 次四行消除', coins: 150, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) >= 5 },
-    { id: 'tm-level5', name: '节节高升', desc: '单局达到 5 级', coins: 120, game: 'tetris', done: (s) => (s.tetris?.maxLevel ?? 0) >= 5 },
-    { id: 'tm-score', name: '万分选手', desc: '单局达到 10,000 分', coins: 150, game: 'tetris', done: (s) => (s.tetris?.bestScore ?? 0) >= 10000 },
+    /* 全局（成就页置顶） */
+    { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 2, game: 'global', done: (s) => s.games >= 10 },
+    { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 15, game: 'global', done: (s) => s.games >= 100 },
+    { id: 'skin-2', name: '换新装', desc: '解锁 4 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 4 },
+    { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 5, game: 'global', done: (s) => s.dailyClaims >= 7 },
+    { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 1000 金币', coins: 10, game: 'global', done: (s) => s.totalEarned >= 1000 },
+    /* 2048 */
+    { id: 'tile-256', name: '初登 256', desc: '任意一盘合成 256', coins: 2, game: '2048', done: (s) => s.maxTile >= 256 },
+    { id: 'tile-512', name: '登顶 512', desc: '任意一盘合成 512', coins: 4, game: '2048', done: (s) => s.maxTile >= 512 },
+    { id: 'tile-1024', name: '千分王者', desc: '任意一盘合成 1024', coins: 8, game: '2048', done: (s) => s.maxTile >= 1024 },
+    { id: 'tile-2048', name: '传说 2048', desc: '任意一盘合成 2048', coins: 20, game: '2048', done: (s) => s.maxTile >= 2048 },
+    { id: 'tile-4096', name: '4096 传说', desc: '任意一盘合成 4096', coins: 15, game: '2048', done: (s) => s.maxTile >= 4096 },
+    { id: 'score-3000', name: '三千分', desc: '单局达到 3000 分', coins: 3, game: '2048', done: (s) => s.bestScore >= 3000 },
+    { id: 'score-10000', name: '万分选手', desc: '单局达到 10000 分', coins: 10, game: '2048', done: (s) => s.bestScore >= 10000 },
+    { id: 'level-6', name: '关卡过半', desc: '通过第 6 关', coins: 5, game: '2048', done: (s) => s.levelsCleared >= 6 },
+    { id: 'level-12', name: '关卡全通', desc: '通过全部 12 关', coins: 15, game: '2048', done: (s) => s.levelsCleared >= 12 },
+    /* 数字华容道 */
+    { id: 'hr-33', name: '初窥门径', desc: '通关 3×3', coins: 2, game: 'huarong', done: (s) => (s.huarong?.cleared3 ?? 0) > 0 },
+    { id: 'hr-44', name: '经典通关', desc: '通关 4×4', coins: 4, game: 'huarong', done: (s) => (s.huarong?.cleared4 ?? 0) > 0 },
+    { id: 'hr-55', name: '高手过招', desc: '通关 5×5', coins: 10, game: 'huarong', done: (s) => (s.huarong?.cleared5 ?? 0) > 0 },
+    { id: 'hr-fast4', name: '百步穿杨', desc: '4×4 在 100 步内通关', coins: 5, game: 'huarong', done: (s) => (s.huarong?.best4Steps ?? 999) <= 100 },
+    { id: 'hr-noundo', name: '一气呵成', desc: '4×4 无撤销通关', coins: 6, game: 'huarong', done: (s) => (s.huarong?.noUndoClears ?? 0) > 0 },
+    { id: 'hr-10', name: '十全十美', desc: '累计通关 10 盘', coins: 5, game: 'huarong', done: (s) => (s.huarong?.clears ?? 0) >= 10 },
+    /* 数独 */
+    { id: 'sd-easy', name: '数独入门', desc: '完成一盘简单数独', coins: 2, game: 'sudoku', done: (s) => (s.sudoku?.clearedEasy ?? 0) > 0 },
+    { id: 'sd-medium', name: '渐入佳境', desc: '完成一盘中等数独', coins: 4, game: 'sudoku', done: (s) => (s.sudoku?.clearedMedium ?? 0) > 0 },
+    { id: 'sd-hard', name: '逻辑硬仗', desc: '完成一盘困难数独', coins: 8, game: 'sudoku', done: (s) => (s.sudoku?.clearedHard ?? 0) > 0 },
+    { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 15, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
+    { id: 'sd-fast', name: '争分夺秒', desc: '困难及以上 15 分钟内完成', coins: 6, game: 'sudoku', done: (s) => (s.sudoku?.fastHard ?? 0) > 0 },
+    { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 5, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
+    /* 五子棋 */
+    { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
+    { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 5, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },
+    { id: 'gm-beathard', name: '登峰造极', desc: '击败高级 AI', coins: 10, game: 'gomoku', done: (s) => (s.gomoku?.beatHard ?? 0) > 0 },
+    { id: 'gm-streak3', name: '势如破竹', desc: '达成三连胜', coins: 8, game: 'gomoku', done: (s) => (s.gomoku?.bestWinStreak ?? 0) >= 3 },
+    { id: 'gm-pvp', name: '以棋会友', desc: '完成一局双人对战', coins: 3, game: 'gomoku', done: (s) => (s.gomoku?.pvpGames ?? 0) > 0 },
+    { id: 'gm-fast', name: '速战速决', desc: '30 手内战胜 AI', coins: 5, game: 'gomoku', done: (s) => (s.gomoku?.fastWins ?? 0) > 0 },
+    { id: 'gm-skill1', name: '技能初体验', desc: '技能对战中使用一次技能', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.skillUses ?? 0) >= 1 },
+    { id: 'gm-skillwin', name: '技高一筹', desc: '赢得一局技能对战', coins: 3, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 1 },
+    { id: 'gm-blast', name: '爆破专家', desc: '使用力拔山兮', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.blastUses ?? 0) >= 1 },
+    { id: 'gm-skill3', name: '技能大师', desc: '赢得 3 局技能对战', coins: 8, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 3 },
+    /* 连连看 */
+    { id: 'lk-easy', name: '初窥门径', desc: '通过第 1 关', coins: 2, game: 'llk', done: (s) => (s.llk?.clearedEasy ?? 0) > 0 },
+    { id: 'lk-medium', name: '渐入佳境', desc: '完成一盘中等连连看', coins: 4, game: 'llk', done: (s) => (s.llk?.clearedMedium ?? 0) > 0 },
+    { id: 'lk-hard', name: '眼疾手快', desc: '完成一盘困难连连看', coins: 8, game: 'llk', done: (s) => (s.llk?.clearedHard ?? 0) > 0 },
+    { id: 'lk-expert', name: '火眼金睛', desc: '完成一盘专家连连看', coins: 15, game: 'llk', done: (s) => (s.llk?.clearedExpert ?? 0) > 0 },
+    { id: 'lk-fast', name: '一目十行', desc: '2 分钟内完成一盘', coins: 4, game: 'llk', done: (s) => (s.llk?.fastClears ?? 0) > 0 },
+    { id: 'lk-10', name: '消除常客', desc: '累计完成 10 盘连连看', coins: 5, game: 'llk', done: (s) => (s.llk?.clears ?? 0) >= 10 },
+    /* 俄罗斯方块 */
+    { id: 'tm-line', name: '初露锋芒', desc: '消除第一行', coins: 2, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) > 0 },
+    { id: 'tm-100', name: '百行铁臂', desc: '累计消除 100 行', coins: 5, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) >= 100 },
+    { id: 'tm-tetris', name: '完美四连', desc: '单次消除 4 行', coins: 6, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) > 0 },
+    { id: 'tm-tetris5', name: '四连老手', desc: '累计 5 次四行消除', coins: 8, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) >= 5 },
+    { id: 'tm-level5', name: '节节高升', desc: '单局达到 5 级', coins: 5, game: 'tetris', done: (s) => (s.tetris?.maxLevel ?? 0) >= 5 },
+    { id: 'tm-score', name: '万分选手', desc: '单局达到 10,000 分', coins: 10, game: 'tetris', done: (s) => (s.tetris?.bestScore ?? 0) >= 10000 },
   ];
 
-  /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题 */
+  /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题
+   *  第 54 轮：C/A/H 三套免费置顶（免兑换、免使用键，点卡即换）；其余 ≤50 金币 */
   const SKINS = [
-    { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 经典暗色', price: 0 },
-    { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 2000 },
     { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 默认主题', price: 0 },
-    { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 2500 },
-    { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 3500 },
-    { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 4500 },
-    { id: 'g', name: '奶油慕斯', desc: 'Cream Mousse · 暖奶油淡彩', price: 5000 },
-    { id: 'h', name: '樱花奶昔', desc: 'Sakura Milkshake · 樱花淡粉', price: 5500 },
-    { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 6000 },
+    { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 经典暗色', price: 0 },
+    { id: 'h', name: '樱花奶昔', desc: 'Sakura Milkshake · 樱花淡粉', price: 0 },
+    { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 20 },
+    { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 25 },
+    { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 35 },
+    { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 40 },
+    { id: 'g', name: '奶油慕斯', desc: 'Cream Mousse · 暖奶油淡彩', price: 45 },
+    { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 50 },
     // 后续皮肤在此追加
   ];
+  const FREE_SKINS = ['c', 'a', 'h'];   // 免费三件套：点卡即用，无需按钮
 
   /** ★ 测试期开关：true = 全部皮肤免购买解锁。第 53 轮起默认 false
    *  （测试期也展示金币兑换区；任意皮肤可用「试用」预览）。 */
@@ -120,11 +126,12 @@
     wallet: 0,
     totalEarned: 0,
     activeSkin: 'c',               // 默认皮肤：玻璃拟态
-    ownedSkins: ['a', 'c'],        // A/C 双免费（C 为默认）
+    ownedSkins: ['a', 'c', 'h'],   // 免费三件套（C/A/H）
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
     stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 2 },
-    unlocked: [],                 // 已解锁成就 id
+    unlocked: [],
+    claimed: [],                  // 第 54 轮：成就金币手动领取                 // 已解锁成就 id
     levels: {},                   // { [levelIndex]: stars }（2048 闯关）
     levelProgress: 0,             // 关卡线性进度：下一关索引（不可跳关）
     gameLevels: {},               // 每游戏闯关进度：{ [gameId]: { progress, cleared:{idx:1} } }
@@ -154,6 +161,7 @@
       if (typeof s.dailyStreak === 'number') state.dailyStreak = s.dailyStreak;
       if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
       if (Array.isArray(s.unlocked)) state.unlocked = s.unlocked;
+      if (Array.isArray(s.claimed)) state.claimed = s.claimed;
       if (s.levels && typeof s.levels === 'object') state.levels = s.levels;
       if (typeof s.levelProgress === 'number') state.levelProgress = s.levelProgress;
       if (s.gameLevels && typeof s.gameLevels === 'object') state.gameLevels = s.gameLevels;
@@ -264,12 +272,22 @@
     for (const a of ACHIEVEMENTS) {
       if (!state.unlocked.includes(a.id) && a.done(view)) {
         state.unlocked.push(a.id);
-        earn(a.coins, 'achievement:' + a.id);
         unlockedNow.push({ id: a.id, name: a.name, coins: a.coins });
       }
     }
     if (unlockedNow.length) save();
-    return unlockedNow;
+    return unlockedNow;   // 第 54 轮：只标记达成，金币由玩家手动领取
+  }
+
+  /** 手动领取成就金币（成就页"领取"按钮） */
+  function claimAchievement(id) {
+    const a = ACHIEVEMENTS.find((x) => x.id === id);
+    if (!a || !state.unlocked.includes(id) || state.claimed.includes(id)) return { ok: false };
+    state.claimed.push(id);
+    save();
+    earn(a.coins, 'achievement:' + id);
+    checkAchievements();
+    return { ok: true, coins: a.coins };
   }
 
   /** 各游戏统计容器（成就判定数据源）：gameStats('huarong') 直接改，改完 commitStats() */
@@ -290,7 +308,7 @@
     state.lastSeenAt = now;
     save();
     if (last && now - last >= 4 * 3600 * 1000) {
-      const amount = 50;
+      const amount = REWARDS.returnBonus;
       earn(amount, 'return');
       checkAchievements();
       return { amount };
@@ -375,6 +393,8 @@
     applySkin,
     claimDaily,
     claimGameFinish,
+    claimAchievement,
+    FREE_SKINS,
     setTestUnlock,
     isTestUnlock,
     trialSkin,
