@@ -1145,7 +1145,7 @@ try {
     const ttMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-tetris').classList.contains('hidden'), start: !!document.getElementById('tt-start'), info: (document.getElementById('tt-info') || {}).textContent || '' })`);
     await click(cdp, '#tt-start');
     await sleep(250);
-    const ttNew = await evalExpr(cdp, `(() => { const s = window.__tetris.snapshot(); return { cells: document.querySelectorAll('#tt-board .tt-cell').length, piece: !!s.piece, level: s.level }; })()`);
+    const ttNew = await evalExpr(cdp, `(() => { const s = window.__tetris.snapshot(); const r = document.getElementById('tt-board').getBoundingClientRect(); const btn = document.getElementById('tt-hard').getBoundingClientRect(); return { cells: document.querySelectorAll('#tt-board .tt-cell').length, piece: !!s.piece, level: s.level, boardW: Math.round(r.width), boardH: Math.round(r.height), ctrlBottom: Math.round(btn.bottom) }; })()`);
     // 键盘：左移/旋转/软降
     const p0 = await evalExpr(cdp, 'window.__tetris.snapshot().piece');
     await pressKey(cdp, 'left');
@@ -1197,6 +1197,7 @@ try {
     const ttPersistOk = ttRestored.score === ttBefore.score && ttRestored.piecesPlaced === ttBefore.piecesPlaced;
 
     const ok = ttMenu.visible && ttMenu.start && ttNew.cells === 200 && ttNew.piece
+      && ttNew.boardW >= 240 && ttNew.ctrlBottom <= 844
       && ttMoveOk && ttClearOk && ttTetrisOk && ttOverOk && ttPersistOk;
     record('tetris', 'tetris', '俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档', ok ? 'PASS' : 'FAIL',
       {

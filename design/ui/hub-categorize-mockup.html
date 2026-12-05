@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>首页分类方案 · 样图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #14182b; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #eef2ff; display: flex; gap: 28px; padding: 28px; align-items: flex-start;
+  }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .label { font-size: 15px; font-weight: 700; color: #9fb0d8; letter-spacing: 1px; }
+  .phone {
+    width: 390px; height: 800px; border-radius: 34px; overflow: hidden; position: relative;
+    background: linear-gradient(180deg, #131a33, #0d1226);
+    border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .scroll { height: 100%; overflow: hidden; padding: 44px 16px 74px; }
+  .top { font-size: 21px; font-weight: 800; margin: 4px 3px 12px; }
+  .top small { font-size: 12px; font-weight: 500; color: #8b9bc4; margin-left: 8px; }
+
+  /* 钱包卡 */
+  .wallet {
+    background: linear-gradient(135deg, #1e2b52, #2c3f77); border: 1px solid rgba(120,150,255,.25);
+    border-radius: 18px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .wallet .lbl { font-size: 11px; color: #9fb0d8; letter-spacing: 2px; }
+  .wallet .val { font-size: 26px; font-weight: 800; margin-top: 2px; }
+  .wallet .pill {
+    float: right; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #fde68a;
+  }
+
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 3px 8px; }
+  .sec b { font-size: 15px; letter-spacing: 1px; }
+  .sec i { font-style: normal; font-size: 11px; color: #8b9bc4; }
+
+  /* 行卡 */
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 11px 13px; margin-bottom: 9px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 15px;
+  }
+  .ico {
+    width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 21px; flex: none;
+  }
+  .row .nm { font-size: 15px; font-weight: 700; }
+  .row .ds { font-size: 11px; color: #8b9bc4; margin-top: 2px; }
+  .row .go { margin-left: auto; color: #6f83b5; font-size: 15px; }
+  .tag { display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+         background: rgba(251,191,36,.18); color: #fbbf24; vertical-align: 2px; }
+
+  /* 芯片 */
+  .chips { display: flex; gap: 8px; margin: 2px 3px 12px; }
+  .chip { font-size: 12.5px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,.07);
+          border: 1px solid rgba(255,255,255,.1); color: #b9c6e8; }
+  .chip.on { background: #22d3ee; color: #062a33; font-weight: 800; border-color: transparent; }
+
+  /* 双列卡 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card {
+    border-radius: 16px; padding: 14px 12px 12px; background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.09);
+  }
+  .card .em { font-size: 26px; }
+  .card .nm { font-size: 14px; font-weight: 800; margin-top: 8px; }
+  .card .ds { font-size: 10px; color: #8b9bc4; margin-top: 3px; }
+  .card .best { font-size: 9.5px; color: #fbbf24; margin-top: 7px; }
+  .card.big { grid-column: span 2; display: flex; align-items: center; gap: 13px;
+              background: linear-gradient(120deg, rgba(34,211,238,.16), rgba(34,211,238,.05));
+              border-color: rgba(34,211,238,.3); }
+  .card.big .em { font-size: 30px; }
+  .card.big .go { margin-left: auto; background: #22d3ee; color: #062a33; font-size: 12px; font-weight: 800;
+                  padding: 8px 16px; border-radius: 999px; }
+
+  /* 底栏 */
+  .tabbar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 62px;
+    background: rgba(13,18,38,.92); border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: space-around; font-size: 11px; color: #8b9bc4;
+  }
+  .tabbar .t.on { color: #22d3ee; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 方案 A ═══════════ -->
+<div class="col">
+  <div class="label">方案 A · 分组标题（改动最小）</div>
+  <div class="phone"><div class="scroll">
+    <div class="top">碎片小盒 <small>今天也在认真玩</small></div>
+    <div class="wallet"><div class="pill">签到 +30</div><div class="lbl">我的金币</div><div class="val">5,620</div></div>
+
+    <div class="sec"><b>益智数字</b><i>3 款</i></div>
+    <div class="row"><div class="ico" style="background:rgba(34,211,238,.16)">🔢</div><div><div class="nm">2048</div><div class="ds">经典合成 · 闯关 12 关</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(167,139,250,.16)">🧩</div><div><div class="nm">数独 9×9</div><div class="ds">四档难度 · 逻辑推理</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(251,191,36,.16)">🔀</div><div><div class="nm">数字华容道</div><div class="ds">滑块归位 · 步数用时双纪录</div></div><div class="go">›</div></div>
+
+    <div class="sec"><b>棋类对弈</b><i>1 款</i></div>
+    <div class="row"><div class="ico" style="background:rgba(255,255,255,.1)">⚫</div><div><div class="nm">五子棋</div><div class="ds">三档 AI · 同机双人</div></div><div class="go">›</div></div>
+
+    <div class="sec"><b>休闲娱乐</b><i>2 款</i></div>
+    <div class="row"><div class="ico" style="background:rgba(236,72,153,.16)">🔗</div><div><div class="nm">连连看<span class="tag">100 关</span></div><div class="ds">可解保证 · 提示洗牌</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(74,222,128,.16)">🧱</div><div><div class="nm">俄罗斯方块</div><div class="ds">经典无尽 · 消行得金币</div></div><div class="go">›</div></div>
+
+    <div class="sec"><b>成就殿堂</b><i>44 枚</i></div>
+    <div class="row"><div class="ico" style="background:rgba(251,191,36,.16)">🏆</div><div><div class="nm">我的成就</div><div class="ds">已解锁 8 / 44</div></div><div class="go">›</div></div>
+  </div>
+  <div class="tabbar"><div class="t on">🏠 大厅</div><div class="t">🏆 成就</div><div class="t">🎨 皮肤</div><div class="t">⚙️ 设置</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ 方案 B ═══════════ -->
+<div class="col">
+  <div class="label">方案 B · 分类芯片 + 双列卡片（更好看）</div>
+  <div class="phone"><div class="scroll">
+    <div class="top">碎片小盒 <small>今天也在认真玩</small></div>
+    <div class="wallet"><div class="pill">签到 +30</div><div class="lbl">我的金币</div><div class="val">5,620</div></div>
+
+    <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div><div class="chip">竞技</div></div>
+
+    <div class="grid2">
+      <div class="card big"><div class="em">🔗</div><div><div class="nm">连连看</div><div class="ds">继续第 37 关 · 8×8 · 12 种图案</div></div><div class="go">继续</div></div>
+      <div class="card"><div class="em">🔢</div><div class="nm">2048</div><div class="ds">经典合成 · 闯关 12 关</div><div class="best">🏆 最高 32,768</div></div>
+      <div class="card"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="ds">四档难度 · 逻辑推理</div><div class="best">🏆 最快 06:21</div></div>
+      <div class="card"><div class="em">⚫</div><div class="nm">五子棋</div><div class="ds">三档 AI · 同机双人</div><div class="best">🏆 胜率 62%</div></div>
+      <div class="card"><div class="em">🧱</div><div class="nm">俄罗斯方块</div><div class="ds">经典无尽 · 消行得金币</div><div class="best">🏆 最高 128 行</div></div>
+      <div class="card"><div class="em">🔀</div><div class="nm">数字华容道</div><div class="ds">滑块归位 · 双纪录</div><div class="best">🏆 最少 84 步</div></div>
+      <div class="card"><div class="em">🏆</div><div class="nm">成就殿堂</div><div class="ds">已解锁 8 / 44</div><div class="best">本周 +3</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on">🏠 大厅</div><div class="t">🏆 成就</div><div class="t">🎨 皮肤</div><div class="t">⚙️ 设置</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ 方案 C ═══════════ -->
+<div class="col">
+  <div class="label">方案 C · 最近在玩 + 分组（个性化）</div>
+  <div class="phone"><div class="scroll">
+    <div class="top">碎片小盒 <small>今天也在认真玩</small></div>
+    <div class="wallet"><div class="pill">签到 +30</div><div class="lbl">我的金币</div><div class="val">5,620</div></div>
+
+    <div class="card big" style="margin-bottom:4px"><div class="em">🔗</div><div><div class="nm">最近在玩 · 连连看</div><div class="ds">第 37 关 · 已通过 36 / 100</div></div><div class="go">继续</div></div>
+
+    <div class="sec"><b>益智数字</b><i>3 款</i></div>
+    <div class="row"><div class="ico" style="background:rgba(34,211,238,.16)">🔢</div><div><div class="nm">2048</div><div class="ds">闯关 12 关</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(167,139,250,.16)">🧩</div><div><div class="nm">数独 9×9</div><div class="ds">四档难度</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(251,191,36,.16)">🔀</div><div><div class="nm">数字华容道</div><div class="ds">3/4/5 阶</div></div><div class="go">›</div></div>
+
+    <div class="sec"><b>棋类 · 休闲</b><i>3 款</i></div>
+    <div class="row"><div class="ico" style="background:rgba(255,255,255,.1)">⚫</div><div><div class="nm">五子棋</div><div class="ds">三档 AI · 双人</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(236,72,153,.16)">🔗</div><div><div class="nm">连连看<span class="tag">100 关</span></div><div class="ds">可解保证</div></div><div class="go">›</div></div>
+    <div class="row"><div class="ico" style="background:rgba(74,222,128,.16)">🧱</div><div><div class="nm">俄罗斯方块</div><div class="ds">经典无尽</div></div><div class="go">›</div></div>
+
+    <div class="sec"><b>成就殿堂</b><i>44 枚</i></div>
+    <div class="row"><div class="ico" style="background:rgba(251,191,36,.16)">🏆</div><div><div class="nm">我的成就</div><div class="ds">已解锁 8 / 44</div></div><div class="go">›</div></div>
+  </div>
+  <div class="tabbar"><div class="t on">🏠 大厅</div><div class="t">🏆 成就</div><div class="t">🎨 皮肤</div><div class="t">⚙️ 设置</div></div>
+  </div>
+</div>
+
+</body>
+</html>
