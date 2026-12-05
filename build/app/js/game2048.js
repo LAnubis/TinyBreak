@@ -140,7 +140,7 @@
 
     init(hooks) {
       this.hooks = hooks || {};
-      this.best = Number(localStorage.getItem(CONFIG.bestKey)) || 0;
+      this.best = Number(window.TBStorage.get(CONFIG.bestKey)) || 0;
       bestEl.textContent = this.best;
       this.buildGrid();
       if (!this.restore()) this.newGame();
@@ -411,7 +411,7 @@
       scoreEl.textContent = this.score;
       if (this.score > this.best) {
         this.best = this.score;
-        localStorage.setItem(CONFIG.bestKey, String(this.best));
+        window.TBStorage.set(CONFIG.bestKey, String(this.best));
       }
       bestEl.textContent = this.best;
       const gameCoinsEl = document.getElementById('game-coins');
@@ -621,13 +621,13 @@
 
     persist() {
       try {
-        localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.snapshotState()));
+        window.TBStorage.set(CONFIG.storageKey, JSON.stringify(this.snapshotState()));
       } catch (e) { /* 忽略 */ }
     },
 
     restore() {
       try {
-        const raw = localStorage.getItem(CONFIG.storageKey);
+        const raw = window.TBStorage.get(CONFIG.storageKey);
         if (!raw) return false;
         const s = JSON.parse(raw);
         if (!s || !Array.isArray(s.tiles) || s.tiles.length < 2) return false;

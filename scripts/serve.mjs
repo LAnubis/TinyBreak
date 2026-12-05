@@ -14,7 +14,12 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', 'build', 'app');
 const argv = process.argv.slice(2);
-const argVal = (n, d) => { const i = argv.indexOf(n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
+const argVal = (n, d) => {
+  const i = argv.indexOf(n);
+  if (i >= 0 && argv[i + 1]) return argv[i + 1];
+  const eq = argv.find((a) => a.startsWith(n + '='));   // 兼容 --port=8322 连写
+  return eq ? eq.slice(n.length + 1) : d;
+};
 const PORT = Number(argVal('--port', '8321'));
 
 const MIME = {

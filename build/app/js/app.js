@@ -476,8 +476,9 @@
     renderHub();
   }
 
-  /* ── 启动 ── */
-  window.Coins.applySkin();
+  /* ── 启动：数据库就绪后引导（TBStorage/IndexedDB） ── */
+  TBStorage.init().then(() => {
+  window.Coins.init();
   window.Game2048.init({
     onGameStart() { window.Coins.markLastGame('2048'); renderModeContext(); },
     onCoinMerge(value, amount) {
@@ -607,6 +608,10 @@
   /* 每日签到：当天首次打开自动领取 */
   const daily = window.Coins.claimDaily();
   if (daily) showToast(`📅 今日签到 +${daily.amount} 金币（第 ${daily.day} 天）`);
+  }).catch((e) => {
+    console.error('存储初始化失败：', e);
+    window.Coins.init();   // 兜底：内存模式仍可玩（仅不落盘）
+  });
 
   /* ═══════ 测试接口（verify 使用；盲玩不允许调用） ═══════ */
   window.__gamebox = {

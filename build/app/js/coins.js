@@ -135,7 +135,7 @@
 
   function load() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = window.TBStorage.get(STORAGE_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
       if (typeof s.wallet === 'number') state.wallet = s.wallet;
@@ -157,7 +157,7 @@
     } catch (e) { /* 存档损坏时用默认值 */ }
   }
   function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 忽略 */ }
+    try { window.TBStorage.set(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 忽略 */ }
   }
 
   function earn(amount, reason) {
@@ -320,9 +320,9 @@
   /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
   function claimDailyChallenge() { return { coins: 0, tier: null, already: true }; }
 
-  load();
-
   window.Coins = {
+    /** 引导初始化：从数据库载入存档（须在 TBStorage.init 之后调用） */
+    init() { load(); applySkin(); },
     STORAGE_KEY,
     SKINS,
     REWARDS,

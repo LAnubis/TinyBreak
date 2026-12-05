@@ -159,12 +159,19 @@ function finish() {
   writeFileSync(OUT, JSON.stringify(report, null, 2));
   console.log(`\n结果: ${report.summary.status} (${report.summary.passed}/${report.summary.total})`);
   console.log(`报告: ${path.relative(ROOT, OUT).replaceAll('\\', '/')}`);
+  if (server) { try { server.kill(); } catch (e) { /* 忽略 */ } }
 }
 
 /* ── 主流程 ── */
 let chrome = null;
+let server = null;
 try {
-  const url = pathToFileURL(ENTRY).href + '?seed=42&fast=1';
+  // 浏览器数据库（IndexedDB）需要 http(s) 源（file:// 为不透明源）——内置静态服务
+  server = spawn(process.execPath, [path.join(ROOT, 'scripts', 'serve.mjs'), '--port', '8322'], { stdio: 'ignore' });
+  for (let i = 0; i < 50; i++) {
+    try { await fetch('http://127.0.0.1:8322/index.html'); break; } catch (e) { await sleep(100); }
+  }
+  const url = 'http://127.0.0.1:8322/index.html?seed=42&fast=1';
   console.log(`启动无头 Chrome: ${url}`);
   chrome = spawn(CHROME, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
@@ -390,6 +397,7 @@ try {
 
     const pre = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const preCoins = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__game2048 && !!window.__gamebox', 15000);
     await settle(cdp);
@@ -512,6 +520,7 @@ try {
       && themeB === 'b' && buyAgain === false;
 
     // 持久化：reload 后钱包/皮肤归属/主题保持
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__gamebox', 15000);
     await sleep(250);
@@ -805,6 +814,7 @@ try {
     await evalExpr(cdp, 'window.__huarong.newGame(4)');
     await sleep(150);
     const hrPre = await evalExpr(cdp, 'JSON.stringify(window.__huarong.snapshot().board)');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__huarong && !!window.__gamebox', 15000);
     await sleep(250);
@@ -907,6 +917,7 @@ try {
     await evalExpr(cdp, `window.__sudoku.newGame('medium')`);
     await sleep(150);
     const sdPre = await evalExpr(cdp, 'JSON.stringify(window.__sudoku.snapshot().grid)');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__sudoku && !!window.__gamebox', 15000);
     await sleep(250);
@@ -1015,6 +1026,7 @@ try {
     gmShots.push(await shot(cdp, '19-gomoku-game.png'));
 
     // 存档：reload 后对局保留
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__gomoku && !!window.__gamebox', 15000);
     await sleep(300);
@@ -1108,6 +1120,7 @@ try {
     await evalExpr(cdp, `window.__llk.newGame(5)`);
     await sleep(150);
     const lkBefore = await evalExpr(cdp, 'window.__llk.snapshot()');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__llk && !!window.__gamebox', 15000);
     await sleep(300);
@@ -1208,6 +1221,7 @@ try {
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttBefore = await evalExpr(cdp, 'window.__tetris.snapshot()');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__tetris && !!window.__gamebox', 15000);
     await sleep(300);

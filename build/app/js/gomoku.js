@@ -452,11 +452,11 @@
       this.updateHud();
     },
     persist() {
-      try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.snapshotState())); } catch (e) { /* 忽略 */ }
+      try { window.TBStorage.set(CONFIG.storageKey, JSON.stringify(this.snapshotState())); } catch (e) { /* 忽略 */ }
     },
     restore() {
       try {
-        const raw = localStorage.getItem(CONFIG.storageKey);
+        const raw = window.TBStorage.get(CONFIG.storageKey);
         if (!raw) return false;
         const s = JSON.parse(raw);
         if (!s || !Array.isArray(s.board) || s.board.length !== N) return false;
