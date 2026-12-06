@@ -707,11 +707,16 @@
         const rect = boardEl.getBoundingClientRect();
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
         const step = rect.width / (N + 1);
+        // 第 82 轮：只认四条边线围成的网格区（±0.15 步容差）——
+        // 边框与最外格线之间的半步"死亡带"曾把盘外点击吸附到边缘列（"棋子放到棋盘外面"）
+        if (x < step * 0.85 || x > step * (N + 0.15) || y < step * 0.85 || y > step * (N + 0.15)) return null;
         const c = Math.round(x / step - 1), r = Math.round(y / step - 1);
         return { r, c };
       };
       boardEl.addEventListener('click', (e) => {
-        const { r, c } = pick(e);
+        const p = pick(e);
+        if (!p) return;
+        const { r, c } = p;
         if (!inB(r, c)) return;
         // ⚡ 技能瞄准流程：爆炸=点目标；飞沙=先点对手子再点空位
         if (this.skillMode && this.pendingSkill) {
@@ -736,10 +741,10 @@
       // 落子预览（桌面指针）
       boardEl.addEventListener('mousemove', (e) => {
         if (this.over || this.thinking || !ghostEl) return;
-        const { r, c } = pick(e);
-        if (inB(r, c) && this.board[r][c] === 0) {
-          ghostEl.style.left = (((c + 1) / (N + 1)) * 100) + '%';
-          ghostEl.style.top = (((r + 1) / (N + 1)) * 100) + '%';
+        const p = pick(e);
+        if (p && inB(p.r, p.c) && this.board[p.r][p.c] === 0) {
+          ghostEl.style.left = (((p.c + 1) / (N + 1)) * 100) + '%';
+          ghostEl.style.top = (((p.r + 1) / (N + 1)) * 100) + '%';
           ghostEl.className = 'gm-ghost p' + this.turn;
         } else ghostEl.className = 'gm-ghost hidden';
       });

@@ -1136,6 +1136,14 @@ try {
     const gmAiOk = gmAi.winOk && gmAi.blockOk && gmAi.legal && gmAi.easyBlockRate > 0.3 && gmAi.easyBlockRate < 0.95 && gmAiReal.moves === 2 && gmAiReal.turn === 1;
     gmShots.push(await shot(cdp, '19-gomoku-game.png'));
 
+    // 第 82 轮回归：边框与最外格线之间的半步"死亡带"及框外点击不得落子（"棋子放到棋盘外面"修复）
+    const gmMovesBefore = gmAiReal.moves;
+    await clickAt(box.x + (box.w / 16) * 0.6, box.y + (box.w / 16) * 8);   // 死亡带（框内空白）
+    await clickAt(box.x - 8, box.y + (box.w / 16) * 8);                    // 框外
+    await sleep(150);
+    const gmEdgeMoves = await evalExpr(cdp, 'window.__gomoku.snapshot().moves');
+    const gmEdgeOk = gmEdgeMoves === gmMovesBefore;
+
     // 存档：reload 后对局保留
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
@@ -1144,7 +1152,7 @@ try {
     const gmRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const gmPersistOk = gmRestored.moves === gmAiReal.moves && gmRestored.mode === 'ai';
 
-    const ok = gmMenu.visible && gmMenu.variantVisible && gmMenu.cards === 8 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk;
+    const ok = gmMenu.visible && gmMenu.variantVisible && gmMenu.cards === 8 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk && gmEdgeOk;
     record('gomoku', 'gomoku', '五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: gmMenu,
@@ -1153,6 +1161,7 @@ try {
         win: { ok: gmWinOk, winner: gmWin.winner, overlay: gmWin.overlay },
         ai: { ok: gmAiOk, ...gmAi, realMoves: gmAiReal.moves },
         persist: { ok: gmPersistOk, restoredMoves: gmRestored.moves },
+        edgeClicks: { ok: gmEdgeOk, movesAfter: gmEdgeMoves, note: '死亡带/框外点击不得落子' },
       }, { screenshots: gmShots });
   } catch (e) {
     record('gomoku', 'gomoku', '五子棋', 'FAIL', { error: String(e) });
