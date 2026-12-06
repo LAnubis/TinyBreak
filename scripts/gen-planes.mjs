@@ -12,11 +12,11 @@ const KEY = process.env.FRUIT_API_KEY;
 if (!KEY) { console.error('缺 FRUIT_API_KEY'); process.exit(1); }
 
 const PROMPTS = {
-  'plane-player': 'Cute cartoon fighter jet sprite, top-down view pointing UP, teal and white glossy metal, small wings, single cockpit bubble, mobile game asset, clean flat shading with soft highlights, centered, isolated on pure white background, no shadow, no text',
-  'plane-e1': 'Cute cartoon small enemy drone sprite, top-down view pointing DOWN, round red beetle-like body with tiny wings, single glowing eye, mobile game asset, clean flat shading, centered, isolated on pure white background, no shadow, no text',
-  'plane-e2': 'Cartoon medium enemy warplane sprite, top-down view pointing DOWN, orange and dark grey angular stealth wing shape, twin engines glowing, mobile game asset, clean flat shading, centered, isolated on pure white background, no shadow, no text',
-  'plane-e3': 'Cartoon big enemy battleship sprite, top-down view pointing DOWN, deep purple heavy cruiser with wide hull, two side gun turrets and glowing red core, mobile game asset, clean flat shading, centered, isolated on pure white background, no shadow, no text',
-  'plane-bg': 'Dark navy blue starfield background for vertical shooter game, tiny white and pale blue stars, faint purple nebula wisps at edges, deep space, seamless texture, no planets, no text, portrait',
+  'plane-player': 'Highly detailed 3D rendered cute fighter jet, top-down view pointing UP, glossy teal and white paint with chrome accents, transparent glass cockpit canopy, studio product lighting, soft reflections and ambient occlusion, premium collectible toy quality, centered, isolated on pure white background, no shadow, no text',
+  'plane-e1': 'Highly detailed 3D rendered small enemy drone, top-down view pointing DOWN, glossy crimson red metallic beetle-like round body with tiny chrome wings, single glowing cyan eye lens, studio product lighting, soft reflections, premium collectible toy quality, centered, isolated on pure white background, no shadow, no text',
+  'plane-e2': 'Highly detailed 3D rendered medium enemy warplane, top-down view pointing DOWN, glossy orange and gunmetal stealth fighter with sharp angular wings, twin glowing blue engine nozzles, studio product lighting, soft reflections and ambient occlusion, premium collectible toy quality, centered, isolated on pure white background, no shadow, no text',
+  'plane-e3': 'Highly detailed 3D rendered big enemy battleship, top-down view pointing DOWN, glossy deep purple heavy cruiser with gold trim, wide armored hull, twin rotating gun turrets, glowing red reactor core, studio product lighting, soft reflections, premium collectible toy quality, centered, isolated on pure white background, no shadow, no text',
+  'plane-bg': 'Cinematic 3D rendered deep space nebula background, volumetric purple and indigo clouds, glowing white and pale blue stars with soft bloom, depth and atmosphere, vertical composition, no planets, no spaceships, no text',
 };
 
 async function gen(name, prompt, size = '1024x1024') {

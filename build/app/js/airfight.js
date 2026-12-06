@@ -395,9 +395,9 @@
   function drawPlane(x, y, r, imgName, color, up) {
     const img = IMGS[imgName];
     if (img) {
+      // 美术已定朝向（玩家机头朝上、敌机机头朝下）——原样绘制，不再旋转
       ctx.save();
       ctx.translate(x, y);
-      if (!up) ctx.rotate(Math.PI);
       ctx.drawImage(img, -r * 1.35, -r * 1.35, r * 2.7, r * 2.7);
       ctx.restore();
       return;
