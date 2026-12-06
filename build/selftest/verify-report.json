@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T13:16:08.010Z",
+  "generatedAt": "2026-12-06T14:24:17.859Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999928474426,
+          "avgMsPerMove": 0.003600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -776,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6,
+          "easyBlockRate": 0.7666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -841,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 446
+          "elapsedMs": 443
         },
         "promptAfterProgress": {
           "ok": true
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "T",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "T",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1038,7 +1038,7 @@
             "log": [
               {
                 "ms": 3201,
-                "at": 1796563021741
+                "at": 1796567111366
               }
             ]
           },
@@ -1212,14 +1212,14 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1166.6666666666652,
+            "shieldMs": 1183.333333333332,
             "alive": true
           }
         },
         "combat": {
           "ok": true,
-          "score": 100,
-          "kills": 1
+          "score": 300,
+          "kills": 3
         },
         "bomb": {
           "ok": true,
