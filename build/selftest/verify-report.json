@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T04:14:30.391Z",
+  "generatedAt": "2026-12-06T04:18:02.618Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005,
+          "avgMsPerMove": 0.004800000071525574,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6333333333333333,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "J",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "J",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1006,12 +1006,12 @@
             "log": [
               {
                 "ms": 3201,
-                "at": 1796530522266
+                "at": 1796530734526
               }
             ]
           },
           "band": true,
-          "bandText": "最常玩🔢20481 盘 玩得最久🔢20488 秒",
+          "bandText": "最常玩🔢20481 盘 玩得最久🔢2048<1 分",
           "note": "8 款游戏各一行统计"
         },
         "nav": {

@@ -564,17 +564,17 @@ html, body {
 /* 第 70 轮：首页统计带（最常玩/玩得最久，无数据隐藏） */
 .home-band {
   display: flex; background: var(--panel-bg); border: 1px solid var(--panel-border);
-  border-radius: 999px; padding: 10px 8px; margin: 0 3px 12px;
+  border-radius: 999px; padding: 9px 6px; margin: 0 3px 12px; overflow: hidden;
 }
 .home-band .hb-half {
   flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
-  gap: 5px; white-space: nowrap;
+  gap: 4px; white-space: nowrap;
 }
 .home-band .hb-half + .hb-half { border-left: 1px solid var(--panel-border); }
-.home-band .hb-k { color: var(--text-dim); font-size: 10px; }
-.home-band .hb-em { font-size: 15px; }
-.home-band .hb-n { font-weight: 800; font-size: 12px; }
-.home-band .hb-m { color: var(--accent-solid); font-size: 10px; font-variant-numeric: tabular-nums; }
+.home-band .hb-k { color: var(--text-dim); font-size: 9.5px; flex: none; }
+.home-band .hb-em { font-size: 14px; flex: none; }
+.home-band .hb-n { font-weight: 800; font-size: 11.5px; min-width: 0; max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
+.home-band .hb-m { color: var(--accent-solid); font-size: 9.5px; font-variant-numeric: tabular-nums; flex: none; }
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }

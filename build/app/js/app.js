@@ -249,16 +249,22 @@
   const GAME_DEFS = [
     { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
     { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
-    { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
-    { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
+    { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
+    { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
 
   function gameBadge(id) {
+    // 第 76 轮：每卡显示已玩盘数（用户要求"每个游戏方块都显示玩了多少盘"）
+    const base = gameBadgeBase(id);
+    const ps = window.Coins.playStats(id);
+    return `${base} · 已玩 ${ps.count} 盘`;
+  }
+  function gameBadgeBase(id) {
     const S = window.Coins.state.stats;
     const g = S[id] || {};
     switch (id) {
@@ -414,7 +420,7 @@
         $('#hs1-val').textContent = `${topCount.ps.count} 盘`;
         $('#hs2-em').textContent = topTime.def.em;
         $('#hs2-name').textContent = topTime.def.name;
-        $('#hs2-val').textContent = fmtDur(topTime.ps.totalMs);
+        $('#hs2-val').textContent = fmtDurMin(topTime.ps.totalMs);
       }
     }
     // 每日签到条（第 56 轮：手动签到）
@@ -546,6 +552,13 @@
     if (h > 0) return `${h} 小时 ${m} 分`;
     if (m > 0) return `${m} 分 ${sec} 秒`;
     return `${sec} 秒`;
+  }
+  /** 首页统计带用：时间取整到分（第 76 轮用户要求） */
+  function fmtDurMin(ms) {
+    const m = Math.round(ms / 60000);
+    if (m < 1) return '<1 分';
+    const h = Math.floor(m / 60), mm = m % 60;
+    return h > 0 ? `${h} 小时 ${mm} 分` : `${m} 分`;
   }
   function renderPlayStats() {
     const box = $('#play-stats');
