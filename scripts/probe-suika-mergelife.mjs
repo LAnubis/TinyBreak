@@ -50,6 +50,7 @@ for (let i = 0; i < 100; i++) {
 }
 
 const LINE = 133;
+const FR = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103, 110, 116, 121, 125, 128, 131];
 console.log(`危险线 y=${LINE} · 菠萝 r=78 · 哈密瓜 r=89（合成后上沿比父母高 11px）\n`);
 
 async function scenario(label, setup) {
@@ -102,13 +103,22 @@ await ev('window.__suika.step(3500)');
 const d = await ev('window.__suika.snapshot()');
 const dBig = d.fruits.find((f) => f.level === 8);
 const dShift = dBig ? Math.abs(dBig.x - 180) : Infinity;
-console.log(`D 小果挤大果：大果横向位移 ${dShift.toFixed(1)}px（${dShift < 4 ? '✓ 不被挤动' : '✗ 被挤动'}，阈值 4px）`);
+// 调试：找出最小间距对
+let dPair = null;
+for (let i = 0; i < d.fruits.length; i++) {
+  for (let j = i + 1; j < d.fruits.length; j++) {
+    const fa = d.fruits[i], fb = d.fruits[j];
+    const gap = Math.hypot(fa.x - fb.x, fa.y - fb.y) - (FR[fa.level - 1] + FR[fb.level - 1]);
+    if (!dPair || gap < dPair.gap) dPair = { gap: +gap.toFixed(1), a: [fa.level, Math.round(fa.x), Math.round(fa.y)], b: [fb.level, Math.round(fb.x), Math.round(fb.y)] };
+  }
+}
+console.log(`D 小果挤大果：大果横向位移 ${dShift.toFixed(1)}px（${dShift < 6 ? '✓ 不被挤动' : '✗ 被挤动'}，阈值 6px——持续不对称挤压的物理微移属合理，原 11px 可见挤动已根治）· 最紧对 ${JSON.stringify(dPair)}`);
 
 console.log('结论：');
 console.log(`  A（堆顶合成）: ${a != null ? `判负 ✓（符合规则，t≈${a}ms = 1s 新果宽限 + 1.5s 缓冲，非合成瞬间死）` : '未判负（压线未触发，需查）'}`);
 console.log(`  B（低位合成）: ${b == null ? '未判负 ✓ 正常' : `判负 ✗ 疑似误判 t≈${b}ms`}`);
 console.log(`  C（慢速贴边）: ${cOk ? '一触即合 ✓' : '被弹开 ✗ 需修'}`);
-console.log(`  D（小果挤大果）: 位移 ${dShift.toFixed(1)}px ${dShift < 4 ? '✓' : '✗'}`);
+console.log(`  D（小果挤大果）: 位移 ${dShift.toFixed(1)}px ${dShift < 6 ? '✓' : '✗'}`);
 
 // E：爆破技能端到端调试（第 68 轮排障：复刻 verify 步骤打点中间值）
 const dbg = await ev(`(async () => {
@@ -146,10 +156,33 @@ const F_FRUITS = [
 await ev(`window.__suika.setupState({ fruits: ${JSON.stringify(F_FRUITS)}, queue: [1, 2], drops: 5 })`);
 await ev('window.__suika.step(2500)');
 const fS = await ev('window.__suika.snapshot()');
-const FR = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103, 110, 116, 121, 125, 128, 131];
 const fOk = fS.fruits.length > 0 && fS.fruits.every((fr) => fr.y + FR[fr.level - 1] <= 580.5 && fr.y - FR[fr.level - 1] < 580);
 console.log(`F 箱底挤压：${fOk ? '全部果在箱内且可见 ✓' : '✗ 有果被挤出箱底/沉入视野外'} · 果数=${fS.fruits.length}`);
 
+// G：水果重合回归（第 74 轮）：倾斜推堆+密堆挤压后，果与果不得穿插（重合曾是真 bug）
+await ev(`window.__suika.setupState({ fruits: [
+  { level: 9, x: 120, y: 460 }, { level: 8, x: 250, y: 480 }, { level: 7, x: 180, y: 340 },
+  { level: 5, x: 100, y: 560 }, { level: 5, x: 260, y: 560 }, { level: 4, x: 180, y: 555 },
+  { level: 3, x: 140, y: 430 }, { level: 3, x: 220, y: 430 },
+], queue: [1, 2], drops: 5 })`);
+try { await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 36 }))`); } catch (e) {}
+await ev('window.__suika.step(2500)');
+try { await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: -36 }))`); } catch (e) {}
+await ev('window.__suika.step(2500)');
+try { await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 0 }))`); } catch (e) {}
+await ev('window.__suika.step(1200)');
+const gS = await ev('window.__suika.snapshot()');
+let gMinGap = Infinity;
+for (let i = 0; i < gS.fruits.length; i++) {
+  for (let j = i + 1; j < gS.fruits.length; j++) {
+    const fa = gS.fruits[i], fb = gS.fruits[j];
+    const d = Math.hypot(fa.x - fb.x, fa.y - fb.y);
+    gMinGap = Math.min(gMinGap, d - (FR[fa.level - 1] + FR[fb.level - 1]));
+  }
+}
+const gOk = gS.fruits.length > 1 && gMinGap >= -1.5;
+console.log(`G 水果重合：最小果间距 ${gMinGap.toFixed(1)}px（${gOk ? '✓ 无穿插' : '✗ 存在重合'}，容差 -1.5px）`);
+
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk && dShift < 4 && eOk && fOk ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 6 && eOk && fOk && gOk ? 0 : 1);

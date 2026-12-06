@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T02:57:37.451Z",
+  "generatedAt": "2026-12-06T03:42:50.426Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005199999928474426,
+          "avgMsPerMove": 0.004200000047683716,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -809,7 +809,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 442
         },
         "promptAfterProgress": {
           "ok": true
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -970,7 +970,7 @@
         "tilt": {
           "ok": true,
           "dispatched": true,
-          "x": 232
+          "x": 244
         },
         "bomb": {
           "ok": true,
@@ -997,16 +997,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3204,
+          "closedMs": 3200,
           "rows": 7,
           "stats": {
             "count": 1,
-            "totalMs": 3204,
-            "lastMs": 3204,
+            "totalMs": 3200,
+            "lastMs": 3200,
             "log": [
               {
-                "ms": 3204,
-                "at": 1796525909039
+                "ms": 3200,
+                "at": 1796528622073
               }
             ]
           },
@@ -1077,7 +1077,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,

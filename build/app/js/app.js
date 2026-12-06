@@ -904,9 +904,14 @@
     window.Coins.init();   // 兜底：内存模式仍可玩（仅不落盘）
   });
 
+  /* 第 74 轮：屏幕方向锁定——AndroidManifest android:screenOrientation="portrait" 为主，
+     此处 Web 兜底（部分 WebView 支持 screen.orientation.lock，失败静默） */
+  try {
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => { /* 忽略 */ });
+  } catch (e) { /* 忽略 */ }
+
   /* ═══════ 测试接口（verify 使用；盲玩不允许调用） ═══════ */
-  window.__gamebox = {
-    showView,
+  window.__gamebox = {    showView,
     switchTab,
     renderHub,
     showToast,

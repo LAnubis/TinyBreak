@@ -47,7 +47,8 @@
     maxSpeed: 2500,
     dropCooldownMs: 420,
     bombCost: 10,                 // 第 68 轮：爆破技能——炸掉选中水果的金币价
-    tiltMaxDeg: 32,               // 第 68 轮：重力感应最大倾角（超出钳制，保可控）
+    tiltMaxDeg: 36,               // 第 68 轮：重力感应最大倾角（超出钳制，保可控）
+    tiltGain: 1.7,                // 第 74 轮：倾斜增益——修正"重力反应慢"（原 1:1 映射滚不动）
     spawnMaxLevel: 5,             // 可投放的最低 5 级
     spawnWeights: [12, 20, 26, 24, 18], // 第 63 轮回退：大果过量反而简单（合成清场快）且西瓜不稀有；判负改由摩擦承担
     milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
@@ -222,12 +223,43 @@
       persist(); // 过滤死果后再存档（否则存进待删果）
     }
 
-    // 步末钳制（第 71 轮）：准静态修正把挤压全压给小果，会被大果压穿箱底（底部果被挤出视野）；
-    // 步初钳制管不到碰撞修正之后，这里统一拉回箱内
-    for (const f of S.fruits) {
-      if (f.x - f.r < 0) f.x = f.r;
-      if (f.x + f.r > W) f.x = W - f.r;
-      if (f.y + f.r > H) f.y = H - f.r;
+    // 步末收敛（第 74 轮）：箱壁感知分离 交替迭代——修正"水果重合"bug：
+    // ① 准静态修正把挤压全压给小果、被挤进箱底/墙角后钳制又拉回 → 压进邻果（倾斜推堆同理）；
+    // ② 分离时若移动方被墙/底挡住，差额当场转给对方——大果+箱壁的几何卡死由大果补位，
+    //    箱底同级小果对自行消化（无兜底误伤，D 场景大果蠕变照旧被准静态挡住）
+    for (let pass = 0; pass < 10; pass++) {
+      let moved = false;
+      for (let i = 0; i < S.fruits.length; i++) {
+        const a = S.fruits[i];
+        for (let j = i + 1; j < S.fruits.length; j++) {
+          const b = S.fruits[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.001;
+          const overlap = a.r + b.r - dist;
+          if (overlap <= 0) continue;
+          moved = true;
+          const nx = dx / dist, ny = dy / dist;
+          const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
+          let sa, sb; // 沿法线的分离量（a 向 -n、b 向 +n）
+          if (ma >= mb * 4) { sa = 0; sb = overlap; }
+          else if (mb >= ma * 4) { sa = overlap; sb = 0; }
+          else { sa = overlap * (mb / mt); sb = overlap * (ma / mt); }
+          const applyMove = (f, amt) => {
+            const bx = f.x, by = f.y;
+            f.x += nx * amt; f.y += ny * amt;
+            if (f.x - f.r < 0) f.x = f.r;
+            if (f.x + f.r > W) f.x = W - f.r;
+            if (f.y + f.r > H) f.y = H - f.r;
+            return Math.hypot(f.x - bx, f.y - by);
+          };
+          const gotB = applyMove(b, sb);
+          const gotA = applyMove(a, -sa);
+          const shortB = sb - gotB, shortA = sa - gotA;
+          if (shortB > 0.05) applyMove(a, -shortB); // b 被箱壁挡住 → a 补位
+          if (shortA > 0.05) applyMove(b, shortA);  // a 被箱壁挡住 → b 补位
+        }
+      }
+      if (!moved) break;
     }
 
     // 危险线判定：存在 age>1s 的果子顶在线上方即计时（age 天然排除飞掠的投放果；
@@ -578,7 +610,7 @@
       // 第 68 轮：重力感应——转动手机，水果跟随倾斜滚动（iOS 需手势授权，失败静默降级）
       const onTilt = (e) => {
         if (typeof e.gamma === 'number' && !Number.isNaN(e.gamma)) {
-          S.tiltGamma = Math.max(-CONFIG.tiltMaxDeg, Math.min(CONFIG.tiltMaxDeg, e.gamma));
+          S.tiltGamma = Math.max(-CONFIG.tiltMaxDeg, Math.min(CONFIG.tiltMaxDeg, e.gamma * CONFIG.tiltGain));
         }
       };
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
