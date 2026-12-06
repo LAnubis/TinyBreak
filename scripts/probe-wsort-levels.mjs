@@ -53,6 +53,7 @@ console.log(`== 清泉分流 ${FROM + 1}~${TO + 1} 关全量可解审计 ==`);
 let bad = 0;
 let parMin = Infinity, parMax = 0, parSum = 0;
 const colorsSeen = {};
+const bands = {}; // 20 关一段：难度曲线
 for (let li = FROM; li <= TO; li++) {
   const r = await ev(`(() => { const lv = window.__wsort.buildLevel(${li}); const s = window.__wsort.solve(lv.bottles, 2000000); return { par: lv.par, cfg: lv.cfg, solvable: s.solvable, nodes: s.nodes }; })()`);
   if (r.error || !r.solvable) {
@@ -63,12 +64,20 @@ for (let li = FROM; li <= TO; li++) {
   parMin = Math.min(parMin, r.par);
   parMax = Math.max(parMax, r.par);
   parSum += r.par;
+  const band = Math.floor(li / 20) * 20;
+  (bands[band] = bands[band] || []).push(r.par);
   const key = `${r.cfg.colors}色${r.cfg.empties}空`;
   colorsSeen[key] = (colorsSeen[key] || 0) + 1;
 }
 console.log(`\n不可解: ${bad} 关（应为 0）· 参考步数 ${parMin}~${parMax}（均值 ${(parSum / (TO - FROM + 1 - bad)).toFixed(1)}）`);
 console.log('难度分布:', JSON.stringify(colorsSeen));
-console.log(bad === 0 ? '✅ 200 关全部可解' : '✗ 存在不可解关卡');
+console.log('\n分段难度曲线（每 20 关求解器步数均值）：');
+for (const k of Object.keys(bands).map(Number).sort((a, b) => a - b)) {
+  const arr = bands[k];
+  const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(0);
+  console.log(`L${k + 1}-${k + 20}: 均值 ${avg} 步 · 范围 ${Math.min(...arr)}~${Math.max(...arr)}`);
+}
+console.log(bad === 0 ? '\n✅ 200 关全部可解' : '\n✗ 存在不可解关卡');
 
 chrome.kill();
 server.kill();

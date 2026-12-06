@@ -144,13 +144,15 @@
 
   /* ═══════ 关卡生成（确定性：种子=关号）═══════ */
   function levelCfg(li) {
-    // 第 83 轮（拍板 A·双杠杆曲线）：瓶子 9→14 渐增、颜色 4→12 渐增、空瓶=瓶-色（≥1 可解保险丝）；
-    // 波形加压：每 10 关尾数 4/9 加一色。上限 14 瓶 / 12 色。
+    // 第 84 轮（实测定标 v3）：首关 6 色 3 空（修"颜色太少管子太多"），颜色 6→12 渐增、
+    // 瓶子 9→14 渐增、空瓶=瓶-色 ≥2（可解保险丝）；波形加压：每 10 关尾数 4/9 加一色。
+    // 难度以求解器步数为标尺（probe-wsort-levels 分段曲线）。
     const bottles = Math.min(CONFIG.bottlesMax, CONFIG.bottlesMin + Math.floor(li / 30));
-    let colors = Math.min(CONFIG.colorsMax, 4 + Math.floor(li / 22));
-    if (li % 10 === 4 || li % 10 === 9) colors += 1;
-    colors = Math.min(colors, CONFIG.colorsMax, bottles - 1);
-    const empties = Math.max(1, bottles - colors);
+    const wave = (li % 10 === 4 || li % 10 === 9); // 波形加压关：+1 色且允许压到 1 空瓶（尖峰）
+    let colors = 6 + Math.floor(li / 25);
+    if (wave) colors += 1;
+    colors = Math.min(colors, CONFIG.colorsMax, wave ? bottles - 1 : bottles - 2);
+    const empties = Math.max(wave ? 1 : 2, bottles - colors);
     return { colors, empties, bottles };
   }
   function buildLevel(li) {

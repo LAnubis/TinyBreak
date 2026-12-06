@@ -1606,7 +1606,7 @@ try {
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
 
     const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started
-      && wsCfg.first.bottles === 9 && wsCfg.first.colors === 4 && wsCfg.first.empties === 5
+      && wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.first.empties === 3
       && wsCfg.last.bottles === 14 && wsCfg.last.colors <= 12 && wsCfg.last.empties >= 1
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
       && wsAnim.pour === 1 && wsAnim.stream === 1
@@ -1622,7 +1622,7 @@ try {
       {
         menu: wsMenu,
         newGame: wsNew,
-        curve: { ok: wsCfg.first.bottles === 9 && wsCfg.last.bottles === 14, ...wsCfg },
+        curve: { ok: wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.last.bottles === 14, ...wsCfg },
         pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder, anim: wsAnim },
         illegal: { ok: wsAfterBad.moves === 2 && wsAfterBad.sel === -1, ...wsAfterBad },
         win: { ok: wsWinOk, moves: wsWin.moves, par: wsWin.par, overlay: wsWin.overlay },
