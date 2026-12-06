@@ -248,12 +248,12 @@
   /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩 ── */
   const GAME_DEFS = [
     { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
+    { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
     { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
-    { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
   ];
   let currentCat = 'all';
 

@@ -137,6 +137,19 @@ const eOk = !!dbg && dbg.after && dbg.after.fruits === 1 && dbg.after.fx > 0
   && (dbg.walletBefore - dbg.after.wallet) === 10 && dbg.after.armed === false && dbg.armedAfterBtn === true;
 console.log(`  E（爆破端到端）: ${eOk ? '点果引爆/扣币/粒子/复位 ✓' : '✗'}`);
 
+// F：箱底挤压回归（第 71 轮）：大果压小果排 → 步末不得有果被挤出箱底/沉入视野外
+const F_FRUITS = [
+  { level: 1, x: 110, y: 563 }, { level: 1, x: 145, y: 563 }, { level: 1, x: 180, y: 563 },
+  { level: 1, x: 215, y: 563 }, { level: 1, x: 250, y: 563 },
+  { level: 11, x: 180, y: 443 },
+];
+await ev(`window.__suika.setupState({ fruits: ${JSON.stringify(F_FRUITS)}, queue: [1, 2], drops: 5 })`);
+await ev('window.__suika.step(2500)');
+const fS = await ev('window.__suika.snapshot()');
+const FR = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103, 110, 116, 121, 125, 128, 131];
+const fOk = fS.fruits.length > 0 && fS.fruits.every((fr) => fr.y + FR[fr.level - 1] <= 580.5 && fr.y - FR[fr.level - 1] < 580);
+console.log(`F 箱底挤压：${fOk ? '全部果在箱内且可见 ✓' : '✗ 有果被挤出箱底/沉入视野外'} · 果数=${fS.fruits.length}`);
+
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk && dShift < 4 && eOk ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 4 && eOk && fOk ? 0 : 1);
