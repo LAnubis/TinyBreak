@@ -10,7 +10,7 @@ DST = os.path.join(ROOT, 'build', 'app', 'img')
 SIZE = 256
 os.makedirs(DST, exist_ok=True)
 
-for n in range(1, 12):
+for n in range(1, 18):
     src = os.path.join(RAW, f'fruit-{n}.png')
     if not os.path.exists(src):
         print(f'fruit-{n}: 缺原图，跳过')

@@ -381,6 +381,9 @@
     const ski = window.GameSuika && window.GameSuika.records ? window.GameSuika.records() : null;
     if (ski) {
       $('#suika-info').textContent = `最高分 ${ski.bestScore.toLocaleString('en-US')} · 累计 ${ski.games} 盘`;
+      $('#suika-best-easy').textContent = `最高 ${ski.bestEasy.toLocaleString('en-US')}`;
+      $('#suika-best-medium').textContent = `最高 ${ski.bestMedium.toLocaleString('en-US')}`;
+      $('#suika-best-hard').textContent = `最高 ${ski.bestHard.toLocaleString('en-US')}`;
     }
     // 每日签到条（第 56 轮：手动签到）
     const di = window.Coins.dailyInfo();
@@ -600,8 +603,11 @@
   });
   $('#suika-menu-back').addEventListener('click', () => showView('hub'));
   $('#suika-back').addEventListener('click', () => showView('suika'));
-  $('#suika-start').addEventListener('click', () => {
-    window.GameSuika.newGame();
+  // 第 69 轮：三档难度卡（委托监听；模式上下文交给 GameSuika 自管）
+  $('#suika-modes').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-mode]');
+    if (!card) return;
+    window.GameSuika.newGame(card.dataset.mode);
     showView('suikagame');
     renderHub();
   });

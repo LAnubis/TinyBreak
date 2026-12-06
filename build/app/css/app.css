@@ -549,6 +549,9 @@ html, body {
 .fruit-icon { width: 32px; height: 32px; vertical-align: middle; display: block; margin: 2px auto 0; }
 .score-sub { display: block; font-style: normal; font-size: 10px; color: var(--text-dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
 #suika-bomb.armed { background: var(--accent-solid); color: #fff; border-color: transparent; animation: bump .6s ease infinite alternate; }
+/* 第 69 轮：三档难度卡——顶果图标 + 本档最高 */
+.mc-fruit { width: 38px; height: 38px; display: block; }
+.mc-best { font-size: 11px; color: var(--accent-solid); font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }

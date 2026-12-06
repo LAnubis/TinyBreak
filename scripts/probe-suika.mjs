@@ -13,6 +13,7 @@ const PORT = 9528;
 const WEB = 8333;
 const GAMES = process.argv[2] ? parseInt(process.argv[2], 10) : 5;
 const RANDOM = process.argv[3] === 'random'; // 随机策略 ≈ 休闲玩家手感对照
+const MODE = process.argv[4] || 'easy';     // 难度档 easy|medium|hard（第 69 轮）
 const TRAJ = process.argv.includes('traj');  // 轨迹模式：每 20 投打印堆顶高度
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -76,11 +77,11 @@ function chooseX(s) {
   return l <= r ? W * 0.75 + (Math.random() * 40 - 20) : W * 0.25 + (Math.random() * 40 - 20);
 }
 
-console.log(`== 水果合成真实试玩（${RANDOM ? '随机' : '贪婪'}策略 ${GAMES} 局，fast=1） ==`);
+console.log(`== 水果合成真实试玩（${RANDOM ? '随机' : '贪婪'}策略 ${GAMES} 局，${MODE} 档，fast=1） ==`);
 console.log('局 | 分数 | 最大果 | 合成次数 | 投放 | 结果 | NaN | 果数 | 堆顶y');
 const results = [];
 for (let g = 0; g < GAMES; g++) {
-  await ev('window.__suika.newGame()');
+  await ev(`window.__suika.newGame(${JSON.stringify(MODE)})`);
   let nanOk = true;
   const traj = [];
   for (let drop = 0; drop < 160; drop++) {
@@ -100,7 +101,7 @@ for (let g = 0; g < GAMES; g++) {
     }
   }
   const s = await ev('window.__suika.snapshot()');
-  const name = ['', '樱桃', '草莓', '葡萄', '柠檬', '橘子', '苹果', '梨', '桃子', '菠萝', '哈密瓜', '西瓜'][Math.log2(s.maxFruit)] || String(s.maxFruit);
+  const name = ['', '樱桃', '草莓', '葡萄', '柠檬', '橘子', '苹果', '梨', '桃子', '菠萝', '哈密瓜', '西瓜', '椰子', '菠萝蜜', '火龙果', '山竹', '榴莲', '金西瓜'][Math.log2(s.maxFruit)] || String(s.maxFruit);
   const RADII = [17, 24, 30, 36, 43, 52, 59, 67, 78, 89, 103];
   const topY = s.fruits.length ? Math.round(Math.min(...s.fruits.map((f) => f.y - RADII[f.level - 1]))) : -1;
   const r = { score: s.score, maxFruit: s.maxFruit, merges: s.totalMerges, drops: s.drops, over: s.over, nanOk };

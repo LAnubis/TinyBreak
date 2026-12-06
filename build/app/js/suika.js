@@ -52,11 +52,11 @@
     spawnWeights: [12, 20, 26, 24, 18], // 第 63 轮回退：大果过量反而简单（合成清场快）且西瓜不稀有；判负改由摩擦承担
     milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
     maxLevel: 11,
-    watermelonScore: 2048,        // 两西瓜相触同消的奖励分
   };
 
-  /* ── 水果链（数值=等级分；半径 px。第 63 轮物理果径 ×1.08 抬填充高度，
-       绘制 0.85 折算净视觉 ≈ 原 0.92，观感更小巧） ── */
+  /* ── 水果链（数值=等级分；半径 px。第 63 轮物理果径 ×1.08 抬填充高度；
+       第 69 轮扩至 17 级：初级用前 11 级（樱桃→西瓜，零改动），中级 15 级、
+       高级 17 级在西瓜之上延伸顶果——链长即难度（合成稀释）） ── */
   const FRUITS = [
     { name: '樱桃', value: 2, r: 17, color: '#e5484d', emoji: '🍒' },
     { name: '草莓', value: 4, r: 24, color: '#ee5a6b', emoji: '🍓' },
@@ -69,7 +69,21 @@
     { name: '菠萝', value: 512, r: 78, color: '#f2c33c', emoji: '🍍' },
     { name: '哈密瓜', value: 1024, r: 89, color: '#8fd14f', emoji: '🍈' },
     { name: '西瓜', value: 2048, r: 103, color: '#4faf52', emoji: '🍉' },
+    { name: '椰子', value: 4096, r: 110, color: '#8b5a2b', emoji: '🥥' },
+    { name: '菠萝蜜', value: 8192, r: 116, color: '#a5c24e', emoji: '🍈' },
+    { name: '火龙果', value: 16384, r: 121, color: '#e85d9e', emoji: '🌺' },
+    { name: '山竹', value: 32768, r: 125, color: '#6b3fa0', emoji: '🍇' },
+    { name: '榴莲', value: 65536, r: 128, color: '#c9b037', emoji: '🌰' },
+    { name: '金西瓜', value: 131072, r: 131, color: '#f2c94c', emoji: '🍉' },
   ];
+
+  /* ── 难度档（第 69 轮）：链长即难度——链越长同级配对越稀、堆得越快 ── */
+  const MODES = {
+    easy: { key: 'easy', name: '初级', chain: 11, desc: '经典 11 种 · 合成大西瓜' },
+    medium: { key: 'medium', name: '中级', chain: 15, desc: '进阶 15 种 · 顶果椰子' },
+    hard: { key: 'hard', name: '高级', chain: 17, desc: '大师 17 种 · 顶果金西瓜' },
+  };
+  function chainLen() { return (MODES[S.mode] || MODES.easy).chain; }
   const W = CONFIG.W, H = CONFIG.H;
 
   /* ── 水果精灵图（第 61 轮：生图 API 立绘替换 emoji 位图；未就绪时回落色盘+emoji） ── */
@@ -102,6 +116,7 @@
     queue: [], pointerX: W / 2,
     runMilestones: new Set(), dangerMs: 0,
     maxFruit: 2, totalMerges: 0,
+    mode: 'easy',
     over: false, started: false, startTs: 0, elapsedMs: 0,
     hooks: {}, newAchievements: null,
     lastDropTs: 0,
@@ -109,7 +124,7 @@
     bombArmed: false, particles: [], shakeMs: 0,
   };
 
-  function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1].r; }
+  function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), chainLen()) - 1].r; }
   function randomSpawnLevel() {
     const total = CONFIG.spawnWeights.reduce((a, b) => a + b, 0);
     let roll = rng() * total;
@@ -234,11 +249,12 @@
     const x = (a.x * ma + b.x * mb) / mt, y = (a.y * ma + b.y * mb) / mt;
     const vx = (a.vx + b.vx) / 2 * 0.4, vy = (a.vy + b.vy) / 2 * 0.4;
     S.totalMerges++;
-    if (lv > CONFIG.maxLevel) {
-      // 两西瓜相触同消 + 奖励分
-      S.score += CONFIG.watermelonScore;
+    if (lv > chainLen()) {
+      // 顶果相触同消 + 奖励分（初级=两西瓜同消 2048，规则不变）
+      const bonus = FRUITS[chainLen() - 1].value;
+      S.score += bonus;
       window.TBAudio?.play('win');
-      S.hooks.onToast?.('🍉 两西瓜同消 +' + CONFIG.watermelonScore);
+      S.hooks.onToast?.('✨ 顶果同消 +' + bonus);
       return;
     }
     const f = makeFruit(lv, x, y, vx, vy);
@@ -308,6 +324,12 @@
         g.bestScore = S.score;
         recParts.push('积分');
         isRecord = true;
+      }
+      // 第 69 轮：分档最高分（链长不同不可比）
+      const modeKey = 'best_' + S.mode;
+      if (!(g[modeKey] > 0) || S.score > (g[modeKey] | 0)) {
+        g[modeKey] = S.score;
+        if (!recParts.length) { recParts.push('本档最高'); isRecord = true; }
       }
       S._recParts = recParts;
       const res = window.Coins.claimGameFinish({ moves: S.drops, score: S.score, isRecord });
@@ -392,19 +414,19 @@
     if (earnEl) earnEl.textContent = '+' + S.coinsEarned;
     const rec = Svc.records();
     if (bestEl) bestEl.textContent = '最高 ' + Math.max(rec.bestScore, S.score).toLocaleString('en-US');
-    const lvOf = (v) => Math.min(10, Math.max(0, Math.round(Math.log2(v)) - 1));
+    const lvOf = (v) => Math.min(chainLen() - 1, Math.max(0, Math.round(Math.log2(v)) - 1));
     if (maxIconEl) {
       const idx = lvOf(S.maxFruit);
       if (maxIconEl.dataset.lv != idx) { maxIconEl.dataset.lv = idx; maxIconEl.src = FRUIT_IMGS[idx].src; }
     }
     if (nextIconEl && S.queue.length > 1) {
-      const idx2 = Math.min(10, Math.max(0, S.queue[1] - 1));
+      const idx2 = Math.min(chainLen() - 1, Math.max(0, S.queue[1] - 1));
       if (nextIconEl.dataset.lv != idx2) { nextIconEl.dataset.lv = idx2; nextIconEl.src = FRUIT_IMGS[idx2].src; }
     }
   }
 
   function drawFruit(x, y, level, anim, mul = 1) {
-    const idx = Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1;
+    const idx = Math.min(Math.max(level, 1), chainLen()) - 1;
     const fr = FRUITS[idx];
     const scale = (1 + (anim > 0 ? anim * 0.18 : 0)) * mul;
     const r = fr.r * scale;
@@ -512,9 +534,11 @@
       queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
       dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
       over: S.over, started: S.started, elapsedMs: S.elapsedMs,
+      mode: S.mode,
     };
   }
   function restoreState(s) {
+    S.mode = MODES[s.mode] ? s.mode : 'easy';
     S.fruits = (s.fruits || []).map((f) => {
       const level = f.level | 0;
       return makeFruit(level, +f.x || 0, +f.y || 0, +f.vx || 0, +f.vy || 0);
@@ -571,7 +595,9 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       render();
     },
-    newGame() {
+    newGame(mode) {
+      // 第 69 轮：三档难度；模式上下文显式保留（重开不丢档，五子棋教训）
+      S.mode = MODES[mode] ? mode : (MODES[S.mode] ? S.mode : 'easy');
       S.fruits = [];
       S.score = 0; S.drops = 0; S.coinsEarned = 0;
       S.queue = [randomSpawnLevel(), randomSpawnLevel()];
@@ -592,6 +618,9 @@
       const g = window.Coins?.state?.stats?.suika;
       return {
         bestScore: (g?.bestScore | 0),
+        bestEasy: (g?.best_easy | 0),
+        bestMedium: (g?.best_medium | 0),
+        bestHard: (g?.best_hard | 0),
         games: (g?.games | 0),
         maxFruit: (g?.maxFruit | 0),
       };
@@ -607,7 +636,7 @@
       const raw = window.TBStorage.get(CONFIG.storageKey);
       if (!raw) return false;
       const s = JSON.parse(raw);
-      if (!s || !Array.isArray(s.fruits) || s.fruits.some((f) => !(f.level >= 1 && f.level <= CONFIG.maxLevel))) return false;
+      if (!s || !Array.isArray(s.fruits) || s.fruits.some((f) => !(f.level >= 1 && f.level <= FRUITS.length))) return false;
       restoreState(s);
       return true;
     } catch (e) { return false; }
@@ -703,10 +732,12 @@
         score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
         queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
         dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
-        over: S.over, started: S.started, fx: S.particles.length,
+        over: S.over, started: S.started, fx: S.particles.length, mode: S.mode,
       };
     },
     records() { return Svc.records(); },
+    modes: MODES,
+    chainLen() { return chainLen(); },
     newGame() { return Svc.newGame(); },
     drop(x) { return drop(x); },
     setPointer(x) { S.pointerX = x; },
@@ -719,6 +750,7 @@
     },
     /** 直接摆盘（verify 构造合成交汇/溢出判负用） */
     setupState(opts = {}) {
+      S.mode = MODES[opts.mode] ? opts.mode : (MODES[S.mode] ? S.mode : 'easy');
       S.fruits = (opts.fruits || []).map((f) => makeFruit(f.level | 0, +f.x || 0, +f.y || 0, +f.vx || 0, +f.vy || 0));
       S.score = opts.score | 0;
       S.drops = opts.drops | 0;

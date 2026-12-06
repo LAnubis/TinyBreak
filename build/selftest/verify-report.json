@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T02:19:13.170Z",
+  "generatedAt": "2026-12-06T02:29:32.187Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004399999976158142,
+          "avgMsPerMove": 0.005399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -854,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -906,6 +906,7 @@
         "menu": {
           "visible": true,
           "start": true,
+          "texts": " 初级 · 11 种水果 经典 11 种 · 合成大西瓜 最高 0 | 中级 · 15 种水果 进阶 15 种 · 顶果椰子 最高 0 | 高级 · 17 种水果 大师 17 种 · 顶果金西瓜 最高 0 ",
           "info": "最高分 0 · 累计 0 盘"
         },
         "newGame": {
@@ -941,6 +942,9 @@
           "overlay": true,
           "records": {
             "bestScore": 500,
+            "bestEasy": 500,
+            "bestMedium": 0,
+            "bestHard": 0,
             "games": 1,
             "maxFruit": 2048
           },
@@ -974,6 +978,21 @@
           "fx": 14,
           "wallet": 6030
         },
+        "modes": {
+          "ok": true,
+          "entry": {
+            "mode": "medium",
+            "chain": 15
+          },
+          "merge": {
+            "hasL12": true,
+            "mode": "medium"
+          },
+          "restart": {
+            "mode": "medium",
+            "chain": 15
+          }
+        },
         "nav": {
           "back": true,
           "hub": true
@@ -981,6 +1000,7 @@
       },
       "evidence": {
         "screenshots": [
+          "build/selftest/shots/24-suika-modes.png",
           "build/selftest/shots/22-suika-game.png",
           "build/selftest/shots/23-suika-over.png"
         ]
@@ -1035,7 +1055,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1155,8 +1175,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6050,
-          "after": 6050
+          "before": 6100,
+          "after": 6100
         }
       },
       "evidence": {

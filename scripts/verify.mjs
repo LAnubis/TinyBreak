@@ -1381,8 +1381,9 @@ try {
     await sleep(150);
     await click(cdp, '#row-suika');
     await sleep(200);
-    const skMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-suika').classList.contains('hidden'), start: !!document.getElementById('suika-start'), info: (document.getElementById('suika-info') || {}).textContent || '' })`);
-    await click(cdp, '#suika-start');
+    const skMenu = await evalExpr(cdp, `(() => { const cards = document.querySelectorAll('#suika-modes [data-mode]'); return { visible: !document.getElementById('view-suika').classList.contains('hidden'), start: cards.length === 3, texts: Array.from(cards).map((c) => c.textContent.replace(/\\s+/g, ' ')).join('|'), info: (document.getElementById('suika-info') || {}).textContent || '' }; })()`);
+    skShots.push(await shot(cdp, '24-suika-modes.png'));
+    await click(cdp, '#suika-modes [data-mode="easy"]');
     await sleep(250);
     const skNew = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); const r = document.getElementById('suika-canvas').getBoundingClientRect(); return { fruits: s.fruits.length, queue: s.queue.length, score: s.score, started: s.started, canvasW: Math.round(r.width), canvasH: Math.round(r.height) }; })()`);
     // 真实点按投放（CDP 鼠标 → pointerup → drop）
@@ -1466,12 +1467,28 @@ try {
     await sleep(150);
     const skBomb = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { fruits: s.fruits.length, fx: s.fx, wallet: window.__gamebox.coins.wallet }; })()`);
     const skBombOk = skBombArmed && skBomb.fruits === 1 && skBomb.wallet === skBombWallet0 - 10 && skBomb.fx > 0;
+    // 第 69 轮回归：三档难度——中级链 15 级（西瓜之上能合成出椰子）+ 重开不丢档（五子棋教训）
+    await evalExpr(cdp, 'window.__gamebox.showView("suika")');
+    await click(cdp, '#suika-modes [data-mode="medium"]');
+    await sleep(200);
+    const skMed = await evalExpr(cdp, '({ mode: window.__suika.snapshot().mode, chain: window.__suika.chainLen() })');
+    await evalExpr(cdp, `window.__suika.setupState({ mode: 'medium', fruits: [{ level: 11, x: 145, y: 545 }, { level: 11, x: 215, y: 545 }], queue: [1, 2], drops: 10 })`);
+    await evalExpr(cdp, 'window.__suika.step(600)');
+    const skMedMerge = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { hasL12: s.fruits.some((f) => f.level === 12), mode: s.mode }; })()`);
+    await click(cdp, '#suika-restart');
+    await sleep(120);
+    await click(cdp, '#suika-restart');
+    await sleep(250);
+    const skMedRestart = await evalExpr(cdp, '({ mode: window.__suika.snapshot().mode, chain: window.__suika.chainLen() })');
+    const skMedOk = skMed.mode === 'medium' && skMed.chain === 15 && skMedMerge.hasL12 && skMedMerge.mode === 'medium'
+      && skMedRestart.mode === 'medium' && skMedRestart.chain === 15;
 
-    const ok = skMenu.visible && skMenu.start && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
+    const ok = skMenu.visible && skMenu.start && skMenu.texts.includes('11 种水果') && skMenu.texts.includes('15 种水果') && skMenu.texts.includes('17 种水果')
+      && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
       && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
       && skMergeOk && skPersistOk && skOverOk
       && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
-      && skBackOk && skHubOk && skOneTapOk && skTiltOk && skBombOk;
+      && skBackOk && skHubOk && skOneTapOk && skTiltOk && skBombOk && skMedOk;
     record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: skMenu,
@@ -1484,6 +1501,7 @@ try {
         oneTapRestart: { ok: skOneTapOk, over2: skOver2, ...skOneTap },
         tilt: { ok: skTiltOk, ...skTilt },
         bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
+        modes: { ok: skMedOk, entry: skMed, merge: skMedMerge, restart: skMedRestart },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
@@ -1696,7 +1714,7 @@ try {
     await click(cdp, '#tt-menu-back'); await sleep(150);
     steps.push({ nav: '方块闯关流程（提示框→游戏→菜单→主页）', ok: ttInGame && ttBackMenu });
     await click(cdp, '#row-suika'); await sleep(200);
-    await click(cdp, '#suika-start'); await sleep(250);
+    await click(cdp, '#suika-modes [data-mode="easy"]'); await sleep(250);
     const skInGame2 = await evalExpr(cdp, "!document.getElementById('view-suikagame').classList.contains('hidden')");
     await click(cdp, '#suika-back'); await sleep(150);
     const skBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-suika').classList.contains('hidden')");

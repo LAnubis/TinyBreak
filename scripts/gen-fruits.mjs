@@ -27,13 +27,19 @@ const FRUITS = [
   'a golden pineapple with green crown leaves',
   'a round golden-green cantaloupe melon with netted rind',
   'a whole watermelon with dark green stripes',
+  'a round brown coconut with fibrous husk texture and a small green leaf',
+  'a large green jackfruit with bumpy spiked skin and a short stem',
+  'a vivid pink dragon fruit with bright green scales',
+  'a deep purple mangosteen with a green calyx on top',
+  'a spiky golden-yellow durian with a short stem',
+  'a glossy golden watermelon with dark golden stripes wearing a small golden crown',
 ];
 
 const only = process.argv[2] && process.argv[2] !== 'all' ? parseInt(process.argv[2], 10) : null;
 for (let i = 0; i < FRUITS.length; i++) {
   if (only && i + 1 !== only) continue;
   const prompt = 'Adorable glossy 3D game icon of ' + FRUITS[i] + STYLE;
-  process.stdout.write(`[${i + 1}/11] ${FRUITS[i].slice(0, 30)}… `);
+  process.stdout.write(`[${i + 1}/${FRUITS.length}] ${FRUITS[i].slice(0, 30)}… `);
   const res = await fetch(`${BASE}/images/generations`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` },

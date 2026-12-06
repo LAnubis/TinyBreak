@@ -545,13 +545,30 @@
       <div class="coin-pill"><span class="coin-dot"></span><span id="suika-menu-coin">0</span></div>
     </header>
     <div class="panel">
-      <div class="sec-title"><span>经典模式</span><span class="sec-more" id="suika-info">最高分 0 · 累计 0 盘</span></div>
-      <div class="mode-grid">
-        <button class="mode-card primary wide" id="suika-start">
-          <div class="mc-ico">🍉</div>
+      <div class="sec-title"><span>选择难度</span><span class="sec-more" id="suika-info">最高分 0 · 累计 0 盘</span></div>
+      <div class="mode-grid" id="suika-modes">
+        <button class="mode-card primary wide" data-mode="easy">
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-11.png?v=1.9" alt="西瓜"></div>
           <div>
-            <div class="mc-name">开始游戏</div>
-            <div class="mc-desc">拖放水果 · 两同级合成 · 合成大西瓜</div>
+            <div class="mc-name">初级 · 11 种水果</div>
+            <div class="mc-desc">经典 11 种 · 合成大西瓜</div>
+            <div class="mc-best" id="suika-best-easy">最高 0</div>
+          </div>
+        </button>
+        <button class="mode-card wide" data-mode="medium">
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-12.png?v=1.9" alt="椰子"></div>
+          <div>
+            <div class="mc-name">中级 · 15 种水果</div>
+            <div class="mc-desc">进阶 15 种 · 顶果椰子</div>
+            <div class="mc-best" id="suika-best-medium">最高 0</div>
+          </div>
+        </button>
+        <button class="mode-card wide" data-mode="hard">
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-17.png?v=1.9" alt="金西瓜"></div>
+          <div>
+            <div class="mc-name">高级 · 17 种水果</div>
+            <div class="mc-desc">大师 17 种 · 顶果金西瓜</div>
+            <div class="mc-best" id="suika-best-hard">最高 0</div>
           </div>
         </button>
       </div>

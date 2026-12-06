@@ -104,6 +104,8 @@
     { id: 'sk-128', name: '渐入佳境', desc: '合成出梨（128 分果）', coins: 4, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 128 },
     { id: 'sk-2048', name: '大西瓜', desc: '合成出西瓜（2048 分果）', coins: 10, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 2048 },
     { id: 'sk-10', name: '十盘果农', desc: '累计完成 10 盘合成大西瓜', coins: 5, game: 'suika', done: (s) => (s.suika?.games ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.suika?.games ?? 0, 10), total: 10 }) },
+    { id: 'sk-coconut', name: '椰子熟了', desc: '合成出椰子（4096 分果）', coins: 6, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 4096 },
+    { id: 'sk-king', name: '果王', desc: '合成出金西瓜（131072 分果）', coins: 12, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 131072 },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题
