@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T14:49:17.484Z",
+  "generatedAt": "2026-12-06T15:02:16.719Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -776,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -841,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 442
         },
         "promptAfterProgress": {
           "ok": true
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1038,7 +1038,7 @@
             "log": [
               {
                 "ms": 3201,
-                "at": 1796568611252
+                "at": 1796569390852
               }
             ]
           },
@@ -1212,7 +1212,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1253,6 +1253,23 @@
           ],
           "running": true
         },
+        "skins": {
+          "ok": true,
+          "rec": {
+            "bestScore": 0,
+            "totalScore": 0,
+            "kills": 0,
+            "bestLevel": 1,
+            "clears": 1,
+            "threeStars": 1,
+            "ownedSkins": [
+              "plane-player",
+              "skin-4"
+            ],
+            "activeSkin": "skin-4"
+          },
+          "wallet": 5956
+        },
         "persist": {
           "ok": true,
           "score": 7777
@@ -1261,7 +1278,8 @@
       "evidence": {
         "screenshots": [
           "build/selftest/shots/42-airfight-overlay.png",
-          "build/selftest/shots/40-airfight.png"
+          "build/selftest/shots/40-airfight.png",
+          "build/selftest/shots/44-plane-shop.png"
         ]
       }
     },
@@ -1314,7 +1332,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1442,8 +1460,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 5996,
-          "after": 5996
+          "before": 5981,
+          "after": 5981
         }
       },
       "evidence": {

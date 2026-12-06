@@ -230,6 +230,7 @@
     if (r === 'daily') return '📅 每日签到';
     if (r === 'return') return '↩ 回流奖励';
     if (r.startsWith('skin')) return '🎨 主题皮肤';
+    if (r === 'af-skin') return '✈️ 飞机皮肤';
     const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;

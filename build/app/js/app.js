@@ -466,7 +466,26 @@
     $('#active-skin-name').textContent = (skin ? skin.name : '') + ' ›';
   }
 
+  /* ── 飞机皮肤商店（第 102 轮）：9 款——3 免费 + 6 金币，缩略图卡片 ── */
+  function renderAfSkins() {
+    const box = $('#af-skins');
+    if (!box || !window.GameAirfight) return;
+    const rec = window.GameAirfight.records();
+    box.innerHTML = '';
+    for (const st of window.GameAirfight.skins) {
+      const owned = rec.ownedSkins.includes(st.id);
+      const el = document.createElement('button');
+      el.className = 'ws-style' + (rec.activeSkin === st.id ? ' on' : '');
+      el.innerHTML =
+        `<img class="af-skin-img" src="img/${st.id}.png" alt="${st.name}">` +
+        `<div><div class="nm">${st.name}</div><div class="pr">${rec.activeSkin === st.id ? '使用中' : owned ? '已拥有 · 点击换上' : st.price === 0 ? '免费' : `${st.price} 金币解锁`}</div></div>`;
+      el.addEventListener('click', () => { window.GameAirfight.useSkin(st.id); renderSkins(); });
+      box.appendChild(el);
+    }
+  }
+
   function renderSkins() {
+    renderAfSkins();
     $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';

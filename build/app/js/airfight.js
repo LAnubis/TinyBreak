@@ -57,9 +57,49 @@
   const bombsEl = document.getElementById('af-bombs');
   const earnEl = document.getElementById('af-earn');
 
+  /* 飞机皮肤（第 102 轮）：9 款——3 免费（苍穹/赤焰/雪鸮）+ 6 金币 */
+  const SKINS = [
+    { id: 'plane-player', name: '苍穹', price: 0 },
+    { id: 'skin-2', name: '赤焰', price: 0 },
+    { id: 'skin-3', name: '雪鸮', price: 0 },
+    { id: 'skin-4', name: '翠影', price: 20 },
+    { id: 'skin-5', name: '暗夜', price: 30 },
+    { id: 'skin-6', name: '鎏金', price: 45 },
+    { id: 'skin-7', name: '紫电', price: 60 },
+    { id: 'skin-8', name: '樱花', price: 80 },
+    { id: 'skin-9', name: '龙纹', price: 100 },
+  ];
+  function useSkin(id) {
+    const st = SKINS.find((x) => x.id === id);
+    if (!st || !window.Coins) return false;
+    const g = window.Coins.gameStats('airfight');
+    const owned = Array.isArray(g.ownedSkins) ? g.ownedSkins : ['plane-player'];
+    const equip = () => {
+      g.activeSkin = id;
+      window.Coins.commitStats();
+      S.activeSkin = id;
+      render();
+    };
+    if (owned.includes(id)) {
+      equip();
+      window.TBAudio?.play('tap');
+      S.hooks.onToast?.(`✈️ 已换上「${st.name}」`);
+      return true;
+    }
+    if (window.Coins.spend(st.price, 'af-skin')) {
+      g.ownedSkins = owned.concat([id]);
+      equip();
+      window.TBAudio?.play('win');
+      S.hooks.onToast?.(`✈️ 解锁并换上「${st.name}」（-${st.price} 金币）`);
+      return true;
+    }
+    S.hooks.onToast?.(`解锁「${st.name}」需要 ${st.price} 金币`);
+    return false;
+  }
+
   /* ── 精灵（生图管线；未就绪回落矢量绘制） ── */
   const IMGS = {};
-  for (const n of ['plane-player', 'plane-e1', 'plane-e2', 'plane-e3', 'plane-bg']) {
+  for (const n of ['plane-player', 'plane-e1', 'plane-e2', 'plane-e3', 'plane-bg', ...SKINS.map((s) => s.id)]) {
     const img = new Image();
     img.src = 'img/' + n + '.png';
     img.onload = () => { IMGS[n] = img; };
@@ -598,7 +638,8 @@
     // 玩家
     const p = S.player;
     if (p.alive) {
-      drawPlane(p.x, p.y, 18, 'plane-player', '#2ee6c6', true);
+      const skinId = S.activeSkin && IMGS[S.activeSkin] ? S.activeSkin : 'plane-player';
+      drawPlane(p.x, p.y, 18, skinId, '#2ee6c6', true);
       if (p.shieldMs > 0) {
         ctx.strokeStyle = 'rgba(127,231,255,.8)';
         ctx.lineWidth = 3;
@@ -710,6 +751,7 @@
   const W = {
     init(hooks) {
       S.hooks = hooks || {};
+      S.activeSkin = (window.Coins?.state?.stats?.airfight?.activeSkin) || 'plane-player';
       if (!restore()) newGame('endless', 0);
       // 拖动移动（手指按住跟随）
       let dragging = false;
@@ -767,12 +809,16 @@
     },
     newGame,
     useBomb, useShield, useLaser,
+    skins: SKINS,
+    useSkin,
     records() {
       const g = window.Coins?.state?.stats?.airfight || {};
       return {
         bestScore: g.bestScore | 0, totalScore: g.totalScore | 0,
         kills: g.kills | 0, bestLevel: g.bestLevel | 0,
         clears: g.clears | 0, threeStars: g.threeStars | 0,
+        ownedSkins: Array.isArray(g.ownedSkins) ? g.ownedSkins : ['plane-player'],
+        activeSkin: g.activeSkin || 'plane-player',
       };
     },
     render,
@@ -810,6 +856,7 @@
       render();
     },
     useBomb, useShield, useLaser,
+    useSkin,
     pickUpgrade,
     setScore(v) { S.score = v | 0; renderHud(); },
     setupState(opts = {}) {

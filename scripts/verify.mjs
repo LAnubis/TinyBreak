@@ -1759,6 +1759,10 @@ try {
     await evalExpr(cdp, `window.__airfight.useLaser()`);
     const afGold = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, shield: window.__airfight.snapshot().player.shieldMs, kills: window.__airfight.snapshot().kills, enemies: window.__airfight.snapshot().enemies, running: window.__airfight.snapshot().running })`);
     const afGoldOk = afGold.wallet === afW0 - 35 && afGold.shield > 0 && afGold.kills >= 1;
+    // 飞机皮肤（第 102 轮）：金币解锁 + 换装生效
+    const afW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const afSkin = await evalExpr(cdp, `(() => { const ok = window.__airfight.useSkin('skin-4'); return { ok, rec: window.__airfight.records(), wallet: window.__gamebox.coins.wallet }; })()`);
+    const afSkinOk = afSkin.ok && afSkin.rec.activeSkin === 'skin-4' && afSkin.rec.ownedSkins.includes('skin-4') && afSkin.wallet === afW1 - 20;
     // 存档：flush + reload
     await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', score: 7777, wave: 6 })`);
     await evalExpr(cdp, 'window.TBStorage.flush()');
@@ -1770,13 +1774,18 @@ try {
     await evalExpr(cdp, `window.__gamebox.showView('airfightgame'); window.__airfight.setupState({ mode: 'endless', enemies: [{ type: 'e1', x: 120, y: 220 }, { type: 'e2', x: 250, y: 160 }, { type: 'e3', x: 180, y: 80 }] })`);
     await sleep(250);
     afShots.push(await shot(cdp, '40-airfight.png'));
+    await evalExpr(cdp, "window.__gamebox.showView('hub')");
+    await evalExpr(cdp, 'window.__gamebox.switchTab("skins")');
+    await evalExpr(cdp, `document.getElementById('af-skins').scrollIntoView({ block: 'center' })`);
+    await sleep(300);
+    afShots.push(await shot(cdp, '44-plane-shop.png'));
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
 
     const ok = afMenu.visible && afMenu.cards === 2 && afNew.running && afNew.bombs === 1
       && Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40 && afTierOk
       && afBomb.after === 2 && afBomb.deadAll && afBomb.capped >= 0
       && afPickOk
-      && afLevelOk && afGoldOk && afPersistOk;
+      && afLevelOk && afGoldOk && afSkinOk && afPersistOk;
     record('airfight', 'airfight', '蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/吃东西子弹变化/信息栏/三星通关/道具计费/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: afMenu, newGame: afNew,
@@ -1786,6 +1795,7 @@ try {
         pickups: { ok: afPickOk, ...afPick },
         level: { ok: afLevelOk, sub: afLevel.sub },
         gold: { ok: afGoldOk, ...afGold },
+        skins: { ok: afSkinOk, ...afSkin },
         persist: { ok: afPersistOk, score: afRestored.score },
       }, { screenshots: afShots });
   } catch (e) {

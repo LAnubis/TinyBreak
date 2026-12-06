@@ -43,7 +43,21 @@ async function gen(name, prompt, size = '1024x1024') {
   }
 }
 
-for (const [name, prompt] of Object.entries(PROMPTS)) {
+const BASE = 'Highly detailed 3D rendered fighter jet, top-down view pointing UP, mobile game collectible toy quality, glossy paint, chrome accents, transparent glass canopy, studio product lighting, soft reflections and ambient occlusion, centered, isolated on pure white background, no shadow, no text, ';
+const SKIN_PROMPTS = {
+  'skin-2': BASE + 'racing livery in glossy red and white with bold stripe, classic trainer jet silhouette',
+  'skin-3': BASE + 'sleek white and ice-blue glider jet with wide owl-like wings, frost decals',
+  'skin-4': BASE + 'emerald green jet with gold trim and gold wingtips, jade luxury finish',
+  'skin-5': BASE + 'matte black stealth fighter with glowing gold edge lines, angular stealth body',
+  'skin-6': BASE + 'full polished gold luxury jet with engraved filigree, presidential finish',
+  'skin-7': BASE + 'deep purple jet with electric blue lightning bolt decals and glowing thrusters',
+  'skin-8': BASE + 'soft pink and white jet with cherry blossom petal livery, pastel finish',
+  'skin-9': BASE + 'crimson red jet with golden dragon scale patterns and flame decals, oriental style',
+};
+
+const all = { ...PROMPTS, ...SKIN_PROMPTS };
+for (const [name, prompt] of Object.entries(all)) {
+  if (name === 'plane-player') continue; // 默认机已生成，跳过
   await gen(name, prompt, name === 'plane-bg' ? '1024x1536' : '1024x1024');
 }
 console.log('done ->', OUT);

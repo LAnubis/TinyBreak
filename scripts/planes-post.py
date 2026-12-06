@@ -52,7 +52,9 @@ def bg(name='plane-bg', width=512):
     print(f'{name}: -> {img.width}x{img.height}')
 
 
-for n in ('plane-player', 'plane-e1', 'plane-e2', 'plane-e3'):
-    cutout(n)
+for n in ('plane-player', 'plane-e1', 'plane-e2', 'plane-e3',
+          'skin-2', 'skin-3', 'skin-4', 'skin-5', 'skin-6', 'skin-7', 'skin-8', 'skin-9'):
+    if os.path.exists(os.path.join(RAW, n + '.png')):
+        cutout(n)
 bg()
 print('done ->', OUT)
