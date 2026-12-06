@@ -1,0 +1,665 @@
+/* ═══════════════════════════════════════════════════════════════════
+ *  蓝天大战（airfight）—— 竖版飞行射击，休闲第 9 款
+ *  第 97 轮交付（第 96 轮调研 + 拍板：A 双轨 / 三选一进首版 / 命名蓝天大战）
+ *
+ *  玩法：单指拖动移动、自动开火；三档敌机 100/500/3000 分（1:5:30 街机骨架）；
+ *        炸弹清屏（场上拾取，上限 3）；残骸短暂有碰撞（街机细节）。
+ *  模式：无尽（1 命制）+ 闯关 20 关（三星当次达标即时授予——修 1945 被骂的强制重打）。
+ *  局内成长：每 5 波三选一（火力/移速/炸弹+1）。
+ *  经济（第 96 轮定稿）：💣 炸弹补给 8 币 / 🛡 护盾 3 秒 15 币 / ✨ 火力升满 10 币 /
+ *        复活 20 币（一次）；闯关首通 min(5, 1+⌊关/5⌋)。
+ *  设计依据：docs/飞机大战-调研与融合方案.md
+ * ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const SEED = params.has('seed') ? (parseInt(params.get('seed'), 10) | 0) : null;
+  const FAST = params.get('fast') === '1';
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  let rngState = SEED != null ? SEED >>> 0 : (Date.now() & 0xffffffff) >>> 0;
+  const rng = () => { rngState = (Math.imul(rngState, 1664525) + 1013904223) >>> 0; return rngState / 4294967296; };
+
+  const CONFIG = {
+    storageKey: 'airfight.state.v1',
+    W: 360, H: 580,
+    levelCount: 20,
+    playerSpeed: 320, fireInterval: 0.16,
+    bombMax: 3, bombCost: 8, shieldCost: 15, powerCost: 10, reviveCost: 20,
+    shieldMs: 3000,
+    upgradeEveryWaves: 5,
+  };
+
+  /* 三档敌机（1:5:30 分值街机骨架）+ 残骸短暂有碰撞 */
+  const ENEMY = {
+    e1: { r: 14, hp: 1, score: 100, speed: 105, drop: 0.03, wreckMs: 250 },
+    e2: { r: 22, hp: 5, score: 500, speed: 72, drop: 0.10, wreckMs: 350, shootEvery: 2.1 },
+    e3: { r: 36, hp: 20, score: 3000, speed: 40, drop: 0.40, wreckMs: 500, shootEvery: 1.5 },
+  };
+
+  /* ── DOM ── */
+  const viewEl = document.getElementById('view-airfightgame');
+  const canvas = document.getElementById('af-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const overlayEl = document.getElementById('af-overlay');
+  const overlayBigEl = document.getElementById('af-overlay-big');
+  const overlaySubEl = document.getElementById('af-overlay-sub');
+  const upgEl = document.getElementById('af-upgrade');
+  const scoreEl = document.getElementById('af-score');
+  const waveEl = document.getElementById('af-wave');
+  const bombsEl = document.getElementById('af-bombs');
+  const earnEl = document.getElementById('af-earn');
+
+  /* ── 精灵（生图管线；未就绪回落矢量绘制） ── */
+  const IMGS = {};
+  for (const n of ['plane-player', 'plane-e1', 'plane-e2', 'plane-e3', 'plane-bg']) {
+    const img = new Image();
+    img.src = 'img/' + n + '.png';
+    img.onload = () => { IMGS[n] = img; };
+    IMGS[n] = null;
+  }
+
+  /* ── 状态 ── */
+  const S = {
+    mode: 'endless', levelIndex: 0,
+    running: false, over: false, started: false,
+    player: { x: CONFIG.W / 2, y: CONFIG.H - 90, power: 1, speedMul: 1, shieldMs: 0, alive: true },
+    bullets: [], enemyBullets: [], enemies: [], pickups: [], particles: [],
+    score: 0, wave: 1, kills: 0, hits: 0, bombs: 1, coinsEarned: 0,
+    spawnT: 0, fireT: 0, levelQuota: 0, levelDone: false,
+    revived: false, shakeMs: 0,
+    elapsedMs: 0, startTs: 0,
+    upgPending: false,
+    hooks: {}, newAchievements: null,
+    _restartT: null,
+  };
+
+  /* ── 关卡配置（20 关：波数/刷怪节奏/敌型权重渐进） ── */
+  function levelCfg(li) {
+    const waves = 3 + Math.floor(li / 2);
+    return {
+      waves,
+      spawnEvery: Math.max(0.45, 1.15 - li * 0.03),
+      w1: Math.max(30, 85 - li * 3), w2: li >= 2 ? 12 + li * 2 : 0, w3: li >= 4 ? 3 + li : 0,
+    };
+  }
+
+  /* ═══════ 实体生成 ═══════ */
+  function spawnEnemy(type) {
+    const def = ENEMY[type];
+    const x = 24 + rng() * (CONFIG.W - 48);
+    S.enemies.push({
+      type, x, y: -def.r - 4, r: def.r, hp: def.hp, score: def.score,
+      vy: def.speed * (1 + (S.wave - 1) * 0.03), vx: (rng() - 0.5) * 30,
+      shootT: def.shootEvery ? def.shootEvery * (0.6 + rng() * 0.8) : 0,
+      dead: false, wreckMs: 0,
+    });
+  }
+  function spawnPickup(x, y) {
+    S.pickups.push({ x, y, r: 10, vy: 60, kind: 'bomb' });
+  }
+  function burst(x, y, color, n = 12) {
+    for (let i = 0; i < n; i++) {
+      const a = rng() * Math.PI * 2, sp = 60 + rng() * 220;
+      S.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.5 + rng() * 0.3, max: 0.8, color });
+    }
+  }
+
+  /* ═══════ 逻辑步 ═══════ */
+  function step(dt) {
+    if (!S.running || S.over || S.upgPending) return;
+    const p = S.player;
+    if (p.shieldMs > 0) p.shieldMs = Math.max(0, p.shieldMs - dt * 1000);
+    // 自动开火
+    S.fireT -= dt;
+    if (S.fireT <= 0 && p.alive) {
+      S.fireT = CONFIG.fireInterval;
+      const pw = p.power;
+      const mk = (dx, vy = -520) => S.bullets.push({ x: p.x + dx, y: p.y - 18, vx: 0, vy, r: 4 });
+      if (pw === 1) mk(0);
+      else if (pw === 2) { mk(-8); mk(8); }
+      else if (pw === 3) { mk(0); mk(-11, -500); mk(11, -500); }
+      else { mk(0); mk(-11, -500); mk(11, -500); mk(-20, -430); mk(20, -430); }
+      window.TBAudio?.play('tap', { rate: 1.9 });
+    }
+    // 刷怪
+    S.spawnT -= dt;
+    if (S.spawnT <= 0) {
+      const cfg = levelCfg(S.levelIndex);
+      const endless = S.mode === 'endless';
+      if (endless || S.kills < S.levelQuota) {
+        S.spawnT = cfg.spawnEvery * (endless ? Math.max(0.5, 1 - (S.wave - 1) * 0.05) : 1);
+        const w1 = cfg.w1, w2 = cfg.w2 + (endless ? S.wave * 2 : 0), w3 = cfg.w3 + (endless ? S.wave : 0);
+        const roll = rng() * (w1 + w2 + w3);
+        spawnEnemy(roll < w1 ? 'e1' : roll < w1 + w2 ? 'e2' : 'e3');
+      }
+    }
+    // 玩家子弹
+    for (const b of S.bullets) {
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      for (const e of S.enemies) {
+        if (e.dead) continue;
+        const dx = b.x - e.x, dy = b.y - e.y;
+        if (dx * dx + dy * dy < (e.r + b.r) ** 2) {
+          b.dead = true; e.hp -= 1;
+          burst(b.x, b.y, '#ffd27a', 3);
+          if (e.hp <= 0) {
+            e.dead = true; e.wreckMs = ENEMY[e.type].wreckMs;
+            S.kills++;
+            S.score += e.score + (S.wave - 1) * 10;
+            burst(e.x, e.y, e.type === 'e3' ? '#b18cff' : '#ff9a6a', e.type === 'e3' ? 26 : 12);
+            window.TBAudio?.play('skill-blast', { rate: e.type === 'e1' ? 1.7 : e.type === 'e2' ? 1.3 : 0.9 });
+            if (rng() < ENEMY[e.type].drop) spawnPickup(e.x, e.y);
+            if (S.mode === 'endless' && S.kills % 10 === 0) onWaveUp();
+            if (S.mode === 'levels' && S.kills >= S.levelQuota && !S.levelDone) levelComplete();
+          }
+          break;
+        }
+      }
+    }
+    // 敌机
+    for (const e of S.enemies) {
+      if (e.dead) { e.wreckMs -= dt * 1000; continue; }
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      if (e.x < e.r || e.x > CONFIG.W - e.r) e.vx *= -1;
+      const def = ENEMY[e.type];
+      if (def.shootEvery) {
+        e.shootT -= dt;
+        if (e.shootT <= 0 && e.y > 20 && e.y < CONFIG.H * 0.6) {
+          e.shootT = def.shootEvery * (0.8 + rng() * 0.5);
+          const ang = Math.atan2(p.y - e.y, p.x - e.x);
+          const sp = 175;
+          S.enemyBullets.push({ x: e.x, y: e.y + e.r * 0.6, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 5 });
+        }
+      }
+      // 残骸/本体碰撞（街机细节：残骸短暂有碰撞判定）
+      const dx = p.x - e.x, dy = p.y - e.y;
+      if (dx * dx + dy * dy < (e.r + 10) ** 2) hitPlayer(e.dead ? 1 : 2);
+      if (e.y > CONFIG.H + 60) e.dead = true, e.wreckMs = 0;
+    }
+    S.enemies = S.enemies.filter((e) => !e.dead || e.wreckMs > 0);
+    // 敌弹
+    for (const b of S.enemyBullets) {
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      const dx = p.x - b.x, dy = p.y - b.y;
+      if (dx * dx + dy * dy < (b.r + 9) ** 2) { b.dead = true; hitPlayer(1); }
+    }
+    S.enemyBullets = S.enemyBullets.filter((b) => !b.dead && b.y < CONFIG.H + 20);
+    // 拾取
+    for (const k of S.pickups) {
+      k.y += k.vy * dt;
+      const dx = p.x - k.x, dy = p.y - k.y;
+      if (dx * dx + dy * dy < (k.r + 16) ** 2) {
+        k.dead = true;
+        if (S.bombs < CONFIG.bombMax) S.bombs++;
+        S.score += 50;
+        window.TBAudio?.play('coin');
+      }
+    }
+    S.pickups = S.pickups.filter((k) => !k.dead && k.y < CONFIG.H + 20);
+    // 粒子
+    for (const pt of S.particles) { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; }
+    S.particles = S.particles.filter((pt) => pt.life > 0);
+    if (S.shakeMs > 0) S.shakeMs = Math.max(0, S.shakeMs - dt * 1000);
+    S.bullets = S.bullets.filter((b) => !b.dead && b.y > -20);
+    S.elapsedMs = S.started && !S.over ? Date.now() - S.startTs : S.elapsedMs;
+  }
+
+  function hitPlayer(dmg) {
+    const p = S.player;
+    if (p.shieldMs > 0) return;
+    S.hits += dmg;
+    burst(p.x, p.y, '#ff7a6a', 10);
+    window.TBAudio?.play('error', { rate: 1.2 });
+    if (S.hits >= 3) {
+      p.alive = false;
+      burst(p.x, p.y, '#ffd27a', 26);
+      S.shakeMs = 260;
+      window.TBAudio?.play('skill-blast', { rate: 0.8 });
+      settleGameOver();
+    }
+  }
+
+  function onWaveUp() {
+    S.wave++;
+    if (S.wave % CONFIG.upgradeEveryWaves === 0) showUpgrade();
+    window.TBAudio?.play('line');
+  }
+
+  function levelComplete() {
+    S.levelDone = true;
+    S.over = true;
+    S.running = false;
+    const star = S.hits === 0 ? 3 : S.hits <= 3 ? 2 : 1;
+    let firstCoins = 0;
+    if (window.Coins) {
+      const g = window.Coins.gameStats('airfight');
+      g.clears = (g.clears | 0) + 1;
+      if (S.levelIndex + 1 > (g.bestLevel | 0)) g.bestLevel = S.levelIndex + 1;
+      g['stars' + (S.levelIndex + 1)] = Math.max(star, g['stars' + (S.levelIndex + 1)] | 0);
+      if (star === 3) g.threeStars = (g.threeStars | 0) + 1;
+      const lv = window.Coins.claimGameLevel('airfight', S.levelIndex, Math.min(5, 1 + Math.floor((S.levelIndex + 1) / 5)));
+      firstCoins = lv.coins;
+      S.coinsEarned += lv.coins;
+      const res = window.Coins.claimGameFinish({ moves: S.wave, score: S.score, isRecord: star === 3 });
+      S.coinsEarned += res.total | 0;
+      S.newAchievements = window.Coins.commitStats();
+    }
+    persist();
+    render();
+    if (overlayBigEl) overlayBigEl.textContent = S.levelIndex >= CONFIG.levelCount - 1 ? '🎉 二十关全通！' : `🎉 第 ${S.levelIndex + 1} 关通关！`;
+    if (overlaySubEl) {
+      overlaySubEl.innerHTML =
+        `得分 <b>${S.score.toLocaleString('en-US')}</b> · 击破 <b>${S.kills}</b> · 中弹 <b>${S.hits}</b> · 星级 <b>${'★'.repeat(star)}${'☆'.repeat(3 - star)}</b> · 本局金币 +${S.coinsEarned}` +
+        (firstCoins ? `<br>🎁 首通奖励 +${firstCoins}` : '');
+    }
+    if (overlayEl) overlayEl.classList.remove('hidden');
+    window.TBAudio?.play('win');
+    S.hooks.onGameEnd?.({ game: 'airfight', mode: S.mode, levelIndex: S.levelIndex, score: S.score, star, coinsEarned: S.coinsEarned });
+    if (S.newAchievements?.length) S.hooks.onAchievements?.(S.newAchievements);
+  }
+
+  function settleGameOver() {
+    S.over = true;
+    S.running = false;
+    S.elapsedMs = Date.now() - S.startTs;
+    let isRecord = false;
+    if (window.Coins) {
+      const g = window.Coins.gameStats('airfight');
+      g.totalScore = (g.totalScore | 0) + S.score;
+      g.kills = (g.kills | 0) + S.kills;
+      if (S.mode === 'endless' && S.score > (g.bestScore | 0)) { g.bestScore = S.score; isRecord = true; }
+      const res = window.Coins.claimGameFinish({ moves: S.wave, score: S.score, isRecord });
+      S.coinsEarned += res.total | 0;
+      S.newAchievements = window.Coins.commitStats();
+    }
+    persist();
+    render();
+    if (overlayBigEl) overlayBigEl.textContent = '💥 坠机！';
+    if (overlaySubEl) {
+      overlaySubEl.innerHTML = `得分 <b>${S.score.toLocaleString('en-US')}</b> · 坚持 <b>${S.wave}</b> 波 · 击破 <b>${S.kills}</b> · 本局金币 +${S.coinsEarned}`;
+    }
+    if (overlayEl) overlayEl.classList.remove('hidden');
+    S.hooks.onGameEnd?.({ game: 'airfight', mode: S.mode, levelIndex: S.levelIndex, score: S.score, wave: S.wave, coinsEarned: S.coinsEarned });
+    if (S.newAchievements?.length) S.hooks.onAchievements?.(S.newAchievements);
+  }
+
+  /* ── 三选一升级 ── */
+  function showUpgrade() {
+    S.upgPending = true;
+    if (!upgEl) return;
+    upgEl.classList.remove('hidden');
+    const opts = [
+      { id: 'power', txt: '🔥 火力 +1' },
+      { id: 'speed', txt: '💨 移速 +20%' },
+      { id: 'bomb', txt: '💣 炸弹上限 +1 且补满' },
+    ];
+    upgEl.innerHTML = '<div class="big">波次奖励 · 三选一</div>' + opts.map((o) => `<button data-upg="${o.id}">${o.txt}</button>`).join('');
+  }
+  function pickUpgrade(id) {
+    if (id === 'power') S.player.power = Math.min(4, S.player.power + 1);
+    if (id === 'speed') S.player.speedMul = Math.min(1.8, S.player.speedMul + 0.2);
+    if (id === 'bomb') { S.bombs = CONFIG.bombMax; }
+    S.upgPending = false;
+    if (upgEl) upgEl.classList.add('hidden');
+    window.TBAudio?.play('win');
+    render();
+  }
+
+  /* ── 道具（金币制） ── */
+  function useBomb() {
+    if (!S.running || S.over) return false;
+    if (S.bombs <= 0) {
+      // 炸弹补给：8 币
+      if (window.Coins && window.Coins.spend(CONFIG.bombCost, 'af-bomb')) {
+        S.bombs = 1; S.coinsEarned -= CONFIG.bombCost;
+        window.TBAudio?.play('coin');
+        S.hooks.onToast?.(`💣 炸弹补给（-${CONFIG.bombCost} 金币）`);
+        render();
+        return true;
+      }
+      S.hooks.onToast?.('没有炸弹了（补给 8 金币）');
+      return false;
+    }
+    S.bombs--;
+    S.shakeMs = 250;
+    for (const e of S.enemies) {
+      if (e.dead) continue;
+      e.hp -= 8;
+      if (e.hp <= 0) {
+        e.dead = true; e.wreckMs = ENEMY[e.type].wreckMs;
+        S.kills++; S.score += e.score;
+        burst(e.x, e.y, '#ffd27a', 14);
+        if (S.mode === 'levels' && S.kills >= S.levelQuota && !S.levelDone) levelComplete();
+      }
+    }
+    S.enemyBullets = [];
+    burst(S.player.x, S.player.y, '#7fe7ff', 22);
+    window.TBAudio?.play('skill-blast');
+    if (S.mode === 'endless') while (S.kills > 0 && S.kills % 10 === 0 && S.wave < 1 + Math.floor(S.kills / 10)) onWaveUp();
+    render();
+    return true;
+  }
+  function useShield() {
+    if (!S.running || S.over) return false;
+    if (window.Coins && window.Coins.spend(CONFIG.shieldCost, 'af-shield')) {
+      S.player.shieldMs = CONFIG.shieldMs;
+      S.coinsEarned -= CONFIG.shieldCost;
+      window.TBAudio?.play('skill-freeze');
+      S.hooks.onToast?.(`🛡 护盾 3 秒（-${CONFIG.shieldCost} 金币）`);
+      return true;
+    }
+    S.hooks.onToast?.(`护盾需要 ${CONFIG.shieldCost} 金币`);
+    return false;
+  }
+  function usePower() {
+    if (!S.running || S.over) return false;
+    if (S.player.power >= 4) { S.hooks.onToast?.('火力已满'); return false; }
+    if (window.Coins && window.Coins.spend(CONFIG.powerCost, 'af-power')) {
+      S.player.power = 4;
+      S.coinsEarned -= CONFIG.powerCost;
+      window.TBAudio?.play('coin');
+      S.hooks.onToast?.(`✨ 火力升满（-${CONFIG.powerCost} 金币）`);
+      return true;
+    }
+    S.hooks.onToast?.(`火力升级需要 ${CONFIG.powerCost} 金币`);
+    return false;
+  }
+  function revive() {
+    if (!S.over || S.revived || S.mode !== 'endless') return false;
+    if (window.Coins && window.Coins.spend(CONFIG.reviveCost, 'af-revive')) {
+      S.revived = true;
+      S.coinsEarned -= CONFIG.reviveCost;
+      S.over = false; S.running = true;
+      S.player.alive = true; S.player.shieldMs = CONFIG.shieldMs;
+      S.hits = 0;
+      S.enemies = S.enemies.filter((e) => !e.dead);
+      S.enemyBullets = [];
+      hideOverlay();
+      window.TBAudio?.play('win');
+      S.hooks.onToast?.(`🛡 复活！3 秒护盾（-${CONFIG.reviveCost} 金币）`);
+      return true;
+    }
+    S.hooks.onToast?.(`复活需要 ${CONFIG.reviveCost} 金币`);
+    return false;
+  }
+
+  /* ═══════ 渲染 ═══════ */
+  function drawPlane(x, y, r, imgName, color, up) {
+    const img = IMGS[imgName];
+    if (img) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (!up) ctx.rotate(Math.PI);
+      ctx.drawImage(img, -r * 1.35, -r * 1.35, r * 2.7, r * 2.7);
+      ctx.restore();
+      return;
+    }
+    // 矢量回落（生图未就绪）
+    ctx.save();
+    ctx.translate(x, y);
+    if (!up) ctx.rotate(Math.PI);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.3); ctx.lineTo(r, r); ctx.lineTo(0, r * 0.5); ctx.lineTo(-r, r);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillRect(-r * 0.18, -r * 0.6, r * 0.36, r * 1.1);
+    ctx.restore();
+  }
+  function render() {
+    if (!ctx) return;
+    const W = CONFIG.W, H = CONFIG.H;
+    ctx.save();
+    if (S.shakeMs > 0) ctx.translate((rng() - 0.5) * 6, (rng() - 0.5) * 6);
+    // 背景
+    if (IMGS['plane-bg']) ctx.drawImage(IMGS['plane-bg'], 0, 0, W, H);
+    else { ctx.fillStyle = '#0d1424'; ctx.fillRect(0, 0, W, H); }
+    // 拾取
+    for (const k of S.pickups) {
+      ctx.font = '18px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('💣', k.x, k.y);
+    }
+    // 敌机
+    for (const e of S.enemies) {
+      const alpha = e.dead ? Math.max(0, e.wreckMs / ENEMY[e.type].wreckMs) : 1;
+      ctx.globalAlpha = alpha;
+      drawPlane(e.x, e.y, e.r, 'plane-' + e.type, e.type === 'e1' ? '#e5484d' : e.type === 'e2' ? '#f79226' : '#8e5bd8', false);
+      if (e.dead) { ctx.globalAlpha = alpha * 0.5; ctx.fillStyle = '#ffb46a'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * (1.4 - alpha * 0.4), 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    // 子弹
+    ctx.fillStyle = '#7fe7ff';
+    for (const b of S.bullets) { ctx.fillRect(b.x - 2, b.y - 8, 4, 12); }
+    ctx.fillStyle = '#ff8a6a';
+    for (const b of S.enemyBullets) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+    // 玩家
+    const p = S.player;
+    if (p.alive) {
+      drawPlane(p.x, p.y, 18, 'plane-player', '#2ee6c6', true);
+      if (p.shieldMs > 0) {
+        ctx.strokeStyle = 'rgba(127,231,255,.8)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    // 粒子
+    for (const pt of S.particles) {
+      ctx.globalAlpha = Math.max(0, pt.life / pt.max);
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function renderHud() {
+    if (scoreEl) scoreEl.textContent = S.score.toLocaleString('en-US');
+    if (waveEl) waveEl.textContent = S.mode === 'levels' ? `${S.kills}/${S.levelQuota}` : `第 ${S.wave} 波`;
+    if (bombsEl) bombsEl.textContent = '💣'.repeat(S.bombs) + '☆'.repeat(Math.max(0, CONFIG.bombMax - S.bombs));
+    if (earnEl) earnEl.textContent = (S.coinsEarned >= 0 ? '+' : '') + S.coinsEarned;
+    const bb = document.getElementById('af-bomb');
+    if (bb) bb.textContent = S.bombs > 0 ? `💣 投弹 ×${S.bombs}` : `💣 补给 · ${CONFIG.bombCost} 金币`;
+    const rb = document.getElementById('af-revive');
+    if (rb) rb.style.display = (S.over && !S.revived && S.mode === 'endless') ? '' : 'none';
+  }
+
+  /* ═══════ 主循环 ═══════ */
+  let lastTs = 0, acc = 0;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!S.running) { lastTs = ts; return; }
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    acc += dt;
+    const fixed = 1 / 60;
+    while (acc >= fixed) { step(fixed); acc -= fixed; }
+    render();
+    renderHud();
+  }
+
+  /* ═══════ 存档 ═══════ */
+  function snapshotState() {
+    return {
+      mode: S.mode, levelIndex: S.levelIndex,
+      player: { ...S.player }, bullets: S.bullets, enemyBullets: S.enemyBullets,
+      enemies: S.enemies, pickups: S.pickups,
+      score: S.score, wave: S.wave, kills: S.kills, hits: S.hits,
+      bombs: S.bombs, coinsEarned: S.coinsEarned,
+      levelQuota: S.levelQuota, levelDone: S.levelDone,
+      revived: S.revived, over: S.over, started: S.started, running: false,
+      elapsedMs: S.elapsedMs,
+    };
+  }
+  function persist() {
+    try { window.TBStorage.set(CONFIG.storageKey, JSON.stringify(snapshotState())); } catch (e) { /* 忽略 */ }
+  }
+  function restore() {
+    try {
+      const raw = window.TBStorage.get(CONFIG.storageKey);
+      if (!raw) return false;
+      const s = JSON.parse(raw);
+      if (!s || !s.player) return false;
+      Object.assign(S, s);
+      S.running = false;
+      S.startTs = S.started && !S.over ? Date.now() - S.elapsedMs : 0;
+      render(); renderHud();
+      return true;
+    } catch (e) { return false; }
+  }
+  function hideOverlay() { overlayEl && overlayEl.classList.add('hidden'); }
+
+  /* ═══════ 对外 ═══════ */
+  function newGame(mode, levelIndex = 0) {
+    S.mode = mode === 'levels' ? 'levels' : 'endless';
+    S.levelIndex = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
+    const cfg = levelCfg(S.levelIndex);
+    S.player = { x: CONFIG.W / 2, y: CONFIG.H - 90, power: 1, speedMul: 1, shieldMs: 1500, alive: true };
+    S.bullets = []; S.enemyBullets = []; S.enemies = []; S.pickups = []; S.particles = [];
+    S.score = 0; S.wave = 1; S.kills = 0; S.hits = 0;
+    S.bombs = 1; S.coinsEarned = 0;
+    S.spawnT = 0.6; S.fireT = 0;
+    S.levelQuota = S.mode === 'levels' ? cfg.waves * 8 : 0;
+    S.levelDone = false;
+    S.revived = false;
+    S.over = false; S.started = true; S.running = true;
+    S.startTs = Date.now(); S.elapsedMs = 0;
+    S.upgPending = false;
+    if (upgEl) upgEl.classList.add('hidden');
+    hideOverlay();
+    rngState = (SEED != null ? SEED : (Date.now() & 0xffffffff)) >>> 0;
+    render(); renderHud();
+    persist();
+    S.hooks.onGameStart?.();
+    window.TBAudio?.play('tap');
+  }
+
+  const W = {
+    init(hooks) {
+      S.hooks = hooks || {};
+      if (!restore()) newGame('endless', 0);
+      // 拖动移动（手指按住跟随）
+      let dragging = false;
+      const toLocal = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (e.clientX - rect.left) * (CONFIG.W / rect.width), y: (e.clientY - rect.top) * (CONFIG.H / rect.height) };
+      };
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!S.running) return;
+        dragging = true;
+        const pt = toLocal(e);
+        S.player.x = Math.max(18, Math.min(CONFIG.W - 18, pt.x));
+        S.player.y = Math.max(40, Math.min(CONFIG.H - 24, pt.y));
+        render();
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging || !S.running) return;
+        const pt = toLocal(e);
+        S.player.x = Math.max(18, Math.min(CONFIG.W - 18, pt.x));
+        S.player.y = Math.max(40, Math.min(CONFIG.H - 24, pt.y));
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      // 键盘（桌面测试）
+      window.addEventListener('keydown', (e) => {
+        if (!S.running || !viewEl || viewEl.classList.contains('hidden')) return;
+        const k = e.key;
+        const stepPx = 18;
+        if (k === 'ArrowLeft' || k === 'a') S.player.x = Math.max(18, S.player.x - stepPx);
+        if (k === 'ArrowRight' || k === 'd') S.player.x = Math.min(CONFIG.W - 18, S.player.x + stepPx);
+        if (k === 'ArrowUp' || k === 'w') S.player.y = Math.max(40, S.player.y - stepPx);
+        if (k === 'ArrowDown' || k === 's') S.player.y = Math.min(CONFIG.H - 24, S.player.y + stepPx);
+      });
+      document.getElementById('af-bomb')?.addEventListener('click', () => useBomb());
+      document.getElementById('af-shield')?.addEventListener('click', () => useShield());
+      document.getElementById('af-power')?.addEventListener('click', () => usePower());
+      document.getElementById('af-revive')?.addEventListener('click', () => revive());
+      upgEl?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-upg]');
+        if (b) pickUpgrade(b.dataset.upg);
+      });
+      requestAnimationFrame(frame);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) persist(); });
+    },
+    newGame,
+    useBomb, useShield, usePower, revive,
+    records() {
+      const g = window.Coins?.state?.stats?.airfight || {};
+      return {
+        bestScore: g.bestScore | 0, totalScore: g.totalScore | 0,
+        kills: g.kills | 0, bestLevel: g.bestLevel | 0,
+        clears: g.clears | 0, threeStars: g.threeStars | 0,
+      };
+    },
+    render,
+  };
+  window.GameAirfight = W;
+
+  /* ═══════ 测试接口（verify/探针；盲玩不允许调用） ═══════ */
+  window.__airfight = {
+    config: CONFIG,
+    snapshot() {
+      return {
+        mode: S.mode, levelIndex: S.levelIndex,
+        player: { ...S.player },
+        score: S.score, wave: S.wave, kills: S.kills, hits: S.hits,
+        bombs: S.bombs, coinsEarned: S.coinsEarned,
+        enemies: S.enemies.map((e) => ({ type: e.type, x: e.x, y: e.y, hp: e.hp, dead: e.dead })),
+        bullets: S.bullets.length, enemyBullets: S.enemyBullets.length,
+        over: S.over, running: S.running, levelQuota: S.levelQuota, levelDone: S.levelDone,
+      };
+    },
+    records() { return W.records(); },
+    newGame(mode, li) { return newGame(mode, li); },
+    step(ms) {
+      const n = Math.ceil(ms / (1000 / 60));
+      for (let i = 0; i < n && !S.over; i++) step(1 / 60);
+      render(); renderHud();
+      return snapshotStateLite();
+    },
+    movePlayer(x, y) { S.player.x = x; S.player.y = y; render(); },
+    spawnEnemy(type, x, y) {
+      spawnEnemy(type);
+      const e = S.enemies[S.enemies.length - 1];
+      if (x != null) e.x = x;
+      if (y != null) e.y = y;
+      return { type: e.type, x: e.x, y: e.y };
+    },
+    useBomb, useShield, usePower, revive,
+    pickUpgrade,
+    setScore(v) { S.score = v | 0; renderHud(); },
+    setupState(opts = {}) {
+      Object.assign(S, {
+        mode: opts.mode || S.mode, levelIndex: opts.levelIndex | 0,
+        score: opts.score | 0, wave: opts.wave | 0 || 1, kills: opts.kills | 0, hits: opts.hits | 0,
+        bombs: opts.bombs ?? 1, coinsEarned: opts.coinsEarned | 0,
+        levelQuota: opts.levelQuota | 0, levelDone: false,
+        over: false, started: true, running: true, revived: false,
+        bullets: [], enemyBullets: [], pickups: [], particles: [],
+        enemies: [],
+        startTs: Date.now(), elapsedMs: 0,
+      });
+      S.player = { x: CONFIG.W / 2, y: CONFIG.H - 90, power: opts.power | 0 || 1, speedMul: 1, shieldMs: opts.shieldMs | 0, alive: true };
+      for (const e of opts.enemies || []) spawnEnemy(e.type, e.x, e.y);
+      hideOverlay();
+      render(); renderHud();
+      persist();
+    },
+    settleNow() { settleGameOver(); return snapshotStateLite(); },
+    completeLevel() { levelComplete(); return snapshotStateLite(); },
+  };
+  function snapshotStateLite() {
+    return {
+      score: S.score, wave: S.wave, kills: S.kills, hits: S.hits, bombs: S.bombs,
+      over: S.over, running: S.running, enemies: S.enemies.length,
+      px: Math.round(S.player.x), py: Math.round(S.player.y), power: S.player.power,
+    };
+  }
+})();

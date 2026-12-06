@@ -113,6 +113,13 @@
     { id: 'ws-100', name: '百关清流', desc: '通过清泉分流第 100 关', coins: 15, game: 'wsort', done: (s) => (s.wsort?.bestLevel ?? 0) >= 100 },
     { id: 'ws-fast', name: '快手泉师', desc: '清泉分流 2 分钟内过一关', coins: 4, game: 'wsort', done: (s) => (s.wsort?.fastClears ?? 0) >= 1 },
     { id: 'ws-10', name: '十盘泉客', desc: '累计完成 10 盘清泉分流', coins: 5, game: 'wsort', done: (s) => (s.wsort?.clears ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.wsort?.clears ?? 0, 10), total: 10 }) },
+    /* 蓝天大战（第 97 轮：竖版飞行射击） */
+    { id: 'af-first', name: '初上云霄', desc: '完成一局蓝天大战', coins: 2, game: 'airfight', done: (s) => (s.airfight?.clears ?? 0) >= 1 },
+    { id: 'af-10k', name: '万分王牌', desc: '蓝天大战单局得分 10,000', coins: 4, game: 'airfight', done: (s) => (s.airfight?.bestScore ?? 0) >= 10000 },
+    { id: 'af-30k', name: '三万分传说', desc: '蓝天大战单局得分 30,000', coins: 8, game: 'airfight', done: (s) => (s.airfight?.bestScore ?? 0) >= 30000 },
+    { id: 'af-5star', name: '五星机师', desc: '累计 5 关三星通关', coins: 5, game: 'airfight', done: (s) => (s.airfight?.threeStars ?? 0) >= 5, progress: (s) => ({ cur: Math.min(s.airfight?.threeStars ?? 0, 5), total: 5 }) },
+    { id: 'af-20lv', name: '二十关全通', desc: '通过蓝天大战全部 20 关', coins: 12, game: 'airfight', done: (s) => (s.airfight?.bestLevel ?? 0) >= 20 },
+    { id: 'af-1m', name: '百万总分', desc: '蓝天大战累计得分 1,000,000', coins: 10, game: 'airfight', done: (s) => (s.airfight?.totalScore ?? 0) >= 1000000, progress: (s) => ({ cur: Math.min(((s.airfight?.totalScore ?? 0) / 100000) | 0, 10), total: 10 }) },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题

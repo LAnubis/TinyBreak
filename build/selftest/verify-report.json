@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T08:37:30.732Z",
+  "generatedAt": "2026-12-06T09:26:56.724Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -48,16 +48,16 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 8,
+          "gameCards": 9,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
         },
         "chipCounts": {
-          "all": 8,
+          "all": 9,
           "zhi": 4,
           "qi": 1,
-          "xian": 3
+          "xian": 4
         },
         "safeArea": {
           "ok": true
@@ -79,7 +79,7 @@
         "achHierarchy": {
           "home": {
             "globalRows": 6,
-            "gameCards": 8
+            "gameCards": 9
           },
           "detail2048": 9,
           "claim": {
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003799999952316284,
+          "avgMsPerMove": 0.0035999999046325685,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -776,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.8666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -841,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 440
+          "elapsedMs": 442
         },
         "promptAfterProgress": {
           "ok": true
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1029,16 +1029,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
-          "rows": 8,
+          "closedMs": 3201,
+          "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796546304337
+                "ms": 3201,
+                "at": 1796549270335
               }
             ]
           },
@@ -1189,6 +1189,66 @@
       }
     },
     {
+      "id": "airfight",
+      "contract": "airfight",
+      "name": "蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/三星通关/道具计费/存档",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "cards": 2,
+          "info": "最高 0 分"
+        },
+        "newGame": {
+          "running": true,
+          "bombs": 1,
+          "power": 1,
+          "board": true
+        },
+        "drag": {
+          "ok": true,
+          "px": {
+            "x": 108,
+            "y": 290,
+            "power": 1,
+            "speedMul": 1,
+            "shieldMs": 1183.333333333332,
+            "alive": true
+          }
+        },
+        "combat": {
+          "ok": true,
+          "score": 100,
+          "kills": 1
+        },
+        "bomb": {
+          "ok": true,
+          "after": 2,
+          "deadAll": true,
+          "capped": 1
+        },
+        "level": {
+          "ok": true,
+          "sub": "得分 0 · 击破 1 · 中弹 0 · 星级 ★★★ · 本局金币 +6🎁 首通奖励 +1"
+        },
+        "gold": {
+          "ok": true,
+          "wallet": 5986,
+          "power": 4,
+          "shield": 2983.3333333333335
+        },
+        "persist": {
+          "ok": true,
+          "score": 7777
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/40-airfight.png"
+        ]
+      }
+    },
+    {
       "id": "gomoku-skill",
       "contract": "gomoku",
       "name": "技能对战：内力/四技能/中央横幅/瞄准取消/AI 用技能/存档",
@@ -1237,7 +1297,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1259,7 +1319,7 @@
     {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（14 条路径）",
+      "name": "全部返回键导航回归（15 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -1309,6 +1369,10 @@
           },
           {
             "nav": "清泉分流流程（游戏→菜单→主页）",
+            "ok": true
+          },
+          {
+            "nav": "蓝天大战流程（游戏→菜单→主页）",
             "ok": true
           }
         ]
@@ -1361,8 +1425,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6033,
-          "after": 6033
+          "before": 6006,
+          "after": 6006
         }
       },
       "evidence": {
@@ -1386,8 +1450,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 18,
+    "passed": 19,
     "failed": 0,
-    "total": 18
+    "total": 19
   }
 }

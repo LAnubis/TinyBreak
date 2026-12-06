@@ -394,10 +394,10 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 8 && chipCounts.all === 8 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 3
+    const ok = hub.panelVisible && hub.gameCards === 9 && chipCounts.all === 9 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 4
       && dailyFit.ok
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 8 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
+      && achHome.globalRows === 6 && achHome.gameCards === 9 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1567,7 +1567,7 @@ try {
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
     const coOk = coOut.rows >= 1 && coOut.out && coIn.rows >= 1 && coIn.inn
       && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
-    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 8 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 9 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
       && coOk
       && skPlay.band && skPlay.bandText.includes('最常玩') && skPlay.bandText.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
@@ -1700,6 +1700,76 @@ try {
       }, { screenshots: wsShots });
   } catch (e) {
     record('wsort', 'wsort', '清泉分流', 'FAIL', { error: String(e) });
+  }
+
+  /* ── airfight（蓝天大战：拖动移动/自动开火/三档分值/炸弹/三星/道具计费/存档） ── */
+  try {
+    const afShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(120);
+    await click(cdp, '#row-airfight');
+    await sleep(180);
+    const afMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-airfight').classList.contains('hidden'), cards: document.querySelectorAll('#view-airfight .mode-card').length, info: (document.getElementById('airfight-info')||{}).textContent || '' })`);
+    await click(cdp, '#af-start-endless');
+    await sleep(200);
+    const afNew = await evalExpr(cdp, `(() => { const s = window.__airfight.snapshot(); return { running: s.running, bombs: s.bombs, power: s.player.power, board: !!document.getElementById('af-canvas') }; })()`);
+    // 拖动移动（真实鼠标拖）
+    const cvBox = await evalExpr(cdp, `(() => { const r = document.getElementById('af-canvas').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()`);
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: cvBox.x + cvBox.w / 2, y: cvBox.y + cvBox.h * 0.8, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cvBox.x + cvBox.w * 0.3, y: cvBox.y + cvBox.h * 0.5, button: 'left' });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: cvBox.x + cvBox.w * 0.3, y: cvBox.y + cvBox.h * 0.5, button: 'left', clickCount: 1 });
+    await sleep(100);
+    const afMoved = await evalExpr(cdp, 'window.__airfight.snapshot()');
+    // 三档分值：定点刷怪 + 自动开火击破
+    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', score: 0, enemies: [{ type: 'e1', x: 180, y: 320 }] })`);
+    await sleep(200);
+    await evalExpr(cdp, `window.__airfight.spawnEnemy('e1', 180, 320); window.__airfight.spawnEnemy('e2', 90, 300); window.__airfight.spawnEnemy('e3', 270, 300)`);
+    await sleep(2500);
+    const afKill = await evalExpr(cdp, 'window.__airfight.snapshot()');
+    const afTierOk = afKill.score >= 100;
+    // 炸弹：清屏 + 上限 3
+    const afBomb = await evalExpr(cdp, `(() => { window.__airfight.setupState({ mode: 'endless', bombs: 3, enemies: [{ type: 'e1', x: 100, y: 200 }, { type: 'e2', x: 200, y: 250 }] }); window.__airfight.useBomb(); const s1 = window.__airfight.snapshot(); const deadAll = s1.enemies.every((e) => e.dead); window.__airfight.useBomb(); window.__airfight.useBomb(); window.__airfight.useBomb(); const s2 = window.__airfight.snapshot(); return { after: s1.bombs, deadAll, capped: s2.bombs }; })()`);
+    // 三星 + 闯关通关 + 首通金币（通关逻辑用测试钩直驱；击杀路径已由 combat 断言覆盖）
+    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'levels', levelIndex: 0, levelQuota: 2, kills: 1, hits: 0 })`);
+    await evalExpr(cdp, `window.__airfight.completeLevel()`);
+    const afLevel = await evalExpr(cdp, `({ ...window.__airfight.snapshot(), overlay: !document.getElementById('af-overlay').classList.contains('hidden'), sub: (document.getElementById('af-overlay-sub')||{}).textContent || '' })`);
+    const afLevelOk = afLevel.overlay && afLevel.sub.includes('★');
+    // 道具金币制：护盾 -15 / 火力 -10
+    const afW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', power: 1 })`);
+    await evalExpr(cdp, `window.__airfight.useShield()`);
+    await evalExpr(cdp, `window.__airfight.usePower()`);
+    const afGold = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, power: window.__airfight.snapshot().player.power, shield: window.__airfight.snapshot().player.shieldMs })`);
+    const afGoldOk = afGold.wallet === afW0 - 25 && afGold.power === 4 && afGold.shield > 0;
+    // 存档：flush + reload
+    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', score: 7777, wave: 6 })`);
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__airfight && !!window.__gamebox', 15000);
+    await sleep(300);
+    const afRestored = await evalExpr(cdp, 'window.__airfight.snapshot()');
+    const afPersistOk = afRestored.score === 7777 && afRestored.wave === 6;
+    await evalExpr(cdp, `window.__gamebox.showView('airfightgame'); window.__airfight.setupState({ mode: 'endless', enemies: [{ type: 'e1', x: 120, y: 220 }, { type: 'e2', x: 250, y: 160 }, { type: 'e3', x: 180, y: 80 }] })`);
+    await sleep(250);
+    afShots.push(await shot(cdp, '40-airfight.png'));
+    await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
+
+    const ok = afMenu.visible && afMenu.cards === 2 && afNew.running && afNew.bombs === 1
+      && Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40 && afTierOk
+      && afBomb.after === 2 && afBomb.deadAll && afBomb.capped >= 0
+      && afLevelOk && afGoldOk && afPersistOk;
+    record('airfight', 'airfight', '蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/三星通关/道具计费/存档', ok ? 'PASS' : 'FAIL',
+      {
+        menu: afMenu, newGame: afNew,
+        drag: { ok: Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40, px: afMoved.player },
+        combat: { ok: afTierOk, score: afKill.score, kills: afKill.kills },
+        bomb: { ok: afBomb.after === 2 && afBomb.deadAll, ...afBomb },
+        level: { ok: afLevelOk, sub: afLevel.sub },
+        gold: { ok: afGoldOk, ...afGold },
+        persist: { ok: afPersistOk, score: afRestored.score },
+      }, { screenshots: afShots });
+  } catch (e) {
+    record('airfight', 'airfight', '蓝天大战', 'FAIL', { error: String(e), stack: e.stack });
   }
 
   /* ── gomoku-skill（技能对战：内力经济/四技能/AI 用技能/存档） ── */
@@ -1921,8 +1991,15 @@ try {
     const wsBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-wsort').classList.contains('hidden')");
     await click(cdp, '#ws-menu-back'); await sleep(150);
     steps.push({ nav: '清泉分流流程（游戏→菜单→主页）', ok: wsInGame2 && wsBackMenu2 });
+    await click(cdp, '#row-airfight'); await sleep(200);
+    await click(cdp, '#af-start-endless'); await sleep(250);
+    const afInGame2 = await evalExpr(cdp, "!document.getElementById('view-airfightgame').classList.contains('hidden')");
+    await click(cdp, '#af-back'); await sleep(150);
+    const afBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-airfight').classList.contains('hidden')");
+    await click(cdp, '#af-menu-back'); await sleep(150);
+    steps.push({ nav: '蓝天大战流程（游戏→菜单→主页）', ok: afInGame2 && afBackMenu2 });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（14 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（15 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

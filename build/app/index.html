@@ -16,8 +16,8 @@
   · URL 调试参数：?seed=42 固定种子；?fast=1 动画加速（验证用）
   · 测试接口：window.__gamebox / window.__game2048（盲玩验收不允许调用）
 -->
-<link rel="icon" type="image/png" href="favicon.png?v=2.0">
-<link rel="stylesheet" href="css/app.css?v=2.0">
+<link rel="icon" type="image/png" href="favicon.png?v=2.1">
+<link rel="stylesheet" href="css/app.css?v=2.1">
 </head>
 <body>
 <div id="app">
@@ -604,7 +604,7 @@
       <div class="sec-title"><span>选择难度</span><span class="sec-more" id="suika-info">最高分 0 · 累计 0 盘</span></div>
       <div class="mode-grid" id="suika-modes">
         <button class="mode-card primary wide" data-mode="easy">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-11.png?v=2.0" alt="西瓜"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-11.png?v=2.1" alt="西瓜"></div>
           <div>
             <div class="mc-name">初级 · 11 种水果</div>
             <div class="mc-desc">经典 11 种 · 合成大西瓜</div>
@@ -612,7 +612,7 @@
           </div>
         </button>
         <button class="mode-card wide" data-mode="medium">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-12.png?v=2.0" alt="椰子"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-12.png?v=2.1" alt="椰子"></div>
           <div>
             <div class="mc-name">中级 · 15 种水果</div>
             <div class="mc-desc">进阶 15 种 · 顶果椰子</div>
@@ -620,7 +620,7 @@
           </div>
         </button>
         <button class="mode-card wide" data-mode="hard">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-17.png?v=2.0" alt="金西瓜"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-17.png?v=2.1" alt="金西瓜"></div>
           <div>
             <div class="mc-name">高级 · 17 种水果</div>
             <div class="mc-desc">大师 17 种 · 顶果金西瓜</div>
@@ -727,6 +727,66 @@
     </div>
   </div>
 
+  <!-- ═══════ 蓝天大战 · 菜单（第 97 轮：竖版飞行射击） ═══════ -->
+  <div id="view-airfight" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="af-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">蓝天大战</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="af-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>飞行射击 · 无尽+闯关</span><span class="sec-more" id="airfight-info">最高 0 分</span></div>
+      <div class="mode-grid">
+        <button class="mode-card primary wide" id="af-start-endless">
+          <div class="mc-ico">✈️</div>
+          <div>
+            <div class="mc-name">无尽模式</div>
+            <div class="mc-desc">1 命制 · 三档敌机 · 炸弹清屏 · 追击最高分</div>
+          </div>
+        </button>
+        <button class="mode-card wide" id="af-start-levels">
+          <div class="mc-ico">🎯</div>
+          <div>
+            <div class="mc-name">闯关 20 关</div>
+            <div class="mc-desc">波次制 · 三星当次授予 · 首通金币</div>
+          </div>
+        </button>
+      </div>
+      <div class="hint">按住拖动移动 · 自动开火 · 拾取 💣 投弹（上限 3）· 每 5 波三选一升级</div>
+    </div>
+  </div>
+
+  <!-- ═══════ 蓝天大战 · 游戏 ═══════ -->
+  <div id="view-airfightgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="af-back" aria-label="返回">‹</button>
+      <div class="game-title">蓝天大战</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="af-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>得分</b><strong id="af-score">0</strong></div>
+      <div class="score-box"><b>波次</b><strong id="af-wave">第 1 波</strong></div>
+      <div class="score-box"><b>炸弹</b><strong id="af-bombs">💣</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="af-earn">+0</strong></div>
+    </div>
+    <canvas id="af-canvas" width="360" height="580"></canvas>
+    <div class="actions">
+      <button id="af-bomb">💣 投弹 ×1</button>
+      <button id="af-shield">🛡 护盾 · 15 金币</button>
+      <button id="af-power">✨ 火力 · 10 金币</button>
+      <button id="af-revive" style="display:none" class="primary">🛡 复活 · 20 金币</button>
+    </div>
+    <div id="af-upgrade" class="prompt hidden"></div>
+    <div id="af-overlay" class="hidden">
+      <div class="big" id="af-overlay-big"></div>
+      <div class="sub" id="af-overlay-sub"></div>
+      <div class="row">
+        <button class="primary" id="af-again">再来一局</button>
+        <button id="af-to-hub">回大厅</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -751,18 +811,19 @@
   <div class="toast hidden" id="toast"></div>
 </div>
 
-<script src="js/storage.js?v=2.0"></script>
-<script src="js/audio.js?v=2.0"></script>
-<script src="js/coins.js?v=2.0"></script>
-<script src="js/game2048.js?v=2.0"></script>
-<script src="js/huarong.js?v=2.0"></script>
-<script src="js/gomoku.js?v=2.0"></script>
-<script src="js/llk.js?v=2.0"></script>
-<script src="js/tetris.js?v=2.0"></script>
-<script src="js/suika.js?v=2.0"></script>
-<script src="js/wsort.js?v=2.0"></script>
-<script src="js/sudoku-bank.js?v=2.0"></script>
-<script src="js/sudoku.js?v=2.0"></script>
-<script src="js/app.js?v=2.0"></script>
+<script src="js/storage.js?v=2.1"></script>
+<script src="js/audio.js?v=2.1"></script>
+<script src="js/coins.js?v=2.1"></script>
+<script src="js/game2048.js?v=2.1"></script>
+<script src="js/huarong.js?v=2.1"></script>
+<script src="js/gomoku.js?v=2.1"></script>
+<script src="js/llk.js?v=2.1"></script>
+<script src="js/tetris.js?v=2.1"></script>
+<script src="js/suika.js?v=2.1"></script>
+<script src="js/wsort.js?v=2.1"></script>
+<script src="js/airfight.js?v=2.1"></script>
+<script src="js/sudoku-bank.js?v=2.1"></script>
+<script src="js/sudoku.js?v=2.1"></script>
+<script src="js/app.js?v=2.1"></script>
 </body>
 </html>

@@ -255,6 +255,7 @@
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+    { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
   ];
   let currentCat = 'all';
 
@@ -282,6 +283,7 @@
       case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
       case 'suika': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')}` : '合成大西瓜得金币';
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
+      case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
       default: return '';
     }
   }
@@ -381,6 +383,8 @@
     $('#suika-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#ws-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#ws-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#af-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#af-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
     if (lkl) {
@@ -402,6 +406,10 @@
     if (wsr) {
       $('#wsort-info').textContent = `已通过 ${wsr.bestLevel} / ${window.__wsort ? window.__wsort.config.levelCount : 200} 关`;
       renderWsortStyles();
+    }
+    const afr = window.GameAirfight && window.GameAirfight.records ? window.GameAirfight.records() : null;
+    if (afr) {
+      $('#airfight-info').textContent = afr.bestScore > 0 ? `最高 ${afr.bestScore.toLocaleString('en-US')} 分 · 三星 ${afr.threeStars} 关` : '最高 0 分';
     }
     // 统计入口摘要（第 93 轮）
     let gCount = 0, gMs = 0;
@@ -781,6 +789,26 @@
     renderHub();
   });
   $('#ws-to-hub').addEventListener('click', () => showView('hub'));
+  // ── 蓝天大战（第 97 轮） ──
+  $('#af-menu-back').addEventListener('click', () => showView('hub'));
+  $('#af-back').addEventListener('click', () => showView('airfight'));
+  $('#af-start-endless').addEventListener('click', () => {
+    window.GameAirfight.newGame('endless');
+    showView('airfightgame');
+    renderHub();
+  });
+  $('#af-start-levels').addEventListener('click', () => {
+    const rec = window.GameAirfight.records();
+    window.GameAirfight.newGame('levels', Math.min(19, rec.bestLevel | 0));
+    showView('airfightgame');
+    renderHub();
+  });
+  $('#af-again').addEventListener('click', () => {
+    const s = window.__airfight.snapshot();
+    window.GameAirfight.newGame(s.mode, s.levelIndex);
+    renderHub();
+  });
+  $('#af-to-hub').addEventListener('click', () => showView('hub'));
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-audio').addEventListener('click', () => {
     window.TBAudio.setEnabled(!window.TBAudio.enabled);
@@ -1012,6 +1040,21 @@
     renderHub();
   });
   $('#suika-to-hub').addEventListener('click', () => showView('hub'));
+
+  /* ── 蓝天大战（第 97 轮） ── */
+  window.GameAirfight.init({
+    onGameStart() { window.Coins.markLastGame('airfight'); renderHub(); },
+    onGameEnd({ mode, levelIndex, score, coinsEarned }) {
+      renderHub();
+      showToast(`✈️ 蓝天大战：${score.toLocaleString('en-US')} 分${mode === 'levels' ? ` · 第 ${levelIndex + 1} 关` : ''}｜本局 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
 
   /* ── 清泉分流（第 75 轮） ── */
   window.GameWsort.init({
