@@ -22,11 +22,13 @@
     'skill-freeze': 'skill-freeze.wav',    // 🧊 静如止水
     shuffle: 'shuffle.wav',    // 洗牌
     line: 'line.wav',          // 消行/升级
+    pour: 'pour.wav',          // 倒水（清泉分流）
+    seal: 'seal.wav',          // 封口/满瓶（清泉分流，按完成序升调）
   };
   const VOLUME = {
     tap: 0.5, move: 0.35, stone: 0.7, merge: 0.7, coin: 0.7, error: 0.55,
     win: 0.85, 'skill-blast': 0.9, 'skill-whoosh': 0.75, 'skill-freeze': 0.8,
-    shuffle: 0.6, line: 0.7,
+    shuffle: 0.6, line: 0.7, pour: 0.65, seal: 0.8,
   };
 
   const pool = {};

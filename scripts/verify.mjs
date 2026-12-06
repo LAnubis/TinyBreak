@@ -372,9 +372,9 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 7 && chipCounts.all === 7 && chipCounts.zhi === 3 && chipCounts.qi === 1 && chipCounts.xian === 3
+    const ok = hub.panelVisible && hub.gameCards === 8 && chipCounts.all === 8 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 3
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 7 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
+      && achHome.globalRows === 6 && achHome.gameCards === 8 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1494,7 +1494,7 @@ try {
     await sleep(150);
     const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#play-stats .ps-row').length, stats: window.Coins.playStats('suika'), band: !document.getElementById('home-stats-band').classList.contains('hidden'), bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim() }))()`);
     skShots.push(await shot(cdp, '25-play-stats.png'));
-    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 7 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 8 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
       && skPlay.band && skPlay.bandText.includes('最常玩') && skPlay.bandText.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
@@ -1517,11 +1517,100 @@ try {
         tilt: { ok: skTiltOk, ...skTilt },
         bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
         modes: { ok: skMedOk, entry: skMed, merge: skMedMerge, restart: skMedRestart },
-        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, note: '7 款游戏各一行统计' },
+        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, note: '8 款游戏各一行统计' },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
     record('suika', 'suika', '合成大西瓜', 'FAIL', { error: String(e) });
+  }
+
+  /* ── wsort（清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档/皮肤） ── */
+  try {
+    const wsShots = [];
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-wsort');
+    await sleep(200);
+    const wsMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-wsort').classList.contains('hidden'), styles: document.querySelectorAll('#ws-styles .ws-style').length, info: (document.getElementById('wsort-info') || {}).textContent || '' })`);
+    await click(cdp, '#wsort-start');
+    await sleep(250);
+    const wsNew = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { bottles: s.bottles.length, level: s.levelIndex, started: s.started, board: document.querySelectorAll('#ws-board .ws-bottle').length }; })()`);
+    // 摆盘：三步可通的经典小盘 → 真机点击倒水（整段同色一次倒出）
+    await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 0, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
+    await sleep(120);
+    const wsClickBottle = async (idx) => { await click(cdp, `#ws-board .ws-bottle[data-idx="${idx}"]`); await sleep(120); };
+    await wsClickBottle(0); await wsClickBottle(2);   // b0 顶部两个 1 → 空瓶
+    const wsAfter1 = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { b2: s.bottles[2], moves: s.moves }; })()`);
+    await wsClickBottle(1); await wsClickBottle(0);   // b1 顶部两个 0 → 并入 b0 封口
+    const wsAfter2 = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { b0: s.bottles[0], moves: s.moves }; })()`);
+    // 非法拦截：b1 现为 [1,1]，倒入已封口的 b0 应被拒绝且清除选中
+    await wsClickBottle(1); await wsClickBottle(0);
+    const wsAfterBad = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { moves: s.moves, sel: s.sel }; })()`);
+    await wsClickBottle(1); await wsClickBottle(2);   // 最后一步封口 → 通关
+    const wsWin = await evalExpr(cdp, `({ ...window.__wsort.snapshot(), overlay: !document.getElementById('ws-overlay').classList.contains('hidden') })`);
+    wsShots.push(await shot(cdp, '28-wsort-win.png'));
+    const wsWinOk = wsWin.won && wsWin.overlay && wsWin.solved && wsWin.moves === 3;
+    // 终局一键重开 → 撤销（免费额度内）→ 提示 → +1 瓶（20 币）
+    await click(cdp, '#ws-restart');
+    await sleep(200);
+    await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 5, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
+    await wsClickBottle(0); await wsClickBottle(2);
+    const wsW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#ws-undo');
+    await sleep(150);
+    const wsUndo = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { moves: s.moves, undos: s.undosUsed, wallet: window.__gamebox.coins.wallet }; })()`);
+    const wsHint = await evalExpr(cdp, 'window.__wsort.hint()');
+    const wsB0 = await evalExpr(cdp, 'window.__wsort.snapshot().bottles.length');
+    const wsW2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#ws-bottle');
+    await sleep(150);
+    const wsBottleAdd = await evalExpr(cdp, `(() => ({ n: window.__wsort.snapshot().bottles.length, wallet: window.__gamebox.coins.wallet }))()`);
+    // 死局：两瓶互锁 → 死局面板
+    await evalExpr(cdp, `window.__wsort.setupLevel({ bottles: [[0,1],[1,0]] })`);
+    const wsDead = await evalExpr(cdp, 'window.__wsort.checkDead()');
+    // 存档：flush + reload 保留盘面与关卡
+    await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 7, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
+    const wsBeforeReload = await evalExpr(cdp, 'window.__wsort.snapshot()');
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__wsort && !!window.__gamebox', 15000);
+    await sleep(300);
+    const wsAfterReload = await evalExpr(cdp, 'window.__wsort.snapshot()');
+    const wsPersistOk = wsAfterReload.levelIndex === 7 && JSON.stringify(wsAfterReload.bottles) === JSON.stringify(wsBeforeReload.bottles);
+    // 瓶身皮肤兑换：烧瓶 35 币
+    await evalExpr(cdp, 'window.__gamebox.showView("wsort")');
+    await sleep(150);
+    const wsW3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '.ws-style[data-style="flask"]');
+    await sleep(200);
+    const wsStyle = await evalExpr(cdp, `(() => ({ rec: window.__wsort.records(), wallet: window.__gamebox.coins.wallet }))()`);
+    await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
+
+    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 5 && wsNew.board === 5 && wsNew.started
+      && wsAfter1.moves === 1 && wsAfter1.b2 && wsAfter1.b2.length === 2
+      && wsAfter2.moves === 2 && wsAfter2.b0 && wsAfter2.b0.length === 4
+      && wsAfterBad.moves === 2 && wsAfterBad.sel === -1
+      && wsWinOk && wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1
+      && wsHint && wsHint.length === 2
+      && wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20
+      && wsDead === true && wsPersistOk
+      && wsStyle.rec.activeStyle === 'flask' && wsStyle.rec.ownedStyles.includes('flask') && wsStyle.wallet === wsW3 - 35;
+    record('wsort', 'wsort', '清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档/皮肤', ok ? 'PASS' : 'FAIL',
+      {
+        menu: wsMenu,
+        newGame: wsNew,
+        pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2 },
+        illegal: { ok: wsAfterBad.moves === 2 && wsAfterBad.sel === -1, ...wsAfterBad },
+        win: { ok: wsWinOk, moves: wsWin.moves, par: wsWin.par, overlay: wsWin.overlay },
+        undo: { ok: wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1, ...wsUndo },
+        hint: { ok: !!wsHint && wsHint.length === 2, first: wsHint },
+        addBottle: { ok: wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20, ...wsBottleAdd },
+        deadEnd: { ok: wsDead === true },
+        persist: { ok: wsPersistOk, level: wsAfterReload.levelIndex },
+        style: { ok: wsStyle.rec.activeStyle === 'flask' && wsStyle.wallet === wsW3 - 35, ...wsStyle },
+      }, { screenshots: wsShots });
+  } catch (e) {
+    record('wsort', 'wsort', '清泉分流', 'FAIL', { error: String(e) });
   }
 
   /* ── gomoku-skill（技能对战：内力经济/四技能/AI 用技能/存档） ── */
@@ -1736,8 +1825,15 @@ try {
     const skBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-suika').classList.contains('hidden')");
     await click(cdp, '#suika-menu-back'); await sleep(150);
     steps.push({ nav: '合成大西瓜流程（游戏→菜单→主页）', ok: skInGame2 && skBackMenu2 });
+    await click(cdp, '#row-wsort'); await sleep(200);
+    await click(cdp, '#wsort-start'); await sleep(250);
+    const wsInGame2 = await evalExpr(cdp, "!document.getElementById('view-wsortgame').classList.contains('hidden')");
+    await click(cdp, '#ws-back'); await sleep(150);
+    const wsBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-wsort').classList.contains('hidden')");
+    await click(cdp, '#ws-menu-back'); await sleep(150);
+    steps.push({ nav: '清泉分流流程（游戏→菜单→主页）', ok: wsInGame2 && wsBackMenu2 });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（13 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（14 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

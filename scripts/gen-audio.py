@@ -159,4 +159,14 @@ for i in range(6):
     blips.append(np.zeros(int(SR * 0.005)))
 save('shuffle.wav', np.concatenate(blips))
 
+# pour：倒水（滤波噪声涌动 + 轻滑频，清泉分流用）
+pn = noise(0.38, 2600, 1.0) * env(0.38, 0.05, 0.20)
+pt = glide(700, 520, 0.38, attack=0.02, decay=0.22) * 0.25
+save('pour.wav', mix(pn, pt))
+
+# seal：封口"啵+叮"（合成大西瓜式短促奖励，运行时按完成序调 playbackRate 升调）
+se1 = glide(520, 260, 0.07, attack=0.002, decay=0.06)
+se2 = tone(1046, 0.16, attack=0.002, decay=0.12)
+save('seal.wav', mix(se1, np.concatenate([np.zeros(int(SR * 0.05)), se2])))
+
 print('done ->', OUT)

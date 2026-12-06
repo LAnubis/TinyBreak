@@ -586,6 +586,50 @@ html, body {
 }
 #suika-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
 
+/* ── 清泉分流（wsort）：倒水排序（第 75 轮） ── */
+#view-wsortgame { position: relative; }
+.ws-board {
+  display: flex; flex-wrap: wrap; gap: 14px 12px; justify-content: center; align-content: flex-start;
+  width: calc(100% - 20px); margin: 4px auto 0; padding: 12px 4px;
+}
+.ws-bottle {
+  width: 46px; height: 158px; flex: none;
+  border: 3px solid rgba(255, 255, 255, .22);
+  border-radius: 10px 10px 18px 18px;
+  background: rgba(255, 255, 255, .05);
+  display: flex; flex-direction: column-reverse;
+  overflow: hidden; cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.ws-bottle.sel { transform: translateY(-12px); border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
+.ws-bottle.hint { border-color: var(--accent-solid); animation: bump .5s ease 2; }
+.ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 14px rgba(46, 230, 198, .25); }
+.ws-seg { flex: 1; min-height: 0; }
+/* 瓶身皮肤（纯视觉，金币商店） */
+.ws-board.style-tube .ws-bottle { border-radius: 23px 23px 10px 10px; border-width: 2px; }
+.ws-board.style-flask .ws-bottle { border-radius: 6px 6px 24px 24px; }
+.ws-board.style-vintage .ws-bottle { border-radius: 15px 15px 22px 22px; border-width: 4px; background: rgba(255, 255, 255, .08); }
+.ws-styles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.ws-style {
+  flex: 1 1 44%; min-width: 140px; display: flex; align-items: center; gap: 10px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: var(--radius-card);
+  padding: 10px 12px; cursor: pointer; font: inherit; color: var(--text);
+}
+.ws-style.on { border-color: var(--accent-solid); }
+.ws-style .sw { width: 22px; height: 40px; border: 2px solid rgba(255, 255, 255, .35); border-radius: 6px 6px 10px 10px; flex: none; }
+.ws-style .nm { font-size: 13px; font-weight: 700; }
+.ws-style .pr { font-size: 11px; color: var(--accent-solid); }
+#ws-overlay .big { font-size: 28px; font-weight: 800; }
+#ws-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
+#ws-overlay .sub b { color: var(--text); font-size: 15px; }
+#ws-overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#ws-overlay .row button {
+  font: inherit; border: 0; border-radius: var(--radius-btn); padding: 12px 16px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+}
+#ws-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
+
 /* ── 数独 ── */
 #sd-board {
   display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px;
@@ -996,7 +1040,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay, #suika-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay, #suika-overlay, #ws-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;

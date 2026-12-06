@@ -106,6 +106,13 @@
     { id: 'sk-10', name: '十盘果农', desc: '累计完成 10 盘合成大西瓜', coins: 5, game: 'suika', done: (s) => (s.suika?.games ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.suika?.games ?? 0, 10), total: 10 }) },
     { id: 'sk-coconut', name: '椰子熟了', desc: '合成出椰子（4096 分果）', coins: 6, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 4096 },
     { id: 'sk-king', name: '果王', desc: '合成出金西瓜（131072 分果）', coins: 12, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 131072 },
+    /* 清泉分流（第 75 轮：倒水排序） */
+    { id: 'ws-1', name: '初窥泉眼', desc: '通过清泉分流第 1 关', coins: 2, game: 'wsort', done: (s) => (s.wsort?.bestLevel ?? 0) >= 1 },
+    { id: 'ws-20', name: '二十清泉', desc: '通过清泉分流第 20 关', coins: 4, game: 'wsort', done: (s) => (s.wsort?.bestLevel ?? 0) >= 20 },
+    { id: 'ws-50', name: '泉涌成溪', desc: '通过清泉分流第 50 关', coins: 8, game: 'wsort', done: (s) => (s.wsort?.bestLevel ?? 0) >= 50 },
+    { id: 'ws-100', name: '百关清流', desc: '通过清泉分流第 100 关', coins: 15, game: 'wsort', done: (s) => (s.wsort?.bestLevel ?? 0) >= 100 },
+    { id: 'ws-fast', name: '快手泉师', desc: '清泉分流 2 分钟内过一关', coins: 4, game: 'wsort', done: (s) => (s.wsort?.fastClears ?? 0) >= 1 },
+    { id: 'ws-10', name: '十盘泉客', desc: '累计完成 10 盘清泉分流', coins: 5, game: 'wsort', done: (s) => (s.wsort?.clears ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.wsort?.clears ?? 0, 10), total: 10 }) },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题

@@ -40,7 +40,7 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'modes') {
@@ -251,6 +251,7 @@
     { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
     { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
+    { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
@@ -274,6 +275,7 @@
       }
       case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
       case 'suika': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')}` : '合成大西瓜得金币';
+      case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       default: return '';
     }
   }
@@ -371,6 +373,8 @@
     $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#suika-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#suika-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#ws-menu-coin').textContent = s.wallet.toLocaleString('en-US');
+    $('#ws-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
     if (lkl) {
@@ -387,6 +391,11 @@
       $('#suika-best-easy').textContent = `最高 ${ski.bestEasy.toLocaleString('en-US')}`;
       $('#suika-best-medium').textContent = `最高 ${ski.bestMedium.toLocaleString('en-US')}`;
       $('#suika-best-hard').textContent = `最高 ${ski.bestHard.toLocaleString('en-US')}`;
+    }
+    const wsr = window.GameWsort && window.GameWsort.records ? window.GameWsort.records() : null;
+    if (wsr) {
+      $('#wsort-info').textContent = `已通过 ${wsr.bestLevel} / ${window.__wsort ? window.__wsort.config.levelCount : 200} 关`;
+      renderWsortStyles();
     }
     // 第 70 轮：首页统计带——最常玩（盘数最多）/ 玩得最久（累计时长最长），无数据整块隐藏
     const band = $('#home-stats-band');
@@ -558,6 +567,23 @@
     }
   }
 
+  /* ── 清泉分流瓶身皮肤选择器（第 75 轮） ── */
+  function renderWsortStyles() {
+    const box = $('#ws-styles');
+    if (!box || !window.GameWsort) return;
+    const rec = window.GameWsort.records();
+    box.innerHTML = '';
+    for (const st of window.GameWsort.styles) {
+      const owned = rec.ownedStyles.includes(st.id);
+      const el = document.createElement('button');
+      el.className = 'ws-style' + (rec.activeStyle === st.id ? ' on' : '');
+      el.dataset.style = st.id;
+      el.innerHTML = `<span class="sw"></span><div><div class="nm">${st.name}</div><div class="pr">${rec.activeStyle === st.id ? '使用中' : owned ? '已拥有 · 点击换上' : `${st.price} 金币解锁`}</div></div>`;
+      el.addEventListener('click', () => { window.GameWsort.buyStyle(st.id); renderWsortStyles(); });
+      box.appendChild(el);
+    }
+  }
+
   function switchTab(name) {
     // 焦点离开皮肤店 → 结束试用、恢复原主题（第 53 轮）
     if (name !== 'skins' && window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
@@ -663,6 +689,20 @@
     showView('suikagame');
     renderHub();
   });
+  // ── 清泉分流（第 75 轮） ──
+  $('#ws-menu-back').addEventListener('click', () => showView('hub'));
+  $('#ws-back').addEventListener('click', () => showView('wsort'));
+  $('#wsort-start').addEventListener('click', () => {
+    const rec = window.GameWsort.records();
+    window.GameWsort.newGame(rec.bestLevel | 0);
+    showView('wsortgame');
+    renderHub();
+  });
+  $('#ws-next').addEventListener('click', () => {
+    window.GameWsort.newGame(Math.min(199, window.GameWsort.currentLevel() + 1));
+    renderHub();
+  });
+  $('#ws-to-hub').addEventListener('click', () => showView('hub'));
   $('#btn-to-settings').addEventListener('click', () => switchTab('settings'));
   $('#row-audio').addEventListener('click', () => {
     window.TBAudio.setEnabled(!window.TBAudio.enabled);
@@ -894,6 +934,21 @@
     renderHub();
   });
   $('#suika-to-hub').addEventListener('click', () => showView('hub'));
+
+  /* ── 清泉分流（第 75 轮） ── */
+  window.GameWsort.init({
+    onGameStart() { window.Coins.markLastGame('wsort'); renderHub(); },
+    onGameEnd({ levelIndex, moves, star, coinsEarned }) {
+      renderHub();
+      showToast(`🍶 清泉分流第 ${levelIndex + 1} 关完成：${moves} 步 · ${'★'.repeat(star)}${'☆'.repeat(3 - star)}｜本局 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
 
   /* 每日签到：第 56 轮改手动——大厅「签到条」点击领取（不再静默自动领） */
   /* 离线回归礼：离开 ≥4 小时回来领取 */

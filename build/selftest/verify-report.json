@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T03:42:50.426Z",
+  "generatedAt": "2026-12-06T04:14:30.391Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -48,14 +48,14 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 7,
+          "gameCards": 8,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
         },
         "chipCounts": {
-          "all": 7,
-          "zhi": 3,
+          "all": 8,
+          "zhi": 4,
           "qi": 1,
           "xian": 3
         },
@@ -71,7 +71,7 @@
         "achHierarchy": {
           "home": {
             "globalRows": 6,
-            "gameCards": 7
+            "gameCards": 8
           },
           "detail2048": 9,
           "claim": {
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004200000047683716,
+          "avgMsPerMove": 0.005,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.6333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -997,22 +997,22 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3200,
-          "rows": 7,
+          "closedMs": 3201,
+          "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3200,
-            "lastMs": 3200,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3200,
-                "at": 1796528622073
+                "ms": 3201,
+                "at": 1796530522266
               }
             ]
           },
           "band": true,
           "bandText": "最常玩🔢20481 盘 玩得最久🔢20488 秒",
-          "note": "7 款游戏各一行统计"
+          "note": "8 款游戏各一行统计"
         },
         "nav": {
           "back": true,
@@ -1025,6 +1025,99 @@
           "build/selftest/shots/22-suika-game.png",
           "build/selftest/shots/23-suika-over.png",
           "build/selftest/shots/25-play-stats.png"
+        ]
+      }
+    },
+    {
+      "id": "wsort",
+      "contract": "wsort",
+      "name": "清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档/皮肤",
+      "status": "PASS",
+      "details": {
+        "menu": {
+          "visible": true,
+          "styles": 4,
+          "info": "已通过 0 / 200 关"
+        },
+        "newGame": {
+          "bottles": 5,
+          "level": 0,
+          "started": true,
+          "board": 5
+        },
+        "pour": {
+          "ok": true,
+          "after1": {
+            "b2": [
+              1,
+              1
+            ],
+            "moves": 1
+          },
+          "after2": {
+            "b0": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "moves": 2
+          }
+        },
+        "illegal": {
+          "ok": true,
+          "moves": 2,
+          "sel": -1
+        },
+        "win": {
+          "ok": true,
+          "moves": 3,
+          "par": 3,
+          "overlay": true
+        },
+        "undo": {
+          "ok": true,
+          "moves": 0,
+          "undos": 1,
+          "wallet": 6086
+        },
+        "hint": {
+          "ok": true,
+          "first": [
+            0,
+            2
+          ]
+        },
+        "addBottle": {
+          "ok": true,
+          "n": 4,
+          "wallet": 6066
+        },
+        "deadEnd": {
+          "ok": true
+        },
+        "persist": {
+          "ok": true,
+          "level": 7
+        },
+        "style": {
+          "ok": true,
+          "rec": {
+            "clears": 1,
+            "bestLevel": 1,
+            "fastClears": 1,
+            "ownedStyles": [
+              "glass",
+              "flask"
+            ],
+            "activeStyle": "flask"
+          },
+          "wallet": 6031
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/28-wsort-win.png"
         ]
       }
     },
@@ -1077,7 +1170,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1099,7 +1192,7 @@
     {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（13 条路径）",
+      "name": "全部返回键导航回归（14 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -1145,6 +1238,10 @@
           },
           {
             "nav": "合成大西瓜流程（游戏→菜单→主页）",
+            "ok": true
+          },
+          {
+            "nav": "清泉分流流程（游戏→菜单→主页）",
             "ok": true
           }
         ]
@@ -1197,8 +1294,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6100,
-          "after": 6100
+          "before": 6051,
+          "after": 6051
         }
       },
       "evidence": {
@@ -1222,8 +1319,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 17,
+    "passed": 18,
     "failed": 0,
-    "total": 17
+    "total": 18
   }
 }

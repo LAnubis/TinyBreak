@@ -16,8 +16,8 @@
   · URL 调试参数：?seed=42 固定种子；?fast=1 动画加速（验证用）
   · 测试接口：window.__gamebox / window.__game2048（盲玩验收不允许调用）
 -->
-<link rel="icon" type="image/png" href="favicon.png?v=1.9">
-<link rel="stylesheet" href="css/app.css?v=1.9">
+<link rel="icon" type="image/png" href="favicon.png?v=2.0">
+<link rel="stylesheet" href="css/app.css?v=2.0">
 </head>
 <body>
 <div id="app">
@@ -556,7 +556,7 @@
       <div class="sec-title"><span>选择难度</span><span class="sec-more" id="suika-info">最高分 0 · 累计 0 盘</span></div>
       <div class="mode-grid" id="suika-modes">
         <button class="mode-card primary wide" data-mode="easy">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-11.png?v=1.9" alt="西瓜"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-11.png?v=2.0" alt="西瓜"></div>
           <div>
             <div class="mc-name">初级 · 11 种水果</div>
             <div class="mc-desc">经典 11 种 · 合成大西瓜</div>
@@ -564,7 +564,7 @@
           </div>
         </button>
         <button class="mode-card wide" data-mode="medium">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-12.png?v=1.9" alt="椰子"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-12.png?v=2.0" alt="椰子"></div>
           <div>
             <div class="mc-name">中级 · 15 种水果</div>
             <div class="mc-desc">进阶 15 种 · 顶果椰子</div>
@@ -572,7 +572,7 @@
           </div>
         </button>
         <button class="mode-card wide" data-mode="hard">
-          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-17.png?v=1.9" alt="金西瓜"></div>
+          <div class="mc-ico"><img class="mc-fruit" src="img/fruit-17.png?v=2.0" alt="金西瓜"></div>
           <div>
             <div class="mc-name">高级 · 17 种水果</div>
             <div class="mc-desc">大师 17 种 · 顶果金西瓜</div>
@@ -614,6 +614,71 @@
     </div>
   </div>
 
+  <!-- ═══════ 清泉分流 · 菜单（第 75 轮：倒水排序） ═══════ -->
+  <div id="view-wsort" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="ws-menu-back" aria-label="返回">‹</button>
+      <div class="game-title">清泉分流</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="ws-menu-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>闯关 · 200 关</span><span class="sec-more" id="wsort-info">已通过 0 关</span></div>
+      <div class="mode-grid">
+        <button class="mode-card primary wide" id="wsort-start">
+          <div class="mc-ico">🍶</div>
+          <div>
+            <div class="mc-name">开始游戏</div>
+            <div class="mc-desc">倒水排序 · 同色归一瓶 · 全部可解保证</div>
+          </div>
+        </button>
+      </div>
+      <div class="sec-title" style="margin: 14px 2px 8px;"><span>🧴 瓶身皮肤</span><span class="sec-more">金币解锁 · 纯视觉</span></div>
+      <div class="ws-styles" id="ws-styles"></div>
+      <div class="hint">点选一个瓶子、再点目标瓶，倒出顶部同色水（目标瓶须同色或空）；全部满瓶同色即胜。</div>
+    </div>
+  </div>
+
+  <!-- ═══════ 清泉分流 · 游戏 ═══════ -->
+  <div id="view-wsortgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="ws-back" aria-label="返回">‹</button>
+      <div class="game-title">清泉分流</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="ws-coin">0</span></div>
+    </header>
+    <div class="scores">
+      <div class="score-box"><b>关卡</b><strong id="ws-level">第 1 关</strong></div>
+      <div class="score-box"><b>步数</b><strong id="ws-moves">0</strong></div>
+      <div class="score-box"><b>用时</b><strong id="ws-time">00:00</strong></div>
+      <div class="score-box"><b>本局金币</b><strong id="ws-earn">+0</strong></div>
+    </div>
+    <div class="ws-board style-glass" id="ws-board"></div>
+    <div class="actions">
+      <button id="ws-undo">↩ 撤销</button>
+      <button id="ws-hint">💡 提示</button>
+      <button id="ws-bottle">🧴 +1 瓶</button>
+    </div>
+    <div class="actions">
+      <button id="ws-restart" class="primary">重新开始</button>
+    </div>
+    <div id="ws-overlay" class="hidden">
+      <div class="big" id="ws-overlay-big"></div>
+      <div class="sub" id="ws-overlay-sub"></div>
+      <div class="row">
+        <button class="primary" id="ws-next">下一关</button>
+        <button id="ws-to-hub">回大厅</button>
+      </div>
+    </div>
+    <div id="ws-dead" class="prompt hidden">
+      <div class="big">无路可走</div>
+      <div class="sub">撤销一步、加一个空瓶，或重开本关</div>
+      <div class="row">
+        <button class="primary" id="ws-dead-undo">↩ 撤销</button>
+        <button id="ws-dead-bottle">🧴 +1 瓶</button>
+        <button id="ws-dead-restart">重新开始</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -638,17 +703,18 @@
   <div class="toast hidden" id="toast"></div>
 </div>
 
-<script src="js/storage.js?v=1.9"></script>
-<script src="js/audio.js?v=1.9"></script>
-<script src="js/coins.js?v=1.9"></script>
-<script src="js/game2048.js?v=1.9"></script>
-<script src="js/huarong.js?v=1.9"></script>
-<script src="js/gomoku.js?v=1.9"></script>
-<script src="js/llk.js?v=1.9"></script>
-<script src="js/tetris.js?v=1.9"></script>
-<script src="js/suika.js?v=1.9"></script>
-<script src="js/sudoku-bank.js?v=1.9"></script>
-<script src="js/sudoku.js?v=1.9"></script>
-<script src="js/app.js?v=1.9"></script>
+<script src="js/storage.js?v=2.0"></script>
+<script src="js/audio.js?v=2.0"></script>
+<script src="js/coins.js?v=2.0"></script>
+<script src="js/game2048.js?v=2.0"></script>
+<script src="js/huarong.js?v=2.0"></script>
+<script src="js/gomoku.js?v=2.0"></script>
+<script src="js/llk.js?v=2.0"></script>
+<script src="js/tetris.js?v=2.0"></script>
+<script src="js/suika.js?v=2.0"></script>
+<script src="js/wsort.js?v=2.0"></script>
+<script src="js/sudoku-bank.js?v=2.0"></script>
+<script src="js/sudoku.js?v=2.0"></script>
+<script src="js/app.js?v=2.0"></script>
 </body>
 </html>
