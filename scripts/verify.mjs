@@ -1273,10 +1273,13 @@ try {
       for (let i = 0; i < p.length - 1; i++) len += Math.abs(p[i].r - p[i + 1].r) + Math.abs(p[i].c - p[i + 1].c);
       return len <= 8;   // 贴身桥总长 7；翻到上/下边框要 13+
     })()`);
+    // 第 70 轮回归：通关用时必须 >0（曾因 settleWin 先置 over 再取 elapsed() 恒为 0——
+    // 通关用时显示 00:00、最快纪录存 0、每局误判破纪录）。取值须在通关当场（后续 setupBoard 会重置）
+    const lkTimeOk = lkWin.elapsedMs > 0;
 
     const ok = lkMenu.visible && lkMenu.start && !lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
       && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
-      && lkPaidOk && lkWinOk && lkPromptAfter && lkPersistOk && pathOk && pathShortOk;
+      && lkPaidOk && lkWinOk && lkPromptAfter && lkPersistOk && pathOk && pathShortOk && lkTimeOk;
     record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: { ...lkMenu, noPromptWhenFresh: !lkPrompt },
@@ -1285,7 +1288,7 @@ try {
         hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
         shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },
         paidTool: { ok: lkPaidOk, charged: wL0 - wL1 },
-        win: { ok: lkWinOk, overlay: lkWin.overlay },
+        win: { ok: lkWinOk, overlay: lkWin.overlay, timeOk: lkTimeOk, elapsedMs: lkWin.elapsedMs },
         promptAfterProgress: { ok: lkPromptAfter },
         persist: { ok: lkPersistOk, levelIndex: lkRestored.levelIndex },
         pathNoCross: { ok: pathOk, note: '连线任意段不得穿越方块（一转弯横段漏检修复锁定）' },

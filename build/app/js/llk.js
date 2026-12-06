@@ -446,8 +446,10 @@
 
     /* ── 结算 ── */
     settleWin() {
-      this.over = true;
+      // 第 70 轮修复：先取用时再置 over——原顺序 over 先行会让 elapsed() 返回旧值 0，
+      // 通关用时恒显示 00:00、最快纪录存 0、每局误判破纪录
       this.elapsedMs = this.elapsed();
+      this.over = true;
       let isRecord = false;
       let levelCoins = 0;
       const tier = LEVELS[this.levelIndex].tier;
@@ -536,7 +538,8 @@
       this.shuffleUsed = s.shuffleUsed | 0;
       this.over = !!s.over;
       this.started = !!s.started;
-      this.startTs = this.started && !s.over ? Date.now() : 0;
+      // 第 70 轮修复：中途返回再进应延续已玩时间（原实现从 0 重算，丢失前半程）
+      this.startTs = this.started && !s.over ? Date.now() - this.elapsedMs : 0;
       this.elapsedMs = s.elapsedMs | 0;
       this.coinsEarned = s.coinsEarned | 0;
       this.selected = null;
@@ -612,7 +615,7 @@
         remaining: L.totalPairs - L.removedPairs,
         removedPairs: L.removedPairs, totalPairs: L.totalPairs,
         over: L.over, hintUsed: L.hintUsed, shuffleUsed: L.shuffleUsed,
-        coinsEarned: L.coinsEarned,
+        coinsEarned: L.coinsEarned, elapsedMs: L.elapsedMs, started: L.started,
       };
     },
     newGame(levelIndex) { return L.newGame(levelIndex); },
