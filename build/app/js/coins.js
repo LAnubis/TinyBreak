@@ -188,10 +188,19 @@
     try { window.TBStorage.set(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 忽略 */ }
   }
 
+  /* ── 金币流水（第 93 轮：金币统计页数据源）──每笔收支按来源记录，上限 400 条 ── */
+  const COIN_LOG_MAX = 400;
+  function logCoin(delta, reason) {
+    if (!Array.isArray(state.coinLog)) state.coinLog = [];
+    state.coinLog.push({ t: Date.now(), d: delta, r: reason || 'other' });
+    if (state.coinLog.length > COIN_LOG_MAX) state.coinLog = state.coinLog.slice(-COIN_LOG_MAX);
+  }
+
   function earn(amount, reason) {
     if (!(amount > 0)) return false;
     state.wallet += amount;
     state.totalEarned += amount;
+    logCoin(amount, reason);
     save();
     return true;
   }
@@ -199,8 +208,48 @@
   function spend(amount, reason) {
     if (!(amount > 0) || state.wallet < amount) return false;
     state.wallet -= amount;
+    logCoin(-amount, reason);
     save();
     return true;
+  }
+
+  /* 金币统计（第 93 轮）：来源归组 + 占比 */
+  function coinSrcLabel(r) {
+    r = String(r || 'other');
+    if (r.startsWith('achievement')) return '🏆 成就领取';
+    if (r === 'game-level' || r.startsWith('level:')) return '🗺 闯关首通';
+    if (r === 'game-finish') return '🎮 对局结算';
+    if (r === 'record') return '🔁 对局内奖励（破纪录/翻倍）';
+    if (r === 'daily') return '📅 每日签到';
+    if (r === 'return') return '↩ 回流奖励';
+    if (r.startsWith('skin')) return '🎨 主题皮肤';
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块' };
+    const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能' };
+    if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
+    const m = r.match(/^([a-z0-9]+)-(.+)$/);
+    if (m) {
+      const act = A[m[2]] || (String(m[2]).startsWith('merge') ? '里程碑（合成线）' : m[2]);
+      return `${G[m[1]] || m[1]} · ${act}`;
+    }
+    return r;
+  }
+  function coinSummary() {
+    const log = Array.isArray(state.coinLog) ? state.coinLog : [];
+    const groups = { in: new Map(), out: new Map() };
+    let totalIn = 0, totalOut = 0, nIn = 0, nOut = 0, tMin = Infinity;
+    for (const e of log) {
+      const dir = e.d >= 0 ? 'in' : 'out';
+      const key = coinSrcLabel(e.r);
+      const g = groups[dir].get(key) || { name: key, count: 0, total: 0 };
+      g.count++;
+      g.total += Math.abs(e.d);
+      groups[dir].set(key, g);
+      if (dir === 'in') { totalIn += Math.abs(e.d); nIn++; } else { totalOut += Math.abs(e.d); nOut++; }
+      if (e.t < tMin) tMin = e.t;
+    }
+    const sort = (m) => [...m.values()].sort((a, b) => b.total - a.total);
+    const days = tMin === Infinity ? 1 : Math.max(1, Math.ceil((Date.now() - tMin) / 86400000));
+    return { rows: { in: sort(groups.in), out: sort(groups.out) }, totalIn, totalOut, nIn, nOut, days };
   }
 
   /** ★ 皮肤试用（第 53 轮）：试用=整肤预览；不点「使用」则焦点离开即恢复原主题 */
@@ -224,7 +273,7 @@
   function buySkin(skinId) {
     const skin = SKINS.find((s) => s.id === skinId);
     if (!skin || owns(skinId)) return { ok: false, reason: '不可兑换' };
-    if (!spend(skin.price)) return { ok: false, reason: '金币不足' };
+    if (!spend(skin.price, 'skin')) return { ok: false, reason: '金币不足' };
     state.ownedSkins.push(skinId);
     save();
     return { ok: true, skin };
@@ -445,6 +494,7 @@
     STORAGE_KEY,
     SKINS,
     REWARDS,
+    coinSummary,
     ACHIEVEMENTS,
     DAILY_TIERS,
     get state() { return state; },

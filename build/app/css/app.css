@@ -331,6 +331,44 @@ html, body {
 .daily-pill .ds-day { white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .daily-pill .ds-dots { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 .ds-state { font-size: 11px; font-weight: 700; color: var(--accent-solid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* ── 统计子页（第 93 轮）：游戏统计独立页 + 金币统计双标签 ── */
+.subpage-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.subpage-title { flex: 1; font-size: 21px; font-weight: 800; }
+.stat-sum { display: flex; gap: 9px; margin-bottom: 12px; }
+.ss-box { flex: 1; min-width: 0; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 15px; padding: 11px 13px; }
+.ss-k { font-size: 10px; color: var(--text-dim); }
+.ss-v { font-size: 17px; font-weight: 800; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-mid { flex: 1; min-width: 0; }
+.ps-badge { font-size: 10px; color: var(--accent-solid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-right { margin-left: auto; text-align: right; flex: none; }
+.ps-cnt { font-size: 12.5px; font-weight: 800; color: var(--accent-solid); }
+.ps-dur { font-size: 10px; color: var(--text-dim); margin-top: 3px; white-space: nowrap; }
+.coin-tabs { display: flex; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+.ctab {
+  flex: 1; border: 0; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  padding: 9px 0; border-radius: 999px; background: none; color: var(--text-dim);
+}
+.ctab.on { background: var(--accent-bg); color: var(--accent-ink); font-weight: 800; }
+.coin-sum {
+  display: flex; align-items: center; background: var(--panel-bg); border: 1px solid var(--panel-border);
+  border-radius: 18px; padding: 15px 18px; margin-bottom: 12px;
+}
+.cs-k { font-size: 11px; color: var(--text-dim); }
+.cs-big { font-size: 30px; font-weight: 800; margin-top: 2px; }
+.cs-big.out { color: #f2836f; }
+.cs-big.in { color: var(--accent-solid); }
+.cs-rt { margin-left: auto; text-align: right; font-size: 11px; color: var(--text-dim); line-height: 1.7; }
+.coin-row { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 11px 15px; margin-bottom: 8px; }
+.cr-top { display: flex; align-items: center; font-size: 13px; gap: 8px; }
+.cr-name { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-amt { margin-left: auto; font-weight: 800; font-size: 14px; flex: none; }
+.cr-amt.out { color: #f2836f; }
+.cr-amt.in { color: var(--accent-solid); }
+.cr-meta { font-size: 10px; color: var(--text-dim); margin-top: 3px; display: flex; justify-content: space-between; }
+.cr-bar { height: 4px; border-radius: 999px; background: rgba(127, 127, 127, .16); margin-top: 7px; overflow: hidden; }
+.cr-bar i { display: block; height: 100%; border-radius: 999px; }
+.cr-bar i.out { background: linear-gradient(90deg, #f2836f, #e5544a); }
+.cr-bar i.in { background: linear-gradient(90deg, var(--accent-solid), #19c9ad); }
 
 /* 成就进度数字 */
 .ach-prog {

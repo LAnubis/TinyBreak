@@ -1523,10 +1523,23 @@ try {
     const skClosedMs = await evalExpr(cdp, 'window.Coins.playEnd()');
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
+    await evalExpr(cdp, 'window.__gamebox.switchTab("stats")');
     await sleep(150);
-    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#play-stats .ps-row').length, stats: window.Coins.playStats('suika'), band: !document.getElementById('home-stats-band').classList.contains('hidden'), bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim() }))()`);
+    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#stats-rows .ps-row').length, stats: window.Coins.playStats('suika'), band: !document.getElementById('home-stats-band').classList.contains('hidden'), bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim() }))()`);
     skShots.push(await shot(cdp, '25-play-stats.png'));
+    // 第 93 轮：金币统计双标签（支出/收入 归组占比）
+    await evalExpr(cdp, 'window.__gamebox.switchTab("coins")');
+    await sleep(150);
+    const coOut = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#coin-rows .coin-row').length, sum: (document.getElementById('coin-sum')||{}).textContent || '', out: document.getElementById('coin-tab-out').classList.contains('on') }))()`);
+    await evalExpr(cdp, `document.getElementById('coin-tab-in').click()`);
+    await sleep(120);
+    const coIn = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#coin-rows .coin-row').length, sum: (document.getElementById('coin-sum')||{}).textContent || '', inn: document.getElementById('coin-tab-in').classList.contains('on') }))()`);
+    skShots.push(await shot(cdp, '39-coin-stats.png'));
+    await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
+    const coOk = coOut.rows >= 1 && coOut.out && coIn.rows >= 1 && coIn.inn
+      && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
     const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 8 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+      && coOk
       && skPlay.band && skPlay.bandText.includes('最常玩') && skPlay.bandText.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
@@ -1549,7 +1562,7 @@ try {
         tilt: { ok: skTiltOk, ...skTilt },
         bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
         modes: { ok: skMedOk, entry: skMed, merge: skMedMerge, restart: skMedRestart },
-        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, note: '8 款游戏各一行统计' },
+        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, coinStats: { ok: coOk, out: coOut, in: coIn }, note: '游戏统计独立页 8 行 + 金币统计双标签' },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {

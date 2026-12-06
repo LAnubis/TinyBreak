@@ -83,12 +83,44 @@
       <div class="sec-title"><span>设置</span></div>
       <div class="setting-row" id="row-to-skins"><span>🎨 主题皮肤</span><span class="sec-more" id="active-skin-name">›</span></div>
       <div class="setting-row" id="row-audio"><span>🔊 音效</span><span class="badge" id="audio-toggle">开</span></div>
-      <div class="sec-title" style="margin: 16px 2px 8px;"><span>📊 游戏统计</span><span class="sec-more">点行看近 10 局流水</span></div>
-      <div id="play-stats"></div>
+      <!-- 第 93 轮：统计收成双入口（游戏统计独立页 + 金币统计双标签） -->
+      <div class="sec-title" style="margin: 16px 2px 8px;"><span>📊 统计</span></div>
+      <div class="setting-row" id="row-stats"><span>🎮 游戏统计</span><span class="sec-more" id="row-stats-sum">暂无记录 ›</span></div>
+      <div class="setting-row" id="row-costats"><span>💰 金币统计</span><span class="sec-more" id="row-costats-sum">收 0 · 用 0 ›</span></div>
       <div class="about">
         碎片小盒 TinyBreak v1.29 · 离线小游戏合集<br>
         规则与金币机制见 docs/ 产品方向讨论 · 皮肤纯视觉
       </div>
+    </section>
+
+    <!-- 面板：游戏统计（第 93 轮独立页） -->
+    <section class="panel hidden" id="panel-stats">
+      <div class="subpage-top">
+        <button class="icon-btn" id="stats-back" aria-label="返回">‹</button>
+        <div class="subpage-title">游戏统计</div>
+        <div class="coin-pill"><span class="coin-dot"></span><span id="stats-coin">0</span></div>
+      </div>
+      <div class="stat-sum">
+        <div class="ss-box"><div class="ss-k">总盘数</div><div class="ss-v" id="ss-count">0 盘</div></div>
+        <div class="ss-box"><div class="ss-k">总时长</div><div class="ss-v" id="ss-time">0 分</div></div>
+        <div class="ss-box"><div class="ss-k">最常玩</div><div class="ss-v" id="ss-top">—</div></div>
+      </div>
+      <div id="stats-rows"></div>
+    </section>
+
+    <!-- 面板：金币统计（第 93 轮双标签） -->
+    <section class="panel hidden" id="panel-coins">
+      <div class="subpage-top">
+        <button class="icon-btn" id="coins-back" aria-label="返回">‹</button>
+        <div class="subpage-title">金币统计</div>
+        <div class="coin-pill"><span class="coin-dot"></span><span id="coins-coin">0</span></div>
+      </div>
+      <div class="coin-tabs">
+        <button class="ctab on" id="coin-tab-out">支出 · 消耗</button>
+        <button class="ctab" id="coin-tab-in">收入 · 收益</button>
+      </div>
+      <div class="coin-sum" id="coin-sum"></div>
+      <div id="coin-rows"></div>
     </section>
 
     <nav class="tabbar" id="tabbar">

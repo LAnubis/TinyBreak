@@ -403,6 +403,12 @@
       $('#wsort-info').textContent = `已通过 ${wsr.bestLevel} / ${window.__wsort ? window.__wsort.config.levelCount : 200} 关`;
       renderWsortStyles();
     }
+    // 统计入口摘要（第 93 轮）
+    let gCount = 0, gMs = 0;
+    for (const d of GAME_DEFS) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
+    $('#row-stats-sum').textContent = gCount ? `${GAME_DEFS.length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
+    const cs = window.Coins.coinSummary();
+    $('#row-costats-sum').textContent = `收 ${cs.totalIn.toLocaleString('en-US')} · 用 ${cs.totalOut.toLocaleString('en-US')} ›`;
     // 第 70 轮：首页统计带——最常玩（盘数最多）/ 玩得最久（累计时长最长），无数据整块隐藏
     const band = $('#home-stats-band');
     if (band) {
@@ -568,10 +574,22 @@
     const h = Math.floor(m / 60), mm = m % 60;
     return h > 0 ? `${h} 小时 ${mm} 分` : `${m} 分`;
   }
+  /* ── 游戏统计独立页（第 93 轮）：汇总卡 + 8 款逐行（点行展开近 10 局流水） ── */
   function renderPlayStats() {
-    const box = $('#play-stats');
+    const box = $('#stats-rows');
     if (!box) return;
     box.innerHTML = '';
+    let tCount = 0, tMs = 0, top = null;
+    for (const d of GAME_DEFS) {
+      const st = window.Coins.playStats(d.id);
+      tCount += st.count;
+      tMs += st.totalMs;
+      if (!top || st.count > top.count) top = { id: d.id, em: d.em, count: st.count };
+    }
+    $('#ss-count').textContent = tCount + ' 盘';
+    $('#ss-time').textContent = fmtDurMin(tMs);
+    $('#ss-top').textContent = top && top.count ? `${top.em} ${top.count} 盘` : '—';
+    $('#stats-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
     for (const d of GAME_DEFS) {
       const st = window.Coins.playStats(d.id);
       const row = document.createElement('div');
@@ -580,12 +598,40 @@
       const avg = st.count ? Math.round(st.totalMs / st.count) : 0;
       const when = (at) => new Date(at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
       row.innerHTML =
-        `<div class="ps-head"><span class="ps-em">${d.em}</span><span class="ps-name">${d.name}</span>` +
-        `<span class="ps-sum">${st.count ? `${st.count} 盘 · 共 ${fmtDur(st.totalMs)} · 平均 ${fmtDur(avg)}` : '暂无记录'}</span><span class="ps-arrow">›</span></div>` +
+        `<div class="ps-head"><span class="ps-em">${d.em}</span><div class="ps-mid"><div class="ps-name">${d.name}</div>` +
+        `<div class="ps-badge">${gameBadgeBase(d.id)}</div></div>` +
+        `<div class="ps-right"><div class="ps-cnt">${st.count ? st.count + ' 盘' : '暂无记录'}</div>` +
+        `<div class="ps-dur">${st.count ? `共 ${fmtDur(st.totalMs)} · 均 ${fmtDur(avg)}` : '点行看流水'}</div></div><span class="ps-arrow">›</span></div>` +
         `<div class="ps-log hidden">${st.log.length ? st.log.slice().reverse().map((e) => `用时 <b>${fmtDur(e.ms)}</b> · ${when(e.at)}`).join('<br>') : '暂无流水'}</div>`;
       row.addEventListener('click', () => row.querySelector('.ps-log').classList.toggle('hidden'));
       box.appendChild(row);
     }
+  }
+
+  /* ── 金币统计（第 93 轮）：双标签（支出/收入），来源归组 + 占比条 ── */
+  let coinTab = 'out';
+  function renderCoinStats() {
+    const sum = window.Coins.coinSummary();
+    $('#coins-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
+    const sBox = $('#coin-sum');
+    const rBox = $('#coin-rows');
+    const isOut = coinTab === 'out';
+    $('#coin-tab-out').classList.toggle('on', isOut);
+    $('#coin-tab-in').classList.toggle('on', !isOut);
+    const total = isOut ? sum.totalOut : sum.totalIn;
+    const count = isOut ? sum.nOut : sum.nIn;
+    sBox.innerHTML =
+      `<div><div class="cs-k">${isOut ? '累计消耗' : '累计收益'}</div>` +
+      `<div class="cs-big ${isOut ? 'out' : 'in'}">${total.toLocaleString('en-US')}</div></div>` +
+      `<div class="cs-rt">共 ${count} 笔<br>日均 ${Math.round(total / sum.days)} 币 · ${sum.days} 天</div>`;
+    const rows = isOut ? sum.rows.out : sum.rows.in;
+    rBox.innerHTML = rows.map((g) => {
+      const pct = total ? (g.total / total) * 100 : 0;
+      return `<div class="coin-row"><div class="cr-top"><span class="cr-name">${g.name}</span>` +
+        `<span class="cr-amt ${isOut ? 'out' : 'in'}">${isOut ? '-' : '+'}${g.total.toLocaleString('en-US')}</span></div>` +
+        `<div class="cr-meta"><span>${g.count} 次 · 均 ${Math.round(g.total / g.count)} 币</span><span>占 ${pct.toFixed(1)}%</span></div>` +
+        `<div class="cr-bar"><i class="${isOut ? 'out' : 'in'}" style="width:${pct.toFixed(1)}%"></i></div></div>`;
+    }).join('') || '<div class="ps-log">暂无流水</div>';
   }
 
   /* ── 清泉分流瓶身皮肤选择器（第 75 轮） ── */
@@ -611,17 +657,28 @@
       window.Coins.endTrial();
       renderSkins();
     }
-    for (const id of ['hub', 'achievements', 'skins', 'settings']) {
+    for (const id of ['hub', 'achievements', 'skins', 'settings', 'stats', 'coins']) {
       $('#panel-' + id).classList.toggle('hidden', id !== name);
     }
+    // 统计子页归属「设置」底栏（第 93 轮）
+    const tabName = (name === 'stats' || name === 'coins') ? 'settings' : name;
     for (const tab of document.querySelectorAll('#tabbar .tab')) {
-      tab.classList.toggle('on', tab.dataset.tab === name);
+      tab.classList.toggle('on', tab.dataset.tab === tabName);
     }
     if (name === 'skins' || name === 'hub' || name === 'achievements') renderHub();
-    if (name === 'settings') renderPlayStats();
+    if (name === 'settings') renderHub();
+    if (name === 'stats') renderPlayStats();
+    if (name === 'coins') renderCoinStats();
   }
 
   /* ── 事件绑定（首页卡片由 #game-grid 委托处理，见上） ── */
+  // 第 93 轮：统计双入口 + 子页返回 + 金币双标签
+  $('#row-stats').addEventListener('click', () => switchTab('stats'));
+  $('#row-costats').addEventListener('click', () => switchTab('coins'));
+  $('#stats-back').addEventListener('click', () => switchTab('settings'));
+  $('#coins-back').addEventListener('click', () => switchTab('settings'));
+  $('#coin-tab-out').addEventListener('click', () => { coinTab = 'out'; renderCoinStats(); });
+  $('#coin-tab-in').addEventListener('click', () => { coinTab = 'in'; renderCoinStats(); });
   $('#btn-modes-back').addEventListener('click', () => showView('hub'));
   $('#btn-back').addEventListener('click', () => showView('modes'));
   $('#hr-menu-back').addEventListener('click', () => showView('hub'));

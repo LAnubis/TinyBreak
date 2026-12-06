@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T07:44:50.810Z",
+  "generatedAt": "2026-12-06T08:04:03.587Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003,
+          "avgMsPerMove": 0.0032000000476837156,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -757,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -869,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1010,22 +1010,35 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3204,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3204,
+            "lastMs": 3204,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796543143657
+                "ms": 3204,
+                "at": 1796544296186
               }
             ]
           },
           "band": true,
           "bandText": "最常玩🔢20481 盘 玩得最久🔢2048<1 分",
-          "note": "8 款游戏各一行统计"
+          "coinStats": {
+            "ok": true,
+            "out": {
+              "rows": 1,
+              "sum": "累计消耗10共 1 笔日均 10 币 · 1 天",
+              "out": true
+            },
+            "in": {
+              "rows": 3,
+              "sum": "累计收益59共 4 笔日均 59 币 · 1 天",
+              "inn": true
+            }
+          },
+          "note": "游戏统计独立页 8 行 + 金币统计双标签"
         },
         "nav": {
           "back": true,
@@ -1037,7 +1050,8 @@
           "build/selftest/shots/24-suika-modes.png",
           "build/selftest/shots/22-suika-game.png",
           "build/selftest/shots/23-suika-over.png",
-          "build/selftest/shots/25-play-stats.png"
+          "build/selftest/shots/25-play-stats.png",
+          "build/selftest/shots/39-coin-stats.png"
         ]
       }
     },
