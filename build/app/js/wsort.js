@@ -220,6 +220,40 @@
     const s = Math.floor(ms / 1000);
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
+
+  /* ── 倒水动画（第 78 轮）：抬瓶→倾斜→液柱流向目标→液面涨。
+     数据即时结算、动画补拍（不拖慢操作，双击连点不受影响） ── */
+  function playPourAnim(from, to, colorIdx) {
+    if (!boardEl) return;
+    const els = boardEl.querySelectorAll('.ws-bottle');
+    const srcEl = els[from], dstEl = els[to];
+    if (!srcEl || !dstEl) return;
+    const dir = (dstEl.offsetLeft + dstEl.offsetWidth / 2) > (srcEl.offsetLeft + srcEl.offsetWidth / 2) ? 1 : -1;
+    srcEl.classList.remove('pour-right', 'pour-left');
+    void srcEl.offsetWidth; // 重启动画
+    srcEl.classList.add(dir > 0 ? 'pour-right' : 'pour-left');
+    setTimeout(() => srcEl.classList.remove('pour-right', 'pour-left'), 340);
+    // 液柱：源瓶口 → 目标瓶口的旋转条
+    const x1 = srcEl.offsetLeft + srcEl.offsetWidth / 2 + dir * 10;
+    const y1 = srcEl.offsetTop + 8;
+    const x2 = dstEl.offsetLeft + dstEl.offsetWidth / 2;
+    const y2 = dstEl.offsetTop + 8;
+    const dx = x2 - x1, dy = y2 - y1;
+    const fx = document.createElement('div');
+    fx.className = 'ws-stream';
+    fx.style.background = COLORS[colorIdx] || '#7fd8ff';
+    fx.style.left = x1 + 'px';
+    fx.style.top = y1 + 'px';
+    fx.style.width = Math.hypot(dx, dy) + 'px';
+    fx.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+    boardEl.appendChild(fx);
+    setTimeout(() => fx.remove(), 300);
+    // 目标液面上涨
+    dstEl.classList.remove('filling');
+    void dstEl.offsetWidth;
+    dstEl.classList.add('filling');
+    setTimeout(() => dstEl.classList.remove('filling'), 320);
+  }
   function elapsed() {
     return S.started && !S.over ? Date.now() - S.startTs : S.elapsedMs;
   }
@@ -278,6 +312,7 @@
     S.moves++;
     S.sel = -1;
     S.hintPair = null;
+    playPourAnim(from, to, src[src.length - 1]);
     window.TBAudio?.play('pour');
     // 封口爽点：目标瓶满 4 同色
     if (dst.length === CONFIG.capacity && topChunk(dst) === CONFIG.capacity) {
@@ -604,7 +639,7 @@
     },
     solve(bottles, budget) {
       const s = solve((bottles || S.bottles).map((b) => b.slice()), budget || CONFIG.solverBudget);
-      return { solvable: s.solvable, moves: s.path ? s.path.length : -1, nodes: s.nodes, first: s.path ? s.path[0] : null };
+      return { solvable: s.solvable, moves: s.path ? s.path.length : -1, nodes: s.nodes, first: s.path ? s.path[0] : null, path: s.path || null };
     },
     buildLevel(li) {
       const lv = buildLevel(li);

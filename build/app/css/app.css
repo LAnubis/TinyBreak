@@ -591,6 +591,34 @@ html, body {
 .ws-board {
   display: flex; flex-wrap: wrap; gap: 22px 14px; justify-content: center; align-items: flex-end;
   width: calc(100% - 20px); margin: 4px auto 0; padding: 16px 4px 10px;
+  position: relative;
+}
+/* 倒水动作（第 78 轮）：抬瓶→倾斜→回落；液柱斜线；目标液面涨 */
+.ws-bottle.pour-right { animation: pourR .34s ease; z-index: 3; }
+.ws-bottle.pour-left { animation: pourL .34s ease; z-index: 3; }
+@keyframes pourR {
+  0% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-18px) rotate(26deg); }
+  80% { transform: translateY(-18px) rotate(26deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+@keyframes pourL {
+  0% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-18px) rotate(-26deg); }
+  80% { transform: translateY(-18px) rotate(-26deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.ws-stream {
+  position: absolute; height: 7px; border-radius: 4px; z-index: 2;
+  transform-origin: 0 50%; pointer-events: none;
+  animation: streamFade .3s linear forwards;
+}
+@keyframes streamFade {
+  0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: 0; }
+}
+.ws-bottle.filling { animation: fillPop .3s ease; transform-origin: 50% 100%; }
+@keyframes fillPop {
+  0% { transform: scaleY(.965); } 55% { transform: scaleY(1.015); } 100% { transform: scaleY(1); }
 }
 /* 瓶体 + 内胆（液体裁剪圆角）；第 77 轮瓶身皮肤重设计：轮廓/瓶颈/瓶塞/配色四重差异 */
 .ws-bottle {
