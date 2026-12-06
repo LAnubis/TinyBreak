@@ -388,6 +388,26 @@
       $('#suika-best-medium').textContent = `最高 ${ski.bestMedium.toLocaleString('en-US')}`;
       $('#suika-best-hard').textContent = `最高 ${ski.bestHard.toLocaleString('en-US')}`;
     }
+    // 第 70 轮：首页统计带——最常玩（盘数最多）/ 玩得最久（累计时长最长），无数据整块隐藏
+    const band = $('#home-stats-band');
+    if (band) {
+      let topCount = null, topTime = null;
+      for (const d of GAME_DEFS) {
+        const ps = window.Coins.playStats(d.id);
+        if (!topCount || ps.count > topCount.ps.count) topCount = { def: d, ps };
+        if (!topTime || ps.totalMs > topTime.ps.totalMs) topTime = { def: d, ps };
+      }
+      const hasData = topCount && topCount.ps.count > 0;
+      band.classList.toggle('hidden', !hasData);
+      if (hasData) {
+        $('#hs1-em').textContent = topCount.def.em;
+        $('#hs1-name').textContent = topCount.def.name;
+        $('#hs1-val').textContent = `${topCount.ps.count} 盘`;
+        $('#hs2-em').textContent = topTime.def.em;
+        $('#hs2-name').textContent = topTime.def.name;
+        $('#hs2-val').textContent = fmtDur(topTime.ps.totalMs);
+      }
+    }
     // 每日签到条（第 56 轮：手动签到）
     const di = window.Coins.dailyInfo();
     const ds = $('#daily-strip');

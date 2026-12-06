@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T02:46:35.405Z",
+  "generatedAt": "2026-12-06T02:53:04.442Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004400000095367431,
+          "avgMsPerMove": 0.005,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -997,19 +997,21 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3203,
+          "closedMs": 3202,
           "rows": 7,
           "stats": {
             "count": 1,
-            "totalMs": 3203,
-            "lastMs": 3203,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3203,
-                "at": 1796525246929
+                "ms": 3202,
+                "at": 1796525635963
               }
             ]
           },
+          "band": true,
+          "bandText": "最常玩🔢20481 盘 玩得最久🔢20488 秒",
           "note": "7 款游戏各一行统计"
         },
         "nav": {

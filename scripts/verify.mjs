@@ -1492,9 +1492,10 @@ try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
     await sleep(150);
-    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#play-stats .ps-row').length, stats: window.Coins.playStats('suika') }))()`);
+    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#play-stats .ps-row').length, stats: window.Coins.playStats('suika'), band: !document.getElementById('home-stats-band').classList.contains('hidden'), bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim() }))()`);
     skShots.push(await shot(cdp, '25-play-stats.png'));
-    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 7 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000;
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 7 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+      && skPlay.band && skPlay.bandText.includes('最常玩') && skPlay.bandText.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
     const ok = skMenu.visible && skMenu.start && skMenu.texts.includes('11 种水果') && skMenu.texts.includes('15 种水果') && skMenu.texts.includes('17 种水果')

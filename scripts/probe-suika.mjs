@@ -129,6 +129,20 @@ try {
   console.log('果堆实景: build/selftest/shots/26-suika-pile.png');
 } catch (e) { console.log('截图失败: ' + e); }
 
+// 首页统计带实景（第 70 轮：有数据时展示最常玩/玩得最久；先造一条 ≥3s 真实记录绕过误触过滤）
+try {
+  await ev('window.Coins.playStart("suika")');
+  await sleep(3300);
+  await ev('window.Coins.playEnd()');
+  await ev('window.__gamebox.showView("hub")');
+  await sleep(400);
+  const msg2 = await send('Page.captureScreenshot', { format: 'png' });
+  const data2 = msg2.result && msg2.result.data;
+  if (!data2) throw new Error('no data');
+  writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '27-home-band.png'), Buffer.from(data2, 'base64'));
+  console.log('首页统计带: build/selftest/shots/27-home-band.png');
+} catch (e) { console.log('截图失败: ' + e); }
+
 chrome.kill();
 server.kill();
 process.exit(pass ? 0 : 1);
