@@ -38,7 +38,7 @@
     dangerMs: 1500,               // 越线持续判负
     dangerFlashMs: 500,           // 判负前闪烁警告
     dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
-    gravity: 2200,                // px/s²
+    gravity: 2800,                // px/s²（第 88 轮重量旋钮 2200→2800：真机"还嫌轻"，砸落更实）
     tiltLateralBoost: 1.15,       // 第 87 轮：倾斜只加横向重力（竖直恒定），横向稍放大保倾斜手感
     restitution: 0.05,
     friction: 0.28,               // 第 63 轮调参 0.05→0.28：堆叠更陡、落点更黏（高位线判负压力由物理承担）
@@ -81,11 +81,15 @@
 
   /* ── 难度档（第 69 轮）：链长即难度——链越长同级配对越稀、堆得越快 ── */
   const MODES = {
-    easy: { key: 'easy', name: '初级', chain: 11, desc: '经典 11 种 · 合成大西瓜' },
+    // 第 88 轮：easy 休闲承诺回正（物理修复使堆更实后 easy 3/3 判负，基线是 0/3"无压力"）——
+    // 危险线上移留余量 + 投果偏小减缓堆高；medium/hard 保持硬核
+    easy: { key: 'easy', name: '初级', chain: 11, desc: '经典 11 种 · 合成大西瓜', dangerY: 102, spawnWeights: [26, 28, 26, 14, 6] },
     medium: { key: 'medium', name: '中级', chain: 15, desc: '进阶 15 种 · 顶果椰子' },
-    hard: { key: 'hard', name: '高级', chain: 17, desc: '大师 17 种 · 顶果金西瓜' },
+    hard: { key: 'hard', name: '高级', chain: 17, desc: '大师 17 种 · 顶果金西瓜' }, // 第 88 轮实验：dangerY 150 实测反而降死亡率（2/8）——低线抓"晃动堆顶"被 600ms 宽限反复重置，133 抓"真过载"更准，弃用
   };
   function chainLen() { return (MODES[S.mode] || MODES.easy).chain; }
+  function dangerY() { return (MODES[S.mode] || MODES.easy).dangerY ?? CONFIG.dangerY; }
+  function spawnWeights() { return (MODES[S.mode] || MODES.easy).spawnWeights || CONFIG.spawnWeights; }
   const W = CONFIG.W, H = CONFIG.H;
 
   /* ── 水果精灵图（第 61 轮：生图 API 立绘替换 emoji 位图；未就绪时回落色盘+emoji） ── */
@@ -129,10 +133,11 @@
 
   function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), chainLen()) - 1].r; }
   function randomSpawnLevel() {
-    const total = CONFIG.spawnWeights.reduce((a, b) => a + b, 0);
+    const w = spawnWeights();
+    const total = w.reduce((a, b) => a + b, 0);
     let roll = rng() * total;
     for (let i = 0; i < CONFIG.spawnMaxLevel; i++) {
-      roll -= CONFIG.spawnWeights[i];
+      roll -= w[i];
       if (roll <= 0) return i + 1;
     }
     return CONFIG.spawnMaxLevel;
@@ -291,7 +296,7 @@
     // 短闪断（合成生成新果 age 清零等）不清零，线区安全超过 600ms 才复位。
     let danger = false;
     for (const f of S.fruits) {
-      if (f.y - f.r < CONFIG.dangerY && f.age > 1.0) {
+      if (f.y - f.r < dangerY() && f.age > 1.0) {
         danger = true;
         break;
       }
@@ -438,8 +443,8 @@
     ctx.lineWidth = warning ? 3 : 2;
     ctx.setLineDash([10, 8]);
     ctx.beginPath();
-    ctx.moveTo(0, CONFIG.dangerY);
-    ctx.lineTo(W, CONFIG.dangerY);
+    ctx.moveTo(0, dangerY());
+    ctx.lineTo(W, dangerY());
     ctx.stroke();
     ctx.restore();
     // 果实（爆破震屏层：果与粒子一起抖）
