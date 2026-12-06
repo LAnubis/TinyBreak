@@ -545,6 +545,9 @@ html, body {
 }
 #view-suikagame .actions { justify-content: center; margin-top: 10px; }
 #view-suikagame .actions button { flex: 0 1 auto; padding: 9px 30px; font-size: 14px; }
+/* 第 68 轮：最大果/下一个图标化置顶 + 最高小字 */
+.fruit-icon { width: 32px; height: 32px; vertical-align: middle; display: block; margin: 2px auto 0; }
+.score-sub { display: block; font-style: normal; font-size: 10px; color: var(--text-dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }

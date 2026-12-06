@@ -1440,12 +1440,23 @@ try {
     await sleep(200);
     const skOneTap = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { score: s.score, over: s.over, fruits: s.fruits.length, btn: document.getElementById('suika-restart').textContent }; })()`);
     const skOneTapOk = skOver2 === true && skOneTap.score === 0 && !skOneTap.over && skOneTap.fruits === 0 && skOneTap.btn === '重新开始';
+    // 第 68 轮回归：重力感应——模拟倾斜事件，水果应向右漂移
+    const skTilt = await evalExpr(cdp, `(() => {
+      window.__suika.setupState({ fruits: [{ level: 4, x: 180, y: 500 }], queue: [1, 2], drops: 3 });
+      let dispatched = false;
+      try { window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 30 })); dispatched = true; } catch (e) {}
+      window.__suika.step(600);
+      const x = Math.round(window.__suika.snapshot().fruits[0].x);
+      try { window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 0 })); } catch (e) {}
+      return { dispatched, x };
+    })()`);
+    const skTiltOk = skTilt.dispatched && skTilt.x > 185;
 
     const ok = skMenu.visible && skMenu.start && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
       && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
       && skMergeOk && skPersistOk && skOverOk
       && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
-      && skBackOk && skHubOk && skOneTapOk;
+      && skBackOk && skHubOk && skOneTapOk && skTiltOk;
     record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: skMenu,
@@ -1456,6 +1467,7 @@ try {
         gameOver: { ok: skOverOk, view: skViewOk, overlay: skOver.overlay, records: skOver.records, walletDelta: skOver.wallet - skWalletBefore },
         restart: { ok: skAgain.score === 0 && skAgain.fruits === 0, ...skAgain },
         oneTapRestart: { ok: skOneTapOk, over2: skOver2, ...skOneTap },
+        tilt: { ok: skTiltOk, ...skTilt },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {

@@ -46,6 +46,7 @@
     sleepSpeed: 8,                // 低于此速度强阻尼帮助稳定
     maxSpeed: 2500,
     dropCooldownMs: 420,
+    tiltMaxDeg: 32,               // 第 68 轮：重力感应最大倾角（超出钳制，保可控）
     spawnMaxLevel: 5,             // 可投放的最低 5 级
     spawnWeights: [12, 20, 26, 24, 18], // 第 63 轮回退：大果过量反而简单（合成清场快）且西瓜不稀有；判负改由摩擦承担
     milestoneCoins: { 16: 1, 32: 2, 64: 4, 128: 8, 256: 20, 512: 50 }, // 512 及以上一档
@@ -85,7 +86,8 @@
   const overlayBigEl = document.getElementById('suika-overlay-big');
   const overlaySubEl = document.getElementById('suika-overlay-sub');
   const scoreEl = document.getElementById('suika-score');
-  const maxEl = document.getElementById('suika-max');
+  const maxIconEl = document.getElementById('suika-max-icon');
+  const nextIconEl = document.getElementById('suika-next-icon');
   const earnEl = document.getElementById('suika-earn');
   const bestEl = document.getElementById('suika-best');
   const btnRestart = document.getElementById('suika-restart');
@@ -101,6 +103,7 @@
     over: false, started: false, startTs: 0, elapsedMs: 0,
     hooks: {}, newAchievements: null,
     lastDropTs: 0,
+    tiltGamma: 0,
   };
 
   function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1].r; }
@@ -117,13 +120,16 @@
     return { level, x, y, vx, vy, r: fruitRadius(level), age: 0, noMerge: false, anim: 1 };
   }
 
-  /* ── 物理：固定步长 ── */
+  /* ── 物理：固定步长（第 68 轮：重力向量随手机倾斜旋转，无传感器时退化为恒定重力） ── */
   function stepPhysics(dt) {
+    const gRad = (S.tiltGamma * Math.PI) / 180;
+    const gxCur = CONFIG.gravity * Math.sin(gRad), gyCur = CONFIG.gravity * Math.cos(gRad);
     for (const f of S.fruits) {
       f.noMerge = false;
       f.age += dt;
       if (f.anim > 0) f.anim = Math.max(0, f.anim - dt * 3);
-      f.vy += CONFIG.gravity * dt;
+      f.vx += gxCur * dt;
+      f.vy += gyCur * dt;
       const sp = Math.hypot(f.vx, f.vy);
       if (sp > CONFIG.maxSpeed) { f.vx *= CONFIG.maxSpeed / sp; f.vy *= CONFIG.maxSpeed / sp; }
       f.x += f.vx * dt;
@@ -363,25 +369,21 @@
       ctx.stroke();
       ctx.restore();
       drawFruit(x, r + 6, level, 0);
-      // 队列预览（右上角，下一个）
-      if (S.queue.length > 1) {
-        const nx = S.queue[1];
-        ctx.save();
-        ctx.font = '12px sans-serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'top';
-        ctx.fillStyle = 'rgba(127,127,127,0.9)';
-        ctx.fillText('下一个', W - 10, 10);
-        ctx.restore();
-        drawFruit(W - 28, 42, nx, 0, 0.5);
-      }
     }
-    // HUD 格
+    // HUD 格（第 68 轮：最大果/下一个图标化置顶，最高转小字）
     if (scoreEl) scoreEl.textContent = S.score.toLocaleString('en-US');
-    if (maxEl) maxEl.textContent = fruitName(S.maxFruit);
     if (earnEl) earnEl.textContent = '+' + S.coinsEarned;
     const rec = Svc.records();
-    if (bestEl) bestEl.textContent = Math.max(rec.bestScore, S.score).toLocaleString('en-US');
+    if (bestEl) bestEl.textContent = '最高 ' + Math.max(rec.bestScore, S.score).toLocaleString('en-US');
+    const lvOf = (v) => Math.min(10, Math.max(0, Math.round(Math.log2(v)) - 1));
+    if (maxIconEl) {
+      const idx = lvOf(S.maxFruit);
+      if (maxIconEl.dataset.lv != idx) { maxIconEl.dataset.lv = idx; maxIconEl.src = FRUIT_IMGS[idx].src; }
+    }
+    if (nextIconEl && S.queue.length > 1) {
+      const idx2 = Math.min(10, Math.max(0, S.queue[1] - 1));
+      if (nextIconEl.dataset.lv != idx2) { nextIconEl.dataset.lv = idx2; nextIconEl.src = FRUIT_IMGS[idx2].src; }
+    }
   }
 
   function drawFruit(x, y, level, anim, mul = 1) {
@@ -488,6 +490,21 @@
       }
       bindInput();
       requestAnimationFrame(frame);
+      // 第 68 轮：重力感应——转动手机，水果跟随倾斜滚动（iOS 需手势授权，失败静默降级）
+      const onTilt = (e) => {
+        if (typeof e.gamma === 'number' && !Number.isNaN(e.gamma)) {
+          S.tiltGamma = Math.max(-CONFIG.tiltMaxDeg, Math.min(CONFIG.tiltMaxDeg, e.gamma));
+        }
+      };
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        document.addEventListener('click', () => {
+          DeviceOrientationEvent.requestPermission().then((r) => {
+            if (r === 'granted') window.addEventListener('deviceorientation', onTilt);
+          }).catch(() => { /* 静默降级 */ });
+        }, { once: true });
+      } else {
+        window.addEventListener('deviceorientation', onTilt);
+      }
       window.addEventListener('resize', () => this.resize());
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) persist();
