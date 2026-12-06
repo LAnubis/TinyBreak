@@ -110,6 +110,33 @@ console.log(`  B（低位合成）: ${b == null ? '未判负 ✓ 正常' : `判�
 console.log(`  C（慢速贴边）: ${cOk ? '一触即合 ✓' : '被弹开 ✗ 需修'}`);
 console.log(`  D（小果挤大果）: 位移 ${dShift.toFixed(1)}px ${dShift < 4 ? '✓' : '✗'}`);
 
+// E：爆破技能端到端调试（第 68 轮排障：复刻 verify 步骤打点中间值）
+const dbg = await ev(`(async () => {
+  window.__gamebox.showView('suikagame');
+  window.__suika.newGame();
+  window.__suika.setupState({ fruits: [{ level: 5, x: 180, y: 500 }, { level: 3, x: 100, y: 520 }], queue: [1, 2], drops: 5 });
+  window.__suika.step(1200);
+  const out = {};
+  out.fruits0 = window.__suika.snapshot().fruits[0];
+  const c = document.getElementById('suika-canvas');
+  const r = c.getBoundingClientRect();
+  out.rect = { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+  document.getElementById('suika-bomb').click();
+  out.armedAfterBtn = document.getElementById('suika-bomb').classList.contains('armed');
+  const s = window.__suika.snapshot().fruits[0];
+  const cx = r.x + r.width * (s.x / 360), cy = r.y + r.height * (s.y / 580);
+  out.clickPt = { cx: Math.round(cx), cy: Math.round(cy) };
+  out.walletBefore = window.__gamebox.coins.wallet;
+  c.dispatchEvent(new PointerEvent('pointerup', { clientX: cx, clientY: cy, bubbles: true }));
+  const s2 = window.__suika.snapshot();
+  out.after = { fruits: s2.fruits.length, fx: s2.fx, wallet: window.__gamebox.coins.wallet, armed: document.getElementById('suika-bomb').classList.contains('armed') };
+  return out;
+})()`);
+console.log('E 爆破调试:', JSON.stringify(dbg));
+const eOk = !!dbg && dbg.after && dbg.after.fruits === 1 && dbg.after.fx > 0
+  && (dbg.walletBefore - dbg.after.wallet) === 10 && dbg.after.armed === false && dbg.armedAfterBtn === true;
+console.log(`  E（爆破端到端）: ${eOk ? '点果引爆/扣币/粒子/复位 ✓' : '✗'}`);
+
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk && dShift < 4 ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 4 && eOk ? 0 : 1);

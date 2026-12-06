@@ -46,6 +46,7 @@
     sleepSpeed: 8,                // 低于此速度强阻尼帮助稳定
     maxSpeed: 2500,
     dropCooldownMs: 420,
+    bombCost: 10,                 // 第 68 轮：爆破技能——炸掉选中水果的金币价
     tiltMaxDeg: 32,               // 第 68 轮：重力感应最大倾角（超出钳制，保可控）
     spawnMaxLevel: 5,             // 可投放的最低 5 级
     spawnWeights: [12, 20, 26, 24, 18], // 第 63 轮回退：大果过量反而简单（合成清场快）且西瓜不稀有；判负改由摩擦承担
@@ -90,6 +91,7 @@
   const nextIconEl = document.getElementById('suika-next-icon');
   const earnEl = document.getElementById('suika-earn');
   const bestEl = document.getElementById('suika-best');
+  const bombBtn = document.getElementById('suika-bomb');
   const btnRestart = document.getElementById('suika-restart');
 
   function hideOverlay() { overlayEl && overlayEl.classList.add('hidden'); }
@@ -104,6 +106,7 @@
     hooks: {}, newAchievements: null,
     lastDropTs: 0,
     tiltGamma: 0,
+    bombArmed: false, particles: [], shakeMs: 0,
   };
 
   function fruitRadius(level) { return FRUITS[Math.min(Math.max(level, 1), CONFIG.maxLevel) - 1].r; }
@@ -353,8 +356,22 @@
     ctx.lineTo(W, CONFIG.dangerY);
     ctx.stroke();
     ctx.restore();
-    // 果实
+    // 果实（爆破震屏层：果与粒子一起抖）
+    ctx.save();
+    if (S.shakeMs > 0) {
+      const k = (S.shakeMs / 250) * 6;
+      ctx.translate((Math.random() - 0.5) * 2 * k, (Math.random() - 0.5) * 2 * k);
+    }
     for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim);
+    for (const p of S.particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
     // 当前投放果 + 引导线
     if (!S.over && S.started && S.queue.length) {
       const level = S.queue[0];
@@ -430,6 +447,31 @@
     ctx.closePath();
   }
 
+  /* ── 爆破技能（第 68 轮）：消耗金币炸掉选中水果 ── */
+  function detonate(f) {
+    if (!window.Coins || !window.Coins.spend(CONFIG.bombCost, 'suika-bomb')) {
+      S.hooks.onToast?.('金币不足，爆破需要 ' + CONFIG.bombCost + ' 金币');
+      return false;
+    }
+    S.fruits = S.fruits.filter((x) => x !== f);
+    for (let i = 0; i < 14; i++) {
+      const a = (Math.PI * 2 * i) / 14 + rng() * 0.5;
+      const sp = 180 + rng() * 260;
+      S.particles.push({
+        x: f.x, y: f.y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120,
+        r: 5 + rng() * 8, life: 0.55, maxLife: 0.55,
+        color: FRUITS[f.level - 1].color,
+      });
+    }
+    S.shakeMs = 250;
+    window.TBAudio?.play('skill-blast');
+    S.hooks.onToast?.('💣 爆破！-' + CONFIG.bombCost + ' 金币');
+    render();
+    persist();
+    return true;
+  }
+
   /* ── rAF 主循环（视图隐藏/后台自动暂停物理） ── */
   let lastTs = 0, acc = 0;
   function frame(ts) {
@@ -438,6 +480,17 @@
     const dtMs = lastTs ? Math.min(50, ts - lastTs) : 16;
     lastTs = ts;
     if (hidden) { acc = 0; return; }
+    // 爆破粒子/震屏衰减（真实时间）
+    if (S.particles.length) {
+      const dtSec = dtMs / 1000;
+      for (const p of S.particles) {
+        p.x += p.vx * dtSec; p.y += p.vy * dtSec;
+        p.vy += 800 * dtSec;
+        p.life -= dtSec;
+      }
+      S.particles = S.particles.filter((p) => p.life > 0);
+    }
+    if (S.shakeMs > 0) S.shakeMs = Math.max(0, S.shakeMs - dtMs);
     if (!S.over && S.started) {
       acc += dtMs / 1000;
       let steps = 0;
@@ -560,21 +613,58 @@
     } catch (e) { return false; }
   }
 
-  /* ── 输入：拖动落点、松手投放（鼠标悬停+点击等价） ── */
+  /* ── 输入：拖动落点、松手投放（鼠标悬停+点击等价）；爆破瞄准态点果引爆 ── */
   function bindInput() {
     if (!canvas) return;
     const evX = (e) => {
       const rect = canvas.getBoundingClientRect();
       return (e.clientX - rect.left) * (W / rect.width);
     };
+    const evY = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return (e.clientY - rect.top) * (H / rect.height);
+    };
     canvas.addEventListener('pointermove', (e) => {
       S.pointerX = evX(e);
     });
     canvas.addEventListener('pointerup', (e) => {
       if (S.over || viewEl.classList.contains('hidden')) return;
-      S.pointerX = evX(e);
-      drop(S.pointerX);
+      const x = evX(e), y = evY(e);
+      S.pointerX = x;
+      if (S.bombArmed) {
+        // 瞄准态：点果引爆（就近命中），点空取消
+        S.bombArmed = false;
+        if (bombBtn) { bombBtn.classList.remove('armed'); bombBtn.textContent = '💣 爆破 ' + CONFIG.bombCost; }
+        let hit = null, bestD = Infinity;
+        for (const f of S.fruits) {
+          const d = Math.hypot(f.x - x, f.y - y);
+          if (d <= f.r * 1.05 && d < bestD) { hit = f; bestD = d; }
+        }
+        if (hit) detonate(hit);
+        return;
+      }
+      drop(x);
     });
+    if (bombBtn) {
+      bombBtn.addEventListener('click', () => {
+        if (S.over || !S.started) return;
+        if (S.bombArmed) {
+          S.bombArmed = false;
+          bombBtn.classList.remove('armed');
+          bombBtn.textContent = '💣 爆破 ' + CONFIG.bombCost;
+          return;
+        }
+        const wallet = (window.Coins && window.Coins.state && window.Coins.state.wallet) | 0;
+        if (wallet < CONFIG.bombCost) {
+          S.hooks.onToast?.(`金币不足，爆破需要 ${CONFIG.bombCost} 金币`);
+          return;
+        }
+        S.bombArmed = true;
+        bombBtn.classList.add('armed');
+        bombBtn.textContent = '💣 点水果爆破';
+        S.hooks.onToast?.(`点选一个水果把它炸掉（消耗 ${CONFIG.bombCost} 金币），点空白取消`);
+      });
+    }
     if (btnRestart) {
       btnRestart.addEventListener('click', (e) => {
         // 第 68 轮：终局一键重开（进行中仍保留两段确认防误触）
@@ -613,7 +703,7 @@
         score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
         queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
         dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
-        over: S.over, started: S.started,
+        over: S.over, started: S.started, fx: S.particles.length,
       };
     },
     records() { return Svc.records(); },

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T02:09:12.221Z",
+  "generatedAt": "2026-12-06T02:15:48.076Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004800000071525574,
+          "avgMsPerMove": 0.005,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.7666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -854,13 +854,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -965,6 +965,14 @@
           "ok": true,
           "dispatched": true,
           "x": 232
+        },
+        "bomb": {
+          "ok": true,
+          "armed": true,
+          "walletDelta": -10,
+          "fruits": 1,
+          "fx": 14,
+          "wallet": 6030
         },
         "nav": {
           "back": true,
@@ -1147,8 +1155,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6060,
-          "after": 6060
+          "before": 6050,
+          "after": 6050
         }
       },
       "evidence": {

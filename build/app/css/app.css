@@ -545,9 +545,10 @@ html, body {
 }
 #view-suikagame .actions { justify-content: center; margin-top: 10px; }
 #view-suikagame .actions button { flex: 0 1 auto; padding: 9px 30px; font-size: 14px; }
-/* 第 68 轮：最大果/下一个图标化置顶 + 最高小字 */
+/* 第 68 轮：最大果/下一个图标化置顶 + 最高小字 + 爆破瞄准态 */
 .fruit-icon { width: 32px; height: 32px; vertical-align: middle; display: block; margin: 2px auto 0; }
 .score-sub { display: block; font-style: normal; font-size: 10px; color: var(--text-dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
+#suika-bomb.armed { background: var(--accent-solid); color: #fff; border-color: transparent; animation: bump .6s ease infinite alternate; }
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }
@@ -1007,6 +1008,8 @@ html, body {
 .toast {
   position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
   z-index: 50; max-width: 86vw;
+  /* 第 68 轮：提示条不吃点击——曾把按钮/棋盘上的真实点击吞掉（终局"重开不好用"帮凶） */
+  pointer-events: none;
   background: var(--panel-bg); color: var(--text);
   border: 1px solid var(--panel-border);
   border-radius: 999px; padding: 11px 20px; font-size: 13px;

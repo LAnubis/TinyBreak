@@ -1451,12 +1451,27 @@ try {
       return { dispatched, x };
     })()`);
     const skTiltOk = skTilt.dispatched && skTilt.x > 185;
+    // 第 68 轮回归：爆破技能——瞄准点果、扣 10 币、果消失、粒子特效
+    await evalExpr(cdp, `window.__suika.setupState({ fruits: [{ level: 5, x: 180, y: 500 }, { level: 3, x: 100, y: 520 }], queue: [1, 2], drops: 5 })`);
+    await evalExpr(cdp, 'window.__suika.step(1200)');
+    const skBombWallet0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await click(cdp, '#suika-bomb');
+    await sleep(120);
+    const skBombArmed = await evalExpr(cdp, `document.getElementById('suika-bomb').classList.contains('armed')`);
+    const skCv = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot().fruits[0]; const r = document.getElementById('suika-canvas').getBoundingClientRect(); return { fx: s.x, fy: s.y, x: r.x, y: r.y, w: r.width, h: r.height }; })()`);
+    const skPt = { x: skCv.x + skCv.w * (skCv.fx / 360), y: skCv.y + skCv.h * (skCv.fy / 580) };
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: skPt.x, y: skPt.y });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: skPt.x, y: skPt.y, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: skPt.x, y: skPt.y, button: 'left', clickCount: 1 });
+    await sleep(150);
+    const skBomb = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { fruits: s.fruits.length, fx: s.fx, wallet: window.__gamebox.coins.wallet }; })()`);
+    const skBombOk = skBombArmed && skBomb.fruits === 1 && skBomb.wallet === skBombWallet0 - 10 && skBomb.fx > 0;
 
     const ok = skMenu.visible && skMenu.start && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
       && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
       && skMergeOk && skPersistOk && skOverOk
       && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
-      && skBackOk && skHubOk && skOneTapOk && skTiltOk;
+      && skBackOk && skHubOk && skOneTapOk && skTiltOk && skBombOk;
     record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: skMenu,
@@ -1468,6 +1483,7 @@ try {
         restart: { ok: skAgain.score === 0 && skAgain.fruits === 0, ...skAgain },
         oneTapRestart: { ok: skOneTapOk, over2: skOver2, ...skOneTap },
         tilt: { ok: skTiltOk, ...skTilt },
+        bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
