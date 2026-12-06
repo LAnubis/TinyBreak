@@ -632,7 +632,9 @@ html, body {
 .ws-bottle.sel { transform: translateY(-12px); border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
 .ws-bottle.hint { border-color: var(--accent-solid); animation: bump .5s ease 2; }
 .ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 16px rgba(46, 230, 198, .35); }
-.ws-seg { flex: 1; min-height: 0; }
+/* 每单位液体 = 1/4 瓶高（容量 4），空余留在瓶口——
+   原 flex:1 平分瓶高会让 1 格水画成满瓶（第 80 轮修复） */
+.ws-seg { flex: 0 0 25%; min-height: 0; }
 /* ── 瓶身皮肤 ① 玻璃瓶（默认/免费）：厚壁直身 + 瓶口圈 ── */
 .ws-bottle.style-glass::before {
   content: ''; position: absolute; top: -7px; left: 3px; right: 3px; height: 11px;

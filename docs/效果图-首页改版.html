@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首页改版 · 效果图（金币卡移设置）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 390px; overflow-x: hidden; }
+  body { background: #0c0f18; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .frame { width: 390px; height: 844px; background: #131724; color: #eef2f7; padding: 26px 19px 0; position: relative; overflow: hidden; margin: 0 auto; }
+  .frame > * { max-width: 100%; }
+  .frame + .frame { margin-top: 28px; }
+  .vlabel { position: absolute; top: 8px; right: 12px; font-size: 11px; color: #2ee6c6; background: rgba(46,230,198,.12); padding: 3px 10px; border-radius: 999px; z-index: 9; }
+  .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; min-width: 0; }
+  .hd .txt { flex: 1; min-width: 0; }
+  .logo { width: 56px; height: 56px; flex: none; border-radius: 17px; background: linear-gradient(135deg,#2ee6c6,#19c9ad); display: flex; align-items: center; justify-content: center; font-size: 29px; box-shadow: 0 8px 22px rgba(46,230,198,.35); }
+  .app { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+  .en { font-size: 9px; letter-spacing: 1.3px; color: #7d879b; margin-top: 3px; white-space: nowrap; overflow: hidden; }
+  .gear { margin-left: auto; flex: none; width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  /* 签到条 */
+  .daily { display: flex; align-items: center; gap: 8px; background: var(--panel-bg, rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 9px 8px 9px 14px; margin-bottom: 10px; }
+  .daily .k { font-size: 11.5px; color: #aab4c6; white-space: nowrap; }
+  .daily .dots { display: flex; gap: 4px; }
+  .daily .dots i { width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,.08); font-size: 9px; color: #8b95a7; font-style: normal; display: flex; align-items: center; justify-content: center; }
+  .daily .dots i.on { background: #2ee6c6; color: #10282c; font-weight: 700; }
+  .daily .btn { margin-left: auto; background: #2ee6c6; color: #0c2b2c; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 15px; flex: none; }
+  /* 统计带 */
+  .band { display: flex; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 9px 6px; margin-bottom: 12px; overflow: hidden; }
+  .band .half { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+  .band .half + .half { border-left: 1px solid rgba(255,255,255,.09); }
+  .band .k { color: #7d879b; font-size: 9.5px; }
+  .band .em { font-size: 14px; }
+  .band .n { font-weight: 800; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; max-width: 72px; }
+  .band .m { color: #2ee6c6; font-size: 9.5px; }
+  /* 芯片 */
+  .chips { display: flex; gap: 8px; margin: 4px 3px 12px; }
+  .chip { font-size: 12.5px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,.055); color: #97a2b4; border: 1px solid rgba(255,255,255,.07); }
+  .chip.on { background: #2ee6c6; color: #10282c; font-weight: 800; border-color: transparent; }
+  /* 继续卡 */
+  .cont { background: linear-gradient(120deg,#2ee6c6,#25cfb4); border-radius: 18px; padding: 15px 17px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #0c2b2c; }
+  .cont .em { font-size: 26px; }
+  .cont .t1 { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .cont .t2 { font-size: 11.5px; opacity: .8; margin-top: 2px; }
+  .cont .go { margin-left: auto; flex: none; background: rgba(255,255,255,.55); border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700; }
+  /* 游戏格 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 14px 15px; }
+  .gc .em { font-size: 24px; }
+  .gc .nm { font-size: 15.5px; font-weight: 800; margin-top: 7px; }
+  .gc .ds { font-size: 11px; color: #7d879b; margin-top: 3px; }
+  .gc .bs { font-size: 11px; color: #2ee6c6; margin-top: 6px; font-weight: 700; }
+  /* 设置里的钱包卡 */
+  .wallet { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 18px 20px; display: flex; margin-bottom: 14px; }
+  .wl { flex: 1; min-width: 0; }
+  .wtag { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #aab4c6; }
+  .wcoin { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a8, #f2b93c); flex: none; }
+  .wval { font-size: 40px; font-weight: 800; letter-spacing: 1px; margin: 4px 0 2px; }
+  .wsub { font-size: 11px; color: #7d879b; }
+  .wr { width: 150px; flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; }
+  .wday { font-size: 10px; color: #aab4c6; white-space: nowrap; }
+  .wdots { display: flex; gap: 5px; }
+  .wdots i { width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,.07); font-size: 9px; color: #8b95a7; font-style: normal; display: flex; align-items: center; justify-content: center; }
+  .wdots i.on { background: #2ee6c6; color: #10282c; font-weight: 700; }
+  .wsign { background: rgba(255,255,255,.07); border-radius: 999px; padding: 7px 15px; font-size: 12px; color: #cdd6e4; }
+  .sec { font-size: 13px; color: #97a2b4; margin: 14px 2px 8px; display: flex; justify-content: space-between; }
+  .sec .more { color: #2ee6c6; font-size: 11px; }
+  .srow { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 13px 16px; display: flex; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .srow .r { margin-left: auto; color: #97a2b4; font-size: 12px; }
+  .tabbar { position: absolute; left: 13px; right: 13px; bottom: 12px; background: rgba(22,27,40,.92); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; display: flex; padding: 10px 4px; }
+  .tab { flex: 1; text-align: center; font-size: 10.5px; color: #7d879b; }
+  .tab .ico { font-size: 19px; display: block; margin-bottom: 3px; }
+  .tab.on { color: #2ee6c6; }
+</style>
+</head>
+<body>
+
+<!-- ════ A：签到留首页（独立条） ════ -->
+<div class="frame">
+  <div class="vlabel">方案 A · 签到条留首页</div>
+  <div class="hd"><div class="logo">🎮</div><div class="txt"><div class="app">碎片小盒</div><div class="en">TINYBREAK · 离线小游戏合集</div></div><div class="gear">⚙️</div></div>
+  <div class="daily"><span class="k">📅 第 1/7 天</span><div class="dots"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><div class="btn">签到 +1</div></div>
+  <div class="band">
+    <div class="half"><span class="k">最常玩</span><span class="em">🍉</span><span class="n">合成大西瓜</span><span class="m">23 盘</span></div>
+    <div class="half"><span class="k">玩得最久</span><span class="em">⚫</span><span class="n">五子棋</span><span class="m">4 小时 12 分</span></div>
+  </div>
+  <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div></div>
+  <div class="cont"><div class="em">🍉</div><div><div class="t1">最近在玩 · 合成大西瓜</div><div class="t2">🏆 最高 8,032 · 已玩 23 盘</div></div><div class="go">继续</div></div>
+  <div class="grid2">
+    <div class="gc"><div class="em">🔢</div><div class="nm">2048</div><div class="ds">经典合成 · 闯关 12 关</div><div class="bs">最高 1,088 · 已玩 12 盘</div></div>
+    <div class="gc"><div class="em">🍉</div><div class="nm">合成大西瓜</div><div class="ds">物理堆叠 · 两两合成</div><div class="bs">最高 8,032 · 已玩 23 盘</div></div>
+    <div class="gc"><div class="em">🍶</div><div class="nm">清泉分流</div><div class="ds">倒水排序 · 可解保证</div><div class="bs">已过 8 关 · 已玩 9 盘</div></div>
+    <div class="gc"><div class="em">⚫</div><div class="nm">五子棋</div><div class="ds">三档 AI · 同机双人</div><div class="bs">胜 5 局 · 已玩 7 盘</div></div>
+  </div>
+  <div class="tabbar"><div class="tab on"><span class="ico">🏠</span>大厅</div><div class="tab"><span class="ico">🏆</span>成就</div><div class="tab"><span class="ico">🎨</span>皮肤</div><div class="tab"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ════ B：纯净首页（签到也进设置） ════ -->
+<div class="frame">
+  <div class="vlabel">方案 B · 纯净首页</div>
+  <div class="hd"><div class="logo">🎮</div><div class="txt"><div class="app">碎片小盒</div><div class="en">TINYBREAK · 离线小游戏合集</div></div><div class="gear">⚙️</div></div>
+  <div class="band">
+    <div class="half"><span class="k">最常玩</span><span class="em">🍉</span><span class="n">合成大西瓜</span><span class="m">23 盘</span></div>
+    <div class="half"><span class="k">玩得最久</span><span class="em">⚫</span><span class="n">五子棋</span><span class="m">4 小时 12 分</span></div>
+  </div>
+  <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div></div>
+  <div class="cont"><div class="em">🍉</div><div><div class="t1">最近在玩 · 合成大西瓜</div><div class="t2">🏆 最高 8,032 · 已玩 23 盘</div></div><div class="go">继续</div></div>
+  <div class="grid2">
+    <div class="gc"><div class="em">🔢</div><div class="nm">2048</div><div class="ds">经典合成 · 闯关 12 关</div><div class="bs">最高 1,088 · 已玩 12 盘</div></div>
+    <div class="gc"><div class="em">🍉</div><div class="nm">合成大西瓜</div><div class="ds">物理堆叠 · 两两合成</div><div class="bs">最高 8,032 · 已玩 23 盘</div></div>
+    <div class="gc"><div class="em">🍶</div><div class="nm">清泉分流</div><div class="ds">倒水排序 · 可解保证</div><div class="bs">已过 8 关 · 已玩 9 盘</div></div>
+    <div class="gc"><div class="em">⚫</div><div class="nm">五子棋</div><div class="ds">三档 AI · 同机双人</div><div class="bs">胜 5 局 · 已玩 7 盘</div></div>
+  </div>
+  <div class="tabbar"><div class="tab on"><span class="ico">🏠</span>大厅</div><div class="tab"><span class="ico">🏆</span>成就</div><div class="tab"><span class="ico">🎨</span>皮肤</div><div class="tab"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ════ C：继续卡置顶 ════ -->
+<div class="frame">
+  <div class="vlabel">方案 C · 继续卡置顶</div>
+  <div class="hd"><div class="logo">🎮</div><div class="txt"><div class="app">碎片小盒</div><div class="en">TINYBREAK · 离线小游戏合集</div></div><div class="gear">⚙️</div></div>
+  <div class="cont"><div class="em">🍉</div><div><div class="t1">最近在玩 · 合成大西瓜</div><div class="t2">🏆 最高 8,032 · 已玩 23 盘</div></div><div class="go">继续</div></div>
+  <div class="daily"><span class="k">📅 第 1/7 天</span><div class="dots"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><div class="btn">签到 +1</div></div>
+  <div class="band">
+    <div class="half"><span class="k">最常玩</span><span class="em">🍉</span><span class="n">合成大西瓜</span><span class="m">23 盘</span></div>
+    <div class="half"><span class="k">玩得最久</span><span class="em">⚫</span><span class="n">五子棋</span><span class="m">4 小时 12 分</span></div>
+  </div>
+  <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div></div>
+  <div class="grid2">
+    <div class="gc"><div class="em">🔢</div><div class="nm">2048</div><div class="ds">经典合成 · 闯关 12 关</div><div class="bs">最高 1,088 · 已玩 12 盘</div></div>
+    <div class="gc"><div class="em">🍉</div><div class="nm">合成大西瓜</div><div class="ds">物理堆叠 · 两两合成</div><div class="bs">最高 8,032 · 已玩 23 盘</div></div>
+    <div class="gc"><div class="em">🍶</div><div class="nm">清泉分流</div><div class="ds">倒水排序 · 可解保证</div><div class="bs">已过 8 关 · 已玩 9 盘</div></div>
+    <div class="gc"><div class="em">⚫</div><div class="nm">五子棋</div><div class="ds">三档 AI · 同机双人</div><div class="bs">胜 5 局 · 已玩 7 盘</div></div>
+  </div>
+  <div class="tabbar"><div class="tab on"><span class="ico">🏠</span>大厅</div><div class="tab"><span class="ico">🏆</span>成就</div><div class="tab"><span class="ico">🎨</span>皮肤</div><div class="tab"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ════ D：设置页新家（钱包+签到迁入） ════ -->
+<div class="frame">
+  <div class="vlabel">设置页 · 钱包+签到迁入</div>
+  <div class="hd"><div class="logo">🎮</div><div class="txt"><div class="app">碎片小盒</div><div class="en">TINYBREAK · 离线小游戏合集</div></div><div class="gear">⚙️</div></div>
+  <div class="wallet">
+    <div class="wl"><div class="wtag"><span class="wcoin"></span>我的金币</div><div class="wval">6,038</div><div class="wsub">累计获得 6,095</div></div>
+    <div class="wr"><div class="wday">📅 第 1/7 天 · 累计 4 天</div><div class="wdots"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><div class="wsign">今日已签 ✓</div></div>
+  </div>
+  <div class="sec"><span>设置</span></div>
+  <div class="srow"><span>🎨 主题皮肤</span><span class="r">暗色质感 ›</span></div>
+  <div class="srow"><span>🔊 音效</span><span class="r">开</span></div>
+  <div class="sec"><span>📊 游戏统计</span><span class="more">点行看近 10 局流水</span></div>
+  <div class="srow"><span>🍉 合成大西瓜</span><span class="r">23 盘 · 共 4 小时 12 分</span></div>
+  <div class="srow"><span>🍶 清泉分流</span><span class="r">9 盘 · 共 41 分</span></div>
+  <div class="srow"><span>⚫ 五子棋</span><span class="r">7 盘 · 共 1 小时 5 分</span></div>
+  <div class="tabbar"><div class="tab"><span class="ico">🏠</span>大厅</div><div class="tab"><span class="ico">🏆</span>成就</div><div class="tab"><span class="ico">🎨</span>皮肤</div><div class="tab on"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+</body>
+</html>

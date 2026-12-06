@@ -72,6 +72,29 @@ if (data) {
 const ok = anim.pourClass === 1 && anim.stream === 1;
 console.log(`倒水动画元素：倾斜瓶 ${anim.pourClass} 个 · 液柱 ${anim.stream} 条 → ${ok ? '✅ 动画真实存在' : '✗ 动画缺失'}`);
 
+// 液面刻度验证（第 80 轮）：1/3/4 格应分别占瓶高 1/4 附近——曾因 flex:1 平分把 1 格画成满瓶
+await ev(`window.__wsort.setupLevel({ levelIndex: 0, bottles: [[3], [1,1,2], [0,0,0,0], []] })`);
+await sleep(150);
+const units = await ev(`(() => {
+  const q = (i) => {
+    const b = document.querySelector('#ws-board .ws-bottle[data-idx="' + i + '"]');
+    const segs = b.querySelectorAll('.ws-seg');
+    const h = b.getBoundingClientRect().height;
+    return [...segs].map((s) => +(s.getBoundingClientRect().height / h).toFixed(2));
+  };
+  return { one: q(0), three: q(1), four: q(2) };
+})()`);
+const msg2 = await send('Page.captureScreenshot', { format: 'png' });
+const data2 = msg2.result && msg2.result.data;
+if (data2) {
+  writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '32-wsort-units.png'), Buffer.from(data2, 'base64'));
+  console.log('液面刻度截图: build/selftest/shots/32-wsort-units.png');
+}
+const unitOk = units.one.every((r) => r > 0.18 && r < 0.30)
+  && units.three.every((r) => r > 0.18 && r < 0.30)
+  && units.four.every((r) => r > 0.18 && r < 0.30);
+console.log(`液面刻度：1格=${units.one} 3格=${units.three} 4格=${units.four} → ${unitOk ? '✅ 每格 1/4 瓶' : '✗ 刻度不对（应≈0.25/格）'}`);
+
 chrome.kill();
 server.kill();
-process.exit(ok ? 0 : 1);
+process.exit(ok && unitOk ? 0 : 1);
