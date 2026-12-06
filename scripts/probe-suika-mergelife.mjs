@@ -183,6 +183,21 @@ for (let i = 0; i < gS.fruits.length; i++) {
 const gOk = gS.fruits.length > 1 && gMinGap >= -1.5;
 console.log(`G 水果重合：最小果间距 ${gMinGap.toFixed(1)}px（${gOk ? '✓ 无穿插' : '✗ 存在重合'}，容差 -1.5px）`);
 
+// H：落地压扁（第 87 轮重量感）：硬着陆瞬间 squash>0 并截图留证
+await ev(`window.__suika.setupState({ fruits: [{ level: 10, x: 180, y: 100 }], queue: [1], drops: 1 })`);
+await ev('window.__suika.step(610)'); // 长落差（100→491，约 0.60s 落地，着陆 ~1300px/s 过阈值）
+const hS = await ev('window.__suika.snapshot()');
+const hSquash = hS.fruits[0] ? (hS.fruits[0].squash || 0) : 0;
+await ev('window.__suika.step(20)');
+const msgH = await send('Page.captureScreenshot', { format: 'png' });
+if (msgH.result && msgH.result.data) {
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '34-suika-squash.png'), Buffer.from(msgH.result.data, 'base64'));
+  console.log('落地压扁截图: build/selftest/shots/34-suika-squash.png');
+}
+const hOk = hSquash > 0.15;
+console.log(`H 落地压扁：着陆瞬间 squash=${hSquash.toFixed(2)}（${hOk ? '✓ 有压扁反馈' : '✗ 无压扁'}）`);
+
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk && dShift < 6 && eOk && fOk && gOk ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 6 && eOk && fOk && gOk && hOk ? 0 : 1);

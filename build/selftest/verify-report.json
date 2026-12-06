@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T06:18:55.343Z",
+  "generatedAt": "2026-12-06T07:05:31.418Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -757,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8,
+          "easyBlockRate": 0.5666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -822,7 +822,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 441
         },
         "promptAfterProgress": {
           "ok": true
@@ -869,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "T",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "T",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -983,7 +983,7 @@
         "tilt": {
           "ok": true,
           "dispatched": true,
-          "x": 244
+          "x": 246
         },
         "bomb": {
           "ok": true,
@@ -1010,16 +1010,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3203,
+          "closedMs": 3202,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3203,
-            "lastMs": 3203,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3203,
-                "at": 1796537987936
+                "ms": 3202,
+                "at": 1796540783540
               }
             ]
           },

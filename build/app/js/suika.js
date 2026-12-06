@@ -39,6 +39,7 @@
     dangerFlashMs: 500,           // 判负前闪烁警告
     dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
     gravity: 2200,                // px/s²
+    tiltLateralBoost: 1.15,       // 第 87 轮：倾斜只加横向重力（竖直恒定），横向稍放大保倾斜手感
     restitution: 0.05,
     friction: 0.28,               // 第 63 轮调参 0.05→0.28：堆叠更陡、落点更黏（高位线判负压力由物理承担）
     fixedDt: 1 / 120,
@@ -112,6 +113,7 @@
   function hideOverlay() { overlayEl && overlayEl.classList.add('hidden'); }
 
   /* ── 运行状态 ── */
+  let lastImpactSfx = 0; // 落地声节流（第 87 轮）
   const S = {
     fruits: [], score: 0, drops: 0, coinsEarned: 0,
     queue: [], pointerX: W / 2,
@@ -136,17 +138,21 @@
     return CONFIG.spawnMaxLevel;
   }
   function makeFruit(level, x, y, vx = 0, vy = 0) {
-    return { level, x, y, vx, vy, r: fruitRadius(level), age: 0, noMerge: false, anim: 1 };
+    return { level, x, y, vx, vy, r: fruitRadius(level), age: 0, noMerge: false, anim: 1, squash: 0 };
   }
 
   /* ── 物理：固定步长（第 68 轮：重力向量随手机倾斜旋转，无传感器时退化为恒定重力） ── */
   function stepPhysics(dt) {
+    // 第 87 轮"真空飘感"修正①：倾斜只加横向重力、竖直重力恒定——
+    // 原向量旋转使手机拿歪时落速降为 cos(θ)（20° 手倾 → 慢 17%），水果发飘
     const gRad = (S.tiltGamma * Math.PI) / 180;
-    const gxCur = CONFIG.gravity * Math.sin(gRad), gyCur = CONFIG.gravity * Math.cos(gRad);
+    const gxCur = CONFIG.gravity * Math.sin(gRad) * CONFIG.tiltLateralBoost;
+    const gyCur = CONFIG.gravity;
     for (const f of S.fruits) {
       f.noMerge = false;
       f.age += dt;
       if (f.anim > 0) f.anim = Math.max(0, f.anim - dt * 3);
+      if (f.squash > 0) f.squash = Math.max(0, f.squash - dt * 3.2); // 落地压扁回弹
       f.vx += gxCur * dt;
       f.vy += gyCur * dt;
       const sp = Math.hypot(f.vx, f.vy);
@@ -157,9 +163,18 @@
       if (f.x - f.r < 0) { f.x = f.r; f.vx = Math.abs(f.vx) * CONFIG.restitution; }
       if (f.x + f.r > W) { f.x = W - f.r; f.vx = -Math.abs(f.vx) * CONFIG.restitution; }
       if (f.y + f.r > H) {
+        const impact = Math.abs(f.vy);
         f.y = H - f.r;
         f.vy = -Math.abs(f.vy) * CONFIG.restitution;
         f.vx *= 0.80;
+        // 第 87 轮"重量感"：硬着陆压扁 + 落地声（真空感的第三宗——落地毫无反馈）
+        if (impact > 380) {
+          f.squash = Math.min(1, impact / 1000);
+          if (performance.now() - lastImpactSfx > 160) {
+            lastImpactSfx = performance.now();
+            window.TBAudio?.play('stone', { rate: 1.3 });
+          }
+        }
       }
       // 低速强阻尼帮助堆叠稳定
       if (Math.hypot(f.vx, f.vy) < CONFIG.sleepSpeed) { f.vx *= 0.85; f.vy *= 0.85; }
@@ -207,6 +222,12 @@
           const tvx = rvx - vn * nx, tvy = rvy - vn * ny;
           a.vx += tvx * CONFIG.friction * (mb / mt); a.vy += tvy * CONFIG.friction * (mb / mt);
           b.vx -= tvx * CONFIG.friction * (ma / mt); b.vy -= tvy * CONFIG.friction * (ma / mt);
+          // 硬碰压扁（重量感）
+          if (-vn > 380) {
+            const sq = Math.min(1, -vn / 1100);
+            if (sq > (a.squash || 0)) a.squash = sq;
+            if (sq > (b.squash || 0)) b.squash = sq;
+          }
         }
       }
     }
@@ -255,8 +276,11 @@
           const gotB = applyMove(b, sb);
           const gotA = applyMove(a, -sa);
           const shortB = sb - gotB, shortA = sa - gotA;
-          if (shortB > 0.05) applyMove(a, -shortB); // b 被箱壁挡住 → a 补位
-          if (shortA > 0.05) applyMove(b, shortA);  // a 被箱壁挡住 → b 补位
+          // 第 87 轮"悬浮"修正②（v2）：只对真实卡死（差额 >0.3px）做全额补偿（含纵向）——
+          // 静置接触的微穿插（每步 ~0.15px）不补偿，否则每步把上方大果顶起 = 反重力悬浮；
+          // 只转横向的 v1 方案又解决不了纵向卡死（G 场景残留 -8.9px），故按深度分界
+          if (shortB > 0.3) applyMove(a, -shortB);
+          if (shortA > 0.3) applyMove(b, shortA);
         }
       }
       if (!moved) break;
@@ -424,7 +448,7 @@
       const k = (S.shakeMs / 250) * 6;
       ctx.translate((Math.random() - 0.5) * 2 * k, (Math.random() - 0.5) * 2 * k);
     }
-    for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim);
+    for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim, 1, f.squash || 0);
     for (const p of S.particles) {
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.beginPath();
@@ -465,7 +489,7 @@
     }
   }
 
-  function drawFruit(x, y, level, anim, mul = 1) {
+  function drawFruit(x, y, level, anim, mul = 1, squash = 0) {
     const idx = Math.min(Math.max(level, 1), chainLen()) - 1;
     const fr = FRUITS[idx];
     const scale = (1 + (anim > 0 ? anim * 0.18 : 0)) * mul;
@@ -475,11 +499,13 @@
       // 精灵图（RGBA）：按碰撞圈满幅绘制 +2% 微叠——物理接触处图边相接，
       // 消除"果与果之间有间隙、看着像没碰撞"的视觉脱节（第 66 轮）
       const dr = r * 1.02;
+      // 第 87 轮：落地压扁（重量感）——横向胀、纵向压，squash 由碰撞冲量驱动后衰减
+      const rx = dr * (1 + 0.13 * squash), ry = dr * (1 - 0.17 * squash);
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.30)';
       ctx.shadowBlur = r * 0.30;
       ctx.shadowOffsetY = r * 0.10;
-      ctx.drawImage(img, x - dr, y - dr, dr * 2, dr * 2);
+      ctx.drawImage(img, x - rx, y - ry, rx * 2, ry * 2);
       ctx.restore();
       return;
     }
@@ -768,7 +794,7 @@
     fruits: FRUITS,
     snapshot() {
       return {
-        fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy })),
+        fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy, squash: f.squash || 0 })),
         score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
         queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
         dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
