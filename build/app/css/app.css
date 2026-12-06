@@ -843,6 +843,22 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
 }
 #ws-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
+/* ── 蓝天大战（第 97/99 轮）：舞台=画布+右侧信息栏 ── */
+.af-stage { display: flex; gap: 6px; width: calc(100% - 8px); margin: 0 auto; align-items: stretch; }
+#af-canvas { flex: 1; min-width: 0; height: auto; aspect-ratio: 360 / 580; border-radius: 12px; touch-action: none; }
+.af-rail {
+  width: 86px; flex: none; display: flex; flex-direction: column; gap: 7px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px;
+  padding: 9px 8px; align-self: stretch;
+}
+.af-stat { text-align: center; }
+.af-stat .k { font-size: 9.5px; color: var(--text-dim); }
+.af-stat .v { font-size: 15px; font-weight: 800; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.af-stat .v.bullet { letter-spacing: 1px; font-size: 13px; }
+.af-stat .v.bullet.lv1 { color: #7fe7ff; }
+.af-stat .v.bullet.lv2 { color: #9dffd2; }
+.af-stat .v.bullet.lv3 { color: #ffd27a; }
+.af-stat .v.bullet.lv4 { color: #ff9de2; }
 
 /* ── 数独 ── */
 #sd-board {

@@ -1729,6 +1729,22 @@ try {
     const afTierOk = afKill.score >= 100;
     // 炸弹：清屏 + 上限 3
     const afBomb = await evalExpr(cdp, `(() => { window.__airfight.setupState({ mode: 'endless', bombs: 3, enemies: [{ type: 'e1', x: 100, y: 200 }, { type: 'e2', x: 200, y: 250 }] }); window.__airfight.useBomb(); const s1 = window.__airfight.snapshot(); const deadAll = s1.enemies.every((e) => e.dead); window.__airfight.useBomb(); window.__airfight.useBomb(); window.__airfight.useBomb(); const s2 = window.__airfight.snapshot(); return { after: s1.bombs, deadAll, capped: s2.bombs }; })()`);
+    // 吃东西（第 99 轮）：⚡火力升级子弹形态变化 / ⭐加分 + 右侧信息栏同步
+    const afPick = await evalExpr(cdp, `(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      window.__airfight.setupState({ mode: 'endless', power: 1, score: 0, hits: 1 });
+      const p1 = window.__airfight.snapshot().player;
+      window.__airfight.spawnPickup('power', p1.x, p1.y);
+      await sleep(150);
+      const s1 = window.__airfight.snapshot();
+      const p2 = window.__airfight.snapshot().player;
+      window.__airfight.spawnPickup('star', p2.x, p2.y);
+      await sleep(150);
+      const s2 = window.__airfight.snapshot();
+      const rail = document.getElementById('af-rail').textContent.replace(/\\s+/g, ' ');
+      return { power: s1.player.power, score: s2.score, rail };
+    })()`);
+    const afPickOk = afPick.power === 2 && afPick.score >= 550 && afPick.rail.includes('击落') && afPick.rail.includes('子弹 Lv.2');
     // 三星 + 闯关通关 + 首通金币（通关逻辑用测试钩直驱；击杀路径已由 combat 断言覆盖）
     await evalExpr(cdp, `window.__airfight.setupState({ mode: 'levels', levelIndex: 0, levelQuota: 2, kills: 1, hits: 0 })`);
     await evalExpr(cdp, `window.__airfight.completeLevel()`);
@@ -1757,13 +1773,15 @@ try {
     const ok = afMenu.visible && afMenu.cards === 2 && afNew.running && afNew.bombs === 1
       && Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40 && afTierOk
       && afBomb.after === 2 && afBomb.deadAll && afBomb.capped >= 0
+      && afPickOk
       && afLevelOk && afGoldOk && afPersistOk;
-    record('airfight', 'airfight', '蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/三星通关/道具计费/存档', ok ? 'PASS' : 'FAIL',
+    record('airfight', 'airfight', '蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/吃东西子弹变化/信息栏/三星通关/道具计费/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: afMenu, newGame: afNew,
         drag: { ok: Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40, px: afMoved.player },
         combat: { ok: afTierOk, score: afKill.score, kills: afKill.kills },
         bomb: { ok: afBomb.after === 2 && afBomb.deadAll, ...afBomb },
+        pickups: { ok: afPickOk, ...afPick },
         level: { ok: afLevelOk, sub: afLevel.sub },
         gold: { ok: afGoldOk, ...afGold },
         persist: { ok: afPersistOk, score: afRestored.score },

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T13:11:43.366Z",
+  "generatedAt": "2026-12-06T13:16:08.010Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003799999952316284,
+          "avgMsPerMove": 0.003199999928474426,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -776,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.6,
           "realMoves": 2
         },
         "persist": {
@@ -841,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 446
         },
         "promptAfterProgress": {
           "ok": true
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1029,16 +1029,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3201,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796562758086
+                "ms": 3201,
+                "at": 1796563021741
               }
             ]
           },
@@ -1191,7 +1191,7 @@
     {
       "id": "airfight",
       "contract": "airfight",
-      "name": "蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/三星通关/道具计费/存档",
+      "name": "蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/吃东西子弹变化/信息栏/三星通关/道具计费/存档",
       "status": "PASS",
       "details": {
         "menu": {
@@ -1212,7 +1212,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1227,6 +1227,12 @@
           "deadAll": true,
           "capped": 1
         },
+        "pickups": {
+          "ok": true,
+          "power": 2,
+          "score": 600,
+          "rail": "击落0子弹 Lv.2▮▮护盾—炸弹1/3中弹1/3"
+        },
         "level": {
           "ok": true,
           "sub": "得分 0 · 击破 1 · 中弹 0 · 星级 ★★★ · 本局金币 +6🎁 首通奖励 +1"
@@ -1235,7 +1241,7 @@
           "ok": true,
           "wallet": 5986,
           "power": 4,
-          "shield": 3000
+          "shield": 2983.3333333333335
         },
         "persist": {
           "ok": true,
@@ -1297,7 +1303,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,

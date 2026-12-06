@@ -102,8 +102,11 @@
       dead: false, wreckMs: 0,
     });
   }
-  function spawnPickup(x, y) {
-    S.pickups.push({ x, y, r: 10, vy: 60, kind: 'bomb' });
+  function spawnPickup(x, y, kind) {
+    // 第 99 轮"吃东西"：💣炸弹/⚡火力/🛡护盾/⭐加分 四种拾取
+    const kinds = ['bomb', 'power', 'star', 'shield'];
+    const k = kind || kinds[Math.floor(rng() * kinds.length)];
+    S.pickups.push({ x, y, r: 11, vy: 55, kind: k });
   }
   function burst(x, y, color, n = 12) {
     for (let i = 0; i < n; i++) {
@@ -192,15 +195,27 @@
       if (dx * dx + dy * dy < (b.r + 9) ** 2) { b.dead = true; hitPlayer(1); }
     }
     S.enemyBullets = S.enemyBullets.filter((b) => !b.dead && b.y < CONFIG.H + 20);
-    // 拾取
+    // 拾取（第 99 轮"吃东西"：四种道具各有实效）
     for (const k of S.pickups) {
       k.y += k.vy * dt;
       const dx = p.x - k.x, dy = p.y - k.y;
       if (dx * dx + dy * dy < (k.r + 16) ** 2) {
         k.dead = true;
-        if (S.bombs < CONFIG.bombMax) S.bombs++;
+        if (k.kind === 'bomb') {
+          if (S.bombs < CONFIG.bombMax) S.bombs++;
+          S.hooks.onToast?.('💣 炸弹 +1');
+        } else if (k.kind === 'power') {
+          if (p.power < 4) { p.power++; S.hooks.onToast?.(`⚡ 火力 Lv.${p.power} · 子弹变化！`); }
+          else { S.score += 300; S.hooks.onToast?.('⚡ 火力已满 +300 分'); }
+        } else if (k.kind === 'shield') {
+          p.shieldMs = CONFIG.shieldMs;
+          S.hooks.onToast?.('🛡 护盾 3 秒');
+        } else {
+          S.score += 500;
+          S.hooks.onToast?.('⭐ +500 分');
+        }
         S.score += 50;
-        window.TBAudio?.play('coin');
+        window.TBAudio?.play('coin', { rate: k.kind === 'power' ? 1.35 : 1.1 });
       }
     }
     S.pickups = S.pickups.filter((k) => !k.dead && k.y < CONFIG.H + 20);
@@ -422,11 +437,11 @@
     // 背景
     if (IMGS['plane-bg']) ctx.drawImage(IMGS['plane-bg'], 0, 0, W, H);
     else { ctx.fillStyle = '#0d1424'; ctx.fillRect(0, 0, W, H); }
-    // 拾取
+    // 拾取（"吃东西"图标）
     for (const k of S.pickups) {
-      ctx.font = '18px sans-serif';
+      ctx.font = '20px sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('💣', k.x, k.y);
+      ctx.fillText({ bomb: '💣', power: '⚡', shield: '🛡', star: '⭐' }[k.kind] || '💣', k.x, k.y);
     }
     // 敌机
     for (const e of S.enemies) {
@@ -436,9 +451,15 @@
       if (e.dead) { ctx.globalAlpha = alpha * 0.5; ctx.fillStyle = '#ffb46a'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * (1.4 - alpha * 0.4), 0, Math.PI * 2); ctx.fill(); }
       ctx.globalAlpha = 1;
     }
-    // 子弹
-    ctx.fillStyle = '#7fe7ff';
-    for (const b of S.bullets) { ctx.fillRect(b.x - 2, b.y - 8, 4, 12); }
+    // 子弹（第 99 轮：随火力变色变形态——Lv1 单发青 / Lv2 双发绿 / Lv3 三发金加宽 / Lv4 五发粉带辉光）
+    const pw = S.player.power;
+    ctx.fillStyle = pw === 1 ? '#7fe7ff' : pw === 2 ? '#9dffd2' : pw === 3 ? '#ffd27a' : '#ff9de2';
+    for (const b of S.bullets) {
+      const w = pw >= 3 ? 6 : 4;
+      if (pw >= 4) { ctx.shadowColor = '#ff9de2'; ctx.shadowBlur = 8; }
+      ctx.fillRect(b.x - w / 2, b.y - 8, w, 12);
+      ctx.shadowBlur = 0;
+    }
     ctx.fillStyle = '#ff8a6a';
     for (const b of S.enemyBullets) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
     // 玩家
@@ -466,6 +487,18 @@
     if (waveEl) waveEl.textContent = S.mode === 'levels' ? `${S.kills}/${S.levelQuota}` : `第 ${S.wave} 波`;
     if (bombsEl) bombsEl.textContent = '💣'.repeat(S.bombs) + '☆'.repeat(Math.max(0, CONFIG.bombMax - S.bombs));
     if (earnEl) earnEl.textContent = (S.coinsEarned >= 0 ? '+' : '') + S.coinsEarned;
+    // 右侧信息栏（第 99 轮）：击落数/子弹形态/护盾/炸弹
+    const rail = document.getElementById('af-rail');
+    if (rail) {
+      const pw = S.player.power;
+      const bulletGlyph = ['', '▮', '▮▮', '▮▮▮', '▮▮▮▮▮'][pw] || '';
+      rail.innerHTML =
+        `<div class="af-stat"><div class="k">击落</div><div class="v">${S.kills}</div></div>` +
+        `<div class="af-stat"><div class="k">子弹 Lv.${pw}</div><div class="v bullet lv${pw}">${bulletGlyph}</div></div>` +
+        `<div class="af-stat"><div class="k">护盾</div><div class="v">${S.player.shieldMs > 0 ? Math.ceil(S.player.shieldMs / 1000) + 's' : '—'}</div></div>` +
+        `<div class="af-stat"><div class="k">炸弹</div><div class="v">${S.bombs}/${CONFIG.bombMax}</div></div>` +
+        `<div class="af-stat"><div class="k">中弹</div><div class="v">${S.hits}/3</div></div>`;
+    }
     const bb = document.getElementById('af-bomb');
     if (bb) bb.textContent = S.bombs > 0 ? `💣 投弹 ×${S.bombs}` : `💣 补给 · ${CONFIG.bombCost} 金币`;
     const rb = document.getElementById('af-revive');
@@ -631,6 +664,10 @@
       if (x != null) e.x = x;
       if (y != null) e.y = y;
       return { type: e.type, x: e.x, y: e.y };
+    },
+    spawnPickup(kind, x, y) {
+      spawnPickup(x ?? S.player.x, y ?? S.player.y - 60, kind);
+      render();
     },
     useBomb, useShield, usePower, revive,
     pickUpgrade,

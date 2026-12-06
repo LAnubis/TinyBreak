@@ -769,7 +769,11 @@
       <div class="score-box"><b>炸弹</b><strong id="af-bombs">💣</strong></div>
       <div class="score-box"><b>本局金币</b><strong id="af-earn">+0</strong></div>
     </div>
-    <canvas id="af-canvas" width="360" height="580"></canvas>
+    <div class="af-stage">
+      <canvas id="af-canvas" width="360" height="580"></canvas>
+      <!-- 右侧信息栏（第 99 轮）：击落/子弹形态/护盾/炸弹/中弹 -->
+      <div class="af-rail" id="af-rail"></div>
+    </div>
     <div class="actions">
       <button id="af-bomb">💣 投弹 ×1</button>
       <button id="af-shield">🛡 护盾 · 15 金币</button>
