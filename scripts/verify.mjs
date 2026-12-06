@@ -1542,6 +1542,8 @@ try {
     const wsSegOrder = await evalExpr(cdp, `(() => [...document.querySelectorAll('#ws-board .ws-bottle[data-idx="0"] .ws-seg')].map((s) => s.style.background).join())()`);
     const wsClickBottle = async (idx) => { await click(cdp, `#ws-board .ws-bottle[data-idx="${idx}"]`); await sleep(120); };
     await wsClickBottle(0); await wsClickBottle(2);   // b0 顶部两个 1 → 空瓶
+    // 第 79 轮回归：倒水动画真实存在（倾斜瓶 + 液柱；曾被 render() 重建抹掉）
+    const wsAnim = await evalExpr(cdp, `({ pour: document.querySelectorAll('.ws-bottle.pour-left, .ws-bottle.pour-right').length, stream: document.querySelectorAll('.ws-stream').length })`);
     const wsAfter1 = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { b2: s.bottles[2], moves: s.moves }; })()`);
     await wsClickBottle(1); await wsClickBottle(0);   // b1 顶部两个 0 → 并入 b0 封口
     const wsAfter2 = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { b0: s.bottles[0], moves: s.moves }; })()`);
@@ -1594,6 +1596,7 @@ try {
 
     const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 5 && wsNew.board === 5 && wsNew.started
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
+      && wsAnim.pour === 1 && wsAnim.stream === 1
       && wsAfter1.moves === 1 && wsAfter1.b2 && wsAfter1.b2.length === 2
       && wsAfter2.moves === 2 && wsAfter2.b0 && wsAfter2.b0.length === 4
       && wsAfterBad.moves === 2 && wsAfterBad.sel === -1
@@ -1606,7 +1609,7 @@ try {
       {
         menu: wsMenu,
         newGame: wsNew,
-        pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder },
+        pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder, anim: wsAnim },
         illegal: { ok: wsAfterBad.moves === 2 && wsAfterBad.sel === -1, ...wsAfterBad },
         win: { ok: wsWinOk, moves: wsWin.moves, par: wsWin.par, overlay: wsWin.overlay },
         undo: { ok: wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1, ...wsUndo },

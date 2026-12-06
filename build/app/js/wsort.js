@@ -308,11 +308,11 @@
       return false;
     }
     S.undoStack.push({ bottles: S.bottles.map((b) => b.slice()), moves: S.moves, sealed: S.sealedCount });
+    const colorIdx = src[src.length - 1];
     applyMove(S.bottles, from, to);
     S.moves++;
     S.sel = -1;
     S.hintPair = null;
-    playPourAnim(from, to, src[src.length - 1]);
     window.TBAudio?.play('pour');
     // 封口爽点：目标瓶满 4 同色
     if (dst.length === CONFIG.capacity && topChunk(dst) === CONFIG.capacity) {
@@ -321,6 +321,9 @@
     }
     render();
     persist();
+    // ★ 动画必须在 render() 之后撒——render 重建 DOM 会抹掉动画类/液柱
+    //  （第 79 轮修复：此前动画挂上即被 render 清除，一帧都显示不出来）
+    playPourAnim(from, to, colorIdx);
     if (isSolved(S.bottles)) { settleWin(); return true; }
     if (!legalMoves(S.bottles).length) { showDead(); }
     return true;

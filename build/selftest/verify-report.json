@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T04:50:23.748Z",
+  "generatedAt": "2026-12-06T05:12:17.693Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004799999952316284,
+          "avgMsPerMove": 0.004399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8666666666666667,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "Z",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "Z",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1006,7 +1006,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796532675548
+                "at": 1796533989981
               }
             ]
           },
@@ -1063,7 +1063,11 @@
             ],
             "moves": 2
           },
-          "segOrder": "rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)"
+          "segOrder": "rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)",
+          "anim": {
+            "pour": 1,
+            "stream": 1
+          }
         },
         "illegal": {
           "ok": true,
