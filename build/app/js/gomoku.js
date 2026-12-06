@@ -758,10 +758,18 @@
         this.undo(false);
       });
       btnRestart.addEventListener('click', (e) => {
-        if (e.target.classList.contains('armed')) {
+        // 第 68 轮：终局一键重开；重开显式携带技能/模式上下文（修"技能局重开变经典"）
+        const restart = () => this.newGame({ mode: this.mode, aiLevel: this.aiLevel, skills: this.skillMode });
+        if (this.over) {
           btnRestart.classList.remove('armed');
           btnRestart.textContent = '重新开始';
-          this.newGame();
+          restart();
+          return;
+        }
+        if (e.currentTarget.classList.contains('armed')) {
+          btnRestart.classList.remove('armed');
+          btnRestart.textContent = '重新开始';
+          restart();
         } else this.restartArm();
       });
       // ⚡ 技能按钮：爆炸/飞沙进入瞄准态；时光倒流/静如止水即时释放

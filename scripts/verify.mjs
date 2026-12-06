@@ -1428,12 +1428,24 @@ try {
     await click(cdp, '#suika-menu-back');
     await sleep(150);
     const skHubOk = await evalExpr(cdp, `!document.getElementById('view-hub').classList.contains('hidden')`);
+    // 第 68 轮回归：终局一键重开（单击 #suika-restart 直开新局，无需两段确认）
+    await evalExpr(cdp, 'window.__gamebox.showView("suikagame")');
+    await sleep(120);
+    await evalExpr(cdp, `window.__suika.setupState({ fruits: [
+      { level: 11, x: 180, y: 477 }, { level: 10, x: 180, y: 285 }, { level: 9, x: 180, y: 118 },
+    ], queue: [1, 2], drops: 12, score: 500 })`);
+    await evalExpr(cdp, 'window.__suika.step(3200)');
+    const skOver2 = await evalExpr(cdp, 'window.__suika.snapshot().over');
+    await click(cdp, '#suika-restart');
+    await sleep(200);
+    const skOneTap = await evalExpr(cdp, `(() => { const s = window.__suika.snapshot(); return { score: s.score, over: s.over, fruits: s.fruits.length, btn: document.getElementById('suika-restart').textContent }; })()`);
+    const skOneTapOk = skOver2 === true && skOneTap.score === 0 && !skOneTap.over && skOneTap.fruits === 0 && skOneTap.btn === '重新开始';
 
     const ok = skMenu.visible && skMenu.start && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
       && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
       && skMergeOk && skPersistOk && skOverOk
       && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
-      && skBackOk && skHubOk;
+      && skBackOk && skHubOk && skOneTapOk;
     record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: skMenu,
@@ -1443,6 +1455,7 @@ try {
         persist: { ok: skPersistOk, score: skRestored.score, fruits: skRestored.fruits.length },
         gameOver: { ok: skOverOk, view: skViewOk, overlay: skOver.overlay, records: skOver.records, walletDelta: skOver.wallet - skWalletBefore },
         restart: { ok: skAgain.score === 0 && skAgain.fruits === 0, ...skAgain },
+        oneTapRestart: { ok: skOneTapOk, over2: skOver2, ...skOneTap },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
@@ -1576,8 +1589,17 @@ try {
     await sleep(300);
     const skRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const skPersistOk = skRestored.skillMode === true && skRestored.mana[1] === 123;
+    // 第 68 轮回归：技能局重开（两段确认第二击）必须保留技能模式（曾丢成经典）
+    await evalExpr(cdp, 'window.__gamebox.showView("gomokugame")');
+    await sleep(120);
+    await click(cdp, '#gm-restart');
+    await sleep(120);
+    await click(cdp, '#gm-restart');
+    await sleep(250);
+    const skRestart = await evalExpr(cdp, `(() => { const s = window.__gomoku.snapshot(); return { skillMode: s.skillMode, bar: !document.getElementById('gm-skills').classList.contains('hidden') }; })()`);
+    const skRestartOk = skRestart.skillMode === true && skRestart.bar;
 
-    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 20 && skBlastOk && skBanner && skAim.on && skAim.off && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk;
+    const ok = sk0.skillMode && sk0.bar && sk0.mana1 === 20 && skBlastOk && skBanner && skAim.on && skAim.off && skRewindOk && skFreezeOk && skMoveOk && skAiOk && skPersistOk && skRestartOk;
     record('gomoku-skill', 'gomoku', '技能对战：内力/四技能/中央横幅/瞄准取消/AI 用技能/存档', ok ? 'PASS' : 'FAIL',
       {
         entry: sk0,
@@ -1589,6 +1611,7 @@ try {
         move: { ok: skMoveOk, ...skMove },
         aiSkill: { ok: skAiOk, ...skAi },
         persist: { ok: skPersistOk, mana: skRestored.mana },
+        skillRestart: { ok: skRestartOk, ...skRestart },
       }, { screenshots: skShots });
   } catch (e) {
     record('gomoku-skill', 'gomoku', '技能对战', 'FAIL', { error: String(e) });

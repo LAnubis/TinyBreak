@@ -437,7 +437,14 @@
         tracking = false;
       }, { passive: true });
       btnRestart.addEventListener('click', (e) => {
-        if (e.target.classList.contains('armed')) {
+        // 第 68 轮：终局一键重开（进行中仍保留两段确认防误触）
+        if (this.over) {
+          btnRestart.classList.remove('armed');
+          btnRestart.textContent = '重新开始';
+          this.newGame();
+          return;
+        }
+        if (e.currentTarget.classList.contains('armed')) {
           btnRestart.classList.remove('armed');
           btnRestart.textContent = '重新开始';
           this.newGame();

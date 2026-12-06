@@ -89,11 +89,27 @@ const c = await ev('window.__suika.snapshot()');
 const cOk = c.fruits.some((f) => f.level === 4) && !c.fruits.some((f) => f.level === 3);
 console.log(`C 慢速贴边（重叠仅 0.4px）：${cOk ? '已合成 ✓（一触即合）' : '未合成 ✗（仍被弹开）'} · 果数=${c.fruits.length} · 合成次数=${c.totalMerges}`);
 
+// D：小果挤大果（第 68 轮回归）：大果两侧塞满小果+顶部压载 → 测大果横向位移
+const D_FRUITS = [
+  { level: 8, x: 180, y: 513 },                       // 大果（桃子 r=67）落地中央
+  { level: 2, x: 93, y: 556 }, { level: 2, x: 93, y: 508 }, { level: 2, x: 93, y: 460 },   // 左列小果（贴大果）
+  { level: 3, x: 93, y: 406 }, { level: 3, x: 93, y: 346 },                                // 左侧压载
+  { level: 2, x: 267, y: 556 }, { level: 2, x: 267, y: 508 },                              // 右列小果
+  { level: 3, x: 267, y: 406 },                                                            // 右侧压载
+];
+await ev(`window.__suika.setupState({ fruits: ${JSON.stringify(D_FRUITS)}, queue: [1, 2], drops: 5 })`);
+await ev('window.__suika.step(3500)');
+const d = await ev('window.__suika.snapshot()');
+const dBig = d.fruits.find((f) => f.level === 8);
+const dShift = dBig ? Math.abs(dBig.x - 180) : Infinity;
+console.log(`D 小果挤大果：大果横向位移 ${dShift.toFixed(1)}px（${dShift < 4 ? '✓ 不被挤动' : '✗ 被挤动'}，阈值 4px）`);
+
 console.log('结论：');
 console.log(`  A（堆顶合成）: ${a != null ? `判负 ✓（符合规则，t≈${a}ms = 1s 新果宽限 + 1.5s 缓冲，非合成瞬间死）` : '未判负（压线未触发，需查）'}`);
 console.log(`  B（低位合成）: ${b == null ? '未判负 ✓ 正常' : `判负 ✗ 疑似误判 t≈${b}ms`}`);
 console.log(`  C（慢速贴边）: ${cOk ? '一触即合 ✓' : '被弹开 ✗ 需修'}`);
+console.log(`  D（小果挤大果）: 位移 ${dShift.toFixed(1)}px ${dShift < 4 ? '✓' : '✗'}`);
 
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 4 ? 0 : 1);

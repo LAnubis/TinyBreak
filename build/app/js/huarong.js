@@ -303,6 +303,15 @@
     },
 
     restartArm() {
+      // 第 68 轮：终局一键重开（进行中仍保留两段确认防误触）
+      if (this.over) {
+        delete btnRestart.dataset.armed;
+        btnRestart.textContent = '重新开始';
+        btnRestart.classList.remove('danger');
+        btnRestart.classList.add('primary');
+        this.newGame(this.size);
+        return;
+      }
       if (btnRestart.dataset.armed === '1') {
         delete btnRestart.dataset.armed;
         btnRestart.textContent = '重新开始';

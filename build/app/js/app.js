@@ -766,7 +766,8 @@
     onBackToHub() { showView('hub'); },
   });
   $('#gm-again').addEventListener('click', () => {
-    window.GameGomoku.newGame();
+    // 第 68 轮：显式携带技能/模式上下文（修"技能局再来一局变经典"）
+    window.GameGomoku.newGame({ mode: window.GameGomoku.mode, aiLevel: window.GameGomoku.aiLevel, skills: window.GameGomoku.skillMode });
   });
   $('#gm-to-hub').addEventListener('click', () => showView('hub'));
   /* ── 连连看 ── */

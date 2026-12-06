@@ -158,10 +158,20 @@
           continue;
         }
         const nx = dx / dist, ny = dy / dist;
-        const ma = a.r * a.r, mb = b.r * b.r, mt = ma + mb;
+        // 质量按 r⁴（第 68 轮：面积/体积量纲下小果仍能挤动大果——实测 11px/7.8px；
+        // r⁴ 使同尺寸接触行为不变、大小差惯性陡增）
+        const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
         const corr = overlap * 0.8;
-        a.x -= nx * corr * (mb / mt); a.y -= ny * corr * (mb / mt);
-        b.x += nx * corr * (ma / mt); b.y += ny * corr * (ma / mt);
+        // 准静态近似：质量比 ≥4:1 时位置修正全由小果承担（大果作静态碰撞体），
+        // 消除小果逐帧蠕变挤动大果的残余位移（r⁴ 后仍有 5.5px 累计）
+        if (ma >= mb * 4) {
+          b.x += nx * corr; b.y += ny * corr;
+        } else if (mb >= ma * 4) {
+          a.x -= nx * corr; a.y -= ny * corr;
+        } else {
+          a.x -= nx * corr * (mb / mt); a.y -= ny * corr * (mb / mt);
+          b.x += nx * corr * (ma / mt); b.y += ny * corr * (ma / mt);
+        }
         const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
         const vn = rvx * nx + rvy * ny;
         if (vn < 0) {
@@ -211,7 +221,7 @@
   function doMerge(a, b) {
     a.dead = b.dead = true;
     const lv = a.level + 1;
-    const ma = a.r * a.r, mb = b.r * b.r, mt = ma + mb;
+    const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
     const x = (a.x * ma + b.x * mb) / mt, y = (a.y * ma + b.y * mb) / mt;
     const vx = (a.vx + b.vx) / 2 * 0.4, vy = (a.vy + b.vy) / 2 * 0.4;
     S.totalMerges++;
@@ -550,7 +560,14 @@
     });
     if (btnRestart) {
       btnRestart.addEventListener('click', (e) => {
-        if (e.target.classList.contains('armed')) {
+        // 第 68 轮：终局一键重开（进行中仍保留两段确认防误触）
+        if (S.over) {
+          btnRestart.classList.remove('armed');
+          btnRestart.textContent = '重新开始';
+          Svc.newGame();
+          return;
+        }
+        if (e.currentTarget.classList.contains('armed')) {
           btnRestart.classList.remove('armed');
           btnRestart.textContent = '重新开始';
           Svc.newGame();
