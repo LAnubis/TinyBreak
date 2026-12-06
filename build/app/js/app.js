@@ -423,19 +423,27 @@
         $('#hs2-val').textContent = fmtDurMin(topTime.ps.totalMs);
       }
     }
-    // 每日签到条（第 56 轮：手动签到）
+    // 每日签到条（第 56 轮：手动签到；第 81 轮首页留签到条、金币卡迁设置）
     const di = window.Coins.dailyInfo();
+    const dsDots = Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('');
     const ds = $('#daily-strip');
     if (ds) {
       ds.innerHTML = `
         <div class="ds-day">📅 第 ${di.day}/7 天 · 累计 ${di.totalClaims} 天</div>
-        <div class="ds-dots">${Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('')}</div>
+        <div class="ds-dots">${dsDots}</div>
         <button id="daily-claim-btn" class="ds-btn${di.claimed ? ' done' : ''}" ${di.claimed ? 'disabled' : ''}>${di.claimed ? '今日已签 ✓' : `签到 +${di.amount}`}</button>`;
       $('#daily-claim-btn')?.addEventListener('click', () => {
         const r = window.Coins.claimDaily();
         if (r) showToast(`📅 签到成功 +${r.amount} 金币（第 ${r.day} 天）`);
         renderHub();
       });
+    }
+    const dss = $('#daily-strip-set');
+    if (dss) {
+      dss.innerHTML = `
+        <div class="ds-day">📅 第 ${di.day}/7 天 · 累计 ${di.totalClaims} 天</div>
+        <div class="ds-dots">${dsDots}</div>
+        <div class="ds-state">${di.claimed ? '今日已签 ✓' : '今日未签 · 去首页签到'}</div>`;
     }
     renderGames();
     renderSkins();

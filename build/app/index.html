@@ -37,14 +37,8 @@
 
     <!-- 面板：大厅 -->
     <section class="panel" id="panel-hub">
-      <div class="wallet">
-        <div class="wallet-left">
-          <div class="wallet-label"><span class="coin-dot"></span>我的金币</div>
-          <div class="wallet-value" id="wallet-value">0</div>
-          <div class="wallet-delta" id="wallet-delta">累计获得 0</div>
-        </div>
-        <div class="daily-strip" id="daily-strip"></div>
-      </div>
+      <!-- 第 81 轮（方案 A）：金币卡迁设置，首页只留签到条 -->
+      <div class="daily-strip daily-pill" id="daily-strip"></div>
 
       <!-- 第 70 轮：首页统计带（最常玩/玩得最久；无数据时整块隐藏） -->
       <div class="home-band hidden" id="home-stats-band">
@@ -77,6 +71,15 @@
 
     <!-- 面板：设置 -->
     <section class="panel hidden" id="panel-settings">
+      <!-- 第 81 轮：钱包+签到状态自首页迁入 -->
+      <div class="wallet">
+        <div class="wallet-left">
+          <div class="wallet-label"><span class="coin-dot"></span>我的金币</div>
+          <div class="wallet-value" id="wallet-value">0</div>
+          <div class="wallet-delta" id="wallet-delta">累计获得 0</div>
+        </div>
+        <div class="daily-strip" id="daily-strip-set"></div>
+      </div>
       <div class="sec-title"><span>设置</span></div>
       <div class="setting-row" id="row-to-skins"><span>🎨 主题皮肤</span><span class="sec-more" id="active-skin-name">›</span></div>
       <div class="setting-row" id="row-audio"><span>🔊 音效</span><span class="badge" id="audio-toggle">开</span></div>
