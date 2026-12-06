@@ -671,7 +671,46 @@ html, body {
 .ws-board.many .ws-bottle { width: 41px; height: 150px; }
 .ws-bottle.sel { transform: translateY(-12px); border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
 .ws-bottle.hint { border-color: var(--accent-solid); animation: bump .5s ease 2; }
-.ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 16px rgba(46, 230, 198, .35); }
+.ws-bottle.sealed { border-color: var(--accent-solid); } /* 状态标记留细边；第 90 轮常驻辉光撤除——光影只在封口瞬间绽放后消散 */
+/* 封口光影（第 90 轮）：光环爆发 + 高光扫过 + 星屑，随后全部消散 */
+.ws-seal-glow {
+  position: absolute; inset: -5px; border-radius: inherit; pointer-events: none; z-index: 4;
+  box-shadow: 0 0 22px 5px var(--c), 0 0 44px 12px rgba(255, 255, 255, .22);
+  opacity: 0; animation: sealGlow .85s ease-out forwards;
+}
+@keyframes sealGlow {
+  0% { opacity: 0; transform: scale(.82); }
+  18% { opacity: .95; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+.ws-seal-sweep {
+  position: absolute; left: 0; right: 0; height: 34%; top: 100%; pointer-events: none; z-index: 4;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .72), transparent);
+  mix-blend-mode: screen; border-radius: inherit;
+  animation: sealSweep .72s ease-in-out forwards;
+}
+@keyframes sealSweep {
+  0% { top: 100%; opacity: 0; }
+  22% { opacity: .92; }
+  100% { top: -34%; opacity: 0; }
+}
+.ws-spark {
+  position: absolute; left: 50%; top: 28%; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 8px var(--c);
+  pointer-events: none; z-index: 5; opacity: 0;
+  animation: sparkFly .95s ease-out forwards;
+}
+@keyframes sparkFly {
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+.ws-bottle.sealing { animation: sealPop .62s cubic-bezier(.2, .9, .3, 1.35); z-index: 3; }
+@keyframes sealPop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-7px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
 /* 每单位液体 = 1/4 瓶高（容量 4），空余留在瓶口——
    原 flex:1 平分瓶高会让 1 格水画成满瓶（第 80 轮修复） */
 .ws-seg { flex: 0 0 25%; min-height: 0; }

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T07:35:34.334Z",
+  "generatedAt": "2026-12-06T07:39:49.553Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005199999928474426,
+          "avgMsPerMove": 0.0032000000476837156,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -757,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.5333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -822,7 +822,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 445
         },
         "promptAfterProgress": {
           "ok": true
@@ -869,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1010,16 +1010,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3201,
+          "closedMs": 3200,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3201,
-            "lastMs": 3201,
+            "totalMs": 3200,
+            "lastMs": 3200,
             "log": [
               {
-                "ms": 3201,
-                "at": 1796542586434
+                "ms": 3200,
+                "at": 1796542841956
               }
             ]
           },
@@ -1204,7 +1204,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,

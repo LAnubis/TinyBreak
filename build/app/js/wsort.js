@@ -224,7 +224,7 @@
 
   /* ── 倒水动画（第 89 轮水流版）：抬瓶→倾斜→SVG 抛物线水柱（描边绘制+高光沿弧流动）
      + 飞溅液滴 + 目标液面涨。数据即时结算、动画补拍（连点不卡手） ── */
-  function playPourAnim(from, to, colorIdx) {
+  function playPourAnim(from, to, colorIdx, doFill = true) {
     if (!boardEl) return;
     const els = boardEl.querySelectorAll('.ws-bottle');
     const srcEl = els[from], dstEl = els[to];
@@ -271,11 +271,44 @@
       boardEl.appendChild(drop);
       setTimeout(() => drop.remove(), 700);
     }
-    // 目标液面涨 + 落点涟漪
-    dstEl.classList.remove('filling');
-    void dstEl.offsetWidth;
-    dstEl.classList.add('filling');
-    setTimeout(() => dstEl.classList.remove('filling'), 360);
+    // 目标液面涨 + 落点涟漪（封口时由 playSealAnim 接管，避免双重 transform 动画）
+    if (doFill) {
+      dstEl.classList.remove('filling');
+      void dstEl.offsetWidth;
+      dstEl.classList.add('filling');
+      setTimeout(() => dstEl.classList.remove('filling'), 360);
+    }
+  }
+
+  /* ── 封口光影（第 90 轮）：光环爆发 + 高光从瓶底扫向瓶口 + 星屑飞散，随后全部消散 ── */
+  function playSealAnim(idx, colorIdx) {
+    if (!boardEl) return;
+    const el = boardEl.querySelectorAll('.ws-bottle')[idx];
+    if (!el) return;
+    const color = COLORS[colorIdx] || '#ffffff';
+    const glow = document.createElement('div');
+    glow.className = 'ws-seal-glow';
+    glow.style.setProperty('--c', color);
+    el.appendChild(glow);
+    setTimeout(() => glow.remove(), 900);
+    const sweep = document.createElement('div');
+    sweep.className = 'ws-seal-sweep';
+    el.appendChild(sweep);
+    setTimeout(() => sweep.remove(), 800);
+    for (let i = 0; i < 5; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'ws-spark';
+      sp.style.setProperty('--c', color);
+      sp.style.setProperty('--tx', ((i - 2) * 13 + (i % 2 ? 7 : -7)) + 'px');
+      sp.style.setProperty('--ty', (-34 - (i % 3) * 13) + 'px');
+      sp.style.animationDelay = (i * 65) + 'ms';
+      el.appendChild(sp);
+      setTimeout(() => sp.remove(), 1150);
+    }
+    el.classList.remove('sealing');
+    void el.offsetWidth;
+    el.classList.add('sealing');
+    setTimeout(() => el.classList.remove('sealing'), 700);
   }
   function elapsed() {
     return S.started && !S.over ? Date.now() - S.startTs : S.elapsedMs;
@@ -337,16 +370,18 @@
     S.sel = -1;
     S.hintPair = null;
     window.TBAudio?.play('pour');
-    // 封口爽点：目标瓶满 4 同色
-    if (dst.length === CONFIG.capacity && topChunk(dst) === CONFIG.capacity) {
-      S.sealedCount++;
-      window.TBAudio?.play('seal', { rate: Math.min(2.2, 1 + (S.sealedCount - 1) * 0.12) });
-    }
+    // 封口：目标瓶满 4 同色
+    const sealedNow = dst.length === CONFIG.capacity && topChunk(dst) === CONFIG.capacity;
     render();
     persist();
     // ★ 动画必须在 render() 之后撒——render 重建 DOM 会抹掉动画类/液柱
     //  （第 79 轮修复：此前动画挂上即被 render 清除，一帧都显示不出来）
-    playPourAnim(from, to, colorIdx);
+    playPourAnim(from, to, colorIdx, !sealedNow);
+    if (sealedNow) {
+      S.sealedCount++;
+      window.TBAudio?.play('seal', { rate: Math.min(2.2, 1 + (S.sealedCount - 1) * 0.12) });
+      playSealAnim(to, colorIdx); // 第 90 轮：满瓶光影绽放后消散
+    }
     if (isSolved(S.bottles)) { settleWin(); return true; }
     if (!legalMoves(S.bottles).length) { showDead(); }
     return true;

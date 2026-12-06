@@ -103,6 +103,31 @@ const unitOk = units.one.every((r) => r > 0.18 && r < 0.30)
   && units.four.every((r) => r > 0.18 && r < 0.30);
 console.log(`液面刻度：1格=${units.one} 3格=${units.three} 4格=${units.four} → ${unitOk ? '✅ 每格 1/4 瓶' : '✗ 刻度不对（应≈0.25/格）'}`);
 
+// 封口光影（第 90 轮）：满瓶瞬间光环/高光/星屑出现，随后消散
+await ev(`window.__wsort.setupLevel({ levelIndex: 0, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
+await sleep(120);
+await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="0"]').click()`);
+await sleep(60);
+await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="2"]').click()`); // 倒出 1
+await sleep(420);
+await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="1"]').click()`);
+await sleep(60);
+await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="0"]').click()`); // 并入 → 封口
+await sleep(150);
+const seal = await ev(`(() => ({
+  glow: document.querySelectorAll('.ws-seal-glow').length,
+  sweep: document.querySelectorAll('.ws-seal-sweep').length,
+  sparks: document.querySelectorAll('.ws-spark').length,
+}))()`);
+const msgSeal = await send('Page.captureScreenshot', { format: 'png' });
+const dataSeal = msgSeal.result && msgSeal.result.data;
+if (dataSeal) {
+  writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '36-wsort-seal.png'), Buffer.from(dataSeal, 'base64'));
+  console.log('封口光影截图: build/selftest/shots/36-wsort-seal.png');
+}
+const sealOk = seal.glow === 1 && seal.sweep === 1 && seal.sparks >= 3;
+console.log(`封口光影：光环 ${seal.glow} · 扫光 ${seal.sweep} · 星屑 ${seal.sparks} → ${sealOk ? '✅ 光影绽放' : '✗ 光影缺失'}`);
+
 chrome.kill();
 server.kill();
-process.exit(ok && unitOk ? 0 : 1);
+process.exit(ok && unitOk && sealOk ? 0 : 1);
