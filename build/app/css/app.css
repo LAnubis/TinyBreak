@@ -589,34 +589,101 @@ html, body {
 /* ── 清泉分流（wsort）：倒水排序（第 75 轮） ── */
 #view-wsortgame { position: relative; }
 .ws-board {
-  display: flex; flex-wrap: wrap; gap: 14px 12px; justify-content: center; align-content: flex-start;
-  width: calc(100% - 20px); margin: 4px auto 0; padding: 12px 4px;
+  display: flex; flex-wrap: wrap; gap: 22px 14px; justify-content: center; align-items: flex-end;
+  width: calc(100% - 20px); margin: 4px auto 0; padding: 16px 4px 10px;
 }
+/* 瓶体 + 内胆（液体裁剪圆角）；第 77 轮瓶身皮肤重设计：轮廓/瓶颈/瓶塞/配色四重差异 */
 .ws-bottle {
-  width: 46px; height: 158px; flex: none;
-  border: 3px solid rgba(255, 255, 255, .22);
-  border-radius: 10px 10px 18px 18px;
-  background: rgba(255, 255, 255, .05);
-  display: flex; flex-direction: column-reverse;
-  overflow: hidden; cursor: pointer;
-  transition: transform .15s ease, border-color .15s ease;
+  position: relative; width: 48px; height: 164px; flex: none;
+  border: 3px solid rgba(255, 255, 255, .30);
+  border-radius: 10px 10px 22px 22px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 32%, rgba(255, 255, 255, .08));
+  cursor: pointer; transition: transform .15s ease, border-color .15s ease;
 }
+.ws-liquid { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: inherit; }
 .ws-bottle.sel { transform: translateY(-12px); border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
 .ws-bottle.hint { border-color: var(--accent-solid); animation: bump .5s ease 2; }
-.ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 14px rgba(46, 230, 198, .25); }
+.ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 16px rgba(46, 230, 198, .35); }
 .ws-seg { flex: 1; min-height: 0; }
-/* 瓶身皮肤（纯视觉，金币商店） */
-.ws-board.style-tube .ws-bottle { border-radius: 23px 23px 10px 10px; border-width: 2px; }
-.ws-board.style-flask .ws-bottle { border-radius: 6px 6px 24px 24px; }
-.ws-board.style-vintage .ws-bottle { border-radius: 15px 15px 22px 22px; border-width: 4px; background: rgba(255, 255, 255, .08); }
+/* ── 瓶身皮肤 ① 玻璃瓶（默认/免费）：厚壁直身 + 瓶口圈 ── */
+.ws-bottle.style-glass::before {
+  content: ''; position: absolute; top: -7px; left: 3px; right: 3px; height: 11px;
+  border: 3px solid rgba(255, 255, 255, .32); border-radius: 6px;
+}
+/* ── ② 试管（20 币）：细长全圆底 + 冰蓝薄壁 ── */
+.ws-bottle.style-tube {
+  width: 34px; height: 178px; border-width: 2px; border-color: rgba(160, 210, 255, .5);
+  border-radius: 15px 15px 17px 17px;
+  background: linear-gradient(90deg, rgba(160, 210, 255, .14), rgba(160, 210, 255, .03) 35%, rgba(160, 210, 255, .09));
+}
+.ws-bottle.style-tube::before {
+  content: ''; position: absolute; top: -5px; left: 2px; right: 2px; height: 8px;
+  border: 2px solid rgba(160, 210, 255, .55); border-radius: 5px;
+}
+/* ── ③ 烧瓶（35 币）：宽肩矮身 + 细颈 ── */
+.ws-bottle.style-flask {
+  width: 58px; height: 138px; border-radius: 10px 10px 26px 26px;
+}
+.ws-bottle.style-flask::before {
+  content: ''; position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 32px; border: 3px solid rgba(255, 255, 255, .30); border-bottom: 0;
+  border-radius: 8px 8px 0 0; background: rgba(255, 255, 255, .05);
+}
+/* ── ④ 复古瓶（50 币）：圆腹 + 长颈 + 软木塞 + 琥珀色调 ── */
+.ws-bottle.style-vintage {
+  width: 54px; height: 140px; border-radius: 28px 28px 18px 18px;
+  border-color: rgba(255, 200, 140, .38);
+  background: linear-gradient(90deg, rgba(255, 190, 110, .16), rgba(255, 190, 110, .04) 35%, rgba(255, 190, 110, .10));
+}
+.ws-bottle.style-vintage::before {
+  content: ''; position: absolute; top: -27px; left: 50%; transform: translateX(-50%);
+  width: 16px; height: 29px; border: 3px solid rgba(255, 200, 140, .38); border-bottom: 0;
+  border-radius: 6px 6px 0 0; background: rgba(255, 190, 110, .08);
+}
+.ws-bottle.style-vintage::after {
+  content: ''; position: absolute; top: -39px; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 14px; border-radius: 4px; background: #b07a45; border: 2px solid rgba(255, 220, 180, .35);
+}
+/* 皮肤选择器（小样同款轮廓） */
 .ws-styles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .ws-style {
-  flex: 1 1 44%; min-width: 140px; display: flex; align-items: center; gap: 10px;
+  flex: 1 1 44%; min-width: 140px; display: flex; align-items: center; gap: 12px;
   background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: var(--radius-card);
   padding: 10px 12px; cursor: pointer; font: inherit; color: var(--text);
 }
 .ws-style.on { border-color: var(--accent-solid); }
-.ws-style .sw { width: 22px; height: 40px; border: 2px solid rgba(255, 255, 255, .35); border-radius: 6px 6px 10px 10px; flex: none; }
+.ws-style .sw {
+  width: 26px; height: 44px; flex: none; position: relative;
+  border: 2px solid rgba(255, 255, 255, .35); border-radius: 6px 6px 11px 11px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+}
+.ws-style[data-style="glass"] .sw::before {
+  content: ''; position: absolute; top: -4px; left: 2px; right: 2px; height: 6px;
+  border: 2px solid rgba(255, 255, 255, .35); border-radius: 3px;
+}
+.ws-style[data-style="tube"] .sw {
+  width: 17px; border-width: 2px; border-color: rgba(160, 210, 255, .55); border-radius: 9px;
+  background: linear-gradient(90deg, rgba(160, 210, 255, .16), rgba(160, 210, 255, .05));
+}
+.ws-style[data-style="flask"] .sw {
+  width: 30px; height: 36px; margin-top: 8px; border-radius: 5px 5px 12px 12px;
+}
+.ws-style[data-style="flask"] .sw::before {
+  content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  width: 9px; height: 11px; border: 2px solid rgba(255, 255, 255, .35); border-bottom: 0; border-radius: 3px 3px 0 0;
+}
+.ws-style[data-style="vintage"] .sw {
+  width: 28px; height: 36px; margin-top: 8px; border-radius: 14px 14px 9px 9px;
+  border-color: rgba(255, 200, 140, .42); background: linear-gradient(90deg, rgba(255, 190, 110, .18), rgba(255, 190, 110, .05));
+}
+.ws-style[data-style="vintage"] .sw::before {
+  content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 12px; border: 2px solid rgba(255, 200, 140, .42); border-bottom: 0; border-radius: 3px 3px 0 0;
+}
+.ws-style[data-style="vintage"] .sw::after {
+  content: ''; position: absolute; top: -19px; left: 50%; transform: translateX(-50%);
+  width: 11px; height: 6px; border-radius: 2px; background: #b07a45;
+}
 .ws-style .nm { font-size: 13px; font-weight: 700; }
 .ws-style .pr { font-size: 11px; color: var(--accent-solid); }
 #ws-overlay .big { font-size: 28px; font-weight: 800; }

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T04:18:02.618Z",
+  "generatedAt": "2026-12-06T04:45:15.309Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004800000071525574,
+          "avgMsPerMove": 0.004599999904632568,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -809,7 +809,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 445
         },
         "promptAfterProgress": {
           "ok": true
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "J",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "J",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1006,7 +1006,7 @@
             "log": [
               {
                 "ms": 3201,
-                "at": 1796530734526
+                "at": 1796532366926
               }
             ]
           },
@@ -1062,7 +1062,8 @@
               0
             ],
             "moves": 2
-          }
+          },
+          "segOrder": "rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)"
         },
         "illegal": {
           "ok": true,
@@ -1117,7 +1118,9 @@
       },
       "evidence": {
         "screenshots": [
-          "build/selftest/shots/28-wsort-win.png"
+          "build/selftest/shots/28-wsort-win.png",
+          "build/selftest/shots/29-wsort-styles.png",
+          "build/selftest/shots/30-wsort-flask.png"
         ]
       }
     },
@@ -1170,7 +1173,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,

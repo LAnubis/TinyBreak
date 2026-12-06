@@ -1538,6 +1538,8 @@ try {
     // 摆盘：三步可通的经典小盘 → 真机点击倒水（整段同色一次倒出）
     await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 0, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
     await sleep(120);
+    // 第 77 轮回归：液体分层顺序自底向上（曾上下颠倒——DOM 顺序+column-reverse 组合错误）
+    const wsSegOrder = await evalExpr(cdp, `(() => [...document.querySelectorAll('#ws-board .ws-bottle[data-idx="0"] .ws-seg')].map((s) => s.style.background).join())()`);
     const wsClickBottle = async (idx) => { await click(cdp, `#ws-board .ws-bottle[data-idx="${idx}"]`); await sleep(120); };
     await wsClickBottle(0); await wsClickBottle(2);   // b0 顶部两个 1 → 空瓶
     const wsAfter1 = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { b2: s.bottles[2], moves: s.moves }; })()`);
@@ -1580,13 +1582,18 @@ try {
     // 瓶身皮肤兑换：烧瓶 35 币
     await evalExpr(cdp, 'window.__gamebox.showView("wsort")');
     await sleep(150);
+    wsShots.push(await shot(cdp, '29-wsort-styles.png'));
     const wsW3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     await click(cdp, '.ws-style[data-style="flask"]');
     await sleep(200);
     const wsStyle = await evalExpr(cdp, `(() => ({ rec: window.__wsort.records(), wallet: window.__gamebox.coins.wallet }))()`);
+    await evalExpr(cdp, 'window.__gamebox.showView("wsortgame")');
+    await sleep(150);
+    wsShots.push(await shot(cdp, '30-wsort-flask.png'));
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
 
     const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 5 && wsNew.board === 5 && wsNew.started
+      && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
       && wsAfter1.moves === 1 && wsAfter1.b2 && wsAfter1.b2.length === 2
       && wsAfter2.moves === 2 && wsAfter2.b0 && wsAfter2.b0.length === 4
       && wsAfterBad.moves === 2 && wsAfterBad.sel === -1
@@ -1599,7 +1606,7 @@ try {
       {
         menu: wsMenu,
         newGame: wsNew,
-        pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2 },
+        pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder },
         illegal: { ok: wsAfterBad.moves === 2 && wsAfterBad.sel === -1, ...wsAfterBad },
         win: { ok: wsWinOk, moves: wsWin.moves, par: wsWin.par, overlay: wsWin.overlay },
         undo: { ok: wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1, ...wsUndo },

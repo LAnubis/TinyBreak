@@ -182,19 +182,24 @@
   /* ═══════ 渲染 ═══════ */
   function render() {
     if (!boardEl) return;
-    boardEl.className = 'ws-board style-' + S.style;
+    boardEl.className = 'ws-board';
     boardEl.innerHTML = '';
     S.bottles.forEach((b, idx) => {
       const el = document.createElement('div');
-      el.className = 'ws-bottle' + (S.sel === idx ? ' sel' : '') + (b.length === CONFIG.capacity && topChunk(b) === b.length ? ' sealed' : '')
+      el.className = 'ws-bottle style-' + S.style + (S.sel === idx ? ' sel' : '') + (b.length === CONFIG.capacity && topChunk(b) === b.length ? ' sealed' : '')
         + (S.hintPair && (S.hintPair[0] === idx || S.hintPair[1] === idx) ? ' hint' : '');
       el.dataset.idx = idx;
-      for (let k = b.length - 1; k >= 0; k--) {
+      // 内胆容器承载液体（overflow 裁剪圆角），瓶体可加瓶颈/瓶塞装饰
+      // ★ 分层顺序：自底向上入 DOM + column-reverse（第 77 轮修正上下颠倒）
+      const liq = document.createElement('div');
+      liq.className = 'ws-liquid';
+      for (let k = 0; k < b.length; k++) {
         const seg = document.createElement('div');
         seg.className = 'ws-seg';
         seg.style.background = COLORS[b[k]];
-        el.appendChild(seg);
+        liq.appendChild(seg);
       }
+      el.appendChild(liq);
       boardEl.appendChild(el);
     });
     if (levelEl) levelEl.textContent = `第 ${S.levelIndex + 1} 关`;
