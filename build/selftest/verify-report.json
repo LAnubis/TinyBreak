@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T05:24:36.569Z",
+  "generatedAt": "2026-12-06T05:29:01.335Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004800000071525574,
+          "avgMsPerMove": 0.005200000047683716,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,12 +749,17 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.8333333333333334,
           "realMoves": 2
         },
         "persist": {
           "ok": true,
           "restoredMoves": 2
+        },
+        "edgeClicks": {
+          "ok": true,
+          "movesAfter": 2,
+          "note": "死亡带/框外点击不得落子"
         }
       },
       "evidence": {
@@ -809,7 +814,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 445
+          "elapsedMs": 441
         },
         "promptAfterProgress": {
           "ok": true
@@ -856,13 +861,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "Z",
+            "type": "J",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "Z",
+            "type": "J",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -997,16 +1002,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3200,
+          "closedMs": 3201,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3200,
-            "lastMs": 3200,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3200,
-                "at": 1796534728588
+                "ms": 3201,
+                "at": 1796534993354
               }
             ]
           },
@@ -1040,10 +1045,23 @@
           "info": "已通过 0 / 200 关"
         },
         "newGame": {
-          "bottles": 5,
+          "bottles": 9,
           "level": 0,
           "started": true,
-          "board": 5
+          "board": 9
+        },
+        "curve": {
+          "ok": true,
+          "first": {
+            "colors": 4,
+            "empties": 5,
+            "bottles": 9
+          },
+          "last": {
+            "colors": 12,
+            "empties": 2,
+            "bottles": 14
+          }
         },
         "pour": {
           "ok": true,
@@ -1177,7 +1195,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,

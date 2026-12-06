@@ -1544,6 +1544,8 @@ try {
     await click(cdp, '#wsort-start');
     await sleep(250);
     const wsNew = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { bottles: s.bottles.length, level: s.levelIndex, started: s.started, board: document.querySelectorAll('#ws-board .ws-bottle').length }; })()`);
+    // 第 83 轮回归：曲线上限——首关 9 瓶（4 色 5 空）、末关 ≤14 瓶 ≤12 色
+    const wsCfg = await evalExpr(cdp, `(() => { const a = window.__wsort.buildLevel(0).cfg, z = window.__wsort.buildLevel(199).cfg; return { first: a, last: z }; })()`);
     // 摆盘：三步可通的经典小盘 → 真机点击倒水（整段同色一次倒出）
     await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 0, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
     await sleep(120);
@@ -1603,7 +1605,9 @@ try {
     wsShots.push(await shot(cdp, '30-wsort-flask.png'));
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
 
-    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 5 && wsNew.board === 5 && wsNew.started
+    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started
+      && wsCfg.first.bottles === 9 && wsCfg.first.colors === 4 && wsCfg.first.empties === 5
+      && wsCfg.last.bottles === 14 && wsCfg.last.colors <= 12 && wsCfg.last.empties >= 1
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
       && wsAnim.pour === 1 && wsAnim.stream === 1
       && wsAfter1.moves === 1 && wsAfter1.b2 && wsAfter1.b2.length === 2
@@ -1618,6 +1622,7 @@ try {
       {
         menu: wsMenu,
         newGame: wsNew,
+        curve: { ok: wsCfg.first.bottles === 9 && wsCfg.last.bottles === 14, ...wsCfg },
         pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder, anim: wsAnim },
         illegal: { ok: wsAfterBad.moves === 2 && wsAfterBad.sel === -1, ...wsAfterBad },
         win: { ok: wsWinOk, moves: wsWin.moves, par: wsWin.par, overlay: wsWin.overlay },

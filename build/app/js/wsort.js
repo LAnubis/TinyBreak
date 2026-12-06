@@ -30,6 +30,8 @@
     storageKey: 'wsort.state.v1',
     capacity: 4,
     levelCount: 200,
+    bottlesMin: 9, bottlesMax: 14,   // 第 83 轮拍板：瓶子 9 起步、上限 14
+    colorsMax: 12,                   // 颜色上限 12
     undoFree: 5, undoPrice: 5,
     hintFree: 3, hintPrice: 2,
     bottlePrice: 20,
@@ -142,19 +144,14 @@
 
   /* ═══════ 关卡生成（确定性：种子=关号）═══════ */
   function levelCfg(li) {
-    let colors, empties = 2;
-    if (li < 20) colors = 3;
-    else if (li < 50) colors = 4;
-    else if (li < 90) colors = 5;
-    else if (li < 110) colors = 6;
-    else if (li < 130) { colors = 6; empties = 1; }
-    else if (li < 150) { colors = 7; empties = 1; }
-    else if (li < 170) { colors = 8; empties = 1; }
-    else if (li < 190) { colors = 9; empties = 1; }
-    else { colors = 10; empties = 1; }
-    // 波形加压：每 10 关尾数 4/9 加一色（第 73 轮调研惯例）
-    if (li % 10 === 4 || li % 10 === 9) colors = Math.min(10, colors + 1);
-    return { colors, empties };
+    // 第 83 轮（拍板 A·双杠杆曲线）：瓶子 9→14 渐增、颜色 4→12 渐增、空瓶=瓶-色（≥1 可解保险丝）；
+    // 波形加压：每 10 关尾数 4/9 加一色。上限 14 瓶 / 12 色。
+    const bottles = Math.min(CONFIG.bottlesMax, CONFIG.bottlesMin + Math.floor(li / 30));
+    let colors = Math.min(CONFIG.colorsMax, 4 + Math.floor(li / 22));
+    if (li % 10 === 4 || li % 10 === 9) colors += 1;
+    colors = Math.min(colors, CONFIG.colorsMax, bottles - 1);
+    const empties = Math.max(1, bottles - colors);
+    return { colors, empties, bottles };
   }
   function buildLevel(li) {
     const rng = mulberry32((li + 1) * 2654435761 + 12345);
@@ -202,6 +199,8 @@
       el.appendChild(liq);
       boardEl.appendChild(el);
     });
+    // 第 83 轮：瓶子多时自动收窄瓶身，保一屏排布
+    boardEl.classList.toggle('many', S.bottles.length > 10);
     if (levelEl) levelEl.textContent = `第 ${S.levelIndex + 1} 关`;
     if (movesEl) movesEl.textContent = S.moves;
     if (timeEl) timeEl.textContent = fmtTime(elapsed());

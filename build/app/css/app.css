@@ -639,6 +639,9 @@ html, body {
   cursor: pointer; transition: transform .15s ease, border-color .15s ease;
 }
 .ws-liquid { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: inherit; }
+/* 第 83 轮：瓶子多（>10）时瓶身收窄，保一屏排布 */
+.ws-board.many { gap: 18px 9px; }
+.ws-board.many .ws-bottle { width: 41px; height: 150px; }
 .ws-bottle.sel { transform: translateY(-12px); border-color: var(--accent-solid); box-shadow: var(--accent-glow); }
 .ws-bottle.hint { border-color: var(--accent-solid); animation: bump .5s ease 2; }
 .ws-bottle.sealed { border-color: var(--accent-solid); box-shadow: 0 0 16px rgba(46, 230, 198, .35); }
