@@ -763,22 +763,22 @@
       <div class="game-title">蓝天大战</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="af-coin">0</span></div>
     </header>
-    <div class="scores">
-      <div class="score-box"><b>得分</b><strong id="af-score">0</strong></div>
-      <div class="score-box"><b>波次</b><strong id="af-wave">第 1 波</strong></div>
-      <div class="score-box"><b>炸弹</b><strong id="af-bombs">💣</strong></div>
-      <div class="score-box"><b>本局金币</b><strong id="af-earn">+0</strong></div>
-    </div>
+    <!-- 第 101 轮：画面最大化——HUD/技能全收进右栏，底部只留重开 -->
     <div class="af-stage">
       <canvas id="af-canvas" width="360" height="580"></canvas>
-      <!-- 右侧信息栏（第 99 轮）：击落/子弹形态/护盾/炸弹/中弹 -->
-      <div class="af-rail" id="af-rail"></div>
+      <div class="af-rail">
+        <div class="af-top">
+          <div class="af-score-v" id="af-score">0</div>
+          <div class="af-wave-v" id="af-wave">第 1 波</div>
+        </div>
+        <button class="af-skill" id="af-bomb">💣<span>投弹</span></button>
+        <button class="af-skill" id="af-laser">⚡<span>激光 · 20</span></button>
+        <button class="af-skill" id="af-shield">🛡<span>护盾 · 15</span></button>
+        <div class="af-stats" id="af-rail-stats"></div>
+      </div>
     </div>
-    <div class="actions">
-      <button id="af-bomb">💣 投弹 ×1</button>
-      <button id="af-shield">🛡 护盾 · 15 金币</button>
-      <button id="af-power">✨ 火力 · 10 金币</button>
-      <button id="af-revive" style="display:none" class="primary">🛡 复活 · 20 金币</button>
+    <div class="actions af-bottom">
+      <button id="af-restart" class="primary">重新开始</button>
     </div>
     <div id="af-upgrade" class="prompt hidden"></div>
     <div id="af-overlay" class="hidden">

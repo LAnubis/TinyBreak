@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T14:24:17.859Z",
+  "generatedAt": "2026-12-06T14:49:17.484Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.003399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1038,7 +1038,7 @@
             "log": [
               {
                 "ms": 3201,
-                "at": 1796567111366
+                "at": 1796568611252
               }
             ]
           },
@@ -1208,7 +1208,7 @@
         "drag": {
           "ok": true,
           "px": {
-            "x": 108,
+            "x": 107.9999962631537,
             "y": 290,
             "power": 1,
             "speedMul": 1,
@@ -1218,8 +1218,8 @@
         },
         "combat": {
           "ok": true,
-          "score": 300,
-          "kills": 3
+          "score": 200,
+          "kills": 2
         },
         "bomb": {
           "ok": true,
@@ -1231,7 +1231,7 @@
           "ok": true,
           "power": 2,
           "score": 600,
-          "rail": "击落0子弹 Lv.2▮▮护盾—炸弹1/3中弹1/3"
+          "rail": " 600 第 1 波 💣投弹 ×1 ⚡激光 · 20 🛡护盾 · 15 击落0子弹 Lv.2▮▮护盾—中弹1/3本局金币+0 "
         },
         "level": {
           "ok": true,
@@ -1239,9 +1239,19 @@
         },
         "gold": {
           "ok": true,
-          "wallet": 5986,
-          "power": 4,
-          "shield": 2983.3333333333335
+          "wallet": 5976,
+          "shield": 3000,
+          "kills": 1,
+          "enemies": [
+            {
+              "type": "e1",
+              "x": 180,
+              "y": 300,
+              "hp": -9,
+              "dead": true
+            }
+          ],
+          "running": true
         },
         "persist": {
           "ok": true,
@@ -1250,6 +1260,7 @@
       },
       "evidence": {
         "screenshots": [
+          "build/selftest/shots/42-airfight-overlay.png",
           "build/selftest/shots/40-airfight.png"
         ]
       }
@@ -1303,7 +1314,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1431,8 +1442,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6006,
-          "after": 6006
+          "before": 5996,
+          "after": 5996
         }
       },
       "evidence": {

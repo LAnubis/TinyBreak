@@ -843,22 +843,35 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
 }
 #ws-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
-/* ── 蓝天大战（第 97/99 轮）：舞台=画布+右侧信息栏 ── */
+/* ── 蓝天大战（第 97/99/101 轮）：画面最大化——右栏=HUD+技能+战况 ── */
+#view-airfightgame { position: relative; }
 .af-stage { display: flex; gap: 6px; width: calc(100% - 8px); margin: 0 auto; align-items: stretch; }
 #af-canvas { flex: 1; min-width: 0; height: auto; aspect-ratio: 360 / 580; border-radius: 12px; touch-action: none; }
 .af-rail {
-  width: 86px; flex: none; display: flex; flex-direction: column; gap: 7px;
+  width: 82px; flex: none; display: flex; flex-direction: column; gap: 6px;
   background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px;
-  padding: 9px 8px; align-self: stretch;
+  padding: 8px 7px; align-self: stretch;
 }
-.af-stat { text-align: center; }
-.af-stat .k { font-size: 9.5px; color: var(--text-dim); }
-.af-stat .v { font-size: 15px; font-weight: 800; margin-top: 1px; font-variant-numeric: tabular-nums; }
-.af-stat .v.bullet { letter-spacing: 1px; font-size: 13px; }
+.af-top { text-align: center; padding-bottom: 5px; border-bottom: 1px solid var(--panel-border); }
+.af-score-v { font-size: 17px; font-weight: 800; color: var(--accent-solid); font-variant-numeric: tabular-nums; }
+.af-wave-v { font-size: 10px; color: var(--text-dim); margin-top: 1px; }
+.af-skill {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  border: 1px solid var(--panel-border); background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+  border-radius: 11px; padding: 7px 2px; font: inherit; cursor: pointer;
+}
+.af-skill:active { transform: scale(.95); }
+.af-skill span { font-size: 9.5px; font-weight: 700; }
+.af-stats { margin-top: auto; display: flex; flex-direction: column; gap: 5px; text-align: center; }
+.af-stat .k { font-size: 9px; color: var(--text-dim); }
+.af-stat .v { font-size: 13px; font-weight: 800; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.af-stat .v.bullet { letter-spacing: 1px; font-size: 11px; }
 .af-stat .v.bullet.lv1 { color: #7fe7ff; }
 .af-stat .v.bullet.lv2 { color: #9dffd2; }
 .af-stat .v.bullet.lv3 { color: #ffd27a; }
 .af-stat .v.bullet.lv4 { color: #ff9de2; }
+.af-bottom { width: calc(100% - 8px); margin: 6px auto 0; }
+.af-bottom button { width: 100%; }
 
 /* ── 数独 ── */
 #sd-board {
@@ -1270,7 +1283,7 @@ html, body {
 }
 .coin-toast b { font-size: 15px; }
 
-#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay, #suika-overlay, #ws-overlay {
+#overlay, #hr-overlay, #sd-overlay, #gm-overlay, #llk-overlay, #tt-overlay, #suika-overlay, #ws-overlay, #af-overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 22px;
   background: rgba(10, 15, 30, .86);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1278,13 +1291,13 @@ html, body {
   animation: fade .25s ease;
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-#overlay .big, #hr-overlay .big, #sd-overlay .big { font-size: 28px; font-weight: 800; }
+#overlay .big, #hr-overlay .big, #sd-overlay .big, #af-overlay .big { font-size: 28px; font-weight: 800; }
 #overlay.win .big, #hr-overlay .big, #sd-overlay .big { color: var(--accent-solid); }
 #overlay.over .big { color: #f87171; }
-#overlay .sub, #hr-overlay .sub, #sd-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
-#overlay .sub b, #hr-overlay .sub b, #sd-overlay .sub b { color: var(--text); font-size: 15px; }
-#overlay .row, #hr-overlay .row, #sd-overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-#overlay .row button, #hr-overlay .row button, #sd-overlay .row button {
+#overlay .sub, #hr-overlay .sub, #sd-overlay .sub, #af-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
+#overlay .sub b, #hr-overlay .sub b, #sd-overlay .sub b, #af-overlay .sub b { color: var(--text); font-size: 15px; }
+#overlay .row, #hr-overlay .row, #sd-overlay .row, #af-overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#overlay .row button, #hr-overlay .row button, #sd-overlay .row button, #af-overlay .row button {
   font: inherit; border: 0; border-radius: var(--radius-btn); padding: 12px 16px;
   font-size: 14px; font-weight: 700; cursor: pointer;
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);

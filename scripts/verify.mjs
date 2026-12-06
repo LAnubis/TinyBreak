@@ -1741,7 +1741,7 @@ try {
       window.__airfight.spawnPickup('star', p2.x, p2.y);
       await sleep(150);
       const s2 = window.__airfight.snapshot();
-      const rail = document.getElementById('af-rail').textContent.replace(/\\s+/g, ' ');
+      const rail = document.querySelector('.af-rail').textContent.replace(/\\s+/g, ' ');
       return { power: s1.player.power, score: s2.score, rail };
     })()`);
     const afPickOk = afPick.power === 2 && afPick.score >= 550 && afPick.rail.includes('击落') && afPick.rail.includes('子弹 Lv.2');
@@ -1750,13 +1750,15 @@ try {
     await evalExpr(cdp, `window.__airfight.completeLevel()`);
     const afLevel = await evalExpr(cdp, `({ ...window.__airfight.snapshot(), overlay: !document.getElementById('af-overlay').classList.contains('hidden'), sub: (document.getElementById('af-overlay-sub')||{}).textContent || '' })`);
     const afLevelOk = afLevel.overlay && afLevel.sub.includes('★');
-    // 道具金币制：护盾 -15 / 火力 -10
+    await sleep(400); // 等弹层 250ms 淡入结束再截图
+    afShots.push(await shot(cdp, '42-airfight-overlay.png'));
+    // 道具金币制：护盾 -15 / 激光 -20（第 101 轮：金币火力与复活撤除）
     const afW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', power: 1 })`);
+    await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', power: 1, enemies: [{ type: 'e1', x: 180, y: 300 }] })`);
     await evalExpr(cdp, `window.__airfight.useShield()`);
-    await evalExpr(cdp, `window.__airfight.usePower()`);
-    const afGold = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, power: window.__airfight.snapshot().player.power, shield: window.__airfight.snapshot().player.shieldMs })`);
-    const afGoldOk = afGold.wallet === afW0 - 25 && afGold.power === 4 && afGold.shield > 0;
+    await evalExpr(cdp, `window.__airfight.useLaser()`);
+    const afGold = await evalExpr(cdp, `({ wallet: window.__gamebox.coins.wallet, shield: window.__airfight.snapshot().player.shieldMs, kills: window.__airfight.snapshot().kills, enemies: window.__airfight.snapshot().enemies, running: window.__airfight.snapshot().running })`);
+    const afGoldOk = afGold.wallet === afW0 - 35 && afGold.shield > 0 && afGold.kills >= 1;
     // 存档：flush + reload
     await evalExpr(cdp, `window.__airfight.setupState({ mode: 'endless', score: 7777, wave: 6 })`);
     await evalExpr(cdp, 'window.TBStorage.flush()');
