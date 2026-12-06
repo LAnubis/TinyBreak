@@ -1,172 +1,219 @@
-# 游戏音效重制（第 68 轮）：程序化合成 12 枚休闲音效，替换 sfxr 电子味旧音。
-# 配方依据 docs 调研（pop 指数滑频 / ADSR / 低通噪声层 / 琶音奖励 / 下行判负）：
-#   merge  正弦 620→220Hz 滑落 60ms + 8ms 噪声 click（"啵"感）；运行时按果级调 playbackRate 做音阶递增
-#   stone  三角 180→80Hz 80ms + 20ms 低通噪声 thump（落地"咚"）
-#   coin   双音上行 B5→E6（playCoin 范式）
-#   error  三角 400→150Hz 350ms + 低八度层（判负下行）
-#   tap/move  短噪声 burst + 正弦点（UI 最轻）
-#   win    C5-E5-G5 琶音 + C6 尾音
-#   line   上行滑扫 + 噪声 swish；shuffle 6 连 blip；skill-* 爆炸/风/冰
-# 统一：44.1kHz 单声道 16bit、3ms 起音 / 30ms 收尾防爆音、峰值 -3dBFS 归一。
-# 用法：<bundled-python> scripts/gen-audio.py   （覆盖 build/app/audio/*.wav）
-import os
-import wave
+# -*- coding: utf-8 -*-
+"""TinyBreak 音效合成 v3（第 91 轮：质感重做——钟形泛音/柔和包络/混响尾/软限幅）。
+前代 v1（第 28 轮）纯正弦+噪声；v2（第 62 轮）滑音+ADSR；本轮目标是"好听"：
+ - bell() 钟形泛音（基音+非整数泛音+指数衰减）——叮/币/合成/胜利的核心音色
+ - reverb() 简易 Schroeder 混响——余韵与空间感
+ - soft() tanh 软限幅——杜绝削波硬边
+ - 封口"叮"（用户点名）：啵 + 长 0.85s 泛音铃 + 闪粉尾
+输出 build/app/audio/*.wav（44.1k 16bit 单声道）；并出波形一览图供目检包络。
+"""
 import numpy as np
+import wave, os, struct
+from PIL import Image, ImageDraw
 
 SR = 44100
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'build', 'app', 'audio')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'build', 'app', 'audio')
+os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(20261206)
 
 
-def t_axis(dur):
-    return np.arange(int(SR * dur)) / SR
+def env(n, attack=0.004, decay=None, curve=3.0):
+    """柔和包络：快起指数落（decay=None 时用整段长度）"""
+    if decay is None:
+        decay = n / SR
+    t = np.arange(n) / SR
+    a = np.clip(t / max(attack, 1e-4), 0, 1) ** 1.4
+    d = np.exp(-curve * t / decay)
+    return a * d
 
 
-def env(dur, attack=0.003, decay=None):
-    n = max(1, int(SR * dur))
-    t = t_axis(dur)
-    a = np.clip(t / max(attack, 1e-4), 0, 1)
-    d = np.exp(-t / (decay if decay else dur / 3))
-    e = a * d
-    tail = min(int(SR * 0.03), n)
-    if tail > 1:
-        e[-tail:] *= np.linspace(1, 0, tail)
-    head = min(int(SR * 0.003), n)
-    if head > 1:
-        e[:head] *= np.linspace(0, 1, head)
-    return e
-
-
-def glide(f0, f1, dur, wave='sine', attack=0.003, decay=None):
-    t = t_axis(dur)
-    f = f0 * (f1 / f0) ** (t / dur)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    if wave == 'sine':
-        x = np.sin(ph)
-    else:  # 三角波（谐波更柔）
-        x = 2 / np.pi * np.arcsin(np.sin(ph))
-    return x * env(dur, attack, decay)
-
-
-def tone(f, dur, wave='sine', attack=0.003, decay=None):
-    return glide(f, f, dur, wave, attack, decay)
-
-
-def lowpass(x, cutoff):
-    a = 1 - np.exp(-2 * np.pi * cutoff / SR)
-    y = np.empty_like(x)
-    acc = 0.0
-    for i in range(len(x)):
-        acc += a * (x[i] - acc)
-        y[i] = acc
-    return y
-
-
-def noise(dur, cutoff, amp=1.0):
+def tone(f, dur, attack=0.004, decay=None, curve=3.0, amp=1.0):
     n = int(SR * dur)
-    return lowpass(rng.standard_normal(n), cutoff) * amp
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * f * t) * env(n, attack, decay, curve) * amp
 
 
-def mix(*parts):
-    n = max(len(p) for p in parts)
+def tri(f, dur, attack=0.004, decay=None, curve=3.0, amp=1.0):
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    ph = 2 * np.pi * f * t
+    return (2 / np.pi) * np.arcsin(np.sin(ph)) * env(n, attack, decay, curve) * amp
+
+
+def glide(f0, f1, dur, attack=0.003, decay=None, curve=3.0, amp=1.0):
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    k = np.clip(t / dur, 0, 1)
+    f = f0 * (f1 / f0) ** k
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * env(n, attack, decay, curve) * amp
+
+
+def bell(f, dur, amp=1.0, partials=(1.0, 2.01, 3.02, 4.25), weights=(1.0, 0.42, 0.2, 0.09), decay=None):
+    """钟形泛音铃：非整数泛音比 + 每个分音独立衰减（高音衰更快）= 金属"叮"质感"""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    d = decay if decay is not None else dur * 0.55
     out = np.zeros(n)
-    for p in parts:
-        out[:len(p)] += p
+    for p, w in zip(partials, weights):
+        out += w * np.sin(2 * np.pi * f * p * t) * env(n, 0.002, d / (1 + 0.35 * (p - 1)), 3.4)
+    return out / sum(weights) * amp
+
+
+def noise(dur, cutoff=4000, amp=1.0, attack=0.004, decay=None, curve=3.0):
+    n = int(SR * dur)
+    x = rng.standard_normal(n)
+    # 简易两阶低通（频域软斜坡，避免数字滤波器相位怪声）
+    X = np.fft.rfft(x)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    X *= 1 / (1 + (freqs / cutoff) ** 2)
+    x = np.fft.irfft(X, n)
+    return x * env(n, attack, decay, curve) * amp
+
+
+def bpnoise(dur, f0, f1, amp=1.0, attack=0.01, decay=None, curve=2.2):
+    """带通扫频噪声（whoosh / pour 用）"""
+    n = int(SR * dur)
+    x = rng.standard_normal(n)
+    X = np.fft.rfft(x)
+    freqs = np.fft.rfftfreq(n, 1 / SR)
+    k = np.clip(freqs / 60, 0, 1)
+    X *= k  # 高通
+    x = np.fft.irfft(X, n)
+    t = np.arange(n) / SR
+    kk = np.clip(t / dur, 0, 1)
+    f = f0 * (f1 / f0) ** kk
+    # 振幅随扫频共振感起伏
+    wob = 0.75 + 0.25 * np.sin(2 * np.pi * np.cumsum(f * 0.02) / SR * SR / SR * SR * 0 + 2 * np.pi * 6 * t)
+    return x * wob * env(n, attack, decay, curve) * amp
+
+
+def reverb(x, amt=0.22, room=0.28):
+    """Schroeder-lite：4 组梳状 + 2 级全通，给余韵"""
+    n = len(x)
+    out = np.zeros(n)
+    for delay_ms, g in ((29.7, 0.78), (37.1, 0.75), (41.1, 0.72), (43.7, 0.7)):
+        d = int(SR * delay_ms / 1000)
+        buf = x.copy()
+        fb = g * room
+        for i in range(d, n):
+            buf[i] += fb * buf[i - d]
+        out += buf / 4
+    for delay_ms, g in ((5.0, 0.7), (1.7, 0.7)):
+        d = int(SR * delay_ms / 1000)
+        y = np.zeros(n)
+        for i in range(d, n):
+            y[i] = -g * out[i] + out[i - d] + g * y[i - d]
+        out = y
+    return (1 - amt) * x + amt * out
+
+
+def mix(*tracks):
+    n = max(len(t) for t in tracks)
+    out = np.zeros(n)
+    for t in tracks:
+        out[:len(t)] += t
     return out
 
 
+def soft(x):
+    """tanh 软限幅：无削波硬边"""
+    return np.tanh(x * 1.25) / np.tanh(1.25)
+
+
 def save(name, x):
-    peak = np.max(np.abs(x)) or 1.0
-    x = x / peak * 0.708  # -3 dBFS
-    data = (x * 32767).astype(np.int16)
+    x = soft(x)
+    peak = np.max(np.abs(x)) + 1e-9
+    x = x / peak * 0.708  # -3dBFS
+    data = (np.clip(x, -1, 1) * 32767).astype('<i2')
     with wave.open(os.path.join(OUT, name), 'wb') as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(data.tobytes())
-    print(f'{name}: {len(x)/SR*1000:.0f}ms')
+    end_drop = abs(float(x[-1]))
+    print(f'{name}: {len(x)/SR*1000:.0f}ms · 尾压 {end_drop:.3f}')
+    return x
 
 
-os.makedirs(OUT, exist_ok=True)
-
-# merge：圆润"啵"（运行时按果级调 playbackRate 做音高阶梯）
-pop = glide(620, 220, 0.06, attack=0.002, decay=0.055)
-click = noise(0.008, 2000, 0.15)
-save('merge.wav', mix(pop, click))
-
-# stone：落地低"咚"
-thump = glide(180, 80, 0.08, wave='tri', attack=0.003, decay=0.075)
-tn = noise(0.02, 800, 0.2)
-save('stone.wav', mix(thump, tn))
-
-# coin：双音上行（B5→E6）
-c = mix(
-    tone(987.77, 0.08, attack=0.002, decay=0.07),
-    np.concatenate([np.zeros(int(SR * 0.08)), tone(1318.51, 0.27, attack=0.002, decay=0.16)]),
-)
-save('coin.wav', c)
-
-# error：判负下行（三角滑落 + 低八度层）
-e1 = glide(400, 150, 0.35, wave='tri', attack=0.01, decay=0.30)
-e2 = glide(200, 75, 0.35, wave='sine', attack=0.01, decay=0.30) * 0.5
-save('error.wav', mix(e1, e2))
-
-# tap：UI 短脆（轻）
-tap = tone(800, 0.015, attack=0.001, decay=0.008)
-t1 = noise(0.008, 2500, 0.5) * env(0.008, 0.001, 0.004)
-tap[:len(t1)] += t1
-save('tap.wav', tap)
-
-# move：更轻的点
-mv = tone(620, 0.012, attack=0.001, decay=0.007)
-mn = noise(0.004, 2000, 0.25)
-save('move.wav', mix(mv, mn))
-
-# win：C5-E5-G5 琶音 + C6 尾音
-w1 = tone(523.25, 0.09, attack=0.002, decay=0.08)
-w2 = tone(659.25, 0.09, attack=0.002, decay=0.08)
-w3 = tone(783.99, 0.09, attack=0.002, decay=0.08)
-w4 = tone(1046.5, 0.40, attack=0.003, decay=0.28)
-pad = lambda x: np.concatenate([x, np.zeros(int(SR * 0.09))])
-win = np.concatenate([pad(w1), pad(w2), pad(w3), w4])
-save('win.wav', win)
-
-# line：上行滑扫 + swish
-ln = glide(320, 760, 0.10, attack=0.003, decay=0.09)
-sw = noise(0.08, 3000, 0.18) * env(0.08, 0.01, 0.06)
-ln[:len(sw)] += sw
-save('line.wav', ln)
-
-# skill-blast：低频爆炸 + 噪声冲击
-b1 = glide(130, 45, 0.25, wave='sine', attack=0.002, decay=0.18)
-b2 = noise(0.26, 1200, 0.55) * env(0.26, 0.002, 0.16)
-save('skill-blast.wav', mix(b1, b2))
-
-# skill-whoosh：风声（噪声涌动，低通 1.5k）
-wh = noise(0.35, 1500, 1.0) * env(0.35, 0.08, 0.16)
-save('skill-whoosh.wav', wh)
-
-# skill-freeze：冰晶（高频泛音簇）
-fr = mix(*(tone(f, 0.5, attack=0.03, decay=0.22) for f in (2093, 2637, 3136)))
-save('skill-freeze.wav', fr / 3)
-
-# shuffle：6 连 blip（固定种子随机）
+# ── 逐条设计（响度由 VOLUME 表控，此处统一 -3dBFS 峰值） ──
+waves = {}
+# tap：轻木鱼（基音+二次泛音短铃）
+waves['tap'] = mix(bell(760, 0.09, 0.9, partials=(1, 2.7), weights=(1, 0.3)), noise(0.012, 3000, 0.25, decay=0.01))
+# move：轻风（带通噪声涌动）
+waves['move'] = bpnoise(0.13, 320, 900, 0.9, decay=0.1)
+# stone：暖木叩（低频滑落+柔噪底）
+waves['stone'] = mix(glide(170, 88, 0.13, decay=0.09), noise(0.05, 260, 0.5, decay=0.035))
+# merge：大三度双音铃（C5→E5）+ 闪粉——合成的爽点
+waves['merge'] = mix(bell(523, 0.26, 0.9), mix(np.zeros(int(SR * 0.062)), bell(659, 0.34, 0.8)), noise(0.12, 6500, 0.12, decay=0.09))
+# coin：双音叮（B5→E6）+ 亮尾
+waves['coin'] = mix(bell(988, 0.14, 0.85), mix(np.zeros(int(SR * 0.058)), bell(1319, 0.32, 0.9)), noise(0.1, 8000, 0.1, decay=0.08))
+# error：温柔"咚咚"（三角双拍低拍，不刺耳）
+waves['error'] = mix(tri(233, 0.1, decay=0.07), mix(np.zeros(int(SR * 0.085)), tri(196, 0.13, decay=0.09)))
+# win：五音钟琴（C-D-E-G-A 五声）+ 混响
+pent = [523, 587, 659, 784, 880]
+w_win = np.zeros(int(SR * 1.25))
+for i, f in enumerate(pent):
+    seg = bell(f, 0.62, 0.82 - i * 0.04)
+    st = int(SR * 0.082 * i)
+    w_win[st:st + len(seg)] += seg
+waves['win'] = reverb(w_win, 0.26)
+# skill-blast：爆（低频轰+柔噪爆+闪尾）
+waves['skill-blast'] = mix(mix(glide(240, 46, 0.28, decay=0.2), noise(0.2, 900, 0.75, decay=0.15)), noise(0.22, 7000, 0.14, decay=0.16))
+# skill-whoosh：带通扫风
+waves['skill-whoosh'] = bpnoise(0.38, 260, 1700, 1.0, decay=0.3)
+# skill-freeze：冰晶三音簇（高音铃群）+ 混响
+w_fz = mix(bell(1046, 0.6, 0.7), bell(1244, 0.55, 0.55), bell(1568, 0.5, 0.4))
+waves['skill-freeze'] = reverb(w_fz, 0.3)
+# shuffle：软气泡 blips
 blips = []
 for i in range(6):
-    f = float(rng.uniform(420, 880))
-    blips.append(tone(f, 0.045, attack=0.002, decay=0.03))
-    blips.append(np.zeros(int(SR * 0.005)))
-save('shuffle.wav', np.concatenate(blips))
+    f = float(rng.uniform(480, 860))
+    blips.append(np.zeros(int(SR * 0.006)))
+    blips.append(bell(f, 0.055, 0.55, partials=(1, 2.4), weights=(1, 0.25)))
+waves['shuffle'] = mix(*blips)
+# line：上行小琶音（E-G-A-B）+ 亮尾
+arp = [659, 784, 880, 988]
+w_line = np.zeros(int(SR * 0.72))
+for i, f in enumerate(arp):
+    seg = bell(f, 0.38, 0.72)
+    st = int(SR * 0.05 * i)
+    w_line[st:st + len(seg)] += seg
+waves['line'] = reverb(mix(w_line, noise(0.16, 8000, 0.1, decay=0.12)), 0.2)
+# pour：水流（带通涌动+气泡上滑）
+bub = np.zeros(int(SR * 0.4))
+for i in range(5):
+    st = int(SR * 0.055 * i + rng.uniform(0, 0.02) * SR)
+    seg = glide(320 + i * 40, 520 + i * 55, 0.05, decay=0.04, amp=0.4)
+    bub[st:st + len(seg)] += seg
+waves['pour'] = mix(bpnoise(0.38, 900, 2300, 0.8, decay=0.28), bub)
+# seal：啵 + ★长叮★（用户点名）——0.85s 泛音铃 + 闪粉尾 + 混响余韵
+ding = mix(bell(1318, 0.85, 1.0, partials=(1.0, 2.02, 3.05, 4.3, 5.9), weights=(1, 0.5, 0.26, 0.13, 0.07)),
+           noise(0.24, 9000, 0.12, decay=0.2))
+pop = glide(430, 175, 0.07, decay=0.05, amp=0.8)
+waves['seal'] = reverb(mix(pop, mix(np.zeros(int(SR * 0.045)), ding)), 0.3)
 
-# pour：倒水（滤波噪声涌动 + 轻滑频，清泉分流用）
-pn = noise(0.38, 2600, 1.0) * env(0.38, 0.05, 0.20)
-pt = glide(700, 520, 0.38, attack=0.02, decay=0.22) * 0.25
-save('pour.wav', mix(pn, pt))
+for name, x in waves.items():
+    save(name + '.wav', x)
 
-# seal：封口"啵+叮"（合成大西瓜式短促奖励，运行时按完成序调 playbackRate 升调）
-se1 = glide(520, 260, 0.07, attack=0.002, decay=0.06)
-se2 = tone(1046, 0.16, attack=0.002, decay=0.12)
-save('seal.wav', mix(se1, np.concatenate([np.zeros(int(SR * 0.05)), se2])))
-
-print('done ->', OUT)
+# ── 波形一览图（目检包络/削波/尾压） ──
+names = list(waves.keys())
+cw, ch = 360, 90
+cols = 3
+rows = (len(names) + cols - 1) // cols
+img = Image.new('RGB', (cw * cols, ch * rows), (18, 22, 34))
+dr = ImageDraw.Draw(img)
+for idx, name in enumerate(names):
+    x = waves[name]
+    x = soft(x); x = x / (np.max(np.abs(x)) + 1e-9)
+    ox, oy = (idx % cols) * cw, (idx // cols) * ch
+    dr.text((ox + 10, oy + 6), name, fill=(120, 220, 200))
+    mid = oy + ch // 2 + 8
+    step = max(1, len(x) // (cw - 20))
+    for px in range(cw - 20):
+        seg = x[px * step:(px + 1) * step]
+        if len(seg) == 0: continue
+        lo, hi = float(np.min(seg)), float(np.max(seg))
+        dr.line((ox + 10 + px, mid - hi * 28, ox + 10 + px, mid - lo * 28), fill=(80, 200, 255))
+    dr.line((ox + 10, mid, ox + cw - 10, mid), fill=(50, 60, 80))
+sheet = os.path.join(os.path.dirname(__file__), '..', 'build', 'selftest', 'shots', '37-audio-sheet.png')
+img.save(sheet)
+print('波形一览:', sheet)
