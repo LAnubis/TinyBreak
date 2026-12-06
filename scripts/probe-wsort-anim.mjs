@@ -57,21 +57,29 @@ await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="0"]').click()`)
 await sleep(80);
 await ev(`document.querySelector('#ws-board .ws-bottle[data-idx="2"]').click()`);
 
-// 动画窗口内断言 + 截图（倾斜类 340ms、液柱 300ms）
-await sleep(120);
+// 动画窗口内断言 + 双时点截图（水柱 520ms、液滴 3×95ms 错峰）
+await sleep(140);
 const anim = await ev(`(() => ({
   pourClass: document.querySelectorAll('.ws-bottle.pour-left, .ws-bottle.pour-right').length,
-  stream: document.querySelectorAll('.ws-stream').length,
+  arc: document.querySelectorAll('.ws-stream-svg .ws-arc').length,
+  shine: document.querySelectorAll('.ws-stream-svg .ws-arc-shine').length,
+  drops: document.querySelectorAll('.ws-drop').length,
 }))()`);
 const msg = await send('Page.captureScreenshot', { format: 'png' });
 const data = msg.result && msg.result.data;
 if (data) {
   writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '31-wsort-pour-anim.png'), Buffer.from(data, 'base64'));
-  console.log('动画中景截图: build/selftest/shots/31-wsort-pour-anim.png');
+  console.log('水流早段截图: build/selftest/shots/31-wsort-pour-anim.png');
 }
-const ok = anim.pourClass === 1 && anim.stream === 1;
-console.log(`倒水动画元素：倾斜瓶 ${anim.pourClass} 个 · 液柱 ${anim.stream} 条 → ${ok ? '✅ 动画真实存在' : '✗ 动画缺失'}`);
-
+await sleep(200);
+const msgFlow = await send('Page.captureScreenshot', { format: 'png' });
+const dataFlow = msgFlow.result && msgFlow.result.data;
+if (dataFlow) {
+  writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', '35-wsort-pour-flow.png'), Buffer.from(dataFlow, 'base64'));
+  console.log('水流中段截图: build/selftest/shots/35-wsort-pour-flow.png');
+}
+const ok = anim.pourClass === 1 && anim.arc === 1 && anim.shine === 1 && anim.drops >= 2;
+console.log(`倒水动画元素：倾斜瓶 ${anim.pourClass} · 水柱 ${anim.arc}+高光 ${anim.shine} · 液滴 ${anim.drops} → ${ok ? '✅ 水流真实存在' : '✗ 水流缺失'}`);
 // 液面刻度验证（第 80 轮）：1/3/4 格应分别占瓶高 1/4 附近——曾因 flex:1 平分把 1 格画成满瓶
 await ev(`window.__wsort.setupLevel({ levelIndex: 0, bottles: [[3], [1,1,2], [0,0,0,0], []] })`);
 await sleep(150);

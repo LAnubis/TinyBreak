@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T07:21:39.150Z",
+  "generatedAt": "2026-12-06T07:35:34.334Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999928474426,
+          "avgMsPerMove": 0.005199999928474426,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -757,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -822,7 +822,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 447
+          "elapsedMs": 443
         },
         "promptAfterProgress": {
           "ok": true
@@ -869,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1010,16 +1010,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3201,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796541751708
+                "ms": 3201,
+                "at": 1796542586434
               }
             ]
           },
@@ -1092,7 +1092,8 @@
           "segOrder": "rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)",
           "anim": {
             "pour": 1,
-            "stream": 1
+            "arc": 1,
+            "drops": 3
           }
         },
         "illegal": {

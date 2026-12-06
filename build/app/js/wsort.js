@@ -222,38 +222,60 @@
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  /* ── 倒水动画（第 78 轮）：抬瓶→倾斜→液柱流向目标→液面涨。
-     数据即时结算、动画补拍（不拖慢操作，双击连点不受影响） ── */
+  /* ── 倒水动画（第 89 轮水流版）：抬瓶→倾斜→SVG 抛物线水柱（描边绘制+高光沿弧流动）
+     + 飞溅液滴 + 目标液面涨。数据即时结算、动画补拍（连点不卡手） ── */
   function playPourAnim(from, to, colorIdx) {
     if (!boardEl) return;
     const els = boardEl.querySelectorAll('.ws-bottle');
     const srcEl = els[from], dstEl = els[to];
     if (!srcEl || !dstEl) return;
+    const color = COLORS[colorIdx] || '#7fd8ff';
     const dir = (dstEl.offsetLeft + dstEl.offsetWidth / 2) > (srcEl.offsetLeft + srcEl.offsetWidth / 2) ? 1 : -1;
     srcEl.classList.remove('pour-right', 'pour-left');
-    void srcEl.offsetWidth; // 重启动画
+    void srcEl.offsetWidth;
     srcEl.classList.add(dir > 0 ? 'pour-right' : 'pour-left');
-    setTimeout(() => srcEl.classList.remove('pour-right', 'pour-left'), 340);
-    // 液柱：源瓶口 → 目标瓶口的旋转条
-    const x1 = srcEl.offsetLeft + srcEl.offsetWidth / 2 + dir * 10;
-    const y1 = srcEl.offsetTop + 8;
+    setTimeout(() => srcEl.classList.remove('pour-right', 'pour-left'), 460);
+    // 抛物线水柱：源瓶口 → 弧顶 → 目标瓶口
+    const x1 = srcEl.offsetLeft + srcEl.offsetWidth / 2 + dir * 14;
+    const y1 = srcEl.offsetTop + 6;
     const x2 = dstEl.offsetLeft + dstEl.offsetWidth / 2;
-    const y2 = dstEl.offsetTop + 8;
-    const dx = x2 - x1, dy = y2 - y1;
-    const fx = document.createElement('div');
-    fx.className = 'ws-stream';
-    fx.style.background = COLORS[colorIdx] || '#7fd8ff';
-    fx.style.left = x1 + 'px';
-    fx.style.top = y1 + 'px';
-    fx.style.width = Math.hypot(dx, dy) + 'px';
-    fx.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
-    boardEl.appendChild(fx);
-    setTimeout(() => fx.remove(), 300);
-    // 目标液面上涨
+    const y2 = dstEl.offsetTop + 4;
+    const cx = (x1 + x2) / 2;
+    const cy = Math.min(y1, y2) - Math.min(64, Math.abs(x2 - x1) * 0.4 + 22);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'ws-stream-svg');
+    const d = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+    const arc = document.createElementNS(svgNS, 'path');
+    arc.setAttribute('class', 'ws-arc');
+    arc.setAttribute('d', d);
+    arc.style.stroke = color;
+    svg.appendChild(arc);
+    // 流动高光：虚线沿弧"行进" = 水流的动
+    const shine = document.createElementNS(svgNS, 'path');
+    shine.setAttribute('class', 'ws-arc-shine');
+    shine.setAttribute('d', d);
+    svg.appendChild(shine);
+    boardEl.appendChild(svg);
+    setTimeout(() => svg.remove(), 560);
+    // 飞溅液滴：沿弧线方向抛出
+    for (let i = 0; i < 3; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'ws-drop';
+      drop.style.background = color;
+      drop.style.left = x1 + 'px';
+      drop.style.top = y1 + 'px';
+      drop.style.setProperty('--dx', (x2 - x1) + 'px');
+      drop.style.setProperty('--dy', (y2 - y1) + 'px');
+      drop.style.animationDelay = (i * 95) + 'ms';
+      boardEl.appendChild(drop);
+      setTimeout(() => drop.remove(), 700);
+    }
+    // 目标液面涨 + 落点涟漪
     dstEl.classList.remove('filling');
     void dstEl.offsetWidth;
     dstEl.classList.add('filling');
-    setTimeout(() => dstEl.classList.remove('filling'), 320);
+    setTimeout(() => dstEl.classList.remove('filling'), 360);
   }
   function elapsed() {
     return S.started && !S.over ? Date.now() - S.startTs : S.elapsedMs;

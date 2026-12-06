@@ -604,32 +604,58 @@ html, body {
   width: calc(100% - 20px); margin: 4px auto 0; padding: 16px 4px 10px;
   position: relative;
 }
-/* 倒水动作（第 78 轮）：抬瓶→倾斜→回落；液柱斜线；目标液面涨 */
-.ws-bottle.pour-right { animation: pourR .34s ease; z-index: 3; }
-.ws-bottle.pour-left { animation: pourL .34s ease; z-index: 3; }
+/* 倒水动作（第 89 轮水流版）：抬瓶→倾斜→回落 */
+.ws-bottle.pour-right { animation: pourR .46s ease; z-index: 3; }
+.ws-bottle.pour-left { animation: pourL .46s ease; z-index: 3; }
 @keyframes pourR {
   0% { transform: translateY(0) rotate(0); }
-  35% { transform: translateY(-18px) rotate(26deg); }
-  80% { transform: translateY(-18px) rotate(26deg); }
+  22% { transform: translateY(-18px) rotate(26deg); }
+  78% { transform: translateY(-18px) rotate(26deg); }
   100% { transform: translateY(0) rotate(0); }
 }
 @keyframes pourL {
   0% { transform: translateY(0) rotate(0); }
-  35% { transform: translateY(-18px) rotate(-26deg); }
-  80% { transform: translateY(-18px) rotate(-26deg); }
+  22% { transform: translateY(-18px) rotate(-26deg); }
+  78% { transform: translateY(-18px) rotate(-26deg); }
   100% { transform: translateY(0) rotate(0); }
 }
-.ws-stream {
-  position: absolute; height: 7px; border-radius: 4px; z-index: 2;
-  transform-origin: 0 50%; pointer-events: none;
-  animation: streamFade .3s linear forwards;
+/* SVG 抛物线水柱：描边绘制（水流出）→ 高光沿弧行进（水在流）→ 淡出 */
+.ws-stream-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.ws-arc {
+  fill: none; stroke-width: 8; stroke-linecap: round;
+  stroke-dasharray: 460; stroke-dashoffset: 460;
+  animation: arcFlow .52s ease-out forwards;
 }
-@keyframes streamFade {
-  0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: 0; }
+@keyframes arcFlow {
+  0% { stroke-dashoffset: 460; opacity: 1; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: -160; opacity: .9; }
+  100% { stroke-dashoffset: -220; opacity: 0; }
 }
-.ws-bottle.filling { animation: fillPop .3s ease; transform-origin: 50% 100%; }
+.ws-arc-shine {
+  fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 22 18;
+  animation: shineFlow .5s linear forwards;
+}
+@keyframes shineFlow {
+  0% { stroke-dashoffset: 120; opacity: .85; }
+  100% { stroke-dashoffset: -120; opacity: 0; }
+}
+/* 飞溅液滴：沿倒水方向抛物线飞出 */
+.ws-drop {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  pointer-events: none; z-index: 3; opacity: 0;
+  animation: dropFly .52s ease-in forwards;
+}
+@keyframes dropFly {
+  0% { transform: translate(0, 0) scale(.5); opacity: 0; }
+  12% { opacity: .95; }
+  55% { transform: translate(calc(var(--dx) * .55), calc(var(--dy) * .3 - 26px)) scale(1); }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.7); opacity: 0; }
+}
+.ws-bottle.filling { animation: fillPop .32s ease; transform-origin: 50% 100%; }
 @keyframes fillPop {
-  0% { transform: scaleY(.965); } 55% { transform: scaleY(1.015); } 100% { transform: scaleY(1); }
+  0% { transform: scaleY(.96); } 55% { transform: scaleY(1.02); } 100% { transform: scaleY(1); }
 }
 /* 瓶体 + 内胆（液体裁剪圆角）；第 77 轮瓶身皮肤重设计：轮廓/瓶颈/瓶塞/配色四重差异 */
 .ws-bottle {
