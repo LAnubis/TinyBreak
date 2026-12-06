@@ -247,7 +247,7 @@
     const val = FRUITS[lv - 1].value;
     S.score += val;
     if (val > S.maxFruit) S.maxFruit = val;
-    window.TBAudio?.play('merge');
+    window.TBAudio?.play('merge', { rate: Math.min(2.4, 2 ** ((lv - 1) * 1.5 / 12)) }); // 合成音高随果级递增（品类惯例）
     creditMilestone(val);
     if (val === 2048) {
       window.TBAudio?.play('win');
@@ -286,7 +286,7 @@
     const px = Math.min(Math.max(x, r + 1), W - r - 1);
     S.fruits.push(makeFruit(level, px, r + 6));
     S.drops++;
-    window.TBAudio?.play('stone');
+    window.TBAudio?.play('stone', { rate: 1.25 - (level - 1) * 0.07 }); // 落地音随果径变低
     render();
     persist();
     return true;

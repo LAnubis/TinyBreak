@@ -2,8 +2,8 @@
  * ═══════════════════════════════════════════════════════════════
  *  TBAudio —— 碎片小盒统一音效层
  * ═══════════════════════════════════════════════════════════════
- *  音源：audio/*.wav（sfxr 风格程序化合成，离线内置，毫秒级短音）。
- *  播放：预载 + cloneNode 叠放（同音连续触发不吞声）；首次用户手势后解锁。
+ *  音源：audio/*.wav（第 68 轮重制：正弦/三角滑频+ADSR+低通噪声层，休闲圆润音色）。
+ *  播放：预载 + cloneNode 叠放（同音连续触发不吞声）；opts.rate 变调（音高阶梯用）。
  *  开关：设置页「🔊 音效」，持久化于 TBStorage。
  */
 (() => {
@@ -39,10 +39,11 @@
     pool[name] = a;
   }
 
-  function play(name) {
+  function play(name, opts) {
     if (!enabled || !pool[name]) return;
     try {
       const node = pool[name].cloneNode(true);
+      if (opts && opts.rate) node.playbackRate = Math.min(4, Math.max(0.25, opts.rate));
       node.play().catch(() => { /* 自动播放限制等静默 */ });
     } catch (e) { /* 忽略 */ }
   }
