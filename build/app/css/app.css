@@ -326,10 +326,11 @@ html, body {
   background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 999px;
   padding: 9px 8px 9px 14px; margin: 0 0 10px;
 }
-.daily-pill .ds-btn { margin-left: auto; flex: none; }
-.daily-pill .ds-day { white-space: nowrap; flex: none; }
-.daily-pill .ds-dots { flex: none; }
-.ds-state { font-size: 11px; font-weight: 700; color: var(--accent-solid); margin-top: 2px; }
+.daily-pill .ds-btn { margin-left: auto; flex: none; padding: 8px 13px; font-size: 11.5px; }
+/* 第 86 轮：真机 font boosting 撑宽文字——文本可收缩省略、按钮不被挤出胶囊 */
+.daily-pill .ds-day { white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.daily-pill .ds-dots { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.ds-state { font-size: 11px; font-weight: 700; color: var(--accent-solid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
 /* 成就进度数字 */
 .ach-prog {

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T05:34:25.697Z",
+  "generatedAt": "2026-12-06T06:18:55.343Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -67,6 +67,14 @@
         },
         "cleanExit": {
           "ok": true
+        },
+        "dailyFitBigFont": {
+          "ok": true,
+          "overflow": false,
+          "btnInside": true,
+          "scrollW": 350,
+          "clientW": 350,
+          "pillW": 352
         },
         "achHierarchy": {
           "home": {
@@ -260,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004800000071525574,
+          "avgMsPerMove": 0.003399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -814,7 +822,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 443
         },
         "promptAfterProgress": {
           "ok": true
@@ -861,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1002,16 +1010,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3201,
+          "closedMs": 3203,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3201,
-            "lastMs": 3201,
+            "totalMs": 3203,
+            "lastMs": 3203,
             "log": [
               {
-                "ms": 3201,
-                "at": 1796535317724
+                "ms": 3203,
+                "at": 1796537987936
               }
             ]
           },

@@ -300,6 +300,28 @@ try {
         return { ok: after.tab - before.tab === 2 && after.card - before.card === 2, before, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
+    // 第 86 轮回归：签到条在放大字号（真机 font boosting）下也不得把「今日已签」挤出胶囊
+    // 必须在大厅可见时测量（隐藏面板 rect 为 0 会让断言空过），并用最长文案做最坏情况
+    const dailyPrevPanel = await evalExpr(cdp, `(() => { const p = document.querySelector('#app .panel:not(.hidden)'); return p ? p.id : ''; })()`);
+    await evalExpr(cdp, `window.__gamebox.switchTab("hub")`);
+    await sleep(150);
+    const dailyFit = await evalExpr(cdp, `(() => {
+      const pill = document.getElementById('daily-strip');
+      if (!pill) return { ok: true, note: 'no pill' };
+      const btn = pill.querySelector('button');
+      if (btn) btn.textContent = '今日已签 ✓';
+      pill.querySelectorAll('*').forEach((el) => { el.style.fontSize = '22px'; });
+      const overflow = pill.scrollWidth > pill.clientWidth + 1;
+      const pr = pill.getBoundingClientRect();
+      const br = btn ? btn.getBoundingClientRect() : null;
+      const btnInside = !br || (br.right <= pr.right + 1 && br.left >= pr.left - 1);
+      return { ok: !overflow && btnInside, overflow, btnInside, scrollW: pill.scrollWidth, clientW: pill.clientWidth, pillW: Math.round(pr.width) };
+    })()`);
+    await shot(cdp, '33-daily-pill-bigfont.png');
+    await evalExpr(cdp, `window.__gamebox.renderHub()`);
+    if (dailyPrevPanel && dailyPrevPanel !== 'panel-hub') {
+      await evalExpr(cdp, `window.__gamebox.switchTab(${JSON.stringify(dailyPrevPanel.replace('panel-', ''))})`);
+    }
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
     const shots = [await shot(cdp, '01-hub.png')];
@@ -373,11 +395,12 @@ try {
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 8 && chipCounts.all === 8 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 3
+      && dailyFit.ok
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === 8 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
