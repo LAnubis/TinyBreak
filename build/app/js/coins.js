@@ -332,10 +332,51 @@
     return null;
   }
 
-  /** 记录最近在玩（首页"继续"卡） */
+  /** 记录最近在玩（首页"继续"卡）；顺带开一局计时（第 70 轮对局统计） */
   function markLastGame(gameId) {
     state.lastGame = gameId;
+    playStart(gameId);
     save();
+  }
+
+  /** ── 对局时长统计（第 70 轮）：每局时长/盘数/总时长，设置页可查 ──
+   *  生命周期：markLastGame 开局计时 → onGameEnd 或离开游戏视图收单；
+   *  时长 <3s 视为误触不计；近 10 局流水留档（playLog） */
+  const PLAY_LOG_MAX = 10;
+  const PLAY_MIN_MS = 3000;
+  let openSession = null;
+  function playStart(gameId) {
+    openSession = { game: gameId, start: Date.now() };
+  }
+  function playEnd(gameId, ms) {
+    const s = openSession;
+    openSession = null;
+    const game = gameId || (s && s.game);
+    if (!game) return null;
+    const dur = Math.round((ms > 0 ? ms : (s ? Date.now() - s.start : 0)));
+    if (dur < PLAY_MIN_MS) return null;
+    const g = gameStats(game);
+    g.playCount = (g.playCount | 0) + 1;
+    g.totalPlayMs = (g.totalPlayMs | 0) + dur;
+    g.lastPlayMs = dur;
+    const log = Array.isArray(g.playLog) ? g.playLog : [];
+    log.push({ ms: dur, at: Date.now() });
+    g.playLog = log.slice(-PLAY_LOG_MAX);
+    save();
+    return dur;
+  }
+  /** 离开游戏视图时收单（中途退出也计一局） */
+  function playEndCurrent() {
+    return openSession ? playEnd(openSession.game, 0) : null;
+  }
+  function playStats(gameId) {
+    const g = state.stats[gameId] || {};
+    return {
+      count: g.playCount | 0,
+      totalMs: g.totalPlayMs | 0,
+      lastMs: g.lastPlayMs | 0,
+      log: Array.isArray(g.playLog) ? g.playLog.slice() : [],
+    };
   }
 
   /** 每游戏闯关进度容器（连连看/俄罗斯方块等）：gameLevels('llk') 直接读 */
@@ -426,6 +467,10 @@
     claimGameLevel,
     resetGameLevel,
     markLastGame,
+    playStart,
+    playEnd,
+    playEndCurrent,
+    playStats,
     claimReturnBonus,
     payLevelReplay,
     resetLevels,

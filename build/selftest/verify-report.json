@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T02:38:10.664Z",
+  "generatedAt": "2026-12-06T02:46:35.405Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -260,7 +260,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.005200000047683716,
+          "avgMsPerMove": 0.004400000095367431,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -749,7 +749,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.6666666666666666,
           "realMoves": 2
         },
         "persist": {
@@ -809,7 +809,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 444
         },
         "promptAfterProgress": {
           "ok": true
@@ -856,13 +856,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "Z",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "Z",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -995,6 +995,23 @@
             "chain": 15
           }
         },
+        "playStats": {
+          "ok": true,
+          "closedMs": 3203,
+          "rows": 7,
+          "stats": {
+            "count": 1,
+            "totalMs": 3203,
+            "lastMs": 3203,
+            "log": [
+              {
+                "ms": 3203,
+                "at": 1796525246929
+              }
+            ]
+          },
+          "note": "7 款游戏各一行统计"
+        },
         "nav": {
           "back": true,
           "hub": true
@@ -1004,7 +1021,8 @@
         "screenshots": [
           "build/selftest/shots/24-suika-modes.png",
           "build/selftest/shots/22-suika-game.png",
-          "build/selftest/shots/23-suika-over.png"
+          "build/selftest/shots/23-suika-over.png",
+          "build/selftest/shots/25-play-stats.png"
         ]
       }
     },
@@ -1057,7 +1075,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 7
+          "used": 10
         },
         "persist": {
           "ok": true,

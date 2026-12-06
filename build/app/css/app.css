@@ -552,6 +552,15 @@ html, body {
 /* 第 69 轮：三档难度卡——顶果图标 + 本档最高 */
 .mc-fruit { width: 38px; height: 38px; display: block; }
 .mc-best { font-size: 11px; color: var(--accent-solid); font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+/* 第 70 轮：设置页游戏统计 */
+.ps-row { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: var(--radius-card); margin-bottom: 8px; overflow: hidden; }
+.ps-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer; }
+.ps-em { font-size: 18px; }
+.ps-name { font-weight: 700; font-size: 14px; }
+.ps-sum { margin-left: auto; font-size: 11.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.ps-arrow { color: var(--text-dim); font-size: 14px; }
+.ps-log { padding: 0 14px 12px 40px; font-size: 12px; color: var(--text-dim); line-height: 2; font-variant-numeric: tabular-nums; }
+.ps-log b { color: var(--text); }
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }

@@ -39,6 +39,9 @@
     if (name === 'game') window.Game2048.layout(true);
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
+    // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame']);
+    if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'modes') {
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
@@ -507,6 +510,34 @@
   }
 
   /* ── 标签页 ── */
+  /* ── 游戏统计（第 70 轮）：设置页查每游盘数/总时长/近 10 局流水 ── */
+  function fmtDur(ms) {
+    const s = Math.round(ms / 1000);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    if (h > 0) return `${h} 小时 ${m} 分`;
+    if (m > 0) return `${m} 分 ${sec} 秒`;
+    return `${sec} 秒`;
+  }
+  function renderPlayStats() {
+    const box = $('#play-stats');
+    if (!box) return;
+    box.innerHTML = '';
+    for (const d of GAME_DEFS) {
+      const st = window.Coins.playStats(d.id);
+      const row = document.createElement('div');
+      row.className = 'ps-row';
+      row.dataset.game = d.id;
+      const avg = st.count ? Math.round(st.totalMs / st.count) : 0;
+      const when = (at) => new Date(at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      row.innerHTML =
+        `<div class="ps-head"><span class="ps-em">${d.em}</span><span class="ps-name">${d.name}</span>` +
+        `<span class="ps-sum">${st.count ? `${st.count} 盘 · 共 ${fmtDur(st.totalMs)} · 平均 ${fmtDur(avg)}` : '暂无记录'}</span><span class="ps-arrow">›</span></div>` +
+        `<div class="ps-log hidden">${st.log.length ? st.log.slice().reverse().map((e) => `用时 <b>${fmtDur(e.ms)}</b> · ${when(e.at)}`).join('<br>') : '暂无流水'}</div>`;
+      row.addEventListener('click', () => row.querySelector('.ps-log').classList.toggle('hidden'));
+      box.appendChild(row);
+    }
+  }
+
   function switchTab(name) {
     // 焦点离开皮肤店 → 结束试用、恢复原主题（第 53 轮）
     if (name !== 'skins' && window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
@@ -520,6 +551,7 @@
       tab.classList.toggle('on', tab.dataset.tab === name);
     }
     if (name === 'skins' || name === 'hub' || name === 'achievements') renderHub();
+    if (name === 'settings') renderPlayStats();
   }
 
   /* ── 事件绑定（首页卡片由 #game-grid 委托处理，见上） ── */
@@ -697,6 +729,7 @@
       showToast(`+${amount} 金币（首次合成 ${value}）`);
     },
     onGameEnd({ reward, isRecord, coinsEarned, mode, level, stars, daily, tier, already }) {
+      window.Coins.playEnd();
       renderHub();
       renderModeContext();
       const parts = [];
@@ -729,6 +762,7 @@
   window.Huarong.init({
     onGameStart() { window.Coins.markLastGame('huarong'); },
     onGameEnd({ size, steps, coinsEarned, isRecord, noUndo }) {
+      window.Coins.playEnd();
       renderHub();
       showToast(`🎉 华容道 ${size}×${size} 通关：${steps} 步${isRecord ? ' · 🏆 新纪录' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
     },
@@ -744,6 +778,7 @@
   window.Sudoku.init({
     onGameStart() { window.Coins.markLastGame('sudoku'); },
     onGameEnd({ difficulty, timeMs, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
       renderHub();
       showToast(`🎉 数独${{ easy: '简单', medium: '中等', hard: '困难', expert: '专家' }[difficulty]}完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}｜本局 +${coinsEarned} 金币`);
     },
@@ -759,6 +794,7 @@
   window.GameGomoku.init({
     onGameStart() { window.Coins.markLastGame('gomoku'); renderHub(); },
     onGameEnd({ winner, mode, aiLevel, moves, timeMs, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
       renderHub();
       const name = { easy: '普通', medium: '中级', hard: '高级' }[aiLevel] || '';
       const res = winner === 0 ? '平局' : mode === 'pvp' ? (winner === 1 ? '黑方胜' : '白方胜') : (winner === 1 ? '🎉 你赢了' : '😔 AI 获胜');
@@ -780,6 +816,7 @@
   window.GameLLK.init({
     onGameStart() { window.Coins.markLastGame('llk'); renderHub(); },
     onGameEnd({ levelIndex, timeMs, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
       renderHub();
       showToast(`🎉 连连看第 ${levelIndex + 1} 关完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },
@@ -800,6 +837,7 @@
   window.GameTetris.init({
     onGameStart() { window.Coins.markLastGame('tetris'); renderHub(); },
     onGameEnd({ score, lines, level, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
       renderHub();
       showToast(`🧱 俄罗斯方块结束：${score.toLocaleString('en-US')} 分 · 消除 ${lines} 行 · ${level} 级${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },
@@ -820,6 +858,7 @@
   window.GameSuika.init({
     onGameStart() { window.Coins.markLastGame('suika'); renderHub(); },
     onGameEnd({ score, merges, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
       renderHub();
       showToast(`🍉 合成大西瓜结束：${score.toLocaleString('en-US')} 分 · 合成 ${merges} 次${isRecord ? ' · 🏆 新纪录' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
     },

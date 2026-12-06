@@ -1485,13 +1485,24 @@ try {
     const skMedRestart = await evalExpr(cdp, '({ mode: window.__suika.snapshot().mode, chain: window.__suika.chainLen() })');
     const skMedOk = skMed.mode === 'medium' && skMed.chain === 15 && skMedMerge.hasL12 && skMedMerge.mode === 'medium'
       && skMedRestart.mode === 'medium' && skMedRestart.chain === 15;
+    // 第 70 轮回归：对局统计——计时开/收单（≥3s 计一局）+ 设置页统计表（8 游戏）
+    await evalExpr(cdp, 'window.Coins.playStart("suika")');
+    await sleep(3200);
+    const skClosedMs = await evalExpr(cdp, 'window.Coins.playEnd()');
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
+    await sleep(150);
+    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#play-stats .ps-row').length, stats: window.Coins.playStats('suika') }))()`);
+    skShots.push(await shot(cdp, '25-play-stats.png'));
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 7 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000;
+    await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
     const ok = skMenu.visible && skMenu.start && skMenu.texts.includes('11 种水果') && skMenu.texts.includes('15 种水果') && skMenu.texts.includes('17 种水果')
       && skNew.fruits === 0 && skNew.queue === 2 && skNew.started
       && skNew.canvasW >= 240 && skDrop.drops === 1 && skDrop.fruits === 1 && skDrop.level >= 1 && skDrop.level <= 5
       && skMergeOk && skPersistOk && skOverOk
       && skAgain.score === 0 && skAgain.drops === 0 && !skAgain.over && skAgain.fruits === 0
-      && skBackOk && skHubOk && skOneTapOk && skTiltOk && skBombOk && skMedOk;
+      && skBackOk && skHubOk && skOneTapOk && skTiltOk && skBombOk && skMedOk && skPlayOk;
     record('suika', 'suika', '合成大西瓜：物理投放/合成分成/里程碑金币/果塔判负/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: skMenu,
@@ -1505,6 +1516,7 @@ try {
         tilt: { ok: skTiltOk, ...skTilt },
         bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
         modes: { ok: skMedOk, entry: skMed, merge: skMedMerge, restart: skMedRestart },
+        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, note: '7 款游戏各一行统计' },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
