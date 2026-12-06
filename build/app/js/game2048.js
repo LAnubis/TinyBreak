@@ -61,7 +61,14 @@
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
-  function spawnValue() { return rand() < CONFIG.spawnTwoProb ? 2 : 4; }
+  function spawnValue(mode) {
+    // 第 94 轮·娱乐档：2/4/8/16/32 加权产出（经典恒定 2/4）
+    if (mode === 'ent') {
+      const roll = rand();
+      return roll < 0.5 ? 2 : roll < 0.78 ? 4 : roll < 0.92 ? 8 : roll < 0.98 ? 16 : 32;
+    }
+    return rand() < CONFIG.spawnTwoProb ? 2 : 4;
+  }
 
   /* ═══════ 纯逻辑：单行滑动结算 ═══════ */
   function slideLine(line) {
@@ -227,8 +234,8 @@
         this.levelBonusMoves = 0;
       }
       this.dailyDate = options.dailyDate ?? this.dailyDate;
-      // 尺寸规则（第 11 轮定稿）：经典/每日固定 4×4；关卡用关卡表尺寸；无 3×3
-      const size = this.levelCfg ? this.levelCfg.size : 4;
+      // 尺寸规则（第 11 轮定稿）：经典/每日固定 4×4；关卡用关卡表尺寸；娱乐 5×5（第 94 轮）；无 3×3
+      const size = this.levelCfg ? this.levelCfg.size : (this.mode === 'ent' ? 5 : 4);
       const sizeChanged = size !== this.size;
       this.size = size;
       if (this.mode === 'daily') rngState = hashString('tinybreak-daily-' + this.dailyDate);  // 同日同盘（?seed 调试参数优先）
@@ -239,7 +246,14 @@
       this.score = 0;
       this.moveCount = 0;
       this.won = false;
-      this.keepPlaying = this.mode === 'classic';   // 经典即无尽：没有终点
+      this.keepPlaying = this.mode === 'classic' || this.mode === 'ent';   // 经典/娱乐即无尽
+      // 娱乐档：技能条显示、撤销隐藏（第 94 轮）
+      const skEl = document.getElementById('g2-skills');
+      if (skEl) skEl.classList.toggle('hidden', this.mode !== 'ent');
+      if (btnUndo) btnUndo.style.display = this.mode === 'ent' ? 'none' : '';
+      // 纪录分账（第 94 轮）：娱乐档单列最高分
+      this.best = Number(window.TBStorage.get(this.mode === 'ent' ? CONFIG.bestKey + '.ent' : CONFIG.bestKey)) || 0;
+      bestEl.textContent = this.best;
       this.over = false;
       this.movesExhausted = false;
       this.undoSnapshot = null;
@@ -265,7 +279,7 @@
       }
       if (!empty.length) return null;
       const { r, c } = empty[Math.floor(rand() * empty.length)];
-      const t = this.createTile(spawnValue(), r, c);
+      const t = this.createTile(spawnValue(this.mode), r, c);
       if (!instant) {
         t.face.classList.add('appear');
         setTimeout(() => t.face.classList.remove('appear'), CONFIG.anim.appear + 20);
@@ -426,7 +440,7 @@
       scoreEl.textContent = this.score;
       if (this.score > this.best) {
         this.best = this.score;
-        window.TBStorage.set(CONFIG.bestKey, String(this.best));
+        window.TBStorage.set(this.mode === 'ent' ? CONFIG.bestKey + '.ent' : CONFIG.bestKey, String(this.best));
       }
       bestEl.textContent = this.best;
       const gameCoinsEl = document.getElementById('game-coins');
@@ -465,6 +479,7 @@
 
     /** 撤销一步：经典模式收费（undoPrice），闯关/测试免费；金币不足拒绝 */
     undo(free = true) {
+      if (this.mode === 'ent') return false; // 娱乐档无撤销（第 94 轮拍板）：回溯走「时间倒流」技能
       if (!this.undoSnapshot || this.busy) return false;
       if (!free) {
         const price = window.Coins ? window.Coins.REWARDS.undoPrice : 0;
@@ -481,6 +496,67 @@
       this.undoSnapshot = null;
       hideOverlay();
       this.updateScore();
+      this.persist();
+      return true;
+    },
+
+    /* ── 娱乐档技能（第 94 轮）：爆破 / 时间倒流 / 翻倍——均消耗金币、无免费额度、无撤销 ── */
+    armedSkill: null,
+    SKILLS: {
+      blast: { name: '💥 爆破', cost: 10, needTarget: true },
+      rewind: { name: '⏪ 时间倒流', cost: 8, needTarget: false },
+      double: { name: '✨ 翻倍', cost: 15, needTarget: true },
+    },
+    armSkill(kind) {
+      if (this.mode !== 'ent' || this.over) return false;
+      const sk = this.SKILLS[kind];
+      if (!sk) return false;
+      if (kind === 'rewind') {
+        if (!this.undoSnapshot) { this.hooks.onToast?.('没有可回溯的一步'); return false; }
+        if (window.Coins && !window.Coins.spend(sk.cost, 'ent-rewind')) {
+          this.hooks.onToast?.(`时间倒流需要 ${sk.cost} 金币`);
+          return false;
+        }
+        const awarded = this.awardedTiers, earned = this.coinsEarned;
+        this.restoreState(this.undoSnapshot);
+        this.awardedTiers = awarded; this.coinsEarned = earned;
+        this.undoSnapshot = null;
+        hideOverlay();
+        this.updateScore();
+        this.persist();
+        window.TBAudio?.play('win');
+        this.hooks.onToast?.(`⏪ 时间倒流（-${sk.cost} 金币）`);
+        return true;
+      }
+      if (this.armedSkill === kind) { this.armedSkill = null; this.hooks.onToast?.('已取消'); return true; } // 再点取消
+      this.armedSkill = kind;
+      this.hooks.onToast?.(`已选择${sk.name}：点一个方块作为目标`);
+      return true;
+    },
+    skillTarget(r, c) {
+      if (!this.armedSkill || this.over || this.busy) return false;
+      const kind = this.armedSkill;
+      this.armedSkill = null;
+      const t = this.grid[r] && this.grid[r][c];
+      if (!t) { this.hooks.onToast?.('请点一个方块'); return false; }
+      const sk = this.SKILLS[kind];
+      if (window.Coins && !window.Coins.spend(sk.cost, 'ent-' + kind)) {
+        this.hooks.onToast?.(`金币不足，${sk.name}需要 ${sk.cost} 金币`);
+        return false;
+      }
+      if (kind === 'blast') {
+        this.grid[r][c] = null;
+        t.el.remove();
+        this.tiles.delete(t.id);
+        window.TBAudio?.play('skill-blast');
+        this.hooks.onToast?.(`💥 爆破（-${sk.cost} 金币）`);
+      } else if (kind === 'double') {
+        t.value *= 2;
+        t.face.className = 'face v' + t.value;
+        t.face.textContent = t.value;
+        window.TBAudio?.play('coin');
+        this.hooks.onToast?.(`✨ 翻倍成 ${t.value}（-${sk.cost} 金币）`);
+      }
       this.persist();
       return true;
     },
@@ -748,6 +824,19 @@
         this.undo(!paid);
       });
       btnRestart.addEventListener('click', () => this.restartArm());
+      // 娱乐档技能：点击方块作为目标（第 94 轮）
+      document.getElementById('g2-blast')?.addEventListener('click', () => this.armSkill('blast'));
+      document.getElementById('g2-rewind')?.addEventListener('click', () => this.armSkill('rewind'));
+      document.getElementById('g2-double')?.addEventListener('click', () => this.armSkill('double'));
+      boardEl.addEventListener('click', (e) => {
+        if (this.mode !== 'ent' || !this.armedSkill) return;
+        const rect = boardEl.getBoundingClientRect();
+        const { cell, gap, pad } = this.geom;
+        const x = e.clientX - rect.left - pad, y = e.clientY - rect.top - pad;
+        const c = Math.floor(x / (cell + gap)), r = Math.floor(y / (cell + gap));
+        if (r < 0 || c < 0 || r >= this.size || c >= this.size) return;
+        this.skillTarget(r, c);
+      });
     },
   };
 
@@ -841,5 +930,9 @@
     move(dir) { return Game.tryMove(dir); },
     restart() { return Game.newGame(); },
     undo() { return Game.undo(); },
+    armSkill(k) { return Game.armSkill(k); },
+    skillTarget(r, c) { return Game.skillTarget(r, c); },
+    firstTile() { for (const t of Game.tiles.values()) return { r: t.r, c: t.c, value: t.value }; return null; },
+    tileValues() { return [...Game.tiles.values()].map((t) => t.value); },
   };
 })();

@@ -397,7 +397,7 @@ try {
     const ok = hub.panelVisible && hub.gameCards === 8 && chipCounts.all === 8 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 3
       && dailyFit.ok
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 8 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 2
+      && achHome.globalRows === 6 && achHome.gameCards === 8 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -730,7 +730,7 @@ try {
     await click(cdp, '#view-modes [data-mode="classic"]');
     await sleep(200);
     const c2 = await evalExpr(cdp, 'window.__game2048.snapshot().size');
-    const sizeOk = cards === 2 && c1.size === 4 && c1.cells === 16 && c1.chips === 0 && no3x3 && c2 === 4;
+    const sizeOk = cards === 3 && c1.size === 4 && c1.cells === 16 && c1.chips === 0 && no3x3 && c2 === 4;
 
     // 经典即无尽：合出 2048 不弹胜利（真实按键）
     await evalExpr(cdp, `window.__game2048.setupBoard([[1024,1024,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])`);
@@ -837,10 +837,39 @@ try {
     const achUnlocked = await evalExpr(cdp, `window.__gamebox.coins.unlocked.includes('tile-256')`);
     const achOk = achUnlocked;
 
-    const ok = sizeOk && endlessOk && undoOk && levelWinOk && promptOk && failOk && achOk;
-    record('modes', 'modes', '模式方块/经典 4×4 无终点/撤销计费/闯关线性与提示/成就', ok ? 'PASS' : 'FAIL',
+    // 娱乐档（第 94 轮）：5×5 · 多档产出 · 技能计费 · 无撤销
+    await evalExpr(cdp, `window.__game2048.newGame({ mode: 'ent' })`);
+    await sleep(150);
+    const ent1 = await evalExpr(cdp, `(() => ({
+      cells: document.querySelectorAll('#board .cell').length,
+      tiles: document.querySelectorAll('#board .tile').length,
+      skills: !document.getElementById('g2-skills').classList.contains('hidden'),
+      undoHidden: document.getElementById('btn-undo').style.display === 'none',
+      size: window.__game2048.snapshot().size,
+    }))()`);
+    // 多档产出：走 30 步后应出现 ≥8 的产出
+    for (let i = 0; i < 30; i++) { await pressKey(cdp, ['left', 'up', 'right', 'down'][i % 4]); await sleep(35); }
+    await settle(cdp);
+    const entVals = await evalExpr(cdp, 'window.__game2048.tileValues()');
+    const entSpawnOk = entVals.filter((v) => v >= 8).length >= 1;
+    // 技能计费：爆破 -10 → 倒流 -8（回溯到爆破前）
+    const entW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const entT0 = await evalExpr(cdp, 'window.__game2048.tileValues().length');
+    await evalExpr(cdp, `window.__game2048.armSkill('blast')`);
+    const ft = await evalExpr(cdp, 'window.__game2048.firstTile()');
+    await evalExpr(cdp, `window.__game2048.skillTarget(${ft.r}, ${ft.c})`);
+    const entBlast = await evalExpr(cdp, `({ tiles: window.__game2048.tileValues().length, wallet: window.__gamebox.coins.wallet })`);
+    await evalExpr(cdp, `window.__game2048.armSkill('rewind')`);
+    const entRewind = await evalExpr(cdp, `({ tiles: window.__game2048.tileValues().length, wallet: window.__gamebox.coins.wallet })`);
+    const entSkillOk = entBlast.tiles === entT0 - 1 && entBlast.wallet === entW0 - 10
+      && entRewind.tiles === entT0 && entRewind.wallet === entW0 - 18;
+    const entOk = ent1.cells === 25 && ent1.tiles === 2 && ent1.size === 5 && ent1.skills && ent1.undoHidden && entSpawnOk && entSkillOk;
+
+    const ok = sizeOk && endlessOk && undoOk && levelWinOk && promptOk && failOk && achOk && entOk;
+    record('modes', 'modes', '模式方块/经典 4×4/撤销计费/闯关/成就/娱乐 5×5 技能制', ok ? 'PASS' : 'FAIL',
       {
-        modeCards: { ok: cards === 2, count: cards },
+        modeCards: { ok: cards === 3, count: cards },
+        ent: { ok: entOk, ...ent1, spawnMulti: entSpawnOk, skills: { ok: entSkillOk, blast: entBlast, rewind: entRewind } },
         classicFixed4x4: { ok: sizeOk, first: c1, afterLevelSwitch: c2, no3x3InLevels: no3x3, note: '经典无尺寸选项；关卡切回经典仍 4×4' },
         endless: { ok: endlessOk, merged2048: endSnap.board.flat().includes(2048), overlayHidden: endOv, note: '经典即无终点' },
         undoCost: { ok: undoOk, classicDelta: wU0 - wU1, label: undoLabel, levelDelta: wU2 - wU3, note: '经典撤销 -50 / 闯关免费' },
@@ -852,7 +881,7 @@ try {
       },
       { screenshots: shots, testApis: ['真实点击模式卡片/撤销/提示弹窗按钮', 'setupBoard(moveCount 场景构造)', 'newGame(levelIndex 场景注入)'] });
   } catch (e) {
-    record('modes', 'modes', '玩法模式扩展', 'FAIL', { error: String(e) });
+    record('modes', 'modes', '玩法模式扩展', 'FAIL', { error: String(e), stack: e.stack });
   }
 
   /* ── 7/9 huarong（数字华容道：菜单/移动/付费撤销/通关结算/打乱质量/存档） ── */

@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T08:22:57.319Z",
+  "generatedAt": "2026-12-06T08:37:30.732Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -105,7 +105,7 @@
           "skinName": "玻璃拟态 ›",
           "cardsFromSettings": 9
         },
-        "modeCards": 2,
+        "modeCards": 3,
         "modesVisible": true,
         "inGame": true,
         "board": [
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003,
+          "avgMsPerMove": 0.003799999952316284,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -509,12 +509,31 @@
     {
       "id": "modes",
       "contract": "modes",
-      "name": "模式方块/经典 4×4 无终点/撤销计费/闯关线性与提示/成就",
+      "name": "模式方块/经典 4×4/撤销计费/闯关/成就/娱乐 5×5 技能制",
       "status": "PASS",
       "details": {
         "modeCards": {
           "ok": true,
-          "count": 2
+          "count": 3
+        },
+        "ent": {
+          "ok": true,
+          "cells": 25,
+          "tiles": 2,
+          "skills": {
+            "ok": true,
+            "blast": {
+              "tiles": 9,
+              "wallet": 6005
+            },
+            "rewind": {
+              "tiles": 10,
+              "wallet": 5997
+            }
+          },
+          "undoHidden": true,
+          "size": 5,
+          "spawnMulti": true
         },
         "classicFixed4x4": {
           "ok": true,
@@ -757,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -822,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 444
+          "elapsedMs": 440
         },
         "promptAfterProgress": {
           "ok": true
@@ -991,7 +1010,7 @@
           "walletDelta": -10,
           "fruits": 1,
           "fx": 14,
-          "wallet": 6030
+          "wallet": 6012
         },
         "modes": {
           "ok": true,
@@ -1010,16 +1029,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3200,
+          "closedMs": 3202,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3200,
-            "lastMs": 3200,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3200,
-                "at": 1796545429777
+                "ms": 3202,
+                "at": 1796546304337
               }
             ]
           },
@@ -1125,7 +1144,7 @@
           "ok": true,
           "moves": 0,
           "undos": 1,
-          "wallet": 6086
+          "wallet": 6068
         },
         "hint": {
           "ok": true,
@@ -1137,7 +1156,7 @@
         "addBottle": {
           "ok": true,
           "n": 4,
-          "wallet": 6066
+          "wallet": 6048
         },
         "deadEnd": {
           "ok": true
@@ -1158,7 +1177,7 @@
             ],
             "activeStyle": "flask"
           },
-          "wallet": 6031
+          "wallet": 6013
         }
       },
       "evidence": {
@@ -1342,8 +1361,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6051,
-          "after": 6051
+          "before": 6033,
+          "after": 6033
         }
       },
       "evidence": {
