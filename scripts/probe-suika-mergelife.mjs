@@ -198,6 +198,63 @@ if (msgH.result && msgH.result.data) {
 const hOk = hSquash > 0.15;
 console.log(`H 落地压扁：着陆瞬间 squash=${hSquash.toFixed(2)}（${hOk ? '✓ 有压扁反馈' : '✗ 无压扁'}）`);
 
+// I：抖动/重力失效回归（第 94 轮）：稳定金字塔静置应全入睡零微动；倾斜应有滚动响应；毛刺应被滤除
+await ev(`window.__suika.setupState({ fruits: [
+  { level: 5, x: 110, y: 500 }, { level: 5, x: 250, y: 500 },   // 两底（落箱底成稳定基座）
+  { level: 4, x: 180, y: 415 },                                  // 腰（架在两底之间）
+  { level: 3, x: 180, y: 340 },                                  // 顶
+], queue: [1, 2], drops: 5 })`);
+await ev('window.__suika.step(1800)'); // 沉降
+const iA = await ev('window.__suika.snapshot()');
+await ev('window.__suika.step(500)');
+const iB = await ev('window.__suika.snapshot()');
+await ev('window.__suika.step(500)');
+const iB2 = await ev('window.__suika.snapshot()');
+let iJitter = 0, iSpeed = 0, iJitter2 = 0, iSleep = 0;
+for (const q of iB2.fruits) if (q.sleeping) iSleep++;
+for (let k = 0; k < iA.fruits.length; k++) {
+  const p = iA.fruits[k], q = iB.fruits[k], r2 = iB2.fruits[k];
+  if (!p || !q) continue;
+  const dm = Math.hypot(q.x - p.x, q.y - p.y);
+  iJitter = Math.max(iJitter, dm);
+  iSpeed = Math.max(iSpeed, Math.hypot(q.vx || 0, q.vy || 0));
+  if (r2) iJitter2 = Math.max(iJitter2, Math.hypot(r2.x - q.x, r2.y - q.y));
+}
+try {
+  for (let s = 0; s < 24; s++) { // 真机形态：持续事件流（单发事件不是真实输入）
+    await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 32 }))`);
+    await ev('window.__suika.step(50)');
+  }
+} catch (e) {}
+const iC = await ev('window.__suika.snapshot()');
+let iRoll = 0, iNan = false;
+for (let k = 0; k < iB.fruits.length; k++) {
+  const p = iB.fruits[k], q = iC.fruits[k];
+  if (!p || !q) continue;
+  if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) iNan = true;
+  iRoll = Math.max(iRoll, Math.abs(q.x - p.x));
+}
+// 传感器毛刺回归：平放基线 0° + 孤立 ±90° 毛刺——中位数滤波应全杀（移动≈0）
+await ev('window.__suika.setupState({ fruits: [{ level: 6, x: 180, y: 520 }, { level: 5, x: 140, y: 420 }, { level: 5, x: 230, y: 420 }, { level: 4, x: 180, y: 320 }], queue: [1], drops: 1 })');
+for (let s = 0; s < 12; s++) { await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: 0 }))`); await ev('window.__suika.step(50)'); }
+await ev('window.__suika.step(1200)'); // 静置
+const iS0 = await ev('window.__suika.snapshot()');
+for (let s = 0; s < 30; s++) {
+  const g = (s % 3 === 0) ? (s % 6 === 0 ? 90 : -90) : 0; // 孤立毛刺夹平放基线
+  try { await ev(`window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { gamma: ${g} }))`); } catch (e) {}
+  await ev('window.__suika.step(40)');
+}
+const iS1 = await ev('window.__suika.snapshot()');
+let iSpike = 0;
+for (let k = 0; k < iS0.fruits.length; k++) {
+  const p = iS0.fruits[k], q = iS1.fruits[k];
+  if (!p || !q) continue;
+  iSpike = Math.max(iSpike, Math.abs(q.x - p.x));
+}
+const iOk = iJitter2 < 0.5 && iRoll > 25 && !iNan && iSpike < 8;
+console.log(`I 抖动/滚动：窗口1 ${iJitter.toFixed(2)}px · 窗口2 ${iJitter2.toFixed(2)}px（阈 <0.5）· 入睡 ${iSleep}/4（参考值）· 滚动 ${iRoll.toFixed(0)}px（阈 >25）· 毛刺抖动 ${iSpike.toFixed(1)}px（阈 <8）· NaN=${iNan}`);
+console.log(`I 结论：${iOk ? '✓ 静置纹丝不动、滚得动、毛刺免疫' : '✗ 抖动/滚动异常'}`);
+
 chrome.kill();
 server.kill();
-process.exit(a != null && b == null && cOk && dShift < 6 && eOk && fOk && gOk && hOk ? 0 : 1);
+process.exit(a != null && b == null && cOk && dShift < 6 && eOk && fOk && gOk && hOk && iOk ? 0 : 1);

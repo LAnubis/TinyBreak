@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T08:04:03.587Z",
+  "generatedAt": "2026-12-06T08:22:57.319Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.0032000000476837156,
+          "avgMsPerMove": 0.003,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -757,7 +757,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.7666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -822,7 +822,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 444
         },
         "promptAfterProgress": {
           "ok": true
@@ -869,13 +869,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -983,7 +983,7 @@
         "tilt": {
           "ok": true,
           "dispatched": true,
-          "x": 255
+          "x": 229
         },
         "bomb": {
           "ok": true,
@@ -1010,16 +1010,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3204,
+          "closedMs": 3200,
           "rows": 8,
           "stats": {
             "count": 1,
-            "totalMs": 3204,
-            "lastMs": 3204,
+            "totalMs": 3200,
+            "lastMs": 3200,
             "log": [
               {
-                "ms": 3204,
-                "at": 1796544296186
+                "ms": 3200,
+                "at": 1796545429777
               }
             ]
           },

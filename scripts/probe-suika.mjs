@@ -14,6 +14,7 @@ const WEB = 8333;
 const GAMES = process.argv[2] ? parseInt(process.argv[2], 10) : 5;
 const RANDOM = process.argv[3] === 'random'; // 随机策略 ≈ 休闲玩家手感对照
 const MODE = process.argv[4] || 'easy';     // 难度档 easy|medium|hard（第 69 轮）
+const MAXD = process.argv[5] ? parseInt(process.argv[5], 10) : 160; // 投放预算（第 94 轮：清洁物理后 160 投只是中局）
 const TRAJ = process.argv.includes('traj');  // 轨迹模式：每 20 投打印堆顶高度
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -84,7 +85,7 @@ for (let g = 0; g < GAMES; g++) {
   await ev(`window.__suika.newGame(${JSON.stringify(MODE)})`);
   let nanOk = true;
   const traj = [];
-  for (let drop = 0; drop < 160; drop++) {
+  for (let drop = 0; drop < MAXD; drop++) {
     const s = await ev('window.__suika.snapshot()');
     if (s.error) { nanOk = false; break; }
     if (s.over) break;

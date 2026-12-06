@@ -39,9 +39,9 @@
     dangerFlashMs: 500,           // 判负前闪烁警告
     dangerSpeed: 140,             // |v| 低于此值视作"停在线上"
     gravity: 2800,                // px/s²（第 88 轮重量旋钮 2200→2800：真机"还嫌轻"，砸落更实）
-    tiltLateralBoost: 1.15,       // 第 87 轮：倾斜只加横向重力（竖直恒定），横向稍放大保倾斜手感
+    tiltLateralBoost: 1.6,        // 第 94 轮：横向提速（1.15→1.6，用户"滚动还是慢"）
     restitution: 0.05,
-    friction: 0.28,               // 第 63 轮调参 0.05→0.28：堆叠更陡、落点更黏（高位线判负压力由物理承担）
+    friction: 0.28,               // 第 63 轮定标值（第 94 轮试 0.24 实测 hard 0/3 变软→回退；滚动提速由 tiltLateralBoost 承担）
     fixedDt: 1 / 120,
     maxSubSteps: 4,
     sleepSpeed: 8,                // 低于此速度强阻尼帮助稳定
@@ -84,8 +84,8 @@
     // 第 88 轮：easy 休闲承诺回正（物理修复使堆更实后 easy 3/3 判负，基线是 0/3"无压力"）——
     // 危险线上移留余量 + 投果偏小减缓堆高；medium/hard 保持硬核
     easy: { key: 'easy', name: '初级', chain: 11, desc: '经典 11 种 · 合成大西瓜', dangerY: 102, spawnWeights: [26, 28, 26, 14, 6] },
-    medium: { key: 'medium', name: '中级', chain: 15, desc: '进阶 15 种 · 顶果椰子' },
-    hard: { key: 'hard', name: '高级', chain: 17, desc: '大师 17 种 · 顶果金西瓜' }, // 第 88 轮实验：dangerY 150 实测反而降死亡率（2/8）——低线抓"晃动堆顶"被 600ms 宽限反复重置，133 抓"真过载"更准，弃用
+    medium: { key: 'medium', name: '中级', chain: 15, desc: '进阶 15 种 · 顶果椰子', dangerY: 150 }, // 第 94 轮重定标
+    hard: { key: 'hard', name: '高级', chain: 17, desc: '大师 17 种 · 顶果金西瓜', dangerY: 185, dangerMs: 900 }, // 第 94 轮重定标：线入堆顶带 + 判负 900ms（峰短也能抓住）
   };
   function chainLen() { return (MODES[S.mode] || MODES.easy).chain; }
   function dangerY() { return (MODES[S.mode] || MODES.easy).dangerY ?? CONFIG.dangerY; }
@@ -118,6 +118,7 @@
 
   /* ── 运行状态 ── */
   let lastImpactSfx = 0; // 落地声节流（第 87 轮）
+  function wakeAll() { for (const f of S.fruits) { f.sleeping = false; f.sleepT = 0; } }
   const S = {
     fruits: [], score: 0, drops: 0, coinsEarned: 0,
     queue: [], pointerX: W / 2,
@@ -151,9 +152,13 @@
     // 第 87 轮"真空飘感"修正①：倾斜只加横向重力、竖直重力恒定——
     // 原向量旋转使手机拿歪时落速降为 cos(θ)（20° 手倾 → 慢 17%），水果发飘
     const gRad = (S.tiltGamma * Math.PI) / 180;
-    const gxCur = CONFIG.gravity * Math.sin(gRad) * CONFIG.tiltLateralBoost;
+    const gx = CONFIG.gravity * Math.sin(gRad) * CONFIG.tiltLateralBoost;
+    const gxCur = Number.isFinite(gx) ? gx : 0;
     const gyCur = CONFIG.gravity;
     for (const f of S.fruits) {
+      // NaN 防御（第 94 轮）：坐标一旦非有限值立即复位，不让坏值毒化整场物理
+      if (!Number.isFinite(f.x) || !Number.isFinite(f.y)) { f.x = W / 2; f.y = H / 2; f.vx = 0; f.vy = 0; }
+      if (f.sleeping) continue; // 睡眠果不受重力、不动（作静态体）；被接触即唤醒
       f.noMerge = false;
       f.age += dt;
       if (f.anim > 0) f.anim = Math.max(0, f.anim - dt * 3);
@@ -183,6 +188,11 @@
       }
       // 低速强阻尼帮助堆叠稳定
       if (Math.hypot(f.vx, f.vy) < CONFIG.sleepSpeed) { f.vx *= 0.85; f.vy *= 0.85; }
+      // 睡眠（第 94 轮）：低速 0.45s 入睡——静置零微动，根治"抖动/悬浮"体感；接触/合成/爆破/投果/倾斜变化即唤醒
+      if (Math.hypot(f.vx, f.vy) < 10) {
+        f.sleepT = (f.sleepT || 0) + dt;
+        if (f.sleepT > 0.45) { f.sleeping = true; f.vx = 0; f.vy = 0; }
+      } else f.sleepT = 0;
     }
 
     // 圆-圆碰撞 + 合同检测
@@ -202,11 +212,18 @@
           merges.push([a, b]);
           continue;
         }
+        // 睡眠唤醒门（第 94 轮）：被实质接触（>0.3px）唤醒并参与物理；微重叠跳过
+        if (a.sleeping || b.sleeping) {
+          if (overlap > 0.3) { a.sleeping = false; b.sleeping = false; a.sleepT = 0; b.sleepT = 0; }
+          else continue;
+        }
         const nx = dx / dist, ny = dy / dist;
-        // 质量按 r⁴（第 68 轮：面积/体积量纲下小果仍能挤动大果——实测 11px/7.8px；
-        // r⁴ 使同尺寸接触行为不变、大小差惯性陡增）
+        // 质量按 r⁴（第 68 轮：面积/体积量纲下小果仍能挤动大果）
         const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
-        const corr = overlap * 0.8;
+        // 第 94 轮：静置微重叠（≤0.15px）不再做位置修正——它是"突然抖动/重力失效"的元凶：
+        // 重力每步压出 ~0.1px 接触余量，修正/补偿循环逐帧推回=净抖动，且把重力净位移吃光。
+        // 冲量（速度）仍照常处理保持堆叠稳定。
+        const corr = overlap > 0.15 ? Math.min(overlap * 0.8, 0.5) : 0; // 限幅 0.5px/步（第 94 轮：消弹跳）
         // 准静态近似：质量比 ≥4:1 时位置修正全由小果承担（大果作静态碰撞体），
         // 消除小果逐帧蠕变挤动大果的残余位移（r⁴ 后仍有 5.5px 累计）
         if (ma >= mb * 4) {
@@ -262,7 +279,8 @@
           const dx = b.x - a.x, dy = b.y - a.y;
           const dist = Math.hypot(dx, dy) || 0.001;
           const overlap = a.r + b.r - dist;
-          if (overlap <= 0) continue;
+          if (overlap <= 0.25) continue; // 第 94 轮：静置余量（≤0.25px）不进收敛循环——微抖源
+          if (a.sleeping || b.sleeping) continue; // 睡眠果不参与收敛（主碰撞循环负责唤醒）
           moved = true;
           const nx = dx / dist, ny = dy / dist;
           const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
@@ -271,8 +289,9 @@
           else if (mb >= ma * 4) { sa = overlap; sb = 0; }
           else { sa = overlap * (mb / mt); sb = overlap * (ma / mt); }
           const applyMove = (f, amt) => {
+            const a2 = Math.max(-1.5, Math.min(1.5, amt)); // 限幅 1.5px/次（第 94 轮：消弹跳，卡死几轮内解完）
             const bx = f.x, by = f.y;
-            f.x += nx * amt; f.y += ny * amt;
+            f.x += nx * a2; f.y += ny * a2;
             if (f.x - f.r < 0) f.x = f.r;
             if (f.x + f.r > W) f.x = W - f.r;
             if (f.y + f.r > H) f.y = H - f.r;
@@ -304,7 +323,7 @@
     if (danger) {
       S.dangerMs += dt * 1000;
       S.safeMs = 0;
-      if (S.dangerMs >= CONFIG.dangerMs && !S.over) settleGameOver();
+      if (S.dangerMs >= ((MODES[S.mode] || MODES.easy).dangerMs ?? CONFIG.dangerMs) && !S.over) settleGameOver();
     } else {
       S.safeMs = (S.safeMs || 0) + dt * 1000;
       if (S.safeMs > 600) S.dangerMs = 0;
@@ -312,6 +331,7 @@
   }
 
   function doMerge(a, b) {
+    wakeAll(); // 合成改变堆构 → 全员唤醒（第 94 轮睡眠系统）
     a.dead = b.dead = true;
     const lv = a.level + 1;
     const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
@@ -370,6 +390,7 @@
     const r = fruitRadius(level);
     const px = Math.min(Math.max(x, r + 1), W - r - 1);
     S.fruits.push(makeFruit(level, px, r + 6));
+    wakeAll(); // 新果入箱 → 全员唤醒（第 94 轮睡眠系统）
     S.drops++;
     window.TBAudio?.play('stone', { rate: 1.25 - (level - 1) * 0.07 }); // 落地音随果径变低
     render();
@@ -542,6 +563,7 @@
 
   /* ── 爆破技能（第 68 轮）：消耗金币炸掉选中水果 ── */
   function detonate(f) {
+    wakeAll(); // 爆破冲击 → 全员唤醒（第 94 轮睡眠系统）
     if (!window.Coins || !window.Coins.spend(CONFIG.bombCost, 'suika-bomb')) {
       S.hooks.onToast?.('金币不足，爆破需要 ' + CONFIG.bombCost + ' 金币');
       return false;
@@ -641,7 +663,22 @@
       // 第 68 轮：重力感应——转动手机，水果跟随倾斜滚动（iOS 需手势授权，失败静默降级）
       const onTilt = (e) => {
         if (typeof e.gamma === 'number' && !Number.isNaN(e.gamma)) {
-          S.tiltGamma = Math.max(-CONFIG.tiltMaxDeg, Math.min(CONFIG.tiltMaxDeg, e.gamma * CONFIG.tiltGain));
+          // 第 94 轮：三值中位数 + EMA——孤立毛刺全杀、真实倾斜 ~60ms 跟上
+          // （毛刺猛跳会让水果集体横抖 = "抖动/重力失效"体感）
+          const raw = e.gamma;
+          S.tiltBuf = S.tiltBuf || [];
+          S.tiltBuf.push(raw);
+          if (S.tiltBuf.length > 3) S.tiltBuf.shift();
+          const sorted = S.tiltBuf.slice().sort((a, b) => a - b);
+          const med = sorted[Math.floor(sorted.length / 2)];
+          const target = Math.max(-CONFIG.tiltMaxDeg, Math.min(CONFIG.tiltMaxDeg, med * CONFIG.tiltGain));
+          const prev = Number.isFinite(S.tiltGamma) ? S.tiltGamma : 0;
+          S.tiltGamma = prev + (target - prev) * 0.45;
+          // 倾斜有实质变化 → 唤醒全部睡眠果（否则睡果不吃倾斜重力）
+          if (Math.abs(S.tiltGamma - (S.wakeGamma || 0)) > 1.2) {
+            S.wakeGamma = S.tiltGamma;
+            wakeAll();
+          }
         }
       };
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -799,7 +836,7 @@
     fruits: FRUITS,
     snapshot() {
       return {
-        fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy, squash: f.squash || 0 })),
+        fruits: S.fruits.map((f) => ({ level: f.level, x: f.x, y: f.y, vx: f.vx, vy: f.vy, squash: f.squash || 0, sleeping: !!f.sleeping })),
         score: S.score, drops: S.drops, coinsEarned: S.coinsEarned,
         queue: S.queue.slice(), runMilestones: Array.from(S.runMilestones),
         dangerMs: S.dangerMs, maxFruit: S.maxFruit, totalMerges: S.totalMerges,
