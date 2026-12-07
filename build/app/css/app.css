@@ -425,12 +425,12 @@ html, body {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px;
   background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 19px;
 }
-.wk-col { flex: 1; min-width: 0; display: flex; gap: 14px; }
-.wki { min-width: 0; }
+.wk-col { flex: 1; min-width: 0; display: flex; gap: 8px; justify-content: space-between; }
+.wki { min-width: 0; flex: 1; text-align: center; }
 .wki .k { font-size: 9px; letter-spacing: 1.4px; color: var(--text-dim); }
 .wki .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
 .wki .v small { font-size: 10px; font-weight: 700; color: var(--text-dim); margin-left: 2px; }
-.wki .s { font-size: 9.5px; color: var(--text-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; }
+.wki .s { font-size: 9px; color: var(--text-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .wk .rbtn {
   flex: none; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
   border: 1px solid var(--accent-solid); border-radius: 999px; padding: 9px 13px;
@@ -1353,9 +1353,11 @@ html, body {
   flex: none; height: 76px; display: flex; align-items: center; justify-content: space-around;
   background: var(--tabbar-bg); border: 1px solid var(--tabbar-border);
   border-radius: 24px;
-  margin: 0 12px max(12px, env(safe-area-inset-bottom));
+  margin: 0 12px max(4px, env(safe-area-inset-bottom));
   box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
 }
+/* 底栏贴近屏幕底（用户反馈：整体再往下，留一点空隙就好） */
+#view-hub { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
 .tab {
   font: inherit; font-size: 11px; letter-spacing: 1px; border: 0; cursor: pointer;
   color: var(--text-dim); background: none;

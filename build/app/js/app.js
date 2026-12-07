@@ -254,6 +254,7 @@
   const GAME_DEFS = [
     { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
     { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
+    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '诗书闯关', desc: '飞花令 · 课标诗词', tag: '新游' },
     { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
@@ -261,7 +262,6 @@
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
-    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '诗书闯关', desc: '飞花令 · 课标诗词', tag: '新游' },
   ];
   let currentCat = 'all';
 

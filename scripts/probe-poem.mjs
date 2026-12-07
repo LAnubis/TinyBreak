@@ -50,14 +50,15 @@ const measure = async (label) => ev(`(() => {
   const vw = document.documentElement.clientWidth;
   const hOverflow = document.documentElement.scrollWidth > vw + 1;
   const q = document.getElementById('pm-qcard');
-  const opts = [...document.querySelectorAll('#pm-options .pm-opt, #pm-boss .boss-opt')]
-    .map((b) => Math.round(b.getBoundingClientRect().height))
-    .filter((h) => h > 0);
+  const box = document.getElementById('pm-options');
+  const btns = [...document.querySelectorAll('#pm-options .pm-opt, #pm-boss .boss-opt')];
+  const opts = btns.map((b) => Math.round(b.getBoundingClientRect().height)).filter((h) => h > 0);
   return {
     label: ${JSON.stringify(label)}, vw, hOverflow,
     qOverflow: q && !q.classList.contains('hidden') ? q.scrollWidth > q.clientWidth + 1 : false,
     optHeights: opts,
     optMinOk: opts.length ? Math.min(...opts) >= 48 : true,
+    dom: box ? { count: box.children.length, display: getComputedStyle(box).display, cols: getComputedStyle(box).gridTemplateColumns, w: Math.round(box.getBoundingClientRect().width), btnW: btns.map((b) => Math.round(b.getBoundingClientRect().width)) } : null,
   };
 })()`);
 

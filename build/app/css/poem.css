@@ -144,7 +144,7 @@
   border-radius: 14px; padding: 13px 16px; min-height: 48px; text-align: center;
   transition: transform .12s ease, opacity .2s ease;
 }
-.pm-opt.tile { font-size: 26px; padding: 16px 0; }
+.pm-opt.pm-tile { font-size: 26px; padding: 16px 0; }
 .pm-opt:active { transform: scale(.97); }
 .pm-opt.right { background: rgba(79, 122, 90, .22); border-color: #4F7A5A; }
 .pm-opt.wrong { background: rgba(178, 58, 46, .18); border-color: #B23A2E; animation: pm-shake .35s ease; }
@@ -188,11 +188,11 @@
 .fb-card .row, .rs-card .row { display: flex; gap: 9px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
 .pm-btn {
   font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-  border-radius: 999px; padding: 11px 18px; border: 1px solid rgba(43, 43, 43, .18);
-  background: #C9A45C; color: #2B2B2B;
+  border-radius: 999px; padding: 11px 18px; border: 1.5px solid rgba(43, 43, 43, .5);
+  background: #FFFFFF; color: #2B2B2B;
 }
 .pm-btn.primary { background: #4F7A5A; color: #F7F0E1; border-color: transparent; }
-.pm-btn.ghost { background: rgba(43, 43, 43, .06); color: #6B6257; }
+.pm-btn.ghost { background: rgba(255, 255, 255, .85); color: #2B2B2B; border-color: rgba(43, 43, 43, .35); }
 
 /* ── 结算 ── */
 .rs-stars { font-size: 42px; color: #C9A45C; letter-spacing: 6px; text-shadow: 0 2px 0 rgba(122, 88, 20, .35); }
@@ -275,7 +275,7 @@
 @media (max-width: 370px) {
   .pm-q-text { font-size: 20px; }
   .pm-opt { font-size: 16px; padding: 11px 12px; min-height: 48px; }
-  .pm-opt.tile { font-size: 23px; }
+  .pm-opt.pm-tile { font-size: 23px; }
   .pm-node { width: 78px; height: 88px; }
   .pm-node.boss { width: 92px; height: 98px; }
 }

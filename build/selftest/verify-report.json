@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T08:50:18.742Z",
+  "generatedAt": "2026-12-07T09:10:00.194Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.003399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796633437916
+                "at": 1796634619705
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796633437916
+                "at": 1796634619704
               },
               {
                 "ms": 30000,
-                "at": 1796633437916
+                "at": 1796634619705
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -1126,7 +1126,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796633474104
+                "at": 1796634655946
               }
             ]
           },
@@ -1348,8 +1348,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 179.79352195723914,
-              "y": 301.92499999999995,
+              "x": 179.89676097861957,
+              "y": 300.9625,
               "hp": -9,
               "dead": true
             }

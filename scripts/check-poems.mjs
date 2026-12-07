@@ -120,12 +120,17 @@ export function checkPack(pack) {
   /* ── 关卡 ── */
   const levels = pack.levels || [];
   if (levels.length && levels.length !== 20) warn(`关卡数 ${levels.length} ≠ 20（P0 规格）`);
+  const usedQ = new Set();
   for (const lv of levels) {
     const tag = `关 ${lv.index}`;
     if (lv.boss) continue;   // boss 关走飞花令，题目配比不适用
     const qs = (lv.questionIds || []).map((id) => (pack.questions || []).find((q) => q.id === id));
     if (qs.length !== 5) { err(`${tag}：题量 ${qs.length} ≠ 5`); continue; }
     if (qs.some((q) => !q)) { err(`${tag}：有未知题目 id`); continue; }
+    for (const id of lv.questionIds) {
+      if (usedQ.has(id)) err(`${tag}：题目 ${id} 跨关重复（用户反馈红线）`);
+      usedQ.add(id);
+    }
     const mix = {};
     for (const q of qs) mix[q.type] = (mix[q.type] | 0) + 1;
     for (const [t, n] of Object.entries(LEVEL_TYPES)) {

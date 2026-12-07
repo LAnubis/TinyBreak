@@ -438,7 +438,7 @@
     opts.className = 'pm-options' + (isFill ? ' tiles' : '');
     opts.innerHTML = '';
     q.options.forEach((o, i) => {
-      const b = el(`<button class="pm-opt${isFill ? ' tile' : ''}" data-i="${i}">${o}</button>`);
+      const b = el(`<button class="pm-opt${isFill ? ' pm-tile' : ''}" data-i="${i}">${o}</button>`);
       b.addEventListener('click', () => answer(i));
       opts.appendChild(b);
     });

@@ -50,8 +50,9 @@ for (let i = 0; i < 20; i++) {
   const boss = i % 10 === 9;
   const list = chapterPoems(chapter);
   const j = i % 10;
-  const A = list[(j * 2) % list.length];
-  const B = list[(j * 2 + 1) % list.length];
+  // A/B 相邻取诗：10 关内每首至多当一次 A、一次 B → 题目不跨关重复（用户反馈「出现重复的题目」）
+  const A = list[j % list.length];
+  const B = list[(j + 1) % list.length];
   levels.push({
     index: i,
     chapter,
@@ -111,8 +112,8 @@ for (const lv of levels) {
   if (!lv.boss || feihua[String(lv.index)]) continue;
   const list = chapterPoems(lv.chapter);
   const j = lv.index % 10;
-  const A = list[(j * 2) % list.length];
-  const B = list[(j * 2 + 1) % list.length];
+  const A = list[j % list.length];
+  const B = list[(j + 1) % list.length];
   lv.boss = false;
   lv.title = `第 ${lv.index + 1} 关`;
   lv.questionIds = [
