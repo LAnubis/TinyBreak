@@ -60,12 +60,17 @@ await ev(`window.__gamebox.showView('hub'); window.__gamebox.renderHub();`);
 await sleep(400);
 await shot('probe-weekly-hub.png');
 
-// 点「战报」→ 导出卡片 PNG 本体
+// 点「战报」→ 导出卡片 PNG 本体（可见性必须查 rect，不能只查 class——第 111 轮踩过坑）
 await ev(`document.getElementById('wk-report').click()`);
 await sleep(300);
 const card = await ev(`(() => {
   const img = document.getElementById('weekly-img');
-  return { src: img.src, overlayOpen: !document.getElementById('weekly-overlay').classList.contains('hidden') };
+  const o = document.getElementById('weekly-overlay');
+  const r = o.getBoundingClientRect();
+  return {
+    src: img.src,
+    overlayOpen: !o.classList.contains('hidden') && getComputedStyle(o).display !== 'none' && r.width > 100 && r.height > 100,
+  };
 })()`);
 if (card.src && card.src.startsWith('data:image/png;base64,')) {
   writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', 'probe-weekly-card.png'), Buffer.from(card.src.slice(22), 'base64'));

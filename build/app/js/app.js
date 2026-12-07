@@ -831,8 +831,8 @@
       ['🎮', '总对局', `${totalPlays} 盘`, false],
       ['⏱', '游玩时长', fmtDurMin(totalMs), false],
       ['🏆', '玩得最多', topGame ? `${topGame.name} · ${Math.round(topMs / 60000)} 分` : '这周还没玩', true],
-      ['💰', '金币收入', `+${inc.toLocaleString('en-US')}`, false],
-      ['💸', '金币支出', `-${out.toLocaleString('en-US')}`, false],
+      ['💰', '金币收入', inc > 0 ? `+${inc.toLocaleString('en-US')}` : '0', false],
+      ['💸', '金币支出', out > 0 ? `-${out.toLocaleString('en-US')}` : '0', false],
     ];
     let y = 272;
     for (const [em, k, v, hl] of cards) {

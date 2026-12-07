@@ -351,6 +351,25 @@ try {
       && /签到|已签/.test(homeG1.sign)
       && /\d+\s*\/\s*\d+/.test(homeG1.chip) && /Lv\./.test(homeG1.lv);
     const shots = [await shot(cdp, '01-hub.png')];
+    // 第 111 轮修复回归：首页点「战报」必须真的弹出可见战报卡
+    // （弹层原先挂在 #panel-coins 内，父面板隐藏时点了没反应——只查 class 查不出，必须查真实可见性）
+    await click(cdp, '#wk-report');
+    await sleep(250);
+    const wkOv = await evalExpr(cdp, `(() => {
+      const o = document.getElementById('weekly-overlay');
+      const img = document.getElementById('weekly-img');
+      const r = o.getBoundingClientRect();
+      return {
+        visible: !!o && !o.classList.contains('hidden') && getComputedStyle(o).display !== 'none' && r.width > 100 && r.height > 100,
+        imgReady: !!img && (img.src || '').startsWith('data:image/png;base64,') && img.src.length > 5000,
+        imgW: img ? img.getBoundingClientRect().width : 0,
+      };
+    })()`);
+    shots.push(await shot(cdp, '34-weekly-report.png'));
+    await click(cdp, '#weekly-close');
+    await sleep(150);
+    const wkOvClosed = await evalExpr(cdp, `document.getElementById('weekly-overlay').classList.contains('hidden')`);
+    const wkOvOk = wkOv.visible && wkOv.imgReady && wkOv.imgW > 100 && wkOvClosed;
     // 真实点击进入 2048 → 模式选择方块 → 经典
     await click(cdp, '#row-2048');
     await sleep(200);
@@ -421,12 +440,12 @@ try {
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 9 && chipCounts.all === 9 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 4
-      && dailyFit.ok && homeG1Ok
+      && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === 9 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, homeG1: { ok: homeG1Ok, ...homeG1 }, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+      { hub, homeG1: { ok: homeG1Ok, ...homeG1 }, weeklyOverlay: { ok: wkOvOk, ...wkOv, closed: wkOvClosed }, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }

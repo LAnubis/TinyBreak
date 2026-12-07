@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T07:15:51.129Z",
+  "generatedAt": "2026-12-07T07:27:27.712Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -64,6 +64,13 @@
           "sign": "签到 +1",
           "chip": "6 / 27",
           "lv": "⭐ Lv.130/100 XP"
+        },
+        "weeklyOverlay": {
+          "ok": true,
+          "visible": true,
+          "imgReady": true,
+          "imgW": 350,
+          "closed": true
         },
         "chipCounts": {
           "all": 9,
@@ -153,6 +160,7 @@
       "evidence": {
         "screenshots": [
           "build/selftest/shots/01-hub.png",
+          "build/selftest/shots/34-weekly-report.png",
           "build/selftest/shots/02-game.png"
         ]
       }
@@ -280,7 +288,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.004599999904632568,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -348,7 +356,7 @@
           "claimOk": true,
           "reject2": true,
           "total": 13,
-          "games": 4
+          "games": 5
         },
         "skinTabs": {
           "ok": true,
@@ -677,7 +685,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796627769494
+                "at": 1796628467899
               }
             ],
             "clears": 1,
@@ -768,11 +776,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796627769494
+                "at": 1796628467898
               },
               {
                 "ms": 30000,
-                "at": 1796627769494
+                "at": 1796628467899
               }
             ],
             "clears": 1,
@@ -829,7 +837,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -912,7 +920,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 444
+          "elapsedMs": 545
         },
         "promptAfterProgress": {
           "ok": true
@@ -959,13 +967,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "T",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "T",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1081,7 +1089,7 @@
           "walletDelta": -10,
           "fruits": 1,
           "fx": 14,
-          "wallet": 6027
+          "wallet": 6042
         },
         "modes": {
           "ok": true,
@@ -1100,21 +1108,21 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3201,
+          "closedMs": 3202,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3201,
-            "lastMs": 3201,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3201,
-                "at": 1796627805856
+                "ms": 3202,
+                "at": 1796628505813
               }
             ]
           },
           "sorted": true,
-          "sum": "总盘数6 盘 总时长2 分 🏅 最常玩🧩 数独 9×92 盘 · 按盘数最多 ⏱ 玩得最久🧩 数独 9×91 分 · 按累计时长",
+          "sum": "总盘数8 盘 总时长2 分 🏅 最常玩🧩 数独 9×92 盘 · 按盘数最多 ⏱ 玩得最久🧩 数独 9×91 分 · 按累计时长",
           "homeBandGone": true,
           "coinStats": {
             "ok": true,
@@ -1229,7 +1237,7 @@
           "ok": true,
           "moves": 0,
           "undos": 1,
-          "wallet": 6098
+          "wallet": 6113
         },
         "hint": {
           "ok": true,
@@ -1241,7 +1249,7 @@
         "addBottle": {
           "ok": true,
           "n": 4,
-          "wallet": 6078
+          "wallet": 6093
         },
         "deadEnd": {
           "ok": true
@@ -1263,7 +1271,7 @@
             ],
             "activeStyle": "flask"
           },
-          "wallet": 6043
+          "wallet": 6058
         }
       },
       "evidence": {
@@ -1325,14 +1333,14 @@
         },
         "gold": {
           "ok": true,
-          "wallet": 6006,
-          "shield": 2983.3333333333335,
+          "wallet": 6021,
+          "shield": 3000,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 179.86595323914662,
+              "y": 300.9625,
               "hp": -9,
               "dead": true
             }
@@ -1354,7 +1362,7 @@
             ],
             "activeSkin": "skin-4"
           },
-          "wallet": 5986
+          "wallet": 6001
         },
         "persist": {
           "ok": true,
@@ -1546,8 +1554,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6011,
-          "after": 6011
+          "before": 6026,
+          "after": 6026
         }
       },
       "evidence": {
