@@ -731,9 +731,9 @@
       const seen = b.seen.includes(f.value);
       const made = b.made.includes(f.value);
       const idx = Math.round(Math.log2(f.value));
-      const fset = (window.GameSuika.fruitSets || []).find((x) => x.id === window.GameSuika.fruitSkin());
-      const filt = fset ? fset.filter : 'none';
-      return `<div class="fb-tile${seen ? ' seen' : ''}"><img style="filter:${seen ? filt : 'grayscale(1) opacity(.35)'}" src="img/fruit-${idx}.png" alt=""><div class="fv">${f.value.toLocaleString('en-US')}${made ? ' ★' : ''}</div><div class="fn">${f.name}</div></div>`;
+      const sk = window.GameSuika.fruitSkin();
+      const suf = sk && sk !== 'classic' ? '-' + sk : '';
+      return `<div class="fb-tile${seen ? ' seen' : ''}"><img src="img/fruit-${idx}${suf}.png?v=2.1" alt=""><div class="fv">${f.value.toLocaleString('en-US')}${made ? ' ★' : ''}</div><div class="fn">${f.name}</div></div>`;
     }).join('');
   }
 
@@ -816,7 +816,10 @@
     if (kind === 'plane') renderAfSkins();
   }
 
-  /* ── 水果皮肤（第 109 轮）：滤镜套系 5 款（2 免费） ── */
+  /* ── 水果皮肤（第 109 轮引入，第 110 轮改真·套系立绘 5 款 / 2 免费） ── */
+  function fruitSetPreview(st) {
+    return 'img/set-' + st.id + '.png?v=2.1';
+  }
   function renderFruitSkins() {
     const box = $('#fruit-skins');
     if (!box || !window.GameSuika || !window.GameSuika.fruitSets) return;
@@ -827,9 +830,14 @@
       const isOwned = owned.includes(st.id);
       const el = document.createElement('button');
       el.className = 'ws-style' + (active === st.id ? ' on' : '');
+      el.dataset.fset = st.id;
+      let pr;
+      if (active === st.id) pr = st.isDefault ? '默认皮肤 · 使用中' : '使用中';
+      else if (isOwned) pr = st.isDefault ? '默认皮肤 · 点击换上' : '已拥有 · 点击换上';
+      else pr = st.price === 0 ? '免费 · 点击解锁' : `${st.price} 金币解锁`;
       el.innerHTML =
-        `<img class="fruit-set-img" style="filter:${st.filter}" src="img/fruit-9.png" alt="${st.name}">` +
-        `<div><div class="nm">${st.name}</div><div class="pr">${active === st.id ? '使用中' : isOwned ? '已拥有 · 点击换上' : st.price === 0 ? '免费' : `${st.price} 金币解锁`}</div></div>`;
+        `<img class="fruit-set-img" src="${fruitSetPreview(st)}" alt="${st.name}">` +
+        `<div><div class="nm">${st.name}${st.isDefault ? '<span class="fs-def">默认</span>' : ''}</div><div class="pr">${pr}</div></div>`;
       el.addEventListener('click', () => { window.GameSuika.setFruitSkin(st.id); renderFruitSkins(); renderSkins(); });
       box.appendChild(el);
     }

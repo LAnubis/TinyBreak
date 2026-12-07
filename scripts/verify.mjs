@@ -710,12 +710,15 @@ try {
       document.querySelector('#skin-tabs [data-skin="fruit"]').click();
       await new Promise((r) => setTimeout(r, 120));
       const cards = document.querySelectorAll('#fruit-skins .ws-style').length;
+      const srcs = Array.from(document.querySelectorAll('#fruit-skins .fruit-set-img')).map((i) => i.getAttribute('src'));
+      const defTxt = (document.querySelector('#fruit-skins [data-fset="classic"]') || {}).textContent || '';
       const w0 = window.__gamebox.coins.wallet;
       const okBuy = window.GameSuika.setFruitSkin('gold');
-      return { tabs, cards, okBuy, skin: window.GameSuika.fruitSkin(), delta: w0 - window.__gamebox.coins.wallet };
+      return { tabs, cards, setImgs: new Set(srcs).size, classicFirst: (srcs[0] || '').includes('set-classic'), defTxt, okBuy, skin: window.GameSuika.fruitSkin(), delta: w0 - window.__gamebox.coins.wallet };
     })()`);
     await evalExpr(cdp, `window.__gamebox.switchTab('hub')`);
-    const skTabOk = skTab.tabs === 4 && skTab.cards === 5 && skTab.okBuy && skTab.skin === 'gold' && skTab.delta === 15;
+    const skTabOk = skTab.tabs === 4 && skTab.cards === 5 && skTab.setImgs === 5 && skTab.classicFirst && skTab.defTxt.includes('默认')
+      && skTab.okBuy && skTab.skin === 'gold' && skTab.delta === 15;
     const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk && dcOk && skTabOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {

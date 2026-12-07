@@ -419,6 +419,24 @@ html, body {
 #skin-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 2px 10px; }
 #skin-tabs .chip { cursor: pointer; }
 .fruit-set-img { width: 100%; height: 62px; object-fit: contain; border-radius: 10px; background: rgba(0,0,0,.22); }
+/* 水果皮肤卡片（第 110 轮 · 真·套系立绘）：两列竖排，预览图置顶 */
+#fruit-skins { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#fruit-skins .ws-style {
+  display: block; padding: 8px 9px 9px; min-width: 0; text-align: left;
+  background: rgba(255,255,255,.045); border-radius: 15px;
+}
+#fruit-skins .ws-style.on { box-shadow: 0 0 0 1px var(--accent-solid) inset; }
+#fruit-skins .fruit-set-img {
+  display: block; width: 100%; height: 74px; object-fit: contain; margin-bottom: 6px;
+  border-radius: 12px; background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.10), rgba(0,0,0,.30));
+}
+#fruit-skins .ws-style .nm { font-size: 12.5px; line-height: 1.25; }
+#fruit-skins .ws-style .pr { font-size: 10.5px; margin-top: 2px; }
+.fs-def {
+  display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 6px;
+  font-size: 9px; font-weight: 800; color: #2a1c05; vertical-align: 1px;
+  background: linear-gradient(180deg, #ffd479, #f0a92c);
+}
 /* ── 统计子页（第 93 轮）：游戏统计独立页 + 金币统计双标签 ── */
 .subpage-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .subpage-title { flex: 1; font-size: 21px; font-weight: 800; }

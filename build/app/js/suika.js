@@ -92,12 +92,25 @@
   function spawnWeights() { return (MODES[S.mode] || MODES.easy).spawnWeights || CONFIG.spawnWeights; }
   const W = CONFIG.W, H = CONFIG.H;
 
-  /* ── 水果精灵图（第 61 轮：生图 API 立绘替换 emoji 位图；未就绪时回落色盘+emoji） ── */
-  const FRUIT_IMGS = FRUITS.map((_, i) => {
-    const img = new Image();
-    img.src = 'img/fruit-' + (i + 1) + '.png?v=1.9';
+  /* ── 水果精灵图（第 61 轮：生图 API 立绘替换 emoji 位图；未就绪时回落色盘+emoji）
+     第 110 轮：真·套系——每套 17 张独立立绘（classic 无后缀），按当前皮肤取图，废弃 canvas filter ── */
+  const FRUIT_IMG_CACHE = new Map();
+  function skinId() { return (window.Coins?.state?.stats?.suika?.fruitSkin) || 'classic'; }
+  function fruitImgSrc(idx, setId) {
+    const suf = setId && setId !== 'classic' ? '-' + setId : '';
+    return 'img/fruit-' + (idx + 1) + suf + '.png?v=2.1';
+  }
+  function fruitImg(idx, setId) {
+    const key = (setId || 'classic') + ':' + idx;
+    let img = FRUIT_IMG_CACHE.get(key);
+    if (!img) {
+      img = new Image();
+      img.onload = () => render();
+      img.src = fruitImgSrc(idx, setId || 'classic');
+      FRUIT_IMG_CACHE.set(key, img);
+    }
     return img;
-  });
+  }
 
   /* ── DOM ── */
   const canvas = document.getElementById('suika-canvas');
@@ -486,14 +499,12 @@
     ctx.stroke();
     ctx.restore();
     // 果实（爆破震屏层：果与粒子一起抖）
-    ctx.filter = fruitFilter(); // 水果皮肤（第 109 轮）：滤镜套系
     ctx.save();
     if (S.shakeMs > 0) {
       const k = (S.shakeMs / 250) * 6;
       ctx.translate((Math.random() - 0.5) * 2 * k, (Math.random() - 0.5) * 2 * k);
     }
     for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim, 1, f.squash || 0);
-    ctx.filter = 'none';
     for (const p of S.particles) {
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.beginPath();
@@ -526,11 +537,13 @@
     const lvOf = (v) => Math.min(chainLen() - 1, Math.max(0, Math.round(Math.log2(v)) - 1));
     if (maxIconEl) {
       const idx = lvOf(S.maxFruit);
-      if (maxIconEl.dataset.lv != idx) { maxIconEl.dataset.lv = idx; maxIconEl.src = FRUIT_IMGS[idx].src; }
+      const key = skinId() + ':' + idx;
+      if (maxIconEl.dataset.lv != key) { maxIconEl.dataset.lv = key; maxIconEl.src = fruitImgSrc(idx, skinId()); }
     }
     if (nextIconEl && S.queue.length > 1) {
       const idx2 = Math.min(chainLen() - 1, Math.max(0, S.queue[1] - 1));
-      if (nextIconEl.dataset.lv != idx2) { nextIconEl.dataset.lv = idx2; nextIconEl.src = FRUIT_IMGS[idx2].src; }
+      const key2 = skinId() + ':' + idx2;
+      if (nextIconEl.dataset.lv != key2) { nextIconEl.dataset.lv = key2; nextIconEl.src = fruitImgSrc(idx2, skinId()); }
     }
   }
 
@@ -539,7 +552,7 @@
     const fr = FRUITS[idx];
     const scale = (1 + (anim > 0 ? anim * 0.18 : 0)) * mul;
     const r = fr.r * scale;
-    const img = FRUIT_IMGS[idx];
+    const img = fruitImg(idx, skinId());
     if (img && img.complete && img.naturalWidth > 0) {
       // 精灵图（RGBA）：按碰撞圈满幅绘制 +2% 微叠——物理接触处图边相接，
       // 消除"果与果之间有间隙、看着像没碰撞"的视觉脱节（第 66 轮）
@@ -847,19 +860,15 @@
     }
   }
 
-  /* 水果皮肤（第 109 轮）：滤镜套系——5 套（2 免费），影响画布与图鉴 */
+  /* 水果皮肤（第 109 轮引入，第 110 轮改为真·套系立绘）：
+     5 套 × 17 果独立美术，classic 默认皮肤置顶；未拥有的套系进店解锁 */
   const FRUIT_SETS = [
-    { id: 'classic', name: '经典原色', price: 0, filter: 'none' },
-    { id: 'candy', name: '糖果甜心', price: 0, filter: 'saturate(1.6) brightness(1.12) hue-rotate(12deg)' },
-    { id: 'gold', name: '暗金岁月', price: 15, filter: 'sepia(.85) saturate(1.5) hue-rotate(-12deg) brightness(.95)' },
-    { id: 'ocean', name: '深海蔚蓝', price: 25, filter: 'hue-rotate(170deg) saturate(1.25)' },
-    { id: 'neon', name: '霓虹幻彩', price: 40, filter: 'hue-rotate(280deg) saturate(1.7) brightness(1.08)' },
+    { id: 'classic', name: '经典原色', price: 0, isDefault: true },
+    { id: 'candy', name: '糖果甜心', price: 0 },
+    { id: 'gold', name: '暗金岁月', price: 15 },
+    { id: 'ocean', name: '深海蔚蓝', price: 25 },
+    { id: 'neon', name: '霓虹幻彩', price: 40 },
   ];
-  function fruitFilter() {
-    const id = window.Coins?.state?.stats?.suika?.fruitSkin || 'classic';
-    const st = FRUIT_SETS.find((x) => x.id === id);
-    return st ? st.filter : 'none';
-  }
   function setFruitSkin(id) {
     const st = FRUIT_SETS.find((x) => x.id === id);
     if (!st || !window.Coins) return false;
