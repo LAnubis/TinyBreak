@@ -267,13 +267,16 @@
     const p = POEM_BY_ID.get(poemId);
     const box = $('#poem-detail');
     if (!p || !box) return;
-    const linesHtml = p.lines.map((l) => `<div class="pd-line">${l}</div>`).join('');
+    // 拼音开时自动转横排逐行注音（竖排 + 拼音混排可读性差）
+    const useVertical = detailVertical && !detailPinyin;
+    const linesHtml = p.lines.map((l, i) =>
+      `<div class="pd-line">${l}${detailPinyin && p.pinyinLines && p.pinyinLines[i] ? `<div class="pd-py">${p.pinyinLines[i]}</div>` : ''}</div>`).join('');
     box.innerHTML = `
       <div class="pd-card">
         <div class="pd-title">《${p.title}》</div>
         <div class="pd-author">${p.dynasty} · ${p.author}</div>
         <div class="pd-theme">${(p.theme || []).map((t) => `<span class="pd-tag">${t}</span>`).join('')}</div>
-        <div class="pd-lines${detailVertical ? ' vertical' : ''}" id="pd-lines">${linesHtml}</div>
+        <div class="pd-lines${useVertical ? ' vertical' : ''}" id="pd-lines">${linesHtml}</div>
         <div class="pd-tools">
           <button class="pm-chip${detailVertical ? ' on' : ''}" id="pd-vertical">${detailVertical ? '竖排' : '横排'}</button>
           <button class="pm-chip${detailPinyin ? ' on' : ''}" id="pd-pinyin">拼音 ${detailPinyin ? '开' : '关'}</button>

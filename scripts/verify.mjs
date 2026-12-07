@@ -2238,6 +2238,18 @@ try {
       return { has: /每日一诗/.test(boxText), wallet: window.Coins.state.wallet };
     })()`);
     const pmDailyOk = pmDaily.has && pmDaily.wallet === w7 + 5;
+    // 7.5) 诗卡详情：竖排原文 + 拼音开关（曾是空操作——数据有拼音但没渲染）
+    const pmDetail = await evalExpr(cdp, `(() => {
+      window.GamePoem.showDetail('jingyesi');
+      document.getElementById('pd-pinyin').click();
+      const py = document.querySelectorAll('#pd-lines .pd-py').length;
+      const verticalOff = !document.getElementById('pd-lines').classList.contains('vertical');
+      document.getElementById('pd-pinyin').click();
+      const pyOff = document.querySelectorAll('#pd-lines .pd-py').length;
+      document.getElementById('pd-close').click();
+      return { py, verticalOff, pyOff };
+    })()`);
+    const pmDetailOk = pmDetail.py === 4 && pmDetail.verticalOff && pmDetail.pyOff === 0;
     // 8) 飞花令 BOSS：3 轮 6 选 3（30 秒计时/交卷逐句反馈），全中 3★ + BOSS 首通 +5
     await evalExpr(cdp, `(() => {
       for (let i = 0; i <= 8; i++) window.__poem.state.cleared[i] = true;
@@ -2271,7 +2283,7 @@ try {
     const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.chapters === 2
       && pmMap.nodes === 10 && pmMap.boss === 1 && pmMap.locked === 9 && pmMap.current === 1 && pmLockOk
       && pmStart.game && pmStart.snap.lives === 3
-      && pmFb.open && pmWinOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmBossOk;
+      && pmFb.open && pmWinOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmDetailOk && pmBossOk;
     record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
       {
         data: pmData,
@@ -2284,6 +2296,7 @@ try {
         hint: { ok: pmHintOk, free3: w3 - w2, paid4: w4 - w2 },
         revive: { ok: pmReviveOk, reviveCost: w6 - w5, fail2: pmFail2 },
         daily: { ok: pmDailyOk, walletDelta: pmDaily.wallet - w7 },
+        detail: { ok: pmDetailOk, ...pmDetail },
         boss: { ok: pmBossOk, remain: pmBossStart.snap.boss?.remain, wins: pmBossEnd.snap.boss?.roundWins, walletDelta: w9 - w8, text: pmBossEnd.text },
       }, { screenshots: pmShots });
   } catch (e) {

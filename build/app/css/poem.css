@@ -258,6 +258,10 @@
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 18px; font-weight: 700;
   line-height: 2.1;
 }
+.pd-py {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 10px; font-weight: 400; color: #6B6257; letter-spacing: 1px; line-height: 1.6;
+}
 .pd-lines.vertical { display: flex; flex-direction: row-reverse; justify-content: center; gap: 14px; }
 .pd-lines.vertical .pd-line { writing-mode: vertical-rl; letter-spacing: 4px; }
 .pd-tools { display: flex; gap: 8px; margin-bottom: 10px; }
