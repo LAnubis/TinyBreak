@@ -41,13 +41,17 @@ function pickQ(type, poemId, salt) {
   return list[salt % list.length].id;
 }
 
-/* ── 关卡编排：2 章 × 10 关；普通关 5 题 = [接句A, 补字B, 识人A, 接句B, 释义A]（A/B 交替，不连续同诗） ── */
+/* ── 关卡编排：2 章 × 10 关，题目只从本章篇目取；
+ *    普通关 5 题 = [接句A, 补字B, 识人A, 接句B, 释义A]（A/B 交替，不连续同诗） ── */
+const chapterPoems = (ch) => poems.filter((p) => (p.chapter | 0) === ch);
 const levels = [];
 for (let i = 0; i < 20; i++) {
   const chapter = i < 10 ? 0 : 1;
   const boss = i % 10 === 9;
-  const A = poems[i % P];
-  const B = poems[(i + 1) % P];
+  const list = chapterPoems(chapter);
+  const j = i % 10;
+  const A = list[(j * 2) % list.length];
+  const B = list[(j * 2 + 1) % list.length];
   levels.push({
     index: i,
     chapter,
@@ -105,8 +109,10 @@ if (pack.feihua) Object.assign(feihua, pack.feihua);   // 手写轮次优先
 /* boss 关兜底：无飞花令数据时用普通 5 题（样例诗库太小时） */
 for (const lv of levels) {
   if (!lv.boss || feihua[String(lv.index)]) continue;
-  const A = poems[lv.index % P];
-  const B = poems[(lv.index + 1) % P];
+  const list = chapterPoems(lv.chapter);
+  const j = lv.index % 10;
+  const A = list[(j * 2) % list.length];
+  const B = list[(j * 2 + 1) % list.length];
   lv.boss = false;
   lv.title = `第 ${lv.index + 1} 关`;
   lv.questionIds = [

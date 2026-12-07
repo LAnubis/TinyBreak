@@ -21,6 +21,7 @@ export function checkPack(pack) {
 
   /* ── 诗库 ── */
   const poemIds = new Set();
+  const allLines = new Set();
   for (const p of pack.poems || []) {
     if (!p.id) err(`诗缺 id：${p.title || '?'}`);
     if (poemIds.has(p.id)) err(`诗 id 重复：${p.id}`);
@@ -29,11 +30,13 @@ export function checkPack(pack) {
     if (!p.author) err(`${p.id}：缺 author`);
     if (!p.dynasty) err(`${p.id}：缺 dynasty`);
     if (!Array.isArray(p.lines) || p.lines.length < 2) err(`${p.id}：lines 少于 2 句`);
+    for (const l of p.lines || []) allLines.add(l);
     if (!Array.isArray(p.sources) || p.sources.length < 2) err(`${p.id}：sources 少于 2 条（双源核对）`);
     if (!p.translation) warn(`${p.id}：缺译文`);
     if (!p.appreciation) warn(`${p.id}：缺赏析`);
     if (!Array.isArray(p.notes) || !p.notes.length) warn(`${p.id}：缺注释`);
     if (Array.isArray(p.lines) && new Set(p.lines).size !== p.lines.length) err(`${p.id}：lines 有重复句`);
+    if (Array.isArray(p.pinyinLines) && p.pinyinLines.length !== (p.lines || []).length) err(`${p.id}：pinyinLines 与 lines 行数不符`);
   }
 
   /* ── 题目 ── */
@@ -41,8 +44,9 @@ export function checkPack(pack) {
   const variantTexts = new Set();
   for (const p of pack.poems || []) {
     for (const v of p.variants || []) {
-      const m = /「(.+?)」/.exec(v);
-      if (m) variantTexts.add(m[1]);
+      // 「正句」一作「异文」/ 一作「异文」——取最后一个「」（异文本身），正句不是异文
+      const ms = [...v.matchAll(/「(.+?)」/g)];
+      if (ms.length) variantTexts.add(ms[ms.length - 1][1]);
     }
   }
   for (const q of pack.questions || []) {
@@ -76,7 +80,7 @@ export function checkPack(pack) {
       if ([...q.answer].length !== 1) err(`${tag}：补字 answer 应为单字`);
     }
     if (q.type === 'next') {
-      // prompt 应是「lines[i]，______。」，answer 必须是相邻下一句
+      // prompt 应是「lines[i]，______。」，answer 必须是相邻下一句；干扰项必须出自本项目诗库（§5.3）
       const m = /^(.+)，______。$/.exec(q.prompt);
       if (!m) err(`${tag}：next 题干格式应为「句，______。」`);
       else {
@@ -85,14 +89,30 @@ export function checkPack(pack) {
         else if (i >= poem.lines.length - 1) err(`${tag}：题干已是末句，无下一句可接`);
         else if (poem.lines[i + 1] !== q.answer) err(`${tag}：answer 不是相邻下一句（应为「${poem.lines[i + 1]}」）`);
       }
+      for (const o of opts) {
+        if (!allLines.has(o)) err(`${tag}：干扰项「${o}」不在本项目诗库（§5.3 干扰项只从诗库取）`);
+      }
     }
     if (q.type === 'author') {
-      // 「识人」三种问法共用：answer 必须是该诗作者；干扰项不得再是该作者（防两个正确答案）
-      if (q.answer !== poem.author) err(`${tag}：answer「${q.answer}」≠ ${poem.id} 作者「${poem.author}」`);
-      for (const o of opts) {
-        if (o !== q.answer && o === poem.author) err(`${tag}：干扰项「${o}」也是正确答案`);
+      // 识人问法：篇名→作者 / 名句→作者（answer = 作者）；「下列哪首诗是X写的」（answer = 篇名）；「哪个时期」（answer = 朝代）
+      const titleForm = q.prompt.startsWith('下列哪首诗');
+      const eraForm = q.prompt.includes('哪个时期');
+      if (titleForm) {
+        if (q.answer !== poem.title) err(`${tag}：「哪首诗」形态 answer「${q.answer}」≠ ${poem.id} 篇名「${poem.title}」`);
+        for (const o of opts) {
+          if (o === q.answer) continue;
+          const other = (pack.poems || []).find((p) => p.title === o);
+          if (!other) err(`${tag}：干扰项篇名「${o}」不在诗库`);
+          else if (other.author === poem.author) err(`${tag}：干扰项「${o}」也是 ${poem.author} 的作品（两个正确答案）`);
+        }
+      } else if (eraForm) {
+        if (q.answer !== poem.dynasty) err(`${tag}：「哪个时期」形态 answer「${q.answer}」≠ ${poem.id} 朝代「${poem.dynasty}」`);
+      } else {
+        if (q.answer !== poem.author) err(`${tag}：answer「${q.answer}」≠ ${poem.id} 作者「${poem.author}」`);
+        for (const o of opts) {
+          if (o !== q.answer && o === poem.author) err(`${tag}：干扰项「${o}」也是正确答案`);
+        }
       }
-      // 同名诗人陷阱：干扰项不得等于任何同名诗的作者身份冲突（只查重复即可）
     }
     if (q.type === 'meaning' && q.answer === '') err(`${tag}：meaning answer 为空`);
   }

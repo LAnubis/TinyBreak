@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T08:31:02.617Z",
+  "generatedAt": "2026-12-07T08:42:24.162Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004,
+          "avgMsPerMove": 0.003199999928474426,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796632281688
+                "at": 1796632963567
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796632281688
+                "at": 1796632963567
               },
               {
                 "ms": 30000,
-                "at": 1796632281688
+                "at": 1796632963567
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.5333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -929,7 +929,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 445
+          "elapsedMs": 447
         },
         "promptAfterProgress": {
           "ok": true
@@ -976,13 +976,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1117,16 +1117,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3204,
           "rows": 10,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3204,
+            "lastMs": 3204,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796632317976
+                "ms": 3204,
+                "at": 1796632999766
               }
             ]
           },
@@ -1348,8 +1348,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 179.89676097861957,
+              "y": 300.9625,
               "hp": -9,
               "dead": true
             }
@@ -1435,7 +1435,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1461,8 +1461,8 @@
       "status": "PASS",
       "details": {
         "data": {
-          "poems": 5,
-          "questions": 25,
+          "poems": 25,
+          "questions": 125,
           "levels": 20,
           "errs": []
         },
@@ -1509,7 +1509,7 @@
         },
         "feedback": {
           "open": true,
-          "text": "答错了 李白 《静夜思》 · 李白 《静夜思》是唐代诗人李白的作品。 继续"
+          "text": "答错了 骆宾王 《咏鹅》 · 骆宾王 《咏鹅》是初唐诗人骆宾王七岁时的作品。 继续"
         },
         "win": {
           "ok": true,
@@ -1535,8 +1535,8 @@
               },
               "bossFirst": {},
               "cards": [
-                "jingyesi",
-                "chunxiao"
+                "yonge",
+                "jingyesi"
               ],
               "chapterClear": {},
               "cardBonus": {},

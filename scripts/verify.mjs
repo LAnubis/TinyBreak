@@ -2115,7 +2115,12 @@ try {
           const i = m ? p.lines.indexOf(m[1]) : -1;
           if (i < 0 || i >= p.lines.length - 1 || p.lines[i + 1] !== q.answer) errs.push('next:' + q.id);
         }
-        if (q.type === 'author' && q.answer !== p.author) errs.push('author:' + q.id);
+        if (q.type === 'author') {
+          const titleForm = q.prompt.startsWith('下列哪首诗');
+          const eraForm = q.prompt.includes('哪个时期');
+          const expect = titleForm ? p.title : eraForm ? p.dynasty : p.author;
+          if (q.answer !== expect) errs.push('author:' + q.id);
+        }
         if (q.type === 'fill' && [...q.answer].length !== 1) errs.push('fill:' + q.id);
       }
       for (const lv of (P ? P.levels : [])) {
