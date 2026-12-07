@@ -1,0 +1,263 @@
+{
+  "stage": "小学",
+  "note": "2022 版义教课标小学推荐背诵 75 首 · 第 4/5 批（清单第 46~60 首）。原文经多源交叉核对（金锄头文库 75 首全文、21 世纪教育网、腾讯文库等）；注释/译文/赏析均为本项目自写；异文只注不考；拼音按教材读音，多音字人工校。",
+  "poems": [
+    {
+      "id": "p_qingming", "title": "清明", "author": "杜牧", "dynasty": "唐", "stage": "小学",
+      "theme": ["节日", "清明"],
+      "lines": ["清明时节雨纷纷", "路上行人欲断魂", "借问酒家何处有", "牧童遥指杏花村"],
+      "pinyinLines": ["qīng míng shí jié yǔ fēn fēn", "lù shàng xíng rén yù duàn hún", "jiè wèn jiǔ jiā hé chù yǒu", "mù tóng yáo zhǐ xìng huā cūn"],
+      "variants": [],
+      "notes": [{ "word": "断魂", "gloss": "形容非常伤心、神思恍惚。" }, { "word": "借问", "gloss": "请问。" }, { "word": "遥指", "gloss": "远远地指着。" }],
+      "translation": "清明时节细雨纷纷飘洒，路上的行人伤心欲绝。请问哪里有酒家？牧童远远地指向杏花村。",
+      "appreciation": "前两句把雨和愁缠在一起，后两句让牧童一指，画面忽然有了暖色和希望。",
+      "sources": ["中华书局·小学生必背古诗词75首·清明（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·清明（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jiangnanchun", "title": "江南春", "author": "杜牧", "dynasty": "唐", "stage": "小学",
+      "theme": ["江南", "春景"],
+      "lines": ["千里莺啼绿映红", "水村山郭酒旗风", "南朝四百八十寺", "多少楼台烟雨中"],
+      "pinyinLines": ["qiān lǐ tí yīng lǜ yìng hóng", "shuǐ cūn shān guō jiǔ qí fēng", "nán cháo sì bǎi bā shí sì", "duō shǎo lóu tái yān yǔ zhōng"],
+      "variants": [],
+      "notes": [{ "word": "山郭", "gloss": "靠山的城墙，指山城。" }, { "word": "酒旗", "gloss": "酒店门口挂的布招牌。" }, { "word": "南朝", "gloss": "宋、齐、梁、陈四个朝代的合称。" }],
+      "translation": "千里江南，黄莺啼叫，绿树红花相映；水乡山城，酒旗在风中招展。南朝兴建的四百八十座寺庙，如今有多少楼台笼罩在烟雨之中。",
+      "appreciation": "前两句把江南春色铺满千里，后两句让古寺楼台隐入烟雨，明丽中添了一层怀古的迷蒙。",
+      "sources": ["中华书局·小学生必背古诗词75首·江南春（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·江南春（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_feng2", "title": "蜂", "author": "罗隐", "dynasty": "唐", "stage": "小学",
+      "theme": ["咏物", "蜜蜂"],
+      "lines": ["不论平地与山尖", "无限风光尽被占", "采得百花成蜜后", "为谁辛苦为谁甜"],
+      "pinyinLines": ["bù lùn píng dì yǔ shān jiān", "wú xiàn fēng guāng jìn bèi zhàn", "cǎi dé bǎi huā chéng mì hòu", "wèi shuí xīn kǔ wèi shuí tián"],
+      "variants": [],
+      "notes": [{ "word": "尽被占", "gloss": "全都被蜜蜂占尽。" }, { "word": "百花", "gloss": "各种各样的花。" }, { "word": "为谁", "gloss": "为了谁。" }],
+      "translation": "不论是平地还是山尖，无限的风光都被蜜蜂占尽。它们采遍百花酿成蜜后，为谁辛苦，又为谁甜蜜？",
+      "appreciation": "前两句写蜜蜂占尽春光，后两句连用两个「为谁」发问，把赞美变成了替蜜蜂不平的质问。",
+      "sources": ["中华书局·小学生必背古诗词75首·蜂（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·蜂（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jiangshang", "title": "江上渔者", "author": "范仲淹", "dynasty": "宋", "stage": "小学",
+      "theme": ["悯渔"],
+      "lines": ["江上往来人", "但爱鲈鱼美", "君看一叶舟", "出没风波里"],
+      "pinyinLines": ["jiāng shàng wǎng lái rén", "dàn ài lú yú měi", "jūn kàn yī yè zhōu", "chū mò fēng bō lǐ"],
+      "variants": [],
+      "notes": [{ "word": "但爱", "gloss": "只喜爱。" }, { "word": "鲈鱼", "gloss": "一种味道鲜美的鱼。" }, { "word": "一叶舟", "gloss": "像一片树叶的小船。" }],
+      "translation": "江上来来往往的人，只喜爱鲈鱼味道的鲜美。请看那像一片树叶的小船，在风浪里忽隐忽现。",
+      "appreciation": "前两句写食客只知鱼美，后两句把镜头摇向风浪中的小船，对比里藏着对打鱼人的同情。",
+      "sources": ["中华书局·小学生必背古诗词75首·江上渔者（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·江上渔者（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_yuanri", "title": "元日", "author": "王安石", "dynasty": "宋", "stage": "小学",
+      "theme": ["节日", "新春"],
+      "lines": ["爆竹声中一岁除", "春风送暖入屠苏", "千门万户曈曈日", "总把新桃换旧符"],
+      "pinyinLines": ["bào zhú shēng zhōng yí suì chú", "chūn fēng sòng nuǎn rù tú sū", "qiān mén wàn hù tóng tóng rì", "zǒng bǎ xīn táo huàn jiù fú"],
+      "variants": [],
+      "notes": [{ "word": "屠苏", "gloss": "一种过年时喝的酒。" }, { "word": "曈曈", "gloss": "太阳刚出来时光亮的样子。" }, { "word": "桃符", "gloss": "挂在门上的桃木板，后来演变成春联。" }],
+      "translation": "爆竹声中旧的一年过去了，春风把温暖送进屠苏酒。初升的太阳照耀着千家万户，人们忙着把旧的桃符取下，换上新的桃符。",
+      "appreciation": "爆竹、春风、朝阳、桃符四样年货排着队出场，新年的热闹和新气象一起扑面而来。",
+      "sources": ["中华书局·小学生必背古诗词75首·元日（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·元日（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_bochuanguazhou", "title": "泊船瓜洲", "author": "王安石", "dynasty": "宋", "stage": "小学",
+      "theme": ["思乡", "春景"],
+      "lines": ["京口瓜洲一水间", "钟山只隔数重山", "春风又绿江南岸", "明月何时照我还"],
+      "pinyinLines": ["jīng kǒu guā zhōu yì shuǐ jiàn", "zhōng shān zhǐ gé shù chóng shān", "chūn fēng yòu lǜ jiāng nán àn", "míng yuè hé shí zhào wǒ huán"],
+      "variants": [],
+      "notes": [{ "word": "京口", "gloss": "今江苏镇江。" }, { "word": "一水间", "gloss": "隔着一条江水。" }, { "word": "绿", "gloss": "吹绿，形容词用作动词。" }],
+      "translation": "京口和瓜洲之间只隔着一条江水，钟山也只隔着几重山。春风又一次吹绿了江南两岸，明月什么时候才能照着我回家？",
+      "appreciation": "「绿」字把春风写成了染色的画笔，末句一问，把回乡的渴望挂在了明月上。",
+      "sources": ["中华书局·小学生必背古诗词75首·泊船瓜洲（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·泊船瓜洲（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_shuhuyin", "title": "书湖阴先生壁", "author": "王安石", "dynasty": "宋", "stage": "小学",
+      "theme": ["田园", "题壁"],
+      "lines": ["茅檐长扫净无苔", "花木成畦手自栽", "一水护田将绿绕", "两山排闼送青来"],
+      "pinyinLines": ["máo yán cháng sǎo jìng wú tái", "huā mù chéng qí shǒu zì zāi", "yí shuǐ hù tián jiāng lǜ rào", "liǎng shān pái tà sòng qīng lái"],
+      "variants": ["「茅檐长扫净无苔」一作「茅檐常扫净无苔」"],
+      "notes": [{ "word": "茅檐", "gloss": "茅屋的屋檐，代指庭院。" }, { "word": "畦", "gloss": "一块块田地。" }, { "word": "排闼", "gloss": "推开门。闼，小门。" }],
+      "translation": "茅屋的庭院因为常常打扫，干净得没有青苔；花木一畦一畦，都是主人亲手栽种。一条小河像守护着田野，把绿色环绕；两座青山推门而入，送来满眼青翠。",
+      "appreciation": "「护田」「排闼」把水和山写成了懂事的邻居，主人的勤劳和山水的多情全在对仗里。",
+      "sources": ["中华书局·小学生必背古诗词75首·书湖阴先生壁（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·书湖阴先生壁（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_wanghulou", "title": "六月二十七日望湖楼醉书", "author": "苏轼", "dynasty": "宋", "stage": "小学",
+      "theme": ["西湖", "夏雨"],
+      "lines": ["黑云翻墨未遮山", "白雨跳珠乱入船", "卷地风来忽吹散", "望湖楼下水如天"],
+      "pinyinLines": ["hēi yún fān mò wèi zhē shān", "bái yǔ tiào zhū luàn rù chuán", "juǎn dì fēng lái hū chuī sàn", "wàng hú lóu xià shuǐ rú tiān"],
+      "variants": [],
+      "notes": [{ "word": "翻墨", "gloss": "像打翻的墨汁。" }, { "word": "跳珠", "gloss": "像跳动的珍珠。" }, { "word": "卷地风", "gloss": "从地面卷起的大风。" }],
+      "translation": "乌云像打翻的墨汁，还没遮住山头；白色的雨点像珍珠一样乱蹦进船里。忽然一阵卷地大风把乌云吹散，望湖楼下水面又像天空一样明净。",
+      "appreciation": "黑云、白雨、狂风、晴水，四句像四个快镜头，把一场西湖骤雨拍得干脆利落。",
+      "sources": ["中华书局·小学生必背古诗词75首·六月二十七日望湖楼醉书（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·六月二十七日望湖楼醉书（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_yinhu", "title": "饮湖上初晴后雨", "author": "苏轼", "dynasty": "宋", "stage": "小学",
+      "theme": ["西湖"],
+      "lines": ["水光潋滟晴方好", "山色空蒙雨亦奇", "欲把西湖比西子", "淡妆浓抹总相宜"],
+      "pinyinLines": ["shuǐ guāng liàn yàn qíng fāng hǎo", "shān sè kōng méng yǔ yì qí", "yù bǎ xī hú bǐ xī zǐ", "dàn zhuāng nóng mǒ zǒng xiāng yí"],
+      "variants": ["「空蒙」一作「空濛」"],
+      "notes": [{ "word": "潋滟", "gloss": "水波闪动的样子。" }, { "word": "空蒙", "gloss": "烟雨迷茫的样子。" }, { "word": "西子", "gloss": "西施，春秋时越国的美女。" }],
+      "translation": "晴天时西湖水波闪动，正好；下雨时山色迷茫，也很奇妙。若把西湖比作美女西施，无论淡妆还是浓抹，总是那么合适。",
+      "appreciation": "晴有晴的好、雨有雨的奇，最后一句用美人比湖，从此西湖多了一个「西子湖」的名字。",
+      "sources": ["中华书局·小学生必背古诗词75首·饮湖上初晴后雨（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·饮湖上初晴后雨（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_huichong", "title": "惠崇春江晚景", "author": "苏轼", "dynasty": "宋", "stage": "小学",
+      "theme": ["春景", "题画"],
+      "lines": ["竹外桃花三两枝", "春江水暖鸭先知", "蒌蒿满地芦芽短", "正是河豚欲上时"],
+      "pinyinLines": ["zhú wài táo huā sān liǎng zhī", "chūn jiāng shuǐ nuǎn yā xiān zhī", "lóu hāo mǎn dì lú yá duǎn", "zhèng shì hé tún yù shàng shí"],
+      "variants": ["「惠崇春江晚景」一作「惠崇春江晓景」"],
+      "notes": [{ "word": "惠崇", "gloss": "宋代和尚，画家，这诗是题他的画。" }, { "word": "蒌蒿", "gloss": "一种长在水边的野草。" }, { "word": "河豚", "gloss": "一种味道鲜美但有毒的鱼。" }],
+      "translation": "竹林外桃花开了三两枝，春江水暖，鸭子最先知道。蒌蒿长满地，芦苇刚吐出短芽，正是河豚要逆江而上的时节。",
+      "appreciation": "一句「鸭先知」把水暖写活了，末句从画中跳到画外的河豚，题画诗写出了画外的春意。",
+      "sources": ["中华书局·小学生必背古诗词75首·惠崇春江晚景（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·惠崇春江晓景（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_tixilinbi", "title": "题西林壁", "author": "苏轼", "dynasty": "宋", "stage": "小学",
+      "theme": ["哲理", "庐山"],
+      "lines": ["横看成岭侧成峰", "远近高低各不同", "不识庐山真面目", "只缘身在此山中"],
+      "pinyinLines": ["héng kàn chéng lǐng cè chéng fēng", "yuǎn jìn gāo dī gè bù tóng", "bù shí lú shān zhēn miàn mù", "zhǐ yuán shēn zài cǐ shān zhōng"],
+      "variants": [],
+      "notes": [{ "word": "题", "gloss": "书写，题写。" }, { "word": "缘", "gloss": "因为。" }, { "word": "真面目", "gloss": "本来的全貌。" }],
+      "translation": "横着看是连绵的山岭，侧着看是高耸的山峰，远近高低各不相同。看不清庐山真正的面貌，只因为自己就身在这座山中。",
+      "appreciation": "前两句写山，后两句讲理：想看清全貌，就得跳出局部——道理就藏在看山的角度里。",
+      "sources": ["中华书局·小学生必背古诗词75首·题西林壁（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·题西林壁（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xiari", "title": "夏日绝句", "author": "李清照", "dynasty": "宋", "stage": "小学",
+      "theme": ["咏史", "言志"],
+      "lines": ["生当作人杰", "死亦为鬼雄", "至今思项羽", "不肯过江东"],
+      "pinyinLines": ["shēng dāng zuò rén jié", "sǐ yì wéi guǐ xióng", "zhì jīn sī xiàng yǔ", "bù kěn guò jiāng dōng"],
+      "variants": [],
+      "notes": [{ "word": "人杰", "gloss": "人中的豪杰。" }, { "word": "鬼雄", "gloss": "鬼中的英雄。" }, { "word": "江东", "gloss": "长江以东，项羽的故乡一带。" }],
+      "translation": "活着应当做人中的豪杰，死了也要做鬼中的英雄。到今天人们还在怀念项羽，因为他宁死也不肯逃回江东。",
+      "appreciation": "借项羽不肯过江东的骨气，讽刺南宋朝廷的南逃，二十个字掷地有声。",
+      "sources": ["中华书局·小学生必背古诗词75首·夏日绝句（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·夏日绝句（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_sanqudaozhong", "title": "三衢道中", "author": "曾几", "dynasty": "宋", "stage": "小学",
+      "theme": ["夏景", "行旅"],
+      "lines": ["梅子黄时日日晴", "小溪泛尽却山行", "绿阴不减来时路", "添得黄鹂四五声"],
+      "pinyinLines": ["méi zǐ huáng shí rì rì qíng", "xiǎo xī fàn jìn què shān xíng", "lǜ yīn bù jiǎn lái shí lù", "tiān dé huáng lí sì wǔ shēng"],
+      "variants": [],
+      "notes": [{ "word": "三衢", "gloss": "三衢山，在今浙江衢州。" }, { "word": "泛尽", "gloss": "坐船坐到水路尽头。" }, { "word": "却", "gloss": "再，又。" }],
+      "translation": "梅子黄熟的时节，天天都是晴天；小船坐到水路尽头，又改走山路。绿荫不比来时的路上少，还添了几声黄鹂的啼叫。",
+      "appreciation": "梅子黄时本多雨，诗人偏遇「日日晴」，归途的绿荫和黄鹂声把轻松的心情写得可听可见。",
+      "sources": ["中华书局·小学生必背古诗词75首·三衢道中（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·三衢道中（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_shier", "title": "示儿", "author": "陆游", "dynasty": "宋", "stage": "小学",
+      "theme": ["爱国", "遗嘱"],
+      "lines": ["死去元知万事空", "但悲不见九州同", "王师北定中原日", "家祭无忘告乃翁"],
+      "pinyinLines": ["sǐ qù yuán zhī wàn shì kōng", "dàn bēi bù jiàn jiǔ zhōu tóng", "wáng shī běi dìng zhōng yuán rì", "jiā jì wú wàng gào nǎi wēng"],
+      "variants": [],
+      "notes": [{ "word": "元知", "gloss": "本来就知道。元，同「原」。" }, { "word": "九州", "gloss": "中国的别称。" }, { "word": "乃翁", "gloss": "你们的父亲，诗人自指。" }],
+      "translation": "本来就知道人死后万事皆空，只悲伤看不到全国统一。等到朝廷的军队收复中原的那一天，家祭时千万不要忘记把好消息告诉你们的父亲。",
+      "appreciation": "临终绝笔不谈家事，只念「九州同」，最后一句把遗愿托付给儿子，字字滚烫。",
+      "sources": ["中华书局·小学生必背古诗词75首·示儿（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·示儿（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_qiuyejiangxiao", "title": "秋夜将晓出篱门迎凉有感", "author": "陆游", "dynasty": "宋", "stage": "小学",
+      "theme": ["爱国"],
+      "lines": ["三万里河东入海", "五千仞岳上摩天", "遗民泪尽胡尘里", "南望王师又一年"],
+      "pinyinLines": ["sān wàn lǐ hé dōng rù hǎi", "wǔ qiān rèn yuè shàng mó tiān", "yí mín lèi jìn hú chén lǐ", "nán wàng wáng shī yòu yì nián"],
+      "variants": [],
+      "notes": [{ "word": "三万里河", "gloss": "指黄河。" }, { "word": "五千仞岳", "gloss": "指华山。仞，古代长度单位。" }, { "word": "遗民", "gloss": "沦陷区的百姓。" }],
+      "translation": "三万里长的黄河奔流入海，五千仞高的华山直插云天。沦陷区的百姓在胡尘里眼泪流干，年年南望朝廷的军队，又空等了一年。",
+      "appreciation": "前两句把山河写得雄伟无比，后两句写山河之下的百姓年年空望，壮景越壮，悲愤越深。",
+      "sources": ["中华书局·小学生必背古诗词75首·秋夜将晓出篱门迎凉有感（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·秋夜将晓出篱门迎凉有感（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    }
+  ],
+  "questions": [
+    { "id": "p_qingming-next-1", "type": "next", "poemId": "p_qingming", "difficulty": 1, "prompt": "清明时节雨纷纷，______。", "answer": "路上行人欲断魂", "options": ["路上行人欲断魂", "借问酒家何处有", "牧童遥指杏花村", "千里莺啼绿映红"], "explain": "出自《清明》第二句：「清明时节雨纷纷，路上行人欲断魂」，雨中行人愁绪满怀。" },
+    { "id": "p_qingming-next-2", "type": "next", "poemId": "p_qingming", "difficulty": 1, "prompt": "借问酒家何处有，______。", "answer": "牧童遥指杏花村", "options": ["牧童遥指杏花村", "路上行人欲断魂", "清明时节雨纷纷", "多少楼台烟雨中"], "explain": "出自《清明》末句：「借问酒家何处有，牧童遥指杏花村」，一问一指画面全出。" },
+    { "id": "p_qingming-fill-1", "type": "fill", "poemId": "p_qingming", "difficulty": 2, "prompt": "清明时节雨纷□", "answer": "纷", "options": ["纷", "飞", "洒", "落", "密", "细"], "explain": "出自《清明》第一句：「清明时节雨纷纷」，「纷」写春雨绵绵不断。" },
+    { "id": "p_qingming-author-1", "type": "author", "poemId": "p_qingming", "difficulty": 1, "prompt": "《清明》的作者是？", "answer": "杜牧", "options": ["杜牧", "杜甫", "白居易", "李商隐"], "explain": "《清明》是唐代杜牧的作品（第2句「路上行人欲断魂」写清明雨中之愁）。" },
+    { "id": "p_qingming-meaning-1", "type": "meaning", "poemId": "p_qingming", "difficulty": 2, "prompt": "「路上行人欲断魂」的「断魂」是？", "answer": "形容伤心到了极点", "options": ["形容伤心到了极点", "灵魂断了", "喝醉了酒", "迷了路"], "explain": "出自《清明》第二句：「路上行人欲断魂」，「断魂」形容愁绪深重。" },
+
+    { "id": "p_jiangnanchun-next-1", "type": "next", "poemId": "p_jiangnanchun", "difficulty": 1, "prompt": "千里莺啼绿映红，______。", "answer": "水村山郭酒旗风", "options": ["水村山郭酒旗风", "南朝四百八十寺", "多少楼台烟雨中", "清明时节雨纷纷"], "explain": "出自《江南春》第二句：「千里莺啼绿映红，水村山郭酒旗风」，江南春色如画。" },
+    { "id": "p_jiangnanchun-next-2", "type": "next", "poemId": "p_jiangnanchun", "difficulty": 1, "prompt": "南朝四百八十寺，______。", "answer": "多少楼台烟雨中", "options": ["多少楼台烟雨中", "水村山郭酒旗风", "千里莺啼绿映红", "牧童遥指杏花村"], "explain": "出自《江南春》末句：「南朝四百八十寺，多少楼台烟雨中」，烟雨中的怀古。" },
+    { "id": "p_jiangnanchun-fill-1", "type": "fill", "poemId": "p_jiangnanchun", "difficulty": 2, "prompt": "水村山郭酒旗□", "answer": "风", "options": ["风", "雨", "影", "声", "动", "飘"], "explain": "出自《江南春》第二句：「水村山郭酒旗风」，「风」字让酒旗动了起来。" },
+    { "id": "p_jiangnanchun-author-1", "type": "author", "poemId": "p_jiangnanchun", "difficulty": 1, "prompt": "「南朝四百八十寺」出自哪位诗人？", "answer": "杜牧", "options": ["杜牧", "李商隐", "温庭筠", "韦庄"], "explain": "出自唐代杜牧《江南春》第三句，写江南烟雨中的古寺。" },
+    { "id": "p_jiangnanchun-meaning-1", "type": "meaning", "poemId": "p_jiangnanchun", "difficulty": 2, "prompt": "「水村山郭酒旗风」的「山郭」是？", "answer": "靠山的城墙，指山城", "options": ["靠山的城墙，指山城", "山上的村庄", "山的轮廓", "城外的山"], "explain": "出自《江南春》第二句：「水村山郭酒旗风」，「山郭」指靠山的城。" },
+
+    { "id": "p_feng2-next-1", "type": "next", "poemId": "p_feng2", "difficulty": 1, "prompt": "不论平地与山尖，______。", "answer": "无限风光尽被占", "options": ["无限风光尽被占", "采得百花成蜜后", "为谁辛苦为谁甜", "千里莺啼绿映红"], "explain": "出自《蜂》第二句：「不论平地与山尖，无限风光尽被占」，蜜蜂占尽春光。" },
+    { "id": "p_feng2-next-2", "type": "next", "poemId": "p_feng2", "difficulty": 1, "prompt": "采得百花成蜜后，______。", "answer": "为谁辛苦为谁甜", "options": ["为谁辛苦为谁甜", "无限风光尽被占", "不论平地与山尖", "多少楼台烟雨中"], "explain": "出自《蜂》末句：「采得百花成蜜后，为谁辛苦为谁甜」，两问见不平。" },
+    { "id": "p_feng2-fill-1", "type": "fill", "poemId": "p_feng2", "difficulty": 2, "prompt": "为谁辛苦为谁□", "answer": "甜", "options": ["甜", "蜜", "忙", "苦", "美", "香"], "explain": "出自《蜂》末句：「为谁辛苦为谁甜」，「甜」是酿成的蜜甜，不是自己的甜。" },
+    { "id": "p_feng2-author-1", "type": "author", "poemId": "p_feng2", "difficulty": 1, "prompt": "《蜂》的作者是？", "answer": "罗隐", "options": ["罗隐", "李商隐", "杜牧", "皮日休"], "explain": "《蜂》是唐代罗隐的作品（末句「为谁辛苦为谁甜」为蜜蜂鸣不平）。" },
+    { "id": "p_feng2-meaning-1", "type": "meaning", "poemId": "p_feng2", "difficulty": 2, "prompt": "「无限风光尽被占」的「尽」是？", "answer": "全，都", "options": ["全，都", "尽头", "尽量", "完"], "explain": "出自《蜂》第二句：「无限风光尽被占」，「尽」是全、都。" },
+
+    { "id": "p_jiangshang-next-1", "type": "next", "poemId": "p_jiangshang", "difficulty": 1, "prompt": "江上往来人，______。", "answer": "但爱鲈鱼美", "options": ["但爱鲈鱼美", "君看一叶舟", "出没风波里", "不论平地与山尖"], "explain": "出自《江上渔者》第二句：「江上往来人，但爱鲈鱼美」，食客只知鱼美。" },
+    { "id": "p_jiangshang-next-2", "type": "next", "poemId": "p_jiangshang", "difficulty": 1, "prompt": "君看一叶舟，______。", "answer": "出没风波里", "options": ["出没风波里", "但爱鲈鱼美", "江上往来人", "为谁辛苦为谁甜"], "explain": "出自《江上渔者》末句：「君看一叶舟，出没风波里」，风波里的小船。" },
+    { "id": "p_jiangshang-fill-1", "type": "fill", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "江上往来□", "answer": "人", "options": ["人", "客", "船", "者", "舟", "民"], "explain": "出自《江上渔者》第一句：「江上往来人」，「人」指江边来往的食客。" },
+    { "id": "p_jiangshang-author-1", "type": "author", "poemId": "p_jiangshang", "difficulty": 1, "prompt": "《江上渔者》的作者是？", "answer": "范仲淹", "options": ["范仲淹", "苏轼", "王安石", "梅尧臣"], "explain": "《江上渔者》是宋代范仲淹的作品（第4句「出没风波里」写打鱼之险）。" },
+    { "id": "p_jiangshang-meaning-1", "type": "meaning", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "「但爱鲈鱼美」的「但」是？", "answer": "只", "options": ["只", "但是", "只要", "却"], "explain": "出自《江上渔者》第二句：「但爱鲈鱼美」，「但」是只，只爱鲈鱼味美。" },
+
+    { "id": "p_yuanri-next-1", "type": "next", "poemId": "p_yuanri", "difficulty": 1, "prompt": "爆竹声中一岁除，______。", "answer": "春风送暖入屠苏", "options": ["春风送暖入屠苏", "千门万户曈曈日", "总把新桃换旧符", "江上往来人"], "explain": "出自《元日》第二句：「爆竹声中一岁除，春风送暖入屠苏」，过年饮屠苏酒。" },
+    { "id": "p_yuanri-next-2", "type": "next", "poemId": "p_yuanri", "difficulty": 1, "prompt": "千门万户曈曈日，______。", "answer": "总把新桃换旧符", "options": ["总把新桃换旧符", "春风送暖入屠苏", "爆竹声中一岁除", "但爱鲈鱼美"], "explain": "出自《元日》末句：「千门万户曈曈日，总把新桃换旧符」，换桃符迎新年。" },
+    { "id": "p_yuanri-fill-1", "type": "fill", "poemId": "p_yuanri", "difficulty": 2, "prompt": "爆竹声中一岁□", "answer": "除", "options": ["除", "尽", "去", "终", "完", "新"], "explain": "出自《元日》第一句：「爆竹声中一岁除」，「除」是过去、逝去。" },
+    { "id": "p_yuanri-author-1", "type": "author", "poemId": "p_yuanri", "difficulty": 1, "prompt": "《元日》的作者是？", "answer": "王安石", "options": ["王安石", "苏轼", "杨万里", "杜牧"], "explain": "《元日》是宋代王安石的作品（第2句「春风送暖入屠苏」写新年习俗）。" },
+    { "id": "p_yuanri-meaning-1", "type": "meaning", "poemId": "p_yuanri", "difficulty": 2, "prompt": "「总把新桃换旧符」写的是？", "answer": "春节更换桃符的习俗", "options": ["春节更换桃符的习俗", "种桃树", "换新衣服", "贴窗花"], "explain": "出自《元日》末句：「总把新桃换旧符」，桃符是最早的春联。" },
+
+    { "id": "p_bochuanguazhou-next-1", "type": "next", "poemId": "p_bochuanguazhou", "difficulty": 1, "prompt": "京口瓜洲一水间，______。", "answer": "钟山只隔数重山", "options": ["钟山只隔数重山", "春风又绿江南岸", "明月何时照我还", "爆竹声中一岁除"], "explain": "出自《泊船瓜洲》第二句：「京口瓜洲一水间，钟山只隔数重山」，家乡已不远。" },
+    { "id": "p_bochuanguazhou-next-2", "type": "next", "poemId": "p_bochuanguazhou", "difficulty": 1, "prompt": "春风又绿江南岸，______。", "answer": "明月何时照我还", "options": ["明月何时照我还", "钟山只隔数重山", "京口瓜洲一水间", "总把新桃换旧符"], "explain": "出自《泊船瓜洲》末句：「春风又绿江南岸，明月何时照我还」，盼归之情。" },
+    { "id": "p_bochuanguazhou-fill-1", "type": "fill", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "春风又□江南岸", "answer": "绿", "options": ["绿", "到", "过", "满", "入", "吹"], "explain": "出自《泊船瓜洲》第三句：「春风又绿江南岸」，「绿」字把春风写成了画笔。" },
+    { "id": "p_bochuanguazhou-author-1", "type": "author", "poemId": "p_bochuanguazhou", "difficulty": 1, "prompt": "「春风又绿江南岸」出自哪位诗人？", "answer": "王安石", "options": ["王安石", "苏轼", "白居易", "杜甫"], "explain": "出自宋代王安石《泊船瓜洲》第三句，「绿」字反复推敲而成。" },
+    { "id": "p_bochuanguazhou-meaning-1", "type": "meaning", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "「春风又绿江南岸」的「绿」是？", "answer": "吹绿，使变绿", "options": ["吹绿，使变绿", "绿色的", "绿豆", "绿叶"], "explain": "出自《泊船瓜洲》第三句：「春风又绿江南岸」，「绿」是动词，吹绿了岸。" },
+
+    { "id": "p_shuhuyin-next-1", "type": "next", "poemId": "p_shuhuyin", "difficulty": 1, "prompt": "茅檐长扫净无苔，______。", "answer": "花木成畦手自栽", "options": ["花木成畦手自栽", "一水护田将绿绕", "两山排闼送青来", "京口瓜洲一水间"], "explain": "出自《书湖阴先生壁》第二句：「茅檐长扫净无苔，花木成畦手自栽」，主人亲手栽花木。" },
+    { "id": "p_shuhuyin-next-2", "type": "next", "poemId": "p_shuhuyin", "difficulty": 1, "prompt": "一水护田将绿绕，______。", "answer": "两山排闼送青来", "options": ["两山排闼送青来", "花木成畦手自栽", "茅檐长扫净无苔", "明月何时照我还"], "explain": "出自《书湖阴先生壁》末句：「一水护田将绿绕，两山排闼送青来」，山水像懂事的邻居。" },
+    { "id": "p_shuhuyin-fill-1", "type": "fill", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "一水护田将绿□", "answer": "绕", "options": ["绕", "抱", "围", "环", "流", "满"], "explain": "出自《书湖阴先生壁》第三句：「一水护田将绿绕」，「绕」写绿水环抱田地。" },
+    { "id": "p_shuhuyin-author-1", "type": "author", "poemId": "p_shuhuyin", "difficulty": 1, "prompt": "《书湖阴先生壁》的作者是？", "answer": "王安石", "options": ["王安石", "苏轼", "黄庭坚", "杨万里"], "explain": "《书湖阴先生壁》是宋代王安石题在友人湖阴先生家墙上的诗（第4句「两山排闼送青来」）。" },
+    { "id": "p_shuhuyin-meaning-1", "type": "meaning", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "「两山排闼送青来」的「排闼」是？", "answer": "推开门", "options": ["推开门", "排列整齐", "排除", "门的名字"], "explain": "出自《书湖阴先生壁》末句：「两山排闼送青来」，「排闼」是推开门，写山的多情。" },
+
+    { "id": "p_wanghulou-next-1", "type": "next", "poemId": "p_wanghulou", "difficulty": 1, "prompt": "黑云翻墨未遮山，______。", "answer": "白雨跳珠乱入船", "options": ["白雨跳珠乱入船", "卷地风来忽吹散", "望湖楼下水如天", "茅檐长扫净无苔"], "explain": "出自《六月二十七日望湖楼醉书》第二句：「黑云翻墨未遮山，白雨跳珠乱入船」，骤雨忽至。" },
+    { "id": "p_wanghulou-next-2", "type": "next", "poemId": "p_wanghulou", "difficulty": 1, "prompt": "卷地风来忽吹散，______。", "answer": "望湖楼下水如天", "options": ["望湖楼下水如天", "白雨跳珠乱入船", "黑云翻墨未遮山", "两山排闼送青来"], "explain": "出自《六月二十七日望湖楼醉书》末句：「卷地风来忽吹散，望湖楼下水如天」，雨过天晴。" },
+    { "id": "p_wanghulou-fill-1", "type": "fill", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "白雨跳珠乱入□", "answer": "船", "options": ["船", "舱", "水", "湖", "楼", "窗"], "explain": "出自《六月二十七日望湖楼醉书》第二句：「白雨跳珠乱入船」，雨点蹦进船里。" },
+    { "id": "p_wanghulou-author-1", "type": "author", "poemId": "p_wanghulou", "difficulty": 1, "prompt": "《六月二十七日望湖楼醉书》的作者是？", "answer": "苏轼", "options": ["苏轼", "王安石", "杨万里", "范成大"], "explain": "《六月二十七日望湖楼醉书》是宋代苏轼在杭州望湖楼所作（第1句「黑云翻墨未遮山」）。" },
+    { "id": "p_wanghulou-meaning-1", "type": "meaning", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "「黑云翻墨未遮山」的「翻墨」是？", "answer": "像打翻的墨汁", "options": ["像打翻的墨汁", "翻滚的墨色山", "墨汁被打翻了", "黑色的云朵"], "explain": "出自《六月二十七日望湖楼醉书》第一句，「翻墨」比喻乌云像打翻的墨汁。" },
+
+    { "id": "p_yinhu-next-1", "type": "next", "poemId": "p_yinhu", "difficulty": 1, "prompt": "水光潋滟晴方好，______。", "answer": "山色空蒙雨亦奇", "options": ["山色空蒙雨亦奇", "欲把西湖比西子", "淡妆浓抹总相宜", "白雨跳珠乱入船"], "explain": "出自《饮湖上初晴后雨》第二句：「水光潋滟晴方好，山色空蒙雨亦奇」，晴雨皆宜。" },
+    { "id": "p_yinhu-next-2", "type": "next", "poemId": "p_yinhu", "difficulty": 1, "prompt": "欲把西湖比西子，______。", "answer": "淡妆浓抹总相宜", "options": ["淡妆浓抹总相宜", "山色空蒙雨亦奇", "水光潋滟晴方好", "望湖楼下水如天"], "explain": "出自《饮湖上初晴后雨》末句：「欲把西湖比西子，淡妆浓抹总相宜」，以美人比湖。" },
+    { "id": "p_yinhu-fill-1", "type": "fill", "poemId": "p_yinhu", "difficulty": 2, "prompt": "淡妆浓抹总相□", "answer": "宜", "options": ["宜", "配", "称", "当", "合", "好"], "explain": "出自《饮湖上初晴后雨》末句：「淡妆浓抹总相宜」，「宜」是合适，怎么都好看。" },
+    { "id": "p_yinhu-author-1", "type": "author", "poemId": "p_yinhu", "difficulty": 1, "prompt": "「欲把西湖比西子」出自哪位诗人？", "answer": "苏轼", "options": ["苏轼", "杨万里", "白居易", "欧阳修"], "explain": "出自宋代苏轼《饮湖上初晴后雨》第三句，为西湖赢得「西子湖」之名。" },
+    { "id": "p_yinhu-meaning-1", "type": "meaning", "poemId": "p_yinhu", "difficulty": 2, "prompt": "「欲把西湖比西子」的「西子」是？", "answer": "西施", "options": ["西施", "王昭君", "嫦娥", "西边的女子"], "explain": "出自《饮湖上初晴后雨》第三句：「欲把西湖比西子」，「西子」即西施。" },
+
+    { "id": "p_huichong-next-1", "type": "next", "poemId": "p_huichong", "difficulty": 1, "prompt": "竹外桃花三两枝，______。", "answer": "春江水暖鸭先知", "options": ["春江水暖鸭先知", "蒌蒿满地芦芽短", "正是河豚欲上时", "黑云翻墨未遮山"], "explain": "出自《惠崇春江晚景》第二句：「竹外桃花三两枝，春江水暖鸭先知」，鸭先知水暖。" },
+    { "id": "p_huichong-next-2", "type": "next", "poemId": "p_huichong", "difficulty": 1, "prompt": "蒌蒿满地芦芽短，______。", "answer": "正是河豚欲上时", "options": ["正是河豚欲上时", "春江水暖鸭先知", "竹外桃花三两枝", "望湖楼下水如天"], "explain": "出自《惠崇春江晚景》末句：「蒌蒿满地芦芽短，正是河豚欲上时」，由画内想到画外。" },
+    { "id": "p_huichong-fill-1", "type": "fill", "poemId": "p_huichong", "difficulty": 2, "prompt": "春江水暖鸭先□", "answer": "知", "options": ["知", "觉", "到", "晓", "感", "报"], "explain": "出自《惠崇春江晚景》第二句：「春江水暖鸭先知」，「知」写鸭子最先感知春水。" },
+    { "id": "p_huichong-author-1", "type": "author", "poemId": "p_huichong", "difficulty": 1, "prompt": "《惠崇春江晚景》的作者是？", "answer": "苏轼", "options": ["苏轼", "黄庭坚", "秦观", "杨万里"], "explain": "《惠崇春江晚景》是宋代苏轼为僧人惠崇的画所题的诗（第2句「春江水暖鸭先知」）。" },
+    { "id": "p_huichong-meaning-1", "type": "meaning", "poemId": "p_huichong", "difficulty": 2, "prompt": "「春江水暖鸭先知」写的是？", "answer": "鸭子最先感知江水变暖", "options": ["鸭子最先感知江水变暖", "鸭子在水里很冷", "江水很热", "鸭子游得最快"], "explain": "出自《惠崇春江晚景》第二句：「春江水暖鸭先知」，春水回暖鸭最先知道。" },
+
+    { "id": "p_tixilinbi-next-1", "type": "next", "poemId": "p_tixilinbi", "difficulty": 1, "prompt": "横看成岭侧成峰，______。", "answer": "远近高低各不同", "options": ["远近高低各不同", "不识庐山真面目", "只缘身在此山中", "竹外桃花三两枝"], "explain": "出自《题西林壁》第二句：「横看成岭侧成峰，远近高低各不同」，角度不同景不同。" },
+    { "id": "p_tixilinbi-next-2", "type": "next", "poemId": "p_tixilinbi", "difficulty": 1, "prompt": "不识庐山真面目，______。", "answer": "只缘身在此山中", "options": ["只缘身在此山中", "远近高低各不同", "横看成岭侧成峰", "正是河豚欲上时"], "explain": "出自《题西林壁》末句：「不识庐山真面目，只缘身在此山中」，身在山中不见全貌。" },
+    { "id": "p_tixilinbi-fill-1", "type": "fill", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "只缘身在此山□", "answer": "中", "options": ["中", "间", "内", "里", "上", "下"], "explain": "出自《题西林壁》末句：「只缘身在此山中」，「中」点明看不清的原因。" },
+    { "id": "p_tixilinbi-author-1", "type": "author", "poemId": "p_tixilinbi", "difficulty": 1, "prompt": "《题西林壁》的作者是？", "answer": "苏轼", "options": ["苏轼", "王安石", "陆游", "李白"], "explain": "《题西林壁》是宋代苏轼游庐山所作（第4句「只缘身在此山中」）。" },
+    { "id": "p_tixilinbi-meaning-1", "type": "meaning", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "「只缘身在此山中」的「缘」是？", "answer": "因为", "options": ["因为", "缘分", "沿着", "边缘"], "explain": "出自《题西林壁》末句：「只缘身在此山中」，「缘」是因为。" },
+
+    { "id": "p_xiari-next-1", "type": "next", "poemId": "p_xiari", "difficulty": 1, "prompt": "生当作人杰，______。", "answer": "死亦为鬼雄", "options": ["死亦为鬼雄", "至今思项羽", "不肯过江东", "横看成岭侧成峰"], "explain": "出自《夏日绝句》第二句：「生当作人杰，死亦为鬼雄」，生死都要硬气。" },
+    { "id": "p_xiari-next-2", "type": "next", "poemId": "p_xiari", "difficulty": 1, "prompt": "至今思项羽，______。", "answer": "不肯过江东", "options": ["不肯过江东", "死亦为鬼雄", "生当作人杰", "只缘身在此山中"], "explain": "出自《夏日绝句》末句：「至今思项羽，不肯过江东」，借项羽言志。" },
+    { "id": "p_xiari-fill-1", "type": "fill", "poemId": "p_xiari", "difficulty": 2, "prompt": "死亦为鬼□", "answer": "雄", "options": ["雄", "杰", "魂", "英", "豪", "王"], "explain": "出自《夏日绝句》第二句：「死亦为鬼雄」，「雄」与上句「人杰」相对。" },
+    { "id": "p_xiari-author-1", "type": "author", "poemId": "p_xiari", "difficulty": 1, "prompt": "《夏日绝句》的作者是？", "answer": "李清照", "options": ["李清照", "陆游", "辛弃疾", "苏轼"], "explain": "《夏日绝句》是宋代李清照南渡途经乌江时所作（第3句「至今思项羽」）。" },
+    { "id": "p_xiari-meaning-1", "type": "meaning", "poemId": "p_xiari", "difficulty": 2, "prompt": "「至今思项羽」的「项羽」是？", "answer": "秦末起义领袖，兵败后自刎乌江", "options": ["秦末起义领袖，兵败后自刎乌江", "唐代的一位诗人", "神话里的英雄", "一座山的名字"], "explain": "出自《夏日绝句》第三句：「至今思项羽」，项羽宁死不肯过江东。" },
+
+    { "id": "p_sanqudaozhong-next-1", "type": "next", "poemId": "p_sanqudaozhong", "difficulty": 1, "prompt": "梅子黄时日日晴，______。", "answer": "小溪泛尽却山行", "options": ["小溪泛尽却山行", "绿阴不减来时路", "添得黄鹂四五声", "生当作人杰"], "explain": "出自《三衢道中》第二句：「梅子黄时日日晴，小溪泛尽却山行」，水路尽改山路。" },
+    { "id": "p_sanqudaozhong-next-2", "type": "next", "poemId": "p_sanqudaozhong", "difficulty": 1, "prompt": "绿阴不减来时路，______。", "answer": "添得黄鹂四五声", "options": ["添得黄鹂四五声", "小溪泛尽却山行", "梅子黄时日日晴", "不肯过江东"], "explain": "出自《三衢道中》末句：「绿阴不减来时路，添得黄鹂四五声」，归途多了鸟声。" },
+    { "id": "p_sanqudaozhong-fill-1", "type": "fill", "poemId": "p_sanqudaozhong", "difficulty": 2, "prompt": "小溪泛尽却山□", "answer": "行", "options": ["行", "游", "走", "路", "转", "上"], "explain": "出自《三衢道中》第二句：「小溪泛尽却山行」，「行」是走山路。" },
+    { "id": "p_sanqudaozhong-author-1", "type": "author", "poemId": "p_sanqudaozhong", "difficulty": 1, "prompt": "《三衢道中》的作者是？", "answer": "曾几", "options": ["曾几", "曾巩", "陆游", "杨万里"], "explain": "《三衢道中》是宋代曾几行旅三衢山时所作（第1句「梅子黄时日日晴」）。" },
+    { "id": "p_sanqudaozhong-meaning-1", "type": "meaning", "poemId": "p_sanqudaozhong", "difficulty": 2, "prompt": "「小溪泛尽却山行」的「却」是？", "answer": "再，又", "options": ["再，又", "但是", "推辞", "退却"], "explain": "出自《三衢道中》第二句：「小溪泛尽却山行」，「却」是再、又，改走山路。" },
+
+    { "id": "p_shier-next-1", "type": "next", "poemId": "p_shier", "difficulty": 1, "prompt": "死去元知万事空，______。", "answer": "但悲不见九州同", "options": ["但悲不见九州同", "王师北定中原日", "家祭无忘告乃翁", "梅子黄时日日晴"], "explain": "出自《示儿》第二句：「死去元知万事空，但悲不见九州同」，只悲未见统一。" },
+    { "id": "p_shier-next-2", "type": "next", "poemId": "p_shier", "difficulty": 1, "prompt": "王师北定中原日，______。", "answer": "家祭无忘告乃翁", "options": ["家祭无忘告乃翁", "但悲不见九州同", "死去元知万事空", "添得黄鹂四五声"], "explain": "出自《示儿》末句：「王师北定中原日，家祭无忘告乃翁」，临终遗愿。" },
+    { "id": "p_shier-fill-1", "type": "fill", "poemId": "p_shier", "difficulty": 2, "prompt": "家祭无忘告乃□", "answer": "翁", "options": ["翁", "父", "亲", "公", "老", "君"], "explain": "出自《示儿》末句：「家祭无忘告乃翁」，「翁」是父亲，诗人自指。" },
+    { "id": "p_shier-author-1", "type": "author", "poemId": "p_shier", "difficulty": 1, "prompt": "《示儿》的作者是？", "answer": "陆游", "options": ["陆游", "辛弃疾", "岳飞", "文天祥"], "explain": "《示儿》是宋代陆游的临终绝笔（第2句「但悲不见九州同」）。" },
+    { "id": "p_shier-meaning-1", "type": "meaning", "poemId": "p_shier", "difficulty": 2, "prompt": "「但悲不见九州同」的「九州」是？", "answer": "中国的别称", "options": ["中国的别称", "九个州城", "九州岛", "九条大河"], "explain": "出自《示儿》第二句：「但悲不见九州同」，「九州」代指全国。" },
+
+    { "id": "p_qiuyejiangxiao-next-1", "type": "next", "poemId": "p_qiuyejiangxiao", "difficulty": 1, "prompt": "三万里河东入海，______。", "answer": "五千仞岳上摩天", "options": ["五千仞岳上摩天", "遗民泪尽胡尘里", "南望王师又一年", "死去元知万事空"], "explain": "出自《秋夜将晓出篱门迎凉有感》第二句：「三万里河东入海，五千仞岳上摩天」，山河壮丽。" },
+    { "id": "p_qiuyejiangxiao-next-2", "type": "next", "poemId": "p_qiuyejiangxiao", "difficulty": 1, "prompt": "遗民泪尽胡尘里，______。", "answer": "南望王师又一年", "options": ["南望王师又一年", "五千仞岳上摩天", "三万里河东入海", "家祭无忘告乃翁"], "explain": "出自《秋夜将晓出篱门迎凉有感》末句：「遗民泪尽胡尘里，南望王师又一年」，年年空望。" },
+    { "id": "p_qiuyejiangxiao-fill-1", "type": "fill", "poemId": "p_qiuyejiangxiao", "difficulty": 2, "prompt": "五千仞岳上摩□", "answer": "天", "options": ["天", "云", "霄", "空", "顶", "峰"], "explain": "出自《秋夜将晓出篱门迎凉有感》第二句：「五千仞岳上摩天」，「天」写山高入云。" },
+    { "id": "p_qiuyejiangxiao-author-1", "type": "author", "poemId": "p_qiuyejiangxiao", "difficulty": 1, "prompt": "「遗民泪尽胡尘里」出自哪位诗人？", "answer": "陆游", "options": ["陆游", "辛弃疾", "杜甫", "范仲淹"], "explain": "出自宋代陆游《秋夜将晓出篱门迎凉有感》第三句，写沦陷区百姓之苦。" },
+    { "id": "p_qiuyejiangxiao-meaning-1", "type": "meaning", "poemId": "p_qiuyejiangxiao", "difficulty": 2, "prompt": "「南望王师又一年」的「王师」是？", "answer": "南宋朝廷的军队", "options": ["南宋朝廷的军队", "皇帝的老师", "王爷的部队", "王家的军队"], "explain": "出自《秋夜将晓出篱门迎凉有感》末句：「南望王师又一年」，「王师」指南宋官军。" }
+  ],
+  "skipped": []
+}

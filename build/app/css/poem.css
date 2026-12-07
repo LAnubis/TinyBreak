@@ -152,13 +152,14 @@
 .fb-line span { color: #B23A2E; font-size: 10px; flex: none; align-self: center; }
 .fb-line.has span { color: #4F7A5A; }
 .fb-card .row, .rs-card .row { display: flex; gap: 9px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
-.pm-btn {
+/* 按钮在 .prompt 弹层内要压过 app.css 的 .prompt .row button（特异度 0,2,1）——曾被整层覆盖致看不清 */
+.prompt .row .pm-btn {
   font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
   border-radius: 999px; padding: 11px 18px; border: 1.5px solid rgba(43, 43, 43, .5);
   background: #FFFFFF; color: #2B2B2B;
 }
-.pm-btn.primary { background: #4F7A5A; color: #F7F0E1; border-color: transparent; }
-.pm-btn.ghost { background: rgba(255, 255, 255, .85); color: #2B2B2B; border-color: rgba(43, 43, 43, .35); }
+.prompt .row .pm-btn.primary { background: #4F7A5A; color: #F7F0E1; border-color: transparent; }
+.prompt .row .pm-btn.ghost { background: rgba(255, 255, 255, .85); color: #2B2B2B; border-color: rgba(43, 43, 43, .35); }
 
 /* ── 结算 ── */
 .rs-stars { font-size: 42px; color: #C9A45C; letter-spacing: 6px; text-shadow: 0 2px 0 rgba(122, 88, 20, .35); }

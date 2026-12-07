@@ -1,0 +1,263 @@
+{
+  "stage": "小学",
+  "note": "2022 版义教课标小学推荐背诵 75 首 · 第 2/5 批（清单第 16~30 首）。原文经多源交叉核对（金锄头文库 75 首全文、百度文库、21 世纪教育网、腾讯文库等）；注释/译文/赏析均为本项目自写；异文只注不考；拼音按教材读音，多音字人工校。",
+  "poems": [
+    {
+      "id": "p_jiuyuejiuri", "title": "九月九日忆山东兄弟", "author": "王维", "dynasty": "唐", "stage": "小学",
+      "theme": ["思乡", "节日"],
+      "lines": ["独在异乡为异客", "每逢佳节倍思亲", "遥知兄弟登高处", "遍插茱萸少一人"],
+      "pinyinLines": ["dú zài yì xiāng wéi yì kè", "měi féng jiā jié bèi sī qīn", "yáo zhī xiōng dì dēng gāo chù", "biàn chā zhū yú shǎo yì rén"],
+      "variants": [],
+      "notes": [{ "word": "异客", "gloss": "客居异乡的人。" }, { "word": "倍", "gloss": "更加。" }, { "word": "茱萸", "gloss": "一种香草，重阳节佩戴以求辟邪。" }],
+      "translation": "独自客居异乡，每到佳节就加倍思念亲人。遥想兄弟们今天登高望远，个个插戴茱萸时，只少了我一人。",
+      "appreciation": "前两句直抒「每逢佳节倍思亲」，后两句从对面写来，兄弟们「少一人」的遗憾，比自己说想念更深。",
+      "sources": ["中华书局·小学生必背古诗词75首·九月九日忆山东兄弟（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·九月九日忆山东兄弟（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jingyesi", "title": "静夜思", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["思乡", "月"],
+      "lines": ["床前明月光", "疑是地上霜", "举头望明月", "低头思故乡"],
+      "pinyinLines": ["chuáng qián míng yuè guāng", "yí shì dì shàng shuāng", "jǔ tóu wàng míng yuè", "dī tóu sī gù xiāng"],
+      "variants": ["一作「床前看月光」", "一作「举头望山月」"],
+      "notes": [{ "word": "疑", "gloss": "好像。" }, { "word": "举头", "gloss": "抬头。" }, { "word": "故乡", "gloss": "出生或长期居住过的地方。" }],
+      "translation": "明亮的月光洒在床前，好像地上泛起了一层白霜。抬起头望着天上的明月，又低下头思念远方的故乡。",
+      "appreciation": "全诗只用白描，「举头」「低头」两个动作，就把目光从眼前月光推到了千里之外的故乡。",
+      "sources": ["中华书局·小学生必背古诗词75首·静夜思（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·静夜思（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_gulangyuexing", "title": "古朗月行（节选）", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["童趣", "月"],
+      "lines": ["小时不识月", "呼作白玉盘", "又疑瑶台镜", "飞在青云端"],
+      "pinyinLines": ["xiǎo shí bù shí yuè", "hū zuò bái yù pán", "yòu yí yáo tái jìng", "fēi zài qīng yún duān"],
+      "variants": [],
+      "notes": [{ "word": "呼作", "gloss": "称作，叫作。" }, { "word": "瑶台", "gloss": "传说中神仙居住的地方。" }, { "word": "疑", "gloss": "怀疑，疑心。" }],
+      "translation": "小时候不认识月亮，把它叫作白玉做的盘子。又怀疑那是瑶台仙人的镜子，飞在青云的上端。",
+      "appreciation": "用「白玉盘」「瑶台镜」两个比喻写月亮，孩子气的「呼」「疑」二字，把天真全写了出来。",
+      "sources": ["中华书局·小学生必背古诗词75首·古朗月行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "中国文明网「书声琅琅」·古朗月行（人教版小学语文一年级上册篇目，https://mp.weixin.qq.com/s/1UiP7MYfL73740X4pCWmQg）"]
+    },
+    {
+      "id": "p_wanglushanpu", "title": "望庐山瀑布", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水", "瀑布"],
+      "lines": ["日照香炉生紫烟", "遥看瀑布挂前川", "飞流直下三千尺", "疑是银河落九天"],
+      "pinyinLines": ["rì zhào xiāng lú shēng zǐ yān", "yáo kàn pù bù guà qián chuān", "fēi liú zhí xià sān qiān chǐ", "yí shì yín hé luò jiǔ tiān"],
+      "variants": [],
+      "notes": [{ "word": "香炉", "gloss": "香炉峰，庐山的山峰。" }, { "word": "川", "gloss": "河流。" }, { "word": "九天", "gloss": "天空的最高处。" }],
+      "translation": "阳光照在香炉峰上，升起紫色的云烟。远远望去，瀑布像一条河挂在山前。飞奔的水流直直落下有三千尺长，让人怀疑是银河从天上落了下来。",
+      "appreciation": "「挂」字把瀑布写成一幅静画，「落」字又把银河拉下来，一静一动之间全是想象力。",
+      "sources": ["中华书局·小学生必背古诗词75首·望庐山瀑布（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·望庐山瀑布（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_zengwanglun", "title": "赠汪伦", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "友情"],
+      "lines": ["李白乘舟将欲行", "忽闻岸上踏歌声", "桃花潭水深千尺", "不及汪伦送我情"],
+      "pinyinLines": ["lǐ bái chéng zhōu jiāng yù xíng", "hū wén àn shàng tà gē shēng", "táo huā tán shuǐ shēn qiān chǐ", "bù jí wāng lún sòng wǒ qíng"],
+      "variants": [],
+      "notes": [{ "word": "将欲行", "gloss": "将要出发。" }, { "word": "踏歌", "gloss": "一边用脚打拍子一边唱歌。" }, { "word": "不及", "gloss": "比不上。" }],
+      "translation": "李白坐上小船正要出发，忽然听见岸上传来踏歌的声音。桃花潭的水即使有一千尺深，也比不上汪伦送我的这份情谊。",
+      "appreciation": "用潭水的「深」量友情的「深」，一转笔说潭水也比不上，夸张得又直白又动人。",
+      "sources": ["中华书局·小学生必背古诗词75首·赠汪伦（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·赠汪伦（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_huanghelou", "title": "黄鹤楼送孟浩然之广陵", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "友情"],
+      "lines": ["故人西辞黄鹤楼", "烟花三月下扬州", "孤帆远影碧空尽", "唯见长江天际流"],
+      "pinyinLines": ["gù rén xī cí huáng hè lóu", "yān huā sān yuè xià yáng zhōu", "gū fān yuǎn yǐng bì kōng jìn", "wéi jiàn cháng jiāng tiān jì liú"],
+      "variants": [],
+      "notes": [{ "word": "黄鹤楼", "gloss": "武昌名楼，传说有仙人乘黄鹤经过。" }, { "word": "烟花", "gloss": "形容春天繁花如烟的美景。" }, { "word": "唯见", "gloss": "只见。" }],
+      "translation": "老朋友在西边的黄鹤楼与我告别，在繁花似烟的三月顺流去扬州。孤船的帆影渐渐消失在碧空尽头，只看见长江水向天边流去。",
+      "appreciation": "全诗不写一个「愁」字，只让孤帆远影慢慢融进天际，送别的目光一直望到看不见为止。",
+      "sources": ["中华书局·小学生必背古诗词75首·黄鹤楼送孟浩然之广陵（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·黄鹤楼送孟浩然之广陵（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_baidicheng", "title": "早发白帝城", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水", "行舟"],
+      "lines": ["朝辞白帝彩云间", "千里江陵一日还", "两岸猿声啼不住", "轻舟已过万重山"],
+      "pinyinLines": ["zhāo cí bái dì cǎi yún jiān", "qiān lǐ jiāng líng yí rì huán", "liǎng àn yuán shēng tí bú zhù", "qīng zhōu yǐ guò wàn chóng shān"],
+      "variants": [],
+      "notes": [{ "word": "白帝", "gloss": "白帝城，在今重庆奉节。" }, { "word": "江陵", "gloss": "今湖北荆州。" }, { "word": "万重山", "gloss": "层层叠叠的山峦。" }],
+      "translation": "清晨告别彩云缭绕的白帝城，千里之外的江陵一天就到了。两岸的猿声还在耳边啼个不停，轻快的小船已经驶过了万重山峦。",
+      "appreciation": "「千里」对「一日」，万重山被轻舟甩在身后，四句一路顺流而下，把遇赦东归的轻快全写在速度里。",
+      "sources": ["中华书局·小学生必背古诗词75首·早发白帝城（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·早发白帝城（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_wangtianmenshan", "title": "望天门山", "author": "李白", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水"],
+      "lines": ["天门中断楚江开", "碧水东流至此回", "两岸青山相对出", "孤帆一片日边来"],
+      "pinyinLines": ["tiān mén zhōng duàn chǔ jiāng kāi", "bì shuǐ dōng liú zhì cǐ huí", "liǎng àn qīng shān xiāng duì chū", "gū fān yí piàn rì biān lái"],
+      "variants": ["「至此回」一作「至北回」"],
+      "notes": [{ "word": "楚江", "gloss": "长江流经古楚地的一段。" }, { "word": "回", "gloss": "回转，回旋。" }, { "word": "日边来", "gloss": "从天水相接处驶来，像从太阳边来。" }],
+      "translation": "天门山被长江从中间断开，碧绿的江水东流到这里回旋。两岸青山相对耸立，一叶孤帆从太阳升起的方向驶来。",
+      "appreciation": "人在顺流的船上，才有「青山相对出」的动感，四句诗全是行舟中的一个「望」字。",
+      "sources": ["中华书局·小学生必背古诗词75首·望天门山（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·望天门山（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_biedongda", "title": "别董大", "author": "高适", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "友情"],
+      "lines": ["千里黄云白日曛", "北风吹雁雪纷纷", "莫愁前路无知己", "天下谁人不识君"],
+      "pinyinLines": ["qiān lǐ huáng yún bái rì xūn", "běi fēng chuī yàn xuě fēn fēn", "mò chóu qián lù wú zhī jǐ", "tiān xià shuí rén bù shí jūn"],
+      "variants": [],
+      "notes": [{ "word": "曛", "gloss": "昏黄，太阳落山时的余光。" }, { "word": "知己", "gloss": "知心朋友。" }, { "word": "君", "gloss": "指董大，唐玄宗时的著名琴师。" }],
+      "translation": "千里黄云遮住了昏黄的太阳，北风吹着大雁，大雪纷纷扬扬。不要担心前路上没有知心朋友，天下有谁不认识您呢？",
+      "appreciation": "前两句把离别写得又冷又暗，后两句突然把调子扬起来，一句「天下谁人不识君」胜过万语安慰。",
+      "sources": ["中华书局·小学生必背古诗词75首·别董大（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·别董大（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jueshi1", "title": "绝句（两个黄鹂鸣翠柳）", "author": "杜甫", "dynasty": "唐", "stage": "小学",
+      "theme": ["春景"],
+      "lines": ["两个黄鹂鸣翠柳", "一行白鹭上青天", "窗含西岭千秋雪", "门泊东吴万里船"],
+      "pinyinLines": ["liǎng gè huáng lí míng cuì liǔ", "yì háng bái lù shàng qīng tiān", "chuāng hán xī lǐng qiān qiū xuě", "mén bó dōng wú wàn lǐ chuán"],
+      "variants": [],
+      "notes": [{ "word": "鸣翠柳", "gloss": "在翠绿的柳树间鸣叫。" }, { "word": "窗含", "gloss": "从窗户望去，像含着一样。" }, { "word": "泊", "gloss": "停靠。" }],
+      "translation": "两只黄鹂在翠绿的柳树间鸣叫，一行白鹭飞上青天。从窗户望去，西岭的千年积雪像含在窗框里；门外停泊着来自东吴、远行万里的船只。",
+      "appreciation": "黄、翠、白、青四种颜色两两相对，一句一景，把草堂外的春天装进了一副对联里。",
+      "sources": ["中华书局·小学生必背古诗词75首·绝句（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·绝句（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chunyexiyu", "title": "春夜喜雨", "author": "杜甫", "dynasty": "唐", "stage": "小学",
+      "theme": ["春雨", "喜悦"],
+      "lines": ["好雨知时节", "当春乃发生", "随风潜入夜", "润物细无声", "野径云俱黑", "江船火独明", "晓看红湿处", "花重锦官城"],
+      "pinyinLines": ["hǎo yǔ zhī shí jié", "dāng chūn nǎi fā shēng", "suí fēng qián rù yè", "rùn wù xì wú shēng", "yě jìng yún jù hēi", "jiāng chuán huǒ dú míng", "xiǎo kàn hóng shī chù", "huā zhòng jǐn guān chéng"],
+      "variants": [],
+      "notes": [{ "word": "乃", "gloss": "就。" }, { "word": "潜", "gloss": "悄悄地。" }, { "word": "锦官城", "gloss": "成都的别称。" }],
+      "translation": "好雨好像知道时节，一到春天就下起来。它随着春风在夜里悄悄落下，细细滋润万物，悄无声息。田野小路和云一样漆黑，只有江上渔船的灯火独自明亮。明早看那被雨打湿的红花，沉甸甸地开满锦官城。",
+      "appreciation": "「潜」「细」两个字把夜雨写成了悄悄做好事的人，最后想象雨后花重，喜意才完全放开。",
+      "sources": ["中华书局·小学生必背古诗词75首·春夜喜雨（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·春夜喜雨（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jueshi2", "title": "绝句（迟日江山丽）", "author": "杜甫", "dynasty": "唐", "stage": "小学",
+      "theme": ["春景"],
+      "lines": ["迟日江山丽", "春风花草香", "泥融飞燕子", "沙暖睡鸳鸯"],
+      "pinyinLines": ["chí rì jiāng shān lì", "chūn fēng huā cǎo xiāng", "ní róng fēi yàn zi", "shā nuǎn shuì yuān yāng"],
+      "variants": [],
+      "notes": [{ "word": "迟日", "gloss": "春日，白天渐长的太阳（《诗经》有「春日迟迟」）。" }, { "word": "泥融", "gloss": "泥土融化变软。" }, { "word": "鸳鸯", "gloss": "一种成双成对的水鸟。" }],
+      "translation": "春天的太阳照得江山秀丽，春风送来花草的香气。泥土融化，燕子飞来飞去衔泥；沙滩温暖，鸳鸯成对睡在上面。",
+      "appreciation": "一句一景，从江山写到花草、燕子、鸳鸯，全是明丽安闲的春日小镜头。",
+      "sources": ["中华书局·小学生必背古诗词75首·绝句（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·绝句（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jiangpan", "title": "江畔独步寻花（黄师塔前江水东）", "author": "杜甫", "dynasty": "唐", "stage": "小学",
+      "theme": ["春景", "桃花"],
+      "lines": ["黄师塔前江水东", "春光懒困倚微风", "桃花一簇开无主", "可爱深红爱浅红"],
+      "pinyinLines": ["huáng shī tǎ qián jiāng shuǐ dōng", "chūn guāng lǎn kùn yǐ wēi fēng", "táo huā yī cù kāi wú zhǔ", "kě ài shēn hóng ài qiǎn hóng"],
+      "variants": ["「可爱深红爱浅红」一作「可爱深红映浅红」"],
+      "notes": [{ "word": "黄师塔", "gloss": "一位黄姓和尚的墓塔。" }, { "word": "一簇", "gloss": "一丛。" }, { "word": "无主", "gloss": "没有主人，任人欣赏。" }],
+      "translation": "黄师塔前，江水滚滚向东流；春光让人慵懒困倦，斜倚在微风里。一丛桃花盛开着，没有主人看管；你更爱深红的，还是浅红的？",
+      "appreciation": "结尾用「可爱深红爱浅红」一个自问，把爱花爱到挑花眼的喜悦写得像孩子。",
+      "sources": ["中华书局·小学生必背古诗词75首·江畔独步寻花（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·江畔独步寻花（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_fengqiao", "title": "枫桥夜泊", "author": "张继", "dynasty": "唐", "stage": "小学",
+      "theme": ["秋夜", "羁旅"],
+      "lines": ["月落乌啼霜满天", "江枫渔火对愁眠", "姑苏城外寒山寺", "夜半钟声到客船"],
+      "pinyinLines": ["yuè luò wū tí shuāng mǎn tiān", "jiāng fēng yú huǒ duì chóu mián", "gū sū chéng wài hán shān sì", "yè bàn zhōng shēng dào kè chuán"],
+      "variants": [],
+      "notes": [{ "word": "江枫", "gloss": "江边的枫树。" }, { "word": "渔火", "gloss": "渔船上的灯火。" }, { "word": "姑苏", "gloss": "苏州的别称。" }],
+      "translation": "月亮落下，乌鸦啼叫，寒霜满天；江边的枫树和渔船的灯火，伴着忧愁难眠的人。姑苏城外的寒山寺里，半夜的钟声传到了客船上。",
+      "appreciation": "月落、乌啼、霜天、渔火和一声夜半钟声搅在一个不眠之夜里，「愁」字只出现一次，却处处是愁。",
+      "sources": ["中华书局·小学生必背古诗词75首·枫桥夜泊（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·枫桥夜泊（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chuzhouxijian", "title": "滁州西涧", "author": "韦应物", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水", "闲适"],
+      "lines": ["独怜幽草涧边生", "上有黄鹂深树鸣", "春潮带雨晚来急", "野渡无人舟自横"],
+      "pinyinLines": ["dú lián yōu cǎo jiàn biān shēng", "shàng yǒu huáng lí shēn shù míng", "chūn cháo dài yǔ wǎn lái jí", "yě dù wú rén zhōu zì héng"],
+      "variants": [],
+      "notes": [{ "word": "独怜", "gloss": "偏爱。" }, { "word": "幽草", "gloss": "幽深地方的小草。" }, { "word": "野渡", "gloss": "野外无人管理的渡口。" }],
+      "translation": "偏爱那涧边幽静的小草，岸上有黄鹂在深树间鸣叫。春潮夹着夜雨，傍晚涨得湍急；野外的渡口空无一人，只有小船横在水面上。",
+      "appreciation": "前两句一静一动写春景，后两句让空渡口的小船自己「横」着，闲淡里透出一点寂寞。",
+      "sources": ["中华书局·小学生必背古诗词75首·滁州西涧（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·滁州西涧（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    }
+  ],
+  "questions": [
+    { "id": "p_jiuyuejiuri-next-1", "type": "next", "poemId": "p_jiuyuejiuri", "difficulty": 1, "prompt": "独在异乡为异客，______。", "answer": "每逢佳节倍思亲", "options": ["每逢佳节倍思亲", "遥知兄弟登高处", "遍插茱萸少一人", "客舍青青柳色新"], "explain": "出自《九月九日忆山东兄弟》第二句：「独在异乡为异客，每逢佳节倍思亲」，佳节最易思亲。" },
+    { "id": "p_jiuyuejiuri-next-2", "type": "next", "poemId": "p_jiuyuejiuri", "difficulty": 1, "prompt": "遥知兄弟登高处，______。", "answer": "遍插茱萸少一人", "options": ["遍插茱萸少一人", "每逢佳节倍思亲", "独在异乡为异客", "复照青苔上"], "explain": "出自《九月九日忆山东兄弟》末句：「遥知兄弟登高处，遍插茱萸少一人」，从对面写思念。" },
+    { "id": "p_jiuyuejiuri-fill-1", "type": "fill", "poemId": "p_jiuyuejiuri", "difficulty": 2, "prompt": "每逢佳节倍思□", "answer": "亲", "options": ["亲", "乡", "家", "友", "人", "土"], "explain": "出自《九月九日忆山东兄弟》第二句：「每逢佳节倍思亲」，「亲」指家中的亲人。" },
+    { "id": "p_jiuyuejiuri-author-1", "type": "author", "poemId": "p_jiuyuejiuri", "difficulty": 1, "prompt": "「每逢佳节倍思亲」出自哪位诗人？", "answer": "王维", "options": ["王维", "李白", "杜甫", "王昌龄"], "explain": "出自唐代王维《九月九日忆山东兄弟》第二句，王维时年十七岁客居长安。" },
+    { "id": "p_jiuyuejiuri-meaning-1", "type": "meaning", "poemId": "p_jiuyuejiuri", "difficulty": 2, "prompt": "「遍插茱萸少一人」的「茱萸」是？", "answer": "一种香气浓的植物，重阳节佩戴", "options": ["一种香气浓的植物，重阳节佩戴", "一种酒的名字", "一种帽子", "一种糕点"], "explain": "出自《九月九日忆山东兄弟》末句：「遍插茱萸少一人」，重阳插茱萸是旧俗。" },
+
+    { "id": "p_jingyesi-next-1", "type": "next", "poemId": "p_jingyesi", "difficulty": 1, "prompt": "床前明月光，______。", "answer": "疑是地上霜", "options": ["疑是地上霜", "举头望明月", "低头思故乡", "独在异乡为异客"], "explain": "出自《静夜思》第二句：「床前明月光，疑是地上霜」，月光白得像霜。" },
+    { "id": "p_jingyesi-next-2", "type": "next", "poemId": "p_jingyesi", "difficulty": 1, "prompt": "举头望明月，______。", "answer": "低头思故乡", "options": ["低头思故乡", "疑是地上霜", "床前明月光", "遍插茱萸少一人"], "explain": "出自《静夜思》末句：「举头望明月，低头思故乡」，一抬一低之间全是乡愁。" },
+    { "id": "p_jingyesi-fill-1", "type": "fill", "poemId": "p_jingyesi", "difficulty": 2, "prompt": "疑是地上□", "answer": "霜", "options": ["霜", "雪", "露", "水", "冰", "月"], "explain": "出自《静夜思》第二句：「疑是地上霜」，「霜」点出夜里的清冷。" },
+    { "id": "p_jingyesi-author-1", "type": "author", "poemId": "p_jingyesi", "difficulty": 1, "prompt": "「床前明月光」出自哪位诗人？", "answer": "李白", "options": ["李白", "杜甫", "王维", "孟浩然"], "explain": "出自唐代李白《静夜思》首句：「床前明月光」，写客中思乡。" },
+    { "id": "p_jingyesi-meaning-1", "type": "meaning", "poemId": "p_jingyesi", "difficulty": 2, "prompt": "「疑是地上霜」的「疑」是？", "answer": "好像", "options": ["好像", "怀疑", "疑问", "担心"], "explain": "出自《静夜思》第二句：「疑是地上霜」，「疑」是好像，不是真怀疑。" },
+
+    { "id": "p_gulangyuexing-next-1", "type": "next", "poemId": "p_gulangyuexing", "difficulty": 1, "prompt": "小时不识月，______。", "answer": "呼作白玉盘", "options": ["呼作白玉盘", "又疑瑶台镜", "飞在青云端", "每逢佳节倍思亲"], "explain": "出自《古朗月行（节选）》第二句：「小时不识月，呼作白玉盘」，把月亮叫作白玉盘。" },
+    { "id": "p_gulangyuexing-next-2", "type": "next", "poemId": "p_gulangyuexing", "difficulty": 1, "prompt": "又疑瑶台镜，______。", "answer": "飞在青云端", "options": ["飞在青云端", "呼作白玉盘", "小时不识月", "床前明月光"], "explain": "出自《古朗月行（节选）》末句：「又疑瑶台镜，飞在青云端」，把月亮比作仙镜。" },
+    { "id": "p_gulangyuexing-fill-1", "type": "fill", "poemId": "p_gulangyuexing", "difficulty": 2, "prompt": "呼作白玉□", "answer": "盘", "options": ["盘", "碗", "盆", "杯", "壶", "镜"], "explain": "出自《古朗月行（节选）》第二句：「呼作白玉盘」，用白玉盘比圆月。" },
+    { "id": "p_gulangyuexing-author-1", "type": "author", "poemId": "p_gulangyuexing", "difficulty": 1, "prompt": "《古朗月行（节选）》的作者是？", "answer": "李白", "options": ["李白", "杜甫", "白居易", "李商隐"], "explain": "《古朗月行》是唐代李白的作品，课本只选前四句（「小时不识月」起）。" },
+    { "id": "p_gulangyuexing-meaning-1", "type": "meaning", "poemId": "p_gulangyuexing", "difficulty": 2, "prompt": "「呼作白玉盘」的「呼作」是？", "answer": "称作，叫作", "options": ["称作，叫作", "呼吸", "吹气", "呼唤"], "explain": "出自《古朗月行（节选）》第二句：「呼作白玉盘」，「呼作」就是管它叫。" },
+
+    { "id": "p_wanglushanpu-next-1", "type": "next", "poemId": "p_wanglushanpu", "difficulty": 1, "prompt": "日照香炉生紫烟，______。", "answer": "遥看瀑布挂前川", "options": ["遥看瀑布挂前川", "飞流直下三千尺", "疑是银河落九天", "小时不识月"], "explain": "出自《望庐山瀑布》第二句：「日照香炉生紫烟，遥看瀑布挂前川」，远望瀑布如挂在山前。" },
+    { "id": "p_wanglushanpu-next-2", "type": "next", "poemId": "p_wanglushanpu", "difficulty": 1, "prompt": "飞流直下三千尺，______。", "answer": "疑是银河落九天", "options": ["疑是银河落九天", "遥看瀑布挂前川", "日照香炉生紫烟", "呼作白玉盘"], "explain": "出自《望庐山瀑布》末句：「飞流直下三千尺，疑是银河落九天」，夸张得惊人。" },
+    { "id": "p_wanglushanpu-fill-1", "type": "fill", "poemId": "p_wanglushanpu", "difficulty": 2, "prompt": "遥看瀑布挂前□", "answer": "川", "options": ["川", "山", "峰", "崖", "涧", "谷"], "explain": "出自《望庐山瀑布》第二句：「遥看瀑布挂前川」，「川」是河流，瀑布像河挂在山前。" },
+    { "id": "p_wanglushanpu-author-1", "type": "author", "poemId": "p_wanglushanpu", "difficulty": 1, "prompt": "《望庐山瀑布》的作者是？", "answer": "李白", "options": ["李白", "杜甫", "苏轼", "杨万里"], "explain": "《望庐山瀑布》是唐代李白游庐山所作（第3句「飞流直下三千尺」）。" },
+    { "id": "p_wanglushanpu-meaning-1", "type": "meaning", "poemId": "p_wanglushanpu", "difficulty": 2, "prompt": "「疑是银河落九天」的「九天」是？", "answer": "天空的最高处", "options": ["天空的最高处", "九天的时间", "九重天的宫殿", "九条河"], "explain": "出自《望庐山瀑布》末句：「疑是银河落九天」，「九天」指天的最高层。" },
+
+    { "id": "p_zengwanglun-next-1", "type": "next", "poemId": "p_zengwanglun", "difficulty": 1, "prompt": "李白乘舟将欲行，______。", "answer": "忽闻岸上踏歌声", "options": ["忽闻岸上踏歌声", "桃花潭水深千尺", "不及汪伦送我情", "遥看瀑布挂前川"], "explain": "出自《赠汪伦》第二句：「李白乘舟将欲行，忽闻岸上踏歌声」，踏歌送行很特别。" },
+    { "id": "p_zengwanglun-next-2", "type": "next", "poemId": "p_zengwanglun", "difficulty": 1, "prompt": "桃花潭水深千尺，______。", "answer": "不及汪伦送我情", "options": ["不及汪伦送我情", "忽闻岸上踏歌声", "李白乘舟将欲行", "疑是银河落九天"], "explain": "出自《赠汪伦》末句：「桃花潭水深千尺，不及汪伦送我情」，以水深比情深。" },
+    { "id": "p_zengwanglun-fill-1", "type": "fill", "poemId": "p_zengwanglun", "difficulty": 2, "prompt": "不及汪伦送我□", "answer": "情", "options": ["情", "意", "心", "谊", "恩", "行"], "explain": "出自《赠汪伦》末句：「不及汪伦送我情」，「情」是送别的情谊。" },
+    { "id": "p_zengwanglun-author-1", "type": "author", "poemId": "p_zengwanglun", "difficulty": 1, "prompt": "下列哪首诗是李白写的？", "answer": "赠汪伦", "options": ["赠汪伦", "春晓", "山行", "咏柳"], "explain": "《赠汪伦》是唐代李白的作品（第1句「李白乘舟将欲行」直接写了自己的名字）。" },
+    { "id": "p_zengwanglun-meaning-1", "type": "meaning", "poemId": "p_zengwanglun", "difficulty": 2, "prompt": "「不及汪伦送我情」的「不及」是？", "answer": "比不上", "options": ["比不上", "来不及", "不足", "不关心"], "explain": "出自《赠汪伦》末句：「不及汪伦送我情」，「不及」是比不上。" },
+
+    { "id": "p_huanghelou-next-1", "type": "next", "poemId": "p_huanghelou", "difficulty": 1, "prompt": "故人西辞黄鹤楼，______。", "answer": "烟花三月下扬州", "options": ["烟花三月下扬州", "孤帆远影碧空尽", "唯见长江天际流", "忽闻岸上踏歌声"], "explain": "出自《黄鹤楼送孟浩然之广陵》第二句：「故人西辞黄鹤楼，烟花三月下扬州」，顺流东下。" },
+    { "id": "p_huanghelou-next-2", "type": "next", "poemId": "p_huanghelou", "difficulty": 1, "prompt": "孤帆远影碧空尽，______。", "answer": "唯见长江天际流", "options": ["唯见长江天际流", "烟花三月下扬州", "故人西辞黄鹤楼", "不及汪伦送我情"], "explain": "出自《黄鹤楼送孟浩然之广陵》末句：「孤帆远影碧空尽，唯见长江天际流」，望到看不见为止。" },
+    { "id": "p_huanghelou-fill-1", "type": "fill", "poemId": "p_huanghelou", "difficulty": 2, "prompt": "孤帆远影碧空□", "answer": "尽", "options": ["尽", "远", "没", "隐", "无", "消"], "explain": "出自《黄鹤楼送孟浩然之广陵》第三句：「孤帆远影碧空尽」，「尽」写帆影消失在天边。" },
+    { "id": "p_huanghelou-author-1", "type": "author", "poemId": "p_huanghelou", "difficulty": 1, "prompt": "「孤帆远影碧空尽」出自哪位诗人？", "answer": "李白", "options": ["李白", "杜甫", "孟浩然", "高适"], "explain": "出自唐代李白《黄鹤楼送孟浩然之广陵》第三句，送好友孟浩然东下。" },
+    { "id": "p_huanghelou-meaning-1", "type": "meaning", "poemId": "p_huanghelou", "difficulty": 2, "prompt": "「唯见长江天际流」的「唯见」是？", "answer": "只见", "options": ["只见", "只有", "唯一", "惟独想起"], "explain": "出自《黄鹤楼送孟浩然之广陵》末句：「唯见长江天际流」，「唯见」即只见。" },
+
+    { "id": "p_baidicheng-next-1", "type": "next", "poemId": "p_baidicheng", "difficulty": 1, "prompt": "朝辞白帝彩云间，______。", "answer": "千里江陵一日还", "options": ["千里江陵一日还", "两岸猿声啼不住", "轻舟已过万重山", "烟花三月下扬州"], "explain": "出自《早发白帝城》第二句：「朝辞白帝彩云间，千里江陵一日还」，写船行之快。" },
+    { "id": "p_baidicheng-next-2", "type": "next", "poemId": "p_baidicheng", "difficulty": 1, "prompt": "两岸猿声啼不住，______。", "answer": "轻舟已过万重山", "options": ["轻舟已过万重山", "千里江陵一日还", "朝辞白帝彩云间", "唯见长江天际流"], "explain": "出自《早发白帝城》末句：「两岸猿声啼不住，轻舟已过万重山」，轻快一气呵成。" },
+    { "id": "p_baidicheng-fill-1", "type": "fill", "poemId": "p_baidicheng", "difficulty": 2, "prompt": "轻舟已过万重□", "answer": "山", "options": ["山", "岭", "峰", "峦", "关", "川"], "explain": "出自《早发白帝城》末句：「轻舟已过万重山」，「万重山」写山峦层层叠叠。" },
+    { "id": "p_baidicheng-author-1", "type": "author", "poemId": "p_baidicheng", "difficulty": 1, "prompt": "《早发白帝城》的作者是？", "answer": "李白", "options": ["李白", "杜甫", "白居易", "王维"], "explain": "《早发白帝城》是唐代李白流放遇赦后东归所作（第1句「朝辞白帝彩云间」）。" },
+    { "id": "p_baidicheng-meaning-1", "type": "meaning", "poemId": "p_baidicheng", "difficulty": 2, "prompt": "「朝辞白帝彩云间」的「辞」是？", "answer": "告别", "options": ["告别", "推辞", "辞呈", "词汇"], "explain": "出自《早发白帝城》第一句：「朝辞白帝彩云间」，「辞」是告别，清晨告别白帝城。" },
+
+    { "id": "p_wangtianmenshan-next-1", "type": "next", "poemId": "p_wangtianmenshan", "difficulty": 1, "prompt": "天门中断楚江开，______。", "answer": "碧水东流至此回", "options": ["碧水东流至此回", "两岸青山相对出", "孤帆一片日边来", "千里江陵一日还"], "explain": "出自《望天门山》第二句：「天门中断楚江开，碧水东流至此回」，江水在此回旋。" },
+    { "id": "p_wangtianmenshan-next-2", "type": "next", "poemId": "p_wangtianmenshan", "difficulty": 1, "prompt": "两岸青山相对出，______。", "answer": "孤帆一片日边来", "options": ["孤帆一片日边来", "碧水东流至此回", "天门中断楚江开", "轻舟已过万重山"], "explain": "出自《望天门山》末句：「两岸青山相对出，孤帆一片日边来」，行舟中的动感。" },
+    { "id": "p_wangtianmenshan-fill-1", "type": "fill", "poemId": "p_wangtianmenshan", "difficulty": 2, "prompt": "天门中断楚江□", "answer": "开", "options": ["开", "断", "流", "分", "过", "穿"], "explain": "出自《望天门山》第一句：「天门中断楚江开」，「开」写江水把山劈开。" },
+    { "id": "p_wangtianmenshan-author-1", "type": "author", "poemId": "p_wangtianmenshan", "difficulty": 1, "prompt": "《望天门山》的作者是？", "answer": "李白", "options": ["李白", "杜甫", "刘禹锡", "白居易"], "explain": "《望天门山》是唐代李白舟行经过天门山所作（第1句「天门中断楚江开」）。" },
+    { "id": "p_wangtianmenshan-meaning-1", "type": "meaning", "poemId": "p_wangtianmenshan", "difficulty": 2, "prompt": "「天门中断楚江开」的「楚江」是？", "answer": "长江流经古楚地的一段", "options": ["长江流经古楚地的一段", "楚国的一条小河", "湖南的湘江", "洞庭湖"], "explain": "出自《望天门山》第一句：「天门中断楚江开」，「楚江」即长江中游一段。" },
+
+    { "id": "p_biedongda-next-1", "type": "next", "poemId": "p_biedongda", "difficulty": 1, "prompt": "千里黄云白日曛，______。", "answer": "北风吹雁雪纷纷", "options": ["北风吹雁雪纷纷", "莫愁前路无知己", "天下谁人不识君", "天门中断楚江开"], "explain": "出自《别董大》第二句：「千里黄云白日曛，北风吹雁雪纷纷」，写雪中送别。" },
+    { "id": "p_biedongda-next-2", "type": "next", "poemId": "p_biedongda", "difficulty": 1, "prompt": "莫愁前路无知己，______。", "answer": "天下谁人不识君", "options": ["天下谁人不识君", "北风吹雁雪纷纷", "千里黄云白日曛", "孤帆一片日边来"], "explain": "出自《别董大》末句：「莫愁前路无知己，天下谁人不识君」，安慰得豪迈。" },
+    { "id": "p_biedongda-fill-1", "type": "fill", "poemId": "p_biedongda", "difficulty": 2, "prompt": "天下谁人不识□", "answer": "君", "options": ["君", "他", "人", "我", "卿", "公"], "explain": "出自《别董大》末句：「天下谁人不识君」，「君」是对董大的尊称。" },
+    { "id": "p_biedongda-author-1", "type": "author", "poemId": "p_biedongda", "difficulty": 1, "prompt": "《别董大》的作者是？", "answer": "高适", "options": ["高适", "岑参", "王昌龄", "王之涣"], "explain": "《别董大》是唐代高适送别琴师董庭兰之作（第3句「莫愁前路无知己」）。" },
+    { "id": "p_biedongda-meaning-1", "type": "meaning", "poemId": "p_biedongda", "difficulty": 2, "prompt": "「千里黄云白日曛」的「曛」是？", "answer": "昏黄，日落时的余光", "options": ["昏黄，日落时的余光", "火光冲天", "太阳初升", "非常明亮"], "explain": "出自《别董大》第一句：「千里黄云白日曛」，「曛」写日色昏黄。" },
+
+    { "id": "p_jueshi1-next-1", "type": "next", "poemId": "p_jueshi1", "difficulty": 1, "prompt": "两个黄鹂鸣翠柳，______。", "answer": "一行白鹭上青天", "options": ["一行白鹭上青天", "窗含西岭千秋雪", "门泊东吴万里船", "北风吹雁雪纷纷"], "explain": "出自《绝句》第二句：「两个黄鹂鸣翠柳，一行白鹭上青天」，黄白翠青相映。" },
+    { "id": "p_jueshi1-next-2", "type": "next", "poemId": "p_jueshi1", "difficulty": 1, "prompt": "窗含西岭千秋雪，______。", "answer": "门泊东吴万里船", "options": ["门泊东吴万里船", "一行白鹭上青天", "两个黄鹂鸣翠柳", "天下谁人不识君"], "explain": "出自《绝句》末句：「窗含西岭千秋雪，门泊东吴万里船」，窗门外各有天地。" },
+    { "id": "p_jueshi1-fill-1", "type": "fill", "poemId": "p_jueshi1", "difficulty": 2, "prompt": "窗含西岭千秋□", "answer": "雪", "options": ["雪", "月", "云", "岭", "雨", "霜"], "explain": "出自《绝句》第三句：「窗含西岭千秋雪」，「雪」是终年不化的积雪。" },
+    { "id": "p_jueshi1-author-1", "type": "author", "poemId": "p_jueshi1", "difficulty": 1, "prompt": "「两个黄鹂鸣翠柳」出自哪位诗人？", "answer": "杜甫", "options": ["杜甫", "李白", "杜牧", "王维"], "explain": "出自唐代杜甫《绝句》首句，写成都草堂外的春景。" },
+    { "id": "p_jueshi1-meaning-1", "type": "meaning", "poemId": "p_jueshi1", "difficulty": 2, "prompt": "「窗含西岭千秋雪」的「千秋」是？", "answer": "千年，形容时间久", "options": ["千年，形容时间久", "一千个秋天", "很多山", "很远的地方"], "explain": "出自《绝句》第三句：「窗含西岭千秋雪」，「千秋」指千年，雪常年不化。" },
+
+    { "id": "p_chunyexiyu-next-1", "type": "next", "poemId": "p_chunyexiyu", "difficulty": 1, "prompt": "好雨知时节，______。", "answer": "当春乃发生", "options": ["当春乃发生", "随风潜入夜", "润物细无声", "两个黄鹂鸣翠柳"], "explain": "出自《春夜喜雨》第二句：「好雨知时节，当春乃发生」，雨来得正是时候。" },
+    { "id": "p_chunyexiyu-next-2", "type": "next", "poemId": "p_chunyexiyu", "difficulty": 1, "prompt": "随风潜入夜，______。", "answer": "润物细无声", "options": ["润物细无声", "当春乃发生", "好雨知时节", "一行白鹭上青天"], "explain": "出自《春夜喜雨》第四句：「随风潜入夜，润物细无声」，写夜雨的温柔。" },
+    { "id": "p_chunyexiyu-fill-1", "type": "fill", "poemId": "p_chunyexiyu", "difficulty": 2, "prompt": "随风潜入□", "answer": "夜", "options": ["夜", "梦", "窗", "户", "城", "昼"], "explain": "出自《春夜喜雨》第三句：「随风潜入夜」，雨在夜里悄悄而来。" },
+    { "id": "p_chunyexiyu-author-1", "type": "author", "poemId": "p_chunyexiyu", "difficulty": 1, "prompt": "下列哪首诗是杜甫写的？", "answer": "春夜喜雨", "options": ["春夜喜雨", "别董大", "枫桥夜泊", "滁州西涧"], "explain": "《春夜喜雨》是唐代杜甫在成都所作（第3句「随风潜入夜」写夜雨）。" },
+    { "id": "p_chunyexiyu-meaning-1", "type": "meaning", "poemId": "p_chunyexiyu", "difficulty": 2, "prompt": "「随风潜入夜」的「潜」是？", "answer": "悄悄地", "options": ["悄悄地", "潜水", "沉下去", "潜在的"], "explain": "出自《春夜喜雨》第三句：「随风潜入夜」，「潜」是悄悄地，写雨不声张。" },
+
+    { "id": "p_jueshi2-next-1", "type": "next", "poemId": "p_jueshi2", "difficulty": 1, "prompt": "迟日江山丽，______。", "answer": "春风花草香", "options": ["春风花草香", "泥融飞燕子", "沙暖睡鸳鸯", "好雨知时节"], "explain": "出自《绝句》第二句：「迟日江山丽，春风花草香」，写春日的色与香。" },
+    { "id": "p_jueshi2-next-2", "type": "next", "poemId": "p_jueshi2", "difficulty": 1, "prompt": "泥融飞燕子，______。", "answer": "沙暖睡鸳鸯", "options": ["沙暖睡鸳鸯", "春风花草香", "迟日江山丽", "润物细无声"], "explain": "出自《绝句》末句：「泥融飞燕子，沙暖睡鸳鸯」，一动一静两只小镜头。" },
+    { "id": "p_jueshi2-fill-1", "type": "fill", "poemId": "p_jueshi2", "difficulty": 2, "prompt": "迟日江山□", "answer": "丽", "options": ["丽", "美", "秀", "好", "青", "明"], "explain": "出自《绝句》第一句：「迟日江山丽」，「丽」写春日照耀下江山秀丽。" },
+    { "id": "p_jueshi2-author-1", "type": "author", "poemId": "p_jueshi2", "difficulty": 1, "prompt": "「迟日江山丽」出自哪位诗人？", "answer": "杜甫", "options": ["杜甫", "李白", "王维", "白居易"], "explain": "出自唐代杜甫《绝句》首句：「迟日江山丽，春风花草香」。" },
+    { "id": "p_jueshi2-meaning-1", "type": "meaning", "poemId": "p_jueshi2", "difficulty": 2, "prompt": "「迟日江山丽」的「迟日」是？", "answer": "春日，白天渐长的太阳", "options": ["春日，白天渐长的太阳", "迟到的太阳", "傍晚的太阳", "慢慢落山的太阳"], "explain": "出自《绝句》第一句：「迟日江山丽」，「迟日」出自《诗经》「春日迟迟」，指春天。" },
+
+    { "id": "p_jiangpan-next-1", "type": "next", "poemId": "p_jiangpan", "difficulty": 1, "prompt": "黄师塔前江水东，______。", "answer": "春光懒困倚微风", "options": ["春光懒困倚微风", "桃花一簇开无主", "可爱深红爱浅红", "迟日江山丽"], "explain": "出自《江畔独步寻花》第二句：「黄师塔前江水东，春光懒困倚微风」，写春日慵懒。" },
+    { "id": "p_jiangpan-next-2", "type": "next", "poemId": "p_jiangpan", "difficulty": 1, "prompt": "桃花一簇开无主，______。", "answer": "可爱深红爱浅红", "options": ["可爱深红爱浅红", "春光懒困倚微风", "黄师塔前江水东", "沙暖睡鸳鸯"], "explain": "出自《江畔独步寻花》末句：「桃花一簇开无主，可爱深红爱浅红」，问得孩子气。" },
+    { "id": "p_jiangpan-fill-1", "type": "fill", "poemId": "p_jiangpan", "difficulty": 2, "prompt": "春光懒困倚微□", "answer": "风", "options": ["风", "雨", "阳", "柳", "栏", "窗"], "explain": "出自《江畔独步寻花》第二句：「春光懒困倚微风」，「风」点出春日的轻软。" },
+    { "id": "p_jiangpan-author-1", "type": "author", "poemId": "p_jiangpan", "difficulty": 1, "prompt": "「桃花一簇开无主」出自哪位诗人？", "answer": "杜甫", "options": ["杜甫", "李白", "白居易", "杜牧"], "explain": "出自唐代杜甫《江畔独步寻花》第三句，成都锦江边独步赏花所作。" },
+    { "id": "p_jiangpan-meaning-1", "type": "meaning", "poemId": "p_jiangpan", "difficulty": 2, "prompt": "「桃花一簇开无主」的「无主」是？", "answer": "没有主人，任人欣赏", "options": ["没有主人，任人欣赏", "花没有开", "没有主意", "无人浇灌"], "explain": "出自《江畔独步寻花》第三句：「桃花一簇开无主」，野桃花自由盛开。" },
+
+    { "id": "p_fengqiao-next-1", "type": "next", "poemId": "p_fengqiao", "difficulty": 1, "prompt": "月落乌啼霜满天，______。", "answer": "江枫渔火对愁眠", "options": ["江枫渔火对愁眠", "姑苏城外寒山寺", "夜半钟声到客船", "桃花一簇开无主"], "explain": "出自《枫桥夜泊》第二句：「月落乌啼霜满天，江枫渔火对愁眠」，秋夜难眠。" },
+    { "id": "p_fengqiao-next-2", "type": "next", "poemId": "p_fengqiao", "difficulty": 1, "prompt": "姑苏城外寒山寺，______。", "answer": "夜半钟声到客船", "options": ["夜半钟声到客船", "江枫渔火对愁眠", "月落乌啼霜满天", "春光懒困倚微风"], "explain": "出自《枫桥夜泊》末句：「姑苏城外寒山寺，夜半钟声到客船」，钟声传到船上。" },
+    { "id": "p_fengqiao-fill-1", "type": "fill", "poemId": "p_fengqiao", "difficulty": 2, "prompt": "姑苏城外寒山□", "answer": "寺", "options": ["寺", "庙", "塔", "院", "楼", "阁"], "explain": "出自《枫桥夜泊》第三句：「姑苏城外寒山寺」，「寺」即寒山寺。" },
+    { "id": "p_fengqiao-author-1", "type": "author", "poemId": "p_fengqiao", "difficulty": 1, "prompt": "《枫桥夜泊》的作者是？", "answer": "张继", "options": ["张继", "张志和", "孟郊", "韦应物"], "explain": "《枫桥夜泊》是唐代张继夜泊苏州枫桥所作（第3句「姑苏城外寒山寺」）。" },
+    { "id": "p_fengqiao-meaning-1", "type": "meaning", "poemId": "p_fengqiao", "difficulty": 2, "prompt": "「江枫渔火对愁眠」的「渔火」是？", "answer": "渔船上的灯火", "options": ["渔船上的灯火", "渔民的火把", "江上的星光", "夜里的闪电"], "explain": "出自《枫桥夜泊》第二句：「江枫渔火对愁眠」，「渔火」是渔船上的灯。" },
+
+    { "id": "p_chuzhouxijian-next-1", "type": "next", "poemId": "p_chuzhouxijian", "difficulty": 1, "prompt": "独怜幽草涧边生，______。", "answer": "上有黄鹂深树鸣", "options": ["上有黄鹂深树鸣", "春潮带雨晚来急", "野渡无人舟自横", "月落乌啼霜满天"], "explain": "出自《滁州西涧》第二句：「独怜幽草涧边生，上有黄鹂深树鸣」，一静一动。" },
+    { "id": "p_chuzhouxijian-next-2", "type": "next", "poemId": "p_chuzhouxijian", "difficulty": 1, "prompt": "春潮带雨晚来急，______。", "answer": "野渡无人舟自横", "options": ["野渡无人舟自横", "上有黄鹂深树鸣", "独怜幽草涧边生", "夜半钟声到客船"], "explain": "出自《滁州西涧》末句：「春潮带雨晚来急，野渡无人舟自横」，小船自横见野趣。" },
+    { "id": "p_chuzhouxijian-fill-1", "type": "fill", "poemId": "p_chuzhouxijian", "difficulty": 2, "prompt": "野渡无人舟自□", "answer": "横", "options": ["横", "泊", "停", "浮", "漂", "荡"], "explain": "出自《滁州西涧》末句：「野渡无人舟自横」，「横」写小船随意横在水面。" },
+    { "id": "p_chuzhouxijian-author-1", "type": "author", "poemId": "p_chuzhouxijian", "difficulty": 1, "prompt": "《滁州西涧》的作者是？", "answer": "韦应物", "options": ["韦应物", "张继", "孟郊", "柳宗元"], "explain": "《滁州西涧》是唐代韦应物任滁州刺史时所作（第1句「独怜幽草涧边生」）。" },
+    { "id": "p_chuzhouxijian-meaning-1", "type": "meaning", "poemId": "p_chuzhouxijian", "difficulty": 2, "prompt": "「独怜幽草涧边生」的「独怜」是？", "answer": "偏爱", "options": ["偏爱", "独自可怜", "只有怜悯", "孤零零地生长"], "explain": "出自《滁州西涧》第一句：「独怜幽草涧边生」，「独怜」是偏偏喜爱。" }
+  ],
+  "skipped": []
+}

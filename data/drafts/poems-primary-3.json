@@ -1,0 +1,263 @@
+{
+  "stage": "小学",
+  "note": "2022 版义教课标小学推荐背诵 75 首 · 第 3/5 批（清单第 31~45 首）。原文经多源交叉核对（金锄头文库 75 首全文、21 世纪教育网、腾讯文库、湖北省教育厅公众号等）；注释/译文/赏析均为本项目自写；异文只注不考；拼音按教材读音，多音字人工校。",
+  "poems": [
+    {
+      "id": "p_yugezi", "title": "渔歌子", "author": "张志和", "dynasty": "唐", "stage": "小学",
+      "theme": ["渔乐", "词"],
+      "lines": ["西塞山前白鹭飞", "桃花流水鳜鱼肥", "青箬笠", "绿蓑衣", "斜风细雨不须归"],
+      "pinyinLines": ["xī sài shān qián bái lù fēi", "táo huā liú shuǐ guì yú féi", "qīng ruò lì", "lǜ suō yī", "xié fēng xì yǔ bù xū guī"],
+      "variants": [],
+      "notes": [{ "word": "鳜鱼", "gloss": "一种味道鲜美的鱼。" }, { "word": "箬笠", "gloss": "用竹叶编的斗笠。" }, { "word": "蓑衣", "gloss": "用草或棕编的雨衣。" }],
+      "translation": "西塞山前，白鹭在飞翔；桃花盛开，江水上涨，鳜鱼正肥美。戴着青色的斗笠，披着绿色的蓑衣，斜风细雨中也不用回去。",
+      "appreciation": "青、绿配着桃花流水，风是斜的、雨是细的，「不须归」三个字把渔父的自在写透了。",
+      "sources": ["中华书局·小学生必背古诗词75首·渔歌子（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "21世纪教育网·小学必背古诗75首原文·渔歌子（https://zy.21cnjy.com/3834681）"]
+    },
+    {
+      "id": "p_saixiaqu", "title": "塞下曲（月黑雁飞高）", "author": "卢纶", "dynasty": "唐", "stage": "小学",
+      "theme": ["边塞"],
+      "lines": ["月黑雁飞高", "单于夜遁逃", "欲将轻骑逐", "大雪满弓刀"],
+      "pinyinLines": ["yuè hēi yàn fēi gāo", "chán yú yè dùn táo", "yù jiāng qīng qí zhú", "dà xuě mǎn gōng dāo"],
+      "variants": [],
+      "notes": [{ "word": "单于", "gloss": "匈奴首领的称号。" }, { "word": "遁逃", "gloss": "逃跑。" }, { "word": "轻骑", "gloss": "轻装快速的骑兵。" }],
+      "translation": "月黑之夜，大雁惊飞得高高的，原来是单于趁着夜色逃跑。正要率领轻骑兵去追赶，大雪已经落满了弓和刀。",
+      "appreciation": "前两句写敌军夜遁的紧张，后两句不写追击结果，只让大雪落满弓刀，把想象留给读者。",
+      "sources": ["中华书局·小学生必背古诗词75首·塞下曲（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·塞下曲（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_youziyin", "title": "游子吟", "author": "孟郊", "dynasty": "唐", "stage": "小学",
+      "theme": ["母爱"],
+      "lines": ["慈母手中线", "游子身上衣", "临行密密缝", "意恐迟迟归", "谁言寸草心", "报得三春晖"],
+      "pinyinLines": ["cí mǔ shǒu zhōng xiàn", "yóu zǐ shēn shàng yī", "lín xíng mì mì féng", "yì kǒng chí chí guī", "shuí yán cùn cǎo xīn", "bào dé sān chūn huī"],
+      "variants": [],
+      "notes": [{ "word": "游子", "gloss": "出门远行的人。" }, { "word": "意恐", "gloss": "担心。" }, { "word": "三春晖", "gloss": "春天的阳光，比喻慈母的恩情。" }],
+      "translation": "慈爱的母亲手里拿着针线，为远行的儿子缝制衣衫。临行前一针针缝得密密实实，担心儿子迟迟不能归来。谁说子女像小草一样的心，能报答得了春晖般的母恩呢？",
+      "appreciation": "只写缝衣一个动作，最后用小草和春光一问，母爱的分量就压在了每个人心上。",
+      "sources": ["中华书局·小学生必背古诗词75首·游子吟（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·游子吟（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_zaochun", "title": "早春呈水部张十八员外", "author": "韩愈", "dynasty": "唐", "stage": "小学",
+      "theme": ["早春"],
+      "lines": ["天街小雨润如酥", "草色遥看近却无", "最是一年春好处", "绝胜烟柳满皇都"],
+      "pinyinLines": ["tiān jiē xiǎo yǔ rùn rú sū", "cǎo sè yáo kàn jìn què wú", "zuì shì yì nián chūn hǎo chù", "jué shèng yān liǔ mǎn huáng dū"],
+      "variants": [],
+      "notes": [{ "word": "天街", "gloss": "京城的街道。" }, { "word": "酥", "gloss": "酥油，这里形容雨的细滑。" }, { "word": "绝胜", "gloss": "远远胜过。" }],
+      "translation": "京城街道上小雨细滑如酥油，草色远看一片嫩绿，近看却没有了。这正是一年中春光最好的时节，远远胜过满城烟柳的晚春。",
+      "appreciation": "「遥看近却无」五个字把早春草色写活了，后两句直接投票：早春胜过满城烟柳。",
+      "sources": ["中华书局·小学生必背古诗词75首·早春呈水部张十八员外（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·早春呈水部张十八员外（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_wangdongting", "title": "望洞庭", "author": "刘禹锡", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水", "月"],
+      "lines": ["湖光秋月两相和", "潭面无风镜未磨", "遥望洞庭山水翠", "白银盘里一青螺"],
+      "pinyinLines": ["hú guāng qiū yuè liǎng xiāng hé", "tán miàn wú fēng jìng wèi mó", "yáo wàng dòng tíng shān shuǐ cuì", "bái yín pán lǐ yī qīng luó"],
+      "variants": [],
+      "notes": [{ "word": "和", "gloss": "和谐，交相辉映。" }, { "word": "镜未磨", "gloss": "未经打磨的铜镜，比喻湖面平静朦胧。" }, { "word": "青螺", "gloss": "比喻洞庭湖中的君山。" }],
+      "translation": "湖水和秋月交相辉映，风平浪静的湖面像一面没有磨过的铜镜。远远望去，洞庭湖山水青翠，君山就像白银盘里放着的一只青螺。",
+      "appreciation": "把湖比作白银盘、把君山比作青螺，一句俯瞰的比喻，让八百里洞庭变得又小又可爱。",
+      "sources": ["中华书局·小学生必背古诗词75首·望洞庭（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·望洞庭（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_langtaosha", "title": "浪淘沙", "author": "刘禹锡", "dynasty": "唐", "stage": "小学",
+      "theme": ["黄河", "想象"],
+      "lines": ["九曲黄河万里沙", "浪淘风簸自天涯", "如今直上银河去", "同到牵牛织女家"],
+      "pinyinLines": ["jiǔ qǔ huáng hé wàn lǐ shā", "làng táo fēng bǒ zì tiān yá", "rú jīn zhí shàng yín hé qù", "tóng dào qiān niú zhī nǚ jiā"],
+      "variants": [],
+      "notes": [{ "word": "九曲", "gloss": "形容河道弯弯曲曲。" }, { "word": "浪淘风簸", "gloss": "浪卷泥沙，风浪颠簸。" }, { "word": "牵牛织女", "gloss": "牛郎织女，神话人物。" }],
+      "translation": "黄河弯弯曲曲，挟带万里泥沙，波涛卷着风浪，仿佛从天边奔来。如今要沿着黄河直上银河去，一同到牛郎织女的家里做客。",
+      "appreciation": "前两句写黄河挟沙奔腾的气势，后两句忽然骑河上银河，把壮阔写成了一场浪漫的旅行。",
+      "sources": ["中华书局·小学生必背古诗词75首·浪淘沙（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·浪淘沙（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_fudecaoyuan", "title": "赋得古原草送别", "author": "白居易", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "咏物"],
+      "lines": ["离离原上草", "一岁一枯荣", "野火烧不尽", "春风吹又生", "远芳侵古道", "晴翠接荒城", "又送王孙去", "萋萋满别情"],
+      "pinyinLines": ["lí lí yuán shàng cǎo", "yí suì yì kū róng", "yě huǒ shāo bù jìn", "chūn fēng chuī yòu shēng", "yuǎn fāng qīn gǔ dào", "qíng cuì jiē huāng chéng", "yòu sòng wáng sūn qù", "qī qī mǎn bié qíng"],
+      "variants": [],
+      "notes": [{ "word": "离离", "gloss": "草木繁盛的样子。" }, { "word": "枯荣", "gloss": "枯萎和繁盛，草一年一循环。" }, { "word": "王孙", "gloss": "原指贵族子弟，这里指远行的朋友。" }],
+      "translation": "原野上的野草长得多么茂盛，每年秋冬枯萎、春夏繁盛。野火烧不完它，春风一吹它又生长起来。芬芳的野草蔓延上古道，阳光下翠绿的草色连接着荒城。又要送别远行的朋友，茂盛的春草里满是离别之情。",
+      "appreciation": "「野火烧不尽，春风吹又生」写草的生命力，最后两句把草色化成离情，景与情接得毫无痕迹。",
+      "sources": ["中华书局·小学生必背古诗词75首·赋得古原草送别（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·赋得古原草送别（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chishang", "title": "池上", "author": "白居易", "dynasty": "唐", "stage": "小学",
+      "theme": ["童趣"],
+      "lines": ["小娃撑小艇", "偷采白莲回", "不解藏踪迹", "浮萍一道开"],
+      "pinyinLines": ["xiǎo wá chēng xiǎo tǐng", "tōu cǎi bái lián huí", "bù jiě cáng zōng jì", "fú píng yī dào kāi"],
+      "variants": [],
+      "notes": [{ "word": "小娃", "gloss": "小孩子。" }, { "word": "解", "gloss": "懂得，知道。" }, { "word": "一道开", "gloss": "浮萍被船冲开一条水路。" }],
+      "translation": "一个小娃娃撑着小船，偷偷采了白莲回来。他不知道掩盖行踪，小船驶过，浮萍被冲开了一条清清楚楚的水路。",
+      "appreciation": "不写小娃的表情，只写浮萍上的一道痕迹，「偷」字的天真就全出来了。",
+      "sources": ["中华书局·小学生必背古诗词75首·池上（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·池上（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_yijiangnan", "title": "忆江南", "author": "白居易", "dynasty": "唐", "stage": "小学",
+      "theme": ["江南", "词"],
+      "lines": ["江南好", "风景旧曾谙", "日出江花红胜火", "春来江水绿如蓝", "能不忆江南"],
+      "pinyinLines": ["jiāng nán hǎo", "fēng jǐng jiù céng ān", "rì chū jiāng huā hóng shèng huǒ", "chūn lái jiāng shuǐ lǜ rú lán", "néng bù yì jiāng nán"],
+      "variants": [],
+      "notes": [{ "word": "谙", "gloss": "熟悉。" }, { "word": "江花", "gloss": "江边的花。" }, { "word": "蓝", "gloss": "蓝草，叶子可以做青绿色染料。" }],
+      "translation": "江南真好啊，那里的风景我从前就很熟悉。太阳出来，江边的花红得胜过火焰；春天来到，江水绿得像蓝草染过一样。怎能叫人不怀念江南？",
+      "appreciation": "红胜火、绿如蓝，两组颜色一比，结尾一句反问，把怀念变成了所有人的怀念。",
+      "sources": ["中华书局·小学生必背古诗词75首·忆江南（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·忆江南（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xiaoerchuidiao", "title": "小儿垂钓", "author": "胡令能", "dynasty": "唐", "stage": "小学",
+      "theme": ["童趣"],
+      "lines": ["蓬头稚子学垂纶", "侧坐莓苔草映身", "路人借问遥招手", "怕得鱼惊不应人"],
+      "pinyinLines": ["péng tóu zhì zǐ xué chuí lún", "cè zuò méi tái cǎo yìng shēn", "lù rén jiè wèn yáo zhāo shǒu", "pà dé yú jīng bù yìng rén"],
+      "variants": [],
+      "notes": [{ "word": "垂纶", "gloss": "垂钓。纶，钓丝。" }, { "word": "莓苔", "gloss": "长在阴湿处的苔藓。" }, { "word": "应人", "gloss": "回答别人。" }],
+      "translation": "一个头发蓬乱的小孩在河边学钓鱼，侧身坐在长满莓苔的地方，野草掩映着他的身子。过路人问路，他远远地招招手，生怕惊动了鱼儿，不敢开口答应。",
+      "appreciation": "只写「遥招手」和「不应人」两个小动作，就把孩子怕鱼被吓跑的认真劲儿写活了。",
+      "sources": ["中华书局·小学生必背古诗词75首·小儿垂钓（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "湖北省教育厅公众号「朗诵篇目·小儿垂钓」（https://mp.weixin.qq.com/s?__biz=MzIwMDQwNTM4OA==&mid=2650343102&idx=3&sn=da5172d41204ee7f3a285b8812d02082）"]
+    },
+    {
+      "id": "p_minnong1", "title": "悯农（其一）", "author": "李绅", "dynasty": "唐", "stage": "小学",
+      "theme": ["悯农"],
+      "lines": ["春种一粒粟", "秋收万颗子", "四海无闲田", "农夫犹饿死"],
+      "pinyinLines": ["chūn zhòng yī lì sù", "qiū shōu wàn kē zǐ", "sì hǎi wú xián tián", "nóng fū yóu è sǐ"],
+      "variants": [],
+      "notes": [{ "word": "粟", "gloss": "谷子，这里泛指粮食种子。" }, { "word": "闲田", "gloss": "荒芜不种的田。" }, { "word": "犹", "gloss": "还是，仍然。" }],
+      "translation": "春天播下一粒种子，秋天就能收获万颗粮食。天下没有一块荒芜的田地，农夫却还是有人要饿死。",
+      "appreciation": "前两句写丰收，第三句再添一句「无闲田」，末句一转「犹饿死」，反差里全是控诉。",
+      "sources": ["中华书局·小学生必背古诗词75首·悯农（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·悯农（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_minnong2", "title": "悯农（其二）", "author": "李绅", "dynasty": "唐", "stage": "小学",
+      "theme": ["惜粮", "悯农"],
+      "lines": ["锄禾日当午", "汗滴禾下土", "谁知盘中餐", "粒粒皆辛苦"],
+      "pinyinLines": ["chú hé rì dāng wǔ", "hàn dī hé xià tǔ", "shuí zhī pán zhōng cān", "lì lì jiē xīn kǔ"],
+      "variants": [],
+      "notes": [{ "word": "锄禾", "gloss": "给禾苗松土除草。" }, { "word": "餐", "gloss": "饭食。" }, { "word": "皆", "gloss": "都。" }],
+      "translation": "正午烈日当头，农夫还在田里锄地，汗水一滴滴落进禾苗下的泥土。有谁知道碗中的饭食，每一粒都饱含着农夫的辛苦？",
+      "appreciation": "前两句把烈日下的劳作定格成画面，后两句一问一答，让「粒粒皆辛苦」有了重量。",
+      "sources": ["中华书局·小学生必背古诗词75首·悯农（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·悯农（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jiangxue", "title": "江雪", "author": "柳宗元", "dynasty": "唐", "stage": "小学",
+      "theme": ["孤寂", "冬景"],
+      "lines": ["千山鸟飞绝", "万径人踪灭", "孤舟蓑笠翁", "独钓寒江雪"],
+      "pinyinLines": ["qiān shān niǎo fēi jué", "wàn jìng rén zōng miè", "gū zhōu suō lì wēng", "dú diào hán jiāng xuě"],
+      "variants": [],
+      "notes": [{ "word": "绝", "gloss": "绝迹，一只也没有。" }, { "word": "径", "gloss": "小路。" }, { "word": "蓑笠", "gloss": "蓑衣和斗笠，防雨雪的装束。" }],
+      "translation": "群山之中不见一只飞鸟，所有小路上都没有人的踪影。只有一叶小舟上坐着披蓑戴笠的渔翁，独自在飘雪的寒江上垂钓。",
+      "appreciation": "先用「千山」「万径」写空，再用「孤舟」「独钓」写一个人的坚守，画面越冷，渔翁越硬气。",
+      "sources": ["中华书局·小学生必背古诗词75首·江雪（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·江雪（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xunyinzh", "title": "寻隐者不遇", "author": "贾岛", "dynasty": "唐", "stage": "小学",
+      "theme": ["隐逸", "问答"],
+      "lines": ["松下问童子", "言师采药去", "只在此山中", "云深不知处"],
+      "pinyinLines": ["sōng xià wèn tóng zǐ", "yán shī cǎi yào qù", "zhǐ zài cǐ shān zhōng", "yún shēn bù zhī chù"],
+      "variants": [],
+      "notes": [{ "word": "童子", "gloss": "隐者的弟子，未成年的孩子。" }, { "word": "言", "gloss": "说，告诉。" }, { "word": "处", "gloss": "行踪，所在的地方。" }],
+      "translation": "在松树下询问隐者的童子，他说师父进山采药去了。只知道人就在这座山里，可云雾深深，不知究竟在何处。",
+      "appreciation": "四句诗像一段小对话，一问三答，没见到隐者，却把隐者写活了。",
+      "sources": ["中华书局·小学生必背古诗词75首·寻隐者不遇（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·寻隐者不遇（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_shanxing", "title": "山行", "author": "杜牧", "dynasty": "唐", "stage": "小学",
+      "theme": ["秋景"],
+      "lines": ["远上寒山石径斜", "白云生处有人家", "停车坐爱枫林晚", "霜叶红于二月花"],
+      "pinyinLines": ["yuǎn shàng hán shān shí jìng xié", "bái yún shēng chù yǒu rén jiā", "tíng chē zuò ài fēng lín wǎn", "shuāng yè hóng yú èr yuè huā"],
+      "variants": ["「白云生处」一作「白云深处」"],
+      "notes": [{ "word": "寒山", "gloss": "深秋时节的山。" }, { "word": "坐", "gloss": "因为。" }, { "word": "霜叶", "gloss": "经霜的枫叶。" }],
+      "translation": "沿着弯弯曲曲的石子小路登上深秋的山，白云飘浮的地方住着人家。停下车来是因为喜爱这傍晚的枫林，经霜的枫叶比二月的春花还要红。",
+      "appreciation": "别人都写悲秋，杜牧偏说秋叶胜过春花，一个「爱」字把秋天写得热烈起来。",
+      "sources": ["中华书局·小学生必背古诗词75首·山行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·山行（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    }
+  ],
+  "questions": [
+    { "id": "p_yugezi-next-1", "type": "next", "poemId": "p_yugezi", "difficulty": 1, "prompt": "西塞山前白鹭飞，______。", "answer": "桃花流水鳜鱼肥", "options": ["桃花流水鳜鱼肥", "青箬笠", "绿蓑衣", "月黑雁飞高"], "explain": "出自《渔歌子》第二句：「西塞山前白鹭飞，桃花流水鳜鱼肥」，点出江南春汛。" },
+    { "id": "p_yugezi-next-2", "type": "next", "poemId": "p_yugezi", "difficulty": 1, "prompt": "青箬笠，______。", "answer": "绿蓑衣", "options": ["绿蓑衣", "斜风细雨不须归", "桃花流水鳜鱼肥", "湖光秋月两相和"], "explain": "出自《渔歌子》第三、四句：「青箬笠，绿蓑衣」，写渔父的一身装束。" },
+    { "id": "p_yugezi-fill-1", "type": "fill", "poemId": "p_yugezi", "difficulty": 2, "prompt": "斜风细雨不须□", "answer": "归", "options": ["归", "回", "去", "还", "留", "返"], "explain": "出自《渔歌子》末句：「斜风细雨不须归」，「归」是回去，风雨中也不愿归去。" },
+    { "id": "p_yugezi-author-1", "type": "author", "poemId": "p_yugezi", "difficulty": 1, "prompt": "《渔歌子》的作者是？", "answer": "张志和", "options": ["张志和", "张继", "韦应物", "孟郊"], "explain": "《渔歌子》是唐代张志和的作品（第5句「斜风细雨不须归」写渔父之乐）。" },
+    { "id": "p_yugezi-meaning-1", "type": "meaning", "poemId": "p_yugezi", "difficulty": 2, "prompt": "「桃花流水鳜鱼肥」的「鳜鱼」是？", "answer": "一种味道鲜美的鱼", "options": ["一种味道鲜美的鱼", "一种花的名字", "一种鸟", "一种水草"], "explain": "出自《渔歌子》第二句：「桃花流水鳜鱼肥」，「鳜鱼」即桂鱼，春天正肥。" },
+
+    { "id": "p_saixiaqu-next-1", "type": "next", "poemId": "p_saixiaqu", "difficulty": 1, "prompt": "月黑雁飞高，______。", "answer": "单于夜遁逃", "options": ["单于夜遁逃", "欲将轻骑逐", "大雪满弓刀", "西塞山前白鹭飞"], "explain": "出自《塞下曲》第二句：「月黑雁飞高，单于夜遁逃」，敌军趁夜逃跑。" },
+    { "id": "p_saixiaqu-next-2", "type": "next", "poemId": "p_saixiaqu", "difficulty": 1, "prompt": "欲将轻骑逐，______。", "answer": "大雪满弓刀", "options": ["大雪满弓刀", "单于夜遁逃", "月黑雁飞高", "桃花流水鳜鱼肥"], "explain": "出自《塞下曲》末句：「欲将轻骑逐，大雪满弓刀」，雪夜追击的英武。" },
+    { "id": "p_saixiaqu-fill-1", "type": "fill", "poemId": "p_saixiaqu", "difficulty": 2, "prompt": "大雪满弓□", "answer": "刀", "options": ["刀", "箭", "弦", "马", "营", "旗"], "explain": "出自《塞下曲》末句：「大雪满弓刀」，「刀」与弓上都落满雪。" },
+    { "id": "p_saixiaqu-author-1", "type": "author", "poemId": "p_saixiaqu", "difficulty": 1, "prompt": "「月黑雁飞高」出自哪位诗人？", "answer": "卢纶", "options": ["卢纶", "高适", "王昌龄", "李益"], "explain": "出自唐代卢纶《塞下曲》首句：「月黑雁飞高」，写雪夜追敌。" },
+    { "id": "p_saixiaqu-meaning-1", "type": "meaning", "poemId": "p_saixiaqu", "difficulty": 2, "prompt": "「单于夜遁逃」的「单于」是？", "answer": "匈奴首领的称号", "options": ["匈奴首领的称号", "一种乐器", "一个地名", "将军的名字"], "explain": "出自《塞下曲》第二句：「单于夜遁逃」，「单于」是匈奴首领的称号。" },
+
+    { "id": "p_youziyin-next-1", "type": "next", "poemId": "p_youziyin", "difficulty": 1, "prompt": "慈母手中线，______。", "answer": "游子身上衣", "options": ["游子身上衣", "临行密密缝", "意恐迟迟归", "月黑雁飞高"], "explain": "出自《游子吟》第二句：「慈母手中线，游子身上衣」，线与衣连着母与子。" },
+    { "id": "p_youziyin-next-2", "type": "next", "poemId": "p_youziyin", "difficulty": 1, "prompt": "谁言寸草心，______。", "answer": "报得三春晖", "options": ["报得三春晖", "临行密密缝", "意恐迟迟归", "大雪满弓刀"], "explain": "出自《游子吟》末句：「谁言寸草心，报得三春晖」，以小草比子女。" },
+    { "id": "p_youziyin-fill-1", "type": "fill", "poemId": "p_youziyin", "difficulty": 2, "prompt": "临行密密□", "answer": "缝", "options": ["缝", "补", "织", "做", "纳", "缀"], "explain": "出自《游子吟》第三句：「临行密密缝」，「缝」是母亲一针一线的动作。" },
+    { "id": "p_youziyin-author-1", "type": "author", "poemId": "p_youziyin", "difficulty": 1, "prompt": "《游子吟》的作者是？", "answer": "孟郊", "options": ["孟郊", "孟浩然", "李绅", "杜牧"], "explain": "《游子吟》是唐代孟郊的作品（第3句「临行密密缝」写母爱）。" },
+    { "id": "p_youziyin-meaning-1", "type": "meaning", "poemId": "p_youziyin", "difficulty": 2, "prompt": "「谁言寸草心」的「寸草」比喻？", "answer": "子女", "options": ["子女", "小草", "春天", "恩情"], "explain": "出自《游子吟》第五句：「谁言寸草心」，寸草比喻子女微弱的孝心。" },
+
+    { "id": "p_zaochun-next-1", "type": "next", "poemId": "p_zaochun", "difficulty": 1, "prompt": "天街小雨润如酥，______。", "answer": "草色遥看近却无", "options": ["草色遥看近却无", "最是一年春好处", "绝胜烟柳满皇都", "慈母手中线"], "explain": "出自《早春呈水部张十八员外》第二句：「天街小雨润如酥，草色遥看近却无」，早春草色若有若无。" },
+    { "id": "p_zaochun-next-2", "type": "next", "poemId": "p_zaochun", "difficulty": 1, "prompt": "最是一年春好处，______。", "answer": "绝胜烟柳满皇都", "options": ["绝胜烟柳满皇都", "草色遥看近却无", "天街小雨润如酥", "游子身上衣"], "explain": "出自《早春呈水部张十八员外》末句：「最是一年春好处，绝胜烟柳满皇都」，早春胜过晚春。" },
+    { "id": "p_zaochun-fill-1", "type": "fill", "poemId": "p_zaochun", "difficulty": 2, "prompt": "天街小雨润如□", "answer": "酥", "options": ["酥", "油", "丝", "蜜", "乳", "水"], "explain": "出自《早春呈水部张十八员外》第一句：「天街小雨润如酥」，「酥」形容雨细滑如酥油。" },
+    { "id": "p_zaochun-author-1", "type": "author", "poemId": "p_zaochun", "difficulty": 1, "prompt": "《早春呈水部张十八员外》的作者是？", "answer": "韩愈", "options": ["韩愈", "柳宗元", "白居易", "孟郊"], "explain": "《早春呈水部张十八员外》是唐代韩愈写给诗人张籍的诗（第2句「草色遥看近却无」）。" },
+    { "id": "p_zaochun-meaning-1", "type": "meaning", "poemId": "p_zaochun", "difficulty": 2, "prompt": "「草色遥看近却无」写的是？", "answer": "早春草色远看有、近看稀", "options": ["早春草色远看有、近看稀", "草长得很高很密", "草被雨水冲走了", "远处的草地是假的"], "explain": "出自《早春呈水部张十八员外》第二句，早春小草刚冒头，远看一层绿意，近看反而稀疏。" },
+
+    { "id": "p_wangdongting-next-1", "type": "next", "poemId": "p_wangdongting", "difficulty": 1, "prompt": "湖光秋月两相和，______。", "answer": "潭面无风镜未磨", "options": ["潭面无风镜未磨", "遥望洞庭山水翠", "白银盘里一青螺", "天街小雨润如酥"], "explain": "出自《望洞庭》第二句：「湖光秋月两相和，潭面无风镜未磨」，湖面如未磨的铜镜。" },
+    { "id": "p_wangdongting-next-2", "type": "next", "poemId": "p_wangdongting", "difficulty": 1, "prompt": "遥望洞庭山水翠，______。", "answer": "白银盘里一青螺", "options": ["白银盘里一青螺", "潭面无风镜未磨", "湖光秋月两相和", "绝胜烟柳满皇都"], "explain": "出自《望洞庭》末句：「遥望洞庭山水翠，白银盘里一青螺」，把君山比作青螺。" },
+    { "id": "p_wangdongting-fill-1", "type": "fill", "poemId": "p_wangdongting", "difficulty": 2, "prompt": "潭面无风镜未□", "answer": "磨", "options": ["磨", "圆", "明", "净", "光", "平"], "explain": "出自《望洞庭》第二句：「潭面无风镜未磨」，「磨」写湖面朦胧如未磨的铜镜。" },
+    { "id": "p_wangdongting-author-1", "type": "author", "poemId": "p_wangdongting", "difficulty": 1, "prompt": "《望洞庭》的作者是？", "answer": "刘禹锡", "options": ["刘禹锡", "白居易", "杜牧", "韩愈"], "explain": "《望洞庭》是唐代刘禹锡遥望洞庭湖所作（第4句「白银盘里一青螺」）。" },
+    { "id": "p_wangdongting-meaning-1", "type": "meaning", "poemId": "p_wangdongting", "difficulty": 2, "prompt": "「白银盘里一青螺」把什么比作青螺？", "answer": "洞庭湖中的君山", "options": ["洞庭湖中的君山", "湖里的螺丝", "天上的月亮", "湖上的渔船"], "explain": "出自《望洞庭》末句：「白银盘里一青螺」，青螺比喻湖中的君山。" },
+
+    { "id": "p_langtaosha-next-1", "type": "next", "poemId": "p_langtaosha", "difficulty": 1, "prompt": "九曲黄河万里沙，______。", "answer": "浪淘风簸自天涯", "options": ["浪淘风簸自天涯", "如今直上银河去", "同到牵牛织女家", "湖光秋月两相和"], "explain": "出自《浪淘沙》第二句：「九曲黄河万里沙，浪淘风簸自天涯」，写黄河挟沙而来。" },
+    { "id": "p_langtaosha-next-2", "type": "next", "poemId": "p_langtaosha", "difficulty": 1, "prompt": "如今直上银河去，______。", "answer": "同到牵牛织女家", "options": ["同到牵牛织女家", "浪淘风簸自天涯", "九曲黄河万里沙", "白银盘里一青螺"], "explain": "出自《浪淘沙》末句：「如今直上银河去，同到牵牛织女家」，想象逆河直上银河。" },
+    { "id": "p_langtaosha-fill-1", "type": "fill", "poemId": "p_langtaosha", "difficulty": 2, "prompt": "如今直上银河□", "answer": "去", "options": ["去", "来", "游", "走", "上", "行"], "explain": "出自《浪淘沙》第三句：「如今直上银河去」，「去」写逆流而上的想象。" },
+    { "id": "p_langtaosha-author-1", "type": "author", "poemId": "p_langtaosha", "difficulty": 1, "prompt": "「九曲黄河万里沙」出自哪位诗人？", "answer": "刘禹锡", "options": ["刘禹锡", "白居易", "王之涣", "李白"], "explain": "出自唐代刘禹锡《浪淘沙》首句，写黄河的气势与想象。" },
+    { "id": "p_langtaosha-meaning-1", "type": "meaning", "poemId": "p_langtaosha", "difficulty": 2, "prompt": "「浪淘风簸自天涯」的「簸」是？", "answer": "颠簸，翻腾", "options": ["颠簸，翻腾", "簸箕", "扬起", "吹走"], "explain": "出自《浪淘沙》第二句：「浪淘风簸自天涯」，「簸」写风浪颠簸翻腾。" },
+
+    { "id": "p_fudecaoyuan-next-1", "type": "next", "poemId": "p_fudecaoyuan", "difficulty": 1, "prompt": "离离原上草，______。", "answer": "一岁一枯荣", "options": ["一岁一枯荣", "野火烧不尽", "春风吹又生", "九曲黄河万里沙"], "explain": "出自《赋得古原草送别》第二句：「离离原上草，一岁一枯荣」，草一年一枯一荣。" },
+    { "id": "p_fudecaoyuan-next-2", "type": "next", "poemId": "p_fudecaoyuan", "difficulty": 1, "prompt": "野火烧不尽，______。", "answer": "春风吹又生", "options": ["春风吹又生", "一岁一枯荣", "远芳侵古道", "晴翠接荒城"], "explain": "出自《赋得古原草送别》第四句：「野火烧不尽，春风吹又生」，写草的生命力。" },
+    { "id": "p_fudecaoyuan-fill-1", "type": "fill", "poemId": "p_fudecaoyuan", "difficulty": 2, "prompt": "野火烧不□", "answer": "尽", "options": ["尽", "完", "灭", "绝", "断", "死"], "explain": "出自《赋得古原草送别》第三句：「野火烧不尽」，「尽」是烧不完。" },
+    { "id": "p_fudecaoyuan-author-1", "type": "author", "poemId": "p_fudecaoyuan", "difficulty": 1, "prompt": "「野火烧不尽，春风吹又生」出自哪位诗人？", "answer": "白居易", "options": ["白居易", "杜甫", "李白", "刘禹锡"], "explain": "出自唐代白居易《赋得古原草送别》第三、四句，是他少年时的成名之作。" },
+    { "id": "p_fudecaoyuan-meaning-1", "type": "meaning", "poemId": "p_fudecaoyuan", "difficulty": 2, "prompt": "「一岁一枯荣」的「荣」是？", "answer": "草木繁盛", "options": ["草木繁盛", "光荣", "荣誉", "枯萎"], "explain": "出自《赋得古原草送别》第二句：「一岁一枯荣」，「荣」是草木茂盛。" },
+
+    { "id": "p_chishang-next-1", "type": "next", "poemId": "p_chishang", "difficulty": 1, "prompt": "小娃撑小艇，______。", "answer": "偷采白莲回", "options": ["偷采白莲回", "不解藏踪迹", "浮萍一道开", "离离原上草"], "explain": "出自《池上》第二句：「小娃撑小艇，偷采白莲回」，一个「偷」字见天真。" },
+    { "id": "p_chishang-next-2", "type": "next", "poemId": "p_chishang", "difficulty": 1, "prompt": "不解藏踪迹，______。", "answer": "浮萍一道开", "options": ["浮萍一道开", "偷采白莲回", "小娃撑小艇", "春风吹又生"], "explain": "出自《池上》末句：「不解藏踪迹，浮萍一道开」，水路泄露了秘密。" },
+    { "id": "p_chishang-fill-1", "type": "fill", "poemId": "p_chishang", "difficulty": 2, "prompt": "浮萍一道□", "answer": "开", "options": ["开", "散", "分", "翻", "白", "来"], "explain": "出自《池上》末句：「浮萍一道开」，「开」写船冲开浮萍留下的水路。" },
+    { "id": "p_chishang-author-1", "type": "author", "poemId": "p_chishang", "difficulty": 1, "prompt": "《池上》的作者是？", "answer": "白居易", "options": ["白居易", "杨万里", "胡令能", "袁枚"], "explain": "《池上》是唐代白居易的作品（第2句「偷采白莲回」写小娃的童趣）。" },
+    { "id": "p_chishang-meaning-1", "type": "meaning", "poemId": "p_chishang", "difficulty": 2, "prompt": "「不解藏踪迹」的「解」是？", "answer": "懂得，知道", "options": ["懂得，知道", "解开", "解释", "免除"], "explain": "出自《池上》第三句：「不解藏踪迹」，「解」是懂得，小娃不懂得藏行踪。" },
+
+    { "id": "p_yijiangnan-next-1", "type": "next", "poemId": "p_yijiangnan", "difficulty": 1, "prompt": "江南好，______。", "answer": "风景旧曾谙", "options": ["风景旧曾谙", "日出江花红胜火", "春来江水绿如蓝", "偷采白莲回"], "explain": "出自《忆江南》第二句：「江南好，风景旧曾谙」，旧日就很熟悉。" },
+    { "id": "p_yijiangnan-next-2", "type": "next", "poemId": "p_yijiangnan", "difficulty": 1, "prompt": "日出江花红胜火，______。", "answer": "春来江水绿如蓝", "options": ["春来江水绿如蓝", "风景旧曾谙", "能不忆江南", "浮萍一道开"], "explain": "出自《忆江南》：「日出江花红胜火，春来江水绿如蓝」，两组颜色对照。" },
+    { "id": "p_yijiangnan-fill-1", "type": "fill", "poemId": "p_yijiangnan", "difficulty": 2, "prompt": "风景旧曾□", "answer": "谙", "options": ["谙", "熟", "知", "记", "识", "忆"], "explain": "出自《忆江南》第二句：「风景旧曾谙」，「谙」是熟悉。" },
+    { "id": "p_yijiangnan-author-1", "type": "author", "poemId": "p_yijiangnan", "difficulty": 1, "prompt": "《忆江南》的作者是？", "answer": "白居易", "options": ["白居易", "温庭筠", "刘禹锡", "张志和"], "explain": "《忆江南》是唐代白居易晚年的词作（第3句「日出江花红胜火」）。" },
+    { "id": "p_yijiangnan-meaning-1", "type": "meaning", "poemId": "p_yijiangnan", "difficulty": 2, "prompt": "「风景旧曾谙」的「谙」是？", "answer": "熟悉", "options": ["熟悉", "背诵", "阴暗", "访问"], "explain": "出自《忆江南》第二句：「风景旧曾谙」，「谙」是熟悉，从前就很了解。" },
+
+    { "id": "p_xiaoerchuidiao-next-1", "type": "next", "poemId": "p_xiaoerchuidiao", "difficulty": 1, "prompt": "蓬头稚子学垂纶，______。", "answer": "侧坐莓苔草映身", "options": ["侧坐莓苔草映身", "路人借问遥招手", "怕得鱼惊不应人", "小娃撑小艇"], "explain": "出自《小儿垂钓》第二句：「蓬头稚子学垂纶，侧坐莓苔草映身」，写孩子的外形与坐姿。" },
+    { "id": "p_xiaoerchuidiao-next-2", "type": "next", "poemId": "p_xiaoerchuidiao", "difficulty": 1, "prompt": "路人借问遥招手，______。", "answer": "怕得鱼惊不应人", "options": ["怕得鱼惊不应人", "侧坐莓苔草映身", "蓬头稚子学垂纶", "偷采白莲回"], "explain": "出自《小儿垂钓》末句：「路人借问遥招手，怕得鱼惊不应人」，怕惊了鱼。" },
+    { "id": "p_xiaoerchuidiao-fill-1", "type": "fill", "poemId": "p_xiaoerchuidiao", "difficulty": 2, "prompt": "蓬头稚子学垂□", "answer": "纶", "options": ["纶", "钓", "竿", "丝", "钩", "线"], "explain": "出自《小儿垂钓》第一句：「蓬头稚子学垂纶」，「纶」是钓丝，垂纶即垂钓。" },
+    { "id": "p_xiaoerchuidiao-author-1", "type": "author", "poemId": "p_xiaoerchuidiao", "difficulty": 1, "prompt": "《小儿垂钓》的作者是？", "answer": "胡令能", "options": ["胡令能", "白居易", "贾岛", "罗隐"], "explain": "《小儿垂钓》是唐代胡令能的作品（第3句「路人借问遥招手」写童趣）。" },
+    { "id": "p_xiaoerchuidiao-meaning-1", "type": "meaning", "poemId": "p_xiaoerchuidiao", "difficulty": 2, "prompt": "「怕得鱼惊不应人」的「应」是？", "answer": "回答，回应", "options": ["回答，回应", "应该", "允许", "适应"], "explain": "出自《小儿垂钓》末句：「怕得鱼惊不应人」，「应」是答应、回应。" },
+
+    { "id": "p_minnong1-next-1", "type": "next", "poemId": "p_minnong1", "difficulty": 1, "prompt": "春种一粒粟，______。", "answer": "秋收万颗子", "options": ["秋收万颗子", "四海无闲田", "农夫犹饿死", "蓬头稚子学垂纶"], "explain": "出自《悯农（其一）》第二句：「春种一粒粟，秋收万颗子」，写丰收。" },
+    { "id": "p_minnong1-next-2", "type": "next", "poemId": "p_minnong1", "difficulty": 1, "prompt": "四海无闲田，______。", "answer": "农夫犹饿死", "options": ["农夫犹饿死", "秋收万颗子", "春种一粒粟", "怕得鱼惊不应人"], "explain": "出自《悯农（其一）》末句：「四海无闲田，农夫犹饿死」，一转见控诉。" },
+    { "id": "p_minnong1-fill-1", "type": "fill", "poemId": "p_minnong1", "difficulty": 2, "prompt": "春种一粒□", "answer": "粟", "options": ["粟", "谷", "种", "麦", "米", "豆"], "explain": "出自《悯农（其一）》第一句：「春种一粒粟」，「粟」是谷子，泛指种子。" },
+    { "id": "p_minnong1-author-1", "type": "author", "poemId": "p_minnong1", "difficulty": 1, "prompt": "《悯农（其一）》的作者是？", "answer": "李绅", "options": ["李绅", "白居易", "孟郊", "杜荀鹤"], "explain": "《悯农二首》是唐代李绅的作品（其一「春种一粒粟」）。" },
+    { "id": "p_minnong1-meaning-1", "type": "meaning", "poemId": "p_minnong1", "difficulty": 2, "prompt": "「农夫犹饿死」的「犹」是？", "answer": "还是，仍然", "options": ["还是，仍然", "犹豫", "犹如", "尚未"], "explain": "出自《悯农（其一）》末句：「农夫犹饿死」，「犹」是仍然，丰收仍有人饿死。" },
+
+    { "id": "p_minnong2-next-1", "type": "next", "poemId": "p_minnong2", "difficulty": 1, "prompt": "锄禾日当午，______。", "answer": "汗滴禾下土", "options": ["汗滴禾下土", "谁知盘中餐", "粒粒皆辛苦", "春种一粒粟"], "explain": "出自《悯农（其二）》第二句：「锄禾日当午，汗滴禾下土」，烈日下的劳作。" },
+    { "id": "p_minnong2-next-2", "type": "next", "poemId": "p_minnong2", "difficulty": 1, "prompt": "谁知盘中餐，______。", "answer": "粒粒皆辛苦", "options": ["粒粒皆辛苦", "汗滴禾下土", "锄禾日当午", "农夫犹饿死"], "explain": "出自《悯农（其二）》末句：「谁知盘中餐，粒粒皆辛苦」，一问千钧。" },
+    { "id": "p_minnong2-fill-1", "type": "fill", "poemId": "p_minnong2", "difficulty": 2, "prompt": "汗滴禾下□", "answer": "土", "options": ["土", "田", "地", "野", "畦", "亩"], "explain": "出自《悯农（其二）》第二句：「汗滴禾下土」，汗水滴进禾苗下的泥土。" },
+    { "id": "p_minnong2-author-1", "type": "author", "poemId": "p_minnong2", "difficulty": 1, "prompt": "「谁知盘中餐，粒粒皆辛苦」出自哪位诗人？", "answer": "李绅", "options": ["李绅", "白居易", "杜甫", "孟郊"], "explain": "出自唐代李绅《悯农（其二）》末两句，写粮食来之不易。" },
+    { "id": "p_minnong2-meaning-1", "type": "meaning", "poemId": "p_minnong2", "difficulty": 2, "prompt": "「粒粒皆辛苦」的「皆」是？", "answer": "都", "options": ["都", "也", "却", "就"], "explain": "出自《悯农（其二）》末句：「粒粒皆辛苦」，「皆」是都。" },
+
+    { "id": "p_jiangxue-next-1", "type": "next", "poemId": "p_jiangxue", "difficulty": 1, "prompt": "千山鸟飞绝，______。", "answer": "万径人踪灭", "options": ["万径人踪灭", "孤舟蓑笠翁", "独钓寒江雪", "锄禾日当午"], "explain": "出自《江雪》第二句：「千山鸟飞绝，万径人踪灭」，天地一片空寂。" },
+    { "id": "p_jiangxue-next-2", "type": "next", "poemId": "p_jiangxue", "difficulty": 1, "prompt": "孤舟蓑笠翁，______。", "answer": "独钓寒江雪", "options": ["独钓寒江雪", "千山鸟飞绝", "万径人踪灭", "粒粒皆辛苦"], "explain": "出自《江雪》末句：「孤舟蓑笠翁，独钓寒江雪」，点题的一钓。" },
+    { "id": "p_jiangxue-fill-1", "type": "fill", "poemId": "p_jiangxue", "difficulty": 2, "prompt": "孤舟蓑笠□", "answer": "翁", "options": ["翁", "叟", "人", "渔", "公", "者"], "explain": "出自《江雪》第三句：「孤舟蓑笠翁」，「翁」即披蓑戴笠的老翁。" },
+    { "id": "p_jiangxue-author-1", "type": "author", "poemId": "p_jiangxue", "difficulty": 1, "prompt": "《江雪》的作者是？", "answer": "柳宗元", "options": ["柳宗元", "刘禹锡", "王昌龄", "孟郊"], "explain": "《江雪》是唐代柳宗元贬谪永州时所作（第4句「独钓寒江雪」）。" },
+    { "id": "p_jiangxue-meaning-1", "type": "meaning", "poemId": "p_jiangxue", "difficulty": 2, "prompt": "「千山鸟飞绝」的「绝」是？", "answer": "绝迹，一只也没有", "options": ["绝迹，一只也没有", "断绝", "极点", "绝对"], "explain": "出自《江雪》第一句：「千山鸟飞绝」，「绝」是绝迹，不见一只飞鸟。" },
+
+    { "id": "p_xunyinzh-next-1", "type": "next", "poemId": "p_xunyinzh", "difficulty": 1, "prompt": "松下问童子，______。", "answer": "言师采药去", "options": ["言师采药去", "只在此山中", "云深不知处", "千山鸟飞绝"], "explain": "出自《寻隐者不遇》第二句：「松下问童子，言师采药去」，第一问答。" },
+    { "id": "p_xunyinzh-next-2", "type": "next", "poemId": "p_xunyinzh", "difficulty": 1, "prompt": "只在此山中，______。", "answer": "云深不知处", "options": ["云深不知处", "言师采药去", "松下问童子", "独钓寒江雪"], "explain": "出自《寻隐者不遇》末句：「只在此山中，云深不知处」，在又不知处。" },
+    { "id": "p_xunyinzh-fill-1", "type": "fill", "poemId": "p_xunyinzh", "difficulty": 2, "prompt": "松下问童□", "answer": "子", "options": ["子", "儿", "生", "仆", "伴", "僧"], "explain": "出自《寻隐者不遇》第一句：「松下问童子」，「童子」是隐者的弟子。" },
+    { "id": "p_xunyinzh-author-1", "type": "author", "poemId": "p_xunyinzh", "difficulty": 1, "prompt": "「松下问童子」出自哪位诗人？", "answer": "贾岛", "options": ["贾岛", "孟郊", "杜牧", "贺知章"], "explain": "出自唐代贾岛《寻隐者不遇》首句，通篇是一段问答。" },
+    { "id": "p_xunyinzh-meaning-1", "type": "meaning", "poemId": "p_xunyinzh", "difficulty": 2, "prompt": "「言师采药去」的「言」是？", "answer": "说，告诉", "options": ["说，告诉", "语言", "诺言", "方言"], "explain": "出自《寻隐者不遇》第二句：「言师采药去」，「言」是童子回答说。" },
+
+    { "id": "p_shanxing-next-1", "type": "next", "poemId": "p_shanxing", "difficulty": 1, "prompt": "远上寒山石径斜，______。", "answer": "白云生处有人家", "options": ["白云生处有人家", "停车坐爱枫林晚", "霜叶红于二月花", "松下问童子"], "explain": "出自《山行》第二句：「远上寒山石径斜，白云生处有人家」，白云深处有人家。" },
+    { "id": "p_shanxing-next-2", "type": "next", "poemId": "p_shanxing", "difficulty": 1, "prompt": "停车坐爱枫林晚，______。", "answer": "霜叶红于二月花", "options": ["霜叶红于二月花", "白云生处有人家", "远上寒山石径斜", "云深不知处"], "explain": "出自《山行》末句：「停车坐爱枫林晚，霜叶红于二月花」，秋叶胜过春花。" },
+    { "id": "p_shanxing-fill-1", "type": "fill", "poemId": "p_shanxing", "difficulty": 2, "prompt": "停车坐爱枫林□", "answer": "晚", "options": ["晚", "景", "色", "秋", "静", "好"], "explain": "出自《山行》第三句：「停车坐爱枫林晚」，「晚」点出傍晚时分的枫林。" },
+    { "id": "p_shanxing-author-1", "type": "author", "poemId": "p_shanxing", "difficulty": 1, "prompt": "《山行》的作者是？", "answer": "杜牧", "options": ["杜牧", "杜甫", "王维", "李商隐"], "explain": "《山行》是唐代杜牧的作品（第4句「霜叶红于二月花」）。" },
+    { "id": "p_shanxing-meaning-1", "type": "meaning", "poemId": "p_shanxing", "difficulty": 2, "prompt": "「停车坐爱枫林晚」的「坐」是？", "answer": "因为", "options": ["因为", "坐下", "坐着", "座位"], "explain": "出自《山行》第三句：「停车坐爱枫林晚」，「坐」是因为，因爱枫林而停车。" }
+  ],
+  "skipped": []
+}

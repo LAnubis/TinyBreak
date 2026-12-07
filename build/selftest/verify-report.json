@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T09:24:41.350Z",
+  "generatedAt": "2026-12-07T09:37:47.404Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999928474426,
+          "avgMsPerMove": 0.003600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796635500584
+                "at": 1796636286188
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796635500584
+                "at": 1796636286188
               },
               {
                 "ms": 30000,
-                "at": 1796635500584
+                "at": 1796636286188
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.5666666666666667,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -1126,7 +1126,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796635537273
+                "at": 1796636321981
               }
             ]
           },
@@ -1343,13 +1343,13 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 2983.3333333333335,
+          "shield": 3000,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 179.89676097861957,
-              "y": 300.9625,
+              "x": 180,
+              "y": 300,
               "hp": -9,
               "dead": true
             }
@@ -1435,7 +1435,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 7
         },
         "persist": {
           "ok": true,
