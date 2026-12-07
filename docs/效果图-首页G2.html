@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首页 G-2 · 任务日志</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 390px; overflow-x: hidden; }
+  body { background: #0c0f18; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .frame { width: 390px; height: 844px; background: #131724; color: #eef2f7; padding: 22px 19px 0; position: relative; overflow: hidden; }
+  .vlabel { position: absolute; top: 8px; right: 12px; font-size: 11px; color: #2ee6c6; background: rgba(46,230,198,.12); padding: 3px 10px; border-radius: 999px; z-index: 9; }
+  /* 细头：只留身份条 */
+  .topline { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .logo { width: 34px; height: 34px; flex: none; border-radius: 11px; background: linear-gradient(135deg,#2ee6c6,#19c9ad); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .app { font-size: 15px; font-weight: 800; flex: none; }
+  .lvpill {
+    flex: none; display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800;
+    color: #2ee6c6; background: rgba(46,230,198,.12); border: 1px solid rgba(46,230,198,.25);
+    border-radius: 999px; padding: 5px 9px;
+  }
+  .lvpill .b { width: 34px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .lvpill .b i { display: block; height: 100%; width: 62%; border-radius: 999px; background: #2ee6c6; }
+  .sp { flex: 1; }
+  .icon-btn { flex: none; width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  /* 任务日志主体 */
+  .log {
+    border-radius: 20px; padding: 0; margin-bottom: 10px; overflow: hidden;
+    background: linear-gradient(160deg, #1d2544, #171c2c); border: 1px solid rgba(124,58,237,.35);
+  }
+  .log-hd {
+    display: flex; align-items: center; gap: 8px; padding: 12px 15px 10px;
+    background: linear-gradient(120deg, #3d2b7a 0%, #2a3a5e 100%);
+    border-bottom: 1px solid rgba(124,58,237,.45);
+  }
+  .log-hd .k { font-size: 10px; letter-spacing: 2px; color: #b9c6da; }
+  .log-hd .t { font-size: 14.5px; font-weight: 800; margin-top: 2px; color: #fff; }
+  .log-hd .cnt { margin-left: auto; font-size: 11px; font-weight: 800; color: #2ee6c6; }
+  .task { display: flex; align-items: center; gap: 10px; padding: 10px 15px; border-top: 1px solid rgba(255,255,255,.06); }
+  .tick {
+    flex: none; width: 19px; height: 19px; border-radius: 7px; border: 1.5px solid rgba(255,255,255,.28);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: #0f2a2b;
+  }
+  .tick.done { background: #2ee6c6; border-color: transparent; }
+  .task .txt { flex: 1; min-width: 0; }
+  .task .n { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task .d { font-size: 10px; color: #8b95a8; margin-top: 2px; }
+  .task .rw { flex: none; font-size: 10.5px; font-weight: 800; color: #ffd479; background: rgba(255,212,121,.1); border-radius: 999px; padding: 4px 9px; }
+  .log-ft { display: flex; align-items: center; gap: 7px; padding: 10px 15px 12px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.03); }
+  .log-ft .f1 { font-size: 10.5px; color: #8b95a8; }
+  .log-ft .dots { display: flex; gap: 4px; }
+  .log-ft .dots i { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.2); }
+  .log-ft .dots i.on { background: #2ee6c6; }
+  .log-ft .go { margin-left: auto; font-size: 11px; font-weight: 800; color: #2ee6c6; }
+  .chips { display: flex; gap: 8px; margin: 0 3px 11px; }
+  .chip { font-size: 12.5px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,.055); color: #97a2b4; border: 1px solid rgba(255,255,255,.07); }
+  .chip.on { background: #2ee6c6; color: #10282c; font-weight: 800; border-color: transparent; }
+  .cont { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }
+  .cont .em { font-size: 23px; }
+  .cont .c1 { font-size: 13.5px; font-weight: 800; }
+  .cont .c2 { font-size: 10.5px; color: #8b95a8; margin-top: 2px; }
+  .cont .go { margin-left: auto; flex: none; background: #2ee6c6; color: #10282c; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 13px 15px; }
+  .gc .em { font-size: 22px; }
+  .gc .nm { font-size: 14.5px; font-weight: 800; margin-top: 6px; }
+  .gc .bs { font-size: 10.5px; color: #2ee6c6; margin-top: 5px; font-weight: 700; }
+  .tabbar { position: absolute; left: 13px; right: 13px; bottom: 12px; background: rgba(22,27,40,.92); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; display: flex; padding: 10px 4px; }
+  .t { flex: 1; text-align: center; font-size: 10.5px; color: #7d879b; }
+  .t .ico { font-size: 19px; display: block; margin-bottom: 3px; }
+  .t.on { color: #2ee6c6; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="vlabel">G-2 · 任务日志</div>
+
+  <div class="topline">
+    <div class="logo">🎮</div>
+    <div class="app">碎片小盒</div>
+    <div class="lvpill">Lv.3 <div class="b"><i></i></div></div>
+    <div class="sp"></div>
+    <div class="icon-btn">⚙️</div>
+  </div>
+
+  <div class="log">
+    <div class="log-hd">
+      <div>
+        <div class="k">TODAY · 今日 3 件</div>
+        <div class="t">做完领 13 金币</div>
+      </div>
+      <div class="cnt">2 / 3</div>
+    </div>
+    <div class="task">
+      <div class="tick done">✓</div>
+      <div class="txt"><div class="n">签到打卡</div><div class="d">今天已签 · 连续 5 天</div></div>
+      <div class="rw">+1</div>
+    </div>
+    <div class="task">
+      <div class="tick done">✓</div>
+      <div class="txt"><div class="n">今日挑战 · 数独 9×9</div><div class="d">通关一局 · 已完成</div></div>
+      <div class="rw">+8</div>
+    </div>
+    <div class="task">
+      <div class="tick"></div>
+      <div class="txt"><div class="n">连携 · 今天玩 3 款不同游戏</div><div class="d">已玩 2 款：合成大西瓜 / 五子棋</div></div>
+      <div class="rw">+4</div>
+    </div>
+    <div class="log-ft">
+      <div class="f1">再玩 1 款就齐</div>
+      <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="go">去完成 →</div>
+    </div>
+  </div>
+
+  <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div></div>
+  <div class="cont"><div class="em">🍉</div><div><div class="c1">最近在玩 · 合成大西瓜</div><div class="c2">🏆 最高 8,032 · 已玩 23 盘</div></div><div class="go">继续</div></div>
+  <div class="grid2">
+    <div class="gc"><div class="em">🔢</div><div class="nm">2048</div><div class="bs">最高 1,088 · 12 盘</div></div>
+    <div class="gc"><div class="em">🍉</div><div class="nm">合成大西瓜</div><div class="bs">最高 8,032 · 23 盘</div></div>
+    <div class="gc"><div class="em">🍶</div><div class="nm">清泉分流</div><div class="bs">已过 8 关 · 9 盘</div></div>
+    <div class="gc"><div class="em">⚫</div><div class="nm">五子棋</div><div class="bs">胜 21 局 · 47 盘</div></div>
+    <div class="gc"><div class="em">✈️</div><div class="nm">蓝天大战</div><div class="bs">最高 12,400 分</div></div>
+    <div class="gc"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="bs">通关 9 局 · 18 盘</div></div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+</body>
+</html>

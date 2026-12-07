@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首页 G-3 · 环形横幅</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 390px; overflow-x: hidden; }
+  body { background: #0c0f18; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .frame { width: 390px; height: 844px; background: #131724; color: #eef2f7; padding: 22px 19px 0; position: relative; overflow: hidden; }
+  .vlabel { position: absolute; top: 8px; right: 12px; font-size: 11px; color: #2ee6c6; background: rgba(46,230,198,.12); padding: 3px 10px; border-radius: 999px; z-index: 9; }
+  .topline { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .logo { width: 34px; height: 34px; flex: none; border-radius: 11px; background: linear-gradient(135deg,#2ee6c6,#19c9ad); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .app { font-size: 15px; font-weight: 800; }
+  .coins { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #ffd479; background: rgba(255,212,121,.1); border-radius: 999px; padding: 5px 10px; }
+  .sp { flex: 1; }
+  .icon-btn { flex: none; width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  /* 环形横幅 */
+  .hero {
+    border-radius: 22px; padding: 15px 16px 13px; margin-bottom: 10px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1b3a4b 0%, #2a2158 55%, #3a1f63 100%);
+    border: 1px solid rgba(46,230,198,.22);
+  }
+  .hero::after {
+    content: '🧩'; position: absolute; right: -14px; bottom: -22px; font-size: 104px; opacity: .07; transform: rotate(-12deg);
+  }
+  .hero-row { display: flex; align-items: center; gap: 14px; position: relative; }
+  .ring { flex: none; width: 88px; height: 88px; position: relative; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .mid {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ring .big { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+  .ring .sm { font-size: 9px; color: #9fb0c4; margin-top: 1px; letter-spacing: .5px; }
+  .hcol { flex: 1; min-width: 0; position: relative; }
+  .hk { font-size: 9px; letter-spacing: 2px; color: #2ee6c6; }
+  .h1 { font-size: 16px; font-weight: 800; margin-top: 3px; }
+  .h2 { font-size: 10.5px; color: #a8b4c6; margin-top: 3px; }
+  .hbtn {
+    margin-top: 9px; font: inherit; font-size: 11.5px; font-weight: 800; border: 0; cursor: pointer;
+    border-radius: 999px; padding: 8px 17px; color: #0c2b2c; background: linear-gradient(120deg,#2ee6c6,#20d3b6);
+  }
+  .hstrip { display: flex; gap: 7px; margin-top: 13px; position: relative; }
+  .pill {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700;
+    background: rgba(255,255,255,.07); border-radius: 11px; padding: 7px 9px; color: #c9d3e0;
+  }
+  .pill .dot { flex: none; width: 13px; height: 13px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 8px; background: rgba(255,255,255,.16); }
+  .pill.ok .dot { background: #2ee6c6; color: #0c2b2c; }
+  .pill.now .dot { background: #ffd479; color: #3a2a05; }
+  .pill .tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chips { display: flex; gap: 8px; margin: 3px 3px 11px; }
+  .chip { font-size: 12.5px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,.055); color: #97a2b4; border: 1px solid rgba(255,255,255,.07); }
+  .chip.on { background: #2ee6c6; color: #10282c; font-weight: 800; border-color: transparent; }
+  .cont { background: linear-gradient(120deg,#2ee6c6,#25cfb4); border-radius: 18px; padding: 13px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 11px; color: #0c2b2c; }
+  .cont .em { font-size: 23px; }
+  .cont .c1 { font-size: 13.5px; font-weight: 800; }
+  .cont .c2 { font-size: 10.5px; opacity: .78; margin-top: 2px; }
+  .cont .go { margin-left: auto; flex: none; background: rgba(255,255,255,.55); border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 13px 15px; }
+  .gc .em { font-size: 22px; }
+  .gc .nm { font-size: 14.5px; font-weight: 800; margin-top: 6px; }
+  .gc .bs { font-size: 10.5px; color: #2ee6c6; margin-top: 5px; font-weight: 700; }
+  .tabbar { position: absolute; left: 13px; right: 13px; bottom: 12px; background: rgba(22,27,40,.92); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; display: flex; padding: 10px 4px; }
+  .t { flex: 1; text-align: center; font-size: 10.5px; color: #7d879b; }
+  .t .ico { font-size: 19px; display: block; margin-bottom: 3px; }
+  .t.on { color: #2ee6c6; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="vlabel">G-3 · 环形横幅</div>
+
+  <div class="topline">
+    <div class="logo">🎮</div>
+    <div class="app">碎片小盒</div>
+    <div class="sp"></div>
+    <div class="coins"><span>🟡</span> 585</div>
+    <div class="icon-btn">⚙️</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-row">
+      <div class="ring">
+        <svg width="88" height="88" viewBox="0 0 88 88">
+          <circle cx="44" cy="44" r="37" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="8"></circle>
+          <circle cx="44" cy="44" r="37" fill="none" stroke="url(#gg)" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="232.5" stroke-dashoffset="77.5"></circle>
+          <defs>
+            <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2ee6c6"></stop>
+              <stop offset="1" stop-color="#7c3aed"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="mid"><div class="big">2<span style="font-size:12px;opacity:.6">/3</span></div><div class="sm">今日完成</div></div>
+      </div>
+      <div class="hcol">
+        <div class="hk">TODAY TASKS</div>
+        <div class="h1">今日挑战 · 数独 9×9</div>
+        <div class="h2">通关一局领 8 金币 · 还差 1 件拿满 13</div>
+        <button class="hbtn">去玩 →</button>
+      </div>
+    </div>
+    <div class="hstrip">
+      <div class="pill ok"><span class="dot">✓</span><span class="tx">签到 +1</span></div>
+      <div class="pill ok"><span class="dot">✓</span><span class="tx">挑战 +8</span></div>
+      <div class="pill now"><span class="dot"></span><span class="tx">连携 2/3 · +4</span></div>
+    </div>
+  </div>
+
+  <div class="chips"><div class="chip on">全部</div><div class="chip">益智</div><div class="chip">棋类</div><div class="chip">休闲</div></div>
+  <div class="cont"><div class="em">🍉</div><div><div class="c1">最近在玩 · 合成大西瓜</div><div class="c2">🏆 最高 8,032 · 已玩 23 盘</div></div><div class="go">继续</div></div>
+  <div class="grid2">
+    <div class="gc"><div class="em">🔢</div><div class="nm">2048</div><div class="bs">最高 1,088 · 12 盘</div></div>
+    <div class="gc"><div class="em">🍉</div><div class="nm">合成大西瓜</div><div class="bs">最高 8,032 · 23 盘</div></div>
+    <div class="gc"><div class="em">🍶</div><div class="nm">清泉分流</div><div class="bs">已过 8 关 · 9 盘</div></div>
+    <div class="gc"><div class="em">⚫</div><div class="nm">五子棋</div><div class="bs">胜 21 局 · 47 盘</div></div>
+    <div class="gc"><div class="em">✈️</div><div class="nm">蓝天大战</div><div class="bs">最高 12,400 分</div></div>
+    <div class="gc"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="bs">通关 9 局 · 18 盘</div></div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+</body>
+</html>
