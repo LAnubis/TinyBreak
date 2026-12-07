@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T05:19:57.114Z",
+  "generatedAt": "2026-12-07T06:06:34.444Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003,
+          "avgMsPerMove": 0.004399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -342,6 +342,9 @@
           "ok": true,
           "tabs": 4,
           "cards": 5,
+          "setImgs": 5,
+          "classicFirst": true,
+          "defTxt": "经典原色默认默认皮肤 · 使用中",
           "okBuy": true,
           "skin": "gold",
           "delta": 15
@@ -662,7 +665,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796620815137
+                "at": 1796623613091
               }
             ],
             "clears": 1,
@@ -753,11 +756,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796620815137
+                "at": 1796623613091
               },
               {
                 "ms": 30000,
-                "at": 1796620815137
+                "at": 1796623613091
               }
             ],
             "clears": 1,
@@ -814,7 +817,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -944,13 +947,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "J",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "J",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1085,16 +1088,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3238,
+          "closedMs": 3202,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3238,
-            "lastMs": 3238,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3238,
-                "at": 1796620858233
+                "ms": 3202,
+                "at": 1796623649554
               }
             ]
           },
@@ -1315,8 +1318,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 179.89676097861957,
-              "y": 300.9625,
+              "x": 180,
+              "y": 300,
               "hp": -9,
               "dead": true
             }
@@ -1402,7 +1405,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 7
         },
         "persist": {
           "ok": true,

@@ -44,5 +44,5 @@ for j, s in enumerate(SETS):
     im = Image.open(p).convert('RGBA')
     im = im.resize((CELL * 4, CELL), Image.LANCZOS)
     prev.paste(im, (0, j * CELL), im)
-prev.save(os.path.join(IMG, '__sets-overview.png'))
+prev.save(os.path.join(ROOT, 'docs', '效果图-水果皮肤套系.png'))
 print('done')
