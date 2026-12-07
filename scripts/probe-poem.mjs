@@ -66,16 +66,11 @@ const results = [];
 for (const [w, h] of [[360, 780], [390, 844], [430, 932]]) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true });
   await sleep(250);
-  // 章节页
-  await ev(`window.__gamebox.showView('poem'); window.GamePoem.showPane('chapters')`);
+  // 闯关面板（线性关卡）
+  await ev(`window.__gamebox.showView('poem'); window.GamePoem.showPane('play')`);
   await sleep(200);
-  results.push(await measure(`chapters@${w}`));
-  await shot(`probe-poem-${w}-chapters.png`);
-  // 地图
-  await ev(`window.GamePoem.showPane('map')`);
-  await sleep(200);
-  results.push(await measure(`map@${w}`));
-  await shot(`probe-poem-${w}-map.png`);
+  results.push(await measure(`play@${w}`));
+  await shot(`probe-poem-${w}-play.png`);
   // 答题（第 1 关）
   await ev(`window.__poem.startLevel(0)`);
   await sleep(250);

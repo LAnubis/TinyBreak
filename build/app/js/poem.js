@@ -25,12 +25,7 @@
     bossBonus: 5,
     dailyCoins: 5,
     chapterCardCoins: 10,
-    totalLevels: 20,
   };
-  const CHAPTERS = [
-    { id: 0, name: '第一章 · 童蒙' },
-    { id: 1, name: '第二章 · 山水' },
-  ];
 
   /* ── 持久化 ── */
   const state = {
@@ -81,11 +76,12 @@
   }
   function bestClearedCount() {
     let n = 0;
-    for (let i = 0; i < CONFIG.totalLevels; i++) if (state.cleared[i]) n++;
+    for (let i = 0; i < PACK.levels.length; i++) if (state.cleared[i]) n++;
     return n;
   }
 
   /* ── 通用 DOM ── */
+  let lastPane = 'play';
   function el(html) {
     const d = document.createElement('div');
     d.innerHTML = html.trim();
@@ -101,123 +97,63 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   }
 
-  /* ═══════════════ 诗书闯关首页（章节/地图/诗卡/每日） ═══════════════ */
-  let mapChapter = 0;
+  /* ═══════════════ 诗书闯关首页（闯关/诗卡/每日） ═══════════════ */
   let cardFilter = 'all';
+  const STAGES = ['小学', '初中', '高中'];
+  const stageOf = (p) => p.stage || '小学';
 
   function showPane(name) {
-    for (const p of ['chapters', 'map', 'cards', 'daily']) {
+    lastPane = name;
+    for (const p of ['play', 'cards', 'daily']) {
       const pane = $('#poem-pane-' + p);
       if (pane) pane.classList.toggle('hidden', p !== name);
     }
     for (const t of document.querySelectorAll('#poem-tabs .pm-tab')) {
-      t.classList.toggle('on', t.dataset.pane === (name === 'map' ? 'chapters' : name));
+      t.classList.toggle('on', t.dataset.pane === name);
     }
-    if (name === 'chapters') renderChapters();
-    if (name === 'map') renderMap();
+    if (name === 'play') renderPlay();
     if (name === 'cards') renderCards();
     if (name === 'daily') renderDaily();
   }
 
   function chapterProgress(ch) {
     let cleared = 0, stars = 0;
-    for (let i = ch * 10; i < ch * 10 + 10; i++) {
+    for (let i = ch * 10; i < ch * 10 + 10 && i < PACK.levels.length; i++) {
       if (state.cleared[i]) cleared++;
       stars += state.stars[i] | 0;
     }
     return { cleared, stars };
   }
-  function chapterCardProgress(ch) {
-    const ids = chapterPoemIds(ch);
-    const got = ids.filter((id) => state.cards.includes(id)).length;
-    return { got, total: ids.length };
-  }
-  function chapterPoemIds(ch) {
-    // 该章关卡题目涉及的诗（去重、保序）
-    const ids = [];
-    for (const lv of PACK.levels.filter((l) => l.chapter === ch)) {
-      for (const qid of lv.questionIds || []) {
-        const q = Q_BY_ID.get(qid);
-        if (q && !ids.includes(q.poemId)) ids.push(q.poemId);
-      }
-      for (const rd of PACK.feihua[String(lv.index)] || []) {
-        for (const o of rd.options || []) {
-          const hit = PACK.poems.find((p) => p.lines.includes(o.line));
-          if (hit && !ids.includes(hit.id)) ids.push(hit.id);
-        }
-      }
-    }
-    return ids;
-  }
-
-  function renderChapters() {
-    const box = $('#poem-pane-chapters');
-    if (!box) return;
-    box.innerHTML = '';
-    for (const ch of CHAPTERS) {
-      const prog = chapterProgress(ch.id);
-      const cp = chapterCardProgress(ch.id);
-      const open = ch.id === 0 || chapterProgress(0).cleared >= 10;
-      const card = el(`
-        <div class="pc-chapter${open ? '' : ' locked'}" data-ch="${ch.id}">
-          <div class="pc-ch-name">${ch.name}</div>
-          <div class="pc-ch-meta">关卡 ${prog.cleared} / 10 · 诗卡 ${cp.got} / ${cp.total}</div>
-          <div class="pc-ch-go">${open ? '进入 ›' : '🔒 通关第一章解锁'}</div>
-        </div>`);
-      card.addEventListener('click', () => {
-        if (!open) { toast('先通关第一章解锁本章'); return; }
-        mapChapter = ch.id;
-        showPane('map');
-      });
-      box.appendChild(card);
-    }
-    box.appendChild(el(`<div class="pc-hint">每关 5 题 · 3 条命 · 答错看讲解；第 10 关是飞花令 BOSS。</div>`));
+  function stagePoemIds(stage) {
+    return PACK.poems.filter((p) => stageOf(p) === stage).map((p) => p.id);
   }
 
   function levelUnlocked(idx) {
     return idx === 0 || !!state.cleared[idx - 1];
   }
+  function currentLevelIdx() {
+    for (let i = 0; i < PACK.levels.length; i++) if (!state.cleared[i]) return i;
+    return PACK.levels.length - 1;
+  }
 
-  function renderMap() {
-    const box = $('#poem-pane-map');
+  /* ── 闯关面板（第 114 轮：线性关卡，一关一关下去，不选关——用户反馈） ── */
+  function renderPlay() {
+    const box = $('#poem-pane-play');
     if (!box) return;
-    const prog = chapterProgress(mapChapter);
-    const cp = chapterCardProgress(mapChapter);
-    box.innerHTML = '';
-    box.appendChild(el(`
-      <div class="pm-map-top">
-        <button class="pm-back-chip" id="pm-to-chapters">‹ 章节</button>
-        <div class="pm-map-title">${CHAPTERS[mapChapter].name}</div>
-        <div class="pm-map-count">${prog.cleared}/10</div>
-      </div>`));
-    const path = el(`<div class="pm-map-path"></div>`);
-    for (let n = 1; n <= 10; n++) {
-      const idx = mapChapter * 10 + n - 1;
-      const isBoss = n === 10;
-      const unlocked = levelUnlocked(idx);
-      const cleared = !!state.cleared[idx];
-      const stars = state.stars[idx] | 0;
-      const cur = unlocked && !cleared;
-      const node = el(`
-        <button class="pm-node${isBoss ? ' boss' : ''}${cleared ? ' cleared' : ''}${cur ? ' current' : ''}${unlocked ? '' : ' locked'}" data-idx="${idx}">
-          ${isBoss ? '<span class="pm-node-flag">首领</span>' : ''}
-          <span class="pm-node-n">${n}</span>
-          <span class="pm-node-stars">${cleared ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : unlocked ? '' : '🔒'}</span>
-        </button>`);
-      node.addEventListener('click', () => {
-        if (!unlocked) { toast(`先通过第 ${n - 1} 关`); sfx('tap'); return; }
-        startLevel(idx);
-      });
-      path.appendChild(node);
-    }
-    box.appendChild(path);
-    box.appendChild(el(`
-      <div class="pm-map-foot">
-        <div class="pm-map-bar"><i style="width:${prog.cleared * 10}%"></i></div>
-        <button class="pm-cards-btn" id="pm-to-cards">🎴 诗卡 ${cp.got}/${cp.total}</button>
-      </div>`));
-    $('#pm-to-chapters').addEventListener('click', () => showPane('chapters'));
-    $('#pm-to-cards').addEventListener('click', () => showPane('cards'));
+    const total = PACK.levels.length;
+    const idx = currentLevelIdx();
+    const lv = PACK.levels.find((l) => l.index === idx) || {};
+    const stars = Object.values(state.stars).reduce((a, b) => a + (b | 0), 0);
+    const clearedN = bestClearedCount();
+    box.innerHTML = `
+      <div class="pp-card">
+        <div class="pp-stage">${lv.stage || '小学篇'} · 第 ${idx + 1} 关${lv.boss ? ' · 飞花令 BOSS' : ''}</div>
+        <div class="pp-stat">已通 <b>${clearedN}</b> / ${total} 关 · 星级 <b>★ ${stars}</b></div>
+        <div class="pp-bar"><i style="width:${Math.round((clearedN / total) * 100)}%"></i></div>
+        <button class="pm-btn primary pp-start" id="pp-start">${state.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
+        <div class="pp-hint">每关 5 题 · 3 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>
+      </div>`;
+    $('#pp-start').addEventListener('click', () => startLevel(idx));
   }
 
   function renderCards() {
@@ -344,14 +280,14 @@
   function unlockCard(poemId) {
     if (state.cards.includes(poemId)) return false;
     state.cards.push(poemId);
-    // 集齐一章诗卡 → +10（每章 1 次）
-    for (const ch of CHAPTERS) {
-      const ids = chapterPoemIds(ch.id);
-      if (!ids.length || state.cardBonus[ch.id]) continue;
+    // 集齐一个学段诗卡 → +10（每学段 1 次）
+    for (const st of STAGES) {
+      const ids = stagePoemIds(st);
+      if (!ids.length || state.cardBonus[st]) continue;
       if (ids.every((id) => state.cards.includes(id))) {
-        state.cardBonus[ch.id] = true;
+        state.cardBonus[st] = true;
         if (window.Coins) window.Coins.earn(CONFIG.chapterCardCoins, 'poem-cards');
-        toast(`🎴 集齐${ch.name}诗卡 +${CONFIG.chapterCardCoins} 金币`);
+        toast(`🎴 集齐${st}篇诗卡 +${CONFIG.chapterCardCoins} 金币`);
       }
     }
     return true;
@@ -730,7 +666,7 @@
     const lines = poem ? poem.lines : [];
     const easter = lines.length ? lines[run.levelIdx % lines.length] : '';
     const box = $('#pm-result');
-    const isLast = run.levelIdx >= CONFIG.totalLevels - 1;
+    const isLast = run.levelIdx >= PACK.levels.length - 1;
     box.innerHTML = `
       <div class="rs-card">
         <div class="rs-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
@@ -805,9 +741,9 @@
         if (t) showPane(t.dataset.pane);
       });
       renderCoin();
-      showPane('chapters');
+      showPane('play');
     },
-    render() { renderCoin(); showPane($('#poem-pane-map') && !$('#poem-pane-map').classList.contains('hidden') ? 'map' : 'chapters'); },
+    render() { renderCoin(); showPane('play'); },   // 每次进入固定落闯关页（线性闯关心智）
     showPane,
     showDetail,
     cardsOwned: () => state.cards.slice(),
