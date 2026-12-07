@@ -325,6 +325,7 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
     // 第 110 轮首页结构（C 案）：迷你身份条（无外层面头）+ 挑战主横幅 + 本周战绩 + 签到/收藏徽章
+    // 第 111 轮：首页不得再含「最常玩/玩得最久」（已移入设置-游戏统计页）
     const homeG1 = await evalExpr(cdp, `(() => {
       const hd = document.querySelector('#view-hub > header');
       const mini = document.querySelector('#panel-hub .hub-mini');
@@ -338,12 +339,15 @@ try {
         mini: !!mini,
         ribbon: !!rib && rib.classList.contains('dc-ribbon') && /今日挑战/.test(rib.textContent),
         weekly: !!wk && /本周/.test(wk.textContent),
+        noBand: !document.getElementById('home-stats-band') && !/最常玩|玩得最久/.test(document.getElementById('panel-hub').textContent),
+        weeklyNoTop: !!wk && !/最爱/.test(wk.textContent),
         sign: sign ? sign.textContent.trim() : '',
         chip: chip ? chip.textContent.trim() : '',
         lv: lv.replace(/\\s+/g, ' ').trim(),
       };
     })()`);
     const homeG1Ok = homeG1.headerHidden && homeG1.mini && homeG1.ribbon && homeG1.weekly
+      && homeG1.noBand && homeG1.weeklyNoTop
       && /签到|已签/.test(homeG1.sign)
       && /\d+\s*\/\s*\d+/.test(homeG1.chip) && /Lv\./.test(homeG1.lv);
     const shots = [await shot(cdp, '01-hub.png')];
@@ -1631,7 +1635,20 @@ try {
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
     await evalExpr(cdp, 'window.__gamebox.switchTab("stats")');
     await sleep(150);
-    const skPlay = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#stats-rows .ps-row').length, stats: window.Coins.playStats('suika'), band: !document.getElementById('home-stats-band').classList.contains('hidden'), bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim() }))()`);
+    // 第 111 轮：首页统计带撤下，最常玩/玩得最久迁入游戏统计页（2×2 四格）+ 列表按时长降序
+    const skPlay = await evalExpr(cdp, `(() => {
+      const rows = [...document.querySelectorAll('#stats-rows .ps-row')];
+      const times = rows.map((r) => window.Coins.playStats(r.dataset.game).totalMs);
+      const sorted = times.every((t, i) => i === 0 || times[i - 1] >= t);
+      const sum = (document.querySelector('#panel-stats .stat-sum') || { textContent: '' }).textContent.replace(/\\s+/g, ' ').trim();
+      return {
+        rows: rows.length,
+        stats: window.Coins.playStats('suika'),
+        sorted,
+        sum,
+        homeBandGone: !document.getElementById('home-stats-band'),
+      };
+    })()`);
     skShots.push(await shot(cdp, '25-play-stats.png'));
     // 第 93 轮：金币统计双标签（支出/收入 归组占比）
     await evalExpr(cdp, 'window.__gamebox.switchTab("coins")');
@@ -1646,7 +1663,7 @@ try {
       && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
     const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 9 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
       && coOk
-      && skPlay.band && skPlay.bandText.includes('最常玩') && skPlay.bandText.includes('玩得最久');
+      && skPlay.sorted && skPlay.homeBandGone && skPlay.sum.includes('最常玩') && skPlay.sum.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
     const ok = skMenu.visible && skMenu.start && skMenu.texts.includes('11 种水果') && skMenu.texts.includes('15 种水果') && skMenu.texts.includes('17 种水果')

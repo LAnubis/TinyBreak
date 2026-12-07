@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T06:59:08.551Z",
+  "generatedAt": "2026-12-07T07:15:51.129Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -59,6 +59,8 @@
           "mini": true,
           "ribbon": true,
           "weekly": true,
+          "noBand": true,
+          "weeklyNoTop": true,
           "sign": "签到 +1",
           "chip": "6 / 27",
           "lv": "⭐ Lv.130/100 XP"
@@ -278,7 +280,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003399999976158142,
+          "avgMsPerMove": 0.003600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -675,7 +677,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796626767229
+                "at": 1796627769494
               }
             ],
             "clears": 1,
@@ -766,11 +768,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796626767229
+                "at": 1796627769494
               },
               {
                 "ms": 30000,
-                "at": 1796626767229
+                "at": 1796627769494
               }
             ],
             "clears": 1,
@@ -827,7 +829,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -957,13 +959,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "T",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "T",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1098,21 +1100,22 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3201,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796626803495
+                "ms": 3201,
+                "at": 1796627805856
               }
             ]
           },
-          "band": true,
-          "bandText": "🧩最常玩数独 9×9 · 2 盘 🧩玩得最久数独 9×9 · 1 分",
+          "sorted": true,
+          "sum": "总盘数6 盘 总时长2 分 🏅 最常玩🧩 数独 9×92 盘 · 按盘数最多 ⏱ 玩得最久🧩 数独 9×91 分 · 按累计时长",
+          "homeBandGone": true,
           "coinStats": {
             "ok": true,
             "out": {

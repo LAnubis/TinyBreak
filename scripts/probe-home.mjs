@@ -73,7 +73,7 @@ const info = await ev(`(() => ({
   weekly: (document.getElementById('weekly-card') || {}).textContent.replace(/\\s+/g, ' ').trim().slice(0, 60),
   sign: (document.getElementById('hub-sign-label') || {}).textContent,
   chip: (document.getElementById('hub-col-count') || {}).textContent,
-  bandHidden: document.getElementById('home-stats-band').classList.contains('hidden'),
+  homeNoBand: !document.getElementById('home-stats-band'), // 第 111 轮：统计带已撤出首页
   ribbon: document.getElementById('daily-challenge').textContent.replace(/\\s+/g, ' ').trim().slice(0, 40),
 }))()`);
 console.log(JSON.stringify({ info, errors }, null, 1));

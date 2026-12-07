@@ -423,26 +423,7 @@
     $('#row-stats-sum').textContent = gCount ? `${GAME_DEFS.length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
     const cs = window.Coins.coinSummary();
     $('#row-costats-sum').textContent = `收 ${cs.totalIn.toLocaleString('en-US')} · 用 ${cs.totalOut.toLocaleString('en-US')} ›`;
-    // 第 70 轮：首页统计带——最常玩（盘数最多）/ 玩得最久（累计时长最长），无数据整块隐藏
-    const band = $('#home-stats-band');
-    if (band) {
-      let topCount = null, topTime = null;
-      for (const d of GAME_DEFS) {
-        const ps = window.Coins.playStats(d.id);
-        if (!topCount || ps.count > topCount.ps.count) topCount = { def: d, ps };
-        if (!topTime || ps.totalMs > topTime.ps.totalMs) topTime = { def: d, ps };
-      }
-      const hasData = topCount && topCount.ps.count > 0;
-      band.classList.toggle('hidden', !hasData);
-      if (hasData) {
-        $('#hs1-em').textContent = topCount.def.em;
-        $('#hs1-name').textContent = topCount.def.name;
-        $('#hs1-val').textContent = `${topCount.ps.count} 盘`;
-        $('#hs2-em').textContent = topTime.def.em;
-        $('#hs2-name').textContent = topTime.def.name;
-        $('#hs2-val').textContent = fmtDurMin(topTime.ps.totalMs);
-      }
-    }
+    // 第 111 轮：首页「最常玩/玩得最久」统计带撤下（信息移入设置-游戏统计页）
     // 每日签到（第 56 轮手动签到；第 110 轮首页并进「今日三件」卡，设置页保留 7 天点阵）
     const di = window.Coins.dailyInfo();
     const dsDots = Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('');
@@ -550,7 +531,7 @@
       `<div class="wk-col">` +
         `<div class="wki"><div class="k">本周盘数</div><div class="v">${w.totalPlays}<small>盘</small></div></div>` +
         `<div class="wki"><div class="k">本周时长</div><div class="v">${mins}<small>分</small></div></div>` +
-        `<div class="wki"><div class="k">金币</div><div class="v">${net >= 0 ? '+' : ''}${net.toLocaleString('en-US')}</div><div class="s">${w.topGame ? `最爱 ${w.topGame.name}` : '这周还没玩'}</div></div>` +
+        `<div class="wki"><div class="k">金币</div><div class="v">${net >= 0 ? '+' : ''}${net.toLocaleString('en-US')}</div><div class="s">${w.totalPlays ? `收 +${w.inc.toLocaleString('en-US')} · 支 -${w.out.toLocaleString('en-US')}` : '这周还没玩'}</div></div>` +
       `</div>` +
       `<button class="rbtn" id="wk-report">战报</button>`;
     box.querySelector('#wk-report')?.addEventListener('click', () => weeklyReport());
@@ -691,24 +672,32 @@
     const h = Math.floor(m / 60), mm = m % 60;
     return h > 0 ? `${h} 小时 ${mm} 分` : `${m} 分`;
   }
-  /* ── 游戏统计独立页（第 93 轮）：汇总卡 + 8 款逐行（点行展开近 10 局流水） ── */
+  /* ── 游戏统计独立页（第 93 轮；第 111 轮：四格汇总 + 列表按时长降序 + 占比条） ── */
   function renderPlayStats() {
     const box = $('#stats-rows');
     if (!box) return;
     box.innerHTML = '';
-    let tCount = 0, tMs = 0, top = null;
+    let tCount = 0, tMs = 0, top = null, long = null;
     for (const d of GAME_DEFS) {
       const st = window.Coins.playStats(d.id);
       tCount += st.count;
       tMs += st.totalMs;
-      if (!top || st.count > top.count) top = { id: d.id, em: d.em, count: st.count };
+      if (!top || st.count > top.st.count) top = { def: d, st };
+      if (!long || st.totalMs > long.st.totalMs) long = { def: d, st };
     }
     $('#ss-count').textContent = tCount + ' 盘';
     $('#ss-time').textContent = fmtDurMin(tMs);
-    $('#ss-top').textContent = top && top.count ? `${top.em} ${top.count} 盘` : '—';
+    // 🏅 最常玩（盘数最多）/ ⏱ 玩得最久（时长最长）——第 111 轮自首页迁入
+    $('#ss-top').textContent = top && top.st.count ? `${top.def.em} ${top.def.name}` : '—';
+    $('#ss-top-sub').textContent = top && top.st.count ? `${top.st.count} 盘 · 按盘数最多` : '按盘数最多';
+    $('#ss-long').textContent = long && long.st.totalMs ? `${long.def.em} ${long.def.name}` : '—';
+    $('#ss-long-sub').textContent = long && long.st.totalMs ? `${fmtDurMin(long.st.totalMs)} · 按累计时长` : '按累计时长';
     $('#stats-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
-    for (const d of GAME_DEFS) {
-      const st = window.Coins.playStats(d.id);
+    // 列表按累计时长降序（最长的在最上面），占比条相对最长游戏满格
+    const sorted = GAME_DEFS.map((d) => ({ def: d, st: window.Coins.playStats(d.id) }))
+      .sort((a, b) => b.st.totalMs - a.st.totalMs);
+    const maxMs = sorted.length ? sorted[0].st.totalMs : 0;
+    for (const { def: d, st } of sorted) {
       const row = document.createElement('div');
       row.className = 'ps-row';
       row.dataset.game = d.id;
@@ -719,6 +708,7 @@
         `<div class="ps-badge">${gameBadgeBase(d.id)}</div></div>` +
         `<div class="ps-right"><div class="ps-cnt">${st.count ? st.count + ' 盘' : '暂无记录'}</div>` +
         `<div class="ps-dur">${st.count ? `共 ${fmtDur(st.totalMs)} · 均 ${fmtDur(avg)}` : '点行看流水'}</div></div><span class="ps-arrow">›</span></div>` +
+        (st.count ? `<div class="ps-bar"><i style="width:${maxMs ? Math.max(4, Math.round((st.totalMs / maxMs) * 100)) : 0}%"></i></div>` : '') +
         `<div class="ps-log hidden">${st.log.length ? st.log.slice().reverse().map((e) => `用时 <b>${fmtDur(e.ms)}</b> · ${when(e.at)}`).join('<br>') : '暂无流水'}</div>`;
       row.addEventListener('click', () => row.querySelector('.ps-log').classList.toggle('hidden'));
       box.appendChild(row);
@@ -797,39 +787,74 @@
     }));
   }
 
-  /* ── 本周战报卡片（第 108 轮）：canvas 生成 PNG，长按保存 ── */
+  /* ── 本周战报卡片（第 108 轮；第 111 轮视觉美化：柔光渐变+玻璃面板卡） ── */
   function weeklyReport() {
     const { totalPlays, totalMs, inc, out, topGame, topMs } = weeklyStats();
     const weekAgo = Date.now() - 7 * 86400000;
     const cv = document.createElement('canvas');
     cv.width = 750; cv.height = 1000;
     const x = cv.getContext('2d');
+    // 底：对角渐变 + 两团柔光
     const g = x.createLinearGradient(0, 0, 750, 1000);
-    g.addColorStop(0, '#2b3a67'); g.addColorStop(1, '#7c3aed');
+    g.addColorStop(0, '#232a5c'); g.addColorStop(.55, '#4c2f9e'); g.addColorStop(1, '#7c3aed');
     x.fillStyle = g; x.fillRect(0, 0, 750, 1000);
-    x.textAlign = 'center';
-    x.fillStyle = '#fff'; x.font = 'bold 52px sans-serif';
-    x.fillText('碎片小盒 · 本周战报', 375, 130);
-    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '28px sans-serif';
-    const now = new Date(), ago = new Date(weekAgo);
-    x.fillText(`${ago.getMonth() + 1}.${ago.getDate()} - ${now.getMonth() + 1}.${now.getDate()}`, 375, 185);
-    const rows = [
-      ['🎮 总对局', `${totalPlays} 盘`],
-      ['⏱ 游玩时长', fmtDurMin(totalMs)],
-      ['🏆 玩得最多', topGame ? `${topGame.name} · ${Math.round(topMs / 60000)} 分钟` : '—'],
-      ['💰 金币收入', `+${inc.toLocaleString('en-US')}`],
-      ['💸 金币支出', `-${out.toLocaleString('en-US')}`],
-    ];
-    let y = 310;
-    for (const [k, v] of rows) {
-      x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '30px sans-serif';
-      x.fillText(k, 90, y);
-      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = 'bold 34px sans-serif';
-      x.fillText(v, 660, y);
-      y += 92;
+    for (const [cx, cy, r, c] of [[640, 90, 300, '255,196,110'], [90, 900, 320, '80,190,255']]) {
+      const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, `rgba(${c},.22)`); rg.addColorStop(1, `rgba(${c},0)`);
+      x.fillStyle = rg; x.fillRect(0, 0, 750, 1000);
     }
-    x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '24px sans-serif';
-    x.fillText('TinyBreak · 离线小游戏合集', 375, 930);
+    const rr = (px, py, w, h, r) => {
+      x.beginPath();
+      x.moveTo(px + r, py);
+      x.arcTo(px + w, py, px + w, py + h, r);
+      x.arcTo(px + w, py + h, px, py + h, r);
+      x.arcTo(px, py + h, px, py, r);
+      x.arcTo(px, py, px + w, py, r);
+      x.closePath();
+    };
+    x.textAlign = 'center';
+    x.fillStyle = 'rgba(255,255,255,.72)'; x.font = '24px sans-serif';
+    x.fillText('🧩 碎片小盒 TinyBreak', 375, 88);
+    x.fillStyle = '#fff'; x.font = 'bold 54px sans-serif';
+    x.fillText('本周战报', 375, 152);
+    // 日期胶囊
+    const now = new Date(), ago = new Date(weekAgo);
+    const dateTxt = `${ago.getMonth() + 1}.${ago.getDate()} - ${now.getMonth() + 1}.${now.getDate()}`;
+    rr(225, 185, 300, 52, 26);
+    x.fillStyle = 'rgba(255,255,255,.14)'; x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '27px sans-serif';
+    x.textBaseline = 'middle';
+    x.fillText(`📅 ${dateTxt}`, 375, 212);
+    // 玻璃面板统计卡
+    const cards = [
+      ['🎮', '总对局', `${totalPlays} 盘`, false],
+      ['⏱', '游玩时长', fmtDurMin(totalMs), false],
+      ['🏆', '玩得最多', topGame ? `${topGame.name} · ${Math.round(topMs / 60000)} 分` : '这周还没玩', true],
+      ['💰', '金币收入', `+${inc.toLocaleString('en-US')}`, false],
+      ['💸', '金币支出', `-${out.toLocaleString('en-US')}`, false],
+    ];
+    let y = 272;
+    for (const [em, k, v, hl] of cards) {
+      rr(60, y, 630, 104, 24);
+      x.fillStyle = hl ? 'rgba(255,205,110,.16)' : 'rgba(255,255,255,.08)'; x.fill();
+      x.strokeStyle = hl ? 'rgba(255,205,110,.40)' : 'rgba(255,255,255,.15)'; x.lineWidth = 1.5; x.stroke();
+      x.beginPath(); x.arc(118, y + 52, 30, 0, Math.PI * 2);
+      x.fillStyle = hl ? 'rgba(255,205,110,.28)' : 'rgba(255,255,255,.13)'; x.fill();
+      x.fillStyle = '#fff'; x.font = '28px sans-serif'; x.textAlign = 'center';
+      x.fillText(em, 118, y + 53);
+      x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.72)'; x.font = '25px sans-serif';
+      x.fillText(k, 172, y + 53);
+      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = 'bold 33px sans-serif';
+      x.fillText(v, 638, y + 53);
+      y += 120;
+    }
+    // 页脚
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(110, 908); x.lineTo(640, 908); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '24px sans-serif';
+    x.fillText('TinyBreak · 离线小游戏合集', 375, 952);
     $('#weekly-img').src = cv.toDataURL('image/png');
     $('#weekly-overlay').classList.remove('hidden');
   }

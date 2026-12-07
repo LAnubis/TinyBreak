@@ -427,12 +427,7 @@ html, body {
   border: 1px solid var(--accent-solid); border-radius: 999px; padding: 9px 13px;
   background: var(--accent-bg); color: var(--accent-ink);
 }
-/* 统计带下移至游戏区之后：改按面板底色绘制（第 110 轮） */
-#home-stats-band { margin: 4px 0 14px; }
-#home-stats-band .hh-s { background: var(--cell-bg); border: 1px solid var(--panel-border); color: var(--text); }
-#home-stats-band .hb-k { color: var(--text-dim); opacity: 1; }
-#home-stats-band .hb-n { color: var(--text); }
-#home-stats-band .hb-m { color: var(--accent-solid); }
+/* 第 111 轮：首页统计带撤下（最常玩/玩得最久移入设置-游戏统计页） */
 /* 皮肤分类标签页（第 109 轮） */
 #skin-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 2px 10px; }
 #skin-tabs .chip { cursor: pointer; }
@@ -458,10 +453,20 @@ html, body {
 /* ── 统计子页（第 93 轮）：游戏统计独立页 + 金币统计双标签 ── */
 .subpage-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .subpage-title { flex: 1; font-size: 21px; font-weight: 800; }
-.stat-sum { display: flex; gap: 9px; margin-bottom: 12px; }
-.ss-box { flex: 1; min-width: 0; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 15px; padding: 11px 13px; }
+/* 第 111 轮：首页统计带样式撤下（.home-band 无引用） */
+/* ── 游戏统计页：2×2 四格汇总（第 111 轮） ── */
+.stat-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.ss-box { min-width: 0; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 15px; padding: 11px 13px; }
 .ss-k { font-size: 10px; color: var(--text-dim); }
 .ss-v { font-size: 17px; font-weight: 800; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-sub { font-size: 10px; color: var(--text-dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 第 111 轮：列表时长占比条（相对最长游戏满格） */
+.ps-bar { padding: 0 14px 11px; }
+.ps-bar i {
+  display: block; height: 5px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-solid), var(--accent-ink));
+  opacity: .55;
+}
 .ps-mid { flex: 1; min-width: 0; }
 .ps-badge { font-size: 10px; color: var(--accent-solid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ps-right { margin-left: auto; text-align: right; flex: none; }
@@ -734,20 +739,7 @@ html, body {
 .ps-arrow { color: var(--text-dim); font-size: 14px; }
 .ps-log { padding: 0 14px 12px 40px; font-size: 12px; color: var(--text-dim); line-height: 2; font-variant-numeric: tabular-nums; }
 .ps-log b { color: var(--text); }
-/* 第 70 轮：首页统计带（最常玩/玩得最久，无数据隐藏） */
-.home-band {
-  display: flex; background: var(--panel-bg); border: 1px solid var(--panel-border);
-  border-radius: 999px; padding: 9px 6px; margin: 0 3px 12px; overflow: hidden;
-}
-.home-band .hb-half {
-  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
-  gap: 4px; white-space: nowrap;
-}
-.home-band .hb-half + .hb-half { border-left: 1px solid var(--panel-border); }
-.home-band .hb-k { color: var(--text-dim); font-size: 9.5px; flex: none; }
-.home-band .hb-em { font-size: 14px; flex: none; }
-.home-band .hb-n { font-weight: 800; font-size: 11.5px; min-width: 0; max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
-.home-band .hb-m { color: var(--accent-solid); font-size: 9.5px; font-variant-numeric: tabular-nums; flex: none; }
+/* 第 70 轮：首页统计带（最常玩/玩得最久）——第 111 轮撤下，样式已删 */
 #suika-overlay .big { font-size: 28px; font-weight: 800; }
 #suika-overlay .sub { color: var(--text-dim); font-size: 13px; line-height: 1.8; }
 #suika-overlay .sub b { color: var(--text); font-size: 15px; }
