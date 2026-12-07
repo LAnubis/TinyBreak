@@ -1,10 +1,17 @@
 /* ═══════ 诗书闯关 · A 宣纸水墨（#F7F0E1 纸 / #2B2B2B 墨 / #B23A2E 朱砂 / #4F7A5A 青玉 / #C9A45C 金） ═══════ */
+/* 视图撑满 + 纵向布局（否则纸底只盖内容高度，底部露出 #app 深色带） */
 #view-poem, #view-poemgame {
+  display: flex; flex-direction: column; min-height: 100%;
   background:
     radial-gradient(circle at 18% 8%, rgba(79, 122, 90, .07), transparent 42%),
     radial-gradient(circle at 88% 92%, rgba(178, 58, 46, .05), transparent 45%),
     #F7F0E1;
   color: #2B2B2B;
+}
+/* 返回键在纸底上要够醒目（默认浅色系与纸底撞色） */
+#view-poem .icon-btn, #view-poemgame .icon-btn {
+  background: rgba(178, 58, 46, .1); border-color: rgba(178, 58, 46, .38); color: #B23A2E;
+  font-size: 21px;
 }
 #view-poem .game-top, #view-poemgame .game-top { color: #2B2B2B; }
 #view-poem .game-title, #view-poemgame .game-title {
@@ -223,6 +230,7 @@
 .boss-opt.sel { background: rgba(201, 164, 92, .35); border-color: #C9A45C; }
 .boss-sel { text-align: center; font-size: 12px; color: #6B6257; margin: 10px 0 2px; }
 .boss-sel b { color: #B23A2E; font-size: 15px; }
+#pm-boss .row { display: flex; justify-content: center; }
 
 /* ── 每日一诗 ── */
 .pd-daily-top { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #B23A2E; margin: 4px 2px 8px; }
@@ -259,10 +267,10 @@
 .pd-var { color: #6B6257; }
 .pd-card .row { display: flex; justify-content: center; margin-top: 14px; }
 
-/* ── 小屏（≤360px）收字号防横向滚动 ── */
+/* ── 小屏（≤360px）收字号防横向滚动；选项触达高度仍守 ≥48px（验收 §16.5） ── */
 @media (max-width: 370px) {
   .pm-q-text { font-size: 20px; }
-  .pm-opt { font-size: 16px; padding: 12px 12px; min-height: 46px; }
+  .pm-opt { font-size: 16px; padding: 11px 12px; min-height: 48px; }
   .pm-opt.tile { font-size: 23px; }
   .pm-node { width: 78px; height: 88px; }
   .pm-node.boss { width: 92px; height: 98px; }

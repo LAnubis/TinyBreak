@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T08:42:24.162Z",
+  "generatedAt": "2026-12-07T08:47:07.679Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796632963567
+                "at": 1796633247025
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796632963567
+                "at": 1796633247025
               },
               {
                 "ms": 30000,
-                "at": 1796632963567
+                "at": 1796633247025
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.5333333333333333,
+          "easyBlockRate": 0.8666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -1117,16 +1117,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3204,
+          "closedMs": 3201,
           "rows": 10,
           "stats": {
             "count": 1,
-            "totalMs": 3204,
-            "lastMs": 3204,
+            "totalMs": 3201,
+            "lastMs": 3201,
             "log": [
               {
-                "ms": 3204,
-                "at": 1796632999766
+                "ms": 3201,
+                "at": 1796633283329
               }
             ]
           },
@@ -1343,7 +1343,7 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 2983.3333333333335,
+          "shield": 2966.666666666667,
           "kills": 1,
           "enemies": [
             {
