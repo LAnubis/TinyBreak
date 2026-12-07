@@ -151,10 +151,10 @@
       <button class="tab" data-tab="settings"><span class="ico">⚙️</span>设置</button>
     </nav>
     <!-- 本周战报弹层（第 111 轮修复）：原先挂在 #panel-coins 内，父面板隐藏导致首页点「战报」无反应；
-         移到 view-hub 全局层，大厅/任意 tab 弹出都可见 -->
+         移到 view-hub 全局层，大厅/任意 tab 弹出都可见。
+         图片用 .wk-img 按手机栏宽收敛（fixed 弹层铺满整窗，width:100% 会随窗口爆炸） -->
     <div class="prompt hidden" id="weekly-overlay">
-      <div class="big">本周战报</div>
-      <img id="weekly-img" alt="战报" style="width:100%;border-radius:14px;margin:10px 0;">
+      <img id="weekly-img" class="wk-img" alt="战报">
       <div class="sub">长按图片保存分享</div>
       <div class="row"><button class="primary" id="weekly-close">关闭</button></div>
     </div>

@@ -369,7 +369,8 @@ try {
     await click(cdp, '#weekly-close');
     await sleep(150);
     const wkOvClosed = await evalExpr(cdp, `document.getElementById('weekly-overlay').classList.contains('hidden')`);
-    const wkOvOk = wkOv.visible && wkOv.imgReady && wkOv.imgW > 100 && wkOvClosed;
+    // imgW ≤340：锁定战报图按手机栏宽收敛（width:100% 回归会撑到整窗宽——用户报过"页面突然特别大"）
+    const wkOvOk = wkOv.visible && wkOv.imgReady && wkOv.imgW > 100 && wkOv.imgW <= 340 && wkOvClosed;
     // 真实点击进入 2048 → 模式选择方块 → 经典
     await click(cdp, '#row-2048');
     await sleep(200);

@@ -76,6 +76,21 @@ if (card.src && card.src.startsWith('data:image/png;base64,')) {
   writeFileSync(path.join(ROOT, 'build', 'selftest', 'shots', 'probe-weekly-card.png'), Buffer.from(card.src.slice(22), 'base64'));
 }
 await shot('probe-weekly-overlay.png');
-console.log(JSON.stringify({ hist, overlayOpen: card.overlayOpen, cardSaved: !!card.src, errors }, null, 1));
+
+// 宽窗口对照（第 111 轮追加修复）：.prompt 铺满整窗而 #app 限宽 480px，
+// 战报图曾在大窗下爆炸到上千像素——宽窗截图核对尺寸收敛
+await ev(`document.getElementById('weekly-close').click()`);
+await sleep(150);
+await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+await sleep(300);
+await ev(`document.getElementById('wk-report').click()`);
+await sleep(300);
+const wide = await ev(`(() => {
+  const img = document.getElementById('weekly-img');
+  const r = img.getBoundingClientRect();
+  return { imgW: Math.round(r.width), imgH: Math.round(r.height), winW: window.innerWidth };
+})()`);
+await shot('probe-weekly-desktop.png');
+console.log(JSON.stringify({ hist, overlayOpen: card.overlayOpen, cardSaved: !!card.src, wide, errors }, null, 1));
 chrome.kill();
 process.exit(0);
