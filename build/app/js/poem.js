@@ -170,24 +170,32 @@
         <button class="pm-chip${cardFilter === 'got' ? ' on' : ''}" data-f="got">已收集</button>
         <button class="pm-chip${cardFilter === 'miss' ? ' on' : ''}" data-f="miss">未收集</button>
       </div>`));
-    const grid = el(`<div class="pm-card-grid"></div>`);
-    for (const p of PACK.poems) {
-      const got = state.cards.includes(p.id);
-      if (cardFilter === 'got' && !got) continue;
-      if (cardFilter === 'miss' && got) continue;
-      const card = el(`
-        <div class="pm-card${got ? '' : ' lock'}" data-poem="${p.id}">
-          <div class="pm-card-t">${got ? p.title : '？？？'}</div>
-          <div class="pm-card-a">${got ? `${p.author} · ${p.dynasty}朝` : '未收集'}</div>
-          ${got ? '<span class="pm-seal">已收</span>' : '<span class="pm-lock">🔒</span>'}
-        </div>`);
-      card.addEventListener('click', () => {
-        if (!got) { toast('答对与这首诗相关的题即可解锁'); return; }
-        showDetail(p.id);
-      });
-      grid.appendChild(card);
+    const grid0 = el(`<div></div>`);
+    for (const st of STAGES) {
+      const list = PACK.poems.filter((p) => stageOf(p) === st);
+      if (!list.length) continue;
+      const gotN = list.filter((p) => state.cards.includes(p.id)).length;
+      const group = el(`<div class="pm-card-group"><div class="pm-card-gh">${st}篇 <b>${gotN}/${list.length}</b></div><div class="pm-card-grid"></div></div>`);
+      const grid = group.querySelector('.pm-card-grid');
+      for (const p of list) {
+        const got = state.cards.includes(p.id);
+        if (cardFilter === 'got' && !got) continue;
+        if (cardFilter === 'miss' && got) continue;
+        const card = el(`
+          <div class="pm-card${got ? '' : ' lock'}" data-poem="${p.id}">
+            <div class="pm-card-t">${got ? p.title : '？？？'}</div>
+            <div class="pm-card-a">${got ? `${p.author} · ${p.dynasty}朝` : '未收集'}</div>
+            ${got ? '<span class="pm-seal">已收</span>' : '<span class="pm-lock">🔒</span>'}
+          </div>`);
+        card.addEventListener('click', () => {
+          if (!got) { toast('答对与这首诗相关的题即可解锁'); return; }
+          showDetail(p.id);
+        });
+        grid.appendChild(card);
+      }
+      if (grid.children.length) grid0.appendChild(group);
     }
-    box.appendChild(grid);
+    box.appendChild(grid0);
     box.querySelector('.pm-card-filters').addEventListener('click', (e) => {
       const b = e.target.closest('.pm-chip');
       if (!b) return;

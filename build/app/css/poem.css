@@ -56,6 +56,11 @@
 }
 .pm-chip.on { background: #B23A2E; border-color: #B23A2E; color: #F7F0E1; }
 .pm-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.pm-card-gh {
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 15px; font-weight: 800;
+  color: #B23A2E; letter-spacing: 2px; margin: 12px 2px 8px;
+}
+.pm-card-gh b { color: #4F7A5A; font-size: 12px; letter-spacing: 0; }
 .pm-card {
   position: relative; border-radius: 14px; padding: 13px 12px; cursor: pointer; min-height: 72px;
   background: rgba(255, 255, 255, .68); border: 1.5px solid rgba(201, 164, 92, .5);

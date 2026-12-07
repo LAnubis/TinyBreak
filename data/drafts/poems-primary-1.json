@@ -1,0 +1,263 @@
+{
+  "stage": "小学",
+  "note": "2022 版义教课标小学推荐背诵 75 首 · 第 1/5 批（清单第 1~15 首）。篇目清单经 web_search 核对（中国政府网/微信公众号转载课标 135 篇目录、搜狐·商务印书馆、中华书局书目页），原文经多源交叉核对（金锄头文库 75 首全文、百度文库、21 世纪教育网等）。注释/译文/赏析均为本项目自写；异文只注不考；拼音按教材读音，多音字人工校。",
+  "poems": [
+    {
+      "id": "p_jiangnan", "title": "江南", "author": "汉乐府", "dynasty": "汉", "stage": "小学",
+      "theme": ["江南", "采莲"],
+      "lines": ["江南可采莲", "莲叶何田田", "鱼戏莲叶间", "鱼戏莲叶东", "鱼戏莲叶西", "鱼戏莲叶南", "鱼戏莲叶北"],
+      "pinyinLines": ["jiāng nán kě cǎi lián", "lián yè hé tián tián", "yú xì lián yè jiān", "yú xì lián yè dōng", "yú xì lián yè xī", "yú xì lián yè nán", "yú xì lián yè běi"],
+      "variants": [],
+      "notes": [{ "word": "田田", "gloss": "莲叶茂密挺秀的样子。" }, { "word": "何", "gloss": "多么。" }, { "word": "戏", "gloss": "嬉戏，玩耍。" }],
+      "translation": "江南又到了可以采莲的好时节，莲叶长得多么茂盛挺秀。鱼儿在莲叶间嬉戏，一会儿游到东边，一会儿游到西边，一会儿游到南边，一会儿游到北边。",
+      "appreciation": "前两句写莲叶，后五句用「东、西、南、北」四个方位反复吟唱，把鱼儿的自在游动唱成了一支采莲曲。",
+      "sources": ["中华书局·小学生必背古诗词75首·江南（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·江南（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_changgexing", "title": "长歌行", "author": "汉乐府", "dynasty": "汉", "stage": "小学",
+      "theme": ["惜时", "乐府"],
+      "lines": ["青青园中葵", "朝露待日晞", "阳春布德泽", "万物生光辉", "常恐秋节至", "焜黄华叶衰", "百川东到海", "何时复西归", "少壮不努力", "老大徒伤悲"],
+      "pinyinLines": ["qīng qīng yuán zhōng kuí", "zhāo lù dài rì xī", "yáng chūn bù dé zé", "wàn wù shēng guāng huī", "cháng kǒng qiū jié zhì", "kūn huáng huā yè shuāi", "bǎi chuān dōng dào hǎi", "hé shí fù xī guī", "shào zhuàng bù nǔ lì", "lǎo dà tú shāng bēi"],
+      "variants": [],
+      "notes": [{ "word": "晞", "gloss": "晒干。" }, { "word": "华", "gloss": "同「花」。" }, { "word": "焜黄", "gloss": "草木枯黄的样子。" }],
+      "translation": "园中的葵菜郁郁葱葱，清晨的露水等待阳光晒干。春天把恩泽洒向大地，万物都焕发出光辉。常常担心秋天一到，花叶就会枯黄衰败。条条大河向东流进大海，什么时候才能再流回来？年轻时不努力，老了只能白白悲伤。",
+      "appreciation": "从园中葵写到百川入海，一层层把时光推向尽头，最后「少壮不努力，老大徒伤悲」一锤定音，景物全成了催人奋进的鼓点。",
+      "sources": ["中华书局·小学生必背古诗词75首·长歌行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·长歌行（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chilege", "title": "敕勒歌", "author": "北朝民歌", "dynasty": "南北朝", "stage": "小学",
+      "theme": ["草原", "民歌"],
+      "lines": ["敕勒川", "阴山下", "天似穹庐", "笼盖四野", "天苍苍", "野茫茫", "风吹草低见牛羊"],
+      "pinyinLines": ["chì lè chuān", "yīn shān xià", "tiān sì qióng lú", "lǒng gài sì yě", "tiān cāng cāng", "yě máng máng", "fēng chuī cǎo dī xiàn niú yáng"],
+      "variants": ["「笼盖四野」一作「笼罩四野」"],
+      "notes": [{ "word": "穹庐", "gloss": "毡帐，即蒙古包。" }, { "word": "苍苍", "gloss": "青蓝色。" }, { "word": "见", "gloss": "同「现」，显露（教材读 xiàn）。" }],
+      "translation": "敕勒族生活的大平原，就在阴山脚下。天空像一座巨大的毡帐，笼罩着四面八方。天蓝蓝的，草原辽阔无边，风吹草低，成群的牛羊显露出来。",
+      "appreciation": "从大山写到天空，再落到风吹草低的一瞬，二十七个字画出整片草原，最后才让牛羊出场。",
+      "sources": ["中华书局·小学生必背古诗词75首·敕勒歌（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·敕勒歌（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_yonge", "title": "咏鹅", "author": "骆宾王", "dynasty": "唐", "stage": "小学",
+      "theme": ["童趣", "咏物"],
+      "lines": ["鹅，鹅，鹅", "曲项向天歌", "白毛浮绿水", "红掌拨清波"],
+      "pinyinLines": ["é, é, é", "qū xiàng xiàng tiān gē", "bái máo fú lǜ shuǐ", "hóng zhǎng bō qīng bō"],
+      "variants": [],
+      "notes": [{ "word": "曲项", "gloss": "弯着脖子。" }, { "word": "拨", "gloss": "划动。" }, { "word": "掌", "gloss": "脚掌。" }],
+      "translation": "白鹅啊白鹅，弯着脖子朝天歌唱。洁白的羽毛浮在碧绿的水面上，红红的脚掌划开清清的水波。",
+      "appreciation": "三个「鹅」字先声夺人，再用白、绿、红、清四种颜色，把白鹅戏水画成了一幅小画。",
+      "sources": ["中华书局·小学生必背古诗词75首·咏鹅（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·咏鹅（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_feng1", "title": "风", "author": "李峤", "dynasty": "唐", "stage": "小学",
+      "theme": ["咏物"],
+      "lines": ["解落三秋叶", "能开二月花", "过江千尺浪", "入竹万竿斜"],
+      "pinyinLines": ["jiě luò sān qiū yè", "néng kāi èr yuè huā", "guò jiāng qiān chǐ làng", "rù zhú wàn gān xié"],
+      "variants": [],
+      "notes": [{ "word": "解落", "gloss": "吹落，散落。" }, { "word": "三秋", "gloss": "晚秋，农历九月。" }, { "word": "斜", "gloss": "倾斜（今读 xié）。" }],
+      "translation": "风能吹落晚秋的树叶，能催开早春二月的鲜花。它吹过江面能掀起千尺巨浪，吹进竹林能压斜万竿翠竹。",
+      "appreciation": "全诗没有一个「风」字，只用叶落、花开、浪起、竹斜四幅画面，把看不见的风写得处处可见。",
+      "sources": ["中华书局·小学生必背古诗词75首·风（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·风（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_yongliu", "title": "咏柳", "author": "贺知章", "dynasty": "唐", "stage": "小学",
+      "theme": ["咏物", "春景"],
+      "lines": ["碧玉妆成一树高", "万条垂下绿丝绦", "不知细叶谁裁出", "二月春风似剪刀"],
+      "pinyinLines": ["bì yù zhuāng chéng yī shù gāo", "wàn tiáo chuí xià lǜ sī tāo", "bù zhī xì yè shuí cái chū", "èr yuè chūn fēng sì jiǎn dāo"],
+      "variants": [],
+      "notes": [{ "word": "碧玉", "gloss": "碧绿色的玉，比喻嫩绿的柳叶。" }, { "word": "丝绦", "gloss": "用丝编成的绳带，比喻柳条。" }, { "word": "裁", "gloss": "裁剪。" }],
+      "translation": "高高的柳树像用碧玉装扮而成，万千柳条垂下来，如同绿色的丝带。这细细的柳叶是谁裁剪出来的呢？二月的春风就像一把剪刀。",
+      "appreciation": "不直接写柳，先问「谁裁出」，再答「春风似剪刀」，把春风变成了春天的巧手。",
+      "sources": ["中华书局·小学生必背古诗词75首·咏柳（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·咏柳（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_huixiangoushu", "title": "回乡偶书", "author": "贺知章", "dynasty": "唐", "stage": "小学",
+      "theme": ["思乡"],
+      "lines": ["少小离家老大回", "乡音无改鬓毛衰", "儿童相见不相识", "笑问客从何处来"],
+      "pinyinLines": ["shào xiǎo lí jiā lǎo dà huí", "xiāng yīn wú gǎi bìn máo shuāi", "ér tóng xiāng jiàn bù xiāng shí", "xiào wèn kè cóng hé chù lái"],
+      "variants": [],
+      "notes": [{ "word": "乡音", "gloss": "家乡的口音。" }, { "word": "鬓毛", "gloss": "耳边的头发。" }, { "word": "衰", "gloss": "稀疏、斑白（今读 shuāi）。" }],
+      "translation": "年少时离开家乡，老了才回来；口音没有改变，鬓角的头发却已稀疏斑白。孩子们见了我都不认识，笑着问：客人您是从哪里来的？",
+      "appreciation": "前两句用「无改」和「衰」对照写岁月，后两句让儿童的一「笑」一「问」，把回乡的感慨说得又轻又深。",
+      "sources": ["中华书局·小学生必背古诗词75首·回乡偶书（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·回乡偶书（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_liangzhouci1", "title": "凉州词（黄河远上白云间）", "author": "王之涣", "dynasty": "唐", "stage": "小学",
+      "theme": ["边塞"],
+      "lines": ["黄河远上白云间", "一片孤城万仞山", "羌笛何须怨杨柳", "春风不度玉门关"],
+      "pinyinLines": ["huáng hé yuǎn shàng bái yún jiān", "yí piàn gū chéng wàn rèn shān", "qiāng dí hé xū yuàn yáng liǔ", "chūn fēng bù dù yù mén guān"],
+      "variants": ["「黄河远上白云间」一作「黄沙直上白云间」", "「春风不度玉门关」一作「春光不度玉门关」"],
+      "notes": [{ "word": "万仞", "gloss": "形容山极高。仞，古代长度单位。" }, { "word": "羌笛", "gloss": "羌族的一种管乐器。" }, { "word": "度", "gloss": "越过。" }],
+      "translation": "黄河远远奔流，仿佛直上白云之间；一座孤城矗立在万丈高山之下。羌笛何必吹奏《折杨柳》来埋怨春天不来？春风从来就吹不到玉门关外。",
+      "appreciation": "前两句把黄河、白云、孤城、高山拉成一幅苍凉边景，后两句借羌笛一声问，把戍边人的乡愁吹了出来。",
+      "sources": ["中华书局·小学生必背古诗词75首·凉州词（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·凉州词（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_dengguanque", "title": "登鹳雀楼", "author": "王之涣", "dynasty": "唐", "stage": "小学",
+      "theme": ["登高", "哲理"],
+      "lines": ["白日依山尽", "黄河入海流", "欲穷千里目", "更上一层楼"],
+      "pinyinLines": ["bái rì yī shān jìn", "huáng hé rù hǎi liú", "yù qióng qiān lǐ mù", "gèng shàng yì céng lóu"],
+      "variants": [],
+      "notes": [{ "word": "依", "gloss": "靠着，挨着。" }, { "word": "穷", "gloss": "尽，使达到极点。" }, { "word": "千里目", "gloss": "能看到很远很远的目光。" }],
+      "translation": "白日沿着山峦渐渐落下，黄河朝着大海滚滚奔流。想要看到更远的景色，就要再登上一层楼。",
+      "appreciation": "前两句写尽山河之大，后两句把登楼的动作，变成人人能懂的道理。",
+      "sources": ["中华书局·小学生必背古诗词75首·登鹳雀楼（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·登鹳雀楼（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chunxiao", "title": "春晓", "author": "孟浩然", "dynasty": "唐", "stage": "小学",
+      "theme": ["春景", "惜春"],
+      "lines": ["春眠不觉晓", "处处闻啼鸟", "夜来风雨声", "花落知多少"],
+      "pinyinLines": ["chūn mián bù jué xiǎo", "chù chù wén tí niǎo", "yè lái fēng yǔ shēng", "huā luò zhī duō shǎo"],
+      "variants": [],
+      "notes": [{ "word": "晓", "gloss": "天亮。" }, { "word": "闻", "gloss": "听见。" }, { "word": "啼鸟", "gloss": "鸟的叫声。" }],
+      "translation": "春天里睡得香甜，不知不觉天已亮了，醒来听见四处传来鸟儿的啼叫。想起夜里似乎有风雨之声，不知花儿被打落了多少。",
+      "appreciation": "前两句写醒来的喜悦，后两句由风雨声想到落花，情绪从热闹轻轻翻到惋惜。",
+      "sources": ["中华书局·小学生必背古诗词75首·春晓（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·春晓（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_liangzhouci2", "title": "凉州词（葡萄美酒夜光杯）", "author": "王翰", "dynasty": "唐", "stage": "小学",
+      "theme": ["边塞"],
+      "lines": ["葡萄美酒夜光杯", "欲饮琵琶马上催", "醉卧沙场君莫笑", "古来征战几人回"],
+      "pinyinLines": ["pú táo měi jiǔ yè guāng bēi", "yù yǐn pí pá mǎ shàng cuī", "zuì wò shā chǎng jūn mò xiào", "gǔ lái zhēng zhàn jǐ rén huí"],
+      "variants": [],
+      "notes": [{ "word": "夜光杯", "gloss": "用美玉制成的名贵酒杯。" }, { "word": "沙场", "gloss": "战场。" }, { "word": "征战", "gloss": "出征作战。" }],
+      "translation": "精美的夜光杯里斟满葡萄美酒，正要痛饮，琵琶声已在马上响起。就算醉倒在战场上也请不要嘲笑，自古出征的人有几个能回来？",
+      "appreciation": "前两句把美酒和琵琶并置，后两句在豪饮和生死之间一转，把边塞的豪迈写出了悲凉的底色。",
+      "sources": ["中华书局·小学生必背古诗词75首·凉州词（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·凉州词（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chusai", "title": "出塞", "author": "王昌龄", "dynasty": "唐", "stage": "小学",
+      "theme": ["边塞"],
+      "lines": ["秦时明月汉时关", "万里长征人未还", "但使龙城飞将在", "不教胡马度阴山"],
+      "pinyinLines": ["qín shí míng yuè hàn shí guān", "wàn lǐ cháng zhēng rén wèi huán", "dàn shǐ lóng chéng fēi jiàng zài", "bù jiào hú mǎ dù yīn shān"],
+      "variants": [],
+      "notes": [{ "word": "关", "gloss": "边关，要塞。" }, { "word": "但使", "gloss": "只要。" }, { "word": "飞将", "gloss": "汉代名将李广，匈奴称他「飞将军」。" }],
+      "translation": "明月还是秦汉时的明月，边关还是秦汉时的边关；万里远征的将士至今没有归来。只要有像飞将军李广那样的猛将在，就不会让匈奴的战马越过阴山。",
+      "appreciation": "开头「秦时」「汉时」把一轮明月拉过千年，后两句一气呵成，把对良将的渴望说得掷地有声。",
+      "sources": ["中华书局·小学生必背古诗词75首·出塞（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·出塞（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_furonglou", "title": "芙蓉楼送辛渐", "author": "王昌龄", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "言志"],
+      "lines": ["寒雨连江夜入吴", "平明送客楚山孤", "洛阳亲友如相问", "一片冰心在玉壶"],
+      "pinyinLines": ["hán yǔ lián jiāng yè rù wú", "píng míng sòng kè chǔ shān gū", "luò yáng qīn yǒu rú xiāng wèn", "yí piàn bīng xīn zài yù hú"],
+      "variants": [],
+      "notes": [{ "word": "平明", "gloss": "天亮的时候。" }, { "word": "楚山", "gloss": "镇江一带的山，古时属楚地。" }, { "word": "冰心", "gloss": "像冰一样纯洁的心，比喻品行高洁。" }],
+      "translation": "昨夜冷雨洒满江天，我乘船来到吴地；天亮时送别好友，只见楚山孤零零地立着。如果洛阳的亲友问起我，就说我依然冰心一片，装在玉壶之中。",
+      "appreciation": "送别诗不写难舍，却用「一片冰心在玉壶」向亲友表白心迹，孤山和冰心互相映衬。",
+      "sources": ["中华书局·小学生必背古诗词75首·芙蓉楼送辛渐（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·芙蓉楼送辛渐（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_luchai", "title": "鹿柴", "author": "王维", "dynasty": "唐", "stage": "小学",
+      "theme": ["山水"],
+      "lines": ["空山不见人", "但闻人语响", "返景入深林", "复照青苔上"],
+      "pinyinLines": ["kōng shān bù jiàn rén", "dàn wén rén yǔ xiǎng", "fǎn yǐng rù shēn lín", "fù zhào qīng tái shàng"],
+      "variants": [],
+      "notes": [{ "word": "但闻", "gloss": "只听见。" }, { "word": "返景", "gloss": "夕阳返照的光。「景」同「影」（读 yǐng）。" }, { "word": "复", "gloss": "又。" }],
+      "translation": "空旷的山里看不见人影，只听得见人说话的回声。夕阳返照的光射进幽深的树林，又照在青青的苔藓上。",
+      "appreciation": "用「不见人」写空，用「人语响」写静，最后一抹返照的光落在青苔上，越写越幽静。",
+      "sources": ["中华书局·小学生必背古诗词75首·鹿柴（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·鹿柴（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_songyuaner", "title": "送元二使安西", "author": "王维", "dynasty": "唐", "stage": "小学",
+      "theme": ["送别", "友情"],
+      "lines": ["渭城朝雨浥轻尘", "客舍青青柳色新", "劝君更尽一杯酒", "西出阳关无故人"],
+      "pinyinLines": ["wèi chéng zhāo yǔ yì qīng chén", "kè shè qīng qīng liǔ sè xīn", "quàn jūn gèng jìn yī bēi jiǔ", "xī chū yáng guān wú gù rén"],
+      "variants": [],
+      "notes": [{ "word": "浥", "gloss": "沾湿。" }, { "word": "更尽", "gloss": "再喝完。更，再。" }, { "word": "阳关", "gloss": "古关名，在今甘肃敦煌西南，出塞必经之地。" }],
+      "translation": "渭城清晨的细雨湿润了轻扬的尘土，客舍旁的柳树青翠一新。劝您再干了这杯酒吧，西出阳关之后，就再也见不到老朋友了。",
+      "appreciation": "前两句把离别放进雨后新柳的清新画面里，后两句把千言万语压进一杯酒，「无故人」让离情一下子有了重量。",
+      "sources": ["中华书局·小学生必背古诗词75首·送元二使安西（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·送元二使安西（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    }
+  ],
+  "questions": [
+    { "id": "p_jiangnan-next-1", "type": "next", "poemId": "p_jiangnan", "difficulty": 1, "prompt": "江南可采莲，______。", "answer": "莲叶何田田", "options": ["莲叶何田田", "鱼戏莲叶间", "鱼戏莲叶东", "青青园中葵"], "explain": "出自《江南》第二句：「莲叶何田田」，写莲叶长得多么茂盛。" },
+    { "id": "p_jiangnan-next-2", "type": "next", "poemId": "p_jiangnan", "difficulty": 1, "prompt": "鱼戏莲叶南，______。", "answer": "鱼戏莲叶北", "options": ["鱼戏莲叶北", "鱼戏莲叶间", "鱼戏莲叶西", "朝露待日晞"], "explain": "出自《江南》第七句：「鱼戏莲叶南，鱼戏莲叶北」，鱼儿游遍四面八方。" },
+    { "id": "p_jiangnan-fill-1", "type": "fill", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "鱼□莲叶间", "answer": "戏", "options": ["戏", "游", "跃", "穿", "来", "聚"], "explain": "出自《江南》第三句：「鱼戏莲叶间」，「戏」字写出鱼儿嬉戏的自在。" },
+    { "id": "p_jiangnan-author-1", "type": "author", "poemId": "p_jiangnan", "difficulty": 1, "prompt": "《江南》的作者是？", "answer": "汉乐府", "options": ["汉乐府", "北朝民歌", "曹操", "蔡文姬"], "explain": "《江南》是汉代乐府民歌（见第1句「江南可采莲」），作者已不可考，署「汉乐府」。" },
+    { "id": "p_jiangnan-meaning-1", "type": "meaning", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "「莲叶何田田」的「田田」是？", "answer": "莲叶茂盛的样子", "options": ["莲叶茂盛的样子", "一块块水田", "田地的样子", "莲叶枯萎的样子"], "explain": "出自《江南》第二句：「莲叶何田田」，「田田」形容莲叶茂密挺秀。" },
+
+    { "id": "p_changgexing-next-1", "type": "next", "poemId": "p_changgexing", "difficulty": 1, "prompt": "青青园中葵，______。", "answer": "朝露待日晞", "options": ["朝露待日晞", "阳春布德泽", "万物生光辉", "江南可采莲"], "explain": "出自《长歌行》第二句：「青青园中葵，朝露待日晞」，露水等着阳光晒干。" },
+    { "id": "p_changgexing-next-2", "type": "next", "poemId": "p_changgexing", "difficulty": 1, "prompt": "少壮不努力，______。", "answer": "老大徒伤悲", "options": ["老大徒伤悲", "百川东到海", "常恐秋节至", "莲叶何田田"], "explain": "出自《长歌行》末句：「少壮不努力，老大徒伤悲」，全诗的警句。" },
+    { "id": "p_changgexing-fill-1", "type": "fill", "poemId": "p_changgexing", "difficulty": 2, "prompt": "焜黄华叶□", "answer": "衰", "options": ["衰", "枯", "落", "败", "残", "黄"], "explain": "出自《长歌行》第六句：「焜黄华叶衰」，写秋天花叶枯黄衰败。" },
+    { "id": "p_changgexing-author-1", "type": "author", "poemId": "p_changgexing", "difficulty": 1, "prompt": "「少壮不努力，老大徒伤悲」出自哪位诗人？", "answer": "汉乐府", "options": ["汉乐府", "北朝民歌", "班固", "曹操"], "explain": "出自汉代乐府民歌《长歌行》（末两句「少壮不努力，老大徒伤悲」），作者不可考。" },
+    { "id": "p_changgexing-meaning-1", "type": "meaning", "poemId": "p_changgexing", "difficulty": 2, "prompt": "「朝露待日晞」的「晞」是？", "answer": "晒干", "options": ["晒干", "天亮", "稀少", "明亮"], "explain": "出自《长歌行》第二句：「朝露待日晞」，「晞」是晒干，露水等太阳把它晒干。" },
+
+    { "id": "p_chilege-next-1", "type": "next", "poemId": "p_chilege", "difficulty": 1, "prompt": "敕勒川，______。", "answer": "阴山下", "options": ["阴山下", "天似穹庐", "笼盖四野", "青青园中葵"], "explain": "出自《敕勒歌》第二句：「敕勒川，阴山下」，点明草原的位置。" },
+    { "id": "p_chilege-next-2", "type": "next", "poemId": "p_chilege", "difficulty": 1, "prompt": "天苍苍，______。", "answer": "野茫茫", "options": ["野茫茫", "风吹草低见牛羊", "笼盖四野", "阴山下"], "explain": "出自《敕勒歌》第六句：「天苍苍，野茫茫」，天与野一望无边。" },
+    { "id": "p_chilege-fill-1", "type": "fill", "poemId": "p_chilege", "difficulty": 2, "prompt": "笼盖四□", "answer": "野", "options": ["野", "方", "面", "处", "间", "边"], "explain": "出自《敕勒歌》第四句：「笼盖四野」，天空像毡帐罩住草原四方。" },
+    { "id": "p_chilege-author-1", "type": "author", "poemId": "p_chilege", "difficulty": 1, "prompt": "《敕勒歌》的作者是？", "answer": "北朝民歌", "options": ["北朝民歌", "南朝民歌", "庾信", "鲍照"], "explain": "《敕勒歌》是南北朝时期流传的北朝民歌，作者不可考（见「敕勒川，阴山下」）。" },
+    { "id": "p_chilege-meaning-1", "type": "meaning", "poemId": "p_chilege", "difficulty": 2, "prompt": "「天似穹庐」的「穹庐」是？", "answer": "毡帐，即蒙古包", "options": ["毡帐，即蒙古包", "高高的山峰", "圆形的湖泊", "天上的宫殿"], "explain": "出自《敕勒歌》第三句：「天似穹庐」，用游牧民族的毡帐比天空。" },
+
+    { "id": "p_yonge-next-1", "type": "next", "poemId": "p_yonge", "difficulty": 1, "prompt": "鹅，鹅，鹅，______。", "answer": "曲项向天歌", "options": ["曲项向天歌", "白毛浮绿水", "红掌拨清波", "天似穹庐"], "explain": "出自《咏鹅》第二句：「鹅，鹅，鹅，曲项向天歌」，白鹅朝天歌唱。" },
+    { "id": "p_yonge-next-2", "type": "next", "poemId": "p_yonge", "difficulty": 1, "prompt": "白毛浮绿水，______。", "answer": "红掌拨清波", "options": ["红掌拨清波", "曲项向天歌", "莲叶何田田", "阴山下"], "explain": "出自《咏鹅》末句：「白毛浮绿水，红掌拨清波」，红掌划开清波。" },
+    { "id": "p_yonge-fill-1", "type": "fill", "poemId": "p_yonge", "difficulty": 2, "prompt": "曲项向天□", "answer": "歌", "options": ["歌", "唱", "鸣", "啼", "叫", "啸"], "explain": "出自《咏鹅》第二句：「曲项向天歌」，「歌」字把鹅叫写成了歌唱。" },
+    { "id": "p_yonge-author-1", "type": "author", "poemId": "p_yonge", "difficulty": 1, "prompt": "《咏鹅》的作者是？", "answer": "骆宾王", "options": ["骆宾王", "贺知章", "王勃", "杨炯"], "explain": "《咏鹅》是初唐骆宾王七岁时的作品（第1句「鹅，鹅，鹅」相传即其幼年所作）。" },
+    { "id": "p_yonge-meaning-1", "type": "meaning", "poemId": "p_yonge", "difficulty": 2, "prompt": "「曲项向天歌」的「曲项」是？", "answer": "弯着脖子", "options": ["弯着脖子", "昂着脑袋", "挺着胸膛", "拍打翅膀"], "explain": "出自《咏鹅》第二句：「曲项向天歌」，「曲」是弯曲，弯着脖子朝天唱。" },
+
+    { "id": "p_feng1-next-1", "type": "next", "poemId": "p_feng1", "difficulty": 1, "prompt": "解落三秋叶，______。", "answer": "能开二月花", "options": ["能开二月花", "过江千尺浪", "入竹万竿斜", "白毛浮绿水"], "explain": "出自《风》第二句：「解落三秋叶，能开二月花」，风既能落叶也能开花。" },
+    { "id": "p_feng1-next-2", "type": "next", "poemId": "p_feng1", "difficulty": 1, "prompt": "过江千尺浪，______。", "answer": "入竹万竿斜", "options": ["入竹万竿斜", "能开二月花", "解落三秋叶", "曲项向天歌"], "explain": "出自《风》末句：「过江千尺浪，入竹万竿斜」，写风的巨大力量。" },
+    { "id": "p_feng1-fill-1", "type": "fill", "poemId": "p_feng1", "difficulty": 2, "prompt": "入竹万竿□", "answer": "斜", "options": ["斜", "弯", "倒", "摇", "伏", "歪"], "explain": "出自《风》第四句：「入竹万竿斜」，一个「斜」字写出风吹竹林的样子。" },
+    { "id": "p_feng1-author-1", "type": "author", "poemId": "p_feng1", "difficulty": 1, "prompt": "《风》的作者是？", "answer": "李峤", "options": ["李峤", "贺知章", "骆宾王", "王勃"], "explain": "《风》是初唐诗人李峤的作品（全诗四句写风却不着一「风」字）。" },
+    { "id": "p_feng1-meaning-1", "type": "meaning", "poemId": "p_feng1", "difficulty": 2, "prompt": "「解落三秋叶」的「三秋」是？", "answer": "晚秋，农历九月", "options": ["晚秋，农历九月", "三个秋天", "三年", "早春"], "explain": "出自《风》第一句：「解落三秋叶」，「三秋」指晚秋时节。" },
+
+    { "id": "p_yongliu-next-1", "type": "next", "poemId": "p_yongliu", "difficulty": 1, "prompt": "碧玉妆成一树高，______。", "answer": "万条垂下绿丝绦", "options": ["万条垂下绿丝绦", "不知细叶谁裁出", "二月春风似剪刀", "能开二月花"], "explain": "出自《咏柳》第二句：「碧玉妆成一树高，万条垂下绿丝绦」，柳条如绿丝带。" },
+    { "id": "p_yongliu-next-2", "type": "next", "poemId": "p_yongliu", "difficulty": 1, "prompt": "不知细叶谁裁出，______。", "answer": "二月春风似剪刀", "options": ["二月春风似剪刀", "万条垂下绿丝绦", "碧玉妆成一树高", "入竹万竿斜"], "explain": "出自《咏柳》末句：「不知细叶谁裁出，二月春风似剪刀」，答得新奇。" },
+    { "id": "p_yongliu-fill-1", "type": "fill", "poemId": "p_yongliu", "difficulty": 2, "prompt": "万条垂下绿丝□", "answer": "绦", "options": ["绦", "带", "条", "线", "绳", "缕"], "explain": "出自《咏柳》第二句：「万条垂下绿丝绦」，「绦」是丝编的绳带，比柳条。" },
+    { "id": "p_yongliu-author-1", "type": "author", "poemId": "p_yongliu", "difficulty": 1, "prompt": "「二月春风似剪刀」出自哪位诗人？", "answer": "贺知章", "options": ["贺知章", "李峤", "骆宾王", "王之涣"], "explain": "出自唐代贺知章《咏柳》末句：「不知细叶谁裁出，二月春风似剪刀」。" },
+    { "id": "p_yongliu-meaning-1", "type": "meaning", "poemId": "p_yongliu", "difficulty": 2, "prompt": "「碧玉妆成一树高」的「妆」是？", "answer": "打扮，装饰", "options": ["打扮，装饰", "梳妆台", "嫁妆", "化妆品"], "explain": "出自《咏柳》第一句：「碧玉妆成一树高」，「妆」是打扮，柳树像碧玉妆成。" },
+
+    { "id": "p_huixiangoushu-next-1", "type": "next", "poemId": "p_huixiangoushu", "difficulty": 1, "prompt": "少小离家老大回，______。", "answer": "乡音无改鬓毛衰", "options": ["乡音无改鬓毛衰", "儿童相见不相识", "笑问客从何处来", "能开二月花"], "explain": "出自《回乡偶书》第二句：「少小离家老大回，乡音无改鬓毛衰」，口音未改而鬓发已白。" },
+    { "id": "p_huixiangoushu-next-2", "type": "next", "poemId": "p_huixiangoushu", "difficulty": 1, "prompt": "儿童相见不相识，______。", "answer": "笑问客从何处来", "options": ["笑问客从何处来", "乡音无改鬓毛衰", "少小离家老大回", "入竹万竿斜"], "explain": "出自《回乡偶书》末句：「儿童相见不相识，笑问客从何处来」，天真的发问。" },
+    { "id": "p_huixiangoushu-fill-1", "type": "fill", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "乡音无改鬓毛□", "answer": "衰", "options": ["衰", "白", "疏", "斑", "落", "改"], "explain": "出自《回乡偶书》第二句：「乡音无改鬓毛衰」，「衰」写鬓发稀疏斑白。" },
+    { "id": "p_huixiangoushu-author-1", "type": "author", "poemId": "p_huixiangoushu", "difficulty": 1, "prompt": "《回乡偶书》的作者是？", "answer": "贺知章", "options": ["贺知章", "李白", "王维", "孟浩然"], "explain": "《回乡偶书》是唐代贺知章辞官还乡时所作（第1句「少小离家老大回」）。" },
+    { "id": "p_huixiangoushu-meaning-1", "type": "meaning", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "「乡音无改鬓毛衰」的「乡音」是？", "answer": "家乡的口音", "options": ["家乡的口音", "乡下的音乐", "说话的声音", "乡愁的心情"], "explain": "出自《回乡偶书》第二句：「乡音无改鬓毛衰」，「乡音」即家乡口音。" },
+
+    { "id": "p_liangzhouci1-next-1", "type": "next", "poemId": "p_liangzhouci1", "difficulty": 1, "prompt": "黄河远上白云间，______。", "answer": "一片孤城万仞山", "options": ["一片孤城万仞山", "羌笛何须怨杨柳", "春风不度玉门关", "少小离家老大回"], "explain": "出自《凉州词》第二句：「黄河远上白云间，一片孤城万仞山」，写边地的高远荒凉。" },
+    { "id": "p_liangzhouci1-next-2", "type": "next", "poemId": "p_liangzhouci1", "difficulty": 1, "prompt": "羌笛何须怨杨柳，______。", "answer": "春风不度玉门关", "options": ["春风不度玉门关", "一片孤城万仞山", "黄河远上白云间", "笑问客从何处来"], "explain": "出自《凉州词》末句：「羌笛何须怨杨柳，春风不度玉门关」，怨的是春风吹不到关外。" },
+    { "id": "p_liangzhouci1-fill-1", "type": "fill", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "羌笛何须□杨柳", "answer": "怨", "options": ["怨", "悲", "叹", "诉", "唱", "吹"], "explain": "出自《凉州词》第三句：「羌笛何须怨杨柳」，「怨」字把笛声写出了情绪。" },
+    { "id": "p_liangzhouci1-author-1", "type": "author", "poemId": "p_liangzhouci1", "difficulty": 1, "prompt": "「黄河远上白云间」出自哪位诗人？", "answer": "王之涣", "options": ["王之涣", "王翰", "王昌龄", "王维"], "explain": "出自唐代王之涣《凉州词》首句：「黄河远上白云间」。" },
+    { "id": "p_liangzhouci1-meaning-1", "type": "meaning", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "「春风不度玉门关」的「度」是？", "answer": "越过", "options": ["越过", "渡河", "程度", "度过"], "explain": "出自《凉州词》末句：「春风不度玉门关」，「度」是越过，春风吹不过玉门关。" },
+
+    { "id": "p_dengguanque-next-1", "type": "next", "poemId": "p_dengguanque", "difficulty": 1, "prompt": "白日依山尽，______。", "answer": "黄河入海流", "options": ["黄河入海流", "欲穷千里目", "更上一层楼", "一片孤城万仞山"], "explain": "出自《登鹳雀楼》第二句：「白日依山尽，黄河入海流」，一落一流写尽山河。" },
+    { "id": "p_dengguanque-next-2", "type": "next", "poemId": "p_dengguanque", "difficulty": 1, "prompt": "欲穷千里目，______。", "answer": "更上一层楼", "options": ["更上一层楼", "黄河入海流", "白日依山尽", "春风不度玉门关"], "explain": "出自《登鹳雀楼》末句：「欲穷千里目，更上一层楼」，登高才能望远。" },
+    { "id": "p_dengguanque-fill-1", "type": "fill", "poemId": "p_dengguanque", "difficulty": 2, "prompt": "白日依山□", "answer": "尽", "options": ["尽", "落", "穷", "没", "沉", "下"], "explain": "出自《登鹳雀楼》第一句：「白日依山尽」，「尽」写夕阳渐渐落尽。" },
+    { "id": "p_dengguanque-author-1", "type": "author", "poemId": "p_dengguanque", "difficulty": 1, "prompt": "「白日依山尽」出自哪位诗人？", "answer": "王之涣", "options": ["王之涣", "王翰", "孟浩然", "高适"], "explain": "出自唐代王之涣《登鹳雀楼》首句：「白日依山尽，黄河入海流」。" },
+    { "id": "p_dengguanque-meaning-1", "type": "meaning", "poemId": "p_dengguanque", "difficulty": 2, "prompt": "「欲穷千里目」的「穷」是？", "answer": "达到极点，尽", "options": ["达到极点，尽", "贫穷", "穷困", "追究到底"], "explain": "出自《登鹳雀楼》第三句：「欲穷千里目」，「穷」是尽，让目光看到最远。" },
+
+    { "id": "p_chunxiao-next-1", "type": "next", "poemId": "p_chunxiao", "difficulty": 1, "prompt": "春眠不觉晓，______。", "answer": "处处闻啼鸟", "options": ["处处闻啼鸟", "夜来风雨声", "花落知多少", "黄河入海流"], "explain": "出自《春晓》第二句：「春眠不觉晓，处处闻啼鸟」，醒来处处鸟鸣。" },
+    { "id": "p_chunxiao-next-2", "type": "next", "poemId": "p_chunxiao", "difficulty": 1, "prompt": "夜来风雨声，______。", "answer": "花落知多少", "options": ["花落知多少", "处处闻啼鸟", "春眠不觉晓", "更上一层楼"], "explain": "出自《春晓》末句：「夜来风雨声，花落知多少」，由风雨声想到落花。" },
+    { "id": "p_chunxiao-fill-1", "type": "fill", "poemId": "p_chunxiao", "difficulty": 2, "prompt": "处处闻啼□", "answer": "鸟", "options": ["鸟", "雀", "莺", "燕", "鹊", "鸦"], "explain": "出自《春晓》第二句：「处处闻啼鸟」，醒来听见四处鸟叫。" },
+    { "id": "p_chunxiao-author-1", "type": "author", "poemId": "p_chunxiao", "difficulty": 1, "prompt": "《春晓》的作者是？", "answer": "孟浩然", "options": ["孟浩然", "王维", "李白", "杜甫"], "explain": "《春晓》是唐代孟浩然的作品（第1句「春眠不觉晓」写春日晨起）。" },
+    { "id": "p_chunxiao-meaning-1", "type": "meaning", "poemId": "p_chunxiao", "difficulty": 2, "prompt": "「春眠不觉晓」的「晓」是？", "answer": "天亮", "options": ["天亮", "知道", "天黑", "睡醒"], "explain": "出自《春晓》第一句：「春眠不觉晓」，「晓」是天亮，睡得香不知不觉天亮了。" },
+
+    { "id": "p_liangzhouci2-next-1", "type": "next", "poemId": "p_liangzhouci2", "difficulty": 1, "prompt": "葡萄美酒夜光杯，______。", "answer": "欲饮琵琶马上催", "options": ["欲饮琵琶马上催", "醉卧沙场君莫笑", "古来征战几人回", "黄河远上白云间"], "explain": "出自《凉州词》第二句：「葡萄美酒夜光杯，欲饮琵琶马上催」，酒与琵琶同时出场。" },
+    { "id": "p_liangzhouci2-next-2", "type": "next", "poemId": "p_liangzhouci2", "difficulty": 1, "prompt": "醉卧沙场君莫笑，______。", "answer": "古来征战几人回", "options": ["古来征战几人回", "欲饮琵琶马上催", "葡萄美酒夜光杯", "春风不度玉门关"], "explain": "出自《凉州词》末句：「醉卧沙场君莫笑，古来征战几人回」，豪语里藏着悲凉。" },
+    { "id": "p_liangzhouci2-fill-1", "type": "fill", "poemId": "p_liangzhouci2", "difficulty": 2, "prompt": "醉卧沙场君莫□", "answer": "笑", "options": ["笑", "哭", "言", "语", "醉", "归"], "explain": "出自《凉州词》第三句：「醉卧沙场君莫笑」，「笑」字透出将士的豪放。" },
+    { "id": "p_liangzhouci2-author-1", "type": "author", "poemId": "p_liangzhouci2", "difficulty": 1, "prompt": "「葡萄美酒夜光杯」出自哪位诗人？", "answer": "王翰", "options": ["王翰", "王之涣", "王昌龄", "高适"], "explain": "出自唐代王翰《凉州词》首句：「葡萄美酒夜光杯」。" },
+    { "id": "p_liangzhouci2-meaning-1", "type": "meaning", "poemId": "p_liangzhouci2", "difficulty": 2, "prompt": "「葡萄美酒夜光杯」的「夜光杯」是？", "answer": "用美玉制成的名贵酒杯", "options": ["用美玉制成的名贵酒杯", "夜里会发光的灯", "一种酒的名字", "月光下的石桌"], "explain": "出自《凉州词》第一句：「葡萄美酒夜光杯」，「夜光杯」是美玉琢成的酒杯。" },
+
+    { "id": "p_chusai-next-1", "type": "next", "poemId": "p_chusai", "difficulty": 1, "prompt": "秦时明月汉时关，______。", "answer": "万里长征人未还", "options": ["万里长征人未还", "但使龙城飞将在", "不教胡马度阴山", "葡萄美酒夜光杯"], "explain": "出自《出塞》第二句：「秦时明月汉时关，万里长征人未还」，写边患由来已久。" },
+    { "id": "p_chusai-next-2", "type": "next", "poemId": "p_chusai", "difficulty": 1, "prompt": "但使龙城飞将在，______。", "answer": "不教胡马度阴山", "options": ["不教胡马度阴山", "万里长征人未还", "秦时明月汉时关", "古来征战几人回"], "explain": "出自《出塞》末句：「但使龙城飞将在，不教胡马度阴山」，盼望良将守边。" },
+    { "id": "p_chusai-fill-1", "type": "fill", "poemId": "p_chusai", "difficulty": 2, "prompt": "万里长征人未□", "answer": "还", "options": ["还", "归", "回", "返", "至", "到"], "explain": "出自《出塞》第二句：「万里长征人未还」，「还」是归来，将士尚未回乡。" },
+    { "id": "p_chusai-author-1", "type": "author", "poemId": "p_chusai", "difficulty": 1, "prompt": "《出塞》的作者是？", "answer": "王昌龄", "options": ["王昌龄", "王之涣", "王翰", "王维"], "explain": "《出塞》是唐代王昌龄的作品（第1句「秦时明月汉时关」）。" },
+    { "id": "p_chusai-meaning-1", "type": "meaning", "poemId": "p_chusai", "difficulty": 2, "prompt": "「不教胡马度阴山」的「教」是？", "answer": "让，使", "options": ["让，使", "教育", "叫喊", "训练"], "explain": "出自《出塞》末句：「不教胡马度阴山」，「教」是让、使，不让胡马越过阴山。" },
+
+    { "id": "p_furonglou-next-1", "type": "next", "poemId": "p_furonglou", "difficulty": 1, "prompt": "寒雨连江夜入吴，______。", "answer": "平明送客楚山孤", "options": ["平明送客楚山孤", "洛阳亲友如相问", "一片冰心在玉壶", "万里长征人未还"], "explain": "出自《芙蓉楼送辛渐》第二句：「寒雨连江夜入吴，平明送客楚山孤」，写送别时的孤寂。" },
+    { "id": "p_furonglou-next-2", "type": "next", "poemId": "p_furonglou", "difficulty": 1, "prompt": "洛阳亲友如相问，______。", "answer": "一片冰心在玉壶", "options": ["一片冰心在玉壶", "平明送客楚山孤", "寒雨连江夜入吴", "不教胡马度阴山"], "explain": "出自《芙蓉楼送辛渐》末句：「洛阳亲友如相问，一片冰心在玉壶」，以冰心自明。" },
+    { "id": "p_furonglou-fill-1", "type": "fill", "poemId": "p_furonglou", "difficulty": 2, "prompt": "一片冰心在玉□", "answer": "壶", "options": ["壶", "瓶", "杯", "盘", "碗", "盅"], "explain": "出自《芙蓉楼送辛渐》末句：「一片冰心在玉壶」，玉壶冰心比喻品行纯洁。" },
+    { "id": "p_furonglou-author-1", "type": "author", "poemId": "p_furonglou", "difficulty": 1, "prompt": "「一片冰心在玉壶」出自哪位诗人？", "answer": "王昌龄", "options": ["王昌龄", "王之涣", "王翰", "李白"], "explain": "出自唐代王昌龄《芙蓉楼送辛渐》末句：「一片冰心在玉壶」。" },
+    { "id": "p_furonglou-meaning-1", "type": "meaning", "poemId": "p_furonglou", "difficulty": 2, "prompt": "「一片冰心在玉壶」的「冰心」是？", "answer": "像冰一样纯洁的心", "options": ["像冰一样纯洁的心", "冰冷的心肠", "心里很冷", "冰雕的心脏"], "explain": "出自《芙蓉楼送辛渐》末句：「一片冰心在玉壶」，「冰心」比喻心地纯洁。" },
+
+    { "id": "p_luchai-next-1", "type": "next", "poemId": "p_luchai", "difficulty": 1, "prompt": "空山不见人，______。", "answer": "但闻人语响", "options": ["但闻人语响", "返景入深林", "复照青苔上", "寒雨连江夜入吴"], "explain": "出自《鹿柴》第二句：「空山不见人，但闻人语响」，以声写静。" },
+    { "id": "p_luchai-next-2", "type": "next", "poemId": "p_luchai", "difficulty": 1, "prompt": "返景入深林，______。", "answer": "复照青苔上", "options": ["复照青苔上", "但闻人语响", "空山不见人", "一片冰心在玉壶"], "explain": "出自《鹿柴》末句：「返景入深林，复照青苔上」，夕阳余光落在青苔上。" },
+    { "id": "p_luchai-fill-1", "type": "fill", "poemId": "p_luchai", "difficulty": 2, "prompt": "空山不见□", "answer": "人", "options": ["人", "鸟", "影", "兽", "僧", "客"], "explain": "出自《鹿柴》第一句：「空山不见人」，先写看不见人，才显出山空。" },
+    { "id": "p_luchai-author-1", "type": "author", "poemId": "p_luchai", "difficulty": 1, "prompt": "《鹿柴》的作者是？", "answer": "王维", "options": ["王维", "孟浩然", "王昌龄", "孟郊"], "explain": "《鹿柴》是唐代王维辋川山水诗的代表作（第1句「空山不见人」）。" },
+    { "id": "p_luchai-meaning-1", "type": "meaning", "poemId": "p_luchai", "difficulty": 2, "prompt": "「但闻人语响」的「但」是？", "answer": "只", "options": ["只", "但是", "只要", "却"], "explain": "出自《鹿柴》第二句：「但闻人语响」，「但」是只，只听得见人声。" },
+
+    { "id": "p_songyuaner-next-1", "type": "next", "poemId": "p_songyuaner", "difficulty": 1, "prompt": "渭城朝雨浥轻尘，______。", "answer": "客舍青青柳色新", "options": ["客舍青青柳色新", "劝君更尽一杯酒", "西出阳关无故人", "但闻人语响"], "explain": "出自《送元二使安西》第二句：「渭城朝雨浥轻尘，客舍青青柳色新」，雨后柳色一新。" },
+    { "id": "p_songyuaner-next-2", "type": "next", "poemId": "p_songyuaner", "difficulty": 1, "prompt": "劝君更尽一杯酒，______。", "answer": "西出阳关无故人", "options": ["西出阳关无故人", "客舍青青柳色新", "渭城朝雨浥轻尘", "复照青苔上"], "explain": "出自《送元二使安西》末句：「劝君更尽一杯酒，西出阳关无故人」，一杯酒里全是惜别。" },
+    { "id": "p_songyuaner-fill-1", "type": "fill", "poemId": "p_songyuaner", "difficulty": 2, "prompt": "西出阳关无故□", "answer": "人", "options": ["人", "友", "朋", "知", "伴", "客"], "explain": "出自《送元二使安西》末句：「西出阳关无故人」，「故人」即老朋友。" },
+    { "id": "p_songyuaner-author-1", "type": "author", "poemId": "p_songyuaner", "difficulty": 1, "prompt": "《送元二使安西》的作者是？", "answer": "王维", "options": ["王维", "王昌龄", "孟浩然", "高适"], "explain": "《送元二使安西》是唐代王维送友人元二出使安西之作（第1句「渭城朝雨浥轻尘」）。" },
+    { "id": "p_songyuaner-meaning-1", "type": "meaning", "poemId": "p_songyuaner", "difficulty": 2, "prompt": "「劝君更尽一杯酒」的「更尽」是？", "answer": "再喝完", "options": ["再喝完", "更加尽力", "更换酒杯", "尽量多喝"], "explain": "出自《送元二使安西》第三句：「劝君更尽一杯酒」，「更尽」是再喝完这一杯。" }
+  ],
+  "skipped": []
+}

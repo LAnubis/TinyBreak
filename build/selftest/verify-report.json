@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T09:20:35.570Z",
+  "generatedAt": "2026-12-07T09:24:41.350Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.003199999928474426,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796635255048
+                "at": 1796635500584
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796635255048
+                "at": 1796635500584
               },
               {
                 "ms": 30000,
-                "at": 1796635255048
+                "at": 1796635500584
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7333333333333333,
+          "easyBlockRate": 0.5666666666666667,
           "realMoves": 2
         },
         "persist": {
@@ -929,7 +929,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 445
+          "elapsedMs": 442
         },
         "promptAfterProgress": {
           "ok": true
@@ -976,13 +976,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "O",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "O",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1126,7 +1126,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796635291640
+                "at": 1796635537273
               }
             ]
           },
@@ -1435,7 +1435,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1470,7 +1470,7 @@
           "view": true,
           "start": true,
           "linear": true,
-          "text": "小学篇 · 第 1 关 已通 0 / 20 关 · 星级 ★ 0 开始第 1 关 每关 5 题 · 3 条命 · 答错看"
+          "text": "小学 · 第 1 关 已通 0 / 20 关 · 星级 ★ 0 开始第 1 关 每关 5 题 · 3 条命 · 答错看讲"
         },
         "start": {
           "game": true,
