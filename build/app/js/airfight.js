@@ -132,12 +132,15 @@
   }
 
   /* ═══════ 实体生成 ═══════ */
+  // 第 105 轮：波次升温——初速 55%、约 7 波爬到全速；开局节奏慢热（用户："一开始太快/太多"）
+  function warmScale() { return Math.min(1, 0.55 + (S.wave - 1) * 0.075); }
+  function maxEnemies() { return Math.min(14, 3 + Math.floor((S.wave - 1) / 2)); }
   function spawnEnemy(type, x, y) {
     const def = ENEMY[type];
     const sx = x != null ? x : 24 + rng() * (CONFIG.W - 48);
     const e = {
       type, x: sx, y: y != null ? y : -def.r - 4, r: def.r, hp: def.hp, score: def.score,
-      vy: def.speed * (1 + (S.wave - 1) * 0.03), vx: (rng() - 0.5) * 30,
+      vy: def.speed * warmScale() * (1 + (S.wave - 1) * 0.02), vx: (rng() - 0.5) * 30,
       shootT: def.shootEvery ? def.shootEvery * (0.6 + rng() * 0.8) : 0,
       dead: false, wreckMs: 0,
     };
@@ -176,16 +179,19 @@
       S.fx.push({ type: 'muzzle', x: p.x, y: p.y - 22, t: 0.06, dur: 0.06, seed: rng() * 6 });
       window.TBAudio?.play('tap', { rate: 1.9 });
     }
-    // 刷怪
+    // 刷怪（第 105 轮：慢热开局——同屏上限随波次放宽、出生间隔先疏后密）
     S.spawnT -= dt;
     if (S.spawnT <= 0) {
       const cfg = levelCfg(S.levelIndex);
       const endless = S.mode === 'endless';
-      if (endless || S.kills < S.levelQuota) {
-        S.spawnT = cfg.spawnEvery * (endless ? Math.max(0.5, 1 - (S.wave - 1) * 0.05) : 1);
+      const alive = S.enemies.reduce((n, e) => n + (e.dead ? 0 : 1), 0);
+      if ((endless || S.kills < S.levelQuota) && alive < maxEnemies()) {
+        S.spawnT = cfg.spawnEvery * (2.0 - warmScale()) * (endless ? Math.max(0.6, 1 - (S.wave - 1) * 0.04) : 1);
         const w1 = cfg.w1, w2 = cfg.w2 + (endless ? S.wave * 2 : 0), w3 = cfg.w3 + (endless ? S.wave : 0);
         const roll = rng() * (w1 + w2 + w3);
         spawnEnemy(roll < w1 ? 'e1' : roll < w1 + w2 ? 'e2' : 'e3');
+      } else if (alive >= maxEnemies()) {
+        S.spawnT = 0.4; // 满员就等
       }
     }
     // 玩家子弹
