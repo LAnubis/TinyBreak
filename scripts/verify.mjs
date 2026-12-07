@@ -263,7 +263,7 @@ try {
     // 分类芯片筛选（首页方案 B）
     const chipCounts = await evalExpr(cdp, `(() => {
       const out = {};
-      for (const cat of ['all', 'zhi', 'qi', 'xian']) {
+      for (const cat of ['all', 'zhi', 'qi', 'xian', 'wen']) {
         document.querySelector('#game-chips [data-cat="' + cat + '"]').click();
         out[cat] = document.querySelectorAll('#game-grid [data-game]').length;
       }
@@ -452,10 +452,10 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 9 && chipCounts.all === 9 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 4
+    const ok = hub.panelVisible && hub.gameCards === 10 && chipCounts.all === 10 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 4 && chipCounts.wen === 1
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 9 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
+      && achHome.globalRows === 6 && achHome.gameCards === 10 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, homeG1: { ok: homeG1Ok, ...homeG1 }, weeklyOverlay: { ok: wkOvOk, ...wkOv, closed: wkOvClosed }, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1693,7 +1693,7 @@ try {
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
     const coOk = coOut.rows >= 1 && coOut.out && coIn.rows >= 1 && coIn.inn
       && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
-    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 9 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 10 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
       && coOk
       && skPlay.sorted && skPlay.homeBandGone && skPlay.sum.includes('最常玩') && skPlay.sum.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
@@ -2097,6 +2097,194 @@ try {
     record('gomoku-skill', 'gomoku', '技能对战', 'FAIL', { error: String(e) });
   }
 
+  /* ── poem（第 10 款 · 诗书闯关 P0）：入口/章节地图/5 题/结算/存档/提示复活计费/每日/飞花令 ── */
+  try {
+    const pmShots = [];
+    // 0) 题库完整性（构建期校验在浏览器侧再验一遍：接句=相邻下句、识人无双正确、选项去重、5 题/关）
+    const pmData = await evalExpr(cdp, `(() => {
+      const P = window.PoemPack;
+      const errs = [];
+      if (!P || P.poems.length < 3) errs.push('poems<3');
+      for (const q of (P ? P.questions : [])) {
+        const p = P.poems.find((x) => x.id === q.poemId);
+        if (!p) { errs.push('poemId:' + q.id); continue; }
+        if (!q.options.includes(q.answer)) errs.push('answer:' + q.id);
+        if (new Set(q.options).size !== q.options.length) errs.push('dup:' + q.id);
+        if (q.type === 'next') {
+          const m = /^(.+)，______。$/.exec(q.prompt);
+          const i = m ? p.lines.indexOf(m[1]) : -1;
+          if (i < 0 || i >= p.lines.length - 1 || p.lines[i + 1] !== q.answer) errs.push('next:' + q.id);
+        }
+        if (q.type === 'author' && q.answer !== p.author) errs.push('author:' + q.id);
+        if (q.type === 'fill' && [...q.answer].length !== 1) errs.push('fill:' + q.id);
+      }
+      for (const lv of (P ? P.levels : [])) {
+        if (!lv.boss && (!lv.questionIds || lv.questionIds.length !== 5)) errs.push('qlen:' + lv.index);
+      }
+      return { poems: P.poems.length, questions: P.questions.length, levels: P.levels.length, errs };
+    })()`);
+    // 1) 入口：大厅卡片 → 诗书闯关（章节页）
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(120);
+    await click(cdp, '#row-poem');
+    await sleep(200);
+    const pmEntry = await evalExpr(cdp, `(() => ({
+      view: !document.getElementById('view-poem').classList.contains('hidden'),
+      chapters: document.querySelectorAll('#poem-pane-chapters .pc-chapter').length,
+    }))()`);
+    pmShots.push(await shot(cdp, '60-poem-home.png'));
+    // 2) 章节 → 关卡地图：10 节点（1 当前 / 9 锁 / 1 BOSS）
+    await click(cdp, '#poem-pane-chapters .pc-chapter');
+    await sleep(150);
+    const pmMap = await evalExpr(cdp, `(() => ({
+      nodes: document.querySelectorAll('#poem-pane-map .pm-node').length,
+      boss: document.querySelectorAll('#poem-pane-map .pm-node.boss').length,
+      locked: document.querySelectorAll('#poem-pane-map .pm-node.locked').length,
+      current: document.querySelectorAll('#poem-pane-map .pm-node.current').length,
+    }))()`);
+    pmShots.push(await shot(cdp, '61-poem-map.png'));
+    await click(cdp, '#poem-pane-map .pm-node.locked');
+    await sleep(120);
+    const pmLockOk = await evalExpr(cdp, `document.getElementById('view-poemgame').classList.contains('hidden')`);
+    // 3) 第 1 关：5 题 3 命——4 对 1 错 = 2★，答错弹讲解
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await click(cdp, '#row-poem');
+    await sleep(150);
+    await click(cdp, '#poem-pane-chapters .pc-chapter');
+    await sleep(150);
+    // 钱包基准：冻结等级奖励/连携礼等顺手收入，保证本段金币断言只反映诗书闯关经济
+    await evalExpr(cdp, `(() => { window.Coins.state.levelAwarded = 999; const d = new Date(); const p = (n) => String(n).padStart(2, '0'); window.Coins.state.crossDate = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); return true; })()`);
+    const w0 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await click(cdp, '#poem-pane-map .pm-node:not(.locked)');
+    await sleep(200);
+    const pmStart = await evalExpr(cdp, `(() => ({ game: !document.getElementById('view-poemgame').classList.contains('hidden'), snap: window.__poem.snapshot() }))()`);
+    pmShots.push(await shot(cdp, '62-poem-quiz.png'));
+    for (let k = 0; k < 4; k++) {
+      await evalExpr(cdp, k === 2 ? 'window.__poem.answerWrong()' : 'window.__poem.answerCorrect()');
+      await sleep(k === 2 ? 300 : 950);
+      if (k === 2) {
+        var pmFb = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-feedback').classList.contains('hidden'), text: document.getElementById('pm-feedback').textContent.replace(/\\s+/g, ' ').trim().slice(0, 60) }))()`);
+        pmShots.push(await shot(cdp, '63-poem-feedback.png'));
+        await click(cdp, '#fb-next');
+        await sleep(250);
+      }
+    }
+    await evalExpr(cdp, 'window.__poem.answerCorrect()');
+    await sleep(1100);
+    const pmResult = await evalExpr(cdp, `(() => ({
+      open: !document.getElementById('pm-result').classList.contains('hidden'),
+      text: document.getElementById('pm-result').textContent.replace(/\\s+/g, ' ').trim().slice(0, 140),
+      snap: window.__poem.snapshot(),
+    }))()`);
+    const w1 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    pmShots.push(await shot(cdp, '64-poem-result.png'));
+    const pmWinOk = pmResult.open && pmResult.snap.correct === 4 && pmResult.snap.lives === 2 && w1 === w0 + 1 && /二星|2/.test(pmResult.text);
+    // 4) 存档：刷新后星级/诗卡/通关保留
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__poem && !!window.__gamebox', 15000);
+    await sleep(300);
+    const pmRestored = await evalExpr(cdp, `(() => {
+      const s = window.__poem.snapshot().state;
+      return { stars0: s.stars['0'], cleared0: !!s.cleared['0'], cards: s.cards.length };
+    })()`);
+    const pmPersistOk = pmRestored.stars0 === 2 && pmRestored.cleared0 && pmRestored.cards >= 1;
+    // 5) 提示计费：每局前 3 次免费，第 4 次 2 金币
+    await evalExpr(cdp, 'window.__poem.startLevel(1)');
+    await sleep(150);
+    const w2 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    for (let k = 0; k < 3; k++) await evalExpr(cdp, 'window.__poem.useHint()');
+    const w3 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await evalExpr(cdp, 'window.__poem.useHint()');
+    const w4 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    const pmHintOk = w3 === w2 && w4 === w2 - 2;
+    // 6) 失败 → 复活（20 金币/局 1 次）→ 再失败无复活（复活后只有 1 命，1 错即败）
+    for (let k = 0; k < 3; k++) {
+      await evalExpr(cdp, 'window.__poem.answerWrong()');
+      await sleep(250);
+      await click(cdp, '#fb-next');
+      await sleep(250);
+    }
+    const pmFail = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-fail').classList.contains('hidden'), hasRevive: !!document.getElementById('fail-revive') }))()`);
+    const w5 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await click(cdp, '#fail-revive');
+    await sleep(200);
+    const w6 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    const pmReviveSnap = await evalExpr(cdp, 'window.__poem.snapshot()');
+    await evalExpr(cdp, 'window.__poem.answerWrong()');
+    await sleep(250);
+    await click(cdp, '#fb-next');
+    await sleep(250);
+    const pmFail2 = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-fail').classList.contains('hidden'), hasRevive: !!document.getElementById('fail-revive') }))()`);
+    const pmReviveOk = pmFail.open && pmFail.hasRevive && w6 === w5 - 20 && pmReviveSnap.lives === 1 && pmFail2.open && !pmFail2.hasRevive;
+    await click(cdp, '#fail-retry');
+    await sleep(200);
+    // 7) 每日一诗：答对 +5（每日首次）
+    await evalExpr(cdp, 'window.__gamebox.showView("poem")');
+    await sleep(150);
+    await evalExpr(cdp, `window.GamePoem.showPane('daily')`);
+    await sleep(150);
+    const w7 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    const pmDaily = await evalExpr(cdp, `(() => {
+      const boxText = document.getElementById('poem-pane-daily').textContent;
+      const dayNo = Math.floor(Date.now() / 86400000);
+      const q = window.PoemPack.questions[dayNo % window.PoemPack.questions.length];
+      window.__poem.dailyAnswer(q.options.indexOf(q.answer));
+      return { has: /每日一诗/.test(boxText), wallet: window.Coins.state.wallet };
+    })()`);
+    const pmDailyOk = pmDaily.has && pmDaily.wallet === w7 + 5;
+    // 8) 飞花令 BOSS：3 轮 6 选 3（30 秒计时/交卷逐句反馈），全中 3★ + BOSS 首通 +5
+    await evalExpr(cdp, `(() => {
+      for (let i = 0; i <= 8; i++) window.__poem.state.cleared[i] = true;
+      const mk = (kw, yes, no) => ({ keyword: kw, options: [...yes.map((l) => ({ line: l, has: true })), ...no.map((l) => ({ line: l, has: false }))] });
+      const rounds = [
+        mk('月', ['床前明月光', '举头望明月', '月落乌啼霜满天'], ['春眠不觉晓', '白毛浮绿水', '汗滴禾下土']),
+        mk('花', ['花落知多少', '感时花溅泪', '花重锦官城'], ['床前明月光', '白毛浮绿水', '锄禾日当午']),
+        mk('春', ['春眠不觉晓', '春风不度玉门关', '春风吹又生'], ['床前明月光', '汗滴禾下土', '更上一层楼']),
+      ];
+      return window.__poem.startBoss(9, rounds);
+    })()`);
+    await sleep(200);
+    const pmBossStart = await evalExpr(cdp, `(() => ({ view: !document.getElementById('view-poemgame').classList.contains('hidden'), kw: (document.getElementById('pm-boss') || {}).textContent || '', snap: window.__poem.snapshot() }))()`);
+    pmShots.push(await shot(cdp, '65-poem-boss.png'));
+    const w8 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    for (let r = 0; r < 3; r++) {
+      for (const i of [0, 1, 2]) await evalExpr(cdp, `window.__poem.bossToggle(${i})`);
+      await evalExpr(cdp, 'window.__poem.bossSubmit()');
+      await sleep(250);
+      await click(cdp, '#fb-next');
+      await sleep(350);
+    }
+    const pmBossEnd = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-result').classList.contains('hidden'), snap: window.__poem.snapshot(), wallet: window.Coins.state.wallet, text: document.getElementById('pm-result').textContent.replace(/\\s+/g, ' ').trim().slice(0, 140) }))()`);
+    const w9 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    const pmBossOk = pmBossStart.snap.mode === 'boss' && pmBossStart.snap.boss.remain <= 30 && /月/.test(pmBossStart.kw)
+      && pmBossEnd.snap.boss.roundWins === 3 && w9 === w8 + 6 && /三星/.test(pmBossEnd.text);
+    await click(cdp, '#rs-back');   // 结算「回地图」按钮 + 清场，避免残留弹层盖住后续导航
+    await sleep(200);
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+
+    const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.chapters === 2
+      && pmMap.nodes === 10 && pmMap.boss === 1 && pmMap.locked === 9 && pmMap.current === 1 && pmLockOk
+      && pmStart.game && pmStart.snap.lives === 3
+      && pmFb.open && pmWinOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmBossOk;
+    record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
+      {
+        data: pmData,
+        entry: pmEntry,
+        map: { ok: pmMap.nodes === 10 && pmMap.boss === 1 && pmMap.locked === 9 && pmMap.current === 1 && pmLockOk, ...pmMap },
+        start: pmStart,
+        feedback: pmFb,
+        win: { ok: pmWinOk, walletDelta: w1 - w0, ...pmResult },
+        persist: { ok: pmPersistOk, ...pmRestored },
+        hint: { ok: pmHintOk, free3: w3 - w2, paid4: w4 - w2 },
+        revive: { ok: pmReviveOk, reviveCost: w6 - w5, fail2: pmFail2 },
+        daily: { ok: pmDailyOk, walletDelta: pmDaily.wallet - w7 },
+        boss: { ok: pmBossOk, remain: pmBossStart.snap.boss?.remain, wins: pmBossEnd.snap.boss?.roundWins, walletDelta: w9 - w8, text: pmBossEnd.text },
+      }, { screenshots: pmShots });
+  } catch (e) {
+    record('poem', 'poem', '诗书闯关', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -2168,8 +2356,17 @@ try {
     const afBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-airfight').classList.contains('hidden')");
     await click(cdp, '#af-menu-back'); await sleep(150);
     steps.push({ nav: '蓝天大战流程（游戏→菜单→主页）', ok: afInGame2 && afBackMenu2 });
+    await click(cdp, '#row-poem'); await sleep(200);
+    await click(cdp, '#poem-pane-chapters .pc-chapter'); await sleep(180);
+    const pmNavMap = await evalExpr(cdp, "!document.getElementById('poem-pane-map').classList.contains('hidden')");
+    await click(cdp, '#poem-pane-map .pm-node:not(.locked)'); await sleep(220);
+    const pmNavGame = await evalExpr(cdp, "!document.getElementById('view-poemgame').classList.contains('hidden')");
+    await click(cdp, '#pm-back'); await sleep(180);
+    const pmNavBack = await evalExpr(cdp, "!document.getElementById('view-poem').classList.contains('hidden')");
+    await click(cdp, '#poem-back'); await sleep(150);
+    steps.push({ nav: '诗书闯关流程（章节→地图→答题→返回主页）', ok: pmNavMap && pmNavGame && pmNavBack, map: pmNavMap, game: pmNavGame, back: pmNavBack });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（15 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（16 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

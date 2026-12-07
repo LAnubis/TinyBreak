@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T07:47:10.932Z",
+  "generatedAt": "2026-12-07T08:31:02.617Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -56,7 +56,7 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 9,
+          "gameCards": 10,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
@@ -70,7 +70,7 @@
           "noBand": true,
           "weeklyNoTop": true,
           "sign": "签到 +1",
-          "chip": "6 / 27",
+          "chip": "6 / 52",
           "lv": "⭐ Lv.130/100 XP"
         },
         "weeklyOverlay": {
@@ -81,10 +81,11 @@
           "closed": true
         },
         "chipCounts": {
-          "all": 9,
+          "all": 10,
           "zhi": 4,
           "qi": 1,
-          "xian": 4
+          "xian": 4,
+          "wen": 1
         },
         "safeArea": {
           "ok": true
@@ -106,7 +107,7 @@
         "achHierarchy": {
           "home": {
             "globalRows": 6,
-            "gameCards": 9
+            "gameCards": 10
           },
           "detail2048": 9,
           "claim": {
@@ -296,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.0034000000953674316,
+          "avgMsPerMove": 0.004,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -693,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796629653250
+                "at": 1796632281688
               }
             ],
             "clears": 1,
@@ -784,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796629653250
+                "at": 1796632281688
               },
               {
                 "ms": 30000,
-                "at": 1796629653250
+                "at": 1796632281688
               }
             ],
             "clears": 1,
@@ -845,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8333333333333334,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -928,7 +929,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 441
+          "elapsedMs": 445
         },
         "promptAfterProgress": {
           "ok": true
@@ -975,13 +976,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "S",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "S",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1117,7 +1118,7 @@
         "playStats": {
           "ok": true,
           "closedMs": 3202,
-          "rows": 9,
+          "rows": 10,
           "stats": {
             "count": 1,
             "totalMs": 3202,
@@ -1125,7 +1126,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796629691196
+                "at": 1796632317976
               }
             ]
           },
@@ -1342,7 +1343,7 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 3000,
+          "shield": 2983.3333333333335,
           "kills": 1,
           "enemies": [
             {
@@ -1434,7 +1435,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1454,9 +1455,148 @@
       }
     },
     {
+      "id": "poem",
+      "contract": "poem",
+      "name": "诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令",
+      "status": "PASS",
+      "details": {
+        "data": {
+          "poems": 5,
+          "questions": 25,
+          "levels": 20,
+          "errs": []
+        },
+        "entry": {
+          "view": true,
+          "chapters": 2
+        },
+        "map": {
+          "ok": true,
+          "nodes": 10,
+          "boss": 1,
+          "locked": 9,
+          "current": 1
+        },
+        "start": {
+          "game": true,
+          "snap": {
+            "mode": "normal",
+            "levelIdx": 0,
+            "qi": 0,
+            "lives": 3,
+            "correct": 0,
+            "over": false,
+            "hintsUsed": 0,
+            "revived": 0,
+            "boss": null,
+            "state": {
+              "stars": {},
+              "cleared": {},
+              "bossFirst": {},
+              "cards": [],
+              "chapterClear": {},
+              "cardBonus": {},
+              "stats": {
+                "correct": 0,
+                "answered": 0,
+                "clears": 0,
+                "star3": 0,
+                "bossPerfect": 0
+              },
+              "daily": {}
+            }
+          }
+        },
+        "feedback": {
+          "open": true,
+          "text": "答错了 李白 《静夜思》 · 李白 《静夜思》是唐代诗人李白的作品。 继续"
+        },
+        "win": {
+          "ok": true,
+          "walletDelta": 1,
+          "open": true,
+          "text": "★★☆ 二星通关 第 1 关 正确4 / 5 用时00:05 金币+1 诗卡新收 2 张 下一关 再玩一次 回地图",
+          "snap": {
+            "mode": "normal",
+            "levelIdx": 0,
+            "qi": 5,
+            "lives": 2,
+            "correct": 4,
+            "over": true,
+            "hintsUsed": 0,
+            "revived": 0,
+            "boss": null,
+            "state": {
+              "stars": {
+                "0": 2
+              },
+              "cleared": {
+                "0": true
+              },
+              "bossFirst": {},
+              "cards": [
+                "jingyesi",
+                "chunxiao"
+              ],
+              "chapterClear": {},
+              "cardBonus": {},
+              "stats": {
+                "correct": 4,
+                "answered": 5,
+                "clears": 1,
+                "star3": 0,
+                "bossPerfect": 0
+              },
+              "daily": {}
+            }
+          }
+        },
+        "persist": {
+          "ok": true,
+          "stars0": 2,
+          "cleared0": true,
+          "cards": 2
+        },
+        "hint": {
+          "ok": true,
+          "free3": 0,
+          "paid4": -2
+        },
+        "revive": {
+          "ok": true,
+          "reviveCost": -20,
+          "fail2": {
+            "open": true,
+            "hasRevive": false
+          }
+        },
+        "daily": {
+          "ok": true,
+          "walletDelta": 5
+        },
+        "boss": {
+          "ok": true,
+          "remain": 30,
+          "wins": 3,
+          "walletDelta": 6,
+          "text": "★★★ 三星通关 第 10 关 正确0 / 3 用时00:02 金币+6 下一关 再玩一次 回地图"
+        }
+      },
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/60-poem-home.png",
+          "build/selftest/shots/61-poem-map.png",
+          "build/selftest/shots/62-poem-quiz.png",
+          "build/selftest/shots/63-poem-feedback.png",
+          "build/selftest/shots/64-poem-result.png",
+          "build/selftest/shots/65-poem-boss.png"
+        ]
+      }
+    },
+    {
       "id": "navigation",
       "contract": "navigation",
-      "name": "全部返回键导航回归（15 条路径）",
+      "name": "全部返回键导航回归（16 条路径）",
       "status": "PASS",
       "details": {
         "steps": [
@@ -1511,6 +1651,13 @@
           {
             "nav": "蓝天大战流程（游戏→菜单→主页）",
             "ok": true
+          },
+          {
+            "nav": "诗书闯关流程（章节→地图→答题→返回主页）",
+            "ok": true,
+            "map": true,
+            "game": true,
+            "back": true
           }
         ]
       },
@@ -1562,8 +1709,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6011,
-          "after": 6011
+          "before": 6001,
+          "after": 6001
         }
       },
       "evidence": {
@@ -1587,8 +1734,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 19,
+    "passed": 20,
     "failed": 0,
-    "total": 19
+    "total": 20
   }
 }

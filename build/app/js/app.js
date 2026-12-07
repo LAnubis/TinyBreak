@@ -43,9 +43,10 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
+    if (name === 'poem' && window.GamePoem) window.GamePoem.render();
     if (name === 'modes') {
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
     }
@@ -93,6 +94,7 @@
     { cat: 'zhi', name: '益智数字' },
     { cat: 'qi', name: '棋类对弈' },
     { cat: 'xian', name: '休闲娱乐' },
+    { cat: 'wen', name: '文化修身' },
   ];
   let achDetail = null;
 
@@ -259,6 +261,7 @@
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '诗书闯关', desc: '飞花令 · 课标诗词', tag: '新游' },
   ];
   let currentCat = 'all';
 
@@ -288,6 +291,7 @@
     case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局 · 残局 ${((g.puzzleDone || []).length)} / 10` : '五连取胜得金币';
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
+      case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} / 20 关 · 诗卡 ${g.cards | 0}` : '接句 · 飞花令 · 收诗卡';
       default: return '';
     }
   }
@@ -441,7 +445,8 @@
       const ownedFruit = (window.GameSuika && window.GameSuika.ownedFruitSkins ? window.GameSuika.ownedFruitSkins().length : 1);
       const ownedBottle = (window.GameWsort ? window.GameWsort.records().ownedStyles.length : 1);
       const ownedPlane = (window.GameAirfight ? window.GameAirfight.records().ownedSkins.length : 1);
-      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9}`;
+      const ownedCards = (window.GamePoem ? window.GamePoem.cardsOwned().length : 0);
+      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane + ownedCards} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9 + 25}`;
     }
     renderGames();
     renderSkins();
@@ -537,19 +542,21 @@
     box.querySelector('#wk-report')?.addEventListener('click', () => weeklyReport());
   }
 
-  /* ── 收藏馆摘要（第 107 轮）：三店皮肤汇总 ── */
+  /* ── 收藏馆摘要（第 107 轮；第 113 轮：诗卡并入计数） ── */
   function renderCollection() {
     const box = $('#collection-summary');
     if (!box || !window.Coins) return;
     const ws = window.GameWsort ? window.GameWsort.records() : { ownedStyles: ['glass'] };
     const af = window.GameAirfight ? window.GameAirfight.records() : { ownedSkins: ['plane-player'] };
     const themes = (window.Coins.SKINS || []).length;
+    const cards = window.GamePoem ? window.GamePoem.cardsOwned().length : 0;
     box.innerHTML =
       `<div class="col-title">🏆 收藏馆</div>` +
       `<div class="col-row"><span>🎨 主题皮肤</span><b>${themes} 款可选</b></div>` +
       `<div class="col-row"><span>🧴 瓶身皮肤</span><b>${ws.ownedStyles.length} / 4</b></div>` +
       `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>` +
-      `<div class="col-hint">集齐套装解锁成就：瓶中四景 · 机库满员</div>`;
+      `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / 25</b></div>` +
+      `<div class="col-hint">集齐套装解锁成就：瓶中四景 · 机库满员 · 诗卡收藏家</div>`;
   }
 
   function renderSkins() {
@@ -1337,6 +1344,16 @@
   $('#suika-to-hub').addEventListener('click', () => showView('hub'));
 
   /* ── 蓝天大战（第 97 轮） ── */
+  /* ── 诗书闯关（第 10 款，P0） ── */
+  if (window.GamePoem) window.GamePoem.init({
+    onToast(msg) { showToast(msg); },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onGameEnd() { renderHub(); },
+  });
+
   window.GameAirfight.init({
     onGameStart() { window.Coins.markLastGame('airfight'); renderHub(); },
     onGameEnd({ mode, levelIndex, score, coinsEarned }) {

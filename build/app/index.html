@@ -18,6 +18,7 @@
 -->
 <link rel="icon" type="image/png" href="favicon.png?v=2.1">
 <link rel="stylesheet" href="css/app.css?v=2.1">
+<link rel="stylesheet" href="css/poem.css?v=2.1">
 </head>
 <body>
 <div id="app">
@@ -58,6 +59,7 @@
         <button class="chip" data-cat="zhi">益智</button>
         <button class="chip" data-cat="qi">棋类</button>
         <button class="chip" data-cat="xian">休闲</button>
+        <button class="chip" data-cat="wen">文化</button>
       </div>
       <div class="grid2" id="game-grid"></div>
       <!-- 第 111 轮：首页「最常玩/玩得最久」统计带撤下，移入设置-游戏统计页 -->
@@ -856,6 +858,48 @@
     </div>
   </div>
 
+  <!-- ═══════ 诗书闯关（第 10 款 · P0）：章节/地图/诗卡/每日 ═══════ -->
+  <div id="view-poem" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="poem-back" aria-label="返回">‹</button>
+      <div class="game-title">诗书闯关</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="poem-coin">0</span></div>
+    </header>
+    <div class="pm-tabs" id="poem-tabs">
+      <button class="pm-tab on" data-pane="chapters">闯关</button>
+      <button class="pm-tab" data-pane="cards">诗卡</button>
+      <button class="pm-tab" data-pane="daily">每日</button>
+    </div>
+    <div class="pm-scroll">
+      <div id="poem-pane-chapters"></div>
+      <div id="poem-pane-map" class="hidden"></div>
+      <div id="poem-pane-cards" class="hidden"></div>
+      <div id="poem-pane-daily" class="hidden"></div>
+    </div>
+    <!-- 诗卡详情（竖排原文/注释/译文/赏析/异文） -->
+    <div class="prompt hidden" id="poem-detail"></div>
+  </div>
+
+  <!-- ═══════ 诗书闯关 · 答题页（含飞花令 BOSS） ═══════ -->
+  <div id="view-poemgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="pm-back" aria-label="返回">‹</button>
+      <div class="game-title" id="pm-title">第 1 关</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="pm-coin">0</span></div>
+    </header>
+    <div class="pm-status">
+      <div class="pm-hearts" id="pm-hearts"></div>
+      <div class="pm-dots" id="pm-dots"></div>
+    </div>
+    <div class="pm-qcard" id="pm-qcard"></div>
+    <div class="pm-options" id="pm-options"></div>
+    <div class="pm-boss hidden" id="pm-boss"></div>
+    <div class="pm-actions"><button class="pm-hint" id="pm-hint">💡 提示</button></div>
+    <div class="prompt hidden" id="pm-feedback"></div>
+    <div class="prompt hidden" id="pm-result"></div>
+    <div class="prompt hidden" id="pm-fail"></div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -883,6 +927,8 @@
 <script src="js/storage.js?v=2.1"></script>
 <script src="js/audio.js?v=2.1"></script>
 <script src="js/coins.js?v=2.1"></script>
+<script src="js/poem-data.js?v=2.1"></script>
+<script src="js/poem.js?v=2.1"></script>
 <script src="js/game2048.js?v=2.1"></script>
 <script src="js/huarong.js?v=2.1"></script>
 <script src="js/gomoku.js?v=2.1"></script>

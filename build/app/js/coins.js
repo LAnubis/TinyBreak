@@ -120,6 +120,13 @@
     { id: 'af-5star', name: '五星机师', desc: '累计 5 关三星通关', coins: 5, game: 'airfight', done: (s) => (s.airfight?.threeStars ?? 0) >= 5, progress: (s) => ({ cur: Math.min(s.airfight?.threeStars ?? 0, 5), total: 5 }) },
     { id: 'af-20lv', name: '二十关全通', desc: '通过蓝天大战全部 20 关', coins: 12, game: 'airfight', done: (s) => (s.airfight?.bestLevel ?? 0) >= 20 },
     { id: 'af-1m', name: '百万总分', desc: '蓝天大战累计得分 1,000,000', coins: 10, game: 'airfight', done: (s) => (s.airfight?.totalScore ?? 0) >= 1000000, progress: (s) => ({ cur: Math.min(((s.airfight?.totalScore ?? 0) / 100000) | 0, 10), total: 10 }) },
+    /* 诗书闯关（第 113 轮 P0：2 章 20 关 / 25 诗卡） */
+    { id: 'poem-first', name: '初入诗门', desc: '通关诗书闯关第 1 关', coins: 2, game: 'poem', done: (s) => (s.poem?.clears ?? 0) >= 1 },
+    { id: 'poem-chapter', name: '一章通关', desc: '通关任意一章（10 关）', coins: 4, game: 'poem', done: (s) => (s.poem?.chapters ?? 0) >= 1 },
+    { id: 'poem-star3', name: '三星小诗人', desc: '累计 10 个三星关', coins: 10, game: 'poem', done: (s) => (s.poem?.star3Count ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.poem?.star3Count ?? 0, 10), total: 10 }) },
+    { id: 'poem-feihua', name: '飞花令全中', desc: '飞花令 BOSS 3 轮全对', coins: 6, game: 'poem', done: (s) => (s.poem?.bossPerfect ?? 0) >= 1 },
+    { id: 'poem-cards', name: '诗卡收藏家', desc: '解锁 15 张诗卡', coins: 8, game: 'poem', done: (s) => (s.poem?.cards ?? 0) >= 15, progress: (s) => ({ cur: Math.min(s.poem?.cards ?? 0, 15), total: 15 }) },
+    { id: 'poem-100', name: '百题斩', desc: '累计答对 100 题', coins: 8, game: 'poem', done: (s) => (s.poem?.correct ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.poem?.correct ?? 0, 100), total: 100 }) },
     /* 收藏馆（第 107 轮） */
     { id: 'collect-bottles', name: '瓶中四景', desc: '集齐清泉分流全部 4 款瓶身', coins: 5, game: 'wsort', done: (s) => (s.wsort?.ownedStyles?.length ?? 1) >= 4, progress: (s) => ({ cur: Math.min(s.wsort?.ownedStyles?.length ?? 1, 4), total: 4 }) },
     { id: 'collect-planes', name: '机库满员', desc: '集齐蓝天大战全部 9 款飞机皮肤', coins: 10, game: 'airfight', done: (s) => (s.airfight?.ownedSkins?.length ?? 1) >= 9, progress: (s) => ({ cur: Math.min(s.airfight?.ownedSkins?.length ?? 1, 9), total: 9 }) },
@@ -239,8 +246,8 @@
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';
     if (r === 'puzzle-clear') return '🧩 技能残局';
-    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块' };
-    const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行' };
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块', poem: '📜 诗书闯关' };
+    const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行', daily: '每日一诗', boss: '首领首通', cards: '集齐诗卡' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
     const m = r.match(/^([a-z0-9]+)-(.+)$/);
     if (m) {
@@ -515,7 +522,7 @@
 
   /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
   /* ── 每日挑战 + 连携奖励（第 107 轮） ── */
-  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'llk', 'tetris', 'airfight'];
+  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'llk', 'tetris', 'airfight', 'poem'];
   function todayKey() {
     const d = new Date();
     const p = (n) => String(n).padStart(2, '0');
