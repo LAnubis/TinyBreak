@@ -412,6 +412,7 @@
       $('#airfight-info').textContent = afr.bestScore > 0 ? `最高 ${afr.bestScore.toLocaleString('en-US')} 分 · 三星 ${afr.threeStars} 关` : '最高 0 分';
     }
     // 统计入口摘要（第 93 轮）
+    renderDaily();
     let gCount = 0, gMs = 0;
     for (const d of GAME_DEFS) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
     $('#row-stats-sum').textContent = gCount ? `${GAME_DEFS.length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
@@ -484,8 +485,48 @@
     }
   }
 
+  /* ── 今日挑战（第 107 轮）：9 款轮换，完成一局 +8 币 ── */
+  function renderDaily() {
+    const box = $('#daily-challenge');
+    if (!box || !window.Coins || !window.Coins.dailyChallengeInfo) return;
+    const info = window.Coins.dailyChallengeInfo();
+    const def = GAME_DEFS.find((d) => d.id === info.game);
+    const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '完成 · 可领取' : '玩一局即完成';
+    box.innerHTML =
+      `<span class="dc-em">${def ? def.em : '🎮'}</span>` +
+      `<div class="dc-txt"><div class="dc-t1">今日挑战 · ${def ? def.name : ''}</div><div class="dc-t2">${stateTxt} · +${info.coins} 金币</div></div>` +
+      `<button class="dc-btn" id="dc-claim">${info.claimed ? '已领' : info.done ? '领取' : '去玩'}</button>`;
+    box.querySelector('#dc-claim').addEventListener('click', () => {
+      if (info.claimed) return;
+      if (info.done) {
+        const r = window.Coins.claimDailyChallenge();
+        showToast(r.ok ? `📅 今日挑战 +${r.coins} 金币` : (r.reason || '未完成'));
+        renderHub();
+      } else if (def) {
+        showView(def.go);
+        showToast(`去玩「${def.name}」一局，回来领 +${info.coins} 金币`);
+      }
+    });
+  }
+
+  /* ── 收藏馆摘要（第 107 轮）：三店皮肤汇总 ── */
+  function renderCollection() {
+    const box = $('#collection-summary');
+    if (!box || !window.Coins) return;
+    const ws = window.GameWsort ? window.GameWsort.records() : { ownedStyles: ['glass'] };
+    const af = window.GameAirfight ? window.GameAirfight.records() : { ownedSkins: ['plane-player'] };
+    const themes = (window.Coins.SKINS || []).length;
+    box.innerHTML =
+      `<div class="col-title">🏆 收藏馆</div>` +
+      `<div class="col-row"><span>🎨 主题皮肤</span><b>${themes} 款可选</b></div>` +
+      `<div class="col-row"><span>🧴 瓶身皮肤</span><b>${ws.ownedStyles.length} / 4</b></div>` +
+      `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>` +
+      `<div class="col-hint">集齐套装解锁成就：瓶中四景 · 机库满员</div>`;
+  }
+
   function renderSkins() {
     renderAfSkins();
+    renderCollection();
     $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';
@@ -661,6 +702,9 @@
     }).join('') || '<div class="ps-log">暂无流水</div>';
   }
 
+  /* 连携奖励等引擎侧弹提示（第 107 轮） */
+  window.addEventListener('tinybreak-toast', (e) => showToast(e.detail));
+
   /* ── 清泉分流瓶身皮肤选择器（第 75 轮） ── */
   function renderWsortStyles() {
     const box = $('#ws-styles');
@@ -800,6 +844,13 @@
   $('#wsort-start').addEventListener('click', () => {
     const rec = window.GameWsort.records();
     window.GameWsort.newGame(rec.bestLevel | 0);
+    showView('wsortgame');
+    renderHub();
+  });
+  $('#ws-start-workshop').addEventListener('click', () => {
+    const rec = window.GameWsort.records();
+    if ((rec.bestLevel | 0) < 200) { showToast('🏭 无尽工坊：通关全部 200 关后解锁'); return; }
+    window.GameWsort.newGame((Math.floor(Math.random() * 1000000) + 1000), { workshop: true });
     showView('wsortgame');
     renderHub();
   });

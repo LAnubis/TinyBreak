@@ -203,7 +203,7 @@
     });
     // 第 83 轮：瓶子多时自动收窄瓶身，保一屏排布
     boardEl.classList.toggle('many', S.bottles.length > 10);
-    if (levelEl) levelEl.textContent = `第 ${S.levelIndex + 1} 关`;
+    if (levelEl) levelEl.textContent = S.workshop ? `🏭 工坊 · 第 ${S.workshopN} 档` : `第 ${S.levelIndex + 1} 关`;
     if (movesEl) movesEl.textContent = S.moves;
     if (timeEl) timeEl.textContent = fmtTime(elapsed());
     if (earnEl) earnEl.textContent = '+' + S.coinsEarned;
@@ -317,6 +317,8 @@
   /* ═══════ 玩法流程 ═══════ */
   function newGame(levelIndex, opts = {}) {
     S.levelIndex = Math.min(Math.max(levelIndex | 0, 0), CONFIG.levelCount - 1);
+    S.workshop = !!opts.workshop; // 第 107 轮：无尽工坊（200 关后解锁，随机可解关）
+    S.workshopN = opts.workshop ? ((window.Coins?.state?.stats?.wsort?.workshopClears | 0) + 1) : 0;
     const lv = buildLevel(S.levelIndex);
     S.bottles = lv.bottles.map((b) => b.slice());
     S.par = lv.par;
@@ -462,21 +464,26 @@
     let firstCoins = 0;
     if (window.Coins) {
       const g = window.Coins.gameStats('wsort');
-      g.clears = (g.clears | 0) + 1;
-      if (S.levelIndex + 1 > (g.bestLevel | 0)) g.bestLevel = S.levelIndex + 1;
-      if (S.elapsedMs <= 2 * 60 * 1000) g.fastClears = (g.fastClears | 0) + 1;
-      const bkey = 'bestSteps' + (S.levelIndex + 1);
-      if (!(g[bkey] > 0) || steps < (g[bkey] | 0)) g[bkey] = steps;
-      const lv = window.Coins.claimGameLevel('wsort', S.levelIndex, Math.min(20, 1 + Math.floor((S.levelIndex + 1) / 10)));
-      firstCoins = lv.coins;
-      S.coinsEarned += lv.coins;
+      if (S.workshop) {
+        // 无尽工坊（第 107 轮）：非关卡——无首通/星数，记档计数
+        g.workshopClears = (g.workshopClears | 0) + 1;
+      } else {
+        g.clears = (g.clears | 0) + 1;
+        if (S.levelIndex + 1 > (g.bestLevel | 0)) g.bestLevel = S.levelIndex + 1;
+        if (S.elapsedMs <= 2 * 60 * 1000) g.fastClears = (g.fastClears | 0) + 1;
+        const bkey = 'bestSteps' + (S.levelIndex + 1);
+        if (!(g[bkey] > 0) || steps < (g[bkey] | 0)) g[bkey] = steps;
+        const lv = window.Coins.claimGameLevel('wsort', S.levelIndex, Math.min(20, 1 + Math.floor((S.levelIndex + 1) / 10)));
+        firstCoins = lv.coins;
+        S.coinsEarned += lv.coins;
+      }
       const res = window.Coins.claimGameFinish({ moves: steps, score: 0, isRecord: star === 3 });
       S.coinsEarned += res.total | 0;
       S.newAchievements = window.Coins.commitStats();
     }
     persist();
     render();
-    if (overlayBigEl) overlayBigEl.textContent = S.levelIndex >= CONFIG.levelCount - 1 ? '🎉 二百关全通！' : `🎉 第 ${S.levelIndex + 1} 关完成！`;
+    if (overlayBigEl) overlayBigEl.textContent = S.workshop ? '🏭 工坊完成！' : (S.levelIndex >= CONFIG.levelCount - 1 ? '🎉 二百关全通！' : `🎉 第 ${S.levelIndex + 1} 关完成！`);
     if (overlaySubEl) {
       overlaySubEl.innerHTML =
         `用时 <b>${fmtTime(S.elapsedMs)}</b> · 步数 <b>${steps}</b>（求解器参考 ${S.par}） · 星级 <b>${'★'.repeat(star)}${'☆'.repeat(3 - star)}</b> · 本局金币 +${S.coinsEarned}` +
@@ -504,6 +511,7 @@
   function snapshotState() {
     return {
       levelIndex: S.levelIndex,
+      workshop: S.workshop, workshopN: S.workshopN,
       bottles: S.bottles.map((b) => b.slice()),
       moves: S.moves, par: S.par,
       undosUsed: S.undosUsed, hintsUsed: S.hintsUsed, extraBottles: S.extraBottles,
@@ -513,6 +521,8 @@
   }
   function restoreState(s) {
     S.levelIndex = Math.min(Math.max(s.levelIndex | 0, 0), CONFIG.levelCount - 1);
+    S.workshop = !!s.workshop;
+    S.workshopN = s.workshopN | 0;
     S.bottles = (s.bottles || []).map((b) => b.slice());
     S.moves = s.moves | 0;
     S.par = s.par | 0 || 1;
@@ -648,6 +658,7 @@
         clears: g.clears | 0,
         bestLevel: g.bestLevel | 0,
         fastClears: g.fastClears | 0,
+        workshopClears: g.workshopClears | 0,
         ownedStyles: Array.isArray(g.ownedStyles) ? g.ownedStyles : ['glass'],
         activeStyle: g.activeStyle || 'glass',
       };
@@ -665,6 +676,7 @@
     snapshot() {
       return {
         levelIndex: S.levelIndex,
+        workshop: !!S.workshop, workshopN: S.workshopN | 0,
         bottles: S.bottles.map((b) => b.slice()),
         moves: S.moves, par: S.par, sel: S.sel,
         over: S.over, won: S.won, started: S.started,

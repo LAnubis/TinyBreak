@@ -687,10 +687,26 @@ try {
         return { ok: buyBtns === 5 && during !== before && after === before, buyBtns, before, during, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
-    const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk;
+    // 今日挑战 + 连携奖励（第 107 轮）：全新档案下总账精确 = 挑战 8 + 连携 5 = 13
+    const dcFlow = await evalExpr(cdp, `(async () => {
+      const C = window.Coins;
+      C.state.dailyChallengeClaimed = '1970-01-01';
+      C.state.crossDate = '1970-01-01';
+      const info0 = C.dailyChallengeInfo();
+      const wA = C.state.wallet;
+      C.markLastGame(info0.game); C.playEnd(info0.game, 30000);
+      const r = C.claimDailyChallenge();
+      const r2 = C.claimDailyChallenge();
+      for (const g of ['huarong', 'sudoku', 'gomoku']) { C.markLastGame(g); C.playEnd(g, 30000); }
+      const wB = C.state.wallet;
+      return { game: info0.game, claimOk: r.ok && r.coins === 8, reject2: !r2.ok, total: wB - wA, games: C.crossCheck().games };
+    })()`);
+    const dcOk = dcFlow.claimOk && dcFlow.reject2 && dcFlow.total === 13;
+    const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk && dcOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
+        dailyChallenge: { ok: dcOk, ...dcFlow },
         dailyCycle: { ok: dailyOk, day1: d1, sameDay: d1again, day2: d2, afterGap: dGap },
         dailyStrip: stripCheck,
         gameFinishMath: { ok: finishMathOk, moves12: f1.total, moves3: f2.total, withRecord: f3.total },
@@ -1673,7 +1689,16 @@ try {
     wsShots.push(await shot(cdp, '30-wsort-flask.png'));
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
 
-    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started
+    // 无尽工坊（第 107 轮）：200 关解锁 → 随机可解关 + 工坊计数
+    await evalExpr(cdp, `window.Coins.gameStats('wsort').bestLevel = 200`);
+    await evalExpr(cdp, `window.__gamebox.showView("wsort")`);
+    await sleep(150);
+    await click(cdp, '#ws-start-workshop');
+    await sleep(250);
+    const wsWs = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { workshop: s.workshop, n: s.workshopN, bottles: s.bottles.length, label: (document.getElementById('ws-level')||{}).textContent || '' }; })()`);
+    const wsWsOk = wsWs.workshop === true && wsWs.n === 1 && wsWs.bottles >= 9 && wsWs.label.includes('工坊');
+
+    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started && wsWsOk
       && wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.first.empties === 3
       && wsCfg.last.bottles === 14 && wsCfg.last.colors <= 12 && wsCfg.last.empties >= 1
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
@@ -1689,6 +1714,7 @@ try {
     record('wsort', 'wsort', '清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档/皮肤', ok ? 'PASS' : 'FAIL',
       {
         menu: wsMenu,
+        workshop: { ok: wsWsOk, ...wsWs },
         newGame: wsNew,
         curve: { ok: wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.last.bottles === 14, ...wsCfg },
         pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder, anim: wsAnim },

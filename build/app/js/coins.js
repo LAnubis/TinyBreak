@@ -120,6 +120,9 @@
     { id: 'af-5star', name: '五星机师', desc: '累计 5 关三星通关', coins: 5, game: 'airfight', done: (s) => (s.airfight?.threeStars ?? 0) >= 5, progress: (s) => ({ cur: Math.min(s.airfight?.threeStars ?? 0, 5), total: 5 }) },
     { id: 'af-20lv', name: '二十关全通', desc: '通过蓝天大战全部 20 关', coins: 12, game: 'airfight', done: (s) => (s.airfight?.bestLevel ?? 0) >= 20 },
     { id: 'af-1m', name: '百万总分', desc: '蓝天大战累计得分 1,000,000', coins: 10, game: 'airfight', done: (s) => (s.airfight?.totalScore ?? 0) >= 1000000, progress: (s) => ({ cur: Math.min(((s.airfight?.totalScore ?? 0) / 100000) | 0, 10), total: 10 }) },
+    /* 收藏馆（第 107 轮） */
+    { id: 'collect-bottles', name: '瓶中四景', desc: '集齐清泉分流全部 4 款瓶身', coins: 5, game: 'wsort', done: (s) => (s.wsort?.ownedStyles?.length ?? 1) >= 4, progress: (s) => ({ cur: Math.min(s.wsort?.ownedStyles?.length ?? 1, 4), total: 4 }) },
+    { id: 'collect-planes', name: '机库满员', desc: '集齐蓝天大战全部 9 款飞机皮肤', coins: 10, game: 'airfight', done: (s) => (s.airfight?.ownedSkins?.length ?? 1) >= 9, progress: (s) => ({ cur: Math.min(s.airfight?.ownedSkins?.length ?? 1, 9), total: 9 }) },
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题
@@ -231,6 +234,8 @@
     if (r === 'return') return '↩ 回流奖励';
     if (r.startsWith('skin')) return '🎨 主题皮肤';
     if (r === 'af-skin') return '✈️ 飞机皮肤';
+    if (r === 'daily-challenge') return '📅 今日挑战';
+    if (r === 'cross') return '🎁 连携奖励';
     const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
@@ -427,6 +432,12 @@
     log.push({ ms: dur, at: Date.now() });
     g.playLog = log.slice(-PLAY_LOG_MAX);
     save();
+    // 连携奖励（第 107 轮）：当日玩满 3 款不同游戏自动 +5 并弹提示
+    const cross = crossCheck();
+    if (cross.rewarded) {
+      save();
+      try { window.dispatchEvent(new CustomEvent('tinybreak-toast', { detail: `🎁 连携奖励 +5 金币（今日已玩 ${cross.games} 款游戏）` })); } catch (e) { /* 忽略 */ }
+    }
     return dur;
   }
   /** 离开游戏视图时收单（中途退出也计一局） */
@@ -494,7 +505,42 @@
   }
 
   /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
-  function claimDailyChallenge() { return { coins: 0, tier: null, already: true }; }
+  /* ── 每日挑战 + 连携奖励（第 107 轮） ── */
+  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'llk', 'tetris', 'airfight'];
+  function todayKey() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function playedToday(gameId) {
+    const st = playStats(gameId);
+    const t = new Date().toDateString();
+    return st.log.some((e) => new Date(e.at).toDateString() === t);
+  }
+  function dailyChallengeInfo() {
+    const dayNo = Math.floor(Date.now() / 86400000);
+    const game = DC_GAMES[dayNo % DC_GAMES.length];
+    return { game, done: playedToday(game), claimed: state.dailyChallengeClaimed === todayKey(), coins: 8 };
+  }
+  function claimDailyChallenge() {
+    const info = dailyChallengeInfo();
+    if (!info.done) return { ok: false, reason: '先完成今日挑战' };
+    if (info.claimed) return { ok: false, reason: '今日已领取' };
+    state.dailyChallengeClaimed = todayKey();
+    earn(info.coins, 'daily-challenge');
+    return { ok: true, coins: info.coins, game: info.game };
+  }
+  /** 连携奖励：当日玩满 3 款不同游戏自动 +5（playEnd 时判定） */
+  function crossCheck() {
+    const t = new Date().toDateString();
+    const n = DC_GAMES.filter((id) => playedToday(id)).length;
+    if (n >= 3 && state.crossDate !== todayKey()) {
+      state.crossDate = todayKey();
+      earn(5, 'cross');
+      return { rewarded: true, games: n };
+    }
+    return { rewarded: false, games: n };
+  }
 
   window.Coins = {
     /** 引导初始化：从数据库载入存档（须在 TBStorage.init 之后调用） */
@@ -542,6 +588,8 @@
     resetLevels,
     restartLevelProgress,
     claimDailyChallenge,
+    dailyChallengeInfo,
+    crossCheck,
     /** 测试/调试钩子（verify 用；正常游玩不得调用） */
     debugGrant(amount) { state.wallet += amount; state.totalEarned += amount; save(); return state.wallet; },
   };

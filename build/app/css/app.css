@@ -331,6 +331,30 @@ html, body {
 .daily-pill .ds-day { white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .daily-pill .ds-dots { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 .ds-state { font-size: 11px; font-weight: 700; color: var(--accent-solid); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* 今日挑战卡（第 107 轮） */
+.daily-challenge {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px;
+  padding: 10px 10px 10px 14px; margin-bottom: 10px;
+}
+.dc-em { font-size: 22px; flex: none; }
+.dc-txt { flex: 1; min-width: 0; }
+.dc-t1 { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-t2 { font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
+.dc-btn {
+  flex: none; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 9px 15px;
+  background: var(--accent-bg); color: var(--accent-ink);
+}
+/* 收藏馆摘要（第 107 轮） */
+#collection-summary {
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 16px;
+  padding: 12px 15px; margin-bottom: 12px;
+}
+.col-title { font-size: 13px; font-weight: 800; margin-bottom: 7px; }
+.col-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); padding: 3px 0; }
+.col-row b { color: var(--accent-solid); }
+.col-hint { font-size: 10px; color: var(--text-dim); margin-top: 7px; opacity: .8; }
 /* ── 统计子页（第 93 轮）：游戏统计独立页 + 金币统计双标签 ── */
 .subpage-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .subpage-title { flex: 1; font-size: 21px; font-weight: 800; }

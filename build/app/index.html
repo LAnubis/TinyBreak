@@ -39,6 +39,8 @@
     <section class="panel" id="panel-hub">
       <!-- 第 81 轮（方案 A）：金币卡迁设置，首页只留签到条 -->
       <div class="daily-strip daily-pill" id="daily-strip"></div>
+      <!-- 今日挑战（第 107 轮） -->
+      <div class="daily-challenge" id="daily-challenge"></div>
 
       <!-- 第 70 轮：首页统计带（最常玩/玩得最久；无数据时整块隐藏） -->
       <div class="home-band hidden" id="home-stats-band">
@@ -65,6 +67,8 @@
     <!-- 面板：皮肤 -->
     <section class="panel hidden" id="panel-skins">
       <div class="sec-title"><span>皮肤商店</span><span class="sec-more" id="skin-wallet"></span></div>
+      <!-- 收藏馆摘要（第 107 轮） -->
+      <div id="collection-summary"></div>
       <div id="skin-list"></div>
       <!-- 飞机皮肤（第 102 轮）：蓝天大战 9 款（3 免费 + 6 金币） -->
       <div class="sec-title" style="margin: 16px 2px 8px;"><span>✈️ 飞机皮肤</span><span class="sec-more">蓝天大战 · 纯视觉</span></div>
@@ -680,6 +684,13 @@
           <div>
             <div class="mc-name">开始游戏</div>
             <div class="mc-desc">倒水排序 · 同色归一瓶 · 全部可解保证</div>
+          </div>
+        </button>
+        <button class="mode-card wide" id="ws-start-workshop">
+          <div class="mc-ico">🏭</div>
+          <div>
+            <div class="mc-name">无尽工坊</div>
+            <div class="mc-desc">通关 200 关解锁 · 随机可解关无限玩</div>
           </div>
         </button>
       </div>
