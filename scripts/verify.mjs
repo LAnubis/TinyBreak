@@ -1220,7 +1220,23 @@ try {
     const gmRestored = await evalExpr(cdp, 'window.__gomoku.snapshot()');
     const gmPersistOk = gmRestored.moves === gmAiReal.moves && gmRestored.mode === 'ai';
 
-    const ok = gmMenu.visible && gmMenu.variantVisible && gmMenu.cards === 8 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk && gmEdgeOk;
+    // 技能残局（第 108 轮）：P1 落子破局 + P4 爆破开路 → 首破各 +3 币
+    const pzW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const pz1 = await evalExpr(cdp, `(() => {
+      window.GameGomoku.newGame({ mode: 'puzzle', skills: true, puzzleIndex: 1 });
+      window.GameGomoku.placeAt(7, 7);
+      return { over: window.__gomoku.snapshot().over, wallet: window.__gamebox.coins.wallet, done: window.__gomoku.puzzleDone() };
+    })()`);
+    const pz4 = await evalExpr(cdp, `(() => {
+      window.GameGomoku.newGame({ mode: 'puzzle', skills: true, puzzleIndex: 4 });
+      window.GameGomoku.useSkill('blast', { r: 6, c: 2 });
+      window.GameGomoku.placeAt(7, 2);
+      return { over: window.__gomoku.snapshot().over, wallet: window.__gamebox.coins.wallet, done: window.__gomoku.puzzleDone() };
+    })()`);
+    const pzOk = pz1.over && (pz1.done || []).includes(1) && pz4.over && (pz4.done || []).includes(4)
+      && (pz1.wallet - pzW0) >= 3 && (pz4.wallet - pz1.wallet) >= 3;
+
+    const ok = gmMenu.visible && gmMenu.variantVisible && gmMenu.cards === 8 && gmTurnOk && gmUndoOk && gmWinOk && gmAiOk && gmPersistOk && gmEdgeOk && pzOk;
     record('gomoku', 'gomoku', '五子棋：模式卡/轮流落子/悔棋计费/五连判胜/AI 三档/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: gmMenu,
@@ -1229,6 +1245,7 @@ try {
         win: { ok: gmWinOk, winner: gmWin.winner, overlay: gmWin.overlay },
         ai: { ok: gmAiOk, ...gmAi, realMoves: gmAiReal.moves },
         persist: { ok: gmPersistOk, restoredMoves: gmRestored.moves },
+        puzzles: { ok: pzOk, p1: pz1, p4: pz4 },
         edgeClicks: { ok: gmEdgeOk, movesAfter: gmEdgeMoves, note: '死亡带/框外点击不得落子' },
       }, { screenshots: gmShots });
   } catch (e) {
@@ -1698,7 +1715,10 @@ try {
     const wsWs = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return { workshop: s.workshop, n: s.workshopN, bottles: s.bottles.length, label: (document.getElementById('ws-level')||{}).textContent || '' }; })()`);
     const wsWsOk = wsWs.workshop === true && wsWs.n === 1 && wsWs.bottles >= 9 && wsWs.label.includes('工坊');
 
-    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started && wsWsOk
+    const wsr = await evalExpr(cdp, `(() => { const b = window.GameSuika.book(); return { seen: b.seen.length, made: b.made.length, table: b.table.length }; })()`);
+    const afBookOk = wsr.table === 17 && wsr.seen >= 1;
+
+    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started && wsWsOk && afBookOk
       && wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.first.empties === 3
       && wsCfg.last.bottles === 14 && wsCfg.last.colors <= 12 && wsCfg.last.empties >= 1
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
@@ -1715,6 +1735,7 @@ try {
       {
         menu: wsMenu,
         workshop: { ok: wsWsOk, ...wsWs },
+        fruitBook: { ok: afBookOk, ...wsr },
         newGame: wsNew,
         curve: { ok: wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.last.bottles === 14, ...wsCfg },
         pour: { ok: wsAfter1.moves === 1 && wsAfter2.moves === 2, after1: wsAfter1, after2: wsAfter2, segOrder: wsSegOrder, anim: wsAnim },

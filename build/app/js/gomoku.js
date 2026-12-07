@@ -12,7 +12,23 @@
   'use strict';
 
   /* ═══════════════════════════ 参数（手感目标：可量化、集中管理） ═══════════════════════════ */
+  /* 技能残局（第 108 轮）：静态残局——对手不动，玩家连走/用技能连成五。
+     1=玩家（黑） 2=对手（白，摆设）；par=参考步数；首次破解每关 +3 币 */
+  const PUZZLES = [
+    { id: 1, name: '直捣黄龙', par: 1, hint: '四子连线，一步封喉', board: [[7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1]] },
+    { id: 2, name: '双路抉择', par: 2, hint: '两组三连，各补一子', board: [[7, 3, 1], [7, 4, 1], [7, 5, 1], [11, 4, 1], [11, 5, 1], [11, 6, 1]] },
+    { id: 3, name: '见缝插针', par: 1, hint: '一头被堵，走另一头', board: [[7, 2, 2], [7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1]] },
+    { id: 4, name: '破壁', par: 2, hint: '挡路子紧贴——💥 炸它旁边的空位（十字波及它）', board: [[7, 2, 2], [7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1]], skill: 'blast' },
+    { id: 5, name: '移形换影', par: 2, hint: '🌪 飞沙走石搬走挡路子', board: [[7, 2, 2], [7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1]], skill: 'move' },
+    { id: 6, name: '一击必杀', par: 1, hint: '边角四连，落子即胜', board: [[3, 9, 2], [3, 10, 1], [3, 11, 1], [3, 12, 1], [3, 13, 1]] },
+    { id: 7, name: '双龙出海', par: 1, hint: '两头四连任选其一', board: [[5, 2, 1], [5, 3, 1], [5, 4, 1], [5, 5, 1], [12, 8, 1], [12, 9, 1], [12, 10, 1], [12, 11, 1]] },
+    { id: 8, name: '声东击西', par: 2, hint: '两组被堵四连——💥 旁敲侧击开一头', board: [[7, 2, 2], [7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1], [11, 2, 2], [11, 3, 1], [11, 4, 1], [11, 5, 1], [11, 6, 1], [2, 12, 2], [13, 2, 2]], skill: 'blast' },
+    { id: 9, name: '拨云见日', par: 2, hint: '对手重兵把守——🌪 搬走挡路子', board: [[7, 2, 2], [7, 3, 1], [7, 4, 1], [7, 5, 1], [7, 6, 1], [6, 2, 2], [8, 2, 2], [5, 12, 2]], skill: 'move' },
+    { id: 10, name: '终极试炼', par: 2, hint: '三线全堵——💥 旁击开路 + 落子封喉', board: [[3, 2, 2], [3, 3, 1], [3, 4, 1], [3, 5, 1], [3, 6, 1], [8, 2, 2], [8, 3, 1], [8, 4, 1], [8, 5, 1], [8, 6, 1], [12, 2, 2], [12, 3, 1], [12, 4, 1], [12, 5, 1], [12, 6, 1], [2, 12, 2], [13, 12, 2]], skill: 'blast' },
+  ];
+
   const CONFIG = {
+
     size: 15,                        // 棋盘 15×15（用户定稿）
     storageKey: 'gomoku.state.v1',
     freeUndos: 3,                    // 每局免费悔棋次数
@@ -297,6 +313,24 @@
       this.pendingPick = null;
       this.skillUses = 0;
       this.blastUses = 0;
+      // 技能残局（第 108 轮）：静态残局——对手不动，玩家连走/用技能（重置之后装盘）
+      this.puzzleIndex = (opts.puzzleIndex | 0) > 0 ? (opts.puzzleIndex | 0) : -1;
+      if (this.puzzleIndex > 0) {
+        const pz = PUZZLES[this.puzzleIndex - 1] || PUZZLES[0];
+        this.board = Array.from({ length: N }, () => new Array(N).fill(0));
+        this.moves = [];
+        for (const [r, c, p] of pz.board) {
+          if (r >= 0 && r < N && c >= 0 && c < N) {
+            this.board[r][c] = p;
+            this.moves.push({ r, c, player: p });
+          }
+        }
+        this.turn = 1;
+        this.skillMode = true;
+        this.mana = { 1: 9999, 2: 0 };
+        this.puzzlePar = pz.par;
+        this.puzzleName = pz.name;
+      }
       this.clearFx();
       hideOverlay();
       this.rerender();
@@ -317,6 +351,7 @@
       if (makesFive(this.board, r, c, me)) return this.settleWin(me);
       if (this.moves.length >= N * N) return this.settleWin(0);
       this.turn = 3 - me;
+      if (this.mode === 'puzzle') this.turn = me; // 残局：对手不动，玩家连走
       if (this.skillMode && this.skipNext) {
         this.skipNext = false;
         this.turn = me;                       // 静如止水：对手跳过一手
@@ -512,6 +547,17 @@
     },
 
     settleWin(winner) {
+      // 残局破解（第 108 轮）：首破 +3 币
+      if (this.mode === 'puzzle' && winner === 1 && window.Coins) {
+        const g = window.Coins.gameStats('gomoku');
+        const done = Array.isArray(g.puzzleDone) ? g.puzzleDone : [];
+        if (!done.includes(this.puzzleIndex)) {
+          done.push(this.puzzleIndex);
+          g.puzzleDone = done;
+          window.Coins.earn(3, 'puzzle-clear');
+          this.coinsEarned += 3;
+        }
+      }
       this.over = true;
       this.winner = winner;
       this.thinking = false;
@@ -641,6 +687,7 @@
       statusEl.textContent = this.over
         ? (this.winner === 0 ? '平局' : this.mode === 'pvp' ? (this.winner === 1 ? '黑方胜' : '白方胜') : (this.winner === 1 ? '你赢了' : 'AI 胜'))
         : this.thinking ? 'AI 思考中…'
+        : this.mode === 'puzzle' ? `残局「${this.puzzleName || ''}」· 参考 ${this.puzzlePar || '?'} 步`
         : this.mode === 'pvp' ? (this.turn === 1 ? '轮到黑方' : '轮到白方')
         : (this.turn === 1 ? '轮到你（黑）' : 'AI 落子…');
       timeEl.textContent = fmtTime(this.elapsed());
@@ -846,6 +893,8 @@
       G.updateHud();
       G.persist();
     },
+    puzzles() { return PUZZLES.map((p) => ({ id: p.id, name: p.name, par: p.par, hint: p.hint })); },
+    puzzleDone() { return Array.isArray(window.Coins?.state?.stats?.gomoku?.puzzleDone) ? window.Coins.state.stats.gomoku.puzzleDone : []; },
     /** AI 决策（纯逻辑单测用） */
     aiMove(level) { return pickMove(G.board, 2, level || G.aiLevel); },
     makesFiveAt(r, c, p) { return makesFive(G.board, r, c, p); },

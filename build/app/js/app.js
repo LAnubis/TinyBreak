@@ -282,6 +282,7 @@
       }
       case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
       case 'suika': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')}` : '合成大西瓜得金币';
+    case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局 · 残局 ${((g.puzzleDone || []).length)} / 10` : '五连取胜得金币';
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
       default: return '';
@@ -413,6 +414,7 @@
     }
     // 统计入口摘要（第 93 轮）
     renderDaily();
+    renderPlayerLevel();
     let gCount = 0, gMs = 0;
     for (const d of GAME_DEFS) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
     $('#row-stats-sum').textContent = gCount ? `${GAME_DEFS.length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
@@ -706,6 +708,96 @@
   window.addEventListener('tinybreak-toast', (e) => showToast(e.detail));
 
   /* ── 清泉分流瓶身皮肤选择器（第 75 轮） ── */
+  /* ── 玩家等级条（第 108 轮） ── */
+  function renderPlayerLevel() {
+    const box = $('#player-level');
+    if (!box || !window.Coins || !window.Coins.playerLevelInfo) return;
+    const info = window.Coins.playerLevelInfo();
+    box.innerHTML = `<span class="pl-lv">⭐ Lv.${info.level}</span>` +
+      `<div class="pl-bar"><i style="width:${Math.round((info.into / info.need) * 100)}%"></i></div>` +
+      `<span class="pl-xp">${info.into}/${info.need} XP</span>`;
+  }
+
+  /* ── 果园图鉴（第 108 轮） ── */
+  function renderFruitBook() {
+    const grid = $('#fb-grid');
+    if (!grid || !window.GameSuika || !window.GameSuika.book) return;
+    const b = window.GameSuika.book();
+    $('#fb-info').textContent = `见过 ${b.seen.length} / 17 · 合成过 ${b.made.length} / 17`;
+    $('#fb-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
+    grid.innerHTML = b.table.map((f) => {
+      const seen = b.seen.includes(f.value);
+      const made = b.made.includes(f.value);
+      const idx = Math.round(Math.log2(f.value));
+      return `<div class="fb-tile${seen ? ' seen' : ''}"><img src="img/fruit-${idx}.png" alt=""><div class="fv">${f.value.toLocaleString('en-US')}${made ? ' ★' : ''}</div><div class="fn">${f.name}</div></div>`;
+    }).join('');
+  }
+
+  /* ── 技能残局选关（第 108 轮） ── */
+  function renderPuzzles() {
+    const grid = $('#gm-puzzles');
+    if (!grid || !window.__gomoku || !window.__gomoku.puzzles) return;
+    const done = window.__gomoku.puzzleDone();
+    grid.innerHTML = window.__gomoku.puzzles().map((p) =>
+      `<button class="pz-card${done.includes(p.id) ? ' done' : ''}" data-pz="${p.id}">` +
+      `<div class="pz-n">${done.includes(p.id) ? '✅ ' : ''}${p.id}. ${p.name}</div>` +
+      `<div class="pz-h">参考 ${p.par} 步 · ${p.hint}</div></button>`).join('');
+    grid.querySelectorAll('[data-pz]').forEach((el) => el.addEventListener('click', () => {
+      window.GameGomoku.newGame({ mode: 'puzzle', skills: true, puzzleIndex: Number(el.dataset.pz) });
+      showView('gomokugame');
+    }));
+  }
+
+  /* ── 本周战报卡片（第 108 轮）：canvas 生成 PNG，长按保存 ── */
+  function weeklyReport() {
+    const weekAgo = Date.now() - 7 * 86400000;
+    let topGame = null, topMs = 0, totalMs = 0, totalPlays = 0;
+    for (const d of GAME_DEFS) {
+      const ps = window.Coins.playStats(d.id);
+      const inWeek = ps.log.filter((e) => e.at >= weekAgo);
+      const ms = inWeek.reduce((n, e) => n + e.ms, 0);
+      totalMs += ms;
+      totalPlays += inWeek.length;
+      if (ms > topMs) { topMs = ms; topGame = d; }
+    }
+    let inc = 0, out = 0;
+    for (const e of (window.Coins.state.coinLog || [])) {
+      if (e.t < weekAgo) continue;
+      if (e.d >= 0) inc += e.d; else out += -e.d;
+    }
+    const cv = document.createElement('canvas');
+    cv.width = 750; cv.height = 1000;
+    const x = cv.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 750, 1000);
+    g.addColorStop(0, '#2b3a67'); g.addColorStop(1, '#7c3aed');
+    x.fillStyle = g; x.fillRect(0, 0, 750, 1000);
+    x.textAlign = 'center';
+    x.fillStyle = '#fff'; x.font = 'bold 52px sans-serif';
+    x.fillText('碎片小盒 · 本周战报', 375, 130);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '28px sans-serif';
+    const now = new Date(), ago = new Date(weekAgo);
+    x.fillText(`${ago.getMonth() + 1}.${ago.getDate()} - ${now.getMonth() + 1}.${now.getDate()}`, 375, 185);
+    const rows = [
+      ['🎮 总对局', `${totalPlays} 盘`],
+      ['⏱ 游玩时长', fmtDurMin(totalMs)],
+      ['🏆 玩得最多', topGame ? `${topGame.name} · ${Math.round(topMs / 60000)} 分钟` : '—'],
+      ['💰 金币收入', `+${inc.toLocaleString('en-US')}`],
+      ['💸 金币支出', `-${out.toLocaleString('en-US')}`],
+    ];
+    let y = 310;
+    for (const [k, v] of rows) {
+      x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '30px sans-serif';
+      x.fillText(k, 90, y);
+      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = 'bold 34px sans-serif';
+      x.fillText(v, 660, y);
+      y += 92;
+    }
+    x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '24px sans-serif';
+    x.fillText('TinyBreak · 离线小游戏合集', 375, 930);
+    $('#weekly-img').src = cv.toDataURL('image/png');
+    $('#weekly-overlay').classList.remove('hidden');
+  }
+
   function renderWsortStyles() {
     const box = $('#ws-styles');
     if (!box || !window.GameWsort) return;
@@ -746,6 +838,16 @@
   // 第 93 轮：统计双入口 + 子页返回 + 金币双标签
   $('#row-stats').addEventListener('click', () => switchTab('stats'));
   $('#row-costats').addEventListener('click', () => switchTab('coins'));
+  // 第 108 轮：果园图鉴 / 技能残局 / 周报
+  $('#suika-book-open').addEventListener('click', () => { renderFruitBook(); showView('fruitbook'); });
+  $('#fb-back').addEventListener('click', () => showView('suika'));
+  $('#gm-puzzle-open').addEventListener('click', () => {
+    const grid = $('#gm-puzzles');
+    grid.classList.toggle('hidden');
+    if (!grid.classList.contains('hidden')) renderPuzzles();
+  });
+  $('#weekly-btn').addEventListener('click', () => weeklyReport());
+  $('#weekly-close').addEventListener('click', () => $('#weekly-overlay').classList.add('hidden'));
   $('#stats-back').addEventListener('click', () => switchTab('settings'));
   $('#coins-back').addEventListener('click', () => switchTab('settings'));
   $('#coin-tab-out').addEventListener('click', () => { coinTab = 'out'; renderCoinStats(); });

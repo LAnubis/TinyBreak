@@ -330,8 +330,23 @@
     }
   }
 
+  /* 果园图鉴（第 108 轮）：见过/合成过双记录 */
+  function markFruit(levelIdx, made) {
+    if (!window.Coins) return;
+    const g = window.Coins.gameStats('suika');
+    const v = FRUITS[Math.min(Math.max(levelIdx | 0, 1), FRUITS.length) - 1].value;
+    const seen = Array.isArray(g.fruitSeen) ? g.fruitSeen : [];
+    if (!seen.includes(v)) { seen.push(v); g.fruitSeen = seen; }
+    if (made) {
+      const mv = Array.isArray(g.fruitMade) ? g.fruitMade : [];
+      if (!mv.includes(v)) { mv.push(v); g.fruitMade = mv; }
+    }
+  }
+
   function doMerge(a, b) {
     wakeAll(); // 合成改变堆构 → 全员唤醒（第 94 轮睡眠系统）
+    markFruit(a.level, false);
+    markFruit(b.level, false);
     a.dead = b.dead = true;
     const lv = a.level + 1;
     const ma = (a.r * a.r) * (a.r * a.r), mb = (b.r * b.r) * (b.r * b.r), mt = ma + mb;
@@ -349,6 +364,7 @@
     const f = makeFruit(lv, x, y, vx, vy);
     f.noMerge = true;
     S.fruits.push(f);
+    markFruit(lv, true); // 合成出的果记入图鉴（第 108 轮）
     const val = FRUITS[lv - 1].value;
     S.score += val;
     if (val > S.maxFruit) S.maxFruit = val;
@@ -391,6 +407,7 @@
     const px = Math.min(Math.max(x, r + 1), W - r - 1);
     S.fruits.push(makeFruit(level, px, r + 6));
     wakeAll(); // 新果入箱 → 全员唤醒（第 94 轮睡眠系统）
+    markFruit(level, false);
     S.drops++;
     window.TBAudio?.play('stone', { rate: 1.25 - (level - 1) * 0.07 }); // 落地音随果径变低
     render();
@@ -828,6 +845,15 @@
     }
   }
 
+  /* 果园图鉴（第 108 轮）：全 17 果的见过/合成过记录 */
+  Svc.book = function book() {
+    const g = window.Coins?.state?.stats?.suika || {};
+    return {
+      table: FRUITS.map((f) => ({ value: f.value, name: fruitName(f.value) })),
+      seen: Array.isArray(g.fruitSeen) ? g.fruitSeen : [],
+      made: Array.isArray(g.fruitMade) ? g.fruitMade : [],
+    };
+  };
   window.GameSuika = Svc;
 
   /* ═══════ 测试接口（verify/探针使用；盲玩不允许调用） ═══════ */

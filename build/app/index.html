@@ -41,6 +41,8 @@
       <div class="daily-strip daily-pill" id="daily-strip"></div>
       <!-- 今日挑战（第 107 轮） -->
       <div class="daily-challenge" id="daily-challenge"></div>
+      <!-- 玩家等级（第 108 轮） -->
+      <div class="player-level" id="player-level"></div>
 
       <!-- 第 70 轮：首页统计带（最常玩/玩得最久；无数据时整块隐藏） -->
       <div class="home-band hidden" id="home-stats-band">
@@ -128,6 +130,14 @@
       </div>
       <div class="coin-sum" id="coin-sum"></div>
       <div id="coin-rows"></div>
+      <!-- 周报卡片（第 108 轮） -->
+      <button class="dc-btn" id="weekly-btn" style="width:100%;margin-top:10px;padding:12px;">🧾 生成本周战报</button>
+      <div class="prompt hidden" id="weekly-overlay">
+        <div class="big">本周战报</div>
+        <img id="weekly-img" alt="战报" style="width:100%;border-radius:14px;margin:10px 0;">
+        <div class="sub">长按图片保存分享</div>
+        <div class="row"><button class="primary" id="weekly-close">关闭</button></div>
+      </div>
     </section>
 
     <nav class="tabbar" id="tabbar">
@@ -390,6 +400,13 @@
           </div>
         </button>
       </div>
+      <!-- 技能残局（第 108 轮） -->
+      <div class="daily-challenge" id="gm-puzzle-entry" style="margin: 10px 0 6px;">
+        <span class="dc-em">🧩</span>
+        <div class="dc-txt"><div class="dc-t1">技能残局 · 10 关</div><div class="dc-t2">静态残局 · 用技能破解 · 首破每关 +3 金币</div></div>
+        <button class="dc-btn" id="gm-puzzle-open">选关</button>
+      </div>
+      <div class="mode-grid hidden" id="gm-puzzles"></div>
       <div class="mode-grid hidden" id="gm-mode-grid">
         <button class="mode-card primary wide" data-gmode="ai-easy">
           <div class="mc-ico">🌱</div>
@@ -635,8 +652,28 @@
           </div>
         </button>
       </div>
+      <!-- 果园图鉴入口（第 108 轮） -->
+      <div class="daily-challenge" id="suika-book-entry" style="margin: 10px 0 6px;">
+        <span class="dc-em">🍎</span>
+        <div class="dc-txt"><div class="dc-t1">果园图鉴</div><div class="dc-t2" id="suika-book-sub">全 17 果 · 见过/合成过双记录</div></div>
+        <button class="dc-btn" id="suika-book-open">查看</button>
+      </div>
     </div>
     <div class="hint">点按或拖动松手投放水果，两个同级水果相触即合成高一级；任一水果停在红色危险线上方 1.5 秒判负。</div>
+  </div>
+
+  <!-- ═══════ 果园图鉴（第 108 轮） ═══════ -->
+  <div id="view-fruitbook" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="fb-back" aria-label="返回">‹</button>
+      <div class="game-title">果园图鉴</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="fb-coin">0</span></div>
+    </header>
+    <div class="panel">
+      <div class="sec-title"><span>合成大西瓜 · 全 17 果</span><span class="sec-more" id="fb-info"></span></div>
+      <div class="fb-grid" id="fb-grid"></div>
+      <div class="hint">亮起 = 见过；带 ★ = 亲手合成过。合成链数值翻倍：🍒 2 → … → 🍉 131072</div>
+    </div>
   </div>
 
   <!-- ═══════ 合成大西瓜 · 游戏 ═══════ -->

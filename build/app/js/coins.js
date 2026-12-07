@@ -236,6 +236,8 @@
     if (r === 'af-skin') return '✈️ 飞机皮肤';
     if (r === 'daily-challenge') return '📅 今日挑战';
     if (r === 'cross') return '🎁 连携奖励';
+    if (r === 'level-up') return '⭐ 玩家等级';
+    if (r === 'puzzle-clear') return '🧩 技能残局';
     const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
@@ -438,6 +440,12 @@
       save();
       try { window.dispatchEvent(new CustomEvent('tinybreak-toast', { detail: `🎁 连携奖励 +5 金币（今日已玩 ${cross.games} 款游戏）` })); } catch (e) { /* 忽略 */ }
     }
+    // 玩家等级（第 108 轮）
+    const lvl = levelCheck();
+    if (lvl.up > 0) {
+      save();
+      try { window.dispatchEvent(new CustomEvent('tinybreak-toast', { detail: `⭐ 玩家等级升至 Lv.${lvl.level}！+${lvl.coins} 金币` })); } catch (e) { /* 忽略 */ }
+    }
     return dur;
   }
   /** 离开游戏视图时收单（中途退出也计一局） */
@@ -532,7 +540,6 @@
   }
   /** 连携奖励：当日玩满 3 款不同游戏自动 +5（playEnd 时判定） */
   function crossCheck() {
-    const t = new Date().toDateString();
     const n = DC_GAMES.filter((id) => playedToday(id)).length;
     if (n >= 3 && state.crossDate !== todayKey()) {
       state.crossDate = todayKey();
@@ -540,6 +547,27 @@
       return { rewarded: true, games: n };
     }
     return { rewarded: false, games: n };
+  }
+
+  /* ── 玩家等级（第 108 轮）：总进度折算经验，升级 +5 币/级 ── */
+  function playerLevelInfo() {
+    const st = state.stats || {};
+    const plays = DC_GAMES.reduce((n, id) => n + ((st[id] && st[id].playCount) | 0), 0);
+    const levels = ((st.wsort && st.wsort.bestLevel) | 0) + ((st.airfight && st.airfight.bestLevel) | 0) + (state.levelProgress | 0) + ((st.gomoku && Array.isArray(st.gomoku.puzzleDone) ? st.gomoku.puzzleDone.length : 0));
+    const xp = plays * 2 + ((state.unlocked && state.unlocked.length) | 0) * 10 + levels * 2;
+    const level = Math.floor(xp / 100) + 1;
+    return { level, xp, into: xp % 100, need: 100, plays, levels };
+  }
+  function levelCheck() {
+    const info = playerLevelInfo();
+    const awarded = state.levelAwarded | 0 || 1;
+    if (info.level > awarded) {
+      const diff = info.level - awarded;
+      state.levelAwarded = info.level;
+      earn(diff * 5, 'level-up');
+      return { up: diff, coins: diff * 5, level: info.level };
+    }
+    return { up: 0, level: info.level };
   }
 
   window.Coins = {
@@ -590,6 +618,8 @@
     claimDailyChallenge,
     dailyChallengeInfo,
     crossCheck,
+    playerLevelInfo,
+    levelCheck,
     /** 测试/调试钩子（verify 用；正常游玩不得调用） */
     debugGrant(amount) { state.wallet += amount; state.totalEarned += amount; save(); return state.wallet; },
   };
