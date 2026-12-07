@@ -549,6 +549,11 @@
     }
     return { rewarded: false, games: n };
   }
+  /** 连携进度（纯查询，无副作用；首页「今日三件」用） */
+  function crossInfo() {
+    const games = DC_GAMES.filter((id) => playedToday(id)).length;
+    return { games, need: 3, done: games >= 3, rewarded: state.crossDate === todayKey(), coins: 5 };
+  }
 
   /* ── 玩家等级（第 108 轮）：总进度折算经验，升级 +5 币/级 ── */
   function playerLevelInfo() {
@@ -618,6 +623,7 @@
     restartLevelProgress,
     claimDailyChallenge,
     dailyChallengeInfo,
+    crossInfo,
     crossCheck,
     playerLevelInfo,
     levelCheck,

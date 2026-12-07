@@ -384,37 +384,59 @@ html, body {
 .pz-card.done { border-color: var(--accent-solid); }
 .pz-card .pz-n { font-size: 13px; font-weight: 800; }
 .pz-card .pz-h { font-size: 10px; color: var(--text-dim); margin-top: 3px; }
-/* 首页 F·问候区融合（第 109 轮） */
-.hero-hd {
-  background: linear-gradient(135deg, #2ee6c6, #7c3aed);
-  border-radius: 22px; padding: 15px 17px 13px; margin-bottom: 10px;
+/* 首页 G1-A（第 110 轮）：迷你身份条 + 挑战主横幅 + 今日三件 */
+.hub-mini { display: flex; align-items: center; gap: 9px; margin: 2px 0 10px; }
+.hub-mini .logo { width: 40px; height: 40px; flex: none; border-radius: 13px; font-size: 20px; }
+.hm-line { flex: 1; min-width: 0; }
+.hm-app { font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+.hm-lv { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.hm-lv .pl-lv { font-size: 10px; }
+.hm-lv .pl-bar { flex: 1; min-width: 24px; }
+.hm-lv .pl-xp { font-size: 9px; flex: none; }
+.hub-chip {
+  flex: none; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  color: var(--coin-text); background: var(--cell-bg); border: 1px solid var(--panel-border);
+  border-radius: 999px; padding: 8px 10px;
 }
-.hh-top { display: flex; align-items: center; gap: 12px; }
-.hh-top .logo { width: 50px; height: 50px; flex: none; border-radius: 15px; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: none; }
-.hh-txt { flex: 1; min-width: 0; color: #fff; }
-.hh-app { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-.hh-sub { font-size: 9px; letter-spacing: 1.2px; opacity: .85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hh-top .icon-btn { background: rgba(255,255,255,.2); color: #fff; }
-.hh-lv { margin-top: 11px; display: flex; align-items: center; gap: 9px; }
-.hero-hd .pl-lv { color: #fff; }
-.hero-hd .pl-bar { background: rgba(255,255,255,.28); }
-.hero-hd .pl-bar i { background: #fff; }
-.hero-hd .pl-xp { color: rgba(255,255,255,.9); }
-.hh-stats { display: flex; gap: 7px; margin-top: 9px; }
-.hh-s { flex: 1; min-width: 0; background: rgba(255,255,255,.18); border-radius: 11px; padding: 6px 9px; color: #fff; }
-.hh-s .k { font-size: 8.5px; opacity: .9; display: flex; gap: 4px; align-items: center; }
-.hh-s .v { font-size: 11px; font-weight: 800; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hh-s .hb-k { color: inherit; opacity: .9; font-size: 8.5px; }
-.hh-s .hb-em { font-size: 11px; }
-.hh-s .hb-n { color: #fff; }
-.hh-s .hb-m { color: #d7fff6; font-size: 9px; }
-.act-row { display: flex; gap: 8px; margin-bottom: 10px; }
-.act-row .daily-pill { flex: 1; min-width: 0; margin-bottom: 0; padding: 8px 8px 8px 12px; }
-.act-row .daily-challenge { flex: 1; min-width: 0; margin-bottom: 0; padding: 8px 8px 8px 12px; }
-.act-row .dc-txt, .act-row .ds-day { min-width: 0; }
-.act-row .dc-t1, .act-row .dc-t2, .act-row .ds-day { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.act-row .dc-em { font-size: 17px; }
-.act-row .dc-btn, .act-row .ds-btn { padding: 8px 11px; font-size: 11px; }
+/* 挑战主横幅 */
+.daily-challenge.dc-ribbon {
+  display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden;
+  color: #fff; border: 0; border-radius: 19px; padding: 14px 16px; margin-bottom: 9px;
+  background: linear-gradient(120deg, #7c3aed, #2ee6c6);
+}
+.dc-rib { flex: 1; min-width: 0; position: relative; }
+.dc-k { font-size: 9px; letter-spacing: 2px; opacity: .85; }
+.dc-1 { font-size: 16px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-2 { font-size: 10px; opacity: .85; margin-top: 2px; }
+.dc-fx { position: absolute; right: 74px; top: -4px; font-size: 62px; opacity: .16; transform: rotate(-10deg); pointer-events: none; }
+.dc-ribbon .dc-btn { flex: none; background: #fff; color: #4a2ea8; padding: 9px 16px; font-size: 11.5px; position: relative; }
+/* 今日三件 */
+.tri { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 19px; padding: 11px 12px 12px; margin-bottom: 10px; }
+.tri-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; padding: 0 2px; }
+.tri-hd .t { font-size: 11.5px; font-weight: 800; letter-spacing: .5px; }
+.tri-hd .s { margin-left: auto; font-size: 10px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tri-hd .s b { color: var(--accent-solid); }
+.tri-cells { display: flex; gap: 8px; }
+.tri-cell {
+  flex: 1; min-width: 0; text-align: center; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--cell-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 9px 6px 8px;
+}
+.tri-cell .ce { font-size: 17px; line-height: 1.1; }
+.tri-cell .cn { font-size: 10.5px; font-weight: 800; margin-top: 4px; }
+.tri-cell .cr { font-size: 9.5px; font-weight: 800; margin-top: 3px; color: var(--coin-text); }
+.tri-cell .cs { font-size: 9px; margin-top: 4px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tri-cell .bar { height: 3px; border-radius: 999px; background: var(--panel-border); overflow: hidden; margin: 6px 4px 0; }
+.tri-cell .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-solid); }
+.tri-cell.now { border-color: var(--accent-solid); box-shadow: 0 0 0 1px var(--accent-solid) inset; }
+.tri-cell.now .cs { color: var(--accent-solid); font-weight: 800; }
+.tri-cell.done { opacity: .68; cursor: default; }
+.tri-cell.done .cs { color: var(--accent-solid); }
+/* 统计带下移至游戏区之后：改按面板底色绘制（第 110 轮） */
+#home-stats-band { margin: 4px 0 14px; }
+#home-stats-band .hh-s { background: var(--cell-bg); border: 1px solid var(--panel-border); color: var(--text); }
+#home-stats-band .hb-k { color: var(--text-dim); opacity: 1; }
+#home-stats-band .hb-n { color: var(--text); }
+#home-stats-band .hb-m { color: var(--accent-solid); }
 /* 皮肤分类标签页（第 109 轮） */
 #skin-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 2px 10px; }
 #skin-tabs .chip { cursor: pointer; }

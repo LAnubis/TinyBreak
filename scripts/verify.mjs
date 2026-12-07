@@ -306,16 +306,13 @@ try {
     await evalExpr(cdp, `window.__gamebox.switchTab("hub")`);
     await sleep(150);
     const dailyFit = await evalExpr(cdp, `(() => {
-      const pill = document.getElementById('daily-strip');
-      if (!pill) return { ok: true, note: 'no pill' };
-      const btn = pill.querySelector('button');
-      if (btn) btn.textContent = '今日已签 ✓';
-      pill.querySelectorAll('*').forEach((el) => { el.style.fontSize = '22px'; });
-      const overflow = pill.scrollWidth > pill.clientWidth + 1;
-      const pr = pill.getBoundingClientRect();
-      const br = btn ? btn.getBoundingClientRect() : null;
-      const btnInside = !br || (br.right <= pr.right + 1 && br.left >= pr.left - 1);
-      return { ok: !overflow && btnInside, overflow, btnInside, scrollW: pill.scrollWidth, clientW: pill.clientWidth, pillW: Math.round(pr.width) };
+      const card = document.getElementById('daily-tasks');
+      if (!card) return { ok: false, note: 'no card' };
+      const cells = card.querySelector('.tri-cells');
+      card.querySelectorAll('.tri-cell').forEach((el) => { el.style.fontSize = '20px'; });
+      const overflow = cells.scrollWidth > cells.clientWidth + 1;
+      const overflowCard = card.scrollWidth > card.clientWidth + 1;
+      return { ok: !overflow && !overflowCard, overflow, overflowCard, scrollW: cells.scrollWidth, clientW: cells.clientWidth };
     })()`);
     await shot(cdp, '33-daily-pill-bigfont.png');
     await evalExpr(cdp, `window.__gamebox.renderHub()`);
@@ -324,6 +321,25 @@ try {
     }
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
+    // 第 110 轮 G1-A 首页结构：迷你身份条（无外层面头）+ 挑战主横幅 + 今日三件 + 收藏徽章
+    const homeG1 = await evalExpr(cdp, `(() => {
+      const hd = document.querySelector('#view-hub > header');
+      const mini = document.querySelector('#panel-hub .hub-mini');
+      const rib = document.getElementById('daily-challenge');
+      const cells = document.querySelectorAll('#daily-tasks .tri-cell').length;
+      const chip = document.getElementById('hub-col-count');
+      const lv = document.getElementById('player-level').textContent;
+      return {
+        headerHidden: !!hd && hd.classList.contains('hidden'),
+        mini: !!mini,
+        ribbon: !!rib && rib.classList.contains('dc-ribbon') && /今日挑战/.test(rib.textContent),
+        cells,
+        chip: chip ? chip.textContent.trim() : '',
+        lv: lv.replace(/\\s+/g, ' ').trim(),
+      };
+    })()`);
+    const homeG1Ok = homeG1.headerHidden && homeG1.mini && homeG1.ribbon && homeG1.cells === 3
+      && /\d+\s*\/\s*\d+/.test(homeG1.chip) && /Lv\./.test(homeG1.lv);
     const shots = [await shot(cdp, '01-hub.png')];
     // 真实点击进入 2048 → 模式选择方块 → 经典
     await click(cdp, '#row-2048');
@@ -395,12 +411,12 @@ try {
     await sleep(150);
 
     const ok = hub.panelVisible && hub.gameCards === 9 && chipCounts.all === 9 && chipCounts.zhi === 4 && chipCounts.qi === 1 && chipCounts.xian === 4
-      && dailyFit.ok
+      && dailyFit.ok && homeG1Ok
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === 9 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
-    record('render', 'render', '大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
-      { hub, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
+    record('render', 'render', '大厅 G1-A（迷你身份条+挑战主横幅+今日三件）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
+      { hub, homeG1: { ok: homeG1Ok, ...homeG1 }, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
   } catch (e) {
     record('render', 'render', '渲染与进入游戏', 'FAIL', { error: String(e) });
   }
@@ -554,19 +570,21 @@ try {
     const dGap = JSON.parse(await evalExpr(cdp, `JSON.stringify(window.Coins.claimDaily('2026-01-05'))`));
     const dailyOk = d1.amount === 1 && d1.day === 1 && d1again === null
       && d2.amount === 2 && d2.day === 2 && dGap.amount === 1 && dGap.day === 1;
-    // 签到条（第 56 轮手动签到）：真实点击按钮签到 → 变"已签"
+    // 签到（第 110 轮：首页「今日三件」卡里的签到格）真实点击 → 变已完成
     const stripCheck = await evalExpr(cdp, `(async () => {
       try {
         window.__gamebox.renderHub();
-        const btn = document.getElementById('daily-claim-btn');
-        if (!btn) return { ok: false, reason: 'no strip' };
-        if (!btn.textContent.includes('已签')) {
-          btn.click();
-          await new Promise((r) => setTimeout(r, 120));
+        const cell = document.querySelector('#daily-tasks [data-task="sign"]');
+        if (!cell) {
+          const done = document.querySelector('#daily-tasks .tri-cell.done');
+          return { ok: !!done, reason: done ? '已签过' : 'no sign cell', text: done ? done.textContent.replace(/\\s+/g, ' ').trim().slice(0, 24) : '' };
         }
+        cell.click();
+        await new Promise((r) => setTimeout(r, 150));
         window.__gamebox.renderHub();
-        const btn2 = document.getElementById('daily-claim-btn');
-        return { ok: !!btn2 && btn2.textContent.includes('已签'), text: btn2 ? btn2.textContent.slice(0, 16) : '' };
+        const ok = !!document.querySelector('#daily-tasks .tri-cell.done');
+        const txt = (document.querySelector('#daily-tasks') || {}).textContent || '';
+        return { ok, text: txt.replace(/\\s+/g, ' ').trim().slice(0, 48) };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
     await evalExpr(cdp, 'window.Coins.claimDaily()');   // 签到日期同步回真实今天，避免后续 reload 自动签到干扰钱包断言

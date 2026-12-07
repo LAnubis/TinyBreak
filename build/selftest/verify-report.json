@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T06:06:34.444Z",
+  "generatedAt": "2026-12-07T06:23:26.359Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,7 +43,7 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅方案B（分类芯片+双列卡片）/成就七标签/模式选择/进入 2048",
+      "name": "大厅 G1-A（迷你身份条+挑战主横幅+今日三件）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
@@ -52,6 +52,15 @@
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
+        },
+        "homeG1": {
+          "ok": true,
+          "headerHidden": true,
+          "mini": true,
+          "ribbon": true,
+          "cells": 3,
+          "chip": "6 / 27",
+          "lv": "⭐ Lv.130/100 XP"
         },
         "chipCounts": {
           "all": 9,
@@ -71,10 +80,9 @@
         "dailyFitBigFont": {
           "ok": true,
           "overflow": false,
-          "btnInside": true,
-          "scrollW": 170,
-          "clientW": 170,
-          "pillW": 172
+          "overflowCard": false,
+          "scrollW": 326,
+          "clientW": 326
         },
         "achHierarchy": {
           "home": {
@@ -268,7 +276,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.004399999976158142,
+          "avgMsPerMove": 0.003799999952316284,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -336,7 +344,7 @@
           "claimOk": true,
           "reject2": true,
           "total": 13,
-          "games": 4
+          "games": 5
         },
         "skinTabs": {
           "ok": true,
@@ -367,7 +375,7 @@
         },
         "dailyStrip": {
           "ok": true,
-          "text": "今日已签 ✓"
+          "text": "今日三件还剩 13 金币可拿📅签到+1已领 ✓🧩今日挑战+8还没玩 · 去玩🎮连携+52/"
         },
         "gameFinishMath": {
           "ok": true,
@@ -665,7 +673,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796623613091
+                "at": 1796624626168
               }
             ],
             "clears": 1,
@@ -756,11 +764,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796623613091
+                "at": 1796624626168
               },
               {
                 "ms": 30000,
-                "at": 1796623613091
+                "at": 1796624626168
               }
             ],
             "clears": 1,
@@ -817,7 +825,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -900,7 +908,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 445
         },
         "promptAfterProgress": {
           "ok": true
@@ -947,13 +955,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "J",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "J",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1088,16 +1096,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3204,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3204,
+            "lastMs": 3204,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796623649554
+                "ms": 3204,
+                "at": 1796624662827
               }
             ]
           },
@@ -1285,7 +1293,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1318,8 +1326,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 179.89676097861957,
+              "y": 300.9625,
               "hp": -9,
               "dead": true
             }
@@ -1405,7 +1413,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 7
+          "used": 8
         },
         "persist": {
           "ok": true,

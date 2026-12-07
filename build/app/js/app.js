@@ -36,6 +36,9 @@
     for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
       v.classList.toggle('hidden', v.id !== 'view-' + name);
     }
+    // 第 110 轮：大厅自带迷你身份条，外层面头在 hub 隐藏（切页签与返回大厅两条路径都要管）
+    const hubHd = document.querySelector('#view-hub > header');
+    if (hubHd) hubHd.classList.toggle('hidden', name === 'hub');
     if (name === 'game') window.Game2048.layout(true);
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
@@ -440,27 +443,23 @@
         $('#hs2-val').textContent = fmtDurMin(topTime.ps.totalMs);
       }
     }
-    // 每日签到条（第 56 轮：手动签到；第 81 轮首页留签到条、金币卡迁设置）
+    // 每日签到（第 56 轮手动签到；第 110 轮首页并进「今日三件」卡，设置页保留 7 天点阵）
     const di = window.Coins.dailyInfo();
     const dsDots = Array.from({ length: 7 }, (_, i) => `<i class="${i < di.day ? 'on' : ''}">${i + 1}</i>`).join('');
-    const ds = $('#daily-strip');
-    if (ds) {
-      ds.innerHTML = `
-        <div class="ds-day">📅 第 ${di.day}/7 天 · 累计 ${di.totalClaims} 天</div>
-        <div class="ds-dots">${dsDots}</div>
-        <button id="daily-claim-btn" class="ds-btn${di.claimed ? ' done' : ''}" ${di.claimed ? 'disabled' : ''}>${di.claimed ? '今日已签 ✓' : `签到 +${di.amount}`}</button>`;
-      $('#daily-claim-btn')?.addEventListener('click', () => {
-        const r = window.Coins.claimDaily();
-        if (r) showToast(`📅 签到成功 +${r.amount} 金币（第 ${r.day} 天）`);
-        renderHub();
-      });
-    }
     const dss = $('#daily-strip-set');
     if (dss) {
       dss.innerHTML = `
         <div class="ds-day">📅 第 ${di.day}/7 天 · 累计 ${di.totalClaims} 天</div>
         <div class="ds-dots">${dsDots}</div>
         <div class="ds-state">${di.claimed ? '今日已签 ✓' : '今日未签 · 去首页签到'}</div>`;
+    }
+    renderDailyTasks();
+    if ($('#hub-col-count')) {
+      const ownedTheme = (window.Coins.SKINS || []).filter((k) => window.Coins.owns(k.id)).length;
+      const ownedFruit = (window.GameSuika && window.GameSuika.ownedFruitSkins ? window.GameSuika.ownedFruitSkins().length : 1);
+      const ownedBottle = (window.GameWsort ? window.GameWsort.records().ownedStyles.length : 1);
+      const ownedPlane = (window.GameAirfight ? window.GameAirfight.records().ownedSkins.length : 1);
+      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9}`;
     }
     renderGames();
     renderSkins();
@@ -487,17 +486,19 @@
     }
   }
 
-  /* ── 今日挑战（第 107 轮）：9 款轮换，完成一局 +8 币 ── */
+  /* ── 今日挑战（第 107 轮）：9 款轮换，完成一局 +8 币（第 110 轮升为首页主横幅） ── */
   function renderDaily() {
     const box = $('#daily-challenge');
     if (!box || !window.Coins || !window.Coins.dailyChallengeInfo) return;
     const info = window.Coins.dailyChallengeInfo();
     const def = GAME_DEFS.find((d) => d.id === info.game);
-    const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '完成 · 可领取' : '玩一局即完成';
+    const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '已完成 · 可领取' : '玩一局即完成';
     box.innerHTML =
-      `<span class="dc-em">${def ? def.em : '🎮'}</span>` +
-      `<div class="dc-txt"><div class="dc-t1">今日挑战 · ${def ? def.name : ''}</div><div class="dc-t2">${stateTxt} · +${info.coins} 金币</div></div>` +
-      `<button class="dc-btn" id="dc-claim">${info.claimed ? '已领' : info.done ? '领取' : '去玩'}</button>`;
+      `<div class="dc-rib"><div class="dc-k">今日挑战 · 9 款轮换</div>` +
+      `<div class="dc-1">${def ? def.name : ''} · 玩一局</div>` +
+      `<div class="dc-2">${stateTxt} · +${info.coins} 金币</div></div>` +
+      `<span class="dc-fx">${def ? def.em : '🎮'}</span>` +
+      `<button class="dc-btn" id="dc-claim">${info.claimed ? '已领 ✓' : info.done ? '领取' : '去玩 →'}</button>`;
     box.querySelector('#dc-claim').addEventListener('click', () => {
       if (info.claimed) return;
       if (info.done) {
@@ -508,6 +509,65 @@
         showView(def.go);
         showToast(`去玩「${def.name}」一局，回来领 +${info.coins} 金币`);
       }
+    });
+  }
+
+  /* ── 今日三件（第 110 轮）：签到 / 今日挑战 / 连携 的状态卡 ── */
+  function renderDailyTasks() {
+    const box = $('#daily-tasks');
+    if (!box || !window.Coins) return;
+    const di = window.Coins.dailyInfo();
+    const dc = window.Coins.dailyChallengeInfo();
+    const cx = window.Coins.crossInfo ? window.Coins.crossInfo() : { games: 0, need: 3, done: false, rewarded: false, coins: 5 };
+    const leftCoins = (di.claimed ? 0 : di.amount) + (dc.claimed ? 0 : dc.coins) + (cx.rewarded ? 0 : cx.coins);
+    const leftN = (di.claimed ? 0 : 1) + (dc.claimed ? 0 : 1) + (cx.rewarded ? 0 : 1);
+    const hint = leftCoins > 0 ? `还剩 <b>${leftCoins} 金币</b>可拿` : '今日三件已领完 ✓';
+
+    const signCell = di.claimed
+      ? `<div class="tri-cell done"><div class="ce">📅</div><div class="cn">签到</div><div class="cr">+${di.amount}</div><div class="cs">已领 ✓</div></div>`
+      : `<button class="tri-cell now" data-task="sign"><div class="ce">📅</div><div class="cn">签到</div><div class="cr">+${di.amount}</div><div class="cs">第 ${di.day}/7 天 · 领取</div></button>`;
+
+    let dcCell;
+    if (dc.claimed) {
+      dcCell = `<div class="tri-cell done"><div class="ce">🧩</div><div class="cn">今日挑战</div><div class="cr">+${dc.coins}</div><div class="cs">已领 ✓</div></div>`;
+    } else if (dc.done) {
+      dcCell = `<button class="tri-cell now" data-task="dc"><div class="ce">🧩</div><div class="cn">今日挑战</div><div class="cr">+${dc.coins}</div><div class="cs">已完成 · 领取</div></button>`;
+    } else {
+      dcCell = `<button class="tri-cell" data-task="dc"><div class="ce">🧩</div><div class="cn">今日挑战</div><div class="cr">+${dc.coins}</div><div class="cs">还没玩 · 去玩</div></button>`;
+    }
+
+    const pct = Math.min(100, Math.round((cx.games / cx.need) * 100));
+    const cxCell = cx.rewarded
+      ? `<div class="tri-cell done"><div class="ce">🎮</div><div class="cn">连携</div><div class="cr">+${cx.coins}</div><div class="cs">已领 ✓</div></div>`
+      : `<button class="tri-cell${cx.done ? ' now' : ''}" data-task="cross"><div class="ce">🎮</div><div class="cn">连携</div><div class="cr">+${cx.coins}</div><div class="cs">${cx.games}/${cx.need} 款</div><div class="bar"><i style="width:${pct}%"></i></div></button>`;
+
+    box.innerHTML =
+      `<div class="tri-hd"><div class="t">今日三件</div><div class="s">${hint}</div></div>` +
+      `<div class="tri-cells">${signCell}${dcCell}${cxCell}</div>`;
+
+    box.querySelector('[data-task="sign"]')?.addEventListener('click', () => {
+      const r = window.Coins.claimDaily();
+      if (r) showToast(`📅 签到成功 +${r.amount} 金币（第 ${r.day} 天）`);
+      renderHub();
+    });
+    box.querySelector('[data-task="dc"]')?.addEventListener('click', () => {
+      const info = window.Coins.dailyChallengeInfo();
+      if (info.claimed) return;
+      if (info.done) {
+        const r = window.Coins.claimDailyChallenge();
+        showToast(r.ok ? `📅 今日挑战 +${r.coins} 金币` : (r.reason || '未完成'));
+        renderHub();
+        return;
+      }
+      const def = GAME_DEFS.find((d) => d.id === info.game);
+      if (def) {
+        showView(def.go);
+        showToast(`去玩「${def.name}」一局，回来领 +${info.coins} 金币`);
+      }
+    });
+    box.querySelector('[data-task="cross"]')?.addEventListener('click', () => {
+      const c = window.Coins.crossInfo ? window.Coins.crossInfo() : { games: 0, need: 3 };
+      showToast(c.done ? '🎮 连携已完成' : `🎮 今天玩满 ${c.need} 款不同游戏自动 +5（已 ${c.games} 款）`);
     });
   }
 
@@ -905,6 +965,8 @@
     if (btn) showSkinTab(btn.dataset.skin);
   });
   $('#btn-to-settings-2')?.addEventListener('click', () => switchTab('settings'));
+  // 第 110 轮：收藏馆从首页横幅降级为头部小徽章（点进皮肤店，那里有完整收藏摘要）
+  $('#btn-collection')?.addEventListener('click', () => { switchTab('skins'); showSkinTab('app'); });
   $('#stats-back').addEventListener('click', () => switchTab('settings'));
   $('#coins-back').addEventListener('click', () => switchTab('settings'));
   $('#coin-tab-out').addEventListener('click', () => { coinTab = 'out'; renderCoinStats(); });

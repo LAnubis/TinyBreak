@@ -35,26 +35,22 @@
       <button class="icon-btn" id="btn-to-settings" aria-label="设置">⚙️</button>
     </header>
 
-    <!-- 面板：大厅（第 109 轮：首页 F——信息融进渐变 hero，动作收一行） -->
+    <!-- 面板：大厅（第 110 轮 G1-A：迷你身份条 + 挑战主横幅 + 今日三件 + 游戏区） -->
     <section class="panel" id="panel-hub">
-      <div class="hero-hd">
-        <div class="hh-top">
-          <div class="logo">🎮</div>
-          <div class="hh-txt"><div class="hh-app">碎片小盒</div><div class="hh-sub">TINYBREAK · 离线小游戏合集</div></div>
-          <button class="icon-btn" id="btn-to-settings-2" aria-label="设置">⚙️</button>
+      <div class="hub-mini">
+        <div class="logo">🎮</div>
+        <div class="hm-line">
+          <div class="hm-app">碎片小盒</div>
+          <div class="hm-lv" id="player-level"></div>
         </div>
-        <div class="hh-lv" id="player-level"></div>
-        <div class="hh-stats home-band hidden" id="home-stats-band">
-          <div class="hh-s"><div class="k"><span class="hb-em" id="hs1-em">🎮</span><span class="hb-k">最常玩</span></div><div class="v"><span class="hb-n" id="hs1-name">—</span> · <span class="hb-m" id="hs1-val">—</span></div></div>
-          <div class="hh-s"><div class="k"><span class="hb-em" id="hs2-em">🎮</span><span class="hb-k">玩得最久</span></div><div class="v"><span class="hb-n" id="hs2-name">—</span> · <span class="hb-m" id="hs2-val">—</span></div></div>
-        </div>
+        <button class="hub-chip" id="btn-collection" aria-label="收藏馆">📦 <span id="hub-col-count">0</span></button>
+        <button class="icon-btn" id="btn-to-settings-2" aria-label="设置">⚙️</button>
       </div>
 
-      <div class="act-row">
-        <div class="daily-strip daily-pill" id="daily-strip"></div>
-        <!-- 今日挑战（第 107 轮） -->
-        <div class="daily-challenge" id="daily-challenge"></div>
-      </div>
+      <!-- 今日挑战主横幅（第 107 轮引入，第 110 轮升为渐变大横幅） -->
+      <div class="daily-challenge dc-ribbon" id="daily-challenge"></div>
+      <!-- 今日三件：签到 / 今日挑战 / 连携 -->
+      <div class="tri" id="daily-tasks"></div>
       <div class="chips" id="game-chips">
         <button class="chip on" data-cat="all">全部</button>
         <button class="chip" data-cat="zhi">益智</button>
@@ -62,6 +58,11 @@
         <button class="chip" data-cat="xian">休闲</button>
       </div>
       <div class="grid2" id="game-grid"></div>
+      <!-- 首页统计带（第 70 轮）下移到游戏区之后，首屏让给今日动作 -->
+      <div class="hh-stats home-band hidden" id="home-stats-band">
+        <div class="hh-s"><div class="k"><span class="hb-em" id="hs1-em">🎮</span><span class="hb-k">最常玩</span></div><div class="v"><span class="hb-n" id="hs1-name">—</span> · <span class="hb-m" id="hs1-val">—</span></div></div>
+        <div class="hh-s"><div class="k"><span class="hb-em" id="hs2-em">🎮</span><span class="hb-k">玩得最久</span></div><div class="v"><span class="hb-n" id="hs2-name">—</span> · <span class="hb-m" id="hs2-val">—</span></div></div>
+      </div>
     </section>
 
     <!-- 面板：成就（按游戏分标签） -->
