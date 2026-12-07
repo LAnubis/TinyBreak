@@ -70,10 +70,10 @@ await shot('probe-home-g1a-light.png');
 
 // 数值自检：三件卡与收藏徽章
 const info = await ev(`(() => ({
-  tasks: document.querySelectorAll('#daily-tasks .tri-cell').length,
+  weekly: (document.getElementById('weekly-card') || {}).textContent.replace(/\\s+/g, ' ').trim().slice(0, 60),
+  sign: (document.getElementById('hub-sign-label') || {}).textContent,
   chip: (document.getElementById('hub-col-count') || {}).textContent,
   bandHidden: document.getElementById('home-stats-band').classList.contains('hidden'),
-  bandText: document.getElementById('home-stats-band').textContent.replace(/\\s+/g, ' ').trim().slice(0, 40),
   ribbon: document.getElementById('daily-challenge').textContent.replace(/\\s+/g, ' ').trim().slice(0, 40),
 }))()`);
 console.log(JSON.stringify({ info, errors }, null, 1));

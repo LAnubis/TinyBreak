@@ -398,6 +398,7 @@ html, body {
   color: var(--coin-text); background: var(--cell-bg); border: 1px solid var(--panel-border);
   border-radius: 999px; padding: 8px 10px;
 }
+.hub-chip.done { opacity: .6; }
 /* 挑战主横幅 */
 .daily-challenge.dc-ribbon {
   display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden;
@@ -410,27 +411,22 @@ html, body {
 .dc-2 { font-size: 10px; opacity: .85; margin-top: 2px; }
 .dc-fx { position: absolute; right: 74px; top: -4px; font-size: 62px; opacity: .16; transform: rotate(-10deg); pointer-events: none; }
 .dc-ribbon .dc-btn { flex: none; background: #fff; color: #4a2ea8; padding: 9px 16px; font-size: 11.5px; position: relative; }
-/* 今日三件 */
-.tri { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 19px; padding: 11px 12px 12px; margin-bottom: 10px; }
-.tri-hd { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; padding: 0 2px; }
-.tri-hd .t { font-size: 11.5px; font-weight: 800; letter-spacing: .5px; }
-.tri-hd .s { margin-left: auto; font-size: 10px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tri-hd .s b { color: var(--accent-solid); }
-.tri-cells { display: flex; gap: 8px; }
-.tri-cell {
-  flex: 1; min-width: 0; text-align: center; font: inherit; color: var(--text); cursor: pointer;
-  background: var(--cell-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 9px 6px 8px;
+/* 本周战绩（第 110 轮 C 案）：盘数/时长/金币 + 战报按钮 */
+.wk {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 19px;
 }
-.tri-cell .ce { font-size: 17px; line-height: 1.1; }
-.tri-cell .cn { font-size: 10.5px; font-weight: 800; margin-top: 4px; }
-.tri-cell .cr { font-size: 9.5px; font-weight: 800; margin-top: 3px; color: var(--coin-text); }
-.tri-cell .cs { font-size: 9px; margin-top: 4px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tri-cell .bar { height: 3px; border-radius: 999px; background: var(--panel-border); overflow: hidden; margin: 6px 4px 0; }
-.tri-cell .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-solid); }
-.tri-cell.now { border-color: var(--accent-solid); box-shadow: 0 0 0 1px var(--accent-solid) inset; }
-.tri-cell.now .cs { color: var(--accent-solid); font-weight: 800; }
-.tri-cell.done { opacity: .68; cursor: default; }
-.tri-cell.done .cs { color: var(--accent-solid); }
+.wk-col { flex: 1; min-width: 0; display: flex; gap: 14px; }
+.wki { min-width: 0; }
+.wki .k { font-size: 9px; letter-spacing: 1.4px; color: var(--text-dim); }
+.wki .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
+.wki .v small { font-size: 10px; font-weight: 700; color: var(--text-dim); margin-left: 2px; }
+.wki .s { font-size: 9.5px; color: var(--text-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; }
+.wk .rbtn {
+  flex: none; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  border: 1px solid var(--accent-solid); border-radius: 999px; padding: 9px 13px;
+  background: var(--accent-bg); color: var(--accent-ink);
+}
 /* 统计带下移至游戏区之后：改按面板底色绘制（第 110 轮） */
 #home-stats-band { margin: 4px 0 14px; }
 #home-stats-band .hh-s { background: var(--cell-bg); border: 1px solid var(--panel-border); color: var(--text); }

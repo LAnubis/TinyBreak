@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T06:23:26.359Z",
+  "generatedAt": "2026-12-07T06:59:08.551Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -43,7 +43,7 @@
     {
       "id": "render",
       "contract": "render",
-      "name": "大厅 G1-A（迷你身份条+挑战主横幅+今日三件）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048",
+      "name": "大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048",
       "status": "PASS",
       "details": {
         "hub": {
@@ -58,7 +58,8 @@
           "headerHidden": true,
           "mini": true,
           "ribbon": true,
-          "cells": 3,
+          "weekly": true,
+          "sign": "签到 +1",
           "chip": "6 / 27",
           "lv": "⭐ Lv.130/100 XP"
         },
@@ -80,9 +81,10 @@
         "dailyFitBigFont": {
           "ok": true,
           "overflow": false,
-          "overflowCard": false,
-          "scrollW": 326,
-          "clientW": 326
+          "signBefore": true,
+          "signAfter": true,
+          "scrollW": 350,
+          "clientW": 350
         },
         "achHierarchy": {
           "home": {
@@ -276,7 +278,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003799999952316284,
+          "avgMsPerMove": 0.003399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -344,7 +346,7 @@
           "claimOk": true,
           "reject2": true,
           "total": 13,
-          "games": 5
+          "games": 4
         },
         "skinTabs": {
           "ok": true,
@@ -375,7 +377,7 @@
         },
         "dailyStrip": {
           "ok": true,
-          "text": "今日三件还剩 13 金币可拿📅签到+1已领 ✓🧩今日挑战+8还没玩 · 去玩🎮连携+52/"
+          "text": "已签 ✓"
         },
         "gameFinishMath": {
           "ok": true,
@@ -673,7 +675,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796624626168
+                "at": 1796626767229
               }
             ],
             "clears": 1,
@@ -764,11 +766,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796624626168
+                "at": 1796626767229
               },
               {
                 "ms": 30000,
-                "at": 1796624626168
+                "at": 1796626767229
               }
             ],
             "clears": 1,
@@ -825,7 +827,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8,
+          "easyBlockRate": 0.7333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -908,7 +910,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 445
+          "elapsedMs": 444
         },
         "promptAfterProgress": {
           "ok": true
@@ -955,13 +957,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1096,16 +1098,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3204,
+          "closedMs": 3202,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3204,
-            "lastMs": 3204,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3204,
-                "at": 1796624662827
+                "ms": 3202,
+                "at": 1796626803495
               }
             ]
           },
@@ -1293,7 +1295,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1166.6666666666652,
+            "shieldMs": 1183.333333333332,
             "alive": true
           }
         },
@@ -1321,13 +1323,13 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 3000,
+          "shield": 2983.3333333333335,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 179.89676097861957,
-              "y": 300.9625,
+              "x": 180,
+              "y": 300,
               "hp": -9,
               "dead": true
             }
@@ -1413,7 +1415,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 8
+          "used": 10
         },
         "persist": {
           "ok": true,
