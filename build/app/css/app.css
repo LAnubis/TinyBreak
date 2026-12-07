@@ -849,10 +849,16 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
 }
 #ws-overlay .row button.primary { background: var(--accent-bg); color: var(--accent-ink); }
-/* ── 蓝天大战（第 97/99/101 轮）：画面最大化——右栏=HUD+技能+战况 ── */
-#view-airfightgame { position: relative; }
-.af-stage { display: flex; gap: 6px; width: calc(100% - 8px); margin: 0 auto; align-items: stretch; }
-#af-canvas { flex: 1; min-width: 0; height: auto; aspect-ratio: 360 / 580; border-radius: 12px; touch-action: none; }
+/* ── 蓝天大战（第 97/99/101/104 轮）：画面最大化——视图撑满，画布下沉贴近按钮，两头留缝 ── */
+#view-airfightgame { position: relative; height: 100%; display: flex; flex-direction: column; }
+.af-stage {
+  flex: 1; min-height: 0; display: flex; gap: 6px;
+  width: calc(100% - 8px); margin: 0 auto; align-items: stretch; justify-content: center;
+}
+#af-canvas {
+  aspect-ratio: 360 / 580; height: 100%; width: auto; max-width: calc(100% - 88px);
+  border-radius: 12px; touch-action: none;
+}
 .af-rail {
   width: 82px; flex: none; display: flex; flex-direction: column; gap: 6px;
   background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px;
@@ -876,7 +882,7 @@ html, body {
 .af-stat .v.bullet.lv2 { color: #9dffd2; }
 .af-stat .v.bullet.lv3 { color: #ffd27a; }
 .af-stat .v.bullet.lv4 { color: #ff9de2; }
-.af-bottom { width: calc(100% - 8px); margin: 6px auto 0; }
+.af-bottom { width: calc(100% - 8px); margin: 8px auto 2px; }
 .af-bottom button { width: 100%; }
 
 /* ── 数独 ── */

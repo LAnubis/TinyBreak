@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-06T15:02:16.719Z",
+  "generatedAt": "2026-12-07T00:53:07.594Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -268,7 +268,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003399999976158142,
+          "avgMsPerMove": 0.004199999928474426,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -776,7 +776,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.8,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -841,7 +841,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 441
         },
         "promptAfterProgress": {
           "ok": true
@@ -888,13 +888,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "O",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "O",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1029,16 +1029,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3201,
+          "closedMs": 3202,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3201,
-            "lastMs": 3201,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3201,
-                "at": 1796569390852
+                "ms": 3202,
+                "at": 1796604842600
               }
             ]
           },
@@ -1212,7 +1212,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1166.6666666666652,
+            "shieldMs": 1183.333333333332,
             "alive": true
           }
         },
@@ -1240,13 +1240,13 @@
         "gold": {
           "ok": true,
           "wallet": 5976,
-          "shield": 3000,
+          "shield": 2983.3333333333335,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 180.03561988670845,
+              "y": 301.75,
               "hp": -9,
               "dead": true
             }
@@ -1332,7 +1332,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 8
         },
         "persist": {
           "ok": true,
