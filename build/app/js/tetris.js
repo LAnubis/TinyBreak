@@ -5,8 +5,8 @@
  *  玩法：10×20 标准棋盘；七种块旋转下落；满行消除；每 10 行升一级提速。
  *  目标：挑战最高积分 / 最高消除行数（无尽，堆顶判负结算）。
  *  计分：单次消 1/2/3/4 行 = 100/300/500/800 × 等级。
- *  金币：单次消 1/2/3/4 行 = +1/+3/+7/+15（CONFIG.lineCoins 可调），
- *        每局保底 +30（≥10 块）、破纪录 +100。
+ *  金币：单次消 1/2/3/4 行 = +1/+2/+3/+5（CONFIG.lineCoins 可调），
+ *        消行实时入账（第 106 轮）；对局结算另按 Coins 口径：保底 +2、破纪录 +5。
  *  教训吸收（参考仓库 lessons-learned）：消行自底向上重建（防 splice 索引错位）、
  *    旋转用整套 4×4 预置帧 + 踢墙偏移（防 I/O/S/Z 旋转漂移）。
  *  操作：键盘 ←→↑↓/空格；触屏按钮；棋盘滑动+点按旋转。
@@ -223,6 +223,8 @@
         this.score += (CONFIG.lineScores[cleared] || 800) * this.level;
         const coins = CONFIG.lineCoins[cleared] || 0;
         this.coinsEarned += coins;
+        // 第 106 轮：消行金币实时入账（此前只进显示不进钱包，与收支表口径冲突）
+        if (coins > 0 && window.Coins) window.Coins.earn(coins, 'tetris-line');
         if (cleared === 4) {
           this.tetrisCount += 1;
           window.TBAudio?.play('skill-blast');

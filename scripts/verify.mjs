@@ -1380,7 +1380,8 @@ try {
     await sleep(120);
     const p1 = await evalExpr(cdp, 'window.__tetris.snapshot().piece');
     const ttMoveOk = !!p1 && (p1.c !== p0.c || p1.r !== p0.r || p1.rot !== p0.rot);
-    // 消行：底行缺口 + O 块硬降 → 消 1 行（真实键盘空格）
+    // 消行：底行缺口 + O 块硬降 → 消 1 行（真实键盘空格）；金币实时入账（第 106 轮回归）
+    const ttW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const b = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 0; c < 10; c++) if (c !== 5 && c !== 6) b[19][c] = 'T';
     await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b)}, { type: 'O', rot: 0, r: 0, c: 4 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
@@ -1388,8 +1389,9 @@ try {
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttAfterClear = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100 && ttAfterClear.coinsEarned === 1;
-    // 四连奖励：四行缺口同列 + 竖 I 硬降 → +15 金币 + tetrisCount
+    const ttW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const ttClearOk = ttAfterClear.lines === 1 && ttAfterClear.score >= 100 && ttAfterClear.coinsEarned === 1 && ttW1 === ttW0 + 1;
+    // 四连奖励：四行缺口同列 + 竖 I 硬降 → +5 金币 + tetrisCount
     const b3 = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let r = 16; r <= 19; r++) for (let c = 0; c < 10; c++) if (c !== 5) b3[r][c] = 'T';
     await evalExpr(cdp, `window.__tetris.setupBoard(${JSON.stringify(b3)}, { type: 'I', rot: 1, r: 0, c: 3 }, { score: 0, lines: 0, level: 1, piecesPlaced: 12 })`);
@@ -1397,7 +1399,8 @@ try {
     await pressKey(cdp, 'space');
     await sleep(250);
     const ttTetris = await evalExpr(cdp, 'window.__tetris.snapshot()');
-    const ttTetrisOk = ttTetris.lines === 4 && ttTetris.tetrisCount === 1 && ttTetris.coinsEarned === 5;
+    const ttW2 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    const ttTetrisOk = ttTetris.lines === 4 && ttTetris.tetrisCount === 1 && ttTetris.coinsEarned === 5 && ttW2 === ttW1 + 5;
     // 结束：出生点被堵 → 弹层 + 最高行/最高分纪录入账
     const b2 = Array.from({ length: 20 }, () => new Array(10).fill(''));
     for (let c = 3; c <= 6; c++) b2[0][c] = 'T';
