@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T09:37:47.404Z",
+  "generatedAt": "2026-12-07T09:58:05.249Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -70,7 +70,7 @@
           "noBand": true,
           "weeklyNoTop": true,
           "sign": "签到 +1",
-          "chip": "6 / 52",
+          "chip": "6 / 174",
           "lv": "⭐ Lv.130/100 XP"
         },
         "weeklyOverlay": {
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.003,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,7 +694,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796636286188
+                "at": 1796637503690
               }
             ],
             "clears": 1,
@@ -785,11 +785,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796636286188
+                "at": 1796637503690
               },
               {
                 "ms": 30000,
-                "at": 1796636286188
+                "at": 1796637503690
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.9,
           "realMoves": 2
         },
         "persist": {
@@ -929,7 +929,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 442
+          "elapsedMs": 443
         },
         "promptAfterProgress": {
           "ok": true
@@ -976,13 +976,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1117,16 +1117,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3200,
           "rows": 10,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3200,
+            "lastMs": 3200,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796636321981
+                "ms": 3200,
+                "at": 1796637539266
               }
             ]
           },
@@ -1315,7 +1315,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1348,8 +1348,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 179.79352195723914,
+              "y": 301.92499999999995,
               "hp": -9,
               "dead": true
             }
@@ -1435,7 +1435,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 7
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1461,16 +1461,16 @@
       "status": "PASS",
       "details": {
         "data": {
-          "poems": 25,
-          "questions": 125,
-          "levels": 20,
+          "poems": 147,
+          "questions": 735,
+          "levels": 60,
           "errs": []
         },
         "entry": {
           "view": true,
           "start": true,
           "linear": true,
-          "text": "小学 · 第 1 关 已通 0 / 20 关 · 星级 ★ 0 开始第 1 关 每关 5 题 · 3 条命 · 答错看讲"
+          "text": "小学 · 第 1 关 已通 0 / 60 关 · 星级 ★ 0 开始第 1 关 每关 5 题 · 3 条命 · 答错看讲"
         },
         "start": {
           "game": true,

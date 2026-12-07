@@ -41,8 +41,10 @@ function shuffled(arr, rng) {
 
 const core = JSON.parse(readFileSync(PACK_PATH, 'utf8'));
 
-/* ── 草稿合并：同题名去重（优先核心包）、id 去重、题目只留存活诗的 ── */
-const normTitle = (t) => String(t).replace(/（.*?）|\(.*?\)/g, '').trim();
+/* ── 草稿合并：去重键 = 作者 + 首句（同诗必同首句；《凉州词》王翰/王之涣、《绝句》两首、
+ *    《四时田园杂兴》系列等同题名不同诗不误伤）；id 冲突丢后者；题目只留存活诗的 ── */
+const normLine = (l) => String(l).replace(/[，。、！？；：""''（）《》\s]/g, '');
+const dedupeKey = (p) => `${String(p.author).trim()}|${normLine((p.lines || [])[0] || '')}`;
 function loadDrafts() {
   if (!existsSync(DRAFTS_DIR)) return { poems: [], questions: [] };
   const poems = [], questions = [];
@@ -59,35 +61,40 @@ function loadDrafts() {
   return { poems, questions };
 }
 const drafts = loadDrafts();
-const seenTitle = new Set(core.poems.map((p) => normTitle(p.title)));
+const seenTitle = new Set(core.poems.map((p) => dedupeKey(p)));
 const seenId = new Set(core.poems.map((p) => p.id));
 const mergedPoems = [];
 const dupSkipped = [];
 for (const p of drafts.poems) {
-  const nt = normTitle(p.title);
-  if (seenTitle.has(nt) || seenId.has(p.id)) { dupSkipped.push(p.title); continue; }
-  seenTitle.add(nt); seenId.add(p.id);
+  const key = dedupeKey(p);
+  if (seenTitle.has(key) || seenId.has(p.id)) { dupSkipped.push(p.title); continue; }
+  seenTitle.add(key); seenId.add(p.id);
   mergedPoems.push({ ...p, stage: p.stage || '小学' });
 }
 
-/* ── 「宁缺毋错」隔离：逐首跑校验，不达标整首（含题）剔除 ── */
+/* ── 「宁缺毋错」隔离（不动点）：逐首跑校验，不达标整首剔除；
+ *    干扰项银行含全部候选草稿（A 引 B、B 引 A 不再互相误伤），淘汰后重收敛到稳定 ── */
+let remaining = mergedPoems.map((p) => ({ p, qs: drafts.questions.filter((q) => q.poemId === p.id) }));
 const keptPoems = [];
 const keptQuestions = [];
 const quarantined = [];
-for (const p of mergedPoems) {
-  const qs = drafts.questions.filter((q) => q.poemId === p.id);
-  const trial = {
-    poems: [...core.poems, ...keptPoems, p],
-    questions: [...core.questions, ...keptQuestions, ...qs],
-  };
-  const { errors } = checkPack(trial);
-  if (errors.length) {
-    quarantined.push({ id: p.id, title: p.title, errors: errors.slice(0, 2) });
-    continue;
+for (let pass = 0; pass < 20 && remaining.length; pass++) {
+  const trialPoems = [...core.poems, ...keptPoems, ...remaining.map((r) => r.p)];
+  const droppedNow = [];
+  for (const r of remaining) {
+    const { errors } = checkPack({
+      poems: trialPoems,
+      questions: [...core.questions, ...keptQuestions, ...r.qs],
+    });
+    if (errors.length) droppedNow.push({ ...r, errors: errors.slice(0, 2) });
   }
-  keptPoems.push(p);
-  keptQuestions.push(...qs);
+  if (!droppedNow.length) break;
+  for (const d of droppedNow) quarantined.push({ id: d.p.id, title: d.p.title, errors: d.errors });
+  const dropIds = new Set(droppedNow.map((d) => d.p.id));
+  remaining = remaining.filter((r) => !dropIds.has(r.p.id));
 }
+keptPoems.push(...remaining.map((r) => r.p));
+keptQuestions.push(...remaining.flatMap((r) => r.qs));
 const poems = [...core.poems, ...keptPoems];
 const questions = [...core.questions, ...keptQuestions];
 
@@ -197,6 +204,17 @@ mkdirSync(path.dirname(OUT_PATH), { recursive: true });
 writeFileSync(OUT_PATH, `/* 由 scripts/build-poem-data.mjs 生成，请勿手改；源数据 data/poem-pack.json + data/drafts/ */\nwindow.PoemPack = ${JSON.stringify(outPack)};\n`, 'utf8');
 
 const byStage = STAGES.map((s) => `${s} ${poems.filter((p) => (p.stage || '小学') === s).length}`).join(' / ');
+const reportLines = [
+  `诗书闯关题库构建报告 · ${new Date().toISOString()}`,
+  `诗 ${stats.poems} 首（${byStage}）/ 题 ${stats.questions} 道 / 关卡 ${stats.levels} / 飞花令 ${stats.feihua} 关`,
+  `终检错误 ${errors.length} · 警告 ${warnings.length}`,
+  `去重跳过（与核心包同篇）：${dupSkipped.length} 首`,
+  `「宁缺毋错」隔离：${quarantined.length} 首`,
+  ...quarantined.map((q) => `  [隔离] ${q.title}（${q.id}）：${q.errors[0] || ''}`),
+  ...warnings.map((w) => `[警告] ${w}`),
+];
+mkdirSync(path.dirname(path.join(ROOT, 'data')), { recursive: true });
+writeFileSync(path.join(ROOT, 'data', 'check-report.txt'), reportLines.join('\n'), 'utf8');
 console.log(`poem-data.js 已生成：诗 ${stats.poems} 首（${byStage}）/ 题 ${stats.questions} / 关卡 ${stats.levels} / 飞花令 ${stats.feihua} 关`);
 if (dupSkipped.length) console.log(`去重跳过（与核心包同篇）：${dupSkipped.length} 首 — ${dupSkipped.slice(0, 8).join('、')}${dupSkipped.length > 8 ? '…' : ''}`);
 if (quarantined.length) {

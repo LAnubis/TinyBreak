@@ -1,0 +1,263 @@
+{
+  "stage": "小学",
+  "note": "2022 版义教课标小学推荐背诵 75 首 · 第 5/5 批（清单第 61~75 首）。原文经多源交叉核对（金锄头文库 75 首全文、21 世纪教育网思维导图 75 首、科普中国教材摘录、腾讯文库等）；注释/译文/赏析均为本项目自写；异文只注不考；拼音按教材读音，多音字人工校。",
+  "poems": [
+    {
+      "id": "p_sishitianyuan1", "title": "四时田园杂兴（其三十一）", "author": "范成大", "dynasty": "宋", "stage": "小学",
+      "theme": ["田园", "农事"],
+      "lines": ["昼出耘田夜绩麻", "村庄儿女各当家", "童孙未解供耕织", "也傍桑阴学种瓜"],
+      "pinyinLines": ["zhòu chū yún tián yè jì má", "cūn zhuāng ér nǚ gè dāng jiā", "tóng sūn wèi jiě gòng gēng zhī", "yě bàng sāng yīn xué zhòng guā"],
+      "variants": [],
+      "notes": [{ "word": "绩麻", "gloss": "把麻搓成线。" }, { "word": "未解", "gloss": "不懂得。" }, { "word": "傍", "gloss": "靠近。" }],
+      "translation": "白天到田里锄草，晚上搓麻线；村庄里的男男女女都各自忙着家里的活计。小孙子还不懂得耕田织布的事，却也靠着桑树荫学着种瓜。",
+      "appreciation": "前两句写大人各司其职，后两句让「童孙」也学种瓜，一家人的勤劳写得热闹又可爱。",
+      "sources": ["中华书局·小学生必背古诗词75首·四时田园杂兴（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·四时田园杂兴（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_sishitianyuan2", "title": "四时田园杂兴（其二十五）", "author": "范成大", "dynasty": "宋", "stage": "小学",
+      "theme": ["田园", "夏景"],
+      "lines": ["梅子金黄杏子肥", "麦花雪白菜花稀", "日长篱落无人过", "惟有蜻蜓蛱蝶飞"],
+      "pinyinLines": ["méi zǐ jīn huáng xìng zǐ féi", "mài huā xuě bái cài huā xī", "rì cháng lí luò wú rén guò", "wéi yǒu qīng tíng jiá dié fēi"],
+      "variants": [],
+      "notes": [{ "word": "菜花", "gloss": "油菜花。" }, { "word": "篱落", "gloss": "篱笆。" }, { "word": "蛱蝶", "gloss": "蝴蝶的一种。" }],
+      "translation": "梅子金黄，杏子肥硕；麦花雪白，油菜花渐渐稀疏。白天变长，篱笆边静悄悄没有人走过，只有蜻蜓和蝴蝶在飞舞。",
+      "appreciation": "金黄、雪白两组颜色铺开初夏，再用「无人过」和「蜻蜓蛱蝶飞」一静一动，把田园的安静写活了。",
+      "sources": ["中华书局·小学生必背古诗词75首·四时田园杂兴（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·四时田园杂兴（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xiaochi", "title": "小池", "author": "杨万里", "dynasty": "宋", "stage": "小学",
+      "theme": ["夏景", "池塘"],
+      "lines": ["泉眼无声惜细流", "树阴照水爱晴柔", "小荷才露尖尖角", "早有蜻蜓立上头"],
+      "pinyinLines": ["quán yǎn wú shēng xī xì liú", "shù yīn zhào shuǐ ài qíng róu", "xiǎo hé cái lù jiān jiān jiǎo", "zǎo yǒu qīng tíng lì shàng tóu"],
+      "variants": [],
+      "notes": [{ "word": "泉眼", "gloss": "泉水的出口。" }, { "word": "晴柔", "gloss": "晴天里柔和的风光。" }, { "word": "尖尖角", "gloss": "刚出水还没有展开的荷叶尖。" }],
+      "translation": "泉眼无声地流着细细的水流，树影映在水面，爱着这晴天的温柔。嫩荷叶刚露出尖尖的小角，早就有蜻蜓立在了上头。",
+      "appreciation": "全诗落在一个「小」字上：泉眼、细流、小荷、尖角、蜻蜓，小得玲珑可爱，「才露」「早立」写出了夏天的生机。",
+      "sources": ["中华书局·小学生必背古诗词75首·小池（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·小池（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xiaochujingci", "title": "晓出净慈寺送林子方", "author": "杨万里", "dynasty": "宋", "stage": "小学",
+      "theme": ["夏荷", "送别"],
+      "lines": ["毕竟西湖六月中", "风光不与四时同", "接天莲叶无穷碧", "映日荷花别样红"],
+      "pinyinLines": ["bì jìng xī hú liù yuè zhōng", "fēng guāng bù yǔ sì shí tóng", "jiē tiān lián yè wú qióng bì", "yìng rì hé huā bié yàng hóng"],
+      "variants": [],
+      "notes": [{ "word": "毕竟", "gloss": "到底。" }, { "word": "四时", "gloss": "春夏秋冬四季，这里指六月以外的时节。" }, { "word": "别样", "gloss": "特别，不一样。" }],
+      "translation": "到底是六月的西湖，风光与其他时节完全不同。满湖莲叶一直铺到与天相接的地方，碧绿无边；阳光照耀下的荷花红得格外特别。",
+      "appreciation": "前两句故意不说破，后两句用「接天」的绿和「映日」的红一撞，六月西湖的气势就出来了。",
+      "sources": ["中华书局·小学生必背古诗词75首·晓出净慈寺送林子方（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·晓出净慈寺送林子方（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_chunri", "title": "春日", "author": "朱熹", "dynasty": "宋", "stage": "小学",
+      "theme": ["春景", "哲理"],
+      "lines": ["胜日寻芳泗水滨", "无边光景一时新", "等闲识得东风面", "万紫千红总是春"],
+      "pinyinLines": ["shèng rì xún fāng sì shuǐ bīn", "wú biān guāng jǐng yì shí xīn", "děng xián shí dé dōng fēng miàn", "wàn zǐ qiān hóng zǒng shì chūn"],
+      "variants": [],
+      "notes": [{ "word": "胜日", "gloss": "天气晴朗的好日子。" }, { "word": "泗水", "gloss": "河名，在山东。" }, { "word": "等闲", "gloss": "随意，轻易。" }],
+      "translation": "在天气晴朗的日子到泗水边踏青寻芳，无边的风光焕然一新。很容易就能看出春天的面貌，万紫千红，到处都是春天的景致。",
+      "appreciation": "「万紫千红总是春」把春天归成一句总结，寻芳的游兴里还藏着对儒学大道的向往。",
+      "sources": ["中华书局·小学生必背古诗词75首·春日（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·春日（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_guanshuyougan", "title": "观书有感（其一）", "author": "朱熹", "dynasty": "宋", "stage": "小学",
+      "theme": ["哲理", "读书"],
+      "lines": ["半亩方塘一鉴开", "天光云影共徘徊", "问渠那得清如许", "为有源头活水来"],
+      "pinyinLines": ["bàn mǔ fāng táng yí jiàn kāi", "tiān guāng yún yǐng gòng pái huái", "wèn qú nǎ dé qīng rú xǔ", "wèi yǒu yuán tóu huó shuǐ lái"],
+      "variants": [],
+      "notes": [{ "word": "一鉴开", "gloss": "像一面镜子打开。鉴，镜子。" }, { "word": "渠", "gloss": "它，指方塘。" }, { "word": "那得", "gloss": "怎么会。那，同「哪」。" }],
+      "translation": "半亩大的方塘像一面打开的镜子，天光和云影在水面上来回荡漾。要问它怎么会这样清澈？因为有源头的活水不断流来。",
+      "appreciation": "全诗用方塘清水打比方，说读书要不断吸收新知识，塘水才能永远清澈。",
+      "sources": ["中华书局·小学生必背古诗词75首·观书有感（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·观书有感（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_tilinandi", "title": "题临安邸", "author": "林升", "dynasty": "宋", "stage": "小学",
+      "theme": ["讽刺", "爱国"],
+      "lines": ["山外青山楼外楼", "西湖歌舞几时休", "暖风熏得游人醉", "直把杭州作汴州"],
+      "pinyinLines": ["shān wài qīng shān lóu wài lóu", "xī hú gē wǔ jǐ shí xiū", "nuǎn fēng xūn dé yóu rén zuì", "zhí bǎ háng zhōu zuò biàn zhōu"],
+      "variants": [],
+      "notes": [{ "word": "邸", "gloss": "旅店。" }, { "word": "休", "gloss": "停止。" }, { "word": "汴州", "gloss": "北宋都城汴梁，今河南开封。" }],
+      "translation": "青山之外还有青山，高楼之外还有高楼；西湖上的歌舞什么时候才能停止？暖洋洋的风把游人熏得陶醉，简直把杭州当成了故都汴州。",
+      "appreciation": "前两句写临安的繁华，后两句一个「熏」字、一个「醉」字，把醉生梦死的讽刺全写了出来。",
+      "sources": ["中华书局·小学生必背古诗词75首·题临安邸（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·题临安邸（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_youyuan", "title": "游园不值", "author": "叶绍翁", "dynasty": "宋", "stage": "小学",
+      "theme": ["春景", "哲理"],
+      "lines": ["应怜屐齿印苍苔", "小扣柴扉久不开", "春色满园关不住", "一枝红杏出墙来"],
+      "pinyinLines": ["yìng lián jī chǐ yìn cāng tái", "xiǎo kòu chái fēi jiǔ bù kāi", "chūn sè mǎn yuán guān bú zhù", "yī zhī hóng xìng chū qiáng lái"],
+      "variants": [],
+      "notes": [{ "word": "不值", "gloss": "没有遇到要访的人。" }, { "word": "屐齿", "gloss": "木屐底上的齿。" }, { "word": "小扣", "gloss": "轻轻敲门。" }],
+      "translation": "大概是主人爱惜青苔，怕我的木屐踩上印子吧；轻轻敲着柴门，久久没有人来开。可是满园的春色是关不住的，一枝红杏已经伸出墙来。",
+      "appreciation": "没进门却见「一枝红杏出墙来」，用越墙的春色把「关不住」写成了看得见的惊喜。",
+      "sources": ["中华书局·小学生必背古诗词75首·游园不值（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·游园不值（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_xiangcunsiyue", "title": "乡村四月", "author": "翁卷", "dynasty": "宋", "stage": "小学",
+      "theme": ["田园", "农事"],
+      "lines": ["绿遍山原白满川", "子规声里雨如烟", "乡村四月闲人少", "才了蚕桑又插田"],
+      "pinyinLines": ["lǜ biàn shān yuán bái mǎn chuān", "zǐ guī shēng lǐ yǔ rú yān", "xiāng cūn sì yuè xián rén shǎo", "cái liǎo cán sāng yòu chā tián"],
+      "variants": [],
+      "notes": [{ "word": "川", "gloss": "平地，这里指稻田。" }, { "word": "子规", "gloss": "杜鹃鸟。" }, { "word": "才了", "gloss": "刚刚做完。了，结束。" }],
+      "translation": "山坡原野一片葱绿，稻田里的水色白茫茫；杜鹃声中，细雨如烟。乡村四月闲人很少，刚刚忙完养蚕采桑，又开始插秧。",
+      "appreciation": "前两句把绿和白铺满画面，后两句用「才了……又……」的句式，把农忙的节奏写得脚不沾地。",
+      "sources": ["中华书局·小学生必背古诗词75首·乡村四月（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·乡村四月（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_momei", "title": "墨梅", "author": "王冕", "dynasty": "元", "stage": "小学",
+      "theme": ["咏物", "言志"],
+      "lines": ["吾家洗砚池头树", "朵朵花开淡墨痕", "不要人夸好颜色", "只留清气满乾坤"],
+      "pinyinLines": ["wú jiā xǐ yàn chí tóu shù", "duǒ duǒ huā kāi dàn mò hén", "bú yào rén kuā hǎo yán sè", "zhǐ liú qīng qì mǎn qián kūn"],
+      "variants": ["「吾家洗砚池头树」一作「我家洗砚池边树」", "「朵朵花开淡墨痕」一作「个个花开淡墨痕」"],
+      "notes": [{ "word": "洗砚池", "gloss": "传说书圣王羲之洗砚的池塘。" }, { "word": "乾坤", "gloss": "天地。" }, { "word": "清气", "gloss": "清香，也指高洁的品格。" }],
+      "translation": "我家洗砚池边的那棵梅树，朵朵花开得带着淡淡的墨痕。它不需要别人夸赞颜色好看，只愿把清香留在天地之间。",
+      "appreciation": "「不要人夸」只留「清气」，诗人借墨梅说自己不向世俗献媚的志气。",
+      "sources": ["中华书局·小学生必背古诗词75首·墨梅（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "科普中国·古诗词和名画中的矿物·墨梅（教材原文摘录，https://cloud.kepuchina.cn/newSearch/imgText?id=7298487867905884160）"]
+    },
+    {
+      "id": "p_shihuiyin", "title": "石灰吟", "author": "于谦", "dynasty": "明", "stage": "小学",
+      "theme": ["咏物", "言志"],
+      "lines": ["千锤万凿出深山", "烈火焚烧若等闲", "粉骨碎身浑不怕", "要留清白在人间"],
+      "pinyinLines": ["qiān chuí wàn záo chū shēn shān", "liè huǒ fén shāo ruò děng xián", "fěn gǔ suì shēn hún bú pà", "yào liú qīng bái zài rén jiān"],
+      "variants": ["「千锤万凿出深山」一作「千锤万击出深山」", "「粉骨碎身浑不怕」一作「粉身碎骨全不怕」"],
+      "notes": [{ "word": "等闲", "gloss": "平常。" }, { "word": "浑", "gloss": "全，都。" }, { "word": "清白", "gloss": "既指石灰洁白，也指高尚的节操。" }],
+      "translation": "石灰石经过千锤万凿才从深山里出来，把烈火焚烧看作平常事。即使粉身碎骨也全然不怕，只要能把清白留在人间。",
+      "appreciation": "借石灰的炼制说做人的骨气，末句「清白」一语双关，物性和人格合在一起。",
+      "sources": ["中华书局·小学生必背古诗词75首·石灰吟（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "科普中国·古诗词和名画中的矿物·石灰吟（教材原文摘录，https://cloud.kepuchina.cn/newSearch/imgText?id=7298487867905884160）"]
+    },
+    {
+      "id": "p_zhushi", "title": "竹石", "author": "郑燮", "dynasty": "清", "stage": "小学",
+      "theme": ["咏物", "言志"],
+      "lines": ["咬定青山不放松", "立根原在破岩中", "千磨万击还坚劲", "任尔东西南北风"],
+      "pinyinLines": ["yǎo dìng qīng shān bù fàng sōng", "lì gēn yuán zài pò yán zhōng", "qiān mó wàn jī hái jiān jìng", "rèn ěr dōng xī nán běi fēng"],
+      "variants": [],
+      "notes": [{ "word": "咬定", "gloss": "比喻竹子紧紧扎根。" }, { "word": "破岩", "gloss": "裂开的岩石。" }, { "word": "任尔", "gloss": "任凭你。" }],
+      "translation": "竹子紧紧咬住青山不放松，原来根就扎在破裂的岩石之中。经历千万次磨炼打击仍然坚韧挺拔，任凭你东西南北风怎么吹。",
+      "appreciation": "「咬定」二字把竹子写成了有意志的人，末句让四面八方的风都来试它，越磨越硬。",
+      "sources": ["中华书局·小学生必背古诗词75首·竹石（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·竹石（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_suojian", "title": "所见", "author": "袁枚", "dynasty": "清", "stage": "小学",
+      "theme": ["童趣"],
+      "lines": ["牧童骑黄牛", "歌声振林樾", "意欲捕鸣蝉", "忽然闭口立"],
+      "pinyinLines": ["mù tóng qí huáng niú", "gē shēng zhèn lín yuè", "yì yù bǔ míng chán", "hū rán bì kǒu lì"],
+      "variants": [],
+      "notes": [{ "word": "林樾", "gloss": "树林的树荫。" }, { "word": "意欲", "gloss": "心里想要。" }, { "word": "捕", "gloss": "捉。" }],
+      "translation": "牧童骑在黄牛背上，歌声在树林间回荡。他想要捕捉鸣叫的知了，忽然停止歌唱，闭紧嘴巴站在那里。",
+      "appreciation": "前两句写牧童高歌的得意，后两句「忽然闭口立」戛然而止，把孩子的专注定格成一幕小戏。",
+      "sources": ["中华书局·小学生必背古诗词75首·所见（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·所见（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_cunju", "title": "村居", "author": "高鼎", "dynasty": "清", "stage": "小学",
+      "theme": ["春景", "童趣"],
+      "lines": ["草长莺飞二月天", "拂堤杨柳醉春烟", "儿童散学归来早", "忙趁东风放纸鸢"],
+      "pinyinLines": ["cǎo zhǎng yīng fēi èr yuè tiān", "fú dī yáng liǔ zuì chūn yān", "ér tóng sàn xué guī lái zǎo", "máng chèn dōng fēng fàng zhǐ yuān"],
+      "variants": [],
+      "notes": [{ "word": "拂堤", "gloss": "柳条垂下来轻轻扫着堤岸。" }, { "word": "春烟", "gloss": "春天水泽草木间蒸发的雾气。" }, { "word": "纸鸢", "gloss": "风筝。" }],
+      "translation": "早春二月，青草生长、黄莺飞舞，杨柳拂着堤岸，像陶醉在春天的烟雾里。孩子们放学回来得早，赶紧趁着东风放起了风筝。",
+      "appreciation": "有草有莺有柳有烟，最后落在放风筝的孩子身上，整首诗就是一幅活的「乐春图」。",
+      "sources": ["中华书局·小学生必背古诗词75首·村居（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）", "金锄头文库·新课标小学生必背古诗75首·村居（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    },
+    {
+      "id": "p_jihaizashi", "title": "己亥杂诗", "author": "龚自珍", "dynasty": "清", "stage": "小学",
+      "theme": ["爱国", "人才"],
+      "lines": ["九州生气恃风雷", "万马齐喑究可哀", "我劝天公重抖擞", "不拘一格降人才"],
+      "pinyinLines": ["jiǔ zhōu shēng qì shì fēng léi", "wàn mǎ qí yīn jiū kě āi", "wǒ quàn tiān gōng chóng dǒu sǒu", "bù jū yī gé jiàng rén cái"],
+      "variants": [],
+      "notes": [{ "word": "生气", "gloss": "生机，活力。" }, { "word": "喑", "gloss": "哑，沉默不响。" }, { "word": "抖擞", "gloss": "振作精神。" }],
+      "translation": "中国要焕发生机，得靠风雷般的巨大力量；如今万马齐喑的局面实在令人悲哀。我劝天公重新振作精神，不拘一格地降下各种人才。",
+      "appreciation": "用「万马齐喑」写死气沉沉的现实，用「风雷」呼唤变革，一腔救国热望全在呼喊里。",
+      "sources": ["21世纪教育网·思维导图小学生必背古诗词75首·75 己亥杂诗（https://mip.21cnjy.com/P/17584424.html）", "金锄头文库·新课标小学生必背古诗75首·己亥杂诗（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"]
+    }
+  ],
+  "questions": [
+    { "id": "p_sishitianyuan1-next-1", "type": "next", "poemId": "p_sishitianyuan1", "difficulty": 1, "prompt": "昼出耘田夜绩麻，______。", "answer": "村庄儿女各当家", "options": ["村庄儿女各当家", "童孙未解供耕织", "也傍桑阴学种瓜", "梅子金黄杏子肥"], "explain": "出自《四时田园杂兴（其三十一）》第二句：「昼出耘田夜绩麻，村庄儿女各当家」，人人各有活计。" },
+    { "id": "p_sishitianyuan1-next-2", "type": "next", "poemId": "p_sishitianyuan1", "difficulty": 1, "prompt": "童孙未解供耕织，______。", "answer": "也傍桑阴学种瓜", "options": ["也傍桑阴学种瓜", "村庄儿女各当家", "昼出耘田夜绩麻", "日长篱落无人过"], "explain": "出自《四时田园杂兴（其三十一）》末句：「童孙未解供耕织，也傍桑阴学种瓜」，小孩子也学种瓜。" },
+    { "id": "p_sishitianyuan1-fill-1", "type": "fill", "poemId": "p_sishitianyuan1", "difficulty": 2, "prompt": "昼出耘田夜绩□", "answer": "麻", "options": ["麻", "纱", "线", "布", "丝", "棉"], "explain": "出自《四时田园杂兴（其三十一）》第一句：「昼出耘田夜绩麻」，「绩麻」是把麻搓成线。" },
+    { "id": "p_sishitianyuan1-author-1", "type": "author", "poemId": "p_sishitianyuan1", "difficulty": 1, "prompt": "《四时田园杂兴（其三十一）》的作者是？", "answer": "范成大", "options": ["范成大", "杨万里", "陆游", "尤袤"], "explain": "《四时田园杂兴》是宋代范成大退居石湖时所作（其三十一写农家日夜劳作）。" },
+    { "id": "p_sishitianyuan1-meaning-1", "type": "meaning", "poemId": "p_sishitianyuan1", "difficulty": 2, "prompt": "「童孙未解供耕织」的「未解」是？", "answer": "不懂得", "options": ["不懂得", "没有解开", "不解释", "未完成"], "explain": "出自《四时田园杂兴（其三十一）》第三句：「童孙未解供耕织」，「未解」是还不懂得。" },
+
+    { "id": "p_sishitianyuan2-next-1", "type": "next", "poemId": "p_sishitianyuan2", "difficulty": 1, "prompt": "梅子金黄杏子肥，______。", "answer": "麦花雪白菜花稀", "options": ["麦花雪白菜花稀", "日长篱落无人过", "惟有蜻蜓蛱蝶飞", "昼出耘田夜绩麻"], "explain": "出自《四时田园杂兴（其二十五）》第二句：「梅子金黄杏子肥，麦花雪白菜花稀」，初夏颜色。" },
+    { "id": "p_sishitianyuan2-next-2", "type": "next", "poemId": "p_sishitianyuan2", "difficulty": 1, "prompt": "日长篱落无人过，______。", "answer": "惟有蜻蜓蛱蝶飞", "options": ["惟有蜻蜓蛱蝶飞", "麦花雪白菜花稀", "梅子金黄杏子肥", "也傍桑阴学种瓜"], "explain": "出自《四时田园杂兴（其二十五）》末句：「日长篱落无人过，惟有蜻蜓蛱蝶飞」，静中有动。" },
+    { "id": "p_sishitianyuan2-fill-1", "type": "fill", "poemId": "p_sishitianyuan2", "difficulty": 2, "prompt": "梅子金黄杏子□", "answer": "肥", "options": ["肥", "熟", "大", "甜", "黄", "圆"], "explain": "出自《四时田园杂兴（其二十五）》第一句：「梅子金黄杏子肥」，「肥」写杏子饱满。" },
+    { "id": "p_sishitianyuan2-author-1", "type": "author", "poemId": "p_sishitianyuan2", "difficulty": 1, "prompt": "「梅子金黄杏子肥」出自哪位诗人？", "answer": "范成大", "options": ["范成大", "杨万里", "苏轼", "范仲淹"], "explain": "出自宋代范成大《四时田园杂兴（其二十五）》首句，写初夏田园。" },
+    { "id": "p_sishitianyuan2-meaning-1", "type": "meaning", "poemId": "p_sishitianyuan2", "difficulty": 2, "prompt": "「日长篱落无人过」的「篱落」是？", "answer": "篱笆", "options": ["篱笆", "角落", "院落", "村庄"], "explain": "出自《四时田园杂兴（其二十五）》第三句：「日长篱落无人过」，「篱落」即篱笆。" },
+
+    { "id": "p_xiaochi-next-1", "type": "next", "poemId": "p_xiaochi", "difficulty": 1, "prompt": "泉眼无声惜细流，______。", "answer": "树阴照水爱晴柔", "options": ["树阴照水爱晴柔", "小荷才露尖尖角", "早有蜻蜓立上头", "梅子金黄杏子肥"], "explain": "出自《小池》第二句：「泉眼无声惜细流，树阴照水爱晴柔」，树影也爱这晴柔。" },
+    { "id": "p_xiaochi-next-2", "type": "next", "poemId": "p_xiaochi", "difficulty": 1, "prompt": "小荷才露尖尖角，______。", "answer": "早有蜻蜓立上头", "options": ["早有蜻蜓立上头", "树阴照水爱晴柔", "泉眼无声惜细流", "惟有蜻蜓蛱蝶飞"], "explain": "出自《小池》末句：「小荷才露尖尖角，早有蜻蜓立上头」，「才露」「早立」见生机。" },
+    { "id": "p_xiaochi-fill-1", "type": "fill", "poemId": "p_xiaochi", "difficulty": 2, "prompt": "小荷才露尖尖□", "answer": "角", "options": ["角", "叶", "头", "尖", "芽", "苞"], "explain": "出自《小池》第三句：「小荷才露尖尖角」，「角」指还没有展开的荷叶尖。" },
+    { "id": "p_xiaochi-author-1", "type": "author", "poemId": "p_xiaochi", "difficulty": 1, "prompt": "《小池》的作者是？", "answer": "杨万里", "options": ["杨万里", "范成大", "陆游", "苏轼"], "explain": "《小池》是宋代杨万里的作品（第3句「小荷才露尖尖角」）。" },
+    { "id": "p_xiaochi-meaning-1", "type": "meaning", "poemId": "p_xiaochi", "difficulty": 2, "prompt": "「小荷才露尖尖角」的「才」是？", "answer": "刚刚", "options": ["刚刚", "只有", "才能", "恰好"], "explain": "出自《小池》第三句：「小荷才露尖尖角」，「才」是刚刚，荷叶刚出水。" },
+
+    { "id": "p_xiaochujingci-next-1", "type": "next", "poemId": "p_xiaochujingci", "difficulty": 1, "prompt": "毕竟西湖六月中，______。", "answer": "风光不与四时同", "options": ["风光不与四时同", "接天莲叶无穷碧", "映日荷花别样红", "泉眼无声惜细流"], "explain": "出自《晓出净慈寺送林子方》第二句：「毕竟西湖六月中，风光不与四时同」，六月独好。" },
+    { "id": "p_xiaochujingci-next-2", "type": "next", "poemId": "p_xiaochujingci", "difficulty": 1, "prompt": "接天莲叶无穷碧，______。", "answer": "映日荷花别样红", "options": ["映日荷花别样红", "风光不与四时同", "小荷才露尖尖角", "早有蜻蜓立上头"], "explain": "出自《晓出净慈寺送林子方》末句：「接天莲叶无穷碧，映日荷花别样红」，一绿一红。" },
+    { "id": "p_xiaochujingci-fill-1", "type": "fill", "poemId": "p_xiaochujingci", "difficulty": 2, "prompt": "接天莲叶无穷□", "answer": "碧", "options": ["碧", "绿", "青", "翠", "蓝", "苍"], "explain": "出自《晓出净慈寺送林子方》第三句：「接天莲叶无穷碧」，「碧」写莲叶一望无际的绿。" },
+    { "id": "p_xiaochujingci-author-1", "type": "author", "poemId": "p_xiaochujingci", "difficulty": 1, "prompt": "「接天莲叶无穷碧」出自哪位诗人？", "answer": "杨万里", "options": ["杨万里", "苏轼", "范成大", "李清照"], "explain": "出自宋代杨万里《晓出净慈寺送林子方》第三句，写六月西湖荷花。" },
+    { "id": "p_xiaochujingci-meaning-1", "type": "meaning", "poemId": "p_xiaochujingci", "difficulty": 2, "prompt": "「风光不与四时同」的「四时」是？", "answer": "春夏秋冬四季", "options": ["春夏秋冬四季", "四个时辰", "四面八方", "四个小时"], "explain": "出自《晓出净慈寺送林子方》第二句：「风光不与四时同」，「四时」指四季。" },
+
+    { "id": "p_chunri-next-1", "type": "next", "poemId": "p_chunri", "difficulty": 1, "prompt": "胜日寻芳泗水滨，______。", "answer": "无边光景一时新", "options": ["无边光景一时新", "等闲识得东风面", "万紫千红总是春", "泉眼无声惜细流"], "explain": "出自《春日》第二句：「胜日寻芳泗水滨，无边光景一时新」，春景焕然一新。" },
+    { "id": "p_chunri-next-2", "type": "next", "poemId": "p_chunri", "difficulty": 1, "prompt": "等闲识得东风面，______。", "answer": "万紫千红总是春", "options": ["万紫千红总是春", "无边光景一时新", "胜日寻芳泗水滨", "映日荷花别样红"], "explain": "出自《春日》末句：「等闲识得东风面，万紫千红总是春」，一句总括春天。" },
+    { "id": "p_chunri-fill-1", "type": "fill", "poemId": "p_chunri", "difficulty": 2, "prompt": "万紫千红总是□", "answer": "春", "options": ["春", "花", "色", "景", "美", "好"], "explain": "出自《春日》末句：「万紫千红总是春」，「春」点明满眼繁花都是春光。" },
+    { "id": "p_chunri-author-1", "type": "author", "poemId": "p_chunri", "difficulty": 1, "prompt": "《春日》的作者是？", "answer": "朱熹", "options": ["朱熹", "王安石", "苏轼", "程颢"], "explain": "《春日》是宋代朱熹的作品（第4句「万紫千红总是春」）。" },
+    { "id": "p_chunri-meaning-1", "type": "meaning", "poemId": "p_chunri", "difficulty": 2, "prompt": "「胜日寻芳泗水滨」的「胜日」是？", "answer": "天气晴朗的好日子", "options": ["天气晴朗的好日子", "胜利的日子", "节日", "名山胜景"], "explain": "出自《春日》第一句：「胜日寻芳泗水滨」，「胜日」是天气好的日子。" },
+
+    { "id": "p_guanshuyougan-next-1", "type": "next", "poemId": "p_guanshuyougan", "difficulty": 1, "prompt": "半亩方塘一鉴开，______。", "answer": "天光云影共徘徊", "options": ["天光云影共徘徊", "问渠那得清如许", "为有源头活水来", "胜日寻芳泗水滨"], "explain": "出自《观书有感（其一）》第二句：「半亩方塘一鉴开，天光云影共徘徊」，塘水如镜。" },
+    { "id": "p_guanshuyougan-next-2", "type": "next", "poemId": "p_guanshuyougan", "difficulty": 1, "prompt": "问渠那得清如许，______。", "answer": "为有源头活水来", "options": ["为有源头活水来", "天光云影共徘徊", "半亩方塘一鉴开", "万紫千红总是春"], "explain": "出自《观书有感（其一）》末句：「问渠那得清如许，为有源头活水来」，活水是关键。" },
+    { "id": "p_guanshuyougan-fill-1", "type": "fill", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "半亩方塘一鉴□", "answer": "开", "options": ["开", "明", "清", "镜", "展", "现"], "explain": "出自《观书有感（其一）》第一句：「半亩方塘一鉴开」，「开」写方塘像镜子打开。" },
+    { "id": "p_guanshuyougan-author-1", "type": "author", "poemId": "p_guanshuyougan", "difficulty": 1, "prompt": "《观书有感（其一）》的作者是？", "answer": "朱熹", "options": ["朱熹", "陆游", "苏轼", "王安石"], "explain": "《观书有感》是宋代朱熹谈读书的诗（第3句「问渠那得清如许」）。" },
+    { "id": "p_guanshuyougan-meaning-1", "type": "meaning", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "「问渠那得清如许」的「渠」是？", "answer": "它，指方塘", "options": ["它，指方塘", "水渠", "渠道", "他"], "explain": "出自《观书有感（其一）》第三句：「问渠那得清如许」，「渠」是它，指那方塘。" },
+
+    { "id": "p_tilinandi-next-1", "type": "next", "poemId": "p_tilinandi", "difficulty": 1, "prompt": "山外青山楼外楼，______。", "answer": "西湖歌舞几时休", "options": ["西湖歌舞几时休", "暖风熏得游人醉", "直把杭州作汴州", "半亩方塘一鉴开"], "explain": "出自《题临安邸》第二句：「山外青山楼外楼，西湖歌舞几时休」，一问见讽刺。" },
+    { "id": "p_tilinandi-next-2", "type": "next", "poemId": "p_tilinandi", "difficulty": 1, "prompt": "暖风熏得游人醉，______。", "answer": "直把杭州作汴州", "options": ["直把杭州作汴州", "西湖歌舞几时休", "山外青山楼外楼", "为有源头活水来"], "explain": "出自《题临安邸》末句：「暖风熏得游人醉，直把杭州作汴州」，忘了故都。" },
+    { "id": "p_tilinandi-fill-1", "type": "fill", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "西湖歌舞几时□", "answer": "休", "options": ["休", "停", "止", "歇", "罢", "尽"], "explain": "出自《题临安邸》第二句：「西湖歌舞几时休」，「休」是停止，歌舞无休无止。" },
+    { "id": "p_tilinandi-author-1", "type": "author", "poemId": "p_tilinandi", "difficulty": 1, "prompt": "《题临安邸》的作者是？", "answer": "林升", "options": ["林升", "林逋", "陆游", "杨万里"], "explain": "《题临安邸》是宋代林升题在临安旅店墙上的诗（第2句「西湖歌舞几时休」）。" },
+    { "id": "p_tilinandi-meaning-1", "type": "meaning", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "「直把杭州作汴州」的「汴州」是？", "answer": "北宋都城汴梁，今河南开封", "options": ["北宋都城汴梁，今河南开封", "杭州的别称", "一条河的名字", "南宋的皇宫"], "explain": "出自《题临安邸》末句：「直把杭州作汴州」，「汴州」是北宋故都。" },
+
+    { "id": "p_youyuan-next-1", "type": "next", "poemId": "p_youyuan", "difficulty": 1, "prompt": "应怜屐齿印苍苔，______。", "answer": "小扣柴扉久不开", "options": ["小扣柴扉久不开", "春色满园关不住", "一枝红杏出墙来", "山外青山楼外楼"], "explain": "出自《游园不值》第二句：「应怜屐齿印苍苔，小扣柴扉久不开」，敲门无人应。" },
+    { "id": "p_youyuan-next-2", "type": "next", "poemId": "p_youyuan", "difficulty": 1, "prompt": "春色满园关不住，______。", "answer": "一枝红杏出墙来", "options": ["一枝红杏出墙来", "小扣柴扉久不开", "应怜屐齿印苍苔", "直把杭州作汴州"], "explain": "出自《游园不值》末句：「春色满园关不住，一枝红杏出墙来」，越墙的春色。" },
+    { "id": "p_youyuan-fill-1", "type": "fill", "poemId": "p_youyuan", "difficulty": 2, "prompt": "春色满园关不□", "answer": "住", "options": ["住", "下", "紧", "牢", "死", "完"], "explain": "出自《游园不值》第三句：「春色满园关不住」，「住」写春色锁也锁不住。" },
+    { "id": "p_youyuan-author-1", "type": "author", "poemId": "p_youyuan", "difficulty": 1, "prompt": "「春色满园关不住」出自哪位诗人？", "answer": "叶绍翁", "options": ["叶绍翁", "叶梦得", "杨万里", "陆游"], "explain": "出自宋代叶绍翁《游园不值》第三句，写游园未进门却见春色。" },
+    { "id": "p_youyuan-meaning-1", "type": "meaning", "poemId": "p_youyuan", "difficulty": 2, "prompt": "「小扣柴扉久不开」的「小扣」是？", "answer": "轻轻敲门", "options": ["轻轻敲门", "小小的扣子", "稍微扣留", "小声说话"], "explain": "出自《游园不值》第二句：「小扣柴扉久不开」，「小扣」是轻轻敲门。" },
+
+    { "id": "p_xiangcunsiyue-next-1", "type": "next", "poemId": "p_xiangcunsiyue", "difficulty": 1, "prompt": "绿遍山原白满川，______。", "answer": "子规声里雨如烟", "options": ["子规声里雨如烟", "乡村四月闲人少", "才了蚕桑又插田", "应怜屐齿印苍苔"], "explain": "出自《乡村四月》第二句：「绿遍山原白满川，子规声里雨如烟」，雨中乡村。" },
+    { "id": "p_xiangcunsiyue-next-2", "type": "next", "poemId": "p_xiangcunsiyue", "difficulty": 1, "prompt": "乡村四月闲人少，______。", "answer": "才了蚕桑又插田", "options": ["才了蚕桑又插田", "子规声里雨如烟", "绿遍山原白满川", "一枝红杏出墙来"], "explain": "出自《乡村四月》末句：「乡村四月闲人少，才了蚕桑又插田」，农事一环扣一环。" },
+    { "id": "p_xiangcunsiyue-fill-1", "type": "fill", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "子规声里雨如□", "answer": "烟", "options": ["烟", "丝", "雾", "麻", "注", "瀑"], "explain": "出自《乡村四月》第二句：「子规声里雨如烟」，「烟」写细雨迷蒙如烟。" },
+    { "id": "p_xiangcunsiyue-author-1", "type": "author", "poemId": "p_xiangcunsiyue", "difficulty": 1, "prompt": "《乡村四月》的作者是？", "answer": "翁卷", "options": ["翁卷", "范成大", "翁方纲", "赵师秀"], "explain": "《乡村四月》是宋代翁卷的作品（第3句「乡村四月闲人少」）。" },
+    { "id": "p_xiangcunsiyue-meaning-1", "type": "meaning", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "「才了蚕桑又插田」的「了」是？", "answer": "结束，做完", "options": ["结束，做完", "语气词", "了解", "了不起"], "explain": "出自《乡村四月》末句：「才了蚕桑又插田」，「了」是做完、结束。" },
+
+    { "id": "p_momei-next-1", "type": "next", "poemId": "p_momei", "difficulty": 1, "prompt": "吾家洗砚池头树，______。", "answer": "朵朵花开淡墨痕", "options": ["朵朵花开淡墨痕", "不要人夸好颜色", "只留清气满乾坤", "绿遍山原白满川"], "explain": "出自《墨梅》第二句：「吾家洗砚池头树，朵朵花开淡墨痕」，墨梅开在洗砚池边。" },
+    { "id": "p_momei-next-2", "type": "next", "poemId": "p_momei", "difficulty": 1, "prompt": "不要人夸好颜色，______。", "answer": "只留清气满乾坤", "options": ["只留清气满乾坤", "朵朵花开淡墨痕", "吾家洗砚池头树", "才了蚕桑又插田"], "explain": "出自《墨梅》末句：「不要人夸好颜色，只留清气满乾坤」，只留清香在天地。" },
+    { "id": "p_momei-fill-1", "type": "fill", "poemId": "p_momei", "difficulty": 2, "prompt": "朵朵花开淡墨□", "answer": "痕", "options": ["痕", "色", "迹", "点", "印", "影"], "explain": "出自《墨梅》第二句：「朵朵花开淡墨痕」，「痕」写花色淡如墨痕。" },
+    { "id": "p_momei-author-1", "type": "author", "poemId": "p_momei", "difficulty": 1, "prompt": "《墨梅》的作者是？", "answer": "王冕", "options": ["王冕", "王安石", "王维", "郑燮"], "explain": "《墨梅》是元代王冕题自家梅花画的诗（第4句「只留清气满乾坤」）。" },
+    { "id": "p_momei-meaning-1", "type": "meaning", "poemId": "p_momei", "difficulty": 2, "prompt": "「只留清气满乾坤」的「乾坤」是？", "answer": "天地", "options": ["天地", "干和坤", "香气", "梅花的别名"], "explain": "出自《墨梅》末句：「只留清气满乾坤」，「乾坤」是天地之间。" },
+
+    { "id": "p_shihuiyin-next-1", "type": "next", "poemId": "p_shihuiyin", "difficulty": 1, "prompt": "千锤万凿出深山，______。", "answer": "烈火焚烧若等闲", "options": ["烈火焚烧若等闲", "粉骨碎身浑不怕", "要留清白在人间", "吾家洗砚池头树"], "explain": "出自《石灰吟》第二句：「千锤万凿出深山，烈火焚烧若等闲」，把烈火看作平常。" },
+    { "id": "p_shihuiyin-next-2", "type": "next", "poemId": "p_shihuiyin", "difficulty": 1, "prompt": "粉骨碎身浑不怕，______。", "answer": "要留清白在人间", "options": ["要留清白在人间", "烈火焚烧若等闲", "千锤万凿出深山", "只留清气满乾坤"], "explain": "出自《石灰吟》末句：「粉骨碎身浑不怕，要留清白在人间」，一语双关。" },
+    { "id": "p_shihuiyin-fill-1", "type": "fill", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "烈火焚烧若等□", "answer": "闲", "options": ["闲", "常", "等", "平", "稳", "静"], "explain": "出自《石灰吟》第二句：「烈火焚烧若等闲」，「等闲」是平常，写石灰的从容。" },
+    { "id": "p_shihuiyin-author-1", "type": "author", "poemId": "p_shihuiyin", "difficulty": 1, "prompt": "《石灰吟》的作者是？", "answer": "于谦", "options": ["于谦", "王冕", "郑燮", "文天祥"], "explain": "《石灰吟》是明代于谦少年托物言志之作（末句「要留清白在人间」）。" },
+    { "id": "p_shihuiyin-meaning-1", "type": "meaning", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "「要留清白在人间」的「清白」指？", "answer": "石灰的洁白，也指高尚的节操", "options": ["石灰的洁白，也指高尚的节操", "干净的白色衣裳", "清清白白的账目", "清早的白光"], "explain": "出自《石灰吟》末句：「要留清白在人间」，「清白」一语双关。" },
+
+    { "id": "p_zhushi-next-1", "type": "next", "poemId": "p_zhushi", "difficulty": 1, "prompt": "咬定青山不放松，______。", "answer": "立根原在破岩中", "options": ["立根原在破岩中", "千磨万击还坚劲", "任尔东西南北风", "千锤万凿出深山"], "explain": "出自《竹石》第二句：「咬定青山不放松，立根原在破岩中」，根扎破岩。" },
+    { "id": "p_zhushi-next-2", "type": "next", "poemId": "p_zhushi", "difficulty": 1, "prompt": "千磨万击还坚劲，______。", "answer": "任尔东西南北风", "options": ["任尔东西南北风", "立根原在破岩中", "咬定青山不放松", "要留清白在人间"], "explain": "出自《竹石》末句：「千磨万击还坚劲，任尔东西南北风」，越磨越硬。" },
+    { "id": "p_zhushi-fill-1", "type": "fill", "poemId": "p_zhushi", "difficulty": 2, "prompt": "咬定青山不放□", "answer": "松", "options": ["松", "开", "手", "弃", "下", "走"], "explain": "出自《竹石》第一句：「咬定青山不放松」，「松」是松手，写竹根咬住青山。" },
+    { "id": "p_zhushi-author-1", "type": "author", "poemId": "p_zhushi", "difficulty": 1, "prompt": "《竹石》的作者是？", "answer": "郑燮", "options": ["郑燮", "王冕", "于谦", "袁枚"], "explain": "《竹石》是清代郑燮（号板桥）题画诗（第1句「咬定青山不放松」）。" },
+    { "id": "p_zhushi-meaning-1", "type": "meaning", "poemId": "p_zhushi", "difficulty": 2, "prompt": "「任尔东西南北风」的「任尔」是？", "answer": "任凭你", "options": ["任凭你", "任命你", "任何", "任用"], "explain": "出自《竹石》末句：「任尔东西南北风」，「任尔」是任凭你。" },
+
+    { "id": "p_suojian-next-1", "type": "next", "poemId": "p_suojian", "difficulty": 1, "prompt": "牧童骑黄牛，______。", "answer": "歌声振林樾", "options": ["歌声振林樾", "意欲捕鸣蝉", "忽然闭口立", "咬定青山不放松"], "explain": "出自《所见》第二句：「牧童骑黄牛，歌声振林樾」，歌声响彻树林。" },
+    { "id": "p_suojian-next-2", "type": "next", "poemId": "p_suojian", "difficulty": 1, "prompt": "意欲捕鸣蝉，______。", "answer": "忽然闭口立", "options": ["忽然闭口立", "歌声振林樾", "牧童骑黄牛", "任尔东西南北风"], "explain": "出自《所见》末句：「意欲捕鸣蝉，忽然闭口立」，戛然而止的一幕。" },
+    { "id": "p_suojian-fill-1", "type": "fill", "poemId": "p_suojian", "difficulty": 2, "prompt": "歌声振林□", "answer": "樾", "options": ["樾", "木", "间", "中", "荫", "梢"], "explain": "出自《所见》第二句：「歌声振林樾」，「林樾」是树林的树荫。" },
+    { "id": "p_suojian-author-1", "type": "author", "poemId": "p_suojian", "difficulty": 1, "prompt": "《所见》的作者是？", "answer": "袁枚", "options": ["袁枚", "高鼎", "郑燮", "龚自珍"], "explain": "《所见》是清代袁枚的作品（第3句「意欲捕鸣蝉」写牧童的专注）。" },
+    { "id": "p_suojian-meaning-1", "type": "meaning", "poemId": "p_suojian", "difficulty": 2, "prompt": "「意欲捕鸣蝉」的「意欲」是？", "answer": "心里想要", "options": ["心里想要", "意思和欲望", "无意中", "回忆往事"], "explain": "出自《所见》第三句：「意欲捕鸣蝉」，「意欲」是心里想做某事。" },
+
+    { "id": "p_cunju-next-1", "type": "next", "poemId": "p_cunju", "difficulty": 1, "prompt": "草长莺飞二月天，______。", "answer": "拂堤杨柳醉春烟", "options": ["拂堤杨柳醉春烟", "儿童散学归来早", "忙趁东风放纸鸢", "牧童骑黄牛"], "explain": "出自《村居》第二句：「草长莺飞二月天，拂堤杨柳醉春烟」，早春景色。" },
+    { "id": "p_cunju-next-2", "type": "next", "poemId": "p_cunju", "difficulty": 1, "prompt": "儿童散学归来早，______。", "answer": "忙趁东风放纸鸢", "options": ["忙趁东风放纸鸢", "拂堤杨柳醉春烟", "草长莺飞二月天", "忽然闭口立"], "explain": "出自《村居》末句：「儿童散学归来早，忙趁东风放纸鸢」，放风筝的孩子。" },
+    { "id": "p_cunju-fill-1", "type": "fill", "poemId": "p_cunju", "difficulty": 2, "prompt": "拂堤杨柳醉春□", "answer": "烟", "options": ["烟", "风", "光", "色", "意", "景"], "explain": "出自《村居》第二句：「拂堤杨柳醉春烟」，「春烟」是春天水泽间的雾气。" },
+    { "id": "p_cunju-author-1", "type": "author", "poemId": "p_cunju", "difficulty": 1, "prompt": "《村居》的作者是？", "answer": "高鼎", "options": ["高鼎", "高适", "袁枚", "贺知章"], "explain": "《村居》是清代高鼎的作品（第4句「忙趁东风放纸鸢」）。" },
+    { "id": "p_cunju-meaning-1", "type": "meaning", "poemId": "p_cunju", "difficulty": 2, "prompt": "「忙趁东风放纸鸢」的「纸鸢」是？", "answer": "风筝", "options": ["风筝", "纸船", "小鸟", "燕子"], "explain": "出自《村居》末句：「忙趁东风放纸鸢」，「纸鸢」就是风筝。" },
+
+    { "id": "p_jihaizashi-next-1", "type": "next", "poemId": "p_jihaizashi", "difficulty": 1, "prompt": "九州生气恃风雷，______。", "answer": "万马齐喑究可哀", "options": ["万马齐喑究可哀", "我劝天公重抖擞", "不拘一格降人才", "草长莺飞二月天"], "explain": "出自《己亥杂诗》第二句：「九州生气恃风雷，万马齐喑究可哀」，万马无声令人悲哀。" },
+    { "id": "p_jihaizashi-next-2", "type": "next", "poemId": "p_jihaizashi", "difficulty": 1, "prompt": "我劝天公重抖擞，______。", "answer": "不拘一格降人才", "options": ["不拘一格降人才", "万马齐喑究可哀", "九州生气恃风雷", "忙趁东风放纸鸢"], "explain": "出自《己亥杂诗》末句：「我劝天公重抖擞，不拘一格降人才」，呼唤人才。" },
+    { "id": "p_jihaizashi-fill-1", "type": "fill", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "不拘一格降人□", "answer": "才", "options": ["才", "杰", "贤", "士", "英", "雄"], "explain": "出自《己亥杂诗》末句：「不拘一格降人才」，「才」指各种各样的人才。" },
+    { "id": "p_jihaizashi-author-1", "type": "author", "poemId": "p_jihaizashi", "difficulty": 1, "prompt": "《己亥杂诗》的作者是？", "answer": "龚自珍", "options": ["龚自珍", "林则徐", "魏源", "黄遵宪"], "explain": "《己亥杂诗》是清代龚自珍辞官南归途中所作（第4句「不拘一格降人才」）。" },
+    { "id": "p_jihaizashi-meaning-1", "type": "meaning", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "「万马齐喑究可哀」的「喑」是？", "answer": "沉默，不出声", "options": ["沉默，不出声", "马的叫声", "昏暗", "可惜"], "explain": "出自《己亥杂诗》第二句：「万马齐喑究可哀」，「喑」是沉默，比喻社会死气沉沉。" }
+  ],
+  "skipped": []
+}

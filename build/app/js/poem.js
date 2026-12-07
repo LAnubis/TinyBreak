@@ -755,6 +755,7 @@
     showPane,
     showDetail,
     cardsOwned: () => state.cards.slice(),
+    totalCards: () => PACK.poems.length,
     state,
   };
   window.GamePoem = P;

@@ -446,7 +446,8 @@
       const ownedBottle = (window.GameWsort ? window.GameWsort.records().ownedStyles.length : 1);
       const ownedPlane = (window.GameAirfight ? window.GameAirfight.records().ownedSkins.length : 1);
       const ownedCards = (window.GamePoem ? window.GamePoem.cardsOwned().length : 0);
-      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane + ownedCards} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9 + 25}`;
+      const totalCards = (window.GamePoem ? window.GamePoem.totalCards() : 25);
+      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane + ownedCards} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9 + totalCards}`;
     }
     renderGames();
     renderSkins();
@@ -550,12 +551,13 @@
     const af = window.GameAirfight ? window.GameAirfight.records() : { ownedSkins: ['plane-player'] };
     const themes = (window.Coins.SKINS || []).length;
     const cards = window.GamePoem ? window.GamePoem.cardsOwned().length : 0;
+    const cardsTotal = window.GamePoem ? window.GamePoem.totalCards() : 25;
     box.innerHTML =
       `<div class="col-title">🏆 收藏馆</div>` +
       `<div class="col-row"><span>🎨 主题皮肤</span><b>${themes} 款可选</b></div>` +
       `<div class="col-row"><span>🧴 瓶身皮肤</span><b>${ws.ownedStyles.length} / 4</b></div>` +
       `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>` +
-      `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / 25</b></div>` +
+      `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / ${cardsTotal}</b></div>` +
       `<div class="col-hint">集齐套装解锁成就：瓶中四景 · 机库满员 · 诗卡收藏家</div>`;
   }
 
