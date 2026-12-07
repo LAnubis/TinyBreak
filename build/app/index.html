@@ -24,7 +24,9 @@
 
   <!-- ═══════ 大厅 ═══════ -->
   <div id="view-hub">
-    <header class="hub-head">
+    <!-- 第 112 轮：品牌去重——首页以迷你身份条为唯一品牌位，外层头初始即隐藏
+         （显隐原只挂在 showView/switchTab，冷启动两条都不走 → 首屏两个「碎片小盒」重复） -->
+    <header class="hub-head hidden">
       <div class="brand">
         <div class="logo">🎮</div>
         <div>
@@ -40,7 +42,7 @@
       <div class="hub-mini">
         <div class="logo">🎮</div>
         <div class="hm-line">
-          <div class="hm-app">碎片小盒</div>
+          <div class="hm-app">碎片小盒<small>TINYBREAK</small></div>
           <div class="hm-lv" id="player-level"></div>
         </div>
         <button class="hub-chip" id="btn-collection" aria-label="收藏馆">📦 <span id="hub-col-count">0</span></button>

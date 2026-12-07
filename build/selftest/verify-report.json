@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-07T07:35:09.925Z",
+  "generatedAt": "2026-12-07T07:47:10.932Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -36,9 +36,17 @@
       "details": {
         "title": "碎片小盒",
         "consoleErrors": [],
-        "externalRequests": []
+        "externalRequests": [],
+        "bootBrand": {
+          "headerHidden": true,
+          "miniVisible": true
+        }
       },
-      "evidence": {}
+      "evidence": {
+        "screenshots": [
+          "build/selftest/shots/00-boot.png"
+        ]
+      }
     },
     {
       "id": "render",
@@ -288,7 +296,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003199999928474426,
+          "avgMsPerMove": 0.0034000000953674316,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -685,7 +693,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796628928870
+                "at": 1796629653250
               }
             ],
             "clears": 1,
@@ -776,11 +784,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796628928870
+                "at": 1796629653250
               },
               {
                 "ms": 30000,
-                "at": 1796628928870
+                "at": 1796629653250
               }
             ],
             "clears": 1,
@@ -837,7 +845,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6666666666666666,
+          "easyBlockRate": 0.8333333333333334,
           "realMoves": 2
         },
         "persist": {
@@ -920,7 +928,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 446
+          "elapsedMs": 441
         },
         "promptAfterProgress": {
           "ok": true
@@ -967,13 +975,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1108,16 +1116,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3207,
+          "closedMs": 3202,
           "rows": 9,
           "stats": {
             "count": 1,
-            "totalMs": 3207,
-            "lastMs": 3207,
+            "totalMs": 3202,
+            "lastMs": 3202,
             "log": [
               {
-                "ms": 3207,
-                "at": 1796628965692
+                "ms": 3202,
+                "at": 1796629691196
               }
             ]
           },
@@ -1334,13 +1342,13 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 2966.666666666667,
+          "shield": 3000,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 180.05742667312734,
-              "y": 300.9625,
+              "x": 180,
+              "y": 300,
               "hp": -9,
               "dead": true
             }
@@ -1426,7 +1434,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,

@@ -231,9 +231,21 @@ try {
     report.runtime.gameConfig = config;
     const errs = consoleErrors.slice();
     const ext = externalRequests.slice();
-    const ok = title === '碎片小盒' && errs.length === 0 && ext.length === 0;
+    // 第 112 轮品牌去重：首屏（未导航）外层头必须已隐藏、迷你身份条为唯一品牌位
+    // （显隐原只挂 showView/switchTab，冷启动不走 → 曾出现两个「碎片小盒」同屏）
+    const bootBrand = await evalExpr(cdp, `(() => {
+      const hd = document.querySelector('#view-hub > header');
+      const mini = document.querySelector('#panel-hub .hub-mini');
+      return {
+        headerHidden: !!hd && hd.classList.contains('hidden'),
+        miniVisible: !!mini && mini.getBoundingClientRect().height > 0,
+      };
+    })()`);
+    const ok = title === '碎片小盒' && errs.length === 0 && ext.length === 0
+      && bootBrand.headerHidden && bootBrand.miniVisible;
+    const bootShot = await shot(cdp, '00-boot.png');   // 首屏态留证（导航前，防"双品牌"回归）
     record('launch', 'launch', '应用加载、无报错、零外部请求（离线成立）', ok ? 'PASS' : 'FAIL',
-      { title, consoleErrors: errs, externalRequests: ext });
+      { title, consoleErrors: errs, externalRequests: ext, bootBrand }, { screenshots: [bootShot] });
   } catch (e) {
     record('launch', 'launch', '应用加载', 'FAIL', { error: String(e) });
     throw e;

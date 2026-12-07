@@ -384,11 +384,20 @@ html, body {
 .pz-card.done { border-color: var(--accent-solid); }
 .pz-card .pz-n { font-size: 13px; font-weight: 800; }
 .pz-card .pz-h { font-size: 10px; color: var(--text-dim); margin-top: 3px; }
-/* 首页 G1-A（第 110 轮）：迷你身份条 + 挑战主横幅 + 今日三件 */
-.hub-mini { display: flex; align-items: center; gap: 9px; margin: 2px 0 10px; }
-.hub-mini .logo { width: 40px; height: 40px; flex: none; border-radius: 13px; font-size: 20px; }
+/* 首页 G1-A（第 110 轮）：迷你身份条 + 挑战主横幅 + 今日三件
+   第 112 轮品牌去重：首页以身份条为唯一品牌位（外层头仅其他页签），身份条卡片化承接品牌感 */
+.hub-mini {
+  display: flex; align-items: center; gap: 10px; margin: 2px 0 10px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 19px;
+  padding: 11px 13px;
+}
+.hub-mini .logo { width: 42px; height: 42px; flex: none; border-radius: 14px; font-size: 21px; }
 .hm-line { flex: 1; min-width: 0; }
-.hm-app { font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+.hm-app { font-size: 18px; font-weight: 800; letter-spacing: 1.5px; white-space: nowrap; }
+.hm-app small {
+  display: block; font-size: 8px; font-weight: 700; letter-spacing: 2.5px;
+  color: var(--text-dim); margin-top: 1px;
+}
 .hm-lv { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
 .hm-lv .pl-lv { font-size: 10px; }
 .hm-lv .pl-bar { flex: 1; min-width: 24px; }
