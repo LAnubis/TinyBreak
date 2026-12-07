@@ -35,21 +35,26 @@
       <button class="icon-btn" id="btn-to-settings" aria-label="设置">⚙️</button>
     </header>
 
-    <!-- 面板：大厅 -->
+    <!-- 面板：大厅（第 109 轮：首页 F——信息融进渐变 hero，动作收一行） -->
     <section class="panel" id="panel-hub">
-      <!-- 第 81 轮（方案 A）：金币卡迁设置，首页只留签到条 -->
-      <div class="daily-strip daily-pill" id="daily-strip"></div>
-      <!-- 今日挑战（第 107 轮） -->
-      <div class="daily-challenge" id="daily-challenge"></div>
-      <!-- 玩家等级（第 108 轮） -->
-      <div class="player-level" id="player-level"></div>
-
-      <!-- 第 70 轮：首页统计带（最常玩/玩得最久；无数据时整块隐藏） -->
-      <div class="home-band hidden" id="home-stats-band">
-        <div class="hb-half"><span class="hb-k">最常玩</span><span class="hb-em" id="hs1-em">🎮</span><span class="hb-n" id="hs1-name">—</span><span class="hb-m" id="hs1-val">—</span></div>
-        <div class="hb-half"><span class="hb-k">玩得最久</span><span class="hb-em" id="hs2-em">🎮</span><span class="hb-n" id="hs2-name">—</span><span class="hb-m" id="hs2-val">—</span></div>
+      <div class="hero-hd">
+        <div class="hh-top">
+          <div class="logo">🎮</div>
+          <div class="hh-txt"><div class="hh-app">碎片小盒</div><div class="hh-sub">TINYBREAK · 离线小游戏合集</div></div>
+          <button class="icon-btn" id="btn-to-settings-2" aria-label="设置">⚙️</button>
+        </div>
+        <div class="hh-lv" id="player-level"></div>
+        <div class="hh-stats home-band hidden" id="home-stats-band">
+          <div class="hh-s"><div class="k"><span class="hb-em" id="hs1-em">🎮</span><span class="hb-k">最常玩</span></div><div class="v"><span class="hb-n" id="hs1-name">—</span> · <span class="hb-m" id="hs1-val">—</span></div></div>
+          <div class="hh-s"><div class="k"><span class="hb-em" id="hs2-em">🎮</span><span class="hb-k">玩得最久</span></div><div class="v"><span class="hb-n" id="hs2-name">—</span> · <span class="hb-m" id="hs2-val">—</span></div></div>
+        </div>
       </div>
 
+      <div class="act-row">
+        <div class="daily-strip daily-pill" id="daily-strip"></div>
+        <!-- 今日挑战（第 107 轮） -->
+        <div class="daily-challenge" id="daily-challenge"></div>
+      </div>
       <div class="chips" id="game-chips">
         <button class="chip on" data-cat="all">全部</button>
         <button class="chip" data-cat="zhi">益智</button>
@@ -66,15 +71,21 @@
       <div id="ach-list"></div>
     </section>
 
-    <!-- 面板：皮肤 -->
+    <!-- 面板：皮肤（第 109 轮：四分类标签页整合） -->
     <section class="panel hidden" id="panel-skins">
       <div class="sec-title"><span>皮肤商店</span><span class="sec-more" id="skin-wallet"></span></div>
       <!-- 收藏馆摘要（第 107 轮） -->
       <div id="collection-summary"></div>
+      <div class="chip-row" id="skin-tabs">
+        <button class="chip on" data-skin="app">🎨 APP 皮肤</button>
+        <button class="chip" data-skin="plane">✈️ 飞机</button>
+        <button class="chip" data-skin="fruit">🍎 水果</button>
+        <button class="chip" data-skin="bottle">🧴 瓶身</button>
+      </div>
       <div id="skin-list"></div>
-      <!-- 飞机皮肤（第 102 轮）：蓝天大战 9 款（3 免费 + 6 金币） -->
-      <div class="sec-title" style="margin: 16px 2px 8px;"><span>✈️ 飞机皮肤</span><span class="sec-more">蓝天大战 · 纯视觉</span></div>
-      <div id="af-skins"></div>
+      <div id="af-skins" class="hidden"></div>
+      <div id="fruit-skins" class="hidden"></div>
+      <div id="bottle-skins" class="hidden"></div>
       <div class="hint" id="skin-hint">皮肤只改变视觉，不影响玩法与数值；后续将持续加入新皮肤。</div>
     </section>
 

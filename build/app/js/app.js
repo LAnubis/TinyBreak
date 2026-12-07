@@ -251,11 +251,11 @@
     { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
     { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
+    { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
     { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
-    { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
   ];
   let currentCat = 'all';
 
@@ -529,6 +529,8 @@
   function renderSkins() {
     renderAfSkins();
     renderCollection();
+    renderFruitSkins();
+    renderWsortStyles('#bottle-skins');
     $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';
@@ -729,7 +731,9 @@
       const seen = b.seen.includes(f.value);
       const made = b.made.includes(f.value);
       const idx = Math.round(Math.log2(f.value));
-      return `<div class="fb-tile${seen ? ' seen' : ''}"><img src="img/fruit-${idx}.png" alt=""><div class="fv">${f.value.toLocaleString('en-US')}${made ? ' ★' : ''}</div><div class="fn">${f.name}</div></div>`;
+      const fset = (window.GameSuika.fruitSets || []).find((x) => x.id === window.GameSuika.fruitSkin());
+      const filt = fset ? fset.filter : 'none';
+      return `<div class="fb-tile${seen ? ' seen' : ''}"><img style="filter:${seen ? filt : 'grayscale(1) opacity(.35)'}" src="img/fruit-${idx}.png" alt=""><div class="fv">${f.value.toLocaleString('en-US')}${made ? ' ★' : ''}</div><div class="fn">${f.name}</div></div>`;
     }).join('');
   }
 
@@ -798,8 +802,41 @@
     $('#weekly-overlay').classList.remove('hidden');
   }
 
-  function renderWsortStyles() {
-    const box = $('#ws-styles');
+  /* ── 皮肤分类标签页（第 109 轮）：APP/飞机/水果/瓶身 四类整合 ── */
+  function showSkinTab(kind) {
+    $('#skin-list').classList.toggle('hidden', kind !== 'app');
+    $('#af-skins').classList.toggle('hidden', kind !== 'plane');
+    $('#fruit-skins').classList.toggle('hidden', kind !== 'fruit');
+    $('#bottle-skins').classList.toggle('hidden', kind !== 'bottle');
+    for (const btn of document.querySelectorAll('#skin-tabs .chip')) {
+      btn.classList.toggle('on', btn.dataset.skin === kind);
+    }
+    if (kind === 'fruit') renderFruitSkins();
+    if (kind === 'bottle') renderWsortStyles('#bottle-skins');
+    if (kind === 'plane') renderAfSkins();
+  }
+
+  /* ── 水果皮肤（第 109 轮）：滤镜套系 5 款（2 免费） ── */
+  function renderFruitSkins() {
+    const box = $('#fruit-skins');
+    if (!box || !window.GameSuika || !window.GameSuika.fruitSets) return;
+    const active = window.GameSuika.fruitSkin();
+    const owned = window.GameSuika.ownedFruitSkins();
+    box.innerHTML = '';
+    for (const st of window.GameSuika.fruitSets) {
+      const isOwned = owned.includes(st.id);
+      const el = document.createElement('button');
+      el.className = 'ws-style' + (active === st.id ? ' on' : '');
+      el.innerHTML =
+        `<img class="fruit-set-img" style="filter:${st.filter}" src="img/fruit-9.png" alt="${st.name}">` +
+        `<div><div class="nm">${st.name}</div><div class="pr">${active === st.id ? '使用中' : isOwned ? '已拥有 · 点击换上' : st.price === 0 ? '免费' : `${st.price} 金币解锁`}</div></div>`;
+      el.addEventListener('click', () => { window.GameSuika.setFruitSkin(st.id); renderFruitSkins(); renderSkins(); });
+      box.appendChild(el);
+    }
+  }
+
+  function renderWsortStyles(sel) {
+    const box = $(sel || '#ws-styles');
     if (!box || !window.GameWsort) return;
     const rec = window.GameWsort.records();
     box.innerHTML = '';
@@ -809,7 +846,11 @@
       el.className = 'ws-style' + (rec.activeStyle === st.id ? ' on' : '');
       el.dataset.style = st.id;
       el.innerHTML = `<span class="sw"></span><div><div class="nm">${st.name}</div><div class="pr">${rec.activeStyle === st.id ? '使用中' : owned ? '已拥有 · 点击换上' : `${st.price} 金币解锁`}</div></div>`;
-      el.addEventListener('click', () => { window.GameWsort.buyStyle(st.id); renderWsortStyles(); });
+      el.addEventListener('click', () => {
+        window.GameWsort.buyStyle(st.id);
+        renderWsortStyles('#ws-styles');
+        renderWsortStyles('#bottle-skins');
+      });
       box.appendChild(el);
     }
   }
@@ -823,6 +864,9 @@
     for (const id of ['hub', 'achievements', 'skins', 'settings', 'stats', 'coins']) {
       $('#panel-' + id).classList.toggle('hidden', id !== name);
     }
+    // 第 109 轮：hub 用渐变 hero 头（F 案），其余页保留原头
+    const hd = document.querySelector('#view-hub > header');
+    if (hd) hd.classList.toggle('hidden', name === 'hub');
     // 统计子页归属「设置」底栏（第 93 轮）
     const tabName = (name === 'stats' || name === 'coins') ? 'settings' : name;
     for (const tab of document.querySelectorAll('#tabbar .tab')) {
@@ -848,6 +892,11 @@
   });
   $('#weekly-btn').addEventListener('click', () => weeklyReport());
   $('#weekly-close').addEventListener('click', () => $('#weekly-overlay').classList.add('hidden'));
+  $('#skin-tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-skin]');
+    if (btn) showSkinTab(btn.dataset.skin);
+  });
+  $('#btn-to-settings-2')?.addEventListener('click', () => switchTab('settings'));
   $('#stats-back').addEventListener('click', () => switchTab('settings'));
   $('#coins-back').addEventListener('click', () => switchTab('settings'));
   $('#coin-tab-out').addEventListener('click', () => { coinTab = 'out'; renderCoinStats(); });

@@ -702,11 +702,26 @@ try {
       return { game: info0.game, claimOk: r.ok && r.coins === 8, reject2: !r2.ok, total: wB - wA, games: C.crossCheck().games };
     })()`);
     const dcOk = dcFlow.claimOk && dcFlow.reject2 && dcFlow.total === 13;
-    const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk && dcOk;
+    // 皮肤分类标签页（第 109 轮）：四分类整合 + 水果皮肤购买换装
+    const skTab = await evalExpr(cdp, `(async () => {
+      window.__gamebox.switchTab('skins');
+      await new Promise((r) => setTimeout(r, 120));
+      const tabs = document.querySelectorAll('#skin-tabs .chip').length;
+      document.querySelector('#skin-tabs [data-skin="fruit"]').click();
+      await new Promise((r) => setTimeout(r, 120));
+      const cards = document.querySelectorAll('#fruit-skins .ws-style').length;
+      const w0 = window.__gamebox.coins.wallet;
+      const okBuy = window.GameSuika.setFruitSkin('gold');
+      return { tabs, cards, okBuy, skin: window.GameSuika.fruitSkin(), delta: w0 - window.__gamebox.coins.wallet };
+    })()`);
+    await evalExpr(cdp, `window.__gamebox.switchTab('hub')`);
+    const skTabOk = skTab.tabs === 4 && skTab.cards === 5 && skTab.okBuy && skTab.skin === 'gold' && skTab.delta === 15;
+    const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk && dcOk && skTabOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
       {
         ladder: { ok: ladderOk, values: ladder },
         dailyChallenge: { ok: dcOk, ...dcFlow },
+        skinTabs: { ok: skTabOk, ...skTab },
         dailyCycle: { ok: dailyOk, day1: d1, sameDay: d1again, day2: d2, afterGap: dGap },
         dailyStrip: stripCheck,
         gameFinishMath: { ok: finishMathOk, moves12: f1.total, moves3: f2.total, withRecord: f3.total },
@@ -1698,7 +1713,7 @@ try {
     await sleep(150);
     wsShots.push(await shot(cdp, '29-wsort-styles.png'));
     const wsW3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '.ws-style[data-style="flask"]');
+    await click(cdp, '#ws-styles .ws-style[data-style="flask"]');
     await sleep(200);
     const wsStyle = await evalExpr(cdp, `(() => ({ rec: window.__wsort.records(), wallet: window.__gamebox.coins.wallet }))()`);
     await evalExpr(cdp, 'window.__gamebox.showView("wsortgame")');

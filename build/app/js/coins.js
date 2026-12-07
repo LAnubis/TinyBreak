@@ -234,6 +234,7 @@
     if (r === 'return') return '↩ 回流奖励';
     if (r.startsWith('skin')) return '🎨 主题皮肤';
     if (r === 'af-skin') return '✈️ 飞机皮肤';
+    if (r === 'suika-fskin') return '🍎 水果皮肤';
     if (r === 'daily-challenge') return '📅 今日挑战';
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';

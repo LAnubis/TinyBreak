@@ -486,12 +486,14 @@
     ctx.stroke();
     ctx.restore();
     // 果实（爆破震屏层：果与粒子一起抖）
+    ctx.filter = fruitFilter(); // 水果皮肤（第 109 轮）：滤镜套系
     ctx.save();
     if (S.shakeMs > 0) {
       const k = (S.shakeMs / 250) * 6;
       ctx.translate((Math.random() - 0.5) * 2 * k, (Math.random() - 0.5) * 2 * k);
     }
     for (const f of S.fruits) drawFruit(f.x, f.y, f.level, f.anim, 1, f.squash || 0);
+    ctx.filter = 'none';
     for (const p of S.particles) {
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.beginPath();
@@ -845,6 +847,37 @@
     }
   }
 
+  /* 水果皮肤（第 109 轮）：滤镜套系——5 套（2 免费），影响画布与图鉴 */
+  const FRUIT_SETS = [
+    { id: 'classic', name: '经典原色', price: 0, filter: 'none' },
+    { id: 'candy', name: '糖果甜心', price: 0, filter: 'saturate(1.6) brightness(1.12) hue-rotate(12deg)' },
+    { id: 'gold', name: '暗金岁月', price: 15, filter: 'sepia(.85) saturate(1.5) hue-rotate(-12deg) brightness(.95)' },
+    { id: 'ocean', name: '深海蔚蓝', price: 25, filter: 'hue-rotate(170deg) saturate(1.25)' },
+    { id: 'neon', name: '霓虹幻彩', price: 40, filter: 'hue-rotate(280deg) saturate(1.7) brightness(1.08)' },
+  ];
+  function fruitFilter() {
+    const id = window.Coins?.state?.stats?.suika?.fruitSkin || 'classic';
+    const st = FRUIT_SETS.find((x) => x.id === id);
+    return st ? st.filter : 'none';
+  }
+  function setFruitSkin(id) {
+    const st = FRUIT_SETS.find((x) => x.id === id);
+    if (!st || !window.Coins) return false;
+    const g = window.Coins.gameStats('suika');
+    const owned = Array.isArray(g.ownedFruitSkins) ? g.ownedFruitSkins : ['classic'];
+    const equip = () => { g.fruitSkin = id; window.Coins.commitStats(); render(); };
+    if (owned.includes(id)) { equip(); window.TBAudio?.play('tap'); S.hooks.onToast?.(`🍎 已换上「${st.name}」`); return true; }
+    if (window.Coins.spend(st.price, 'suika-fskin')) {
+      g.ownedFruitSkins = owned.concat([id]);
+      equip();
+      window.TBAudio?.play('win');
+      S.hooks.onToast?.(`🍎 解锁并换上「${st.name}」（-${st.price} 金币）`);
+      return true;
+    }
+    S.hooks.onToast?.(`解锁「${st.name}」需要 ${st.price} 金币`);
+    return false;
+  }
+
   /* 果园图鉴（第 108 轮）：全 17 果的见过/合成过记录 */
   Svc.book = function book() {
     const g = window.Coins?.state?.stats?.suika || {};
@@ -854,6 +887,10 @@
       made: Array.isArray(g.fruitMade) ? g.fruitMade : [],
     };
   };
+  Svc.fruitSets = FRUIT_SETS;
+  Svc.setFruitSkin = setFruitSkin;
+  Svc.fruitSkin = () => (window.Coins?.state?.stats?.suika?.fruitSkin) || 'classic';
+  Svc.ownedFruitSkins = () => (window.Coins?.state?.stats?.suika?.ownedFruitSkins) || ['classic'];
   window.GameSuika = Svc;
 
   /* ═══════ 测试接口（verify/探针使用；盲玩不允许调用） ═══════ */
