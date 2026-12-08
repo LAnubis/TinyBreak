@@ -452,10 +452,10 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === 10 && chipCounts.all === 10 && chipCounts.yu === 1 && chipCounts.shu === 2 && chipCounts.ying === 0 && chipCounts.you === 7
+    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 11 && chipCounts.yu === 1 && chipCounts.shu === 2 && chipCounts.ying === 1 && chipCounts.you === 7
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
-      && achHome.globalRows === 6 && achHome.gameCards === 10 && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
+      && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
       { hub, homeG1: { ok: homeG1Ok, ...homeG1 }, weeklyOverlay: { ok: wkOvOk, ...wkOv, closed: wkOvClosed }, chipCounts, safeArea: viewsPadOk, audio: audioCheck, cleanExit: cleanCheck, dailyFitBigFont: dailyFit, achHierarchy: { home: achHome, detail2048: achDetailCount, claim: achClaim, badge: badgeCheck }, settingsSkinEntry: { ok: settingsOk, ...settingsRow, cardsFromSettings: skinsFromSettings }, modeCards, modesVisible, inGame, board: snap.board, tilesCount: snap.tilesCount, cells, tileEls: tiles }, { screenshots: shots });
@@ -1662,7 +1662,7 @@ try {
     const skMedRestart = await evalExpr(cdp, '({ mode: window.__suika.snapshot().mode, chain: window.__suika.chainLen() })');
     const skMedOk = skMed.mode === 'medium' && skMed.chain === 15 && skMedMerge.hasL12 && skMedMerge.mode === 'medium'
       && skMedRestart.mode === 'medium' && skMedRestart.chain === 15;
-    // 第 70 轮回归：对局统计——计时开/收单（≥3s 计一局）+ 设置页统计表（8 游戏）
+    // 第 70 轮回归：对局统计——计时开/收单（≥3s 计一局）+ 设置页统计表（每游戏一行，行数随游戏数动态）
     await evalExpr(cdp, 'window.Coins.playStart("suika")');
     await sleep(3200);
     const skClosedMs = await evalExpr(cdp, 'window.Coins.playEnd()');
@@ -1678,6 +1678,7 @@ try {
       const sum = (document.querySelector('#panel-stats .stat-sum') || { textContent: '' }).textContent.replace(/\\s+/g, ' ').trim();
       return {
         rows: rows.length,
+        gameCount: document.querySelectorAll('#game-grid [data-game]').length,
         stats: window.Coins.playStats('suika'),
         sorted,
         sum,
@@ -1696,7 +1697,7 @@ try {
     await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
     const coOk = coOut.rows >= 1 && coOut.out && coIn.rows >= 1 && coIn.inn
       && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
-    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === 10 && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
+    const skPlayOk = skClosedMs >= 3000 && skPlay.rows === skPlay.gameCount && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
       && coOk
       && skPlay.sorted && skPlay.homeBandGone && skPlay.sum.includes('最常玩') && skPlay.sum.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
@@ -1720,7 +1721,7 @@ try {
         tilt: { ok: skTiltOk, ...skTilt },
         bomb: { ok: skBombOk, armed: skBombArmed, walletDelta: skBomb.wallet - skBombWallet0, ...skBomb },
         modes: { ok: skMedOk, entry: skMed, merge: skMedMerge, restart: skMedRestart },
-        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, coinStats: { ok: coOk, out: coOut, in: coIn }, note: '游戏统计独立页 8 行 + 金币统计双标签' },
+        playStats: { ok: skPlayOk, closedMs: skClosedMs, ...skPlay, coinStats: { ok: coOk, out: coOut, in: coIn }, note: '游戏统计独立页每游戏一行 + 金币统计双标签' },
         nav: { back: skBackOk, hub: skHubOk },
       }, { screenshots: skShots });
   } catch (e) {
@@ -2353,6 +2354,47 @@ try {
     record('poem', 'poem', '诗书闯关', 'FAIL', { error: String(e) });
   }
 
+  /* ── 单词秘境（英语分类首作）：四档地图/竖版战斗答对出伤答错掉血/错词本/三题型 ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-word');
+    await sleep(220);
+    const wdMap = await evalExpr(cdp, `({
+      visible: !document.getElementById('view-word').classList.contains('hidden'),
+      nodes: document.querySelectorAll('#wd-map .wd-node').length,
+      chips: [...document.querySelectorAll('#wd-tiers .wd-chip')].map((c) => c.textContent),
+      wrongBtn: !!document.getElementById('wd-btn-wrong'),
+      equipBtn: !!document.getElementById('wd-btn-equip'),
+    })`);
+    const wdBattle = await evalExpr(cdp, `(async () => {
+      window.__word.battle('primary', 1);
+      await new Promise((r) => setTimeout(r, 120));
+      const q0 = window.__word.q();
+      const before = window.__word.snapshot();
+      window.__word.answerCorrect();
+      await new Promise((r) => setTimeout(r, 100));
+      const after1 = window.__word.snapshot();
+      window.__word.answerWrong();
+      await new Promise((r) => setTimeout(r, 100));
+      const after2 = window.__word.snapshot();
+      return { q0, before, after1, after2 };
+    })()`);
+    const wdTypes = await evalExpr(cdp, `window.__word.types('primary')`);
+    const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
+      && wdBattle.q0 && wdBattle.before.mobHp != null
+      && wdBattle.after1.mobHp < wdBattle.before.mobHp
+      && wdBattle.after2.heroHp < wdBattle.after1.heroHp
+      && wdBattle.after2.wrongCount >= 1
+      && wdBattle.after2.stats.answered === wdBattle.before.stats.answered + 2
+      && wdTypes && wdTypes.every((t) => t.ok)
+      && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
+    record('word', 'word', '单词秘境：四档 30 层地图/竖版战斗答对出伤答错掉血入错词本/掌握度/三题型结构', wdOk ? 'PASS' : 'FAIL',
+      { map: wdMap, battle: wdBattle, types: wdTypes });
+  } catch (e) {
+    record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -2436,8 +2478,17 @@ try {
     await click(cdp, '#poem-back'); await sleep(150);
     const pmNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
     steps.push({ nav: '文言诗词流程（入口选类→答题→返回→选择页→主页）', ok: pmNavEntry && pmNavGame && pmNavBack && pmNavLanding && pmNavHub, entry: pmNavEntry, game: pmNavGame, back: pmNavBack, landing: pmNavLanding, hub: pmNavHub });
+    await click(cdp, '#row-word'); await sleep(200);
+    const wdNavMap = await evalExpr(cdp, "!document.getElementById('view-word').classList.contains('hidden')");
+    await click(cdp, '#wd-map .wd-node.cur'); await sleep(220);
+    const wdNavGame = await evalExpr(cdp, "!document.getElementById('view-wordgame').classList.contains('hidden')");
+    await click(cdp, '#wdg-back'); await sleep(180);
+    const wdNavBack = await evalExpr(cdp, "!document.getElementById('view-word').classList.contains('hidden')");
+    await click(cdp, '#wd-back'); await sleep(150);
+    const wdNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
+    steps.push({ nav: '单词秘境流程（地图→战斗→返回→地图→主页）', ok: wdNavMap && wdNavGame && wdNavBack && wdNavHub, map: wdNavMap, game: wdNavGame, back: wdNavBack, hub: wdNavHub });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（16 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（17 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

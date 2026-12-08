@@ -43,10 +43,11 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'poem' && window.GamePoem) window.GamePoem.render();
+    if (name === 'word' && window.GameWord) window.GameWord.render();
     // 第 115 轮：离开蓝天大战即暂停（原先 rAF 常驻、子弹声在后台/返回后持续——用户反馈）
     if (name !== 'airfightgame' && window.GameAirfight && window.GameAirfight.pause) window.GameAirfight.pause();
     if (name === 'modes') {
@@ -257,6 +258,7 @@
     { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
     { id: 'suika', go: 'suika', cat: 'you', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
     { id: 'poem', go: 'poem', cat: 'yu', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
+    { id: 'word', go: 'word', cat: 'ying', em: '🔤', name: '单词秘境', desc: '小学、初中、高中 · 闯关背词', tag: '新游' },
     { id: 'wsort', go: 'wsort', cat: 'you', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'you', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
@@ -294,6 +296,7 @@
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
       case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 关 · 诗卡 ${g.cards | 0}` : '五模式 · 飞花令 · 收诗卡';
+      case 'word': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 层 · 掌握 ${((window.GameWord && window.GameWord.state && Object.values(window.GameWord.state.mastery).filter((m) => m.lv >= 3).length) || 0)} 词` : '四档词库 · 竖版战斗 · 错词本';
       default: return '';
     }
   }
@@ -491,7 +494,7 @@
     const def = GAME_DEFS.find((d) => d.id === info.game);
     const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '已完成 · 可领取' : '玩一局即完成';
     box.innerHTML =
-      `<div class="dc-rib"><div class="dc-k">今日挑战 · 9 款轮换</div>` +
+      `<div class="dc-rib"><div class="dc-k">今日挑战 · 11 款轮换</div>` +
       `<div class="dc-1">${def ? def.name : ''} · 玩一局</div>` +
       `<div class="dc-2">${stateTxt} · +${info.coins} 金币</div></div>` +
       `<span class="dc-fx">${def ? def.em : '🎮'}</span>` +

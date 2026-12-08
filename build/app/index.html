@@ -19,6 +19,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2.1">
 <link rel="stylesheet" href="css/app.css?v=2.1">
 <link rel="stylesheet" href="css/poem.css?v=2.1">
+<link rel="stylesheet" href="css/word.css?v=2.1">
 </head>
 <body>
 <div id="app">
@@ -920,6 +921,48 @@
     <div class="prompt hidden" id="pm-fail"></div>
   </div>
 
+  <!-- ═══════ 单词秘境 · 地图页（四档 × 30 层） ═══════ -->
+  <div id="view-word" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="wd-back" aria-label="返回">‹</button>
+      <div class="game-title">单词秘境</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="wd-coin">0</span></div>
+    </header>
+    <div class="wd-tier chips" id="wd-tiers"></div>
+    <div class="wd-map" id="wd-map"></div>
+    <div class="wd-side-btns">
+      <button class="wd-side" id="wd-btn-wrong">📖 错词本 <span id="wd-wrong-n">0</span></button>
+      <button class="wd-side" id="wd-btn-equip">🛡 装备</button>
+    </div>
+    <div class="prompt hidden" id="wd-ov"></div>
+  </div>
+
+  <!-- ═══════ 单词秘境 · 战斗页（竖版：怪在上、主角在下） ═══════ -->
+  <div id="view-wordgame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="wdg-back" aria-label="返回">‹</button>
+      <div class="game-title" id="wdg-title">小学 · 第 1 层</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="wdg-coin">0</span></div>
+    </header>
+    <div class="wd-stage" id="wdg-stage">
+      <div class="wd-mob-wrap">
+        <div class="wd-name" id="wdg-mob-name"></div>
+        <div class="wd-hp"><i id="wdg-mob-hp"></i></div>
+      </div>
+      <img class="wd-mob" id="wdg-mob" src="" alt="">
+      <img class="wd-hero" id="wdg-hero" src="img/word/word-hero-idle.png" alt="">
+      <div class="wd-hero-wrap">
+        <div class="wd-hp"><i id="wdg-hero-hp"></i></div>
+        <div class="wd-hp-text" id="wdg-hero-hp-text"></div>
+      </div>
+      <div class="wd-fx" id="wdg-fx"></div>
+      <div class="wd-room-tag" id="wdg-room-tag"></div>
+    </div>
+    <div class="wd-quiz" id="wdg-quiz"></div>
+    <div class="wd-actions"><button class="wd-hint" id="wdg-hint">💡 提示</button></div>
+    <div class="prompt hidden" id="wdg-ov"></div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -949,6 +992,8 @@
 <script src="js/coins.js?v=2.1"></script>
 <script src="js/poem-data.js?v=2.1"></script>
 <script src="js/poem.js?v=2.1"></script>
+<script src="js/word-data.js?v=2.1"></script>
+<script src="js/word.js?v=2.1"></script>
 <script src="js/game2048.js?v=2.1"></script>
 <script src="js/huarong.js?v=2.1"></script>
 <script src="js/gomoku.js?v=2.1"></script>

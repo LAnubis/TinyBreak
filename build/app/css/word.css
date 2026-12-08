@@ -1,0 +1,168 @@
+/* ═══ 单词秘境（word）—— 12+ 暗色奇幻风（深藏青 + 青/琥珀金） ═══
+   作用域只覆盖 #view-word / #view-wordgame，不影响其它视图与皮肤主题。 */
+
+#view-word, #view-wordgame {
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(45, 212, 191, .12), transparent 60%),
+    linear-gradient(180deg, #10152a 0%, #141a2e 45%, #0d1122 100%);
+  color: #e8ecf6;
+  min-height: 100%;
+}
+#view-word .game-title, #view-wordgame .game-title { color: #f0d9a0; letter-spacing: 2px; }
+#view-word .icon-btn, #view-wordgame .icon-btn { color: #cdd6ea; }
+
+/* ── 地图页 ── */
+.wd-tier { display: flex; gap: 8px; margin: 2px 3px 12px; }
+.wd-chip {
+  flex: 1; padding: 9px 0; border-radius: 12px; border: 1px solid rgba(240, 217, 160, .35);
+  background: rgba(255, 255, 255, .05); color: #d8dfef; font-size: 13px; font-weight: 700;
+}
+.wd-chip.on { background: rgba(45, 212, 191, .22); border-color: #2dd4bf; color: #7ff0e2; }
+
+.wd-map { display: flex; flex-direction: column-reverse; gap: 10px; padding: 6px 14px 90px; }
+.wd-node {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08);
+}
+.wd-node .wd-f { font-weight: 800; font-size: 15px; color: #f0d9a0; min-width: 42px; }
+.wd-node .wd-ico { margin-left: auto; font-size: 17px; }
+.wd-node.cur { border-color: #2dd4bf; background: rgba(45, 212, 191, .14); box-shadow: 0 0 14px rgba(45, 212, 191, .25); }
+.wd-node.done { opacity: .62; }
+.wd-node.lock { opacity: .32; }
+.wd-node.boss { border-color: rgba(245, 184, 65, .5); background: rgba(245, 184, 65, .1); }
+
+.wd-side-btns {
+  position: sticky; bottom: 8px; display: flex; gap: 8px; padding: 8px 12px;
+}
+.wd-side {
+  flex: 1; padding: 11px 0; border-radius: 12px; border: 1px solid rgba(240, 217, 160, .3);
+  background: rgba(20, 26, 46, .85); color: #e8ecf6; font-size: 12.5px; font-weight: 700;
+}
+
+/* ── 战斗页 ── */
+.wd-stage {
+  position: relative; margin: 0 10px; border-radius: 16px; overflow: hidden;
+  height: 320px; flex: none;
+  background: url('../img/word/word-bg-battle.png') center/cover no-repeat #0d1122;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.wd-stage.review { background-image: url('../img/word/word-bg-chest.png'); }
+.wd-mob-wrap { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 3; }
+.wd-hero-wrap { position: absolute; bottom: 10px; left: 12px; right: 12px; z-index: 3; }
+.wd-name { font-size: 11.5px; font-weight: 700; color: #f0d9a0; text-shadow: 0 1px 4px #000; margin-bottom: 4px; }
+.wd-hp { height: 9px; border-radius: 999px; background: rgba(0, 0, 0, .5); overflow: hidden; }
+.wd-hp i { display: block; height: 100%; background: linear-gradient(90deg, #f0605e, #f0905e); transition: width .35s; }
+.wd-hero-wrap .wd-hp i { background: linear-gradient(90deg, #2dd4bf, #7ff0e2); }
+.wd-hero-wrap .wd-hp-text, .wd-hp-text { font-size: 10px; color: #cdd6ea; margin-top: 3px; text-shadow: 0 1px 3px #000; }
+
+.wd-mob {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+  height: 132px; z-index: 2; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55));
+}
+.wd-mob.boss { height: 150px; }
+.wd-hero {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  height: 118px; z-index: 2; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55));
+}
+.wd-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.wd-fx-img { position: absolute; left: 50%; width: 120px; }
+.wd-fx-img.up { top: 46px; transform: translateX(-50%); }
+.wd-fx-img.down { bottom: 64px; transform: translateX(-50%); }
+.wd-room-tag {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 5;
+  font-size: 10.5px; padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(13, 17, 34, .72); color: #7ff0e2; border: 1px solid rgba(45, 212, 191, .4);
+}
+
+/* ── 题卡 ── */
+.wd-quiz {
+  margin: 12px 10px 0; padding: 14px 14px 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .1);
+}
+.wd-q-type {
+  display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 2px;
+  color: #7ff0e2; border: 1px solid rgba(45, 212, 191, .5); border-radius: 999px; padding: 2px 12px;
+}
+.wd-q-prompt {
+  font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 700;
+  text-align: center; margin: 12px 0 4px; color: #f4f7ff; letter-spacing: 1px; word-break: break-word;
+}
+.wd-q-sub { text-align: center; font-size: 11.5px; color: #9aa6c2; margin-bottom: 12px; }
+.wd-options { display: grid; gap: 9px; }
+.wd-opt {
+  padding: 13px 14px; border-radius: 12px; font-size: 15px; text-align: left;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); color: #e8ecf6;
+}
+.wd-opt:active { border-color: #2dd4bf; background: rgba(45, 212, 191, .16); }
+.wd-opt.dim { opacity: .3; }
+.wd-slots { display: flex; gap: 7px; justify-content: center; margin: 10px 0 12px; flex-wrap: wrap; }
+.wd-slot {
+  width: 34px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  font-size: 19px; font-weight: 800; color: #7ff0e2;
+  background: rgba(45, 212, 191, .1); border: 1px dashed rgba(45, 212, 191, .55);
+}
+.wd-slot.filled { border-style: solid; background: rgba(45, 212, 191, .22); }
+.wd-tiles { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+.wd-tile {
+  width: 40px; height: 44px; border-radius: 10px; font-size: 18px; font-weight: 800;
+  background: rgba(240, 217, 160, .12); border: 1px solid rgba(240, 217, 160, .45); color: #f0d9a0;
+}
+.wd-tile:disabled { opacity: .25; }
+.wd-spell-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.wd-spell-row button {
+  padding: 8px 18px; border-radius: 999px; font-size: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); color: #d8dfef;
+}
+
+.wd-actions { display: flex; justify-content: center; padding: 12px 10px 16px; }
+.wd-hint {
+  padding: 11px 26px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+  background: rgba(245, 184, 65, .16); border: 1px solid rgba(245, 184, 65, .55); color: #f0d9a0;
+}
+.wd-hint:disabled { opacity: .4; }
+
+/* ── 覆盖层（预习/结算/战败/宝箱/错词本/装备） ── */
+#view-wordgame .prompt, #view-word .prompt {
+  background: rgba(16, 21, 42, .96); border: 1px solid rgba(240, 217, 160, .28);
+  color: #e8ecf6; max-height: 78vh; overflow-y: auto;
+}
+#view-wordgame .prompt .big, #view-word .prompt .big { color: #f0d9a0; }
+#view-wordgame .prompt .sub, #view-word .prompt .sub { color: #9aa6c2; }
+#view-wordgame .prompt button.primary { background: #2dd4bf; color: #0d1122; }
+#view-wordgame .prompt button, #view-word .prompt button { background: rgba(255, 255, 255, .1); color: #e8ecf6; }
+
+.wd-cards { display: grid; gap: 8px; margin: 12px 0; text-align: left; }
+.wd-card {
+  padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.wd-card-w { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: #7ff0e2; }
+.wd-card-w small { font-size: 11px; color: #9aa6c2; margin-left: 6px; }
+.wd-card-m { font-size: 12.5px; color: #f0d9a0; margin: 3px 0 5px; }
+.wd-card-ex { font-size: 11px; color: #b9c3da; line-height: 1.6; }
+.wd-card-ex span { color: #8792ad; }
+
+.wd-wrow {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .05); font-size: 12.5px;
+}
+.wd-wrow b { font-family: Georgia, serif; color: #7ff0e2; }
+.wd-wrow small { color: #9aa6c2; }
+.wd-wm { color: #d8dfef; flex: 1; }
+.wd-bar { width: 56px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.wd-bar i { display: block; height: 100%; background: #2dd4bf; }
+
+.wd-eq {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); font-size: 13px;
+}
+.wd-eq-k { min-width: 66px; color: #f0d9a0; font-weight: 700; }
+.wd-eq b { color: #7ff0e2; }
+.wd-eq small { color: #9aa6c2; margin-left: auto; }
+.wd-bag-list { display: grid; gap: 7px; }
+.wd-bag {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px;
+  background: rgba(245, 184, 65, .1); border: 1px solid rgba(245, 184, 65, .3); font-size: 12.5px;
+}
+.wd-bag b { color: #f0d9a0; }
+.wd-bag small { color: #9aa6c2; margin-left: auto; }
