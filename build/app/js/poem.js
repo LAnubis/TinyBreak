@@ -245,15 +245,19 @@
     const clearedN = bestClearedCount(playTrack);
     const tName = (TRACKS.find((x) => x.id === playTrack) || {}).name || '';
     box.innerHTML = `
+      <div class="pp-hero"><img src="img/wenyan/hero-banner.png" alt="文言诗词大冒险" draggable="false"></div>
       <div class="pp-cats">${catTabs}</div>
       <div class="pp-tracks">${chips}</div>
       <div class="pp-card">
-        <div class="pp-stage">${tName}篇 · 第 ${idx + 1} 关${level.boss ? ' · 飞花令 BOSS' : ''}</div>
-        <div class="pp-stat">已通 <b>${clearedN}</b> / ${total} 关 · 星级 <b>★ ${stars}</b></div>
-        <div class="pp-bar"><i style="width:${total ? Math.round((clearedN / total) * 100) : 0}%"></i></div>
-        <button class="pm-btn primary pp-start" id="pp-start">${t.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
-        <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>
-      </div>`;
+        <div class="pp-card-art"><img src="img/wenyan/${playCat === 'wen' ? 'cat-wen' : 'cat-shi'}.png" alt="" draggable="false"></div>
+        <div class="pp-card-body">
+          <div class="pp-stage">${tName}篇 · 第 ${idx + 1} 关${level.boss ? ' · 飞花令 BOSS' : ''}</div>
+          <div class="pp-stat">已通 <b>${clearedN}</b> / ${total} 关 · 星级 <b>★ ${stars}</b></div>
+          <div class="pp-bar"><i style="width:${total ? Math.round((clearedN / total) * 100) : 0}%"></i></div>
+          <button class="pm-btn primary pp-start" id="pp-start">${t.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
+        </div>
+      </div>
+      <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>`;
     box.querySelectorAll('.pm-chip.cat').forEach((b) => b.addEventListener('click', () => { playCat = b.dataset.cat; renderPlay(); }));
     box.querySelectorAll('.pm-chip.track').forEach((b) => b.addEventListener('click', () => { playTrack = b.dataset.tr; renderPlay(); }));
     $('#pp-start').addEventListener('click', () => startLevel(playTrack, idx));

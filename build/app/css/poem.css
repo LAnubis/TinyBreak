@@ -44,8 +44,25 @@
 .pp-start { font-size: 16px; padding: 14px 30px; }
 .pp-hint { font-size: 11px; color: #6B6257; margin-top: 14px; line-height: 1.9; }
 .pp-tracks { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 0 10px; }
-.pp-cats { display: flex; gap: 8px; margin: 2px 0 8px; }
-.pp-cats .pm-chip.cat { font-size: 14px; padding: 9px 20px; letter-spacing: 1px; }
+.pp-cats { display: flex; gap: 10px; margin: 2px 0 10px; }
+.pp-cats .pm-chip.cat {
+  flex: 1; font-size: 16px; padding: 12px 0; letter-spacing: 3px;
+  border-radius: 999px; border: 2px solid rgba(201, 164, 92, .85);
+  background: rgba(255, 252, 243, .85); color: #4A3B2A; font-weight: 800;
+}
+.pp-cats .pm-chip.cat.on {
+  background: linear-gradient(180deg, #C4433A, #9E2B21);
+  color: #F7E9C8; border-color: #E8C77A;
+  box-shadow: 0 4px 14px rgba(160, 50, 35, .35);
+}
+/* 面板卡片：绢面 + 分类插画 */
+.pp-card { display: flex; align-items: center; gap: 14px; }
+.pp-card-art { flex: none; }
+.pp-card-art img {
+  width: 104px; height: 104px; object-fit: cover; border-radius: 16px;
+  border: 2px solid rgba(201, 164, 92, .8); box-shadow: 0 4px 12px rgba(120, 80, 40, .2);
+}
+.pp-card-body { flex: 1; min-width: 0; }
 /* 排序/判断题 */
 .pm-options.order .order-opt { position: relative; text-align: left; padding-left: 44px; }
 .pm-options.order .order-opt .ord-n {
@@ -90,26 +107,49 @@
 .pm-lock { position: absolute; right: 9px; bottom: 8px; font-size: 13px; }
 
 /* ── 答题页 ── */
-.pm-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 8px; }
-.pm-hearts { font-size: 16px; letter-spacing: 2px; white-space: nowrap; flex: none; }
+.pm-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 16px 10px; }
+.pm-hearts { font-size: 17px; letter-spacing: 2px; white-space: nowrap; flex: none; color: #C4362B; text-shadow: 0 1px 2px rgba(120, 30, 20, .25); }
 .pm-heart.off { opacity: .28; }
 .pm-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 58%; }
 .pm-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(43, 43, 43, .18); }
 .pm-dots i.done { background: #4F7A5A; }
 .pm-dots i.cur { background: #B23A2E; }
+/* ── 文言诗词大冒险 · 卷轴水墨视觉（对齐 docs/效果图-文言诗词大冒险/）── */
+#view-poem, #view-poemgame {
+  background: #F7F0E1 url('../img/wenyan/quiz-bg.png') top center / 100% auto no-repeat;
+}
+.pp-hero { margin: 0 14px 10px; }
+.pp-hero img {
+  width: 100%; border-radius: 14px; display: block;
+  box-shadow: 0 6px 20px rgba(120, 60, 30, .22);
+}
+/* 关卡标题 → 木牌样式（效果图顶部的绿底金牌） */
+#view-poemgame .game-title, #view-poem .game-title {
+  background: linear-gradient(180deg, #46654F, #2F4A38);
+  color: #F2E6C8; padding: 5px 22px; border-radius: 12px;
+  border: 2px solid #C9A45C; box-shadow: 0 3px 10px rgba(40, 60, 45, .35);
+  letter-spacing: 4px;
+}
+
 .pm-qcard {
-  margin: 0 14px 12px; padding: 18px 18px; border-radius: 16px;
-  background: rgba(255, 255, 255, .72); border: 1.5px solid rgba(201, 164, 92, .55);
-  /* 题干上下居中（用户反馈：题目在卡片里偏上） */
+  margin: 0 14px 12px; padding: 20px 22px 20px 34px; border-radius: 16px;
+  background: rgba(255, 252, 243, .82); border: 1.5px solid rgba(201, 164, 92, .55);
+  /* 题干上下居中 + 卷轴题板（上下金边 + 左侧竖排题型红签） */
   display: flex; flex-direction: column; justify-content: center;
-  min-height: 128px;
+  min-height: 128px; position: relative;
+  box-shadow: inset 0 3px 0 rgba(201, 164, 92, .8), inset 0 -3px 0 rgba(201, 164, 92, .8), 0 4px 14px rgba(120, 80, 40, .12);
+}
+.pm-q-type {
+  position: absolute; left: -8px; top: 16px;
+  writing-mode: vertical-rl; letter-spacing: 6px;
+  font-size: 11px; font-weight: 800;
+  color: #F7F0E1; background: linear-gradient(180deg, #B23A2E, #8E2A20);
+  border: 1px solid rgba(201, 164, 92, .8); border-radius: 6px;
+  padding: 10px 5px; margin: 0;
+  box-shadow: 0 2px 6px rgba(120, 40, 30, .35);
 }
 .pm-qcard.small { padding: 14px 14px; }
-.pm-q-type {
-  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 2px;
-  color: #B23A2E; border: 1px solid rgba(178, 58, 46, .4); border-radius: 6px; padding: 2px 8px;
-  margin-bottom: 10px; align-self: flex-start;
-}
+/* 题型小签由竖排红签承担（见上方 .pm-q-type） */
 .pm-q-text {
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
   font-size: 22px; font-weight: 800; line-height: 1.9; word-break: break-word;
@@ -123,9 +163,10 @@
 .pm-opt {
   font: inherit; font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
   font-size: 18px; font-weight: 700; cursor: pointer; color: #2B2B2B;
-  background: rgba(255, 255, 255, .74); border: 1.5px solid rgba(201, 164, 92, .5);
-  border-radius: 14px; padding: 13px 16px; min-height: 48px; text-align: center;
+  background: rgba(255, 252, 244, .92); border: 1.5px solid rgba(201, 164, 92, .75);
+  border-radius: 999px; padding: 13px 16px; min-height: 48px; text-align: center;
   transition: transform .12s ease, opacity .2s ease;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .65), 0 2px 8px rgba(150, 100, 50, .14);
 }
 .pm-opt.pm-tile { font-size: 26px; padding: 16px 0; }
 .pm-opt:active { transform: scale(.97); }
