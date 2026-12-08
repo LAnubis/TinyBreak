@@ -89,21 +89,24 @@
 
 /* ── 答题页 ── */
 .pm-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 8px; }
-.pm-hearts { font-size: 16px; letter-spacing: 2px; }
+.pm-hearts { font-size: 16px; letter-spacing: 2px; white-space: nowrap; flex: none; }
 .pm-heart.off { opacity: .28; }
-.pm-dots { display: flex; gap: 6px; }
+.pm-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 58%; }
 .pm-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(43, 43, 43, .18); }
 .pm-dots i.done { background: #4F7A5A; }
 .pm-dots i.cur { background: #B23A2E; }
 .pm-qcard {
-  margin: 0 14px 12px; padding: 20px 18px; border-radius: 16px;
+  margin: 0 14px 12px; padding: 18px 18px; border-radius: 16px;
   background: rgba(255, 255, 255, .72); border: 1.5px solid rgba(201, 164, 92, .55);
+  /* 题干上下居中（用户反馈：题目在卡片里偏上） */
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 128px;
 }
 .pm-qcard.small { padding: 14px 14px; }
 .pm-q-type {
   display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 2px;
   color: #B23A2E; border: 1px solid rgba(178, 58, 46, .4); border-radius: 6px; padding: 2px 8px;
-  margin-bottom: 10px;
+  margin-bottom: 10px; align-self: flex-start;
 }
 .pm-q-text {
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
