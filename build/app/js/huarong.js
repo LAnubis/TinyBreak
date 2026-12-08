@@ -340,13 +340,15 @@
       if (timeEl.textContent !== t) timeEl.textContent = t;   // 值不变不写 DOM（省后台抖动）
     },
     elapsed() {
-      return this.started && !this.over ? this.elapsedMs + (Date.now() - this.startTs) : this.elapsedMs;
+      // startTs=0 防御：注入态/异常态不产生天文数字用时
+      return this.started && !this.over && this.startTs > 0 ? this.elapsedMs + (Date.now() - this.startTs) : this.elapsedMs;
     },
 
     /* ── 结算 ── */
     win() {
-      this.over = true;
+      // 先取用时再置 over：顺序反了 elapsed() 会返回旧值 0（同 llk 第 70 轮修复）
       this.elapsedMs = this.elapsed();
+      this.over = true;
       const n = this.size;
       const g = window.Coins ? window.Coins.gameStats('huarong') : {};
       const bestStepsBefore = g['best' + n + 'Steps'] ?? Infinity;
@@ -490,6 +492,7 @@
         solved: isSolved(H.board),
         manhattan: manhattan(H.board),
         solvable: isSolvable(H.board),
+        elapsedMs: H.elapsed(),
       };
     },
     newGame(size) { return H.newGame(size); },
@@ -503,7 +506,7 @@
       H.steps = steps;
       H.elapsedMs = 0;
       H.started = steps > 0;
-      H.startTs = 0;
+      H.startTs = H.started ? Date.now() - 1000 : 0;   // 注入态也要起表（示意 1s 用时）
       H.over = false;
       H.undoUsed = undoUsed;
       H.undoSnapshot = null;

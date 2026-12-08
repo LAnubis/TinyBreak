@@ -558,10 +558,10 @@
           this.coinsEarned += 3;
         }
       }
+      this.elapsedMs = this.elapsed();   // 先取用时再置 over（同 llk 第 70 轮修复）
       this.over = true;
       this.winner = winner;
       this.thinking = false;
-      this.elapsedMs = this.elapsed();
       let isRecord = false;
       if (window.Coins) {
         const g = window.Coins.gameStats('gomoku');
@@ -865,6 +865,7 @@
         turn: G.turn, mode: G.mode, aiLevel: G.aiLevel,
         moves: G.moves.length, over: G.over, winner: G.winner,
         busy: G.thinking, undoUsed: G.undoUsed, coinsEarned: G.coinsEarned,
+        started: G.started, elapsedMs: G.elapsedMs,
         skillMode: G.skillMode, mana: { 1: G.mana[1], 2: G.mana[2] },
         skipNext: G.skipNext, pendingSkill: G.pendingSkill, pendingPick: G.pendingPick,
         skillUses: G.skillUses, blastUses: G.blastUses,
@@ -886,7 +887,7 @@
       for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (G.board[r][c]) G.moves.push({ r, c, player: G.board[r][c] });
       G.turn = turn;
       G.started = true;
-      G.startTs = Date.now();
+      G.startTs = Date.now() - 1000;   // 注入态也要起表（示意 1s 用时）
       G.over = false;
       G.winner = 0;
       G.rerender();

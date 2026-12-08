@@ -456,9 +456,9 @@
 
   /* ── 结算 ── */
   function settleWin() {
+    S.elapsedMs = elapsed();   // 先取用时再置 over（同 llk 第 70 轮修复：顺序反了返回旧值 0）
     S.over = true;
     S.won = true;
-    S.elapsedMs = elapsed();
     const steps = S.moves;
     const star = steps <= Math.ceil(S.par * 1.1) ? 3 : steps <= Math.ceil(S.par * 1.4) ? 2 : 1;
     let firstCoins = 0;

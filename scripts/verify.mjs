@@ -1035,11 +1035,12 @@ try {
     await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: winMove.x, y: winMove.y, button: 'left', clickCount: 1 });
     await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: winMove.x, y: winMove.y, button: 'left', clickCount: 1 });
     await sleep(400);
-    const hrWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('hr-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    const hrWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('hr-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent, timeMs: window.__huarong.snapshot().elapsedMs}})()");
     const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const hrStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.huarong))');
     const winOk = !hrWinOv.hidden && hrWinOv.text.includes('通关') && (wW1 - wW0) === 7
-      && hrStats.cleared4 === 1 && hrStats.noUndoClears === 1;
+      && hrStats.cleared4 === 1 && hrStats.noUndoClears === 1
+      && hrWinOv.timeMs > 0;   // 结算用时回归：曾因 over 先置位恒为 0
     shots.push(await shot(cdp, '15-huarong-win.png'));
 
     // 打乱质量：20 次 4×4 打乱全部可解、非完成态、错位度达标
@@ -1148,11 +1149,12 @@ try {
     await click(cdp, '#sd-board .sd-cell[data-i="80"]');
     await click(cdp, '#sd-pad [data-d="9"]');
     await sleep(400);
-    const sdWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('sd-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent}})()");
+    const sdWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('sd-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent, timeMs: window.__sudoku.snapshot().elapsedMs}})()");
     const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const sdStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.sudoku))');
     const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 5
-      && sdStats.clearedEasy === 1;
+      && sdStats.clearedEasy === 1
+      && sdWinOv.timeMs > 0;   // 结算用时回归（同华容道时序修复）
     shots.push(await shot(cdp, '17-sudoku-win.png'));
 
     // 存档恢复：reload 后盘面一致
@@ -1239,7 +1241,8 @@ try {
     await clickAt(box.x + (box.w / 16) * 8, box.y + (box.w / 16) * 8);   // (7,7) 成五
     await sleep(250);
     const gmWin = await evalExpr(cdp, `({ ...window.__gomoku.snapshot(), overlay: !document.getElementById('gm-overlay').classList.contains('hidden') })`);
-    const gmWinOk = gmWin.over === true && gmWin.winner === 1 && gmWin.overlay;
+    const gmWinOk = gmWin.over === true && gmWin.winner === 1 && gmWin.overlay
+      && (gmWin.elapsedMs | 0) > 0;   // 结算用时回归（同华容道时序修复）
     await click(cdp, '#gm-to-hub');
     await sleep(150);
 
@@ -1755,7 +1758,8 @@ try {
     await wsClickBottle(1); await wsClickBottle(2);   // 最后一步封口 → 通关
     const wsWin = await evalExpr(cdp, `({ ...window.__wsort.snapshot(), overlay: !document.getElementById('ws-overlay').classList.contains('hidden') })`);
     wsShots.push(await shot(cdp, '28-wsort-win.png'));
-    const wsWinOk = wsWin.won && wsWin.overlay && wsWin.solved && wsWin.moves === 3;
+    const wsWinOk = wsWin.won && wsWin.overlay && wsWin.solved && wsWin.moves === 3
+      && (wsWin.elapsedMs | 0) > 0;   // 结算用时回归（同华容道时序修复）
     // 终局一键重开 → 撤销（免费额度内）→ 提示 → +1 瓶（20 币）
     await click(cdp, '#ws-restart');
     await sleep(200);

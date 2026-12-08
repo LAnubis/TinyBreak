@@ -243,12 +243,12 @@
       const t = fmtTime(this.elapsed());
       if (timeEl.textContent !== t) timeEl.textContent = t;   // 值不变不写 DOM
     },
-    elapsed() { return this.started && !this.over ? this.elapsedMs + (Date.now() - this.startTs) : this.elapsedMs; },
+    elapsed() { return this.started && !this.over && this.startTs > 0 ? this.elapsedMs + (Date.now() - this.startTs) : this.elapsedMs; },
 
     /* ── 结算 ── */
     win() {
+      this.elapsedMs = this.elapsed();   // 先取用时再置 over（同 llk 第 70 轮修复）
       this.over = true;
-      this.elapsedMs = this.elapsed();
       const d = this.difficulty;
       const g = window.Coins ? window.Coins.gameStats('sudoku') : {};
       const bestBefore = g['best' + d + 'Time'] ?? Infinity;
@@ -387,6 +387,7 @@
         grid: S.grid.slice(), given: S.given.slice(),
         selected: S.selected, errorCheck: S.errorCheck,
         entries: S.entries, over: S.over, undoUsed: S.undoUsed, coinsEarned: S.coinsEarned,
+        elapsedMs: S.elapsed(),
         conflicts: S.grid.reduce((n, v, i) => n + (v && isConflicting(S.grid, i) ? 1 : 0), 0),
       };
     },
@@ -405,8 +406,8 @@
       S.grid = puzzle.slice();
       S.entries = 0;
       S.elapsedMs = 0;
-      S.started = false;
-      S.startTs = 0;
+      S.started = true;
+      S.startTs = Date.now() - 1000;   // 注入态也要起表（示意 1s 用时）
       S.over = false;
       S.undoUsed = false;
       S.undoStack = [];
