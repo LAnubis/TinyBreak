@@ -143,7 +143,7 @@ export function checkPack(pack) {
     if (poemCount > 2) err(`${tag}：涉及 ${poemCount} 首诗（应 1~2 首）`);
   }
 
-  /* ── 飞花令 ── */
+  /* ── 飞花令（第 115 轮挖字回忆模式） ── */
   for (const [key, rounds] of Object.entries(pack.feihua || {})) {
     const tag = `飞花令 关${key}`;
     if (!Array.isArray(rounds) || rounds.length !== 3) { err(`${tag}：应 3 轮`); continue; }
@@ -157,6 +157,22 @@ export function checkPack(pack) {
       for (const o of opts) {
         const real = o.line.includes(kw);
         if (real !== !!o.has) err(`${tag} 轮${ri + 1}：「${o.line}」含「${kw}」=${real}，但标 ${o.has}`);
+        if (!o.masked || o.masked.length !== o.line.length) {
+          err(`${tag} 轮${ri + 1}：masked 长度与原句不符（${o.line}）`);
+          continue;
+        }
+        let hidden = 0;
+        let bad = false;
+        for (let i = 0; i < o.line.length; i++) {
+          if (o.masked[i] === '□') hidden++;
+          else if (o.masked[i] !== o.line[i]) bad = true;
+        }
+        if (bad) err(`${tag} 轮${ri + 1}：masked 与原句不吻合（${o.line}）`);
+        if (hidden < 1) err(`${tag} 轮${ri + 1}：masked 未隐字（${o.line}）`);
+        if (o.has && o.masked.includes(kw)) err(`${tag} 轮${ri + 1}：含字句关键字未隐去（秒答漏洞：${o.line}）`);
+        if (!o.has && hidden !== 1) err(`${tag} 轮${ri + 1}：不含字句应恰好隐 1 字（${o.line}）`);
+        const hiddenChars = [...o.line].filter((c, i) => o.masked[i] === '□').join('');
+        if (o.char !== hiddenChars) err(`${tag} 轮${ri + 1}：char「${o.char}」≠ 隐去字「${hiddenChars}」`);
       }
     });
   }

@@ -110,6 +110,7 @@
   const S = {
     mode: 'endless', levelIndex: 0,
     running: false, over: false, started: false,
+    /* 第 115 轮：离场/切后台暂停——原先 rAF 常驻、S.running 不停，返回后子弹声持续（用户反馈） */
     player: { x: CONFIG.W / 2, y: CONFIG.H - 90, power: 1, speedMul: 1, shieldMs: 0, alive: true },
     bullets: [], enemyBullets: [], enemies: [], pickups: [], particles: [], fx: [],
     score: 0, wave: 1, kills: 0, hits: 0, bombs: 1, coinsEarned: 0,
@@ -811,7 +812,21 @@
         if (b) pickUpgrade(b.dataset.upg);
       });
       requestAnimationFrame(frame);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) persist(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) window.GameAirfight?.pause?.();   // 切后台暂停（否则子弹声在后台继续）
+        else { persist(); window.GameAirfight?.resume?.(); }
+      });
+    },
+    /* 离场/切后台暂停；回到可见的游戏页才恢复（导航离场不自动恢复） */
+    pause() {
+      if (S.running) { S.running = false; S.autoResume = true; persist(); }
+    },
+    resume() {
+      if (S.autoResume && !S.over && S.started && !document.hidden
+        && viewEl && !viewEl.classList.contains('hidden')) {
+        S.running = true;
+      }
+      S.autoResume = false;
     },
     newGame,
     useBomb, useShield, useLaser,

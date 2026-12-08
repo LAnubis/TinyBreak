@@ -261,7 +261,7 @@
       t.r = br; t.c = bc;
       this.placeTile(t);
       this.steps += 1;
-      window.TBAudio?.play('move');
+      window.TBAudio?.play('huarong-move');
       if (!this.started) { this.started = true; this.startTs = Date.now(); }
       this.busy = true;
       setTimeout(() => {
@@ -383,7 +383,7 @@
       overlayEl.classList.remove('hidden');
       this.updateHud();
       this.persist();
-      window.TBAudio?.play('win');
+      window.TBAudio?.play('huarong-win');
       this.hooks.onGameEnd?.({ game: 'huarong', size: n, steps: this.steps, timeMs: this.elapsedMs, coinsEarned: this.coinsEarned, isRecord, noUndo: !this.undoUsed });
       if (this.newAchievements?.length) this.hooks.onAchievements?.(this.newAchievements);
     },

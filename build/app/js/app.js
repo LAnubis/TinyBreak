@@ -47,6 +47,8 @@
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'poem' && window.GamePoem) window.GamePoem.render();
+    // 第 115 轮：离开蓝天大战即暂停（原先 rAF 常驻、子弹声在后台/返回后持续——用户反馈）
+    if (name !== 'airfightgame' && window.GameAirfight && window.GameAirfight.pause) window.GameAirfight.pause();
     if (name === 'modes') {
       $('#modes-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
     }

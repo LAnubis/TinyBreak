@@ -545,10 +545,10 @@
     box.innerHTML = `
       <div class="boss-head">飞花令 · 第 ${b.ri + 1}/${CONFIG.bossRounds} 轮</div>
       <div class="boss-kw">${rd.keyword}</div>
-      <div class="boss-hint">选出 3 句含「<b>${rd.keyword}</b>」的诗句</div>
+      <div class="boss-hint">哪 3 句<b>原本</b>含「<b>${rd.keyword}</b>」？<br>□ 是隐去的字，要凭记忆还原原句判断</div>
       <div class="boss-time" id="boss-time">${CONFIG.bossSeconds}s</div>
       <div class="boss-opts">${rd.options.map((o, i) =>
-        `<button class="pm-opt boss-opt${b.selected.includes(i) ? ' sel' : ''}" data-i="${i}">${o.line}</button>`).join('')}</div>
+        `<button class="pm-opt boss-opt${b.selected.includes(i) ? ' sel' : ''}" data-i="${i}">${o.masked}</button>`).join('')}</div>
       <div class="boss-sel">已选 <b>${b.selected.length}</b>/3</div>
       <div class="row"><button class="pm-btn primary" id="boss-submit" ${b.selected.length === 3 ? '' : 'disabled'}>交卷</button></div>`;
     box.querySelectorAll('.boss-opt').forEach((btn) => {
@@ -612,7 +612,7 @@
         <div class="fb-tag">${ok ? '全中！' : '差一点'}</div>
         <div class="fb-explain">${rd.options.map((o, i) => {
           const picked = b.selected.includes(i);
-          const mark = o.has ? '✓ 含' : '✗ 这句里没有「' + rd.keyword + '」';
+          const mark = o.has ? `✓ 原句含「${rd.keyword}」` : `✗ 原句不含「${rd.keyword}」`;
           return `<div class="fb-line${o.has ? ' has' : ''}${picked ? ' picked' : ''}">${o.line}<span>${mark}</span></div>`;
         }).join('')}</div>
         <div class="row"><button class="pm-btn primary" id="fb-next">${b.ri + 1 < CONFIG.bossRounds ? '下一轮' : '看结果'}</button></div>

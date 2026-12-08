@@ -24,6 +24,8 @@
     line: 'line.wav',          // 消行/升级
     pour: 'pour.wav',          // 倒水（清泉分流）
     seal: 'seal.wav',          // 封口/满瓶（清泉分流，按完成序升调）
+    'huarong-move': 'huarong-move.wav',   // 华容道滑块（第 115 轮重制：柔滑块声，替换共享 move）
+    'huarong-win': 'huarong-win.wav',     // 华容道通关（第 115 轮重制：圆润上行）
   };
   const VOLUME = {
     tap: 0.5, move: 0.35, stone: 0.7, merge: 0.7, coin: 0.7, error: 0.55,

@@ -154,8 +154,23 @@ function buildFeihuaRound(kw, bankLines) {
   const hitPoems = new Set(hits.map((x) => x.poemId));
   const scored = missAll.map((x) => ({ ...x, s: hitPoems.has(x.poemId) ? 2 : 0 }))
     .sort((a, b) => b.s - a.s || (a.line < b.line ? -1 : 1));
-  const yes = shuffled(hits, rng).slice(0, 3).map((x) => ({ line: x.line, has: true }));
-  const no = shuffled(scored.slice(0, Math.min(8, scored.length)), rng).slice(0, 3).map((x) => ({ line: x.line, has: false }));
+  // 第 115 轮重设计（用户反馈「扫一眼就秒答」）：候选句全部挖字——
+  // 含关键字的句子挖掉关键字本身，不含的随机挖 1 字，玩家须背出原句才能判断
+  const mkHit = (x) => ({
+    masked: [...x.line].map((c) => (c === kw ? '□' : c)).join(''),
+    char: [...x.line].filter((c) => c === kw).join(''),
+    line: x.line, has: true,
+  });
+  const mkMiss = (x) => {
+    const pos = Math.floor(rng() * x.line.length);
+    return {
+      masked: x.line.slice(0, pos) + '□' + x.line.slice(pos + 1),
+      char: x.line[pos],
+      line: x.line, has: false,
+    };
+  };
+  const yes = shuffled(hits, rng).slice(0, 3).map(mkHit);
+  const no = shuffled(scored.slice(0, Math.min(8, scored.length)), rng).slice(0, 3).map(mkMiss);
   return { keyword: kw, options: shuffled([...yes, ...no], rng) };
 }
 const KEYWORDS = ['月', '花', '风', '春', '山', '水', '云', '雨', '雪', '夜', '天', '人', '来', '日', '白', '红', '绿', '声', '江', '千'];

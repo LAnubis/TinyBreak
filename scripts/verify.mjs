@@ -1915,6 +1915,13 @@ try {
     await sleep(250);
     afShots.push(await shot(cdp, '40-airfight.png'));
     await evalExpr(cdp, "window.__gamebox.showView('hub')");
+    // 第 115 轮回归：离场/返回必须暂停（原先 rAF 常驻、子弹声在返回后仍持续——用户反馈）
+    const afPause = await evalExpr(cdp, `(() => {
+      const s = window.__airfight.snapshot();
+      const st = window.__airfight.snapshot();
+      return { running: s.running, stillTicking: st.enemies !== undefined };
+    })()`);
+    const afPauseOk = afPause.running === false;
     await evalExpr(cdp, 'window.__gamebox.switchTab("skins")');
     await evalExpr(cdp, `document.getElementById('af-skins').scrollIntoView({ block: 'center' })`);
     await sleep(300);
@@ -1925,7 +1932,7 @@ try {
       && Math.abs(afMoved.player.x - cvBox.w * 0.3) < 40 && afTierOk
       && afBomb.after === 2 && afBomb.deadAll && afBomb.capped >= 0
       && afPickOk
-      && afLevelOk && afGoldOk && afSkinOk && afPersistOk;
+      && afLevelOk && afGoldOk && afSkinOk && afPersistOk && afPauseOk;
     record('airfight', 'airfight', '蓝天大战：拖动移动/自动开火/三档分值/炸弹上限/吃东西子弹变化/信息栏/三星通关/道具计费/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: afMenu, newGame: afNew,
@@ -1937,6 +1944,7 @@ try {
         gold: { ok: afGoldOk, ...afGold },
         skins: { ok: afSkinOk, ...afSkin },
         persist: { ok: afPersistOk, score: afRestored.score },
+        pauseOnExit: { ok: afPauseOk, ...afPause },
       }, { screenshots: afShots });
   } catch (e) {
     record('airfight', 'airfight', '蓝天大战', 'FAIL', { error: String(e), stack: e.stack });
@@ -2237,7 +2245,13 @@ try {
     // 8) 飞花令 BOSS：3 轮 6 选 3（30 秒计时/交卷逐句反馈），全中 3★ + BOSS 首通 +5
     await evalExpr(cdp, `(() => {
       for (let i = 0; i <= 8; i++) window.__poem.state.cleared[i] = true;
-      const mk = (kw, yes, no) => ({ keyword: kw, options: [...yes.map((l) => ({ line: l, has: true })), ...no.map((l) => ({ line: l, has: false }))] });
+      const mk = (kw, yes, no) => ({
+        keyword: kw,
+        options: [
+          ...yes.map((l) => ({ masked: [...l].map((c) => (c === kw ? '□' : c)).join(''), char: kw, line: l, has: true })),
+          ...no.map((l) => ({ masked: l.slice(0, 1) + '□' + l.slice(2), char: l[1], line: l, has: false })),
+        ],
+      });
       const rounds = [
         mk('月', ['床前明月光', '举头望明月', '月落乌啼霜满天'], ['春眠不觉晓', '白毛浮绿水', '汗滴禾下土']),
         mk('花', ['花落知多少', '感时花溅泪', '花重锦官城'], ['床前明月光', '白毛浮绿水', '锄禾日当午']),
