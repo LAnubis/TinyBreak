@@ -144,6 +144,7 @@
 .pm-dots i.cur { background: #B23A2E; }
 /* ── 文言诗词大冒险 · 卷轴水墨视觉（对齐 docs/效果图-文言诗词大冒险/）── */
 #view-poem, #view-poemgame {
+  position: relative;   /* 给入口选择层一个手机框内的定位上下文（勿删：否则 absolute 铺满整窗） */
   background: #F7F0E1 url('../img/wenyan/quiz-bg.png') top center / 100% auto no-repeat;
 }
 .pp-hero { margin: 0 14px 10px; }

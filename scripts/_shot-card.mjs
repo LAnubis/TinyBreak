@@ -36,6 +36,13 @@ await new Promise((r) => setTimeout(r, 700));
 const shot2 = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync('build/selftest/shots/poem-landing.png', Buffer.from(shot2.data, 'base64'));
 console.log('已保存 build/selftest/shots/poem-landing.png');
+// 宽窗口回归：入口选择层必须约束在 480px 手机框内（曾 absolute 铺满整窗）
+await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 800, deviceScaleFactor: 1, mobile: false });
+await new Promise((r) => setTimeout(r, 400));
+const wide = await send('Runtime.evaluate', { expression: `(() => { const r = document.getElementById('poem-landing').getBoundingClientRect(); return { w: r.width, left: r.left, ok: r.width <= 481 && r.left >= 0 }; })()`, returnByValue: true });
+console.log('宽窗口选择层约束:', JSON.stringify(wide.result && wide.result.value));
+const shot3 = await send('Page.captureScreenshot', { format: 'png' });
+writeFileSync('build/selftest/shots/poem-landing-wide.png', Buffer.from(shot3.data, 'base64'));
 ws.close();
 chrome.kill();
 console.log('已保存 build/selftest/shots/hub-poem-card.png');
