@@ -1,0 +1,30 @@
+{
+  "stage": "高中",
+  "poems": [
+    {
+      "id": "xt_qycs", "title": "沁园春·长沙", "author": "毛泽东", "dynasty": "近现代", "stage": "高中",
+      "theme": ["壮志", "秋景"],
+      "lines": ["独立寒秋", "湘江北去", "橘子洲头", "看万山红遍", "层林尽染", "漫江碧透", "百舸争流", "鹰击长空", "鱼翔浅底", "万类霜天竞自由", "怅寥廓", "问苍茫大地", "谁主沉浮", "携来百侣曾游", "忆往昔峥嵘岁月稠", "恰同学少年", "风华正茂", "书生意气", "挥斥方遒", "指点江山", "激扬文字", "粪土当年万户侯", "曾记否", "到中流击水", "浪遏飞舟"],
+      "pinyinLines": ["dú lì hán qiū", "xiāng jiāng běi qù", "jú zǐ zhōu tóu", "kàn wàn shān hóng biàn", "céng lín jìn rǎn", "màn jiāng bì tòu", "bǎi gě zhēng liú", "yīng jī cháng kōng", "yú xiáng qiǎn dǐ", "wàn lèi shuāng tiān jìng zì yóu", "chàng liáo kuò", "wèn cāng máng dà dì", "shuí zhǔ chén fú", "xié lái bǎi lǚ céng yóu", "yì wǎng xī zhēng róng suì yuè chóu", "qià tóng xué shào nián", "fēng huá zhèng mào", "shū shēng yì qì", "huī chì fāng qiú", "diǎn zhǐ jiāng shān", "jī yáng wén zì", "fèn tǔ dāng nián wàn hù hóu", "céng jì fǒu", "dào zhōng liú jī shuǐ", "làng è fēi zhōu"],
+      "variants": ["「到中流击水」一作「向中流击水」"],
+      "notes": [{ "word": "橘子洲", "gloss": "湘江中的长岛，在长沙城西。" }, { "word": "峥嵘", "gloss": "不平凡，这里指不平凡的岁月。" }, { "word": "挥斥方遒", "gloss": "意气奔放，劲头正足。" }],
+      "translation": "在深秋时节独自伫立，望着湘江向北流去，直到橘子洲头。看万千山峰全都红遍，层层树林像染过一样；满江秋水清澈透碧，上百条大船争着前行。雄鹰在长空搏击，鱼儿在清澈的水底游翔，万物都在深秋的霜天里竞相自由。面对广阔天地怅然发问：这苍茫大地的兴衰，该由谁来主宰？曾经携来众多同伴到此游赏，回忆那不平凡的岁月。恰同学少年，风采焕发、才华横溢，书生意气，奔放而劲足。指点江山，激扬文字，把当年的权贵看得如同粪土。可曾记得：到江心击水，浪涛几乎遏止了飞舟？",
+      "appreciation": "上片用「看」字领起七句秋景，最后以「谁主沉浮」一问收束；下片以「同学少年」的豪情作答，问与答之间是改天换地的自信。",
+      "sources": ["统编高中语文必修上册（2026-12-08 核对）", "人民网·沁园春·长沙（https://www.people.com.cn/）"]
+    }
+  ],
+  "questions": [
+    { "id": "xt_qycs-next-1", "type": "next", "poemId": "xt_qycs", "difficulty": 1, "prompt": "独立寒秋，______。", "answer": "湘江北去", "options": ["湘江北去", "橘子洲头", "看万山红遍", "怅寥廓"], "explain": "出自《沁园春·长沙》开篇：「独立寒秋，湘江北去，橘子洲头」。" },
+    { "id": "xt_qycs-next-2", "type": "next", "poemId": "xt_qycs", "difficulty": 1, "prompt": "鹰击长空，______。", "answer": "鱼翔浅底", "options": ["鱼翔浅底", "万类霜天竞自由", "百舸争流", "层林尽染"], "explain": "出自上片写景：「鹰击长空，鱼翔浅底」。" },
+    { "id": "xt_qycs-next-3", "type": "next", "poemId": "xt_qycs", "difficulty": 2, "prompt": "恰同学少年，______。", "answer": "风华正茂", "options": ["风华正茂", "书生意气", "挥斥方遒", "指点江山"], "explain": "出自下片：「恰同学少年，风华正茂」。" },
+    { "id": "xt_qycs-fill-1", "type": "fill", "poemId": "xt_qycs", "difficulty": 2, "prompt": "鱼□浅底", "answer": "翔", "options": ["翔", "游", "跃", "戏", "行", "潜"], "explain": "「鱼翔浅底」的「翔」本写鸟飞，用来写鱼，游得自在如飞。" },
+    { "id": "xt_qycs-fill-2", "type": "fill", "poemId": "xt_qycs", "difficulty": 2, "prompt": "浪□飞舟", "answer": "遏", "options": ["遏", "阻", "挡", "止", "掀", "送"], "explain": "「浪遏飞舟」写击水的浪头大得能拦住飞舟。" },
+    { "id": "xt_qycs-author-1", "type": "author", "poemId": "xt_qycs", "difficulty": 1, "prompt": "《沁园春·长沙》的作者是？", "answer": "毛泽东", "options": ["毛泽东", "陈毅", "鲁迅", "柳亚子"], "explain": "《沁园春·长沙》是毛泽东 1925 年重游长沙橘子洲时所作。" },
+    { "id": "xt_qycs-meaning-1", "type": "meaning", "poemId": "xt_qycs", "difficulty": 2, "prompt": "「谁主沉浮」问的是？", "answer": "这苍茫大地的兴衰该由谁主宰", "options": ["这苍茫大地的兴衰该由谁主宰", "谁在江上掌舵", "天气何时放晴", "船沉了怎么办"], "explain": "「谁主沉浮」是对国家民族命运由谁主宰的深沉发问。" },
+    { "id": "xt_qycs-judge-1", "type": "judge", "poemId": "xt_qycs", "difficulty": 1, "prompt": "", "claimLine": "万类霜天竞自由", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「万类霜天竞自由」是上片写景的收束句。" },
+    { "id": "xt_qycs-judge-2", "type": "judge", "poemId": "xt_qycs", "difficulty": 2, "prompt": "", "claimLine": "粪土当年万户侯，指点江山", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "原句顺序是「指点江山，激扬文字，粪土当年万户侯」——题干把顺序颠倒了。" },
+    { "id": "xt_qycs-order-1", "type": "order", "poemId": "xt_qycs", "difficulty": 3, "prompt": "把下面四句按原诗顺序排好", "items": ["鹰击长空", "看万山红遍", "鱼翔浅底", "层林尽染"], "answer": [1, 3, 0, 2], "options": ["鹰击长空", "看万山红遍", "鱼翔浅底", "层林尽染"], "explain": "原序：看万山红遍，层林尽染……鹰击长空，鱼翔浅底。" }
+  ],
+  "skipped": [],
+  "note": "版权提示：本篇作者毛泽东（1976 年逝世），其作品保护期至 2026-12-31 届满；用户于 2026-12-08 明确点名要求收录（教育类使用），2027 年起完全进入公有领域。"
+}

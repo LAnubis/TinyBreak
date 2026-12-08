@@ -1,0 +1,52 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xt_tongguan", "title": "潼关", "author": "谭嗣同", "dynasty": "清", "stage": "初中",
+      "theme": ["山水", "豪情"],
+      "lines": ["终古高云簇此城", "秋风吹散马蹄声", "河流大野犹嫌束", "山入潼关不解平"],
+      "pinyinLines": ["zhōng gǔ gāo yún cù cǐ chéng", "qiū fēng chuī sàn mǎ tí shēng", "hé liú dà yě yóu xián shù", "shān rù tóng guān bù jiě píng"],
+      "variants": [],
+      "notes": [{ "word": "终古", "gloss": "久远，自古以来。" }, { "word": "簇", "gloss": "拥簇，环绕。" }, { "word": "不解平", "gloss": "不甘心平坦，指山势起伏奔腾。" }],
+      "translation": "自古以来高天的云层簇拥着这座雄城，秋风把马蹄声吹散在旷野。黄河奔流在辽阔的原野上还嫌受到约束，山峦闯入潼关，起伏奔腾不肯平坦。",
+      "appreciation": "「嫌束」「不解平」把山水写成不肯受羁绊的少年意气，正是诗人冲决罗网精神的自画像。",
+      "sources": ["统编语文七年级上册课外诵读（2026-12-08 核对）", "识典古籍·潼关（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xt_meiling", "title": "梅岭三章", "author": "陈毅", "dynasty": "近现代", "stage": "初中",
+      "theme": ["言志", "豪情"],
+      "lines": ["断头今日意如何", "创业艰难百战多", "此去泉台招旧部", "旌旗十万斩阎罗", "南国烽烟正十年", "此头须向国门悬", "后死诸君多努力", "捷报飞来当纸钱", "投身革命即为家", "血雨腥风应有涯", "取义成仁今日事", "人间遍种自由花"],
+      "pinyinLines": ["duàn tóu jīn rì yì rú hé", "chuàng yè jiān nán bǎi zhàn duō", "cǐ qù quán tái zhāo jiù bù", "jīng qí shí wàn zhǎn yán luó", "nán guó fēng yān zhèng shí nián", "cǐ tóu xū xiàng guó mén xuán", "hòu sǐ zhū jūn duō nǔ lì", "jié bào fēi lái dāng zhǐ qián", "tóu shēn gé mìng jí wéi jiā", "xuè yǔ xīng fēng yīng yǒu yá", "qǔ yì chéng rén jīn rì shì", "rén jiān biàn zhǒng zì yóu huā"],
+      "variants": [],
+      "notes": [{ "word": "泉台", "gloss": "黄泉，指人死后魂魄所归之处。" }, { "word": "阎罗", "gloss": "阎王，借指反动势力。" }, { "word": "取义成仁", "gloss": "为正义事业献出生命。" }],
+      "translation": "今天面临断头的风险心情如何？开创事业本就艰难、身经百战。此去黄泉也要招集旧部，率领十万旌旗斩杀阎罗。南方的战火正燃烧十年，我这颗头颅要悬于国门之上。后来的同志请多多努力，捷报飞来就当祭奠我的纸钱。投身革命便以四海为家，血雨腥风总会有尽头。今天正是取义成仁的日子，人间必将遍种自由之花。",
+      "appreciation": "三章由「断头」起笔却无一字悲切，从泉台招旧部到捷报当纸钱，把牺牲写成了对胜利的预约。",
+      "sources": ["统编语文九年级下册（2026-12-08 核对）", "人民网·梅岭三章（https://www.people.com.cn/）"]
+    }
+  ],
+  "questions": [
+    { "id": "xt_tg-next-1", "type": "next", "poemId": "xt_tongguan", "difficulty": 1, "prompt": "终古高云簇此城，______。", "answer": "秋风吹散马蹄声", "options": ["秋风吹散马蹄声", "河流大野犹嫌束", "山入潼关不解平", "孤帆一片日边来"], "explain": "出自《潼关》第二句：「终古高云簇此城，秋风吹散马蹄声」。" },
+    { "id": "xt_tg-next-2", "type": "next", "poemId": "xt_tongguan", "difficulty": 1, "prompt": "河流大野犹嫌束，______。", "answer": "山入潼关不解平", "options": ["山入潼关不解平", "秋风吹散马蹄声", "终古高云簇此城", "黄河入海流"], "explain": "出自《潼关》末句：「河流大野犹嫌束，山入潼关不解平」。" },
+    { "id": "xt_tg-fill-1", "type": "fill", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "终古高云□此城", "answer": "簇", "options": ["簇", "绕", "拥", "锁", "伴", "抱"], "explain": "「终古高云簇此城」写云层拥簇着潼关古城。" },
+    { "id": "xt_tg-fill-2", "type": "fill", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "秋风吹□马蹄声", "answer": "散", "options": ["散", "断", "落", "起", "送", "尽"], "explain": "「秋风吹散马蹄声」写秋风浩荡，把马蹄声都吹散了。" },
+    { "id": "xt_tg-author-1", "type": "author", "poemId": "xt_tongguan", "difficulty": 1, "prompt": "《潼关》的作者是？", "answer": "谭嗣同", "options": ["谭嗣同", "龚自珍", "林则徐", "秋瑾"], "explain": "《潼关》是清末维新志士谭嗣同途经潼关时所作。" },
+    { "id": "xt_tg-meaning-1", "type": "meaning", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "「河流大野犹嫌束」的「束」是？", "answer": "约束，束缚", "options": ["约束，束缚", "捆绑", "一束花", "收拾"], "explain": "「束」是束缚：黄河奔流在旷野上还嫌受到约束。" },
+    { "id": "xt_tg-judge-1", "type": "judge", "poemId": "xt_tongguan", "difficulty": 1, "prompt": "", "claimLine": "山入潼关不解平", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「山入潼关不解平」是《潼关》末句，写山势起伏不肯平坦。" },
+    { "id": "xt_tg-judge-2", "type": "judge", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "", "claimLine": "秋风吹散马蹄声，山入潼关不解平", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "这两句都是《潼关》原句（第二、四句）。" },
+    { "id": "xt_tg-order-1", "type": "order", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["山入潼关不解平", "终古高云簇此城", "河流大野犹嫌束", "秋风吹散马蹄声"], "answer": [1, 3, 2, 0], "options": ["山入潼关不解平", "终古高云簇此城", "河流大野犹嫌束", "秋风吹散马蹄声"], "explain": "原诗顺序：终古高云簇此城，秋风吹散马蹄声。河流大野犹嫌束，山入潼关不解平。" },
+    { "id": "xt_tg-trans-1", "type": "trans", "poemId": "xt_tongguan", "difficulty": 2, "prompt": "「秋风浩荡，把马蹄声都吹散在旷野里」对应的诗句是？", "answer": "秋风吹散马蹄声", "options": ["秋风吹散马蹄声", "河流大野犹嫌束", "古道西风瘦马", "山入潼关不解平"], "explain": "「秋风吹散马蹄声」写秋风浩荡、马蹄声远。" },
+
+    { "id": "xt_ml-next-1", "type": "next", "poemId": "xt_meiling", "difficulty": 1, "prompt": "断头今日意如何，______。", "answer": "创业艰难百战多", "options": ["创业艰难百战多", "此去泉台招旧部", "旌旗十万斩阎罗", "南国烽烟正十年"], "explain": "出自《梅岭三章》其一第二句。" },
+    { "id": "xt_ml-next-2", "type": "next", "poemId": "xt_meiling", "difficulty": 1, "prompt": "此去泉台招旧部，______。", "answer": "旌旗十万斩阎罗", "options": ["旌旗十万斩阎罗", "创业艰难百战多", "捷报飞来当纸钱", "人间遍种自由花"], "explain": "出自《梅岭三章》其一末句：「此去泉台招旧部，旌旗十万斩阎罗」。" },
+    { "id": "xt_ml-next-3", "type": "next", "poemId": "xt_meiling", "difficulty": 2, "prompt": "投身革命即为家，______。", "answer": "血雨腥风应有涯", "options": ["血雨腥风应有涯", "取义成仁今日事", "人间遍种自由花", "后死诸君多努力"], "explain": "出自《梅岭三章》其三：「投身革命即为家，血雨腥风应有涯」。" },
+    { "id": "xt_ml-fill-1", "type": "fill", "poemId": "xt_meiling", "difficulty": 2, "prompt": "旌旗十万□阎罗", "answer": "斩", "options": ["斩", "杀", "战", "斗", "擒", "破"], "explain": "「旌旗十万斩阎罗」写死后也要率领大军斩杀反动势力。" },
+    { "id": "xt_ml-fill-2", "type": "fill", "poemId": "xt_meiling", "difficulty": 2, "prompt": "此头须向国门□", "answer": "悬", "options": ["悬", "挂", "立", "看", "照", "留"], "explain": "「此头须向国门悬」化用伍子胥悬头国门的典故，示死不退。" },
+    { "id": "xt_ml-author-1", "type": "author", "poemId": "xt_meiling", "difficulty": 1, "prompt": "《梅岭三章》的作者是？", "answer": "陈毅", "options": ["陈毅", "毛泽东", "朱德", "叶剑英"], "explain": "《梅岭三章》是陈毅 1936 年在梅岭被围时写下的绝命诗。" },
+    { "id": "xt_ml-meaning-1", "type": "meaning", "poemId": "xt_meiling", "difficulty": 2, "prompt": "「此去泉台招旧部」的「泉台」是？", "answer": "黄泉，指人死后魂魄所归之处", "options": ["黄泉，指人死后魂魄所归之处", "山泉边的亭台", "故乡的泉水", "军中的高台"], "explain": "「泉台」即黄泉：诗人说即便战死，也要在阴间召集旧部再战。" },
+    { "id": "xt_ml-judge-1", "type": "judge", "poemId": "xt_meiling", "difficulty": 1, "prompt": "", "claimLine": "捷报飞来当纸钱", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「捷报飞来当纸钱」是其二末句：以胜利捷报当作祭奠。" },
+    { "id": "xt_ml-judge-2", "type": "judge", "poemId": "xt_meiling", "difficulty": 2, "prompt": "", "claimLine": "人间遍种自由花，取义成仁今日事", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "原句顺序是「取义成仁今日事，人间遍种自由花」——题干把两句颠倒了。" },
+    { "id": "xt_ml-order-1", "type": "order", "poemId": "xt_meiling", "difficulty": 3, "prompt": "把下面四句按原诗顺序排好", "items": ["此去泉台招旧部", "创业艰难百战多", "旌旗十万斩阎罗", "断头今日意如何"], "answer": [3, 1, 0, 2], "options": ["此去泉台招旧部", "创业艰难百战多", "旌旗十万斩阎罗", "断头今日意如何"], "explain": "其一原序：断头今日意如何，创业艰难百战多。此去泉台招旧部，旌旗十万斩阎罗。" },
+    { "id": "xt_ml-trans-1", "type": "trans", "poemId": "xt_meiling", "difficulty": 2, "prompt": "「即便战死到了黄泉，也要召集旧部再战」对应的诗句是？", "answer": "此去泉台招旧部", "options": ["此去泉台招旧部", "此头须向国门悬", "后死诸君多努力", "投身革命即为家"], "explain": "「此去泉台招旧部」写死后仍要再战的决绝。" }
+  ],
+  "skipped": []
+}

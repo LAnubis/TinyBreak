@@ -2162,17 +2162,25 @@ try {
     pmShots.push(await shot(cdp, '62-poem-quiz.png'));
     // 3) 20 题制：18 对 2 错 = 3★（18/15/12 星级线），答错弹讲解；顺带覆盖全部 8 题型
     const pmTypes = new Set();
+    const pmTrace = [];
     for (let k = 0; k < 20; k++) {
-      const t = await evalExpr(cdp, `(() => { const q = window.__poem.question(); return q ? q.type : 'done'; })()`);
-      if (t && t !== 'done') pmTypes.add(t);
+      const pre = await evalExpr(cdp, `(() => { const q = window.__poem.question(); const s = window.__poem.snapshot(); return { t: q ? q.type : 'none', qi: s.qi, locked: false, total: s.total, lives: s.lives }; })()`);
+      if (pre.t && pre.t !== 'none') pmTypes.add(pre.t);
+      if (pre.t === 'order') {
+        await evalExpr(cdp, `window.__poem.orderPick(0); window.__poem.orderPick(0); window.__poem.orderClear()`);
+      }
       const wrongTurn = (k === 5 || k === 12);
-      await evalExpr(cdp, wrongTurn ? 'window.__poem.answerWrong()' : 'window.__poem.answerCorrect()');
+      const ret = await evalExpr(cdp, wrongTurn ? 'window.__poem.answerWrong()' : 'window.__poem.answerCorrect()');
       await sleep(wrongTurn ? 300 : 950);
+      const post = await evalExpr(cdp, `(() => { const s = window.__poem.snapshot(); return { qi: s.qi, lives: s.lives, correct: s.correct, over: s.over }; })()`);
+      pmTrace.push({ k, t: pre.t, total: pre.total, ret, wrongTurn, ...post });
       if (wrongTurn) {
-        var pmFb = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-feedback').classList.contains('hidden'), text: document.getElementById('pm-feedback').textContent.replace(/\\s+/g, ' ').trim().slice(0, 60) }))()`);
+        var pmFb = await evalExpr(cdp, `(() => {
+          const fb = document.getElementById('pm-feedback');
+          return { open: fb && !fb.classList.contains('hidden'), hasBtn: !!document.getElementById('fb-next') };
+        })()`);
         pmShots.push(await shot(cdp, '63-poem-feedback.png'));
-        await click(cdp, '#fb-next');
-        await sleep(250);
+        if (pmFb.open && pmFb.hasBtn) { await click(cdp, '#fb-next'); await sleep(250); }
       }
     }
     await sleep(300);
@@ -2184,6 +2192,13 @@ try {
     const w1 = await evalExpr(cdp, 'window.Coins.state.wallet');
     pmShots.push(await shot(cdp, '64-poem-result.png'));
     const pmWinOk = pmResult.open && pmResult.snap.correct === 18 && pmResult.snap.lives === 3 && w1 === w0 + 1 && /三星/.test(pmResult.text);
+    // 3.5) 重玩随机（第 116 轮）：同一关两次进入，题目或顺序必须不同
+    const pmQ1 = await evalExpr(cdp, `window.__poem.questions().map((q) => q.id).join(',')`);
+    await evalExpr(cdp, `window.__poem.startLevel('mixed', 0)`);
+    await sleep(200);
+    const pmQ2 = await evalExpr(cdp, `window.__poem.questions().map((q) => q.id).join(',')`);
+    const pmVaryOk = pmQ1 !== pmQ2;
+    await evalExpr(cdp, `window.__gamebox.showView('poem')`);
     // 4) 存档：刷新后分轨星级/诗卡/通关保留
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
@@ -2208,23 +2223,23 @@ try {
     for (let k = 0; k < 5; k++) {
       await evalExpr(cdp, 'window.__poem.answerWrong()');
       await sleep(250);
-      await click(cdp, '#fb-next');
-      await sleep(250);
+      const fbOpen = await evalExpr(cdp, `!document.getElementById('pm-feedback').classList.contains('hidden') && !!document.getElementById('fb-next')`);
+      if (fbOpen) { await click(cdp, '#fb-next'); await sleep(250); }
     }
     const pmFail = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-fail').classList.contains('hidden'), hasRevive: !!document.getElementById('fail-revive') }))()`);
     const w5 = await evalExpr(cdp, 'window.Coins.state.wallet');
-    await click(cdp, '#fail-revive');
+    if (pmFail.open && pmFail.hasRevive) await click(cdp, '#fail-revive');
     await sleep(200);
     const w6 = await evalExpr(cdp, 'window.Coins.state.wallet');
     const pmReviveSnap = await evalExpr(cdp, 'window.__poem.snapshot()');
     await evalExpr(cdp, 'window.__poem.answerWrong()');
     await sleep(250);
-    await click(cdp, '#fb-next');
-    await sleep(250);
+    const fbOpen2 = await evalExpr(cdp, `!!document.getElementById('fb-next')`);
+    if (fbOpen2) { await click(cdp, '#fb-next'); await sleep(250); }
     const pmFail2 = await evalExpr(cdp, `(() => ({ open: !document.getElementById('pm-fail').classList.contains('hidden'), hasRevive: !!document.getElementById('fail-revive') }))()`);
     const pmReviveOk = pmFail.open && pmFail.hasRevive && w6 === w5 - 20 && pmReviveSnap.lives === 1 && pmFail2.open && !pmFail2.hasRevive;
-    await click(cdp, '#fail-retry');
-    await sleep(200);
+    const retryBtn = await evalExpr(cdp, `!!document.getElementById('fail-retry')`);
+    if (retryBtn) { await click(cdp, '#fail-retry'); await sleep(200); }
     // 7) 每日一诗：答对 +5（每日首次）
     await evalExpr(cdp, 'window.__gamebox.showView("poem")');
     await sleep(150);
@@ -2293,15 +2308,17 @@ try {
     const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.linear
       && pmStart.game && pmStart.snap.lives === 5
       && pmTypes.size >= 8
-      && pmFb.open && pmWinOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmDetailOk && pmBossOk;
+      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmDetailOk && pmBossOk;
     record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
       {
         data: pmData,
         entry: pmEntry,
         types: [...pmTypes],
+        trace: pmTrace,
         start: pmStart,
         feedback: pmFb,
         win: { ok: pmWinOk, walletDelta: w1 - w0, ...pmResult },
+        replayVariation: { ok: pmVaryOk, q1: pmQ1.slice(0, 80), q2: pmQ2.slice(0, 80) },
         persist: { ok: pmPersistOk, ...pmRestored },
         hint: { ok: pmHintOk, free3: w3 - w2, paid4: w4 - w2 },
         revive: { ok: pmReviveOk, reviveCost: w6 - w5, fail2: pmFail2 },

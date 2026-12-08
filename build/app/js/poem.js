@@ -32,6 +32,73 @@
     : [{ id: 'mixed', name: '混合' }, { id: 'primary', name: '小学' }, { id: 'junior', name: '初中' }, { id: 'senior', name: '高中' }, { id: 'parent', name: '家长' }];
   const trackLevels = (tid) => (PACK.tracks && PACK.tracks[tid]) || (PACK.levels || []).filter((l) => (l.track || 'mixed') === tid);
   const feihuaOf = (tid, idx) => (PACK.feihua || {})[`${tid}:${idx}`];
+  /* 第 116 轮：每次进关随机出题（顺序+题目都变），同关内不重复、同诗 ≤2 次不连续、避开近期已见 */
+  const RUN_MIX = [['next', 4], ['fill', 3], ['author', 2], ['meaning', 2], ['judge', 3], ['order', 2], ['trans', 2], ['scene', 2]];
+  function trackPool(tid) {
+    if (!trackPool._c) trackPool._c = {};
+    if (!trackPool._c[tid]) {
+      const ids = new Set(trackLevels(tid).flatMap((l) => l.questionIds || []));
+      trackPool._c[tid] = (PACK.questions || []).filter((q) => ids.has(q.id));
+    }
+    return trackPool._c[tid];
+  }
+  function buildRunQuestions(track, level) {
+    const pool = trackPool(track);
+    const recents = (state.recentQ && state.recentQ[track]) || [];
+    const slots = [];
+    for (const [t, n] of RUN_MIX) for (let i = 0; i < n; i++) slots.push(t);
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    const used = new Set();
+    const poemUse = {};
+    const out = [];
+    let lastPid = null;
+    for (const type of slots) {
+      let cand = pool.filter((q) => q.type === type && !used.has(q.id) && q.poemId !== lastPid && (poemUse[q.poemId] | 0) < 2 && !recents.includes(q.id));
+      if (!cand.length) cand = pool.filter((q) => q.type === type && !used.has(q.id) && q.poemId !== lastPid && (poemUse[q.poemId] | 0) < 2);
+      if (!cand.length) cand = pool.filter((q) => q.type === type && !used.has(q.id));
+      if (!cand.length) continue;
+      const q = cand[Math.floor(Math.random() * cand.length)];
+      used.add(q.id);
+      poemUse[q.poemId] = (poemUse[q.poemId] | 0) + 1;
+      lastPid = q.poemId;
+      out.push(q);
+    }
+    if (out.length < 20 && level && level.questionIds) {
+      for (const id of level.questionIds) {   // 兜底：骨架补足
+        if (out.length >= 20) break;
+        const q = Q_BY_ID.get(id);
+        if (q && !used.has(id)) { used.add(id); out.push(q); }
+      }
+    }
+    // 记入近期已见（每模式滚动保留 400 题），短时间内不重复遇到同一题
+    if (!state.recentQ) state.recentQ = {};
+    const r = (state.recentQ[track] || []).concat(out.map((q) => q.id));
+    state.recentQ[track] = r.slice(-400);
+    save();
+    return out;
+  }
+  /* 飞花令轮次也随机关抽（从该模式全部 BOSS 轮次池抽 3 轮，选项顺序再洗） */
+  function bossRoundsFor(track, idx) {
+    const pool = [];
+    for (const l of trackLevels(track)) {
+      if (!l.boss) continue;
+      for (const r of (feihuaOf(track, l.index) || [])) pool.push(r);
+    }
+    if (pool.length >= 3) {
+      const picked = [];
+      const copy = pool.slice();
+      while (picked.length < 3 && copy.length) {
+        const r = JSON.parse(JSON.stringify(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]));
+        r.options = r.options.slice().sort(() => Math.random() - 0.5);
+        picked.push(r);
+      }
+      return picked;
+    }
+    return feihuaOf(track, idx);
+  }
 
   /* ── 持久化 ── */
   const state = {
@@ -212,8 +279,8 @@
         if (cardFilter === 'miss' && got) continue;
         const card = el(`
           <div class="pm-card${got ? '' : ' lock'}" data-poem="${p.id}">
-            <div class="pm-card-t">${got ? p.title : '？？？'}</div>
-            <div class="pm-card-a">${got ? `${p.author} · ${p.dynasty}朝` : '未收集'}</div>
+            <div class="pm-card-t">${p.title}</div>
+            <div class="pm-card-a">${p.author} · ${p.dynasty}${got ? '' : ' · 未收集'}</div>
             ${got ? '<span class="pm-seal">已收</span>' : '<span class="pm-lock">🔒</span>'}
           </div>`);
         card.addEventListener('click', () => {
@@ -364,8 +431,8 @@
     run.cardsNew = [];
     run.locked = false;
     run.orderPicks = [];
-    const rounds = testRounds || feihuaOf(track, idx);
-    // BOSS 判定看「有无飞花令轮次」：注入轮次仍走 BOSS 流程
+    // BOSS 判定：仅 boss 关取飞花令轮次（注入轮次优先）——曾误把每关都当 BOSS
+    const rounds = testRounds || (level.boss ? bossRoundsFor(track, idx) : null);
     if (rounds && rounds.length === CONFIG.bossRounds) {
       run.mode = 'boss';
       run.questions = [];
@@ -373,7 +440,7 @@
     } else {
       run.mode = 'normal';
       run.boss = null;
-      run.questions = (level.questionIds || []).map((id) => Q_BY_ID.get(id)).filter(Boolean);
+      run.questions = buildRunQuestions(track, level);   // 第 116 轮：每次进关随机抽题
     }
     if (window.Coins) {
       window.Coins.playStart('poem');
@@ -428,13 +495,17 @@
     opts.innerHTML = '';
     if (isOrder) {
       run.orderPicks = [];
+      run.orderGraded = false;
       q.items.forEach((it, i) => {
         const b = el(`<button class="pm-opt order-opt" data-i="${i}"><span class="ord-n"></span>${it}</button>`);
         b.addEventListener('click', () => orderPick(i));
         opts.appendChild(b);
       });
-      const row = el(`<div class="ord-row" id="ord-row">按原诗顺序依次点选 4 句</div>`);
-      opts.appendChild(row);
+      opts.appendChild(el(`<div class="ord-row" id="ord-row">按原诗顺序依次点选 4 句</div>`));
+      const acts = el(`<div class="ord-actions"><button class="pm-btn ghost" id="ord-clear">清空重选</button><button class="pm-btn primary" id="ord-confirm" disabled>确定</button></div>`);
+      opts.appendChild(acts);
+      acts.querySelector('#ord-clear').addEventListener('click', () => orderClear());
+      acts.querySelector('#ord-confirm').addEventListener('click', () => gradeOrder());
     } else {
       const list = q.options;   // judge 也走数据顺序，保证索引与 answer 对齐
       list.forEach((o, i) => {
@@ -449,32 +520,47 @@
     updateHintBtn();
   }
 
-  /* 排序题：依次点选 4 句，选满自动判定 */
+  /* 排序题（第 116 轮交互重做）：可取消/清空，选满点「确定」才验证，验证后点「下一题」 */
   function orderPick(i) {
     const q = currentQ();
-    if (!q || run.locked || run.over || q.type !== 'order') return false;
+    if (!q || run.locked || run.over || q.type !== 'order' || run.orderGraded) return false;
     const at = run.orderPicks.indexOf(i);
-    if (at >= 0) return false;            // 已选中的不可撤（简化：避免误触反复）
-    run.orderPicks.push(i);
-    const btn = document.querySelector(`#pm-options .order-opt[data-i="${i}"]`);
-    if (btn) {
-      btn.classList.add('picked');
-      const n = btn.querySelector('.ord-n');
-      if (n) n.textContent = run.orderPicks.length;
-    }
+    if (at >= 0) run.orderPicks.splice(at, 1);   // 再点已选 = 取消该句
+    else run.orderPicks.push(i);
+    renderOrderState();
     sfx('tap');
-    if (run.orderPicks.length === 4) {
-      const correct = run.orderPicks.every((v, k) => v === q.answer[k]);
-      gradeOrder(correct);
-    }
     return true;
   }
-  function gradeOrder(correct) {
+  function renderOrderState() {
+    const btns = [...document.querySelectorAll('#pm-options .order-opt')];
+    btns.forEach((b) => {
+      const at = run.orderPicks.indexOf(+b.dataset.i);
+      b.classList.toggle('picked', at >= 0);
+      const n = b.querySelector('.ord-n');
+      if (n) n.textContent = at >= 0 ? at + 1 : '';
+    });
+    const row = $('#ord-row');
+    if (row) row.textContent = run.orderPicks.length ? `已排 ${run.orderPicks.length}/4（再点已选可取消）` : '按原诗顺序依次点选 4 句';
+    const confirm = $('#ord-confirm');
+    if (confirm) confirm.disabled = run.orderPicks.length !== 4;
+  }
+  function orderClear() {
+    if (run.locked || run.orderGraded) return false;
+    run.orderPicks = [];
+    renderOrderState();
+    sfx('tap');
+    return true;
+  }
+  function gradeOrder() {
     const q = currentQ();
+    if (!q || run.locked || run.over || q.type !== 'order' || run.orderPicks.length !== 4) return false;
+    run.orderGraded = true;
     run.locked = true;
+    const correct = run.orderPicks.every((v, k) => v === q.answer[k]);
     const buttons = [...document.querySelectorAll('#pm-options .order-opt')];
     buttons.forEach((b) => { b.disabled = true; });
     state.stats.answered++;
+    const acts = $('#pm-options .ord-actions');
     if (correct) {
       state.stats.correct++;
       run.correct++;
@@ -483,18 +569,26 @@
       buttons.forEach((b) => b.classList.add('right'));
       if (unlockCard(q.poemId)) run.cardsNew.push(q.poemId);
       sfx('coin');
-      setTimeout(() => nextQuestion(), 850);
+      if (acts) {
+        acts.innerHTML = '<button class="pm-btn primary" id="ord-next">下一题</button>';
+        acts.querySelector('#ord-next').addEventListener('click', () => nextQuestion());
+      }
     } else {
       run.streak = 0;
       run.lives--;
       buttons.forEach((b, k) => {
         if (run.orderPicks[k] !== q.answer[k]) b.classList.add('wrong');
       });
+      // 标出正确顺序
+      const right = q.answer.map((v) => q.items[v]).join(' → ');
+      q._orderHint = `正确顺序：${right}`;
       sfx('error');
       renderStatus();
+      if (acts) acts.innerHTML = '';
       showFeedback(q);
     }
     save();
+    return true;
   }
 
   function updateHintBtn() {
@@ -573,7 +667,7 @@
         <div class="fb-tag">答错了</div>
         <div class="fb-answer">${q.answer}</div>
         <div class="fb-src">${p ? `《${p.title}》 · ${p.author}` : ''}</div>
-        <div class="fb-explain">${q.explain}</div>
+        <div class="fb-explain">${q._orderHint ? `<b>${q._orderHint}</b><br>` : ''}${q.explain}</div>
         <div class="row"><button class="pm-btn primary" id="fb-next">继续</button></div>
       </div>`;
     box.classList.remove('hidden');
@@ -882,19 +976,32 @@
     startLevel: (a, b) => (b === undefined ? startLevel(playTrack, a) : startLevel(a, b)),
     answer: (i) => answer(i),
     orderPick: (i) => orderPick(i),
+    orderClear: () => orderClear(),
+    orderConfirm: () => gradeOrder(),
     answerCorrect: () => {
       const q = currentQ();
+      if (!q) return false;
       if (q.type === 'order') {
-        for (const i of q.answer) orderPick(i);
+        run.orderPicks = q.answer.slice();
+        renderOrderState();
+        gradeOrder();
+        const n = document.getElementById('ord-next');
+        if (n) n.click();
         return true;
       }
       return answer(q.options.indexOf(q.answer));
     },
     answerWrong: () => {
       const q = currentQ();
+      if (!q) return false;
       if (q.type === 'order') {
-        const wrong = q.answer.map((v, k) => (k === 0 ? (v + 1) % 4 : v));
-        for (const i of wrong) orderPick(i);
+        // 交换两位得到「4 个不同序号的错误排列」，直接注入序列后判定
+        const wrong = q.answer.slice();
+        [wrong[0], wrong[1]] = [wrong[1], wrong[0]];
+        if (wrong.join() === q.answer.join()) [wrong[1], wrong[2]] = [wrong[2], wrong[1]];
+        run.orderPicks = wrong;
+        renderOrderState();
+        gradeOrder();
         return true;
       }
       const i = q.options.findIndex((o) => o !== q.answer);
