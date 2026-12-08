@@ -31,6 +31,10 @@ const SHOTS = [
     name: 'word-v2-04-review-build.png',
     prompt: `${STYLE}. Game review and equipment screen with two dark glass panels: upper panel titled "错词本" in gold showing three word rows ("sheep" "horse" "river") each with a thin mastery progress bar in teal, an amber dot badge "3 个待复习", and a small teal outline button "开始复习"; lower panel titled "装备" showing three minimal line-art equipment slots (sword, amulet, boots) with small stat tags "反伤 +5" "连击 +3%" "闪避 +2%" and a hooded adventurer silhouette with total power "2,680" in amber on the side. Deep navy background, subtle grid texture.`,
   },
+  {
+    name: 'word-v2-05-battle-quiz-vertical.png',
+    prompt: `${STYLE}. Word game battle screen with VERTICAL battle composition: the battle scene panel is stacked top-to-bottom — a shadow wraith monster floating at the TOP of the panel facing downward with a red HP bar above it, far below at the BOTTOM of the panel a hooded adventurer silhouette facing upward with a glowing sword raised and a teal HP bar below him, a vertical stone tower corridor with spiral stairs and torches between them, a vertical teal sword-light beam connecting the two, small hit spark near the monster. Below the battle panel a large dark glass question card with teal tag "词义选择" and the English word "apple" in big elegant white serif letters, then four dark rounded outline answer pills "苹果" "香蕉" "橙子" "葡萄" with "苹果" highlighted by teal glow and a check icon. Top bar with thin back arrow, "第 12 层" text and three small heart line icons.`,
+  },
 ];
 
 for (const s of SHOTS) {
