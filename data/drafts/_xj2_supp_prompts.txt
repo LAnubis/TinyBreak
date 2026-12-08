@@ -1,0 +1,206 @@
+total=205
+c_chibi | judge | 东风不与周郎便 | T
+c_chibi | judge | 自将磨洗认前代 | F
+c_chibi | order | 把下面四句按《赤壁》的原诗顺序排好 | 
+c_chibi | trans | 假如当年东风没有给周瑜提供方便。 | 
+c_chibi | scene | 「铜雀春深锁二乔」中的「二乔」指谁？ | 
+c_boqinhuai | judge | 商女不知亡国恨 | T
+c_boqinhuai | judge | 隔江犹唱后庭曲 | F
+c_boqinhuai | order | 把下面四句按《泊秦淮》的原诗顺序排好 | 
+c_boqinhuai | trans | 卖唱的歌女并不懂得什么亡国之恨。 | 
+c_boqinhuai | scene | 「商女不知亡国恨，隔江犹唱后庭花」寄托了诗人什么情感？ | 
+c_yeyujibei | judge | 何当共剪西窗烛 | T
+c_yeyujibei | judge | 巴山夜雨涨秋塘 | F
+c_yeyujibei | order | 把下面四句按《夜雨寄北》的原诗顺序排好 | 
+c_yeyujibei | trans | 什么时候才能和你一起在西窗下剪烛长谈。 | 
+c_yeyujibei | scene | 「巴山夜雨涨秋池」点明的时令与天气是？ | 
+c_wuti | judge | 春蚕到死丝方尽 | T
+c_wuti | judge | 蜡炬成灰泪始尽 | F
+c_wuti | order | 把下面四句按《无题（相见时难别亦难）》的原诗顺序排好 | 
+c_wuti | trans | 就像春蚕吐丝，直到死才会停下来。 | 
+c_wuti | scene | 「晓镜但愁云鬓改，夜吟应觉月光寒」是从谁的角度写思念？ | 
+c_xiangjianhuan | judge | 理还乱 | T
+c_xiangjianhuan | judge | 寂寞梧桐深院锁清夜 | F
+c_xiangjianhuan | order | 把下面四句按《相见欢（无言独上西楼）》的原诗顺序排好 | 
+c_xiangjianhuan | trans | 想把它理个清楚，它反而更加纷乱。 | 
+c_xiangjianhuan | scene | 「寂寞梧桐深院锁清秋」渲染了怎样的氛围？ | 
+c_yujiaaoqiusi | judge | 将军白发征夫泪 | T
+c_yujiaaoqiusi | judge | 长烟落日孤城开 | F
+c_yujiaaoqiusi | order | 把下面四句按《渔家傲·秋思》的原诗顺序排好 | 
+c_yujiaaoqiusi | trans | 出征的将士白了头发，流下思乡的眼泪。 | 
+c_yujiaaoqiusi | scene | 「浊酒一杯家万里，燕然未勒归无计」抒发了将士什么情感？ | 
+c_huanxisha | judge | 无可奈何花落去 | T
+c_huanxisha | judge | 似曾相识雁归来 | F
+c_huanxisha | order | 把下面四句按《浣溪沙（一曲新词酒一杯）》的原诗顺序排好 | 
+c_huanxisha | trans | 花儿纷纷凋谢，让人毫无办法。 | 
+c_huanxisha | scene | 「无可奈何花落去，似曾相识燕归来」蕴含什么意味？ | 
+c_dengfeilaifeng | judge | 不畏浮云遮望眼 | T
+c_dengfeilaifeng | judge | 自缘身在最高处 | F
+c_dengfeilaifeng | order | 把下面四句按《登飞来峰》的原诗顺序排好 | 
+c_dengfeilaifeng | trans | 我不怕浮云遮住自己远望的目光。 | 
+c_dengfeilaifeng | scene | 「不畏浮云遮望眼，自缘身在最高层」借登高表达了什么？ | 
+c_jiangchengzi | judge | 会挽雕弓如满月 | T
+c_jiangchengzi | judge | 看周郎 | F
+c_jiangchengzi | order | 把下面四句按《江城子·密州出猎》的原诗顺序排好 | 
+c_jiangchengzi | trans | 我要把雕花的弓拉得像满月一样圆。 | 
+c_jiangchengzi | scene | 「会挽雕弓如满月，西北望，射天狼」中的「射天狼」喻指什么？ | 
+c_shuidiaogetou | judge | 但愿人长久 | T
+c_shuidiaogetou | judge | 人有悲欢离散 | F
+c_shuidiaogetou | order | 把下面四句按《水调歌头（明月几时有）》的原诗顺序排好 | 
+c_shuidiaogetou | trans | 只祝愿亲人平安健康，年年都在。 | 
+c_shuidiaogetou | scene | 「但愿人长久，千里共婵娟」中的「婵娟」指什么？ | 
+c_yujiaaotianjie | judge | 九万里风鹏正举 | T
+c_yujiaaotianjie | judge | 我报路长嗟日晚 | F
+c_yujiaaotianjie | order | 把下面四句按《渔家傲（天接云涛连晓雾）》的原诗顺序排好 | 
+c_yujiaaotianjie | trans | 大鹏鸟正乘着九万里的长风高高飞起。 | 
+c_yujiaaotianjie | scene | 「风休住，蓬舟吹取三山去」表达了词人怎样的愿望？ | 
+c_youshanxicun | judge | 山重水复疑无路 | T
+c_youshanxicun | judge | 柳暗花明又一庄 | F
+c_youshanxicun | order | 把下面四句按《游山西村》的原诗顺序排好 | 
+c_youshanxicun | trans | 山峦重重、溪水弯弯，正怀疑前面无路可走。 | 
+c_youshanxicun | scene | 「山重水复疑无路，柳暗花明又一村」常用来比喻什么？ | 
+c_nanxiangzi | judge | 不尽长江滚滚流 | T
+c_nanxiangzi | judge | 满眼风光北固亭 | F
+c_nanxiangzi | order | 把下面四句按《南乡子·登京口北固亭有怀》的原诗顺序排好 | 
+c_nanxiangzi | trans | 只见长江水滚滚东流，永无休止。 | 
+c_nanxiangzi | scene | 「天下英雄谁敌手？曹刘。生子当如孙仲谋」赞颂的是谁？ | 
+c_pozhenzi | judge | 了却君王天下事 | T
+c_pozhenzi | judge | 可怜白发长 | F
+c_pozhenzi | order | 把下面四句按《破阵子·为陈同甫赋壮词以寄之》的原诗顺序排好 | 
+c_pozhenzi | trans | 替君王完成收复天下的大业。 | 
+c_pozhenzi | scene | 「了却君王天下事，赢得生前身后名。可怜白发生」末句表达了什么？ | 
+c_guolingdingyang | judge | 人生自古谁无死 | T
+c_guolingdingyang | judge | 留取丹心照汗册 | F
+c_guolingdingyang | order | 把下面四句按《过零丁洋》的原诗顺序排好 | 
+c_guolingdingyang | trans | 自古以来，人哪有不死的呢。 | 
+c_guolingdingyang | scene | 「留取丹心照汗青」中的「汗青」指什么？ | 
+c_tianjingsha | judge | 断肠人在天涯 | T
+c_tianjingsha | judge | 古道西风瘦驴 | F
+c_tianjingsha | order | 把下面四句按《天净沙·秋思》的原诗顺序排好 | 
+c_tianjingsha | trans | 那个伤心断肠的人，正漂泊在遥远的天涯。 | 
+c_tianjingsha | scene | 「枯藤老树昏鸦，小桥流水人家」渲染了什么氛围？ | 
+c_shanpoyang | judge | 兴，百姓苦 | T
+c_shanpoyang | judge | 宫阙万间都做了尘 | F
+c_shanpoyang | order | 把下面四句按《山坡羊·潼关怀古》的原诗顺序排好 | 
+c_shanpoyang | trans | 王朝兴起的时候，受苦的是老百姓。 | 
+c_shanpoyang | scene | 「兴，百姓苦；亡，百姓苦」表达了什么主旨？ | 
+c_jihai | judge | 化作春泥更护花 | T
+c_jihai | judge | 落红不是有情物 | F
+c_jihai | order | 把下面四句按《己亥杂诗（其五）》的原诗顺序排好 | 
+c_jihai | trans | 即使化作春天的泥土，也要去滋养新的花朵。 | 
+c_jihai | scene | 「落红不是无情物，化作春泥更护花」寄托了诗人什么志向？ | 
+c_wangjiangnan | judge | 过尽千帆皆不是 | T
+c_wangjiangnan | judge | 独倚望江阁 | F
+c_wangjiangnan | order | 把下面四句按《望江南（梳洗罢）》的原诗顺序排好 | 
+c_wangjiangnan | trans | 无数只船驶过来了，却没有一艘是等的那条船。 | 
+c_wangjiangnan | scene | 「斜晖脉脉水悠悠，肠断白蘋洲」抒发了什么情感？ | 
+c_wulingchun | judge | 载不动许多愁 | T
+c_wulingchun | judge | 物是人非事事了 | F
+c_wulingchun | order | 把下面四句按《武陵春（风住尘香花已尽）》的原诗顺序排好 | 
+c_wulingchun | trans | 那小船恐怕载不动我这满腔的愁绪。 | 
+c_wulingchun | scene | 「只恐双溪舴艋舟，载不动许多愁」用什么手法写愁？ | 
+c_guanju | judge | 窈窕淑女，君子好逑 | T
+c_guanju | judge | 求之不得，寤寐思念 | F
+c_guanju | order | 把下面四句按《关雎》的原诗顺序排好 | 
+c_guanju | trans | 美丽贤淑的姑娘，正是君子的理想配偶。 | 
+c_guanju | scene | 「求之不得，寤寐思服。悠哉悠哉，辗转反侧」写的是什么状态？ | 
+c_jianjia | judge | 所谓伊人，在水一方 | T
+c_jianjia | judge | 关关雎鸠，在河之洲 | F
+c_jianjia | order | 把下面四句按《蒹葭》的原诗顺序排好 | 
+c_jianjia | trans | 我所思念的人啊，就在河水的那一边。 | 
+c_jianjia | scene | 「蒹葭苍苍，白露为霜」点明的季节是？ | 
+c_shiwucongjun | judge | 十五从军征 | T
+c_shiwucongjun | judge | 八十始得回 | F
+c_shiwucongjun | order | 把下面四句按《十五从军征》的原诗顺序排好 | 
+c_shiwucongjun | trans | 十五岁那年，我就被征召去打仗了。 | 
+c_shiwucongjun | scene | 「兔从狗窦入，雉从梁上飞」描写的是什么景象？ | 
+c_guancanghai | judge | 若出其中 | T
+c_guancanghai | judge | 山岛耸峙 | F
+c_guancanghai | order | 把下面四句按《观沧海》的原诗顺序排好 | 
+c_guancanghai | trans | 日月升落，好像都是从这大海中出来的。 | 
+c_guancanghai | scene | 「秋风萧瑟，洪波涌起」写的是大海怎样的景象？ | 
+c_yinjiu | judge | 悠然见南山 | T
+c_yinjiu | judge | 采菊东篱旁 | F
+c_yinjiu | order | 把下面四句按《饮酒（其五）》的原诗顺序排好 | 
+c_yinjiu | trans | 不经意间，悠然地望见了远处的南山。 | 
+c_yinjiu | scene | 「山气日夕佳，飞鸟相与还」寄托了诗人什么心境？ | 
+c_mulanshi | judge | 万里赴戎机，关山度若飞 | T
+c_mulanshi | judge | 朔气传金析，寒光照铁衣 | F
+c_mulanshi | order | 把下面四句按《木兰诗》的原诗顺序排好 | 
+c_mulanshi | trans | 远行万里投身战事，像飞一样跨过一道道关山。 | 
+c_mulanshi | scene | 「朔气传金柝，寒光照铁衣」描写的是什么生活？ | 
+c_songdushaofu | judge | 海内存知己 | T
+c_songdushaofu | judge | 无为在歧途 | F
+c_songdushaofu | order | 把下面四句按《送杜少府之任蜀州》的原诗顺序排好 | 
+c_songdushaofu | trans | 只要四海之内有知心的朋友。 | 
+c_songdushaofu | scene | 「海内存知己，天涯若比邻」表达了什么观点？ | 
+c_dengyouzhou | judge | 念天地之悠悠 | T
+c_dengyouzhou | judge | 独怆然而涕落 | F
+c_dengyouzhou | order | 把下面四句按《登幽州台歌》的原诗顺序排好 | 
+c_dengyouzhou | trans | 想到天地是这样悠远无穷。 | 
+c_dengyouzhou | scene | 「前不见古人，后不见来者」抒发了什么情感？ | 
+c_cibeigushanxia | judge | 海日生残夜 | T
+c_cibeigushanxia | judge | 江春入旧岁 | F
+c_cibeigushanxia | order | 把下面四句按《次北固山下》的原诗顺序排好 | 
+c_cibeigushanxia | trans | 夜色将尽未尽，海面上已升起了红日。 | 
+c_cibeigushanxia | scene | 「乡书何处达？归雁洛阳边」借什么寄托乡思？ | 
+c_shizhisaishang | judge | 大漠孤烟直 | T
+c_shizhisaishang | judge | 长河落日红 | F
+c_shizhisaishang | order | 把下面四句按《使至塞上》的原诗顺序排好 | 
+c_shizhisaishang | trans | 浩瀚的沙漠中，一缕烽烟笔直地升上天空。 | 
+c_shizhisaishang | scene | 「大漠孤烟直，长河落日圆」描绘的是什么地方的风光？ | 
+c_wenchangling | judge | 我寄愁心与明月 | T
+c_wenchangling | judge | 随君直到夜郎东 | F
+c_wenchangling | order | 把下面四句按《闻王昌龄左迁龙标遥有此寄》的原诗顺序排好 | 
+c_wenchangling | trans | 我把为你担忧的心托付给天上的明月。 | 
+c_wenchangling | scene | 「杨花落尽子规啼」点明的时令是？ | 
+c_xinglunan | judge | 长风破浪会有时 | T
+c_xinglunan | judge | 直挂云帆济沧洲 | F
+c_xinglunan | order | 把下面四句按《行路难（其一）》的原诗顺序排好 | 
+c_xinglunan | trans | 总有一天，我能乘着长风破开万里浪。 | 
+c_xinglunan | scene | 「欲渡黄河冰塞川，将登太行雪满山」比喻什么？ | 
+c_huanghelou | judge | 烟波江上使人愁 | T
+c_huanghelou | judge | 日暮乡关何处寻 | F
+c_huanghelou | order | 把下面四句按《黄鹤楼》的原诗顺序排好 | 
+c_huanghelou | trans | 江面上烟波茫茫，更增添了人的乡愁。 | 
+c_huanghelou | scene | 「晴川历历汉阳树，芳草萋萋鹦鹉洲」写的是何处的景色？ | 
+c_wangyue | judge | 一览众山小 | T
+c_wangyue | judge | 会当凌绝峰 | F
+c_wangyue | order | 把下面四句按《望岳》的原诗顺序排好 | 
+c_wangyue | trans | 站在高处一看，群山都变得矮小了。 | 
+c_wangyue | scene | 「岱宗夫如何？齐鲁青未了」写泰山的什么特点？ | 
+c_chunwang | judge | 家书抵万金 | T
+c_chunwang | judge | 白头搔更稀 | F
+c_chunwang | order | 把下面四句按《春望》的原诗顺序排好 | 
+c_chunwang | trans | 一封家书珍贵得抵得上万两黄金。 | 
+c_chunwang | scene | 「国破山河在，城春草木深」描绘了怎样的景象？ | 
+c_maowuwei | judge | 安得广厦千万间 | T
+c_maowuwei | judge | 大庇天下寒士俱欢笑 | F
+c_maowuwei | order | 把下面四句按《茅屋为秋风所破歌》的原诗顺序排好 | 
+c_maowuwei | trans | 怎样才能得到千万间宽敞的大房子。 | 
+c_maowuwei | scene | 「安得广厦千万间，大庇天下寒士俱欢颜」体现了诗人什么情怀？ | 
+c_baixuege | judge | 千树万树梨花开 | T
+c_baixuege | judge | 胡天八月即飞霜 | F
+c_baixuege | order | 把下面四句按《白雪歌送武判官归京》的原诗顺序排好 | 
+c_baixuege | trans | 一夜之间就像春风吹来，千万棵梨树开满了花。 | 
+c_baixuege | scene | 「风掣红旗冻不翻」侧面写出了什么？ | 
+c_chouletian | judge | 病树前头万木春 | T
+c_chouletian | judge | 沉舟侧畔千帆发 | F
+c_chouletian | order | 把下面四句按《酬乐天扬州初逢席上见赠》的原诗顺序排好 | 
+c_chouletian | trans | 枯树的前面，万木争春、生机勃勃。 | 
+c_chouletian | scene | 「沉舟侧畔千帆过，病树前头万木春」蕴含什么哲理？ | 
+c_maitanweng | judge | 心忧炭贱愿天寒 | T
+c_maitanweng | judge | 满面尘灰烟火气 | F
+c_maitanweng | order | 把下面四句按《卖炭翁》的原诗顺序排好 | 
+c_maitanweng | trans | 他担心炭卖不上价钱，反而盼着天更冷些。 | 
+c_maitanweng | scene | 「可怜身上衣正单，心忧炭贱愿天寒」的矛盾心理说明了什么？ | 
+c_qiantanghu | judge | 几处早莺争暖树 | T
+c_qiantanghu | judge | 谁家新燕衔春泥 | F
+c_qiantanghu | order | 把下面四句按《钱塘湖春行》的原诗顺序排好 | 
+c_qiantanghu | trans | 几处早出的黄莺争着飞上向阳的树枝。 | 
+c_qiantanghu | scene | 「乱花渐欲迷人眼，浅草才能没马蹄」写的是什么时候的景色？ | 
+c_yanmen | judge | 黑云压城城欲摧 | T
+c_yanmen | judge | 甲光向日金鳞闪 | F
+c_yanmen | order | 把下面四句按《雁门太守行》的原诗顺序排好 | 
+c_yanmen | trans | 敌军兵临城下，像黑云压来，城墙快要坍塌。 | 
+c_yanmen | scene | 「角声满天秋色里，塞上燕脂凝夜紫」渲染了什么氛围？ | 

@@ -1,0 +1,1053 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 7/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_jiangshang",
+      "title": "江上渔者",
+      "author": "范仲淹",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "悯渔"
+      ],
+      "lines": [
+        "江上往来人",
+        "但爱鲈鱼美",
+        "君看一叶舟",
+        "出没风波里"
+      ],
+      "pinyinLines": [
+        "jiāng shàng wǎng lái rén",
+        "dàn ài lú yú měi",
+        "jūn kàn yī yè zhōu",
+        "chū mò fēng bō lǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "但爱",
+          "gloss": "只喜爱。"
+        },
+        {
+          "word": "鲈鱼",
+          "gloss": "一种味道鲜美的鱼。"
+        },
+        {
+          "word": "一叶舟",
+          "gloss": "像一片树叶的小船。"
+        }
+      ],
+      "translation": "江上来来往往的人，只喜爱鲈鱼味道的鲜美。请看那像一片树叶的小船，在风浪里忽隐忽现。",
+      "appreciation": "前两句写食客只知鱼美，后两句把镜头摇向风浪中的小船，对比里藏着对打鱼人的同情。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·江上渔者（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·江上渔者（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yuanri",
+      "title": "元日",
+      "author": "王安石",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "节日",
+        "新春"
+      ],
+      "lines": [
+        "爆竹声中一岁除",
+        "春风送暖入屠苏",
+        "千门万户曈曈日",
+        "总把新桃换旧符"
+      ],
+      "pinyinLines": [
+        "bào zhú shēng zhōng yí suì chú",
+        "chūn fēng sòng nuǎn rù tú sū",
+        "qiān mén wàn hù tóng tóng rì",
+        "zǒng bǎ xīn táo huàn jiù fú"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "屠苏",
+          "gloss": "一种过年时喝的酒。"
+        },
+        {
+          "word": "曈曈",
+          "gloss": "太阳刚出来时光亮的样子。"
+        },
+        {
+          "word": "桃符",
+          "gloss": "挂在门上的桃木板，后来演变成春联。"
+        }
+      ],
+      "translation": "爆竹声中旧的一年过去了，春风把温暖送进屠苏酒。初升的太阳照耀着千家万户，人们忙着把旧的桃符取下，换上新的桃符。",
+      "appreciation": "爆竹、春风、朝阳、桃符四样年货排着队出场，新年的热闹和新气象一起扑面而来。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·元日（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·元日（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_bochuanguazhou",
+      "title": "泊船瓜洲",
+      "author": "王安石",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "思乡",
+        "春景"
+      ],
+      "lines": [
+        "京口瓜洲一水间",
+        "钟山只隔数重山",
+        "春风又绿江南岸",
+        "明月何时照我还"
+      ],
+      "pinyinLines": [
+        "jīng kǒu guā zhōu yì shuǐ jiàn",
+        "zhōng shān zhǐ gé shù chóng shān",
+        "chūn fēng yòu lǜ jiāng nán àn",
+        "míng yuè hé shí zhào wǒ huán"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "京口",
+          "gloss": "今江苏镇江。"
+        },
+        {
+          "word": "一水间",
+          "gloss": "隔着一条江水。"
+        },
+        {
+          "word": "绿",
+          "gloss": "吹绿，形容词用作动词。"
+        }
+      ],
+      "translation": "京口和瓜洲之间只隔着一条江水，钟山也只隔着几重山。春风又一次吹绿了江南两岸，明月什么时候才能照着我回家？",
+      "appreciation": "「绿」字把春风写成了染色的画笔，末句一问，把回乡的渴望挂在了明月上。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·泊船瓜洲（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·泊船瓜洲（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_shuhuyin",
+      "title": "书湖阴先生壁",
+      "author": "王安石",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "田园",
+        "题壁"
+      ],
+      "lines": [
+        "茅檐长扫净无苔",
+        "花木成畦手自栽",
+        "一水护田将绿绕",
+        "两山排闼送青来"
+      ],
+      "pinyinLines": [
+        "máo yán cháng sǎo jìng wú tái",
+        "huā mù chéng qí shǒu zì zāi",
+        "yí shuǐ hù tián jiāng lǜ rào",
+        "liǎng shān pái tà sòng qīng lái"
+      ],
+      "variants": [
+        "「茅檐长扫净无苔」一作「茅檐常扫净无苔」"
+      ],
+      "notes": [
+        {
+          "word": "茅檐",
+          "gloss": "茅屋的屋檐，代指庭院。"
+        },
+        {
+          "word": "畦",
+          "gloss": "一块块田地。"
+        },
+        {
+          "word": "排闼",
+          "gloss": "推开门。闼，小门。"
+        }
+      ],
+      "translation": "茅屋的庭院因为常常打扫，干净得没有青苔；花木一畦一畦，都是主人亲手栽种。一条小河像守护着田野，把绿色环绕；两座青山推门而入，送来满眼青翠。",
+      "appreciation": "「护田」「排闼」把水和山写成了懂事的邻居，主人的勤劳和山水的多情全在对仗里。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·书湖阴先生壁（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·书湖阴先生壁（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_wanghulou",
+      "title": "六月二十七日望湖楼醉书",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "西湖",
+        "夏雨"
+      ],
+      "lines": [
+        "黑云翻墨未遮山",
+        "白雨跳珠乱入船",
+        "卷地风来忽吹散",
+        "望湖楼下水如天"
+      ],
+      "pinyinLines": [
+        "hēi yún fān mò wèi zhē shān",
+        "bái yǔ tiào zhū luàn rù chuán",
+        "juǎn dì fēng lái hū chuī sàn",
+        "wàng hú lóu xià shuǐ rú tiān"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "翻墨",
+          "gloss": "像打翻的墨汁。"
+        },
+        {
+          "word": "跳珠",
+          "gloss": "像跳动的珍珠。"
+        },
+        {
+          "word": "卷地风",
+          "gloss": "从地面卷起的大风。"
+        }
+      ],
+      "translation": "乌云像打翻的墨汁，还没遮住山头；白色的雨点像珍珠一样乱蹦进船里。忽然一阵卷地大风把乌云吹散，望湖楼下水面又像天空一样明净。",
+      "appreciation": "黑云、白雨、狂风、晴水，四句像四个快镜头，把一场西湖骤雨拍得干脆利落。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·六月二十七日望湖楼醉书（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·六月二十七日望湖楼醉书（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yinhu",
+      "title": "饮湖上初晴后雨",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "西湖"
+      ],
+      "lines": [
+        "水光潋滟晴方好",
+        "山色空蒙雨亦奇",
+        "欲把西湖比西子",
+        "淡妆浓抹总相宜"
+      ],
+      "pinyinLines": [
+        "shuǐ guāng liàn yàn qíng fāng hǎo",
+        "shān sè kōng méng yǔ yì qí",
+        "yù bǎ xī hú bǐ xī zǐ",
+        "dàn zhuāng nóng mǒ zǒng xiāng yí"
+      ],
+      "variants": [
+        "「空蒙」一作「空濛」"
+      ],
+      "notes": [
+        {
+          "word": "潋滟",
+          "gloss": "水波闪动的样子。"
+        },
+        {
+          "word": "空蒙",
+          "gloss": "烟雨迷茫的样子。"
+        },
+        {
+          "word": "西子",
+          "gloss": "西施，春秋时越国的美女。"
+        }
+      ],
+      "translation": "晴天时西湖水波闪动，正好；下雨时山色迷茫，也很奇妙。若把西湖比作美女西施，无论淡妆还是浓抹，总是那么合适。",
+      "appreciation": "晴有晴的好、雨有雨的奇，最后一句用美人比湖，从此西湖多了一个「西子湖」的名字。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·饮湖上初晴后雨（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·饮湖上初晴后雨（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_huichong",
+      "title": "惠崇春江晚景",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "春景",
+        "题画"
+      ],
+      "lines": [
+        "竹外桃花三两枝",
+        "春江水暖鸭先知",
+        "蒌蒿满地芦芽短",
+        "正是河豚欲上时"
+      ],
+      "pinyinLines": [
+        "zhú wài táo huā sān liǎng zhī",
+        "chūn jiāng shuǐ nuǎn yā xiān zhī",
+        "lóu hāo mǎn dì lú yá duǎn",
+        "zhèng shì hé tún yù shàng shí"
+      ],
+      "variants": [
+        "「惠崇春江晚景」一作「惠崇春江晓景」"
+      ],
+      "notes": [
+        {
+          "word": "惠崇",
+          "gloss": "宋代和尚，画家，这诗是题他的画。"
+        },
+        {
+          "word": "蒌蒿",
+          "gloss": "一种长在水边的野草。"
+        },
+        {
+          "word": "河豚",
+          "gloss": "一种味道鲜美但有毒的鱼。"
+        }
+      ],
+      "translation": "竹林外桃花开了三两枝，春江水暖，鸭子最先知道。蒌蒿长满地，芦苇刚吐出短芽，正是河豚要逆江而上的时节。",
+      "appreciation": "一句「鸭先知」把水暖写活了，末句从画中跳到画外的河豚，题画诗写出了画外的春意。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·惠崇春江晚景（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·惠崇春江晓景（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_tixilinbi",
+      "title": "题西林壁",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "小学",
+      "theme": [
+        "哲理",
+        "庐山"
+      ],
+      "lines": [
+        "横看成岭侧成峰",
+        "远近高低各不同",
+        "不识庐山真面目",
+        "只缘身在此山中"
+      ],
+      "pinyinLines": [
+        "héng kàn chéng lǐng cè chéng fēng",
+        "yuǎn jìn gāo dī gè bù tóng",
+        "bù shí lú shān zhēn miàn mù",
+        "zhǐ yuán shēn zài cǐ shān zhōng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "题",
+          "gloss": "书写，题写。"
+        },
+        {
+          "word": "缘",
+          "gloss": "因为。"
+        },
+        {
+          "word": "真面目",
+          "gloss": "本来的全貌。"
+        }
+      ],
+      "translation": "横着看是连绵的山岭，侧着看是高耸的山峰，远近高低各不相同。看不清庐山真正的面貌，只因为自己就身在这座山中。",
+      "appreciation": "前两句写山，后两句讲理：想看清全貌，就得跳出局部——道理就藏在看山的角度里。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·题西林壁（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·题西林壁（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_jiangshang-judge-1",
+      "type": "judge",
+      "poemId": "p_jiangshang",
+      "difficulty": 2,
+      "prompt": "判断：「出没风波里」是《江上渔者》中的句子。",
+      "claimLine": "出没风波里",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「出没风波里」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_jiangshang-judge-2",
+      "type": "judge",
+      "poemId": "p_jiangshang",
+      "difficulty": 2,
+      "prompt": "判断：「春风送暖入屠苏」是《江上渔者》中的句子。",
+      "claimLine": "春风送暖入屠苏",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「春风送暖入屠苏」出自王安石《元日》，不是《江上渔者》的句子。"
+    },
+    {
+      "id": "xb_p_jiangshang-order-1",
+      "type": "order",
+      "poemId": "p_jiangshang",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "君看一叶舟",
+        "江上往来人",
+        "出没风波里",
+        "但爱鲈鱼美"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "君看一叶舟",
+        "江上往来人",
+        "出没风波里",
+        "但爱鲈鱼美"
+      ],
+      "explain": "原序：「江上往来人，但爱鲈鱼美。君看一叶舟，出没风波里」。"
+    },
+    {
+      "id": "xb_p_jiangshang-trans-1",
+      "type": "trans",
+      "poemId": "p_jiangshang",
+      "difficulty": 2,
+      "prompt": "请看那像一片树叶的小船，在风浪里忽隐忽现。",
+      "answer": "出没风波里",
+      "options": [
+        "出没风波里",
+        "君看一叶舟",
+        "但爱鲈鱼美",
+        "千门万户曈曈日"
+      ],
+      "explain": "「出没风波里」写打鱼人在风浪中谋生之险。"
+    },
+    {
+      "id": "xb_p_jiangshang-scene-1",
+      "type": "scene",
+      "poemId": "p_jiangshang",
+      "difficulty": 1,
+      "prompt": "「君看一叶舟，出没风波里」写的是什么人的艰辛？",
+      "answer": "打鱼人",
+      "options": [
+        "打鱼人",
+        "赶考书生",
+        "戍边将士",
+        "行商旅客"
+      ],
+      "explain": "一叶舟出没风波，写的是渔人的辛苦。"
+    },
+    {
+      "id": "xb_p_yuanri-judge-1",
+      "type": "judge",
+      "poemId": "p_yuanri",
+      "difficulty": 2,
+      "prompt": "判断：「千门万户曈曈日」是《元日》中的句子。",
+      "claimLine": "千门万户曈曈日",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「千门万户曈曈日」正是《元日》第三句。"
+    },
+    {
+      "id": "xb_p_yuanri-judge-2",
+      "type": "judge",
+      "poemId": "p_yuanri",
+      "difficulty": 2,
+      "prompt": "判断：「两山排闼送青来」是《元日》中的句子。",
+      "claimLine": "两山排闼送青来",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「两山排闼送青来」出自王安石《书湖阴先生壁》，不是《元日》的句子。"
+    },
+    {
+      "id": "xb_p_yuanri-order-1",
+      "type": "order",
+      "poemId": "p_yuanri",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "总把新桃换旧符",
+        "爆竹声中一岁除",
+        "千门万户曈曈日",
+        "春风送暖入屠苏"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "总把新桃换旧符",
+        "爆竹声中一岁除",
+        "千门万户曈曈日",
+        "春风送暖入屠苏"
+      ],
+      "explain": "原序：「爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符」。"
+    },
+    {
+      "id": "xb_p_yuanri-trans-1",
+      "type": "trans",
+      "poemId": "p_yuanri",
+      "difficulty": 2,
+      "prompt": "爆竹声中旧的一年过去了。",
+      "answer": "爆竹声中一岁除",
+      "options": [
+        "爆竹声中一岁除",
+        "春风送暖入屠苏",
+        "总把新桃换旧符",
+        "但爱鲈鱼美"
+      ],
+      "explain": "「爆竹声中一岁除」写新年到来的热闹。"
+    },
+    {
+      "id": "xb_p_yuanri-scene-1",
+      "type": "scene",
+      "poemId": "p_yuanri",
+      "difficulty": 1,
+      "prompt": "「爆竹声中一岁除，春风送暖入屠苏」写的是哪个节日？",
+      "answer": "春节",
+      "options": [
+        "春节",
+        "元宵节",
+        "端午节",
+        "中秋节"
+      ],
+      "explain": "爆竹、屠苏、桃符都是春节的习俗。"
+    },
+    {
+      "id": "xb_p_bochuanguazhou-judge-1",
+      "type": "judge",
+      "poemId": "p_bochuanguazhou",
+      "difficulty": 2,
+      "prompt": "判断：「明月何时照我还」是《泊船瓜洲》中的句子。",
+      "claimLine": "明月何时照我还",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「明月何时照我还」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_bochuanguazhou-judge-2",
+      "type": "judge",
+      "poemId": "p_bochuanguazhou",
+      "difficulty": 2,
+      "prompt": "判断：「望湖楼下水如天」是《泊船瓜洲》中的句子。",
+      "claimLine": "望湖楼下水如天",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「望湖楼下水如天」出自苏轼《六月二十七日望湖楼醉书》，不是《泊船瓜洲》的句子。"
+    },
+    {
+      "id": "xb_p_bochuanguazhou-order-1",
+      "type": "order",
+      "poemId": "p_bochuanguazhou",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "春风又绿江南岸",
+        "京口瓜洲一水间",
+        "明月何时照我还",
+        "钟山只隔数重山"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "春风又绿江南岸",
+        "京口瓜洲一水间",
+        "明月何时照我还",
+        "钟山只隔数重山"
+      ],
+      "explain": "原序：「京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还」。"
+    },
+    {
+      "id": "xb_p_bochuanguazhou-trans-1",
+      "type": "trans",
+      "poemId": "p_bochuanguazhou",
+      "difficulty": 2,
+      "prompt": "京口和瓜洲之间只隔着一条江水。",
+      "answer": "京口瓜洲一水间",
+      "options": [
+        "京口瓜洲一水间",
+        "钟山只隔数重山",
+        "明月何时照我还",
+        "淡妆浓抹总相宜"
+      ],
+      "explain": "「京口瓜洲一水间」写泊船之地与家乡近在咫尺。"
+    },
+    {
+      "id": "xb_p_bochuanguazhou-scene-1",
+      "type": "scene",
+      "poemId": "p_bochuanguazhou",
+      "difficulty": 1,
+      "prompt": "「春风又绿江南岸，明月何时照我还」抒发的是什么情感？",
+      "answer": "思乡",
+      "options": [
+        "思乡",
+        "喜悦",
+        "愤怒",
+        "闲适"
+      ],
+      "explain": "明月照我还，写的是盼归的思乡之情。"
+    },
+    {
+      "id": "xb_p_shuhuyin-judge-1",
+      "type": "judge",
+      "poemId": "p_shuhuyin",
+      "difficulty": 2,
+      "prompt": "判断：「两山排闼送青来」是《书湖阴先生壁》中的句子。",
+      "claimLine": "两山排闼送青来",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「两山排闼送青来」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_shuhuyin-judge-2",
+      "type": "judge",
+      "poemId": "p_shuhuyin",
+      "difficulty": 2,
+      "prompt": "判断：「春江水暖鸭先知」是《书湖阴先生壁》中的句子。",
+      "claimLine": "春江水暖鸭先知",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「春江水暖鸭先知」出自苏轼《惠崇春江晚景》，不是《书湖阴先生壁》的句子。"
+    },
+    {
+      "id": "xb_p_shuhuyin-order-1",
+      "type": "order",
+      "poemId": "p_shuhuyin",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "一水护田将绿绕",
+        "茅檐长扫净无苔",
+        "两山排闼送青来",
+        "花木成畦手自栽"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "一水护田将绿绕",
+        "茅檐长扫净无苔",
+        "两山排闼送青来",
+        "花木成畦手自栽"
+      ],
+      "explain": "原序：「茅檐长扫净无苔，花木成畦手自栽。一水护田将绿绕，两山排闼送青来」。"
+    },
+    {
+      "id": "xb_p_shuhuyin-trans-1",
+      "type": "trans",
+      "poemId": "p_shuhuyin",
+      "difficulty": 2,
+      "prompt": "茅屋的庭院因为常常打扫，干净得没有青苔。",
+      "answer": "茅檐长扫净无苔",
+      "options": [
+        "茅檐长扫净无苔",
+        "花木成畦手自栽",
+        "两山排闼送青来",
+        "横看成岭侧成峰"
+      ],
+      "explain": "「茅檐长扫净无苔」写主人的勤劳洁净。"
+    },
+    {
+      "id": "xb_p_shuhuyin-scene-1",
+      "type": "scene",
+      "poemId": "p_shuhuyin",
+      "difficulty": 1,
+      "prompt": "「一水护田将绿绕，两山排闼送青来」写的是哪里的环境？",
+      "answer": "农家庭院",
+      "options": [
+        "农家庭院",
+        "皇宫御苑",
+        "边塞军营",
+        "江上渔船"
+      ],
+      "explain": "茅檐、花畦、护田、青山写的都是湖阴先生家的田园。"
+    },
+    {
+      "id": "xb_p_wanghulou-judge-1",
+      "type": "judge",
+      "poemId": "p_wanghulou",
+      "difficulty": 2,
+      "prompt": "判断：「白雨跳珠乱入船」是《六月二十七日望湖楼醉书》中的句子。",
+      "claimLine": "白雨跳珠乱入船",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白雨跳珠乱入船」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_wanghulou-judge-2",
+      "type": "judge",
+      "poemId": "p_wanghulou",
+      "difficulty": 2,
+      "prompt": "判断：「出没风波里」是《六月二十七日望湖楼醉书》中的句子。",
+      "claimLine": "出没风波里",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「出没风波里」出自范仲淹《江上渔者》，不是《望湖楼醉书》的句子。"
+    },
+    {
+      "id": "xb_p_wanghulou-order-1",
+      "type": "order",
+      "poemId": "p_wanghulou",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "望湖楼下水如天",
+        "黑云翻墨未遮山",
+        "卷地风来忽吹散",
+        "白雨跳珠乱入船"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "望湖楼下水如天",
+        "黑云翻墨未遮山",
+        "卷地风来忽吹散",
+        "白雨跳珠乱入船"
+      ],
+      "explain": "原序：「黑云翻墨未遮山，白雨跳珠乱入船。卷地风来忽吹散，望湖楼下水如天」。"
+    },
+    {
+      "id": "xb_p_wanghulou-trans-1",
+      "type": "trans",
+      "poemId": "p_wanghulou",
+      "difficulty": 2,
+      "prompt": "白色的雨点像珍珠一样乱蹦进船里。",
+      "answer": "白雨跳珠乱入船",
+      "options": [
+        "白雨跳珠乱入船",
+        "黑云翻墨未遮山",
+        "望湖楼下水如天",
+        "淡妆浓抹总相宜"
+      ],
+      "explain": "「白雨跳珠乱入船」写骤雨的急与大。"
+    },
+    {
+      "id": "xb_p_wanghulou-scene-1",
+      "type": "scene",
+      "poemId": "p_wanghulou",
+      "difficulty": 1,
+      "prompt": "「黑云翻墨未遮山，白雨跳珠乱入船」写的是什么天气？",
+      "answer": "夏日骤雨",
+      "options": [
+        "夏日骤雨",
+        "秋日细雨",
+        "冬天大雪",
+        "春天晨雾"
+      ],
+      "explain": "六月西湖的阵雨来去匆匆，正是夏日骤雨。"
+    },
+    {
+      "id": "xb_p_yinhu-judge-1",
+      "type": "judge",
+      "poemId": "p_yinhu",
+      "difficulty": 2,
+      "prompt": "判断：「山色空蒙雨亦奇」是《饮湖上初晴后雨》中的句子。",
+      "claimLine": "山色空蒙雨亦奇",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「山色空蒙雨亦奇」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_yinhu-judge-2",
+      "type": "judge",
+      "poemId": "p_yinhu",
+      "difficulty": 2,
+      "prompt": "判断：「总把新桃换旧符」是《饮湖上初晴后雨》中的句子。",
+      "claimLine": "总把新桃换旧符",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「总把新桃换旧符」出自王安石《元日》，不是《饮湖上初晴后雨》的句子。"
+    },
+    {
+      "id": "xb_p_yinhu-order-1",
+      "type": "order",
+      "poemId": "p_yinhu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "淡妆浓抹总相宜",
+        "水光潋滟晴方好",
+        "欲把西湖比西子",
+        "山色空蒙雨亦奇"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "淡妆浓抹总相宜",
+        "水光潋滟晴方好",
+        "欲把西湖比西子",
+        "山色空蒙雨亦奇"
+      ],
+      "explain": "原序：「水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜」。"
+    },
+    {
+      "id": "xb_p_yinhu-trans-1",
+      "type": "trans",
+      "poemId": "p_yinhu",
+      "difficulty": 2,
+      "prompt": "下雨时山色迷茫，也很奇妙。",
+      "answer": "山色空蒙雨亦奇",
+      "options": [
+        "山色空蒙雨亦奇",
+        "水光潋滟晴方好",
+        "淡妆浓抹总相宜",
+        "两山排闼送青来"
+      ],
+      "explain": "「山色空蒙雨亦奇」写西湖雨景之美。"
+    },
+    {
+      "id": "xb_p_yinhu-scene-1",
+      "type": "scene",
+      "poemId": "p_yinhu",
+      "difficulty": 1,
+      "prompt": "「欲把西湖比西子」中的「西子」是谁？",
+      "answer": "西施",
+      "options": [
+        "西施",
+        "王昭君",
+        "貂蝉",
+        "杨贵妃"
+      ],
+      "explain": "「西子」即西施，以美人比西湖。"
+    },
+    {
+      "id": "xb_p_huichong-judge-1",
+      "type": "judge",
+      "poemId": "p_huichong",
+      "difficulty": 2,
+      "prompt": "判断：「蒌蒿满地芦芽短」是《惠崇春江晚景》中的句子。",
+      "claimLine": "蒌蒿满地芦芽短",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「蒌蒿满地芦芽短」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_huichong-judge-2",
+      "type": "judge",
+      "poemId": "p_huichong",
+      "difficulty": 2,
+      "prompt": "判断：「春风又绿江南岸」是《惠崇春江晚景》中的句子。",
+      "claimLine": "春风又绿江南岸",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「春风又绿江南岸」出自王安石《泊船瓜洲》，不是《惠崇春江晚景》的句子。"
+    },
+    {
+      "id": "xb_p_huichong-order-1",
+      "type": "order",
+      "poemId": "p_huichong",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "正是河豚欲上时",
+        "竹外桃花三两枝",
+        "蒌蒿满地芦芽短",
+        "春江水暖鸭先知"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "正是河豚欲上时",
+        "竹外桃花三两枝",
+        "蒌蒿满地芦芽短",
+        "春江水暖鸭先知"
+      ],
+      "explain": "原序：「竹外桃花三两枝，春江水暖鸭先知。蒌蒿满地芦芽短，正是河豚欲上时」。"
+    },
+    {
+      "id": "xb_p_huichong-trans-1",
+      "type": "trans",
+      "poemId": "p_huichong",
+      "difficulty": 2,
+      "prompt": "春江水暖，鸭子最先知道。",
+      "answer": "春江水暖鸭先知",
+      "options": [
+        "春江水暖鸭先知",
+        "蒌蒿满地芦芽短",
+        "正是河豚欲上时",
+        "千门万户曈曈日"
+      ],
+      "explain": "「春江水暖鸭先知」写鸭子最先感知春天。"
+    },
+    {
+      "id": "xb_p_huichong-scene-1",
+      "type": "scene",
+      "poemId": "p_huichong",
+      "difficulty": 1,
+      "prompt": "「竹外桃花三两枝，春江水暖鸭先知」写的是什么时节？",
+      "answer": "早春",
+      "options": [
+        "早春",
+        "盛夏",
+        "深秋",
+        "隆冬"
+      ],
+      "explain": "桃花初开、春江水暖，正是早春。"
+    },
+    {
+      "id": "xb_p_tixilinbi-judge-1",
+      "type": "judge",
+      "poemId": "p_tixilinbi",
+      "difficulty": 2,
+      "prompt": "判断：「远近高低各不同」是《题西林壁》中的句子。",
+      "claimLine": "远近高低各不同",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「远近高低各不同」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_tixilinbi-judge-2",
+      "type": "judge",
+      "poemId": "p_tixilinbi",
+      "difficulty": 2,
+      "prompt": "判断：「一水护田将绿绕」是《题西林壁》中的句子。",
+      "claimLine": "一水护田将绿绕",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「一水护田将绿绕」出自王安石《书湖阴先生壁》，不是《题西林壁》的句子。"
+    },
+    {
+      "id": "xb_p_tixilinbi-order-1",
+      "type": "order",
+      "poemId": "p_tixilinbi",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "只缘身在此山中",
+        "横看成岭侧成峰",
+        "不识庐山真面目",
+        "远近高低各不同"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "只缘身在此山中",
+        "横看成岭侧成峰",
+        "不识庐山真面目",
+        "远近高低各不同"
+      ],
+      "explain": "原序：「横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中」。"
+    },
+    {
+      "id": "xb_p_tixilinbi-trans-1",
+      "type": "trans",
+      "poemId": "p_tixilinbi",
+      "difficulty": 2,
+      "prompt": "横着看是连绵的山岭，侧着看是高耸的山峰。",
+      "answer": "横看成岭侧成峰",
+      "options": [
+        "横看成岭侧成峰",
+        "远近高低各不同",
+        "只缘身在此山中",
+        "白雨跳珠乱入船"
+      ],
+      "explain": "「横看成岭侧成峰」写观察角度不同景色不同。"
+    },
+    {
+      "id": "xb_p_tixilinbi-scene-1",
+      "type": "scene",
+      "poemId": "p_tixilinbi",
+      "difficulty": 1,
+      "prompt": "「横看成岭侧成峰，远近高低各不同」写的是哪座山？",
+      "answer": "庐山",
+      "options": [
+        "庐山",
+        "华山",
+        "泰山",
+        "黄山"
+      ],
+      "explain": "诗题《题西林壁》，写的是庐山。"
+    }
+  ],
+  "skipped": []
+}

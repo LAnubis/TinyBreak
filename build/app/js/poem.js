@@ -13,8 +13,8 @@
 
   const STORAGE_KEY = 'gamebox:poem:v1';
   const CONFIG = {
-    hearts: 3,
-    qPerLevel: 5,
+    hearts: 5,                    // 第 115 轮：20 题制改 5 命（用户拍板）
+    qPerLevel: 20,
     hintPrice: 2,
     freeHints: 3,
     revivePrice: 20,
@@ -26,14 +26,21 @@
     dailyCoins: 5,
     chapterCardCoins: 10,
   };
+  /* 五模式（第 115 轮）：每模式独立 50 关线性 */
+  const TRACKS = (PACK.trackInfo && PACK.trackInfo.length)
+    ? PACK.trackInfo
+    : [{ id: 'mixed', name: '混合' }, { id: 'primary', name: '小学' }, { id: 'junior', name: '初中' }, { id: 'senior', name: '高中' }, { id: 'parent', name: '家长' }];
+  const trackLevels = (tid) => (PACK.tracks && PACK.tracks[tid]) || (PACK.levels || []).filter((l) => (l.track || 'mixed') === tid);
+  const feihuaOf = (tid, idx) => (PACK.feihua || {})[`${tid}:${idx}`];
 
   /* ── 持久化 ── */
   const state = {
-    stars: {},          // { levelIdx: 1~3 }
-    cleared: {},        // { levelIdx: true }
-    bossFirst: {},      // { levelIdx: true }（BOSS 首通 +5 已发）
+    stars: {},          // 旧版（v1.32 60 关）遗留，只读保留（数据策略：升级不清档）
+    cleared: {},
+    bossFirst: {},
+    tracks: {},         // 第 115 轮：{ [trackId]: { stars:{}, cleared:{}, bossFirst:{} } }
     cards: [],          // 已解锁诗卡 poemId
-    chapterClear: {},   // { chapter: true }（通关整章，成就用）
+    chapterClear: {},   // { 'track:段号': true }（每 10 关一段，成就用）
     cardBonus: {},      // { chapter: true }（集齐一章诗卡 +10 已发）
     stats: { correct: 0, answered: 0, clears: 0, star3: 0, bossPerfect: 0 },
     daily: {},          // { 'YYYY-MM-DD': { done, correct } }
@@ -47,14 +54,18 @@
   function save() {
     try { window.TBStorage.set(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 内存模式 */ }
   }
+  function TS(tid) {
+    if (!state.tracks[tid]) state.tracks[tid] = { stars: {}, cleared: {}, bossFirst: {} };
+    return state.tracks[tid];
+  }
 
   /* ── 单局运行态（不持久化） ── */
   const run = {
-    levelIdx: 0, questions: [], qi: 0, lives: 3, correct: 0,
+    track: 'mixed', levelIdx: 0, questions: [], qi: 0, lives: 5, correct: 0,
     streak: 0, bestStreak: 0, hintsUsed: 0, revived: 0,
     over: false, started: false, startTs: 0, ms: 0,
     cardsNew: [], locked: false, mode: 'normal',   // normal | boss
-    boss: null,   // { rounds, ri, selected:Set, deadline, timer, roundWins }
+    boss: null, orderPicks: [],   // order 题的点选序列
   };
 
   /* ── 音效/提示 ── */
@@ -71,13 +82,8 @@
     g.cards = state.cards.length;
     g.bossPerfect = state.stats.bossPerfect;
     g.chapters = Object.keys(state.chapterClear).length;
-    g.bestLevel = bestClearedCount();
+    g.bestLevel = totalCleared();
     return window.Coins.commitStats() || [];
-  }
-  function bestClearedCount() {
-    let n = 0;
-    for (let i = 0; i < PACK.levels.length; i++) if (state.cleared[i]) n++;
-    return n;
   }
 
   /* ── 通用 DOM ── */
@@ -116,11 +122,13 @@
     if (name === 'daily') renderDaily();
   }
 
-  function chapterProgress(ch) {
+  function chapterProgress(tid, ch) {
+    const t = TS(tid);
+    const lv = trackLevels(tid);
     let cleared = 0, stars = 0;
-    for (let i = ch * 10; i < ch * 10 + 10 && i < PACK.levels.length; i++) {
-      if (state.cleared[i]) cleared++;
-      stars += state.stars[i] | 0;
+    for (let i = ch * 10; i < ch * 10 + 10 && i < lv.length; i++) {
+      if (t.cleared[i]) cleared++;
+      stars += t.stars[i] | 0;
     }
     return { cleared, stars };
   }
@@ -128,32 +136,53 @@
     return PACK.poems.filter((p) => stageOf(p) === stage).map((p) => p.id);
   }
 
-  function levelUnlocked(idx) {
-    return idx === 0 || !!state.cleared[idx - 1];
+  function levelUnlocked(tid, idx) {
+    return idx === 0 || !!TS(tid).cleared[idx - 1];
   }
-  function currentLevelIdx() {
-    for (let i = 0; i < PACK.levels.length; i++) if (!state.cleared[i]) return i;
-    return PACK.levels.length - 1;
+  function currentLevelIdx(tid) {
+    const t = TS(tid);
+    const lv = trackLevels(tid);
+    for (let i = 0; i < lv.length; i++) if (!t.cleared[i]) return i;
+    return Math.max(0, lv.length - 1);
+  }
+  function bestClearedCount(tid) {
+    const t = TS(tid);
+    let n = 0;
+    for (let i = 0; i < trackLevels(tid).length; i++) if (t.cleared[i]) n++;
+    return n;
+  }
+  function totalCleared() {
+    return TRACKS.reduce((n, tr) => n + bestClearedCount(tr.id), 0);
   }
 
-  /* ── 闯关面板（第 114 轮：线性关卡，一关一关下去，不选关——用户反馈） ── */
+  /* ── 闯关面板（第 115 轮：五模式 × 50 关线性，一关一关下去） ── */
+  let playTrack = 'mixed';
   function renderPlay() {
     const box = $('#poem-pane-play');
     if (!box) return;
-    const total = PACK.levels.length;
-    const idx = currentLevelIdx();
-    const lv = PACK.levels.find((l) => l.index === idx) || {};
-    const stars = Object.values(state.stars).reduce((a, b) => a + (b | 0), 0);
-    const clearedN = bestClearedCount();
+    const chips = TRACKS.map((t) => {
+      const cleared = bestClearedCount(t.id);
+      return `<button class="pm-chip track${playTrack === t.id ? ' on' : ''}" data-tr="${t.id}">${t.name}${cleared ? ` ·${cleared}` : ''}</button>`;
+    }).join('');
+    const lv = trackLevels(playTrack);
+    const idx = currentLevelIdx(playTrack);
+    const level = lv[idx] || {};
+    const t = TS(playTrack);
+    const stars = Object.values(t.stars).reduce((a, b) => a + (b | 0), 0);
+    const total = lv.length;
+    const clearedN = bestClearedCount(playTrack);
+    const tName = (TRACKS.find((x) => x.id === playTrack) || {}).name || '';
     box.innerHTML = `
+      <div class="pp-tracks">${chips}</div>
       <div class="pp-card">
-        <div class="pp-stage">${lv.stage || '小学篇'} · 第 ${idx + 1} 关${lv.boss ? ' · 飞花令 BOSS' : ''}</div>
+        <div class="pp-stage">${tName}篇 · 第 ${idx + 1} 关${level.boss ? ' · 飞花令 BOSS' : ''}</div>
         <div class="pp-stat">已通 <b>${clearedN}</b> / ${total} 关 · 星级 <b>★ ${stars}</b></div>
-        <div class="pp-bar"><i style="width:${Math.round((clearedN / total) * 100)}%"></i></div>
-        <button class="pm-btn primary pp-start" id="pp-start">${state.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
-        <div class="pp-hint">每关 5 题 · 3 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>
+        <div class="pp-bar"><i style="width:${total ? Math.round((clearedN / total) * 100) : 0}%"></i></div>
+        <button class="pm-btn primary pp-start" id="pp-start">${t.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
+        <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>
       </div>`;
-    $('#pp-start').addEventListener('click', () => startLevel(idx));
+    box.querySelectorAll('.pm-chip.track').forEach((b) => b.addEventListener('click', () => { playTrack = b.dataset.tr; renderPlay(); }));
+    $('#pp-start').addEventListener('click', () => startLevel(playTrack, idx));
   }
 
   function renderCards() {
@@ -239,8 +268,9 @@
 
   /* ── 每日一诗 ── */
   function dailyQuestion() {
+    const pool = PACK.questions.filter((q) => q.type !== 'order');   // 排序题不进每日（答案形态不同）
     const dayNo = Math.floor(Date.now() / 86400000);
-    return PACK.questions[dayNo % PACK.questions.length];
+    return pool[dayNo % pool.length];
   }
   function renderDaily() {
     const box = $('#poem-pane-daily');
@@ -310,11 +340,13 @@
     }
   }
 
-  function startLevel(idx, testRounds) {
-    const level = PACK.levels.find((l) => l.index === idx);
+  function startLevel(track, idx, testRounds) {
+    const lv = trackLevels(track);
+    const level = lv[idx];
     if (!level) return false;
-    if (!levelUnlocked(idx)) { toast('先通过上一关'); return false; }
+    if (!levelUnlocked(track, idx)) { toast('先通过上一关'); return false; }
     hideOverlays();
+    run.track = track;
     run.levelIdx = idx;
     run.mode = 'normal';
     run.boss = null;
@@ -331,8 +363,9 @@
     run.ms = 0;
     run.cardsNew = [];
     run.locked = false;
-    const rounds = testRounds || PACK.feihua[String(idx)];
-    // BOSS 判定看「有无飞花令轮次」：样例数据兜底会把 boss 关降级为普通题，但注入轮次仍应走 BOSS 流程
+    run.orderPicks = [];
+    const rounds = testRounds || feihuaOf(track, idx);
+    // BOSS 判定看「有无飞花令轮次」：注入轮次仍走 BOSS 流程
     if (rounds && rounds.length === CONFIG.bossRounds) {
       run.mode = 'boss';
       run.questions = [];
@@ -373,23 +406,95 @@
     const q = currentQ();
     if (!q) return;
     $('#pm-title').textContent = `第 ${run.levelIdx + 1} 关`;
+    const TYPE_LABEL = { next: '接句', fill: '补字', author: '识人', meaning: '释义', judge: '判断', order: '排序', trans: '译文', scene: '意象' };
     const isFill = q.type === 'fill';
-    const promptHtml = isFill ? q.prompt.replace('□', '<span class="pm-blank"></span>') : q.prompt;
+    const isOrder = q.type === 'order';
+    const isJudge = q.type === 'judge';
+    // judge 题干引擎组装（claimLine 结构化，防 prompt 文本漂移）
+    let promptHtml;
+    if (isJudge) {
+      const p = POEM_BY_ID.get(q.poemId);
+      promptHtml = `判断：「${q.claimLine}」是${p ? `《${p.title}》` : '这首诗'}中的句子。`;
+    } else if (isFill) {
+      promptHtml = q.prompt.replace('□', '<span class="pm-blank"></span>');
+    } else {
+      promptHtml = q.prompt;
+    }
     $('#pm-qcard').innerHTML = `
-      <div class="pm-q-type">${{ next: '接句', fill: '补字', author: '识人', meaning: '释义' }[q.type] || ''}</div>
+      <div class="pm-q-type">${TYPE_LABEL[q.type] || ''}</div>
       <div class="pm-q-text">${promptHtml}</div>`;
     const opts = $('#pm-options');
-    opts.className = 'pm-options' + (isFill ? ' tiles' : '');
+    opts.className = 'pm-options' + (isFill ? ' tiles' : '') + (isJudge ? ' judge' : '') + (isOrder ? ' order' : '');
     opts.innerHTML = '';
-    q.options.forEach((o, i) => {
-      const b = el(`<button class="pm-opt${isFill ? ' pm-tile' : ''}" data-i="${i}">${o}</button>`);
-      b.addEventListener('click', () => answer(i));
-      opts.appendChild(b);
-    });
+    if (isOrder) {
+      run.orderPicks = [];
+      q.items.forEach((it, i) => {
+        const b = el(`<button class="pm-opt order-opt" data-i="${i}"><span class="ord-n"></span>${it}</button>`);
+        b.addEventListener('click', () => orderPick(i));
+        opts.appendChild(b);
+      });
+      const row = el(`<div class="ord-row" id="ord-row">按原诗顺序依次点选 4 句</div>`);
+      opts.appendChild(row);
+    } else {
+      const list = q.options;   // judge 也走数据顺序，保证索引与 answer 对齐
+      list.forEach((o, i) => {
+        const b = el(`<button class="pm-opt${isFill ? ' pm-tile' : ''}${isJudge ? ' judge-opt' : ''}" data-i="${i}">${o}</button>`);
+        b.addEventListener('click', () => answer(i));
+        opts.appendChild(b);
+      });
+    }
     $('#pm-boss').classList.add('hidden');
     $('#pm-qcard').classList.remove('hidden');
     $('#pm-options').classList.remove('hidden');
     updateHintBtn();
+  }
+
+  /* 排序题：依次点选 4 句，选满自动判定 */
+  function orderPick(i) {
+    const q = currentQ();
+    if (!q || run.locked || run.over || q.type !== 'order') return false;
+    const at = run.orderPicks.indexOf(i);
+    if (at >= 0) return false;            // 已选中的不可撤（简化：避免误触反复）
+    run.orderPicks.push(i);
+    const btn = document.querySelector(`#pm-options .order-opt[data-i="${i}"]`);
+    if (btn) {
+      btn.classList.add('picked');
+      const n = btn.querySelector('.ord-n');
+      if (n) n.textContent = run.orderPicks.length;
+    }
+    sfx('tap');
+    if (run.orderPicks.length === 4) {
+      const correct = run.orderPicks.every((v, k) => v === q.answer[k]);
+      gradeOrder(correct);
+    }
+    return true;
+  }
+  function gradeOrder(correct) {
+    const q = currentQ();
+    run.locked = true;
+    const buttons = [...document.querySelectorAll('#pm-options .order-opt')];
+    buttons.forEach((b) => { b.disabled = true; });
+    state.stats.answered++;
+    if (correct) {
+      state.stats.correct++;
+      run.correct++;
+      run.streak++;
+      run.bestStreak = Math.max(run.bestStreak, run.streak);
+      buttons.forEach((b) => b.classList.add('right'));
+      if (unlockCard(q.poemId)) run.cardsNew.push(q.poemId);
+      sfx('coin');
+      setTimeout(() => nextQuestion(), 850);
+    } else {
+      run.streak = 0;
+      run.lives--;
+      buttons.forEach((b, k) => {
+        if (run.orderPicks[k] !== q.answer[k]) b.classList.add('wrong');
+      });
+      sfx('error');
+      renderStatus();
+      showFeedback(q);
+    }
+    save();
   }
 
   function updateHintBtn() {
@@ -397,7 +502,9 @@
     if (!btn) return;
     const left = Math.max(0, CONFIG.freeHints - run.hintsUsed);
     btn.textContent = left > 0 ? `💡 提示 · 免费 ${left} 次` : `💡 提示 · ${CONFIG.hintPrice} 金币`;
-    btn.disabled = run.locked || run.over;
+    const q = currentQ();
+    const noHint = q && (q.type === 'judge' || q.type === 'order');   // 判断/排序题无提示（提示即答案）
+    btn.disabled = run.locked || run.over || !!noHint;
   }
 
   function useHint() {
@@ -507,7 +614,7 @@
     if (reviveBtn) reviveBtn.addEventListener('click', () => revive());
     box.querySelector('#fail-retry').addEventListener('click', () => {
       box.classList.add('hidden');
-      startLevel(run.levelIdx);
+      startLevel(run.track, run.levelIdx);
     });
     box.querySelector('#fail-back').addEventListener('click', () => {
       box.classList.add('hidden');
@@ -629,43 +736,45 @@
     return true;
   }
 
-  /* ═══════════════ 结算 ═══════════════ */
+  /* ═══════════════ 结算（第 115 轮：20 题制 18/15/12 星级线，分轨记账） ═══════════════ */
   function settle(finished) {
     if (run.over) return false;
     run.over = true;
     run.ms = Date.now() - run.startTs;
     if (window.Coins) window.Coins.playEnd();
+    const t = TS(run.track);
     let stars = 0;
     let won = false;
     if (run.mode === 'boss') {
       won = run.boss.roundWins >= 1;
       stars = won ? run.boss.roundWins : 0;
     } else {
-      won = finished && run.correct >= 3;
-      stars = won ? (run.correct >= 5 ? 3 : run.correct >= 4 ? 2 : 1) : 0;
+      won = finished && run.correct >= 12;
+      stars = won ? (run.correct >= 18 ? 3 : run.correct >= 15 ? 2 : 1) : 0;
     }
     let coins = 0;
     let levelCoins = 0;
     if (won && window.Coins) {
-      const first = !state.cleared[run.levelIdx];
-      const lv = window.Coins.claimGameLevel('poem', run.levelIdx, CONFIG.levelCoins(run.levelIdx));
+      const first = !t.cleared[run.levelIdx];
+      const lv = window.Coins.claimGameLevel('poem', `${run.track}-${run.levelIdx}`, CONFIG.levelCoins(run.levelIdx));
       coins += lv.coins | 0;
       levelCoins = lv.coins | 0;
-      state.cleared[run.levelIdx] = true;
-      state.stars[run.levelIdx] = Math.max(state.stars[run.levelIdx] | 0, stars);
+      t.cleared[run.levelIdx] = true;
+      t.stars[run.levelIdx] = Math.max(t.stars[run.levelIdx] | 0, stars);
       state.stats.clears++;
       if (stars === 3) state.stats.star3++;
       if (run.mode === 'boss' && run.boss.roundWins === CONFIG.bossRounds) state.stats.bossPerfect++;
       // BOSS 首通额外 +5
-      if (run.mode === 'boss' && !state.bossFirst[run.levelIdx]) {
-        state.bossFirst[run.levelIdx] = true;
+      if (run.mode === 'boss' && !t.bossFirst[run.levelIdx]) {
+        t.bossFirst[run.levelIdx] = true;
         window.Coins.earn(CONFIG.bossBonus, 'poem-boss');
         coins += CONFIG.bossBonus;
       }
-      // 通关整章（10 关）成就计数
-      const ch = Math.floor(run.levelIdx / 10);
-      if (!state.chapterClear[ch] && chapterProgress(ch).cleared >= 10) {
-        state.chapterClear[ch] = true;
+      // 通关 10 关一段（篇章成就）
+      const block = Math.floor(run.levelIdx / 10);
+      const key = `${run.track}:${block}`;
+      if (!state.chapterClear[key] && chapterProgress(run.track, block).cleared >= 10) {
+        state.chapterClear[key] = true;
       }
     }
     const newAch = syncStats();
@@ -674,14 +783,14 @@
     const lines = poem ? poem.lines : [];
     const easter = lines.length ? lines[run.levelIdx % lines.length] : '';
     const box = $('#pm-result');
-    const isLast = run.levelIdx >= PACK.levels.length - 1;
+    const isLast = run.levelIdx >= trackLevels(run.track).length - 1;
     box.innerHTML = `
       <div class="rs-card">
         <div class="rs-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
         <div class="rs-banner">${won ? (stars === 3 ? '三星通关' : stars === 2 ? '二星通关' : '一星通关') : '本关未过'}</div>
         <div class="rs-lv">第 ${run.levelIdx + 1} 关</div>
         <div class="rs-rows">
-          <div class="rs-row"><span>正确</span><b>${run.correct} / ${run.mode === 'boss' ? CONFIG.bossRounds : run.questions.length}</b></div>
+          <div class="rs-row"><span>正确</span><b>${run.correct} / ${run.mode === 'boss' ? CONFIG.bossRounds : CONFIG.qPerLevel}</b></div>
           <div class="rs-row"><span>用时</span><b>${fmtTime(run.ms)}</b></div>
           ${coins ? `<div class="rs-row"><span>金币</span><b>+${coins}</b></div>` : ''}
           ${run.bestStreak >= 3 ? `<div class="rs-row"><span>连击</span><b>${run.bestStreak >= 5 ? '诗仙' : '诗兴'} ×${run.bestStreak}</b></div>` : ''}
@@ -698,11 +807,11 @@
     const nextBtn = box.querySelector('#rs-next');
     if (nextBtn) nextBtn.addEventListener('click', () => {
       box.classList.add('hidden');
-      startLevel(run.levelIdx + 1);
+      startLevel(run.track, run.levelIdx + 1);
     });
     box.querySelector('#rs-replay').addEventListener('click', () => {
       box.classList.add('hidden');
-      startLevel(run.levelIdx);
+      startLevel(run.track, run.levelIdx);
     });
     box.querySelector('#rs-back').addEventListener('click', () => {
       box.classList.add('hidden');
@@ -763,20 +872,38 @@
   /* ── 测试接口（仅验证用，不用于盲玩） ── */
   window.__poem = {
     snapshot: () => ({
-      mode: run.mode, levelIdx: run.levelIdx, qi: run.qi, lives: run.lives,
+      track: run.track, mode: run.mode, levelIdx: run.levelIdx, qi: run.qi, lives: run.lives,
       correct: run.correct, over: run.over, hintsUsed: run.hintsUsed, revived: run.revived,
+      total: run.mode === 'boss' ? CONFIG.bossRounds : run.questions.length,
       boss: run.boss ? { ri: run.boss.ri, selected: run.boss.selected.slice(), roundWins: run.boss.roundWins, remain: run.boss.remain } : null,
       state: JSON.parse(JSON.stringify(state)),
     }),
     state,
-    startLevel: (i) => startLevel(i),
+    startLevel: (a, b) => (b === undefined ? startLevel(playTrack, a) : startLevel(a, b)),
     answer: (i) => answer(i),
-    answerCorrect: () => { const q = currentQ(); return answer(q.options.indexOf(q.answer)); },
-    answerWrong: () => { const q = currentQ(); const i = q.options.findIndex((o) => o !== q.answer); return answer(i); },
+    orderPick: (i) => orderPick(i),
+    answerCorrect: () => {
+      const q = currentQ();
+      if (q.type === 'order') {
+        for (const i of q.answer) orderPick(i);
+        return true;
+      }
+      return answer(q.options.indexOf(q.answer));
+    },
+    answerWrong: () => {
+      const q = currentQ();
+      if (q.type === 'order') {
+        const wrong = q.answer.map((v, k) => (k === 0 ? (v + 1) % 4 : v));
+        for (const i of wrong) orderPick(i);
+        return true;
+      }
+      const i = q.options.findIndex((o) => o !== q.answer);
+      return answer(i);
+    },
     useHint: () => useHint(),
     revive: () => revive(),
     settle: () => settle(true),
-    startBoss: (idx, rounds) => startLevel(idx, rounds),
+    startBoss: (track, idx, rounds) => startLevel(track, idx, rounds),
     bossToggle: (i) => bossToggle(i),
     bossSubmit: () => bossSubmit(),
     dailyAnswer: (i) => dailyAnswer(i),

@@ -1,0 +1,1250 @@
+{
+ "stage": "初中",
+ "poems": [
+  {
+   "id": "xj2_ljxg",
+   "title": "临江仙·夜登小阁忆洛中旧游",
+   "author": "陈与义",
+   "dynasty": "宋",
+   "stage": "初中",
+   "theme": [
+    "怀古",
+    "感怀"
+   ],
+   "lines": [
+    "忆昔午桥桥上饮",
+    "坐中多是豪英",
+    "长沟流月去无声",
+    "杏花疏影里",
+    "吹笛到天明",
+    "二十余年如一梦",
+    "此身虽在堪惊",
+    "闲登小阁看新晴",
+    "古今多少事",
+    "渔唱起三更"
+   ],
+   "pinyinLines": [
+    "yì xī wǔ qiáo qiáo shàng yǐn",
+    "zuò zhōng duō shì háo yīng",
+    "cháng gōu liú yuè qù wú shēng",
+    "xìng huā shū yǐng lǐ",
+    "chuī dí dào tiān míng",
+    "èr shí yú nián rú yí mèng",
+    "cǐ shēn suī zài kān jīng",
+    "xián dēng xiǎo gé kàn xīn qíng",
+    "gǔ jīn duō shǎo shì",
+    "yú chàng qǐ sān gēng"
+   ],
+   "variants": [
+    "「洛中」一作「吴中」"
+   ],
+   "notes": [
+    {
+     "word": "午桥",
+     "gloss": "午桥庄，在洛阳南，是词人旧游之地。"
+    },
+    {
+     "word": "长沟流月",
+     "gloss": "月光随着桥下的流水悄悄消逝。"
+    },
+    {
+     "word": "渔唱",
+     "gloss": "渔人唱的歌声。"
+    }
+   ],
+   "translation": "回忆当年在午桥桥上酣饮，在座的多是杰出的豪英。桥下长沟中月影随水无声流去，在杏花疏落的影子里，我们吹笛直到天明。二十多年过去如同一场大梦，此身虽然还在，每想起旧事仍觉心惊。闲来登上小阁看雨后新晴，古往今来多少兴亡旧事，都交付给渔歌唱在三更。",
+   "appreciation": "上片五句全是当年的乐，下片以「一梦」「堪惊」翻转；末二句把个人身世之感推给渔歌三更的苍茫夜色，哀而不伤。",
+   "sources": [
+    "维基文库·全宋词·陈与义（https://zh.wikisource.org/wiki/全宋词）",
+    "统编教材·九年级下册课外古诗词诵读·临江仙·夜登小阁（https://book.cppinfo.cn/）"
+   ]
+  },
+  {
+   "id": "xj2_naj",
+   "title": "南安军",
+   "author": "文天祥",
+   "dynasty": "宋",
+   "stage": "初中",
+   "theme": [
+    "爱国",
+    "气节"
+   ],
+   "lines": [
+    "梅花南北路",
+    "风雨湿征衣",
+    "出岭同谁出",
+    "归乡如此归",
+    "山河千古在",
+    "城郭一时非",
+    "饿死真吾志",
+    "梦中行采薇"
+   ],
+   "pinyinLines": [
+    "méi huā nán běi lù",
+    "fēng yǔ shī zhēng yī",
+    "chū lǐng tóng shuí chū",
+    "guī xiāng rú cǐ guī",
+    "shān hé qiān gǔ zài",
+    "chéng guō yī shí fēi",
+    "è sǐ zhēn wú zhì",
+    "mèng zhōng xíng cǎi wēi"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "南安军",
+     "gloss": "地名，在今江西大庾，诗人被俘北行途经之地。"
+    },
+    {
+     "word": "城郭一时非",
+     "gloss": "城郭一时间变了样子，指故国沦亡。"
+    },
+    {
+     "word": "采薇",
+     "gloss": "用伯夷、叔齐不食周粟、采薇首阳山的典故，表示守节不屈。"
+    }
+   ],
+   "translation": "梅花开遍了大庾岭的南北路，风雨打湿了北行的征衣。过岭时和谁一同出岭？归乡时竟是这样归来！山河千古长在，城郭却一时间面目全非。饿死守节确是我的志向，梦里也要像伯夷叔齐那样采薇首阳。",
+   "appreciation": "「出岭同谁出，归乡如此归」一问一叹，把去时的从容与归时的被俘压成对照；末联用采薇典故，把绝食殉国的志向说得平静而决绝。",
+   "sources": [
+    "维基文库·全宋诗·文天祥（https://zh.wikisource.org/wiki/全宋诗）",
+    "统编教材·九年级下册课外古诗词诵读·南安军（https://book.cppinfo.cn/）"
+   ]
+  },
+  {
+   "id": "xj2_byj",
+   "title": "别云间",
+   "author": "夏完淳",
+   "dynasty": "明",
+   "stage": "初中",
+   "theme": [
+    "爱国",
+    "诀别"
+   ],
+   "lines": [
+    "三年羁旅客",
+    "今日又南冠",
+    "无限山河泪",
+    "谁言天地宽",
+    "已知泉路近",
+    "欲别故乡难",
+    "毅魄归来日",
+    "灵旗空际看"
+   ],
+   "pinyinLines": [
+    "sān nián jī lǚ kè",
+    "jīn rì yòu nán guān",
+    "wú xiàn shān hé lèi",
+    "shuí yán tiān dì kuān",
+    "yǐ zhī quán lù jìn",
+    "yù bié gù xiāng nán",
+    "yì pò guī lái rì",
+    "líng qí kōng jì kàn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "云间",
+     "gloss": "作者故乡松江的古称，题目的意思是告别故乡。"
+    },
+    {
+     "word": "南冠",
+     "gloss": "囚徒的代称，典出《左传》楚人钟仪被囚仍戴南冠。"
+    },
+    {
+     "word": "毅魄",
+     "gloss": "坚毅的魂魄。"
+    }
+   ],
+   "translation": "三年来为抗清奔走在外作客，今天又成了阶下之囚。面对破碎山河泪流不尽，谁说天地之间还有宽路可走？已经知道死期将近，要告别故乡却这样艰难。待到坚毅的魂魄归来之日，将在空中看着抗清的灵旗继续飘扬。",
+   "appreciation": "「谁言天地宽」把亡国之痛说得像一句质问；末联不写死之悲，反写魂归看旗，诀别中仍留着不屈的生气。",
+   "sources": [
+    "维基文库·夏完淳《南冠草》（https://zh.wikisource.org/wiki/夏節愍公全集）",
+    "统编教材·九年级下册课外古诗词诵读·别云间（https://book.cppinfo.cn/）"
+   ]
+  },
+  {
+   "id": "xj2_ht",
+   "title": "海棠",
+   "author": "苏轼",
+   "dynasty": "宋",
+   "stage": "初中",
+   "theme": [
+    "咏物",
+    "惜花"
+   ],
+   "lines": [
+    "东风袅袅泛崇光",
+    "香雾空蒙月转廊",
+    "只恐夜深花睡去",
+    "故烧高烛照红妆"
+   ],
+   "pinyinLines": [
+    "dōng fēng niǎo niǎo fàn chóng guāng",
+    "xiāng wù kōng méng yuè zhuǎn láng",
+    "zhǐ kǒng yè shēn huā shuì qù",
+    "gù shāo gāo zhú zhào hóng zhuāng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "袅袅",
+     "gloss": "形容春风轻柔吹拂。"
+    },
+    {
+     "word": "崇光",
+     "gloss": "高洁美丽的光泽。"
+    },
+    {
+     "word": "红妆",
+     "gloss": "指海棠花，以美人喻花。"
+    }
+   ],
+   "translation": "东风轻柔地吹拂，海棠泛着美丽的光泽；花香融在迷蒙的雾气里，月光转过了回廊。只担心夜深花儿会睡去，特意点起高高的蜡烛，照着她红妆般的容颜。",
+   "appreciation": "「只恐夜深花睡去」把花当成怕睡的美人，「烧高烛」照花的痴态是爱花爱到执拗的名句（暗用唐明皇「海棠睡未足」的典故）。",
+   "sources": [
+    "维基文库·全宋诗·苏轼（https://zh.wikisource.org/wiki/全宋詩）",
+    "识典古籍·海棠（https://www.shidianguji.com/）"
+   ]
+  },
+  {
+   "id": "xj2_ctz",
+   "title": "朝天子·咏喇叭",
+   "author": "王磐",
+   "dynasty": "明",
+   "stage": "初中",
+   "theme": [
+    "讽刺",
+    "宦官"
+   ],
+   "lines": [
+    "喇叭，唢呐",
+    "曲儿小腔儿大",
+    "官船来往乱如麻",
+    "全仗你抬声价",
+    "军听了军愁",
+    "民听了民怕",
+    "哪里去辨甚么真共假",
+    "眼见的吹翻了这家",
+    "吹伤了那家",
+    "只吹的水尽鹅飞罢"
+   ],
+   "pinyinLines": [
+    "lǎ ba，suǒ nà",
+    "qǔr xiǎo qiāngr dà",
+    "guān chuán lái wǎng luàn rú má",
+    "quán zhàng nǐ tái shēng jià",
+    "jūn tīng le jūn chóu",
+    "mín tīng le mín pà",
+    "nǎ lǐ qù biàn shén me zhēn gòng jiǎ",
+    "yǎn jiàn de chuī fān le zhè jiā",
+    "chuī shāng le nà jiā",
+    "zhǐ chuī de shuǐ jìn é fēi bà"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "腔儿大",
+     "gloss": "腔调很大，比喻官宦气焰嚣张。"
+    },
+    {
+     "word": "声价",
+     "gloss": "声望和地位。"
+    },
+    {
+     "word": "水尽鹅飞罢",
+     "gloss": "水干鹅飞光，比喻百姓财物被搜刮一空才罢休。"
+    }
+   ],
+   "translation": "喇叭，唢呐，曲子短小腔调却大。官船来来往往乱如麻，全靠你抬高声价。军队听了军队发愁，百姓听了百姓害怕，哪里去分辨什么真和假？眼看着吹翻了这一家，吹伤了那一家，只吹得水也干了、鹅也飞光才算罢。",
+   "appreciation": "句句咏喇叭，句句骂宦官：「曲儿小腔儿大」一句双关，结尾「水尽鹅飞罢」把搜刮民财的恶果画成一幅荒诞画。",
+   "sources": [
+    "维基文库·全明散曲·王磐（https://zh.wikisource.org/wiki/全明散曲）",
+    "统编教材·九年级下册课外古诗词诵读·朝天子·咏喇叭（https://book.cppinfo.cn/）"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "xj2_ljxg-next-1",
+   "type": "next",
+   "poemId": "xj2_ljxg",
+   "difficulty": 1,
+   "prompt": "忆昔午桥桥上饮，______。",
+   "answer": "坐中多是豪英",
+   "options": [
+    "坐中多是豪英",
+    "长沟流月去无声",
+    "吹笛到天明",
+    "闲登小阁看新晴"
+   ],
+   "explain": "出自《临江仙·夜登小阁忆洛中旧游》第二句：「坐中多是豪英」，回忆旧游座中尽是豪杰。"
+  },
+  {
+   "id": "xj2_ljxg-next-2",
+   "type": "next",
+   "poemId": "xj2_ljxg",
+   "difficulty": 1,
+   "prompt": "长沟流月去无声，______。",
+   "answer": "杏花疏影里",
+   "options": [
+    "杏花疏影里",
+    "吹笛到天明",
+    "此身虽在堪惊",
+    "渔唱起三更"
+   ],
+   "explain": "出自《临江仙·夜登小阁忆洛中旧游》第四句：「杏花疏影里」，写杏花月下的清影。"
+  },
+  {
+   "id": "xj2_ljxg-next-3",
+   "type": "next",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "二十余年如一梦，______。",
+   "answer": "此身虽在堪惊",
+   "options": [
+    "此身虽在堪惊",
+    "闲登小阁看新晴",
+    "古今多少事",
+    "坐中多是豪英"
+   ],
+   "explain": "出自《临江仙·夜登小阁忆洛中旧游》第七句：「此身虽在堪惊」，写劫后余生的心惊。"
+  },
+  {
+   "id": "xj2_ljxg-fill-1",
+   "type": "fill",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "杏花疏影□",
+   "answer": "里",
+   "options": [
+    "里",
+    "中",
+    "下",
+    "间",
+    "畔",
+    "底"
+   ],
+   "explain": "「杏花疏影里」的「里」字把人放进花影之中，画面清幽。"
+  },
+  {
+   "id": "xj2_ljxg-fill-2",
+   "type": "fill",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "长沟流月去无□",
+   "answer": "声",
+   "options": [
+    "声",
+    "痕",
+    "迹",
+    "影",
+    "息",
+    "踪"
+   ],
+   "explain": "「长沟流月去无声」的「声」字写月随水流、悄然无声。"
+  },
+  {
+   "id": "xj2_ljxg-author-1",
+   "type": "author",
+   "poemId": "xj2_ljxg",
+   "difficulty": 1,
+   "prompt": "《临江仙·夜登小阁忆洛中旧游》的作者是？",
+   "answer": "陈与义",
+   "options": [
+    "陈与义",
+    "苏轼",
+    "晏几道",
+    "辛弃疾"
+   ],
+   "explain": "《临江仙·夜登小阁忆洛中旧游》是南北宋之交词人陈与义的名作。"
+  },
+  {
+   "id": "xj2_ljxg-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "「此身虽在堪惊」的「堪惊」是？",
+   "answer": "回想起来令人心惊",
+   "options": [
+    "回想起来令人心惊",
+    "值得惊喜",
+    "可以惊叹",
+    "夜深难以入眠"
+   ],
+   "explain": "「堪惊」意为劫后余生，想来仍令人胆战心惊。"
+  },
+  {
+   "id": "xj2_ljxg-judge-1",
+   "type": "judge",
+   "poemId": "xj2_ljxg",
+   "difficulty": 1,
+   "prompt": "判断：「吹笛到天明」是《临江仙·夜登小阁忆洛中旧游》中的句子。",
+   "claimLine": "吹笛到天明",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《临江仙·夜登小阁忆洛中旧游》第五句，写旧游欢聚笛声达旦。"
+  },
+  {
+   "id": "xj2_ljxg-judge-2",
+   "type": "judge",
+   "poemId": "xj2_ljxg",
+   "difficulty": 1,
+   "prompt": "判断：「明月来相照」是《临江仙·夜登小阁忆洛中旧游》中的句子。",
+   "claimLine": "明月来相照",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「明月来相照」出自王维《竹里馆》，不在《临江仙·夜登小阁忆洛中旧游》中。"
+  },
+  {
+   "id": "xj2_ljxg-order-1",
+   "type": "order",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "把《临江仙·夜登小阁忆洛中旧游》的下面四句按原诗顺序排好",
+   "items": [
+    "此身虽在堪惊",
+    "忆昔午桥桥上饮",
+    "渔唱起三更",
+    "杏花疏影里"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "此身虽在堪惊",
+    "忆昔午桥桥上饮",
+    "渔唱起三更",
+    "杏花疏影里"
+   ],
+   "explain": "原词顺序：忆昔午桥桥上饮—杏花疏影里—此身虽在堪惊—渔唱起三更。"
+  },
+  {
+   "id": "xj2_ljxg-trans-1",
+   "type": "trans",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "桥下的流水映着月光悄悄流去，没有一点声音。",
+   "answer": "长沟流月去无声",
+   "options": [
+    "长沟流月去无声",
+    "忆昔午桥桥上饮",
+    "闲登小阁看新晴",
+    "寂寞梧桐深院锁清秋"
+   ],
+   "explain": "「长沟流月去无声」意为月影随水无声流去，写夜深人静。"
+  },
+  {
+   "id": "xj2_ljxg-scene-1",
+   "type": "scene",
+   "poemId": "xj2_ljxg",
+   "difficulty": 2,
+   "prompt": "「杏花疏影里，吹笛到天明」写的是一段怎样的旧游？",
+   "answer": "杏花月下笛声达旦的欢聚",
+   "options": [
+    "杏花月下笛声达旦的欢聚",
+    "秋夜独坐的孤寂",
+    "沙场点兵的豪壮",
+    "送别友人的感伤"
+   ],
+   "explain": "两句回忆当年与豪英们在杏花影里吹笛达旦的乐事。"
+  },
+  {
+   "id": "xj2_naj-next-1",
+   "type": "next",
+   "poemId": "xj2_naj",
+   "difficulty": 1,
+   "prompt": "梅花南北路，______。",
+   "answer": "风雨湿征衣",
+   "options": [
+    "风雨湿征衣",
+    "出岭同谁出",
+    "山河千古在",
+    "梦中行采薇"
+   ],
+   "explain": "出自《南安军》第二句：「风雨湿征衣」，写被俘北行途中的凄风苦雨。"
+  },
+  {
+   "id": "xj2_naj-next-2",
+   "type": "next",
+   "poemId": "xj2_naj",
+   "difficulty": 1,
+   "prompt": "出岭同谁出，______。",
+   "answer": "归乡如此归",
+   "options": [
+    "归乡如此归",
+    "城郭一时非",
+    "饿死真吾志",
+    "风雨湿征衣"
+   ],
+   "explain": "出自《南安军》第四句：「归乡如此归」，以被俘之身过故乡，悲愤自见。"
+  },
+  {
+   "id": "xj2_naj-next-3",
+   "type": "next",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "山河千古在，______。",
+   "answer": "城郭一时非",
+   "options": [
+    "城郭一时非",
+    "饿死真吾志",
+    "梦中行采薇",
+    "归乡如此归"
+   ],
+   "explain": "出自《南安军》第六句：「城郭一时非」，写山河依旧而故国已亡。"
+  },
+  {
+   "id": "xj2_naj-fill-1",
+   "type": "fill",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "风雨湿征□",
+   "answer": "衣",
+   "options": [
+    "衣",
+    "衫",
+    "袍",
+    "裳",
+    "巾",
+    "履"
+   ],
+   "explain": "「风雨湿征衣」的「衣」字落到征人身上，风雨之苦更具体。"
+  },
+  {
+   "id": "xj2_naj-fill-2",
+   "type": "fill",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "山河千古□",
+   "answer": "在",
+   "options": [
+    "在",
+    "存",
+    "长",
+    "青",
+    "立",
+    "留"
+   ],
+   "explain": "「山河千古在」的「在」字与下句「非」对照，山河永存而城郭已非。"
+  },
+  {
+   "id": "xj2_naj-author-1",
+   "type": "author",
+   "poemId": "xj2_naj",
+   "difficulty": 1,
+   "prompt": "《南安军》的作者是？",
+   "answer": "文天祥",
+   "options": [
+    "文天祥",
+    "陆游",
+    "辛弃疾",
+    "夏完淳"
+   ],
+   "explain": "《南安军》是文天祥被俘北行途经南安军时所作。"
+  },
+  {
+   "id": "xj2_naj-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "「梦中行采薇」的「采薇」用的是谁的典故？",
+   "answer": "伯夷、叔齐",
+   "options": [
+    "伯夷、叔齐",
+    "陶渊明",
+    "屈原",
+    "谢安"
+   ],
+   "explain": "伯夷、叔齐不食周粟、采薇首阳山，这里借以表示守节不屈。"
+  },
+  {
+   "id": "xj2_naj-judge-1",
+   "type": "judge",
+   "poemId": "xj2_naj",
+   "difficulty": 1,
+   "prompt": "判断：「饿死真吾志」是《南安军》中的句子。",
+   "claimLine": "饿死真吾志",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《南安军》第七句，明示以饿死殉国的志向。"
+  },
+  {
+   "id": "xj2_naj-judge-2",
+   "type": "judge",
+   "poemId": "xj2_naj",
+   "difficulty": 1,
+   "prompt": "判断：「化作春泥更护花」是《南安军》中的句子。",
+   "claimLine": "化作春泥更护花",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「化作春泥更护花」出自龚自珍《己亥杂诗（其五）》，不在《南安军》中。"
+  },
+  {
+   "id": "xj2_naj-order-1",
+   "type": "order",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "把《南安军》的下面四句按原诗顺序排好",
+   "items": [
+    "城郭一时非",
+    "饿死真吾志",
+    "梅花南北路",
+    "归乡如此归"
+   ],
+   "answer": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "options": [
+    "城郭一时非",
+    "饿死真吾志",
+    "梅花南北路",
+    "归乡如此归"
+   ],
+   "explain": "原诗顺序：梅花南北路—归乡如此归—城郭一时非—饿死真吾志。"
+  },
+  {
+   "id": "xj2_naj-trans-1",
+   "type": "trans",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "故国的城郭一时间已经变了模样。",
+   "answer": "城郭一时非",
+   "options": [
+    "城郭一时非",
+    "山河千古在",
+    "梦中行采薇",
+    "寂寞梧桐深院锁清秋"
+   ],
+   "explain": "「城郭一时非」意为城郭已非旧时面目，指故国沦亡。"
+  },
+  {
+   "id": "xj2_naj-scene-1",
+   "type": "scene",
+   "poemId": "xj2_naj",
+   "difficulty": 2,
+   "prompt": "「梅花南北路，风雨湿征衣」写诗人被俘北行途经的地方是？",
+   "answer": "大庾岭（梅岭）南北",
+   "options": [
+    "大庾岭（梅岭）南北",
+    "长安城外的灞桥",
+    "杭州西湖的孤山",
+    "武昌城外的黄鹤楼"
+   ],
+   "explain": "南安军在大庾岭（梅岭）南北路上，以梅花得名。"
+  },
+  {
+   "id": "xj2_byj-next-1",
+   "type": "next",
+   "poemId": "xj2_byj",
+   "difficulty": 1,
+   "prompt": "三年羁旅客，______。",
+   "answer": "今日又南冠",
+   "options": [
+    "今日又南冠",
+    "无限山河泪",
+    "已知泉路近",
+    "毅魄归来日"
+   ],
+   "explain": "出自《别云间》第二句：「今日又南冠」，写今日又成囚徒。"
+  },
+  {
+   "id": "xj2_byj-next-2",
+   "type": "next",
+   "poemId": "xj2_byj",
+   "difficulty": 1,
+   "prompt": "无限山河泪，______。",
+   "answer": "谁言天地宽",
+   "options": [
+    "谁言天地宽",
+    "欲别故乡难",
+    "灵旗空际看",
+    "今日又南冠"
+   ],
+   "explain": "出自《别云间》第四句：「谁言天地宽」，以反问写亡国之痛。"
+  },
+  {
+   "id": "xj2_byj-next-3",
+   "type": "next",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "已知泉路近，______。",
+   "answer": "欲别故乡难",
+   "options": [
+    "欲别故乡难",
+    "毅魄归来日",
+    "无限山河泪",
+    "归乡如此归"
+   ],
+   "explain": "出自《别云间》第六句：「欲别故乡难」，写诀别故乡的难舍。"
+  },
+  {
+   "id": "xj2_byj-fill-1",
+   "type": "fill",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "今日又南□",
+   "answer": "冠",
+   "options": [
+    "冠",
+    "囚",
+    "关",
+    "俘",
+    "还",
+    "去"
+   ],
+   "explain": "「今日又南冠」的「冠」用钟仪南冠的典故，代指囚徒。"
+  },
+  {
+   "id": "xj2_byj-fill-2",
+   "type": "fill",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "已知泉路□",
+   "answer": "近",
+   "options": [
+    "近",
+    "尽",
+    "远",
+    "深",
+    "险",
+    "绝"
+   ],
+   "explain": "「已知泉路近」的「近」字说自己已知死期将近。"
+  },
+  {
+   "id": "xj2_byj-author-1",
+   "type": "author",
+   "poemId": "xj2_byj",
+   "difficulty": 1,
+   "prompt": "《别云间》的作者是？",
+   "answer": "夏完淳",
+   "options": [
+    "夏完淳",
+    "文天祥",
+    "顾炎武",
+    "张煌言"
+   ],
+   "explain": "《别云间》是明末少年抗清英雄夏完淳就义前告别故乡所作。"
+  },
+  {
+   "id": "xj2_byj-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "「今日又南冠」的「南冠」指？",
+   "answer": "被囚禁的囚徒",
+   "options": [
+    "被囚禁的囚徒",
+    "南方的帽子",
+    "官员的礼帽",
+    "南方来的客人"
+   ],
+   "explain": "「南冠」典出《左传》，后世用作囚徒的代称。"
+  },
+  {
+   "id": "xj2_byj-judge-1",
+   "type": "judge",
+   "poemId": "xj2_byj",
+   "difficulty": 1,
+   "prompt": "判断：「毅魄归来日」是《别云间》中的句子。",
+   "claimLine": "毅魄归来日",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《别云间》第七句，写死后魂魄也要归来。"
+  },
+  {
+   "id": "xj2_byj-judge-2",
+   "type": "judge",
+   "poemId": "xj2_byj",
+   "difficulty": 1,
+   "prompt": "判断：「山河千古在」是《别云间》中的句子。",
+   "claimLine": "山河千古在",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「山河千古在」出自文天祥《南安军》，不在《别云间》中。"
+  },
+  {
+   "id": "xj2_byj-order-1",
+   "type": "order",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "把《别云间》的下面四句按原诗顺序排好",
+   "items": [
+    "谁言天地宽",
+    "毅魄归来日",
+    "三年羁旅客",
+    "欲别故乡难"
+   ],
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "options": [
+    "谁言天地宽",
+    "毅魄归来日",
+    "三年羁旅客",
+    "欲别故乡难"
+   ],
+   "explain": "原诗顺序：三年羁旅客—谁言天地宽—欲别故乡难—毅魄归来日。"
+  },
+  {
+   "id": "xj2_byj-trans-1",
+   "type": "trans",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "要告别故乡，竟是这样的难。",
+   "answer": "欲别故乡难",
+   "options": [
+    "欲别故乡难",
+    "已知泉路近",
+    "无限山河泪",
+    "归乡如此归"
+   ],
+   "explain": "「欲别故乡难」意为诀别故乡心中难舍。"
+  },
+  {
+   "id": "xj2_byj-scene-1",
+   "type": "scene",
+   "poemId": "xj2_byj",
+   "difficulty": 2,
+   "prompt": "「无限山河泪，谁言天地宽」抒发的是怎样的情感？",
+   "answer": "亡国破家的悲愤",
+   "options": [
+    "亡国破家的悲愤",
+    "登高望远的豪情",
+    "田园归隐的闲适",
+    "旅途思乡的惆怅"
+   ],
+   "explain": "山河破碎、天地虽宽无路可走，写的是亡国破家之痛。"
+  },
+  {
+   "id": "xj2_ctz-next-1",
+   "type": "next",
+   "poemId": "xj2_ctz",
+   "difficulty": 1,
+   "prompt": "喇叭，唢呐，______。",
+   "answer": "曲儿小腔儿大",
+   "options": [
+    "曲儿小腔儿大",
+    "官船来往乱如麻",
+    "军听了军愁",
+    "只吹的水尽鹅飞罢"
+   ],
+   "explain": "出自《朝天子·咏喇叭》第二句：「曲儿小腔儿大」，一句双关讽刺宦官。"
+  },
+  {
+   "id": "xj2_ctz-next-2",
+   "type": "next",
+   "poemId": "xj2_ctz",
+   "difficulty": 1,
+   "prompt": "官船来往乱如麻，______。",
+   "answer": "全仗你抬声价",
+   "options": [
+    "全仗你抬声价",
+    "民听了民怕",
+    "吹伤了那家",
+    "曲儿小腔儿大"
+   ],
+   "explain": "出自《朝天子·咏喇叭》第四句：「全仗你抬声价」，写宦官虚张声势。"
+  },
+  {
+   "id": "xj2_ctz-next-3",
+   "type": "next",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "军听了军愁，______。",
+   "answer": "民听了民怕",
+   "options": [
+    "民听了民怕",
+    "全仗你抬声价",
+    "官船来往乱如麻",
+    "哪里去辨甚么真共假"
+   ],
+   "explain": "出自《朝天子·咏喇叭》第六句：「民听了民怕」，写喇叭声扰得军民不安。"
+  },
+  {
+   "id": "xj2_ctz-fill-1",
+   "type": "fill",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "官船来往乱如□",
+   "answer": "麻",
+   "options": [
+    "麻",
+    "蚁",
+    "潮",
+    "梭",
+    "云",
+    "雨"
+   ],
+   "explain": "「官船来往乱如麻」的「麻」字喻官船往来之密、差事之繁。"
+  },
+  {
+   "id": "xj2_ctz-fill-2",
+   "type": "fill",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "全仗你抬声□",
+   "answer": "价",
+   "options": [
+    "价",
+    "势",
+    "名",
+    "威",
+    "气",
+    "望"
+   ],
+   "explain": "「全仗你抬声价」的「价」字指声望地位，讽刺宦官借喇叭虚张声势。"
+  },
+  {
+   "id": "xj2_ctz-author-1",
+   "type": "author",
+   "poemId": "xj2_ctz",
+   "difficulty": 1,
+   "prompt": "《朝天子·咏喇叭》的作者是？",
+   "answer": "王磐",
+   "options": [
+    "王磐",
+    "张养浩",
+    "马致远",
+    "杨慎"
+   ],
+   "explain": "《朝天子·咏喇叭》是明代散曲家王磐讽刺宦官的名作。"
+  },
+  {
+   "id": "xj2_ctz-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "「曲儿小腔儿大」的深层含义是？",
+   "answer": "官宦本事小气焰大",
+   "options": [
+    "官宦本事小气焰大",
+    "乐曲短小声音大",
+    "船只小载重多",
+    "官职低而权力大"
+   ],
+   "explain": "喇叭曲儿小腔儿大，正像宦官地位不高却气焰嚣张。"
+  },
+  {
+   "id": "xj2_ctz-judge-1",
+   "type": "judge",
+   "poemId": "xj2_ctz",
+   "difficulty": 1,
+   "prompt": "判断：「民听了民怕」是《朝天子·咏喇叭》中的句子。",
+   "claimLine": "民听了民怕",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《朝天子·咏喇叭》第六句，写百姓对宦官的恐惧。"
+  },
+  {
+   "id": "xj2_ctz-judge-2",
+   "type": "judge",
+   "poemId": "xj2_ctz",
+   "difficulty": 1,
+   "prompt": "判断：「赢得生前身后名」是《朝天子·咏喇叭》中的句子。",
+   "claimLine": "赢得生前身后名",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「赢得生前身后名」出自辛弃疾《破阵子·为陈同甫赋壮词以寄之》，不在《朝天子·咏喇叭》中。"
+  },
+  {
+   "id": "xj2_ctz-order-1",
+   "type": "order",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "把《朝天子·咏喇叭》的下面四句按原诗顺序排好",
+   "items": [
+    "只吹的水尽鹅飞罢",
+    "喇叭，唢呐",
+    "吹伤了那家",
+    "官船来往乱如麻"
+   ],
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "options": [
+    "只吹的水尽鹅飞罢",
+    "喇叭，唢呐",
+    "吹伤了那家",
+    "官船来往乱如麻"
+   ],
+   "explain": "原曲顺序：喇叭，唢呐—官船来往乱如麻—吹伤了那家—只吹的水尽鹅飞罢。"
+  },
+  {
+   "id": "xj2_ctz-trans-1",
+   "type": "trans",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "全靠你来抬高他们的声望和地位。",
+   "answer": "全仗你抬声价",
+   "options": [
+    "全仗你抬声价",
+    "曲儿小腔儿大",
+    "军听了军愁",
+    "何处望神州"
+   ],
+   "explain": "「全仗你抬声价」意为宦官靠喇叭虚张声势、抬高身价。"
+  },
+  {
+   "id": "xj2_ctz-scene-1",
+   "type": "scene",
+   "poemId": "xj2_ctz",
+   "difficulty": 2,
+   "prompt": "「只吹的水尽鹅飞罢」比喻的是什么？",
+   "answer": "百姓被搜刮得家破人亡",
+   "options": [
+    "百姓被搜刮得家破人亡",
+    "鹅鸭成群的水乡风光",
+    "乐声悠扬传遍四方",
+    "船只平安归航"
+   ],
+   "explain": "水尽鹅飞喻财物被搜刮一空、百姓家破人亡才罢休。"
+  },
+  {
+   "id": "xj2_ht-next-1",
+   "type": "next",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "东风袅袅泛崇光，______。",
+   "answer": "香雾空蒙月转廊",
+   "options": [
+    "香雾空蒙月转廊",
+    "只恐夜深花睡去",
+    "故烧高烛照红妆",
+    "几度夕阳红"
+   ],
+   "explain": "出自《海棠》第二句：「香雾空蒙月转廊」，写花香雾气与移转的月光。"
+  },
+  {
+   "id": "xj2_ht-next-2",
+   "type": "next",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "香雾空蒙月转廊，______。",
+   "answer": "只恐夜深花睡去",
+   "options": [
+    "只恐夜深花睡去",
+    "故烧高烛照红妆",
+    "东风袅袅泛崇光",
+    "惯看秋月春风"
+   ],
+   "explain": "出自《海棠》第三句：「只恐夜深花睡去」，写惜花之痴。"
+  },
+  {
+   "id": "xj2_ht-next-3",
+   "type": "next",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "只恐夜深花睡去，______。",
+   "answer": "故烧高烛照红妆",
+   "options": [
+    "故烧高烛照红妆",
+    "香雾空蒙月转廊",
+    "东风袅袅泛崇光",
+    "古今多少事"
+   ],
+   "explain": "出自《海棠》末句：「故烧高烛照红妆」，点烛照花。"
+  },
+  {
+   "id": "xj2_ht-fill-1",
+   "type": "fill",
+   "poemId": "xj2_ht",
+   "difficulty": 2,
+   "prompt": "东风袅袅泛崇□",
+   "answer": "光",
+   "options": [
+    "光",
+    "辉",
+    "华",
+    "色",
+    "明",
+    "芒"
+   ],
+   "explain": "「东风袅袅泛崇光」的「光」字写海棠泛出的高洁光泽。"
+  },
+  {
+   "id": "xj2_ht-fill-2",
+   "type": "fill",
+   "poemId": "xj2_ht",
+   "difficulty": 2,
+   "prompt": "故烧高烛照红□",
+   "answer": "妆",
+   "options": [
+    "妆",
+    "烛",
+    "花",
+    "颜",
+    "影",
+    "面"
+   ],
+   "explain": "「故烧高烛照红妆」的「妆」字以美人比花，爱花之情尽出。"
+  },
+  {
+   "id": "xj2_ht-author-1",
+   "type": "author",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "《海棠》的作者是？",
+   "answer": "苏轼",
+   "options": [
+    "苏轼",
+    "陆游",
+    "王安石",
+    "李清照"
+   ],
+   "explain": "《海棠》是苏轼咏花的七绝名作。"
+  },
+  {
+   "id": "xj2_ht-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "「只恐夜深花睡去」的「恐」是？",
+   "answer": "担心",
+   "options": [
+    "担心",
+    "恐惧",
+    "惊恐",
+    "恐怕不是"
+   ],
+   "explain": "「恐」是担心，担心夜深花睡去无人欣赏。"
+  },
+  {
+   "id": "xj2_ht-judge-1",
+   "type": "judge",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "判断：「故烧高烛照红妆」是《海棠》中的句子。",
+   "claimLine": "故烧高烛照红妆",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《海棠》末句，点烛照花的痴态。"
+  },
+  {
+   "id": "xj2_ht-judge-2",
+   "type": "judge",
+   "poemId": "xj2_ht",
+   "difficulty": 1,
+   "prompt": "判断：「为有暗香来」是《海棠》中的句子。",
+   "claimLine": "为有暗香来",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「为有暗香来」出自王安石《梅花》，不在《海棠》中。"
+  },
+  {
+   "id": "xj2_ht-order-1",
+   "type": "order",
+   "poemId": "xj2_ht",
+   "difficulty": 2,
+   "prompt": "把《海棠》的下面四句按原诗顺序排好",
+   "items": [
+    "故烧高烛照红妆",
+    "东风袅袅泛崇光",
+    "只恐夜深花睡去",
+    "香雾空蒙月转廊"
+   ],
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "options": [
+    "故烧高烛照红妆",
+    "东风袅袅泛崇光",
+    "只恐夜深花睡去",
+    "香雾空蒙月转廊"
+   ],
+   "explain": "原诗顺序：东风袅袅泛崇光—香雾空蒙月转廊—只恐夜深花睡去—故烧高烛照红妆。"
+  },
+  {
+   "id": "xj2_ht-trans-1",
+   "type": "trans",
+   "poemId": "xj2_ht",
+   "difficulty": 2,
+   "prompt": "只担心夜深以后，花儿会沉沉睡去。",
+   "answer": "只恐夜深花睡去",
+   "options": [
+    "只恐夜深花睡去",
+    "故烧高烛照红妆",
+    "香雾空蒙月转廊",
+    "东风袅袅泛崇光"
+   ],
+   "explain": "「只恐夜深花睡去」意为担心花在夜里睡去，无人可见。"
+  },
+  {
+   "id": "xj2_ht-scene-1",
+   "type": "scene",
+   "poemId": "xj2_ht",
+   "difficulty": 2,
+   "prompt": "「故烧高烛照红妆」中的「红妆」指什么？",
+   "answer": "海棠花",
+   "options": [
+    "海棠花",
+    "侍女",
+    "红烛",
+    "晚霞"
+   ],
+   "explain": "「红妆」以美人喻海棠花，照花如照美人。"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "山坡羊·骊山怀古",
+   "reason": "本批开写后被并发批次 xx-poems-7.json（家长）先行收录，按「只补未收录的」红线撤下避免跨批重复（统编九下课外诵读篇目，归属可由主会话裁定）"
+  }
+ ]
+}

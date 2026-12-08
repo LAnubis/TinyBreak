@@ -1,0 +1,147 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_ljxs", "title": "临江仙（夜饮东坡醒复醉）", "author": "苏轼", "dynasty": "宋", "stage": "初中",
+      "theme": ["旷达", "醉归"],
+      "lines": ["夜饮东坡醒复醉", "归来仿佛三更", "家童鼻息已雷鸣", "敲门都不应", "倚杖听江声", "长恨此身非我有", "何时忘却营营", "小舟从此逝", "江海寄余生"],
+      "pinyinLines": ["yè yǐn dōng pō xǐng fù zuì", "guī lái fǎng fú sān gēng", "jiā tóng bí xī yǐ léi míng", "qiāo mén dōu bù yìng", "yǐ zhàng tīng jiāng shēng", "cháng hèn cǐ shēn fēi wǒ yǒu", "hé shí wàng què yíng yíng", "xiǎo zhōu cóng cǐ shì", "jiāng hǎi jì yú shēng"],
+      "variants": [],
+      "notes": [
+        { "word": "东坡", "gloss": "地名，在黄州城东，苏轼躬耕处，自号东坡居士即由此来。" },
+        { "word": "营营", "gloss": "为名利奔走忙碌的样子。" },
+        { "word": "江海寄余生", "gloss": "泛舟江海度过余生，表示想远离官场。" }
+      ],
+      "translation": "夜里在东坡饮酒，醒了又醉，归来时仿佛已是三更。家童的鼾声已像雷鸣，敲门都没有人应。我索性拄着竹杖去听江水的声音。常遗憾这身子不归自己所有，什么时候才能忘却为名利奔忙？真想驾一叶小舟从此远去，在江海中度过余生。",
+      "appreciation": "敲门不应本是窘事，词人却转身倚杖听江，窘境变境界；末句「小舟从此逝」的放达里，藏着「此身非我有」的深沉苦闷。",
+      "sources": ["维基文库·全宋词·苏轼（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·临江仙·夜饮东坡醒复醉（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_bsz2", "title": "卜算子（我住长江头）", "author": "李之仪", "dynasty": "宋", "stage": "初中",
+      "theme": ["相思", "江水"],
+      "lines": ["我住长江头", "君住长江尾", "日日思君不见君", "共饮长江水", "此水几时休", "此恨何时已", "只愿君心似我心", "定不负相思意"],
+      "pinyinLines": ["wǒ zhù cháng jiāng tóu", "jūn zhù cháng jiāng wěi", "rì rì sī jūn bú jiàn jūn", "gòng yǐn cháng jiāng shuǐ", "cǐ shuǐ jǐ shí xiū", "cǐ hèn hé shí yǐ", "zhǐ yuàn jūn xīn sì wǒ xīn", "dìng bù fù xiāng sī yì"],
+      "variants": [],
+      "notes": [
+        { "word": "长江头", "gloss": "长江上游。" },
+        { "word": "已", "gloss": "停止。" },
+        { "word": "定不负相思意", "gloss": "一定不辜负你的相思情意。" }
+      ],
+      "translation": "我住在长江上游，你住在长江下游。天天思念你却见不到你，好在共饮着一江的长江水。这江水什么时候才会枯竭？这离恨什么时候才能停止？只愿你的心像我的心一样，一定不辜负你的相思情意。",
+      "appreciation": "以江水起兴：头尾相隔而共饮一水，思而不见的怅惘与「君心似我心」的祈愿连成一线；语言像民歌一样直白，感情却极深。",
+      "sources": ["维基文库·全宋词·李之仪（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·卜算子·我住长江头（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_qpl2", "title": "清平乐（红笺小字）", "author": "晏殊", "dynasty": "宋", "stage": "初中",
+      "theme": ["怀人", "书信"],
+      "lines": ["红笺小字", "说尽平生意", "鸿雁在云鱼在水", "惆怅此情难寄", "斜阳独倚西楼", "遥山恰对帘钩", "人面不知何处", "绿波依旧东流"],
+      "pinyinLines": ["hóng jiān xiǎo zì", "shuō jìn píng shēng yì", "hóng yàn zài yún yú zài shuǐ", "chóu chàng cǐ qíng nán jì", "xié yáng dú yǐ xī lóu", "yáo shān qià duì lián gōu", "rén miàn bù zhī hé chù", "lǜ bō yī jiù dōng liú"],
+      "variants": [],
+      "notes": [
+        { "word": "红笺", "gloss": "红色的信纸。" },
+        { "word": "鸿雁在云鱼在水", "gloss": "鸿雁在天、鱼在水，都无法替人传书。" },
+        { "word": "帘钩", "gloss": "卷帘的钩子。" }
+      ],
+      "translation": "红色的信纸上写满小字，说尽了平生的情意。鸿雁在云端，鱼儿在水底，惆怅这份情意难以寄达。夕阳下独自倚着西楼，远山恰好对着帘钩。心上的人不知在哪里，只有绿水依旧向东流去。",
+      "appreciation": "上片写书成难寄，下片写登楼不见：「人面不知何处，绿波依旧东流」以流水的「依旧」反衬人的不在，含蓄而悠长。",
+      "sources": ["维基文库·全宋词·晏殊（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·清平乐·红笺小字（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_lts2", "title": "浪淘沙（把酒祝东风）", "author": "欧阳修", "dynasty": "宋", "stage": "初中",
+      "theme": ["惜春", "聚散"],
+      "lines": ["把酒祝东风", "且共从容", "垂杨紫陌洛城东", "总是当时携手处", "游遍芳丛", "聚散苦匆匆", "此恨无穷", "今年花胜去年红", "可惜明年花更好", "知与谁同"],
+      "pinyinLines": ["bǎ jiǔ zhù dōng fēng", "qiě gòng cóng róng", "chuí yáng zǐ mò luò chéng dōng", "zǒng shì dāng shí xié shǒu chù", "yóu biàn fāng cóng", "jù sàn kǔ cōng cōng", "cǐ hèn wú qióng", "jīn nián huā shèng qù nián hóng", "kě xī míng nián huā gèng hǎo", "zhī yǔ shuí tóng"],
+      "variants": [],
+      "notes": [
+        { "word": "从容", "gloss": "留连、逗留。" },
+        { "word": "紫陌", "gloss": "京城郊野的道路。" },
+        { "word": "知与谁同", "gloss": "不知道能与谁一同欣赏。" }
+      ],
+      "translation": "举酒向东风祝祷，请暂且留步从容。垂杨夹道的洛城东郊，总是当年携手同游的地方，我们曾游遍了花丛。聚散太匆匆，这遗憾无穷无尽。今年的花开得比去年更红，可惜明年花会更好，却不知能与谁同赏。",
+      "appreciation": "「今年花胜去年红，可惜明年花更好」花一年比一年好，人却一次比一次难聚，用花的「胜」反衬聚散的「匆匆」。",
+      "sources": ["维基文库·全宋词·欧阳修（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·浪淘沙·把酒祝东风（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_wyx", "title": "乌衣巷", "author": "刘禹锡", "dynasty": "唐", "stage": "初中",
+      "theme": ["怀古", "讽世"],
+      "lines": ["朱雀桥边野草花", "乌衣巷口夕阳斜", "旧时王谢堂前燕", "飞入寻常百姓家"],
+      "pinyinLines": ["zhū què qiáo biān yě cǎo huā", "wū yī xiàng kǒu xī yáng xié", "jiù shí wáng xiè táng qián yàn", "fēi rù xún cháng bǎi xìng jiā"],
+      "variants": [],
+      "notes": [
+        { "word": "朱雀桥", "gloss": "六朝时金陵秦淮河上的浮桥，离乌衣巷很近。" },
+        { "word": "王谢", "gloss": "东晋两大豪门王导、谢安的家族。" },
+        { "word": "寻常", "gloss": "普通、平常。" }
+      ],
+      "translation": "朱雀桥边长满了野草野花，乌衣巷口的夕阳正斜斜地照着。当年在王、谢两家堂前筑巢的燕子，如今飞进了普通百姓的家中。",
+      "appreciation": "不发一句议论，只让燕子换主：野草、夕阳、旧燕三个镜头，就把豪门的衰落写完了，冷峻又含蓄。",
+      "sources": ["维基文库·全唐诗·刘禹锡（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·乌衣巷（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_ljxs-next-1","type":"next","poemId":"xj2_ljxs","difficulty":1,"prompt":"夜饮东坡醒复醉，______。","answer":"归来仿佛三更","options":["归来仿佛三更","家童鼻息已雷鸣","倚杖听江声","小舟从此逝"],"explain":"出自《临江仙（夜饮东坡醒复醉）》第二句：「归来仿佛三更」，写夜饮归来之迟。"},
+    {"id":"xj2_ljxs-next-2","type":"next","poemId":"xj2_ljxs","difficulty":1,"prompt":"家童鼻息已雷鸣，______。","answer":"敲门都不应","options":["敲门都不应","倚杖听江声","何时忘却营营","江海寄余生"],"explain":"出自《临江仙（夜饮东坡醒复醉）》第四句：「敲门都不应」，写家童熟睡无人应门。"},
+    {"id":"xj2_ljxs-next-3","type":"next","poemId":"xj2_ljxs","difficulty":2,"prompt":"何时忘却营营，______。","answer":"小舟从此逝","options":["小舟从此逝","江海寄余生","倚杖听江声","归来仿佛三更"],"explain":"出自《临江仙（夜饮东坡醒复醉）》第八句：「小舟从此逝」，想泛舟远去。"},
+    {"id":"xj2_ljxs-fill-1","type":"fill","poemId":"xj2_ljxs","difficulty":2,"prompt":"家童鼻息已雷□","answer":"鸣","options":["鸣","响","声","动","吼","呼"],"explain":"「家童鼻息已雷鸣」的「鸣」字写鼾声如雷，衬夜深人静。"},
+    {"id":"xj2_ljxs-fill-2","type":"fill","poemId":"xj2_ljxs","difficulty":2,"prompt":"倚杖听江□","answer":"声","options":["声","水","风","涛","流","鸣"],"explain":"「倚杖听江声」的「声」字写静夜听江，境界全出。"},
+    {"id":"xj2_ljxs-author-1","type":"author","poemId":"xj2_ljxs","difficulty":1,"prompt":"《临江仙（夜饮东坡醒复醉）》的作者是？","answer":"苏轼","options":["苏轼","黄庭坚","秦观","陆游"],"explain":"《临江仙·夜饮东坡醒复醉》是苏轼谪居黄州时的作品。"},
+    {"id":"xj2_ljxs-meaning-1","type":"meaning","poemId":"xj2_ljxs","difficulty":2,"prompt":"「何时忘却营营」的「营营」是？","answer":"为名利奔走忙碌","options":["为名利奔走忙碌","苍蝇飞舞的样子","热闹的集市","军营生活"],"explain":"「营营」指为名利奔走忙碌，词人盼能忘却这些。"},
+    {"id":"xj2_ljxs-judge-1","type":"judge","poemId":"xj2_ljxs","difficulty":1,"prompt":"判断：「倚杖听江声」是《临江仙（夜饮东坡醒复醉）》中的句子。","claimLine":"倚杖听江声","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《临江仙（夜饮东坡醒复醉）》第五句，写倚杖静听江声。"},
+    {"id":"xj2_ljxs-judge-2","type":"judge","poemId":"xj2_ljxs","difficulty":1,"prompt":"判断：「手把文书口称敕」是《临江仙（夜饮东坡醒复醉）》中的句子。","claimLine":"手把文书口称敕","claimOk":false,"answer":"错","options":["对","错"],"explain":"「手把文书口称敕」出自白居易《卖炭翁》，不在本词中。"},
+    {"id":"xj2_ljxs-order-1","type":"order","poemId":"xj2_ljxs","difficulty":2,"prompt":"把《临江仙（夜饮东坡醒复醉）》的下面四句按原诗顺序排好","items":["小舟从此逝","夜饮东坡醒复醉","倚杖听江声","家童鼻息已雷鸣"],"answer":[1,3,2,0],"options":["小舟从此逝","夜饮东坡醒复醉","倚杖听江声","家童鼻息已雷鸣"],"explain":"原词顺序：夜饮东坡醒复醉—家童鼻息已雷鸣—倚杖听江声—小舟从此逝。"},
+    {"id":"xj2_ljxs-trans-1","type":"trans","poemId":"xj2_ljxs","difficulty":2,"prompt":"拄着竹杖，独自倾听江水的声音。","answer":"倚杖听江声","options":["倚杖听江声","家童鼻息已雷鸣","敲门都不应","江海寄余生"],"explain":"「倚杖听江声」意为倚杖静听江水，写夜静心闲。"},
+    {"id":"xj2_ljxs-scene-1","type":"scene","poemId":"xj2_ljxs","difficulty":2,"prompt":"「小舟从此逝，江海寄余生」寄托的是？","answer":"远离官场归隐江海的愿望","options":["远离官场归隐江海的愿望","乘船出游的兴致","送别友人的不舍","对故乡的思念"],"explain":"愿驾小舟远去、寄身江海，寄托的是远离官场的愿望。"},
+
+    {"id":"xj2_bsz2-next-1","type":"next","poemId":"xj2_bsz2","difficulty":1,"prompt":"我住长江头，______。","answer":"君住长江尾","options":["君住长江尾","共饮长江水","此恨何时已","定不负相思意"],"explain":"出自《卜算子（我住长江头）》第二句：「君住长江尾」，写两人相隔之远。"},
+    {"id":"xj2_bsz2-next-2","type":"next","poemId":"xj2_bsz2","difficulty":1,"prompt":"日日思君不见君，______。","answer":"共饮长江水","options":["共饮长江水","此水几时休","只愿君心似我心","君住长江尾"],"explain":"出自《卜算子（我住长江头）》第四句：「共饮长江水」，相隔而共饮一水。"},
+    {"id":"xj2_bsz2-next-3","type":"next","poemId":"xj2_bsz2","difficulty":2,"prompt":"此水几时休，______。","answer":"此恨何时已","options":["此恨何时已","只愿君心似我心","定不负相思意","共饮长江水"],"explain":"出自《卜算子（我住长江头）》第六句：「此恨何时已」，以水之无休喻恨之无尽。"},
+    {"id":"xj2_bsz2-fill-1","type":"fill","poemId":"xj2_bsz2","difficulty":2,"prompt":"日日思君不见□","answer":"君","options":["君","人","伊","卿","他","汝"],"explain":"「日日思君不见君」的「君」字两见，一往情深。"},
+    {"id":"xj2_bsz2-fill-2","type":"fill","poemId":"xj2_bsz2","difficulty":2,"prompt":"定不负相思□","answer":"意","options":["意","情","心","怀","念","约"],"explain":"「定不负相思意」的「意」字收束全词，是坚定的承诺。"},
+    {"id":"xj2_bsz2-author-1","type":"author","poemId":"xj2_bsz2","difficulty":1,"prompt":"《卜算子（我住长江头）》的作者是？","answer":"李之仪","options":["李之仪","苏轼","秦观","柳永"],"explain":"《卜算子·我住长江头》是北宋词人李之仪的相思名作。"},
+    {"id":"xj2_bsz2-meaning-1","type":"meaning","poemId":"xj2_bsz2","difficulty":1,"prompt":"「此恨何时已」的「已」是？","answer":"停止","options":["停止","已经","完毕","过去"],"explain":"「已」是停止，问这离恨何时才能停歇。"},
+    {"id":"xj2_bsz2-judge-1","type":"judge","poemId":"xj2_bsz2","difficulty":1,"prompt":"判断：「共饮长江水」是《卜算子（我住长江头）》中的句子。","claimLine":"共饮长江水","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《卜算子（我住长江头）》第四句，写同饮一江水。"},
+    {"id":"xj2_bsz2-judge-2","type":"judge","poemId":"xj2_bsz2","difficulty":1,"prompt":"判断：「烟波江上使人愁」是《卜算子（我住长江头）》中的句子。","claimLine":"烟波江上使人愁","claimOk":false,"answer":"错","options":["对","错"],"explain":"「烟波江上使人愁」出自崔颢《黄鹤楼》，不在本词中。"},
+    {"id":"xj2_bsz2-order-1","type":"order","poemId":"xj2_bsz2","difficulty":2,"prompt":"把《卜算子（我住长江头）》的下面四句按原诗顺序排好","items":["共饮长江水","此恨何时已","我住长江头","日日思君不见君"],"answer":[2,3,0,1],"options":["共饮长江水","此恨何时已","我住长江头","日日思君不见君"],"explain":"原词顺序：我住长江头—日日思君不见君—共饮长江水—此恨何时已。"},
+    {"id":"xj2_bsz2-trans-1","type":"trans","poemId":"xj2_bsz2","difficulty":2,"prompt":"天天思念着你，却见不到你。","answer":"日日思君不见君","options":["日日思君不见君","共饮长江水","我住长江头","此恨何时已"],"explain":"「日日思君不见君」意为日日相思而不得相见。"},
+    {"id":"xj2_bsz2-scene-1","type":"scene","poemId":"xj2_bsz2","difficulty":2,"prompt":"「我住长江头，君住长江尾」以长江起兴，写的是？","answer":"两人相隔之远与相思之深","options":["两人相隔之远与相思之深","长江两岸的壮丽风光","江水泛滥的灾情","船工号子的热闹"],"explain":"一在江头一在江尾，写相隔之远；共饮一水，写相思之深。"},
+
+    {"id":"xj2_qpl2-next-1","type":"next","poemId":"xj2_qpl2","difficulty":1,"prompt":"红笺小字，______。","answer":"说尽平生意","options":["说尽平生意","惆怅此情难寄","人面不知何处","绿波依旧东流"],"explain":"出自《清平乐（红笺小字）》第二句：「说尽平生意」，写信中说尽平生情意。"},
+    {"id":"xj2_qpl2-next-2","type":"next","poemId":"xj2_qpl2","difficulty":1,"prompt":"鸿雁在云鱼在水，______。","answer":"惆怅此情难寄","options":["惆怅此情难寄","斜阳独倚西楼","说尽平生意","绿波依旧东流"],"explain":"出自《清平乐（红笺小字）》第四句，写书成却无人可寄。"},
+    {"id":"xj2_qpl2-next-3","type":"next","poemId":"xj2_qpl2","difficulty":2,"prompt":"斜阳独倚西楼，______。","answer":"遥山恰对帘钩","options":["遥山恰对帘钩","人面不知何处","红笺小字","鸿雁在云鱼在水"],"explain":"出自《清平乐（红笺小字）》第六句，写独倚西楼所见。"},
+    {"id":"xj2_qpl2-fill-1","type":"fill","poemId":"xj2_qpl2","difficulty":2,"prompt":"惆怅此情难□","answer":"寄","options":["寄","达","送","托","传","言"],"explain":"「惆怅此情难寄」的「寄」字点明书成难寄的惆怅。"},
+    {"id":"xj2_qpl2-fill-2","type":"fill","poemId":"xj2_qpl2","difficulty":2,"prompt":"绿波依旧东□","answer":"流","options":["流","去","注","淌","行","归"],"explain":"「绿波依旧东流」的「流」字写绿水东流、人事已非。"},
+    {"id":"xj2_qpl2-author-1","type":"author","poemId":"xj2_qpl2","difficulty":1,"prompt":"《清平乐（红笺小字）》是哪个时期的作品？","answer":"宋","options":["宋","唐","五代","元"],"explain":"《清平乐·红笺小字》是北宋晏殊的作品。"},
+    {"id":"xj2_qpl2-meaning-1","type":"meaning","poemId":"xj2_qpl2","difficulty":2,"prompt":"「鸿雁在云鱼在水」表达的是？","answer":"无人可以替自己传书","options":["无人可以替自己传书","鸿雁和鱼都很自由","水天一色的美景","书信已经寄达"],"explain":"鸿雁在天、鱼在水，都无法传书，写此情难寄。"},
+    {"id":"xj2_qpl2-judge-1","type":"judge","poemId":"xj2_qpl2","difficulty":1,"prompt":"判断：「惆怅此情难寄」是《清平乐（红笺小字）》中的句子。","claimLine":"惆怅此情难寄","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《清平乐（红笺小字）》第四句，写情意难寄。"},
+    {"id":"xj2_qpl2-judge-2","type":"judge","poemId":"xj2_qpl2","difficulty":1,"prompt":"判断：「无可奈何花落去」是《清平乐（红笺小字）》中的句子。","claimLine":"无可奈何花落去","claimOk":false,"answer":"错","options":["对","错"],"explain":"「无可奈何花落去」出自晏殊《浣溪沙（一曲新词酒一杯）》，不在本词中。"},
+    {"id":"xj2_qpl2-order-1","type":"order","poemId":"xj2_qpl2","difficulty":2,"prompt":"把《清平乐（红笺小字）》的下面四句按原诗顺序排好","items":["人面不知何处","红笺小字","绿波依旧东流","惆怅此情难寄"],"answer":[1,3,0,2],"options":["人面不知何处","红笺小字","绿波依旧东流","惆怅此情难寄"],"explain":"原词顺序：红笺小字—惆怅此情难寄—人面不知何处—绿波依旧东流。"},
+    {"id":"xj2_qpl2-trans-1","type":"trans","poemId":"xj2_qpl2","difficulty":2,"prompt":"心上的人不知道在哪里。","answer":"人面不知何处","options":["人面不知何处","绿波依旧东流","斜阳独倚西楼","红笺小字"],"explain":"「人面不知何处」意为思念的人已不知去向。"},
+    {"id":"xj2_qpl2-scene-1","type":"scene","poemId":"xj2_qpl2","difficulty":2,"prompt":"「人面不知何处，绿波依旧东流」抒发的是？","answer":"物是人非的怅惘","options":["物是人非的怅惘","对春光的赞美","登楼观景的喜悦","旅途的疲惫"],"explain":"绿水依旧而人面不见，抒发的是物是人非的怅惘。"},
+
+    {"id":"xj2_lts2-next-1","type":"next","poemId":"xj2_lts2","difficulty":1,"prompt":"把酒祝东风，______。","answer":"且共从容","options":["且共从容","游遍芳丛","此恨无穷","知与谁同"],"explain":"出自《浪淘沙（把酒祝东风）》第二句：「且共从容」，请东风留步。"},
+    {"id":"xj2_lts2-next-2","type":"next","poemId":"xj2_lts2","difficulty":1,"prompt":"总是当时携手处，______。","answer":"游遍芳丛","options":["游遍芳丛","此恨无穷","且共从容","可惜明年花更好"],"explain":"出自《浪淘沙（把酒祝东风）》第五句：「游遍芳丛」，回忆当年携手同游。"},
+    {"id":"xj2_lts2-next-3","type":"next","poemId":"xj2_lts2","difficulty":2,"prompt":"今年花胜去年红，______。","answer":"可惜明年花更好","options":["可惜明年花更好","知与谁同","聚散苦匆匆","游遍芳丛"],"explain":"出自《浪淘沙（把酒祝东风）》第九句，花更好而人难聚。"},
+    {"id":"xj2_lts2-fill-1","type":"fill","poemId":"xj2_lts2","difficulty":2,"prompt":"把酒祝东□","answer":"风","options":["风","君","春","楼","友","花"],"explain":"「把酒祝东风」的「风」字点明祝祷的对象是春风。"},
+    {"id":"xj2_lts2-fill-2","type":"fill","poemId":"xj2_lts2","difficulty":2,"prompt":"聚散苦匆□","answer":"匆","options":["匆","忙","迫","切","促","短"],"explain":"「聚散苦匆匆」的「匆」字叹聚散太速，遗憾无穷。"},
+    {"id":"xj2_lts2-author-1","type":"author","poemId":"xj2_lts2","difficulty":1,"prompt":"《浪淘沙（把酒祝东风）》的作者是？","answer":"欧阳修","options":["欧阳修","晏殊","苏轼","秦观"],"explain":"《浪淘沙·把酒祝东风》是欧阳修与友人同游洛阳时的惜春之作。"},
+    {"id":"xj2_lts2-meaning-1","type":"meaning","poemId":"xj2_lts2","difficulty":2,"prompt":"「且共从容」的「从容」是？","answer":"留连、多停留一会儿","options":["留连、多停留一会儿","不慌不忙","举止大方","时间宽裕"],"explain":"「从容」在这里是留连、逗留，请东风多陪伴一会儿。"},
+    {"id":"xj2_lts2-judge-1","type":"judge","poemId":"xj2_lts2","difficulty":1,"prompt":"判断：「可惜明年花更好」是《浪淘沙（把酒祝东风）》中的句子。","claimLine":"可惜明年花更好","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《浪淘沙（把酒祝东风）》第九句，叹明年花好而人未必同赏。"},
+    {"id":"xj2_lts2-judge-2","type":"judge","poemId":"xj2_lts2","difficulty":1,"prompt":"判断：「化作春泥更护花」是《浪淘沙（把酒祝东风）》中的句子。","claimLine":"化作春泥更护花","claimOk":false,"answer":"错","options":["对","错"],"explain":"「化作春泥更护花」出自龚自珍《己亥杂诗（其五）》，不在本词中。"},
+    {"id":"xj2_lts2-order-1","type":"order","poemId":"xj2_lts2","difficulty":2,"prompt":"把《浪淘沙（把酒祝东风）》的下面四句按原诗顺序排好","items":["游遍芳丛","把酒祝东风","此恨无穷","总是当时携手处"],"answer":[1,3,0,2],"options":["游遍芳丛","把酒祝东风","此恨无穷","总是当时携手处"],"explain":"原词顺序：把酒祝东风—总是当时携手处—游遍芳丛—此恨无穷。"},
+    {"id":"xj2_lts2-trans-1","type":"trans","poemId":"xj2_lts2","difficulty":2,"prompt":"今年的花开得比去年更加红艳。","answer":"今年花胜去年红","options":["今年花胜去年红","可惜明年花更好","游遍芳丛","聚散苦匆匆"],"explain":"「今年花胜去年红」意为今年花开得胜过去年。"},
+    {"id":"xj2_lts2-scene-1","type":"scene","poemId":"xj2_lts2","difficulty":2,"prompt":"「可惜明年花更好，知与谁同」流露的是？","answer":"对聚散无常的感伤","options":["对聚散无常的感伤","对花开的喜悦","对友人的嫉妒","对洛阳的赞美"],"explain":"明年花更好却不知与谁同赏，流露聚散无常的感伤。"},
+
+    {"id":"xj2_wyx-next-1","type":"next","poemId":"xj2_wyx","difficulty":1,"prompt":"朱雀桥边野草花，______。","answer":"乌衣巷口夕阳斜","options":["乌衣巷口夕阳斜","旧时王谢堂前燕","飞入寻常百姓家","人约黄昏后"],"explain":"出自《乌衣巷》第二句：「乌衣巷口夕阳斜」，写巷口的冷落斜阳。"},
+    {"id":"xj2_wyx-next-2","type":"next","poemId":"xj2_wyx","difficulty":1,"prompt":"乌衣巷口夕阳斜，______。","answer":"旧时王谢堂前燕","options":["旧时王谢堂前燕","飞入寻常百姓家","朱雀桥边野草花","江雨霏霏江草齐"],"explain":"出自《乌衣巷》第三句，镜头由巷口转到旧时的燕子。"},
+    {"id":"xj2_wyx-next-3","type":"next","poemId":"xj2_wyx","difficulty":2,"prompt":"旧时王谢堂前燕，______。","answer":"飞入寻常百姓家","options":["飞入寻常百姓家","乌衣巷口夕阳斜","六朝如梦鸟空啼","依旧烟笼十里堤"],"explain":"出自《乌衣巷》末句：「飞入寻常百姓家」，燕子换主写豪门衰落。"},
+    {"id":"xj2_wyx-fill-1","type":"fill","poemId":"xj2_wyx","difficulty":2,"prompt":"朱雀桥边野草□","answer":"花","options":["花","生","长","深","乱","发"],"explain":"「朱雀桥边野草花」的「花」字写野草开花，昔日繁华处今已荒凉。"},
+    {"id":"xj2_wyx-fill-2","type":"fill","poemId":"xj2_wyx","difficulty":2,"prompt":"飞入寻常百姓□","answer":"家","options":["家","门","户","屋","院","堂"],"explain":"「飞入寻常百姓家」的「家」字与「堂前」对照，见豪门已去。"},
+    {"id":"xj2_wyx-author-1","type":"author","poemId":"xj2_wyx","difficulty":1,"prompt":"《乌衣巷》的作者是？","answer":"刘禹锡","options":["刘禹锡","杜牧","韦庄","许浑"],"explain":"《乌衣巷》是刘禹锡《金陵五题》之一，怀古名篇。"},
+    {"id":"xj2_wyx-meaning-1","type":"meaning","poemId":"xj2_wyx","difficulty":2,"prompt":"「旧时王谢堂前燕」的「王谢」指？","answer":"东晋王、谢两大豪门","options":["东晋王、谢两大豪门","两位姓王谢的诗人","王府和谢府两家酒楼","燕子的旧主"],"explain":"「王谢」指东晋王导、谢安两大豪门望族。"},
+    {"id":"xj2_wyx-judge-1","type":"judge","poemId":"xj2_wyx","difficulty":1,"prompt":"判断：「乌衣巷口夕阳斜」是《乌衣巷》中的句子。","claimLine":"乌衣巷口夕阳斜","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《乌衣巷》第二句，写巷口斜阳的冷落。"},
+    {"id":"xj2_wyx-judge-2","type":"judge","poemId":"xj2_wyx","difficulty":1,"prompt":"判断：「去年今日此门中」是《乌衣巷》中的句子。","claimLine":"去年今日此门中","claimOk":false,"answer":"错","options":["对","错"],"explain":"「去年今日此门中」出自崔护《题都城南庄》，不在《乌衣巷》中。"},
+    {"id":"xj2_wyx-order-1","type":"order","poemId":"xj2_wyx","difficulty":2,"prompt":"把《乌衣巷》的下面四句按原诗顺序排好","items":["飞入寻常百姓家","朱雀桥边野草花","旧时王谢堂前燕","乌衣巷口夕阳斜"],"answer":[1,3,2,0],"options":["飞入寻常百姓家","朱雀桥边野草花","旧时王谢堂前燕","乌衣巷口夕阳斜"],"explain":"原诗顺序：朱雀桥边野草花—乌衣巷口夕阳斜—旧时王谢堂前燕—飞入寻常百姓家。"},
+    {"id":"xj2_wyx-trans-1","type":"trans","poemId":"xj2_wyx","difficulty":2,"prompt":"乌衣巷口的夕阳，正斜斜地照着。","answer":"乌衣巷口夕阳斜","options":["乌衣巷口夕阳斜","朱雀桥边野草花","旧时王谢堂前燕","依旧烟笼十里堤"],"explain":"「乌衣巷口夕阳斜」意为斜阳照着冷落的巷口。"},
+    {"id":"xj2_wyx-scene-1","type":"scene","poemId":"xj2_wyx","difficulty":2,"prompt":"《乌衣巷》借燕子换主表达的主题是？","answer":"豪门权贵的衰落","options":["豪门权贵的衰落","燕子迁徙的习性","春天景色的美好","百姓生活的安乐"],"explain":"燕子依旧而堂主已换，写的是豪门权贵的衰落。"}
+  ],
+  "skipped": []
+}

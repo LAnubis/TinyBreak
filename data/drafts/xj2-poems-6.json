@@ -1,0 +1,147 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_zzc", "title": "竹枝词（其一）", "author": "刘禹锡", "dynasty": "唐", "stage": "初中",
+      "theme": ["民歌", "爱情"],
+      "lines": ["杨柳青青江水平", "闻郎江上唱歌声", "东边日出西边雨", "道是无晴却有晴"],
+      "pinyinLines": ["yáng liǔ qīng qīng jiāng shuǐ píng", "wén láng jiāng shàng chàng gē shēng", "dōng biān rì chū xī biān yǔ", "dào shì wú qíng què yǒu qíng"],
+      "variants": ["「唱歌声」一作「踏歌声」"],
+      "notes": [
+        { "word": "竹枝词", "gloss": "巴渝一带的民歌名，刘禹锡依调填词。" },
+        { "word": "晴", "gloss": "谐音「情」，一语双关。" },
+        { "word": "道是", "gloss": "说是。" }
+      ],
+      "translation": "杨柳青青，江水又平又满，听见情郎在江上唱歌的声音。东边出着太阳，西边却下着雨，说是无晴（情）吧，却又有晴（情）。",
+      "appreciation": "「晴」谐「情」，把少女又疑又喜的心思挂在天气上；民歌口吻一问一答，清新直白却回味不尽。",
+      "sources": ["维基文库·全唐诗·刘禹锡（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·竹枝词二首（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_hd", "title": "邯郸冬至夜思家", "author": "白居易", "dynasty": "唐", "stage": "初中",
+      "theme": ["思乡", "冬至"],
+      "lines": ["邯郸驿里逢冬至", "抱膝灯前影伴身", "想得家中夜深坐", "还应说着远行人"],
+      "pinyinLines": ["hán dān yì lǐ féng dōng zhì", "bào xī dēng qián yǐng bàn shēn", "xiǎng dé jiā zhōng yè shēn zuò", "hái yìng shuō zhe yuǎn xíng rén"],
+      "variants": [],
+      "notes": [
+        { "word": "驿", "gloss": "驿站，古代传递文书人员途中住宿之处。" },
+        { "word": "抱膝", "gloss": "双手抱膝而坐，写独坐无聊。" },
+        { "word": "远行人", "gloss": "离家在外的人，诗人自指。" }
+      ],
+      "translation": "在邯郸的驿站里恰逢冬至，抱着双膝坐在灯前，只有影子相伴。想来家中的亲人夜深还坐在一起，应该正说着我这个远行在外的人。",
+      "appreciation": "不写自己思家，反写家人围坐念着自己；「影伴身」的孤与「说着远行人」的暖隔着千里相照。",
+      "sources": ["维基文库·全唐诗·白居易（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·邯郸冬至夜思家（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_xs2", "title": "相思", "author": "王维", "dynasty": "唐", "stage": "初中",
+      "theme": ["相思", "咏物"],
+      "lines": ["红豆生南国", "春来发几枝", "愿君多采撷", "此物最相思"],
+      "pinyinLines": ["hóng dòu shēng nán guó", "chūn lái fā jǐ zhī", "yuàn jūn duō cǎi xié", "cǐ wù zuì xiāng sī"],
+      "variants": [],
+      "notes": [
+        { "word": "红豆", "gloss": "又名相思子，古人常用以象征相思。" },
+        { "word": "采撷", "gloss": "采摘。" },
+        { "word": "此物", "gloss": "指红豆。" }
+      ],
+      "translation": "红豆生长在南方，春天来了又发几枝新条。希望你多采摘一些，因为它最能寄托相思。",
+      "appreciation": "全诗只说红豆，不说相思之苦，末句「此物最相思」一点即收，把感情托给一粒豆子，含蓄又明亮。",
+      "sources": ["维基文库·全唐诗·王维（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·相思（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_szsb", "title": "山中送别", "author": "王维", "dynasty": "唐", "stage": "初中",
+      "theme": ["送别", "期盼"],
+      "lines": ["山中相送罢", "日暮掩柴扉", "春草明年绿", "王孙归不归"],
+      "pinyinLines": ["shān zhōng xiāng sòng bà", "rì mù yǎn chái fēi", "chūn cǎo míng nián lǜ", "wáng sūn guī bù guī"],
+      "variants": [],
+      "notes": [
+        { "word": "柴扉", "gloss": "柴门。" },
+        { "word": "王孙", "gloss": "对友人的尊称，这里指所送的人。" },
+        { "word": "归不归", "gloss": "回不回来。" }
+      ],
+      "translation": "在山中送走了友人，天黑时轻轻掩上柴门。到明年春草再绿的时候，你回不回来呢？",
+      "appreciation": "送别诗不写送时的酒泪，只写「掩柴扉」的静和「归不归」的一问，把牵挂留到来年春草绿时。",
+      "sources": ["维基文库·全唐诗·王维（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·山中送别（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_wzzs", "title": "杂诗（其二）", "author": "王维", "dynasty": "唐", "stage": "初中",
+      "theme": ["思乡", "梅花"],
+      "lines": ["君自故乡来", "应知故乡事", "来日绮窗前", "寒梅著花未"],
+      "pinyinLines": ["jūn zì gù xiāng lái", "yīng zhī gù xiāng shì", "lái rì qǐ chuāng qián", "hán méi zhuó huā wèi"],
+      "variants": [],
+      "notes": [
+        { "word": "来日", "gloss": "来的时候。" },
+        { "word": "绮窗", "gloss": "雕饰花纹的窗子。" },
+        { "word": "著花未", "gloss": "开花没有。著，zhuó，开花。" }
+      ],
+      "translation": "你刚从故乡来，应该知道故乡的事情。你来的时候，那雕花窗前的寒梅，开了没有？",
+      "appreciation": "千言万语只问一树梅花：不问家计、不问人情，一问「著花未」，乡思全藏在窗前那枝梅里。",
+      "sources": ["维基文库·全唐诗·王维（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·杂诗三首（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_zzc-next-1","type":"next","poemId":"xj2_zzc","difficulty":1,"prompt":"杨柳青青江水平，______。","answer":"闻郎江上唱歌声","options":["闻郎江上唱歌声","东边日出西边雨","道是无晴却有晴","嫁与弄潮儿"],"explain":"出自《竹枝词（其一）》第二句：「闻郎江上唱歌声」，写江边听到情郎歌声。"},
+    {"id":"xj2_zzc-next-2","type":"next","poemId":"xj2_zzc","difficulty":1,"prompt":"闻郎江上唱歌声，______。","answer":"东边日出西边雨","options":["东边日出西边雨","道是无晴却有晴","杨柳青青江水平","朝朝误妾期"],"explain":"出自《竹枝词（其一）》第三句，以天气的阴晴不定写心情。"},
+    {"id":"xj2_zzc-next-3","type":"next","poemId":"xj2_zzc","difficulty":1,"prompt":"东边日出西边雨，______。","answer":"道是无晴却有晴","options":["道是无晴却有晴","闻郎江上唱歌声","杨柳青青江水平","早知潮有信"],"explain":"出自《竹枝词（其一）》末句，「晴」谐音「情」，一语双关。"},
+    {"id":"xj2_zzc-fill-1","type":"fill","poemId":"xj2_zzc","difficulty":2,"prompt":"杨柳青青江水□","answer":"平","options":["平","清","静","满","绿","宽"],"explain":"「杨柳青青江水平」的「平」字写春江水满而平，景物明丽。"},
+    {"id":"xj2_zzc-fill-2","type":"fill","poemId":"xj2_zzc","difficulty":2,"prompt":"道是无晴却有□","answer":"晴","options":["晴","情","心","意","爱","声"],"explain":"「道是无晴却有晴」的「晴」字谐音「情」，是全诗的双关所在。"},
+    {"id":"xj2_zzc-author-1","type":"author","poemId":"xj2_zzc","difficulty":1,"prompt":"《竹枝词（其一）》的作者是？","answer":"刘禹锡","options":["刘禹锡","白居易","张志和","韦庄"],"explain":"《竹枝词二首》是刘禹锡任夔州刺史时仿巴渝民歌所作。"},
+    {"id":"xj2_zzc-meaning-1","type":"meaning","poemId":"xj2_zzc","difficulty":2,"prompt":"「道是无晴却有晴」的「晴」双关什么？","answer":"「情」（情意）","options":["「情」（情意）","天气晴朗","心情愉快","眼睛"],"explain":"「晴」谐音「情」，表面说天气，实则说情意。"},
+    {"id":"xj2_zzc-judge-1","type":"judge","poemId":"xj2_zzc","difficulty":1,"prompt":"判断：「东边日出西边雨」是《竹枝词（其一）》中的句子。","claimLine":"东边日出西边雨","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《竹枝词（其一）》第三句，写天气阴晴不定。"},
+    {"id":"xj2_zzc-judge-2","type":"judge","poemId":"xj2_zzc","difficulty":1,"prompt":"判断：「天涯若比邻」是《竹枝词（其一）》中的句子。","claimLine":"天涯若比邻","claimOk":false,"answer":"错","options":["对","错"],"explain":"「天涯若比邻」出自王勃《送杜少府之任蜀州》，不在《竹枝词》中。"},
+    {"id":"xj2_zzc-order-1","type":"order","poemId":"xj2_zzc","difficulty":2,"prompt":"把《竹枝词（其一）》的下面四句按原诗顺序排好","items":["道是无晴却有晴","杨柳青青江水平","东边日出西边雨","闻郎江上唱歌声"],"answer":[1,3,2,0],"options":["道是无晴却有晴","杨柳青青江水平","东边日出西边雨","闻郎江上唱歌声"],"explain":"原诗顺序：杨柳青青江水平—闻郎江上唱歌声—东边日出西边雨—道是无晴却有晴。"},
+    {"id":"xj2_zzc-trans-1","type":"trans","poemId":"xj2_zzc","difficulty":2,"prompt":"听见情郎在江上唱歌的声音。","answer":"闻郎江上唱歌声","options":["闻郎江上唱歌声","杨柳青青江水平","东边日出西边雨","嫁与弄潮儿"],"explain":"「闻郎江上唱歌声」意为听见心上人在江上唱着歌。"},
+    {"id":"xj2_zzc-scene-1","type":"scene","poemId":"xj2_zzc","difficulty":2,"prompt":"「杨柳青青江水平」描绘的景物时节是？","answer":"春日的江边","options":["春日的江边","秋日的山间","夏夜的水乡","冬日的渡口"],"explain":"杨柳青青、江水涨平，正是春日江边的明丽景色。"},
+
+    {"id":"xj2_hd-next-1","type":"next","poemId":"xj2_hd","difficulty":1,"prompt":"邯郸驿里逢冬至，______。","answer":"抱膝灯前影伴身","options":["抱膝灯前影伴身","想得家中夜深坐","还应说着远行人","寒梅著花未"],"explain":"出自《邯郸冬至夜思家》第二句：「抱膝灯前影伴身」，写驿馆独坐的孤寂。"},
+    {"id":"xj2_hd-next-2","type":"next","poemId":"xj2_hd","difficulty":1,"prompt":"抱膝灯前影伴身，______。","answer":"想得家中夜深坐","options":["想得家中夜深坐","还应说着远行人","邯郸驿里逢冬至","日暮掩柴扉"],"explain":"出自《邯郸冬至夜思家》第三句，转笔写家中亲人。"},
+    {"id":"xj2_hd-next-3","type":"next","poemId":"xj2_hd","difficulty":1,"prompt":"想得家中夜深坐，______。","answer":"还应说着远行人","options":["还应说着远行人","抱膝灯前影伴身","春草明年绿","君自故乡来"],"explain":"出自《邯郸冬至夜思家》末句：「还应说着远行人」，写家人念己。"},
+    {"id":"xj2_hd-fill-1","type":"fill","poemId":"xj2_hd","difficulty":2,"prompt":"抱膝灯前影伴□","answer":"身","options":["身","人","灯","夜","坐","形"],"explain":"「抱膝灯前影伴身」的「身」字写只有影子陪着自己。"},
+    {"id":"xj2_hd-fill-2","type":"fill","poemId":"xj2_hd","difficulty":2,"prompt":"还应说着远行□","answer":"人","options":["人","客","子","者","翁","夫"],"explain":"「还应说着远行人」的「人」字指诗人自己，家人正念着他。"},
+    {"id":"xj2_hd-author-1","type":"author","poemId":"xj2_hd","difficulty":1,"prompt":"《邯郸冬至夜思家》的作者是？","answer":"白居易","options":["白居易","杜甫","王维","孟郊"],"explain":"《邯郸冬至夜思家》是白居易冬至客居邯郸驿所作。"},
+    {"id":"xj2_hd-meaning-1","type":"meaning","poemId":"xj2_hd","difficulty":2,"prompt":"「抱膝灯前影伴身」写的是？","answer":"独坐驿馆只有影子相伴的孤独","options":["独坐驿馆只有影子相伴的孤独","灯下读书的专注","与影子游戏的童趣","等待家人的焦急"],"explain":"「影伴身」写灯前独坐、形影相吊的孤独。"},
+    {"id":"xj2_hd-judge-1","type":"judge","poemId":"xj2_hd","difficulty":1,"prompt":"判断：「想得家中夜深坐」是《邯郸冬至夜思家》中的句子。","claimLine":"想得家中夜深坐","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《邯郸冬至夜思家》第三句，从对面写家人。"},
+    {"id":"xj2_hd-judge-2","type":"judge","poemId":"xj2_hd","difficulty":1,"prompt":"判断：「低头思故乡」是《邯郸冬至夜思家》中的句子。","claimLine":"低头思故乡","claimOk":false,"answer":"错","options":["对","错"],"explain":"「低头思故乡」出自李白《静夜思》，不在《邯郸冬至夜思家》中。"},
+    {"id":"xj2_hd-order-1","type":"order","poemId":"xj2_hd","difficulty":2,"prompt":"把《邯郸冬至夜思家》的下面四句按原诗顺序排好","items":["还应说着远行人","邯郸驿里逢冬至","想得家中夜深坐","抱膝灯前影伴身"],"answer":[1,3,2,0],"options":["还应说着远行人","邯郸驿里逢冬至","想得家中夜深坐","抱膝灯前影伴身"],"explain":"原诗顺序：邯郸驿里逢冬至—抱膝灯前影伴身—想得家中夜深坐—还应说着远行人。"},
+    {"id":"xj2_hd-trans-1","type":"trans","poemId":"xj2_hd","difficulty":2,"prompt":"抱着双膝坐在灯前，只有自己的影子相伴。","answer":"抱膝灯前影伴身","options":["抱膝灯前影伴身","邯郸驿里逢冬至","想得家中夜深坐","低头思故乡"],"explain":"「抱膝灯前影伴身」意为灯前独坐，形影相吊。"},
+    {"id":"xj2_hd-scene-1","type":"scene","poemId":"xj2_hd","difficulty":2,"prompt":"「想得家中夜深坐，还应说着远行人」运用的写法是？","answer":"从对面落笔（曲笔）","options":["从对面落笔（曲笔）","直抒胸臆","借景抒情","托物言志"],"explain":"不写自己思家，反写家人说自己，是从对面落笔的曲笔。"},
+
+    {"id":"xj2_xs2-next-1","type":"next","poemId":"xj2_xs2","difficulty":1,"prompt":"红豆生南国，______。","answer":"春来发几枝","options":["春来发几枝","愿君多采撷","此物最相思","寒梅著花未"],"explain":"出自《相思》第二句：「春来发几枝」，写红豆逢春发枝。"},
+    {"id":"xj2_xs2-next-2","type":"next","poemId":"xj2_xs2","difficulty":1,"prompt":"春来发几枝，______。","answer":"愿君多采撷","options":["愿君多采撷","此物最相思","红豆生南国","来日绮窗前"],"explain":"出自《相思》第三句：「愿君多采撷」，劝友人多采红豆。"},
+    {"id":"xj2_xs2-next-3","type":"next","poemId":"xj2_xs2","difficulty":1,"prompt":"愿君多采撷，______。","answer":"此物最相思","options":["此物最相思","红豆生南国","春来发几枝","王孙归不归"],"explain":"出自《相思》末句：「此物最相思」，点明红豆寓意。"},
+    {"id":"xj2_xs2-fill-1","type":"fill","poemId":"xj2_xs2","difficulty":2,"prompt":"红豆生南□","answer":"国","options":["国","园","山","方","土","洲"],"explain":"「红豆生南国」的「国」字指南方，红豆是南方风物。"},
+    {"id":"xj2_xs2-fill-2","type":"fill","poemId":"xj2_xs2","difficulty":2,"prompt":"愿君多采□","answer":"撷","options":["撷","摘","取","折","收","得"],"explain":"「愿君多采撷」的「撷」字是采摘之意，劝君多采红豆寄相思。"},
+    {"id":"xj2_xs2-author-1","type":"author","poemId":"xj2_xs2","difficulty":1,"prompt":"《相思》的作者是？","answer":"王维","options":["王维","李白","杜甫","李商隐"],"explain":"《相思》是王维托物寄情的五绝名篇。"},
+    {"id":"xj2_xs2-meaning-1","type":"meaning","poemId":"xj2_xs2","difficulty":1,"prompt":"「愿君多采撷」的「采撷」是？","answer":"摘取","options":["摘取","挑选","购买","收藏"],"explain":"「采撷」即采摘，劝友人多采红豆以寄相思。"},
+    {"id":"xj2_xs2-judge-1","type":"judge","poemId":"xj2_xs2","difficulty":1,"prompt":"判断：「此物最相思」是《相思》中的句子。","claimLine":"此物最相思","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《相思》末句，点明红豆寄相思。"},
+    {"id":"xj2_xs2-judge-2","type":"judge","poemId":"xj2_xs2","difficulty":1,"prompt":"判断：「独坐幽篁里」是《相思》中的句子。","claimLine":"独坐幽篁里","claimOk":false,"answer":"错","options":["对","错"],"explain":"「独坐幽篁里」出自王维《竹里馆》，不在《相思》中。"},
+    {"id":"xj2_xs2-order-1","type":"order","poemId":"xj2_xs2","difficulty":2,"prompt":"把《相思》的下面四句按原诗顺序排好","items":["愿君多采撷","红豆生南国","此物最相思","春来发几枝"],"answer":[1,3,0,2],"options":["愿君多采撷","红豆生南国","此物最相思","春来发几枝"],"explain":"原诗顺序：红豆生南国—春来发几枝—愿君多采撷—此物最相思。"},
+    {"id":"xj2_xs2-trans-1","type":"trans","poemId":"xj2_xs2","difficulty":2,"prompt":"希望你多采摘一些红豆。","answer":"愿君多采撷","options":["愿君多采撷","红豆生南国","此物最相思","春来发几枝"],"explain":"「愿君多采撷」意为希望你多采红豆，寄托相思。"},
+    {"id":"xj2_xs2-scene-1","type":"scene","poemId":"xj2_xs2","difficulty":2,"prompt":"「红豆」在诗中象征什么？","answer":"相思之情","options":["相思之情","丰收的喜悦","长寿吉祥","离别的哀伤"],"explain":"红豆又名相思子，在诗中象征相思之情。"},
+
+    {"id":"xj2_szsb-next-1","type":"next","poemId":"xj2_szsb","difficulty":1,"prompt":"山中相送罢，______。","answer":"日暮掩柴扉","options":["日暮掩柴扉","春草明年绿","王孙归不归","寒梅著花未"],"explain":"出自《山中送别》第二句：「日暮掩柴扉」，写送罢友人掩门独处。"},
+    {"id":"xj2_szsb-next-2","type":"next","poemId":"xj2_szsb","difficulty":1,"prompt":"日暮掩柴扉，______。","answer":"春草明年绿","options":["春草明年绿","王孙归不归","山中相送罢","君自故乡来"],"explain":"出自《山中送别》第三句，由眼前转到来年春草。"},
+    {"id":"xj2_szsb-next-3","type":"next","poemId":"xj2_szsb","difficulty":1,"prompt":"春草明年绿，______。","answer":"王孙归不归","options":["王孙归不归","日暮掩柴扉","山中相送罢","应知故乡事"],"explain":"出自《山中送别》末句：「王孙归不归」，以问句寄托期盼。"},
+    {"id":"xj2_szsb-fill-1","type":"fill","poemId":"xj2_szsb","difficulty":2,"prompt":"日暮掩柴□","answer":"扉","options":["扉","门","户","窗","帘","扇"],"explain":"「日暮掩柴扉」的「扉」字写掩上柴门，送别后的寂静尽出。"},
+    {"id":"xj2_szsb-fill-2","type":"fill","poemId":"xj2_szsb","difficulty":2,"prompt":"春草明年□","answer":"绿","options":["绿","青","生","发","长","荣"],"explain":"「春草明年绿」的「绿」字以草色为期，寄托重逢的盼望。"},
+    {"id":"xj2_szsb-author-1","type":"author","poemId":"xj2_szsb","difficulty":1,"prompt":"《山中送别》的作者是？","answer":"王维","options":["王维","孟浩然","李白","杜甫"],"explain":"《山中送别》是王维送别诗中的短章名作。"},
+    {"id":"xj2_szsb-meaning-1","type":"meaning","poemId":"xj2_szsb","difficulty":2,"prompt":"「王孙归不归」的「王孙」指？","answer":"所送的友人","options":["所送的友人","王家的孙子","贵族子弟","诗人自己"],"explain":"「王孙」是尊称，这里指诗人所送的友人。"},
+    {"id":"xj2_szsb-judge-1","type":"judge","poemId":"xj2_szsb","difficulty":1,"prompt":"判断：「春草明年绿」是《山中送别》中的句子。","claimLine":"春草明年绿","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《山中送别》第三句，以明年草绿寄重逢之望。"},
+    {"id":"xj2_szsb-judge-2","type":"judge","poemId":"xj2_szsb","difficulty":1,"prompt":"判断：「春风吹又生」是《山中送别》中的句子。","claimLine":"春风吹又生","claimOk":false,"answer":"错","options":["对","错"],"explain":"「春风吹又生」出自白居易《赋得古原草送别》，不在《山中送别》中。"},
+    {"id":"xj2_szsb-order-1","type":"order","poemId":"xj2_szsb","difficulty":2,"prompt":"把《山中送别》的下面四句按原诗顺序排好","items":["王孙归不归","山中相送罢","春草明年绿","日暮掩柴扉"],"answer":[1,3,2,0],"options":["王孙归不归","山中相送罢","春草明年绿","日暮掩柴扉"],"explain":"原诗顺序：山中相送罢—日暮掩柴扉—春草明年绿—王孙归不归。"},
+    {"id":"xj2_szsb-trans-1","type":"trans","poemId":"xj2_szsb","difficulty":2,"prompt":"天黑时轻轻掩上柴门。","answer":"日暮掩柴扉","options":["日暮掩柴扉","山中相送罢","春草明年绿","王孙归不归"],"explain":"「日暮掩柴扉」意为黄昏时掩上柴门，写送别后的孤寂。"},
+    {"id":"xj2_szsb-scene-1","type":"scene","poemId":"xj2_szsb","difficulty":2,"prompt":"《山中送别》把离别后的牵挂寄托在什么时节？","answer":"明年春草再绿之时","options":["明年春草再绿之时","当夜的月光","秋风起时","重阳登高日"],"explain":"「春草明年绿」把重逢的盼望寄托在来年草绿之时。"},
+
+    {"id":"xj2_wzzs-next-1","type":"next","poemId":"xj2_wzzs","difficulty":1,"prompt":"君自故乡来，______。","answer":"应知故乡事","options":["应知故乡事","来日绮窗前","寒梅著花未","王孙归不归"],"explain":"出自《杂诗（其二）》第二句：「应知故乡事」，急切询问故乡消息。"},
+    {"id":"xj2_wzzs-next-2","type":"next","poemId":"xj2_wzzs","difficulty":1,"prompt":"应知故乡事，______。","answer":"来日绮窗前","options":["来日绮窗前","寒梅著花未","君自故乡来","抱膝灯前影伴身"],"explain":"出自《杂诗（其二）》第三句，把话题引到绮窗前的寒梅。"},
+    {"id":"xj2_wzzs-next-3","type":"next","poemId":"xj2_wzzs","difficulty":1,"prompt":"来日绮窗前，______。","answer":"寒梅著花未","options":["寒梅著花未","应知故乡事","君自故乡来","还应说着远行人"],"explain":"出自《杂诗（其二）》末句：「寒梅著花未」，只问一树梅花。"},
+    {"id":"xj2_wzzs-fill-1","type":"fill","poemId":"xj2_wzzs","difficulty":2,"prompt":"君自故乡□","answer":"来","options":["来","归","去","回","出","行"],"explain":"「君自故乡来」的「来」字点明友人刚从故乡来。"},
+    {"id":"xj2_wzzs-fill-2","type":"fill","poemId":"xj2_wzzs","difficulty":2,"prompt":"寒梅著花□","answer":"未","options":["未","开","否","无","了","落"],"explain":"「寒梅著花未」的「未」字以问句收束，含蓄问花实为问乡。"},
+    {"id":"xj2_wzzs-author-1","type":"author","poemId":"xj2_wzzs","difficulty":1,"prompt":"《杂诗（其二）》（君自故乡来）的作者是？","answer":"王维","options":["王维","孟浩然","李白","杜甫"],"explain":"《杂诗三首（其二）》是王维的思乡短章。"},
+    {"id":"xj2_wzzs-meaning-1","type":"meaning","poemId":"xj2_wzzs","difficulty":2,"prompt":"「寒梅著花未」的「著花」是？","answer":"开花","options":["开花","戴上花饰","写下花字","花已落下"],"explain":"「著花」即开花，问寒梅开了没有。"},
+    {"id":"xj2_wzzs-judge-1","type":"judge","poemId":"xj2_wzzs","difficulty":1,"prompt":"判断：「应知故乡事」是《杂诗（其二）》中的句子。","claimLine":"应知故乡事","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《杂诗（其二）》第二句，写向故乡来人打听消息。"},
+    {"id":"xj2_wzzs-judge-2","type":"judge","poemId":"xj2_wzzs","difficulty":1,"prompt":"判断：「君问归期未有期」是《杂诗（其二）》中的句子。","claimLine":"君问归期未有期","claimOk":false,"answer":"错","options":["对","错"],"explain":"「君问归期未有期」出自李商隐《夜雨寄北》，不在《杂诗（其二）》中。"},
+    {"id":"xj2_wzzs-order-1","type":"order","poemId":"xj2_wzzs","difficulty":2,"prompt":"把《杂诗（其二）》的下面四句按原诗顺序排好","items":["寒梅著花未","君自故乡来","来日绮窗前","应知故乡事"],"answer":[1,3,2,0],"options":["寒梅著花未","君自故乡来","来日绮窗前","应知故乡事"],"explain":"原诗顺序：君自故乡来—应知故乡事—来日绮窗前—寒梅著花未。"},
+    {"id":"xj2_wzzs-trans-1","type":"trans","poemId":"xj2_wzzs","difficulty":2,"prompt":"你刚从故乡来，应该知道故乡的事情。","answer":"应知故乡事","options":["应知故乡事","君自故乡来","寒梅著花未","来日绮窗前"],"explain":"「应知故乡事」意为故乡来人理应知道故乡近况。"},
+    {"id":"xj2_wzzs-scene-1","type":"scene","poemId":"xj2_wzzs","difficulty":2,"prompt":"「寒梅著花未」一问寄托的是？","answer":"对故乡的深切思念","options":["对故乡的深切思念","对梅花品种的好奇","对园艺的兴趣","对友人的责备"],"explain":"借问窗前寒梅开否，寄托对故乡的深切思念。"}
+  ],
+  "skipped": []
+}

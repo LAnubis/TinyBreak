@@ -1,0 +1,3889 @@
+{
+ "stage": "家长",
+ "poems": [
+  {
+   "id": "xx_moyuer",
+   "title": "摸鱼儿（更能消几番风雨）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "惜春",
+    "政治忧愤"
+   ],
+   "lines": [
+    "更能消、几番风雨",
+    "匆匆春又归去",
+    "惜春长怕花开早",
+    "何况落红无数",
+    "春且住",
+    "见说道、天涯芳草无归路",
+    "怨春不语",
+    "算只有殷勤",
+    "画檐蛛网",
+    "尽日惹飞絮",
+    "长门事",
+    "准拟佳期又误",
+    "蛾眉曾有人妒",
+    "千金纵买相如赋",
+    "脉脉此情谁诉",
+    "君莫舞",
+    "君不见、玉环飞燕皆尘土",
+    "闲愁最苦",
+    "休去倚危栏",
+    "斜阳正在",
+    "烟柳断肠处"
+   ],
+   "pinyinLines": [
+    "gèng néng xiāo、jǐ fān fēng yǔ",
+    "cōng cōng chūn yòu guī qù",
+    "xī chūn cháng pà huā kāi zǎo",
+    "hé kuàng luò hóng wú shù",
+    "chūn qiě zhù",
+    "jiàn shuō dào、tiān yá fāng cǎo wú guī lù",
+    "yuàn chūn bù yǔ",
+    "suàn zhǐ yǒu yīn qín",
+    "huà yán zhū wǎng",
+    "jìn rì rě fēi xù",
+    "cháng mén shì",
+    "zhǔn nǐ jiā qī yòu wù",
+    "é méi céng yǒu rén dù",
+    "qiān jīn zòng mǎi xiāng rú fù",
+    "mò mò cǐ qíng shuí sù",
+    "jūn mò wǔ",
+    "jūn bú jiàn、yù huán fēi yàn jiē chén tǔ",
+    "xián chóu zuì kǔ",
+    "xiū qù yǐ wēi lán",
+    "xié yáng zhèng zài",
+    "yān liǔ duàn cháng chù"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "长门事",
+     "gloss": "汉武帝陈皇后失宠居长门宫，司马相如作《长门赋》。"
+    },
+    {
+     "word": "蛾眉",
+     "gloss": "美人，词人自喻。"
+    },
+    {
+     "word": "玉环飞燕",
+     "gloss": "杨玉环、赵飞燕，皆恃宠而骄，不得善终。"
+    }
+   ],
+   "translation": "还能经得起几番风雨？匆匆地春天又归去了。惜春常怕花开得太早，何况如今落红无数。春天且留步，听说天涯芳草已遮断你的归路。怨春天不作声息，算来只有画檐下的蛛网，整天殷勤地沾惹飞絮。长门宫的旧事，约好的佳期又误，貌美之人总遭人嫉妒。纵然花千金买到相如的《长门赋》，这脉脉深情向谁诉说。君且莫得意起舞，你没看见杨玉环、赵飞燕都化作了尘土。闲愁最苦。别去倚高楼栏杆，斜阳正照在烟柳凄迷的断肠之处。",
+   "appreciation": "惜春词而藏政治忧愤：以蛾眉见妒自比，以玉环飞燕警告得势者；「斜阳正在，烟柳断肠处」以景结情，据说宋孝宗读此词不悦。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《摸鱼儿》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji",
+   "title": "水龙吟（登建康赏心亭）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "壮志难酬",
+    "登临"
+   ],
+   "lines": [
+    "楚天千里清秋",
+    "水随天去秋无际",
+    "遥岑远目",
+    "献愁供恨",
+    "玉簪螺髻",
+    "落日楼头",
+    "断鸿声里",
+    "江南游子",
+    "把吴钩看了",
+    "栏杆拍遍",
+    "无人会、登临意",
+    "休说鲈鱼堪脍",
+    "尽西风、季鹰归未",
+    "求田问舍",
+    "怕应羞见",
+    "刘郎才气",
+    "可惜流年",
+    "忧愁风雨",
+    "树犹如此",
+    "倩何人唤取",
+    "红巾翠袖",
+    "揾英雄泪"
+   ],
+   "pinyinLines": [
+    "chǔ tiān qiān lǐ qīng qiū",
+    "shuǐ suí tiān qù qiū wú jì",
+    "yáo cén yuǎn mù",
+    "xiàn chóu gōng hèn",
+    "yù zān luó jì",
+    "luò rì lóu tóu",
+    "duàn hóng shēng lǐ",
+    "jiāng nán yóu zǐ",
+    "bǎ wú gōu kàn le",
+    "lán gān pāi biàn",
+    "wú rén huì、dēng lín yì",
+    "xiū shuō lú yú kān kuài",
+    "jìn xī fēng、jīng yīng guī wèi",
+    "qiú tián wèn shè",
+    "pà yīng xiū jiàn",
+    "liú láng cái qì",
+    "kě xī liú nián",
+    "yōu chóu fēng yǔ",
+    "shù yóu rú cǐ",
+    "qiàn hé rén huàn qǔ",
+    "hóng jīn cuì xiù",
+    "wèn yīng xióng lèi"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "吴钩",
+     "gloss": "吴地所产的弯刀，代指宝刀。"
+    },
+    {
+     "word": "季鹰",
+     "gloss": "西晋张翰，见秋风起思家乡莼鲈，辞官归去。"
+    },
+    {
+     "word": "揾",
+     "gloss": "擦拭。"
+    }
+   ],
+   "translation": "楚地千里清秋，江水随天远去，秋色无边。远山纵目望去，像是美人玉簪螺髻，却只带来愁恨。落日照着楼头，孤雁哀鸣声里，我这江南游子把吴钩看了又看，栏杆拍遍，无人领会我登临的心意。别再说鲈鱼堪脍的季鹰归去了吧，如今西风已尽，他可曾归来？只知求田问舍的人，怕应羞见刘备那样的英雄气概。可惜流年如水，风雨令人忧愁，树都长得这样大了。请谁唤来红巾翠袖的歌女，擦拭英雄的眼泪。",
+   "appreciation": "「把吴钩看了，栏杆拍遍，无人会、登临意」连用两个动作写尽报国无门；下片连用张翰、刘备、桓温三典，把「归与不归、去与不去」的矛盾推向高潮，末以「揾英雄泪」收。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《水龙吟》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_chounuer",
+   "title": "丑奴儿（书博山道中壁）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "愁",
+    "人生感怀"
+   ],
+   "lines": [
+    "少年不识愁滋味",
+    "爱上层楼",
+    "爱上层楼，为赋新词强说愁",
+    "而今识尽愁滋味",
+    "欲说还休",
+    "欲说还休，却道天凉好个秋"
+   ],
+   "pinyinLines": [
+    "shào nián bù shí chóu zī wèi",
+    "ài shàng céng lóu",
+    "ài shàng céng lóu、wèi fù xīn cí qiǎng shuō chóu",
+    "ér jīn shí jìn chóu zī wèi",
+    "yù shuō hái xiū",
+    "yù shuō hái xiū、què dào tiān liáng hǎo gè qiū"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "博山",
+     "gloss": "山名，在江西广丰西南，词人闲居时常经此。"
+    },
+    {
+     "word": "强说愁",
+     "gloss": "本无愁而勉强说愁。"
+    },
+    {
+     "word": "识尽",
+     "gloss": "尝尽、历尽。"
+    }
+   ],
+   "translation": "少年时不懂得愁的滋味，喜欢登上高楼。喜欢登上高楼，为了写新词而勉强说愁。如今尝尽了愁的滋味，想说却又罢休。想说却又罢休，却说天气凉了，好一个秋天。",
+   "appreciation": "「爱上层楼」「欲说还休」两处叠句是重章手法：少年「强说愁」与而今「却道天凉好个秋」对照，把说不出的大愁淡说成一句闲话，是辛词「以淡语写浓愁」的典范。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《丑奴儿》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_hexinlang",
+   "title": "贺新郎（甚矣吾衰矣）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "孤独",
+    "傲岸"
+   ],
+   "lines": [
+    "甚矣吾衰矣",
+    "怅平生、交游零落",
+    "只今余几",
+    "白发空垂三千丈",
+    "一笑人间万事",
+    "问何物、能令公喜",
+    "我见青山多妩媚",
+    "料青山见我应如是",
+    "情与貌",
+    "略相似",
+    "一尊搔首东窗里",
+    "想渊明、停云诗就",
+    "此时风味",
+    "江左沉酣求名者",
+    "岂识浊醪妙理",
+    "回首叫、云飞风起",
+    "不恨古人吾不见",
+    "恨古人、不见吾狂耳",
+    "知我者",
+    "二三子"
+   ],
+   "pinyinLines": [
+    "shèn yǐ wú shuāi yǐ",
+    "chàng píng shēng、jiāo yóu líng luò",
+    "zhǐ jīn yú jǐ",
+    "bái fà kōng chuí sān qiān zhàng",
+    "yī xiào rén jiān wàn shì",
+    "wèn hé wù、néng lìng gōng xǐ",
+    "wǒ jiàn qīng shān duō wǔ mèi",
+    "liào qīng shān jiàn wǒ yīng rú shì",
+    "qíng yǔ mào",
+    "lüè xiāng sì",
+    "yī zūn sāo shǒu dōng chuāng lǐ",
+    "xiǎng yuān míng、tíng yún shī jiù",
+    "cǐ shí fēng wèi",
+    "jiāng zuǒ chén hān qiú míng zhě",
+    "qǐ shí zhuó láo miào lǐ",
+    "huí shǒu jiào、yún fēi fēng qǐ",
+    "bù hèn gǔ rén wú bú jiàn",
+    "hèn gǔ rén、bú jiàn wú kuáng ěr",
+    "zhī wǒ zhě",
+    "èr sān zǐ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "甚矣吾衰矣",
+     "gloss": "语出《论语·述而》「甚矣吾衰也」，叹年老志不伸。"
+    },
+    {
+     "word": "浊醪",
+     "gloss": "浊酒。"
+    },
+    {
+     "word": "二三子",
+     "gloss": "语出《论语》，指寥寥几位知己。"
+    }
+   ],
+   "translation": "我衰老得多么厉害啊。怅惘平生交游零落，如今还剩几个。白发空垂三千丈，一笑看尽人间万事。试问什么东西能让你欢喜？我看见青山多么妩媚，料想青山看我也应如此。神情与形貌，大致相似。举起酒杯在东窗下搔首沉吟，想陶渊明写成《停云》诗时，正是这般风味。江左那些沉湎于求名的人，怎懂得浊酒中的妙理。回首高叫，云飞风起。不恨古人我见不到，只恨古人见不到我的狂态罢了。了解我的，只有寥寥几人。",
+   "appreciation": "「我见青山多妩媚，料青山见我应如是」是人与自然互看的千古名句，孤独中见傲岸；「不恨古人吾不见，恨古人不见吾狂耳」狂态可掬，而「知我者，二三子」一收，狂中有泪。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《贺新郎》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_mulanhuaxin",
+   "title": "木兰花慢（可怜今夕月）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "中秋",
+    "天问"
+   ],
+   "lines": [
+    "可怜今夕月",
+    "向何处、去悠悠",
+    "是别有人间",
+    "那边才见",
+    "光影东头",
+    "是天外空汗漫",
+    "但长风、浩浩送中秋",
+    "飞镜无根谁系",
+    "嫦娥不嫁谁留",
+    "谓经海底问无由",
+    "恍惚使人愁",
+    "怕万里长鲸",
+    "纵横触破",
+    "玉殿琼楼",
+    "虾蟆故堪浴水",
+    "问云何、玉兔解沉浮",
+    "若道都齐无恙",
+    "云何渐渐如钩"
+   ],
+   "pinyinLines": [
+    "kě lián jīn xī yuè",
+    "xiàng hé chù、qù yōu yōu",
+    "shì bié yǒu rén jiān",
+    "nà biān cái jiàn",
+    "guāng yǐng dōng tóu",
+    "shì tiān wài kōng hàn màn",
+    "dàn cháng fēng、hào hào sòng zhōng qiū",
+    "fēi jìng wú gēn shuí xì",
+    "é é bù jià shuí liú",
+    "wèi jīng hǎi dǐ wèn wú yóu",
+    "huǎng hū shǐ rén chóu",
+    "pà wàn lǐ cháng jīng",
+    "zòng héng chù pò",
+    "yù diàn qióng lóu",
+    "xiá má gù kān yù shuǐ",
+    "wèn yún hé、yù tù jiě chén fú",
+    "ruò dào dōu qí wú yàng",
+    "yún hé jiàn jiàn rú gōu"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "飞镜",
+     "gloss": "飞天的明镜，喻月亮。"
+    },
+    {
+     "word": "汗漫",
+     "gloss": "广阔无边。"
+    },
+    {
+     "word": "虾蟆",
+     "gloss": "传说月中有蟾蜍（虾蟆）。"
+    }
+   ],
+   "translation": "可爱的今夜明月啊，你向何处悠悠而去？是不是另有人间，那边的人才看见你从东边升起？天外空阔无边，只有浩浩长风送你过中秋。飞镜般的月亮没有根，是谁把你系住？嫦娥不嫁，又是谁留住了你？听说你要经过海底，却无从查问，恍惚得令人发愁。怕万里长鲸横冲直撞，触破你的玉殿琼楼。虾蟆本会游水倒罢了，试问玉兔怎能沉浮？若说一切安然无恙，那你为何渐渐弯如银钩？",
+   "appreciation": "全词用《天问》体连发奇问：月落何处、何以不坠、如何渡海、为何渐亏——「那边才见，光影东头」竟暗合地圆与月绕地球的科学想象，梁启超称其「把酒问月的想象力直追屈原」。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《木兰花慢》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_zhuyingtaijin",
+   "title": "祝英台近（晚春）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "闺怨",
+    "惜春"
+   ],
+   "lines": [
+    "宝钗分",
+    "桃叶渡",
+    "烟柳暗南浦",
+    "怕上层楼",
+    "十日九风雨",
+    "断肠片片飞红",
+    "都无人管",
+    "更谁劝、啼莺声住",
+    "鬓边觑",
+    "试把花卜归期",
+    "才簪又重数",
+    "罗帐灯昏",
+    "哽咽梦中语",
+    "是他春带愁来",
+    "春归何处",
+    "却不解、带将愁去"
+   ],
+   "pinyinLines": [
+    "bǎo chāi fēn",
+    "táo yè dù",
+    "yān liǔ àn nán pǔ",
+    "pà shàng céng lóu",
+    "shí rì jiǔ fēng yǔ",
+    "duàn cháng piàn piàn fēi hóng",
+    "dōu wú rén guǎn",
+    "gèng shuí quàn、tí yīng shēng zhù",
+    "bìn biān qù",
+    "shì bǎ huā bǔ guī qī",
+    "cái zān yòu chóng shù",
+    "luó zhàng dēng hūn",
+    "gěng yè mèng zhōng yǔ",
+    "shì tā chūn dài chóu lái",
+    "chūn guī hé chù",
+    "què bù jiě、dài jiāng chóu qù"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "宝钗分",
+     "gloss": "分钗赠别，古时夫妇离别各执一股。"
+    },
+    {
+     "word": "桃叶渡",
+     "gloss": "南京秦淮河渡口，王献之送爱妾桃叶处，代指送别之地。"
+    },
+    {
+     "word": "花卜归期",
+     "gloss": "用花瓣数目占卜远人的归期。"
+    }
+   ],
+   "translation": "宝钗分作两股，桃叶渡口送别，烟柳使南浦一片昏暗。怕登上高楼，十天里有九天风雨。片片飞红令人断肠，都无人管，更有谁劝得住黄莺的啼声。看看鬓边的花，试着用花瓣占卜他的归期，才戴上又重新数起。罗帐里灯光昏暗，梦中哽咽低语。是春天把愁带来，春天又归向何处，却不懂得把愁一起带走。",
+   "appreciation": "「是他春带愁来，春归何处，却不解、带将愁去」以怪春的痴语收束，与「花卜归期」的闺中细节配套，是稼轩词中罕见的婉媚一路，沈谦谓其「昵狎温柔，魂销意尽」。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《祝英台近》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun",
+   "title": "沁园春（带湖新居将成）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "归隐",
+    "进退"
+   ],
+   "lines": [
+    "三径初成",
+    "鹤怨猿惊",
+    "稼轩未来",
+    "甚云山自许",
+    "平生意气",
+    "衣冠人笑",
+    "抵死尘埃",
+    "意倦须还",
+    "身闲贵早",
+    "岂为莼羹鲈脍哉",
+    "秋江上",
+    "看惊弦雁避",
+    "骇浪船回",
+    "东冈更葺茅斋",
+    "好都把轩窗临水开",
+    "要小舟行钓",
+    "先应种柳",
+    "疏篱护竹",
+    "莫碍观梅",
+    "秋菊堪餐",
+    "春兰可佩",
+    "留待先生手自栽",
+    "沉吟久",
+    "怕君恩未许",
+    "此意徘徊"
+   ],
+   "pinyinLines": [
+    "sān jìng chū chéng",
+    "hè yuàn yuán jīng",
+    "jià xuān wèi lái",
+    "shèn yún shān zì xǔ",
+    "píng shēng yì qì",
+    "yī guān rén xiào",
+    "dǐ sǐ chén āi",
+    "yì juàn xū huán",
+    "shēn xián guì zǎo",
+    "qǐ wéi chún gēng lú kuài zāi",
+    "qiū jiāng shàng",
+    "kàn jīng xián yàn bì",
+    "hài làng chuán huí",
+    "dōng gāng gèng qì máo zhāi",
+    "hǎo dōu bǎ xuān chuāng lín shuǐ kāi",
+    "yào xiǎo zhōu xíng diào",
+    "xiān yīng zhǒng liǔ",
+    "shū lí hù zhú",
+    "mò ài guān méi",
+    "qiū jú kān cān",
+    "chūn lán kě pèi",
+    "liú dài xiān shēng shǒu zì zāi",
+    "chén yín jiǔ",
+    "pà jūn ēn wèi xǔ",
+    "cǐ yì pái huái"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "带湖",
+     "gloss": "在信州（今江西上饶），辛弃疾营建的居所。"
+    },
+    {
+     "word": "鹤怨猿惊",
+     "gloss": "孔稚珪《北山移文》典，喻山中猿鹤怪主人迟归。"
+    },
+    {
+     "word": "莼羹鲈脍",
+     "gloss": "张翰思乡辞官的典故。"
+    }
+   ],
+   "translation": "隐居的小路初成，山中猿鹤都怨怪惊怪了，稼轩主人怎么还不回来。平生以云山自许的意气，却被仕途中人讥笑，拼命挣扎在尘埃之中。心倦了就该还山，身子闲下来贵在趁早，哪里只是为了莼羹鲈脍的口腹之欲。看秋江上受惊的雁避开弓弦，骇浪中的船折返——世路如此。东冈再修茅斋，把轩窗都临水打开。要驾小舟垂钓，先该种上柳树；疏疏的篱笆护住竹子，别妨碍了赏梅。秋菊可餐，春兰可佩，都留待先生亲手栽种。沉吟许久，只怕君恩未许我归去，这心意还在徘徊。",
+   "appreciation": "「意倦须还，身闲贵早」说得干脆，末句「怕君恩未许，此意徘徊」又显犹豫——进退之间的矛盾正是稼轩后半生的心事；「惊弦雁避，骇浪船回」以江上之险喻仕途之险。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《沁园春》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan",
+   "title": "沁园春（灵山齐庵赋）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "山水",
+    "雄奇"
+   ],
+   "lines": [
+    "叠嶂西驰",
+    "万马回旋",
+    "众山欲东",
+    "正惊湍直下",
+    "跳珠倒溅",
+    "小桥横截",
+    "缺月初弓",
+    "老合投闲",
+    "天教多事",
+    "检校长身十万松",
+    "吾庐小",
+    "在龙蛇影外",
+    "风雨声中",
+    "争先见面重重",
+    "看爽气朝来三数峰",
+    "似谢家子弟",
+    "衣冠磊落",
+    "相如庭户",
+    "车骑雍容",
+    "我觉其间",
+    "雄深雅健",
+    "如对文章太史公",
+    "新堤路",
+    "问偃湖何日",
+    "烟水蒙蒙"
+   ],
+   "pinyinLines": [
+    "dié zhàng xī chí",
+    "wàn mǎ huí xuán",
+    "zhòng shān yù dōng",
+    "zhèng jīng tuān zhí xià",
+    "tiào zhū dào jiàn",
+    "xiǎo qiáo héng jié",
+    "quē yuè chū gōng",
+    "lǎo hé tóu xián",
+    "tiān jiào duō shì",
+    "jiǎn jiào cháng shēn shí wàn sōng",
+    "wú lú xiǎo",
+    "zài lóng shé yǐng wài",
+    "fēng yǔ shēng zhōng",
+    "zhēng xiān jiàn miàn chóng chóng",
+    "kàn shuǎng qì zhāo lái sān shù fēng",
+    "sì xiè jiā zǐ dì",
+    "yī guān lěi luò",
+    "xiāng rú tíng hù",
+    "chē qí yōng róng",
+    "wǒ jué qí jiān",
+    "xióng shēn yǎ jiàn",
+    "rú duì wén zhāng tài shǐ gōng",
+    "xīn dī lù",
+    "wèn yǎn hú hé rì",
+    "yān shuǐ méng méng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "灵山",
+     "gloss": "在江西上饶北，辛弃疾常游之地。"
+    },
+    {
+     "word": "缺月初弓",
+     "gloss": "小桥如初弦的弯月。"
+    },
+    {
+     "word": "太史公",
+     "gloss": "司马迁，其文雄深雅健。"
+    }
+   ],
+   "translation": "重叠山峦向西奔驰，又像万马回旋，群山掉头向东。正是急湍直泻而下，水珠跳溅倒飞；小桥横截溪上，如初弦弯月。人老了本该投闲散，老天却多事，让我检阅这十万棵高大的松树。我的小屋就在松林如龙蛇的影子外、风雨之声中。群峰争先露面，重重叠叠，清晨爽气扑面而来。像谢家子弟衣冠磊落，又像司马相如的庭户车骑雍容。我觉其间气象雄深雅健，如同面对太史公的文章。新堤的路上，问偃湖何日筑成，烟水蒙蒙。",
+   "appreciation": "上片以万马写群山、以龙蛇写松影，下片以谢家子弟、相如车骑、太史公文章三种人文气象写山——「雄深雅健」四字既是论山也是自许，是稼轩山水词的压卷。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《沁园春》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qingpingle_cunju",
+   "title": "清平乐（村居）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "田园",
+    "农家"
+   ],
+   "lines": [
+    "茅檐低小",
+    "溪上青青草",
+    "醉里吴音相媚好",
+    "白发谁家翁媪",
+    "大儿锄豆溪东",
+    "中儿正织鸡笼",
+    "最喜小儿亡赖",
+    "溪头卧剥莲蓬"
+   ],
+   "pinyinLines": [
+    "máo yán dī xiǎo",
+    "xī shàng qīng qīng cǎo",
+    "zuì lǐ wú yīn xiāng mèi hǎo",
+    "bái fà shuí jiā wēng ǎo",
+    "dà ér chú dòu xī dōng",
+    "zhōng ér zhèng zhī jī lóng",
+    "zuì xǐ xiǎo ér wú lài",
+    "xī tóu wò bāo lián peng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "吴音",
+     "gloss": "吴地口音，词人所居信州一带古属吴地。"
+    },
+    {
+     "word": "翁媪",
+     "gloss": "老翁老妇。"
+    },
+    {
+     "word": "亡赖",
+     "gloss": "同「无赖」，此处是顽皮可爱之意。亡，读 wú。"
+    }
+   ],
+   "translation": "茅屋的屋檐又低又小，溪边长着青青的草。带着醉意的吴地口音温柔好听，那白发的是谁家老公公老婆婆。大儿子在溪东锄豆，二儿子正编织鸡笼。最可爱的是小儿子顽皮无赖，趴在溪头剥着莲蓬。",
+   "appreciation": "全词白描一家五口：翁媪的吴音媚好、三子各司其事，「溪头卧剥莲蓬」的「卧」字把小儿的顽皮写活，是稼轩田园词中最明快的一幅农家行乐图。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《清平乐》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao",
+   "title": "西江月（夜行黄沙道中）",
+   "author": "辛弃疾",
+   "dynasty": "宋",
+   "theme": [
+    "田园",
+    "夏夜"
+   ],
+   "lines": [
+    "明月别枝惊鹊",
+    "清风半夜鸣蝉",
+    "稻花香里说丰年",
+    "听取蛙声一片",
+    "七八个星天外",
+    "两三点雨山前",
+    "旧时茅店社林边",
+    "路转溪桥忽见"
+   ],
+   "pinyinLines": [
+    "míng yuè bié zhī jīng què",
+    "qīng fēng bàn yè míng chán",
+    "dào huā xiāng lǐ shuō fēng nián",
+    "tīng qǔ wā shēng yī piàn",
+    "qī bā gè xīng tiān wài",
+    "liǎng sān diǎn yǔ shān qián",
+    "jiù shí máo diàn shè lín biān",
+    "lù zhuǎn xī qiáo hū xiàn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "别枝",
+     "gloss": "斜出的树枝，一说离开树枝。"
+    },
+    {
+     "word": "社林",
+     "gloss": "社庙（土地庙）旁的树林。"
+    },
+    {
+     "word": "见",
+     "gloss": "同「现」，出现。读 xiàn。"
+    }
+   ],
+   "translation": "明月升起，惊飞了斜枝上的乌鹊；清风吹来，半夜里蝉儿鸣叫。稻花香里谈论着丰收年景，听取一片蛙声。天外七八个星星，山前落下两三点雨。旧时熟悉的茅店就在社庙树林边，路一转过溪桥，忽然就出现在眼前。",
+   "appreciation": "全词写夏夜行路所闻所见：鹊惊、蝉鸣、蛙声是声，星、雨、稻香是形与味，「路转溪桥忽见」把熟悉的茅店写成惊喜，稼轩的田园夜行因此词而千古。",
+   "sources": [
+    "识典古籍·稼轩长短句·辛弃疾《西江月》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shanpoyang_lishan",
+   "title": "山坡羊·骊山怀古",
+   "author": "张养浩",
+   "dynasty": "元",
+   "theme": [
+    "怀古",
+    "兴亡"
+   ],
+   "lines": [
+    "骊山四顾",
+    "阿房一炬",
+    "当时奢侈今何处",
+    "只见草萧疏",
+    "水萦纡",
+    "至今遗恨迷烟树",
+    "列国周齐秦汉楚",
+    "赢，都变做了土",
+    "输，都变做了土"
+   ],
+   "pinyinLines": [
+    "lí shān sì gù",
+    "ē páng yī jù",
+    "dāng shí shē chǐ jīn hé chù",
+    "zhǐ jiàn cǎo xiāo shū",
+    "shuǐ yíng yū",
+    "zhì jīn yí hèn mí yān shù",
+    "liè guó zhōu qí qín hàn chǔ",
+    "yíng, dōu biàn zuò le tǔ",
+    "shū, dōu biàn zuò le tǔ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "阿房一炬",
+     "gloss": "项羽入关火烧阿房宫，杜牧有《阿房宫赋》。"
+    },
+    {
+     "word": "萦纡",
+     "gloss": "曲折回旋。"
+    },
+    {
+     "word": "列国",
+     "gloss": "历代列朝。"
+    }
+   ],
+   "translation": "在骊山上四望，阿房宫被一把火焚尽，当年的奢侈繁华如今在哪里？只见荒草萧疏，流水曲折回旋，至今遗恨弥漫在烟树之间。历代列国周齐秦汉楚，赢的，都化作了尘土；输的，也都化作了尘土。",
+   "appreciation": "「赢，都变做了土；输，都变做了土」把千秋功业一语抹平，与《山坡羊·潼关怀古》「兴，百姓苦；亡，百姓苦」同一史识：争来争去，只余黄土。",
+   "sources": [
+    "识典古籍·云庄乐府·张养浩《山坡羊》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu",
+   "title": "卖花声·怀古",
+   "author": "张可久",
+   "dynasty": "元",
+   "theme": [
+    "怀古",
+    "兴亡"
+   ],
+   "lines": [
+    "美人自刎乌江岸",
+    "战火曾烧赤壁山",
+    "将军空老玉门关",
+    "伤心秦汉",
+    "生灵涂炭",
+    "读书人一声长叹"
+   ],
+   "pinyinLines": [
+    "měi rén zì wěn wū jiāng àn",
+    "zhàn huǒ céng shāo chì bì shān",
+    "jiāng jūn kōng lǎo yù mén guān",
+    "shāng xīn qín hàn",
+    "shēng líng tú tàn",
+    "dú shū rén yī shēng cháng tàn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "乌江岸",
+     "gloss": "项羽兵败乌江自刎之处，一说兼指虞姬自刎。"
+    },
+    {
+     "word": "玉门关",
+     "gloss": "班超久戍西域，上疏求归「臣不敢望到酒泉郡，但愿生入玉门关」。"
+    },
+    {
+     "word": "涂炭",
+     "gloss": "泥与火，喻百姓陷入极端困苦。"
+    }
+   ],
+   "translation": "美人在乌江边自刎，战火曾在赤壁山燃烧，将军白白老死在玉门关外。伤心那秦汉之际，生灵涂炭，读书人只能发出一声长叹。",
+   "appreciation": "三句排比三段历史：项羽、赤壁、班超，最后都归结到「生灵涂炭」——怀古不叹帝王成败而叹百姓受难，见识与张养浩同一血脉。",
+   "sources": [
+    "识典古籍·小山乐府·张可久《卖花声》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_changongqu_tanshi",
+   "title": "蟾宫曲·叹世",
+   "author": "马致远",
+   "dynasty": "元",
+   "theme": [
+    "叹世",
+    "历史"
+   ],
+   "lines": [
+    "咸阳百二山河",
+    "两字功名",
+    "几阵干戈",
+    "项废东吴",
+    "刘兴西蜀",
+    "梦说南柯",
+    "韩信功兀的般证果",
+    "蒯通言那里是风魔",
+    "成也萧何",
+    "败也萧何",
+    "醉了由他"
+   ],
+   "pinyinLines": [
+    "xián yáng bǎi èr shān hé",
+    "liǎng zì gōng míng",
+    "jǐ zhèn gān gē",
+    "xiàng fèi dōng wú",
+    "liú xìng xī shǔ",
+    "mèng shuō nán kē",
+    "hán xìn gōng wù de bān zhèng guǒ",
+    "kuǎi tōng yán nà lǐ shì fēng mó",
+    "chéng yě xiāo hé",
+    "bài yě xiāo hé",
+    "zuì le yóu tā"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "百二山河",
+     "gloss": "秦地险固，二万人可当诸侯百万，形容关中形胜。"
+    },
+    {
+     "word": "兀的般",
+     "gloss": "这样的。"
+    },
+    {
+     "word": "蒯通",
+     "gloss": "秦汉谋士，曾劝韩信反汉，韩信不听，后佯狂避祸。"
+    }
+   ],
+   "translation": "咸阳有百二山河之险，为了「功名」两字，惹来多少场战争。项羽废于东吴，刘邦兴于西蜀，到头来如南柯一梦。韩信那样的大功竟得到这样的下场，蒯通当年的话哪里是疯魔。成也因为萧何，败也因为萧何，不如醉了，由他去吧。",
+   "appreciation": "「成也萧何，败也萧何」把韩信一生的恩怨压进一句俗语，「醉了由他」的颓放背后是看透功名的冷眼——马致远《叹世》一组皆是此调。",
+   "sources": [
+    "识典古籍·东篱乐府·马致远《蟾宫曲》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu",
+   "title": "沉醉东风·渔夫",
+   "author": "白朴",
+   "dynasty": "元",
+   "theme": [
+    "隐逸",
+    "渔父"
+   ],
+   "lines": [
+    "黄芦岸白蘋渡口",
+    "绿柳堤红蓼滩头",
+    "虽无刎颈交",
+    "却有忘机友",
+    "点秋江白鹭沙鸥",
+    "傲杀人间万户侯",
+    "不识字烟波钓叟"
+   ],
+   "pinyinLines": [
+    "huáng lú àn bái pín dù kǒu",
+    "lǜ liǔ dī hóng liǎo tān tóu",
+    "suī wú wěn jǐng jiāo",
+    "què yǒu wàng jī yǒu",
+    "diǎn qiū jiāng bái lù shā ōu",
+    "ào shā rén jiān wàn hù hòu",
+    "bù shí zì yān bō diào sǒu"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "刎颈交",
+     "gloss": "生死之交。"
+    },
+    {
+     "word": "忘机友",
+     "gloss": "没有机心的朋友，指沙鸥白鹭，用鸥鹭忘机典。"
+    },
+    {
+     "word": "万户侯",
+     "gloss": "食邑万户的侯爵，泛指达官显贵。"
+    }
+   ],
+   "translation": "黄芦摇曳的岸边，白蘋铺满的渡口；绿柳成荫的堤上，红蓼丛生的滩头。虽然没有生死之交，却有毫无机心的朋友——点缀秋江的白鹭沙鸥。足以傲视人间的万户侯，我是烟波里不识字的钓鱼老头。",
+   "appreciation": "「虽无刎颈交，却有忘机友」以鸥鹭为友，反手傲尽万户侯；黄芦白蘋、绿柳红蓼两组对色铺开秋江，是元人渔父乐府中的清丽一路。",
+   "sources": [
+    "识典古籍·天籁集·白朴《沉醉东风》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_baduan",
+   "title": "拨不断",
+   "author": "马致远",
+   "dynasty": "元",
+   "theme": [
+    "归隐",
+    "闲适"
+   ],
+   "lines": [
+    "菊花开",
+    "正归来",
+    "伴虎溪僧、鹤林友、龙山客",
+    "似杜工部、陶渊明、李太白",
+    "有洞庭柑、东阳酒、西湖蟹",
+    "哎，楚三闾休怪"
+   ],
+   "pinyinLines": [
+    "jú huā kāi",
+    "zhèng guī lái",
+    "bàn hǔ xī sēng、hè lín yǒu、lóng shān kè",
+    "sì dù gōng bù、táo yuān míng、lǐ tài bái",
+    "yǒu dòng tíng gān、dōng yáng jiǔ、xī hú xiè",
+    "āi, chǔ sān lǘ xiū guài"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "虎溪僧",
+     "gloss": "东晋慧远法师居庐山虎溪，此指高僧。"
+    },
+    {
+     "word": "龙山客",
+     "gloss": "晋孟嘉龙山落帽的风雅之士。"
+    },
+    {
+     "word": "楚三闾",
+     "gloss": "屈原，曾任三闾大夫，忧国投江。"
+    }
+   ],
+   "translation": "菊花开了，正是归来的时节。伴着虎溪的高僧、鹤林的道友、龙山的雅客；像杜甫、陶渊明、李白那样放怀诗酒；有洞庭的柑橘、东阳的美酒、西湖的螃蟹。哎，三闾大夫屈原啊，你休要怪我只顾自乐。",
+   "appreciation": "末句「哎，楚三闾休怪」是全曲点睛：明知屈原忧国而死，自己却选择归隐享乐，一句调侃里藏着不肯同流的自负与愧怍，是元人散曲特有的自嘲口吻。",
+   "sources": [
+    "识典古籍·东篱乐府·马致远《拨不断》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  }
+ ],
+ "questions": [
+  {
+   "id": "xx_moyuer-next-1",
+   "type": "next",
+   "poemId": "xx_moyuer",
+   "difficulty": 1,
+   "prompt": "更能消、几番风雨，______。",
+   "answer": "匆匆春又归去",
+   "options": [
+    "匆匆春又归去",
+    "献愁供恨",
+    "谓经海底问无由",
+    "长门事"
+   ],
+   "explain": "出自《摸鱼儿（更能消几番风雨）》：「更能消、几番风雨，匆匆春又归去」，「匆匆春又归去」紧承上句。"
+  },
+  {
+   "id": "xx_moyuer-next-2",
+   "type": "next",
+   "poemId": "xx_moyuer",
+   "difficulty": 1,
+   "prompt": "尽日惹飞絮，______。",
+   "answer": "长门事",
+   "options": [
+    "中儿正织鸡笼",
+    "欲说还休",
+    "长门事",
+    "怕君恩未许"
+   ],
+   "explain": "出自《摸鱼儿（更能消几番风雨）》：「尽日惹飞絮，长门事」，「长门事」紧承上句。"
+  },
+  {
+   "id": "xx_moyuer-next-3",
+   "type": "next",
+   "poemId": "xx_moyuer",
+   "difficulty": 1,
+   "prompt": "斜阳正在，______。",
+   "answer": "烟柳断肠处",
+   "options": [
+    "烟柳断肠处",
+    "怅平生、交游零落",
+    "有洞庭柑、东阳酒、西湖蟹",
+    "抵死尘埃"
+   ],
+   "explain": "出自《摸鱼儿（更能消几番风雨）》：「斜阳正在，烟柳断肠处」，「烟柳断肠处」紧承上句。"
+  },
+  {
+   "id": "xx_moyuer-fill-1",
+   "type": "fill",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "何□落红无数",
+   "answer": "况",
+   "options": [
+    "忍",
+    "奈",
+    "更",
+    "又",
+    "且",
+    "况"
+   ],
+   "explain": "出自《摸鱼儿》：「何况落红无数」，「何况」递进一层，写落花更添惜春之痛。"
+  },
+  {
+   "id": "xx_moyuer-fill-2",
+   "type": "fill",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "休□倚危栏",
+   "answer": "去",
+   "options": [
+    "频",
+    "去",
+    "上",
+    "登",
+    "凭",
+    "独"
+   ],
+   "explain": "出自《摸鱼儿》：「休去倚危栏」，「去」与「休」相连，写怕登高见斜阳而触愁。"
+  },
+  {
+   "id": "xx_moyuer-author-1",
+   "type": "author",
+   "poemId": "xx_moyuer",
+   "difficulty": 1,
+   "prompt": "《摸鱼儿（更能消几番风雨）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "李白",
+    "文天祥",
+    "戴叔伦"
+   ],
+   "explain": "《摸鱼儿（更能消几番风雨）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_moyuer-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "「玉环飞燕皆尘土」的用意是？",
+   "answer": "警告得宠骄纵者终归败亡",
+   "options": [
+    "警告得宠骄纵者终归败亡",
+    "赞美两位美人",
+    "感叹尘土太多",
+    "描写宫廷生活"
+   ],
+   "explain": "杨玉环、赵飞燕恃宠而骄终无善果，借以警告朝中得势之人。"
+  },
+  {
+   "id": "xx_moyuer-scene-1",
+   "type": "scene",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "「斜阳正在，烟柳断肠处」的景象象征什么？",
+   "answer": "国势日下的黯淡前景",
+   "options": [
+    "国势日下的黯淡前景",
+    "美丽的湖边风光",
+    "春天的柳树长势好",
+    "傍晚的市场"
+   ],
+   "explain": "斜阳烟柳的迷蒙暗淡，暗喻南宋国事的衰飒。"
+  },
+  {
+   "id": "xx_moyuer-judge-1",
+   "type": "judge",
+   "poemId": "xx_moyuer",
+   "difficulty": 1,
+   "prompt": "判断：「长门事」是《摸鱼儿（更能消几番风雨）》中的句子。",
+   "claimLine": "长门事",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「长门事」确为《摸鱼儿（更能消几番风雨）》中的句子。"
+  },
+  {
+   "id": "xx_moyuer-judge-2",
+   "type": "judge",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "判断：「楚天千里清秋」是《摸鱼儿（更能消几番风雨）》中的句子。",
+   "claimLine": "楚天千里清秋",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「楚天千里清秋」并非《摸鱼儿（更能消几番风雨）》中的句子，它出自《水龙吟（登建康赏心亭）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_moyuer-order-1",
+   "type": "order",
+   "poemId": "xx_moyuer",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《摸鱼儿（更能消几番风雨）》",
+   "answer": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "items": [
+    "千金纵买相如赋",
+    "算只有殷勤",
+    "烟柳断肠处",
+    "更能消、几番风雨"
+   ],
+   "options": [
+    "千金纵买相如赋",
+    "算只有殷勤",
+    "烟柳断肠处",
+    "更能消、几番风雨"
+   ],
+   "explain": "《摸鱼儿（更能消几番风雨）》原诗顺序为：更能消、几番风雨 → 算只有殷勤 → 千金纵买相如赋 → 烟柳断肠处。"
+  },
+  {
+   "id": "xx_moyuer-trans-1",
+   "type": "trans",
+   "poemId": "xx_moyuer",
+   "difficulty": 3,
+   "prompt": "春天匆匆忙忙又回去了",
+   "answer": "匆匆春又归去",
+   "options": [
+    "匆匆春又归去",
+    "跳珠倒溅",
+    "溪头卧剥莲蓬",
+    "可怜今夕月"
+   ],
+   "explain": "对应「更能消、几番风雨，匆匆春又归去」：春归喻年华与国势的流逝。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-next-1",
+   "type": "next",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 1,
+   "prompt": "楚天千里清秋，______。",
+   "answer": "水随天去秋无际",
+   "options": [
+    "断鸿声里",
+    "小桥横截",
+    "水随天去秋无际",
+    "千金纵买相如赋"
+   ],
+   "explain": "出自《水龙吟（登建康赏心亭）》：「楚天千里清秋，水随天去秋无际」，「水随天去秋无际」紧承上句。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-next-2",
+   "type": "next",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 1,
+   "prompt": "无人会、登临意，______。",
+   "answer": "休说鲈鱼堪脍",
+   "options": [
+    "休说鲈鱼堪脍",
+    "蛾眉曾有人妒",
+    "抵死尘埃",
+    "读书人一声长叹"
+   ],
+   "explain": "出自《水龙吟（登建康赏心亭）》：「无人会、登临意，休说鲈鱼堪脍」，「休说鲈鱼堪脍」紧承上句。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-next-3",
+   "type": "next",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 1,
+   "prompt": "红巾翠袖，______。",
+   "answer": "揾英雄泪",
+   "options": [
+    "揾英雄泪",
+    "看爽气朝来三数峰",
+    "怕应羞见",
+    "而今识尽愁滋味"
+   ],
+   "explain": "出自《水龙吟（登建康赏心亭）》：「红巾翠袖，揾英雄泪」，「揾英雄泪」紧承上句。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-fill-1",
+   "type": "fill",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "栏杆拍□",
+   "answer": "遍",
+   "options": [
+    "遍",
+    "残",
+    "频",
+    "断",
+    "困",
+    "尽"
+   ],
+   "explain": "出自《水龙吟》（登建康赏心亭）：「栏杆拍遍」，「遍」写栏杆处处拍过，愤激难平。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-fill-2",
+   "type": "fill",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "树□如此",
+   "answer": "犹",
+   "options": [
+    "已",
+    "犹",
+    "还",
+    "更",
+    "且",
+    "尚"
+   ],
+   "explain": "出自《水龙吟》：「树犹如此」，用桓温「木犹如此，人何以堪」之典，叹流年。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-author-1",
+   "type": "author",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 1,
+   "prompt": "《水龙吟（登建康赏心亭）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "元稹",
+    "文天祥",
+    "张可久"
+   ],
+   "explain": "《水龙吟（登建康赏心亭）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "「把吴钩看了，栏杆拍遍」表现词人怎样的心情？",
+   "answer": "报国无门的悲愤",
+   "options": [
+    "报国无门的悲愤",
+    "欣赏兵器",
+    "锻炼身体",
+    "等人来修栏杆"
+   ],
+   "explain": "吴钩是杀敌之器却闲置，栏杆拍遍而无人会意，写尽英雄失路之愤。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-scene-1",
+   "type": "scene",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "「休说鲈鱼堪脍，尽西风、季鹰归未」用的是谁的典故？",
+   "answer": "张翰（季鹰）",
+   "options": [
+    "张翰（季鹰）",
+    "陶渊明",
+    "谢安",
+    "祖逖"
+   ],
+   "explain": "张翰字季鹰，因思莼鲈辞官归乡；词人反用其典，言自己不能归。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-judge-1",
+   "type": "judge",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 1,
+   "prompt": "判断：「休说鲈鱼堪脍」是《水龙吟（登建康赏心亭）》中的句子。",
+   "claimLine": "休说鲈鱼堪脍",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「休说鲈鱼堪脍」确为《水龙吟（登建康赏心亭）》中的句子。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-judge-2",
+   "type": "judge",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《水龙吟（登建康赏心亭）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《水龙吟（登建康赏心亭）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-order-1",
+   "type": "order",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《水龙吟（登建康赏心亭）》",
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "items": [
+    "揾英雄泪",
+    "楚天千里清秋",
+    "怕应羞见",
+    "江南游子"
+   ],
+   "options": [
+    "揾英雄泪",
+    "楚天千里清秋",
+    "怕应羞见",
+    "江南游子"
+   ],
+   "explain": "《水龙吟（登建康赏心亭）》原诗顺序为：楚天千里清秋 → 江南游子 → 怕应羞见 → 揾英雄泪。"
+  },
+  {
+   "id": "xx_shuiyin_xinqiji-trans-1",
+   "type": "trans",
+   "poemId": "xx_shuiyin_xinqiji",
+   "difficulty": 3,
+   "prompt": "江水随着远天流去，秋色无边无际",
+   "answer": "水随天去秋无际",
+   "options": [
+    "二三子",
+    "水随天去秋无际",
+    "长门事",
+    "回首叫、云飞风起"
+   ],
+   "explain": "对应「楚天千里清秋，水随天去秋无际」：登临纵目，江天无际。"
+  },
+  {
+   "id": "xx_chounuer-next-1",
+   "type": "next",
+   "poemId": "xx_chounuer",
+   "difficulty": 1,
+   "prompt": "少年不识愁滋味，______。",
+   "answer": "爱上层楼",
+   "options": [
+    "爱上层楼",
+    "先应种柳",
+    "怅平生、交游零落",
+    "情与貌"
+   ],
+   "explain": "出自《丑奴儿（书博山道中壁）》：「少年不识愁滋味，爱上层楼」，「爱上层楼」紧承上句。"
+  },
+  {
+   "id": "xx_chounuer-next-2",
+   "type": "next",
+   "poemId": "xx_chounuer",
+   "difficulty": 1,
+   "prompt": "爱上层楼，为赋新词强说愁，______。",
+   "answer": "而今识尽愁滋味",
+   "options": [
+    "岂为莼羹鲈脍哉",
+    "恨古人、不见吾狂耳",
+    "茅檐低小",
+    "而今识尽愁滋味"
+   ],
+   "explain": "出自《丑奴儿（书博山道中壁）》：「爱上层楼，为赋新词强说愁，而今识尽愁滋味」，「而今识尽愁滋味」紧承上句。"
+  },
+  {
+   "id": "xx_chounuer-next-3",
+   "type": "next",
+   "poemId": "xx_chounuer",
+   "difficulty": 1,
+   "prompt": "欲说还休，______。",
+   "answer": "欲说还休，却道天凉好个秋",
+   "options": [
+    "君不见、玉环飞燕皆尘土",
+    "欲说还休，却道天凉好个秋",
+    "是天外空汗漫",
+    "江左沉酣求名者"
+   ],
+   "explain": "出自《丑奴儿（书博山道中壁）》：「欲说还休，欲说还休，却道天凉好个秋」，「欲说还休，却道天凉好个秋」紧承上句。"
+  },
+  {
+   "id": "xx_chounuer-fill-1",
+   "type": "fill",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "少年不□愁滋味",
+   "answer": "识",
+   "options": [
+    "知",
+    "识",
+    "尝",
+    "解",
+    "会",
+    "懂"
+   ],
+   "explain": "出自《丑奴儿》：「少年不识愁滋味」，「识」是懂得、体会之意。"
+  },
+  {
+   "id": "xx_chounuer-fill-2",
+   "type": "fill",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "欲说还休，却道天□好个秋",
+   "answer": "凉",
+   "options": [
+    "好",
+    "凉",
+    "寒",
+    "高",
+    "深",
+    "清"
+   ],
+   "explain": "出自《丑奴儿》末句：「却道天凉好个秋」，「凉」字闲说天气，避说大愁。"
+  },
+  {
+   "id": "xx_chounuer-author-1",
+   "type": "author",
+   "poemId": "xx_chounuer",
+   "difficulty": 1,
+   "prompt": "《丑奴儿（书博山道中壁）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "马致远",
+    "辛弃疾",
+    "孟郊",
+    "杜牧"
+   ],
+   "explain": "《丑奴儿（书博山道中壁）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_chounuer-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "「欲说还休，却道天凉好个秋」写的是什么心境？",
+   "answer": "愁深难言，只能顾左右而言他",
+   "options": [
+    "愁深难言，只能顾左右而言他",
+    "喜欢秋天的天气",
+    "想写一篇秋景散文",
+    "对天气很不满"
+   ],
+   "explain": "「欲说还休」是愁到极处说不出，「好个秋」是宕开的闲语，愈淡愈深。"
+  },
+  {
+   "id": "xx_chounuer-scene-1",
+   "type": "scene",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "词人「爱上层楼」的动机前后有何不同？",
+   "answer": "少年为强说愁，而今为排遣真愁（对照）",
+   "options": [
+    "少年为强说愁，而今为排遣真愁（对照）",
+    "两次都是为了看风景",
+    "两次都是为了等人",
+    "没有不同"
+   ],
+   "explain": "上片少年登楼是「为赋新词强说愁」，下片「欲说还休」是真愁难言，两相对照。"
+  },
+  {
+   "id": "xx_chounuer-judge-1",
+   "type": "judge",
+   "poemId": "xx_chounuer",
+   "difficulty": 1,
+   "prompt": "判断：「而今识尽愁滋味」是《丑奴儿（书博山道中壁）》中的句子。",
+   "claimLine": "而今识尽愁滋味",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「而今识尽愁滋味」确为《丑奴儿（书博山道中壁）》中的句子。"
+  },
+  {
+   "id": "xx_chounuer-judge-2",
+   "type": "judge",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《丑奴儿（书博山道中壁）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《丑奴儿（书博山道中壁）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_chounuer-order-1",
+   "type": "order",
+   "poemId": "xx_chounuer",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《丑奴儿（书博山道中壁）》",
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "items": [
+    "少年不识愁滋味",
+    "而今识尽愁滋味",
+    "爱上层楼，为赋新词强说愁",
+    "欲说还休，却道天凉好个秋"
+   ],
+   "options": [
+    "少年不识愁滋味",
+    "而今识尽愁滋味",
+    "爱上层楼，为赋新词强说愁",
+    "欲说还休，却道天凉好个秋"
+   ],
+   "explain": "《丑奴儿（书博山道中壁）》原诗顺序为：少年不识愁滋味 → 爱上层楼，为赋新词强说愁 → 而今识尽愁滋味 → 欲说还休，却道天凉好个秋。"
+  },
+  {
+   "id": "xx_chounuer-trans-1",
+   "type": "trans",
+   "poemId": "xx_chounuer",
+   "difficulty": 3,
+   "prompt": "喜欢登上高楼，为写新词而勉强说愁",
+   "answer": "爱上层楼，为赋新词强说愁",
+   "options": [
+    "爱上层楼，为赋新词强说愁",
+    "恍惚使人愁",
+    "只见草萧疏",
+    "知我者"
+   ],
+   "explain": "对应「爱上层楼，为赋新词强说愁」：少年无愁强说愁。"
+  },
+  {
+   "id": "xx_hexinlang-next-1",
+   "type": "next",
+   "poemId": "xx_hexinlang",
+   "difficulty": 1,
+   "prompt": "甚矣吾衰矣，______。",
+   "answer": "怅平生、交游零落",
+   "options": [
+    "欲说还休，却道天凉好个秋",
+    "蛾眉曾有人妒",
+    "疏篱护竹",
+    "怅平生、交游零落"
+   ],
+   "explain": "出自《贺新郎（甚矣吾衰矣）》：「甚矣吾衰矣，怅平生、交游零落」，「怅平生、交游零落」紧承上句。"
+  },
+  {
+   "id": "xx_hexinlang-next-2",
+   "type": "next",
+   "poemId": "xx_hexinlang",
+   "difficulty": 1,
+   "prompt": "略相似，______。",
+   "answer": "一尊搔首东窗里",
+   "options": [
+    "要小舟行钓",
+    "一尊搔首东窗里",
+    "稻花香里说丰年",
+    "我觉其间"
+   ],
+   "explain": "出自《贺新郎（甚矣吾衰矣）》：「略相似，一尊搔首东窗里」，「一尊搔首东窗里」紧承上句。"
+  },
+  {
+   "id": "xx_hexinlang-next-3",
+   "type": "next",
+   "poemId": "xx_hexinlang",
+   "difficulty": 1,
+   "prompt": "知我者，______。",
+   "answer": "二三子",
+   "options": [
+    "虾蟆故堪浴水",
+    "众山欲东",
+    "二三子",
+    "问偃湖何日"
+   ],
+   "explain": "出自《贺新郎（甚矣吾衰矣）》：「知我者，二三子」，「二三子」紧承上句。"
+  },
+  {
+   "id": "xx_hexinlang-fill-1",
+   "type": "fill",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "我见□山多妩媚",
+   "answer": "青",
+   "options": [
+    "闲",
+    "春",
+    "好",
+    "远",
+    "青",
+    "翠"
+   ],
+   "explain": "出自《贺新郎》：「我见青山多妩媚」，「青山」是词人引为知己的对象。"
+  },
+  {
+   "id": "xx_hexinlang-fill-2",
+   "type": "fill",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "恨古人、不见吾□耳",
+   "answer": "狂",
+   "options": [
+    "老",
+    "痴",
+    "傲",
+    "醉",
+    "狂",
+    "愁"
+   ],
+   "explain": "出自《贺新郎》：「恨古人、不见吾狂耳」，「狂」字自写疏狂不羁的本色。"
+  },
+  {
+   "id": "xx_hexinlang-author-1",
+   "type": "author",
+   "poemId": "xx_hexinlang",
+   "difficulty": 1,
+   "prompt": "《贺新郎（甚矣吾衰矣）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "秦观",
+    "高适",
+    "虞集"
+   ],
+   "explain": "《贺新郎（甚矣吾衰矣）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_hexinlang-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "「我见青山多妩媚，料青山见我应如是」表达的是？",
+   "answer": "以青山为知己，人与自然彼此欣赏",
+   "options": [
+    "以青山为知己，人与自然彼此欣赏",
+    "青山风景开发得很好",
+    "词人想搬到山里住",
+    "在评价山的高度"
+   ],
+   "explain": "人看青山妩媚，青山看人亦然，物我相悦，孤独中自得其乐。"
+  },
+  {
+   "id": "xx_hexinlang-scene-1",
+   "type": "scene",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "「想渊明、停云诗就，此时风味」以哪位古人自况？",
+   "answer": "陶渊明",
+   "options": [
+    "陶渊明",
+    "李白",
+    "杜甫",
+    "苏轼"
+   ],
+   "explain": "陶渊明有《停云》诗思亲友，词人以之自况饮酒怀人之风味。"
+  },
+  {
+   "id": "xx_hexinlang-judge-1",
+   "type": "judge",
+   "poemId": "xx_hexinlang",
+   "difficulty": 1,
+   "prompt": "判断：「一尊搔首东窗里」是《贺新郎（甚矣吾衰矣）》中的句子。",
+   "claimLine": "一尊搔首东窗里",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「一尊搔首东窗里」确为《贺新郎（甚矣吾衰矣）》中的句子。"
+  },
+  {
+   "id": "xx_hexinlang-judge-2",
+   "type": "judge",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《贺新郎（甚矣吾衰矣）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《贺新郎（甚矣吾衰矣）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_hexinlang-order-1",
+   "type": "order",
+   "poemId": "xx_hexinlang",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《贺新郎（甚矣吾衰矣）》",
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "items": [
+    "江左沉酣求名者",
+    "二三子",
+    "我见青山多妩媚",
+    "甚矣吾衰矣"
+   ],
+   "options": [
+    "江左沉酣求名者",
+    "二三子",
+    "我见青山多妩媚",
+    "甚矣吾衰矣"
+   ],
+   "explain": "《贺新郎（甚矣吾衰矣）》原诗顺序为：甚矣吾衰矣 → 我见青山多妩媚 → 江左沉酣求名者 → 二三子。"
+  },
+  {
+   "id": "xx_hexinlang-trans-1",
+   "type": "trans",
+   "poemId": "xx_hexinlang",
+   "difficulty": 3,
+   "prompt": "我衰老得多么厉害啊",
+   "answer": "甚矣吾衰矣",
+   "options": [
+    "甚矣吾衰矣",
+    "楚天千里清秋",
+    "缺月初弓",
+    "玉簪螺髻"
+   ],
+   "explain": "出自《论语》成句入词，叹年华老去而壮志未酬。"
+  },
+  {
+   "id": "xx_mulanhuaxin-next-1",
+   "type": "next",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 1,
+   "prompt": "可怜今夕月，______。",
+   "answer": "向何处、去悠悠",
+   "options": [
+    "江南游子",
+    "鹤怨猿惊",
+    "虾蟆故堪浴水",
+    "向何处、去悠悠"
+   ],
+   "explain": "出自《木兰花慢（可怜今夕月）》：「可怜今夕月，向何处、去悠悠」，「向何处、去悠悠」紧承上句。"
+  },
+  {
+   "id": "xx_mulanhuaxin-next-2",
+   "type": "next",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 1,
+   "prompt": "嫦娥不嫁谁留，______。",
+   "answer": "谓经海底问无由",
+   "options": [
+    "吾庐小",
+    "争先见面重重",
+    "无人会、登临意",
+    "谓经海底问无由"
+   ],
+   "explain": "出自《木兰花慢（可怜今夕月）》：「嫦娥不嫁谁留，谓经海底问无由」，「谓经海底问无由」紧承上句。"
+  },
+  {
+   "id": "xx_mulanhuaxin-next-3",
+   "type": "next",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 1,
+   "prompt": "若道都齐无恙，______。",
+   "answer": "云何渐渐如钩",
+   "options": [
+    "当时奢侈今何处",
+    "尽日惹飞絮",
+    "云何渐渐如钩",
+    "白发空垂三千丈"
+   ],
+   "explain": "出自《木兰花慢（可怜今夕月）》：「若道都齐无恙，云何渐渐如钩」，「云何渐渐如钩」紧承上句。"
+  },
+  {
+   "id": "xx_mulanhuaxin-fill-1",
+   "type": "fill",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "可怜今夕□",
+   "answer": "月",
+   "options": [
+    "景",
+    "夜",
+    "意",
+    "时",
+    "月",
+    "色"
+   ],
+   "explain": "出自《木兰花慢》：「可怜今夕月」，「月」是全词连环追问的对象。"
+  },
+  {
+   "id": "xx_mulanhuaxin-fill-2",
+   "type": "fill",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "飞□无根谁系",
+   "answer": "镜",
+   "options": [
+    "轮",
+    "镜",
+    "环",
+    "光",
+    "盘",
+    "影"
+   ],
+   "explain": "出自《木兰花慢》：「飞镜无根谁系」，「飞镜」以飞镜喻明月。"
+  },
+  {
+   "id": "xx_mulanhuaxin-author-1",
+   "type": "author",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 1,
+   "prompt": "《木兰花慢（可怜今夕月）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "李清照",
+    "王安石",
+    "张养浩",
+    "辛弃疾"
+   ],
+   "explain": "《木兰花慢（可怜今夕月）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_mulanhuaxin-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "「是别有人间，那边才见，光影东头」的想象力接近什么认识？",
+   "answer": "月亮东升西落，另一面的人所见不同（近似地圆想象）",
+   "options": [
+    "月亮东升西落，另一面的人所见不同（近似地圆想象）",
+    "月球上有宫殿",
+    "天外有神仙",
+    "月亮是镜子做的"
+   ],
+   "explain": "设想月落之处另有世间，那边才见月升，梁启超叹其想象力。"
+  },
+  {
+   "id": "xx_mulanhuaxin-scene-1",
+   "type": "scene",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "全词的体式模仿的是哪篇作品的问天方式？",
+   "answer": "屈原《天问》",
+   "options": [
+    "屈原《天问》",
+    "李白《蜀道难》",
+    "《诗经·关雎》",
+    "杜甫《秋兴》"
+   ],
+   "explain": "词前小序明言「用《天问》体赋」，对月连发奇问。"
+  },
+  {
+   "id": "xx_mulanhuaxin-judge-1",
+   "type": "judge",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 1,
+   "prompt": "判断：「谓经海底问无由」是《木兰花慢（可怜今夕月）》中的句子。",
+   "claimLine": "谓经海底问无由",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「谓经海底问无由」确为《木兰花慢（可怜今夕月）》中的句子。"
+  },
+  {
+   "id": "xx_mulanhuaxin-judge-2",
+   "type": "judge",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《木兰花慢（可怜今夕月）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《木兰花慢（可怜今夕月）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_mulanhuaxin-order-1",
+   "type": "order",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《木兰花慢（可怜今夕月）》",
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "items": [
+    "云何渐渐如钩",
+    "但长风、浩浩送中秋",
+    "怕万里长鲸",
+    "可怜今夕月"
+   ],
+   "options": [
+    "云何渐渐如钩",
+    "但长风、浩浩送中秋",
+    "怕万里长鲸",
+    "可怜今夕月"
+   ],
+   "explain": "《木兰花慢（可怜今夕月）》原诗顺序为：可怜今夕月 → 但长风、浩浩送中秋 → 怕万里长鲸 → 云何渐渐如钩。"
+  },
+  {
+   "id": "xx_mulanhuaxin-trans-1",
+   "type": "trans",
+   "poemId": "xx_mulanhuaxin",
+   "difficulty": 3,
+   "prompt": "恍恍惚惚，让人不禁发愁",
+   "answer": "恍惚使人愁",
+   "options": [
+    "当时奢侈今何处",
+    "斜阳正在",
+    "恍惚使人愁",
+    "醉里吴音相媚好"
+   ],
+   "explain": "对应「谓经海底问无由，恍惚使人愁」：月沉海底之想无从查问。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-next-1",
+   "type": "next",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 1,
+   "prompt": "宝钗分，______。",
+   "answer": "桃叶渡",
+   "options": [
+    "恨古人、不见吾狂耳",
+    "向何处、去悠悠",
+    "哽咽梦中语",
+    "桃叶渡"
+   ],
+   "explain": "出自《祝英台近（晚春）》：「宝钗分，桃叶渡」，「桃叶渡」紧承上句。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-next-2",
+   "type": "next",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 1,
+   "prompt": "更谁劝、啼莺声住，______。",
+   "answer": "鬓边觑",
+   "options": [
+    "不恨古人吾不见",
+    "怕上层楼",
+    "秋江上",
+    "鬓边觑"
+   ],
+   "explain": "出自《祝英台近（晚春）》：「更谁劝、啼莺声住，鬓边觑」，「鬓边觑」紧承上句。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-next-3",
+   "type": "next",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 1,
+   "prompt": "桃叶渡，______。",
+   "answer": "烟柳暗南浦",
+   "options": [
+    "烟柳暗南浦",
+    "谓经海底问无由",
+    "项废东吴",
+    "不识字烟波钓叟"
+   ],
+   "explain": "出自《祝英台近（晚春）》：「桃叶渡，烟柳暗南浦」，「烟柳暗南浦」紧承上句。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-fill-1",
+   "type": "fill",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "烟柳□南浦",
+   "answer": "暗",
+   "options": [
+    "迷",
+    "映",
+    "锁",
+    "笼",
+    "暗",
+    "遮"
+   ],
+   "explain": "出自《祝英台近》：「烟柳暗南浦」，「暗」写烟柳使送别之地昏暗凄迷。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-fill-2",
+   "type": "fill",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "是他春□愁来",
+   "answer": "带",
+   "options": [
+    "惹",
+    "引",
+    "携",
+    "带",
+    "送",
+    "牵"
+   ],
+   "explain": "出自《祝英台近》：「是他春带愁来」，「带」把愁写成春携来之物。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-author-1",
+   "type": "author",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 1,
+   "prompt": "《祝英台近（晚春）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "姜夔",
+    "温庭筠",
+    "骆宾王"
+   ],
+   "explain": "《祝英台近（晚春）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "「试把花卜归期，才簪又重数」写的是什么细节？",
+   "answer": "用花瓣反复占卜远人归期",
+   "options": [
+    "用花瓣反复占卜远人归期",
+    "在数花园里的花",
+    "梳妆打扮",
+    "给花浇水"
+   ],
+   "explain": "以花瓣数占卜归期，戴上又数，写出盼归的痴情与焦灼。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-scene-1",
+   "type": "scene",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "「宝钗分，桃叶渡」点明的场景是？",
+   "answer": "送别",
+   "options": [
+    "送别",
+    "重逢",
+    "宴饮",
+    "狩猎"
+   ],
+   "explain": "分钗、桃叶渡都是离别的典型意象，开篇即写送别。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-judge-1",
+   "type": "judge",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 1,
+   "prompt": "判断：「鬓边觑」是《祝英台近（晚春）》中的句子。",
+   "claimLine": "鬓边觑",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「鬓边觑」确为《祝英台近（晚春）》中的句子。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-judge-2",
+   "type": "judge",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《祝英台近（晚春）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《祝英台近（晚春）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-order-1",
+   "type": "order",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《祝英台近（晚春）》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "断肠片片飞红",
+    "才簪又重数",
+    "却不解、带将愁去",
+    "宝钗分"
+   ],
+   "options": [
+    "断肠片片飞红",
+    "才簪又重数",
+    "却不解、带将愁去",
+    "宝钗分"
+   ],
+   "explain": "《祝英台近（晚春）》原诗顺序为：宝钗分 → 断肠片片飞红 → 才簪又重数 → 却不解、带将愁去。"
+  },
+  {
+   "id": "xx_zhuyingtaijin-trans-1",
+   "type": "trans",
+   "poemId": "xx_zhuyingtaijin",
+   "difficulty": 3,
+   "prompt": "十天里倒有九天是风雨天气",
+   "answer": "十日九风雨",
+   "options": [
+    "更能消、几番风雨",
+    "君莫舞",
+    "十日九风雨",
+    "茅檐低小"
+   ],
+   "explain": "对应「怕上层楼，十日九风雨」：风雨连绵，怕见落花。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-next-1",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 1,
+   "prompt": "三径初成，______。",
+   "answer": "鹤怨猿惊",
+   "options": [
+    "恍惚使人愁",
+    "天教多事",
+    "鹤怨猿惊",
+    "那边才见"
+   ],
+   "explain": "出自《沁园春（带湖新居将成）》：「三径初成，鹤怨猿惊」，「鹤怨猿惊」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-next-2",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 1,
+   "prompt": "看惊弦雁避，______。",
+   "answer": "骇浪船回",
+   "options": [
+    "那边才见",
+    "骇浪船回",
+    "怨春不语",
+    "意倦须还"
+   ],
+   "explain": "出自《沁园春（带湖新居将成）》：「看惊弦雁避，骇浪船回」，「骇浪船回」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-next-3",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 1,
+   "prompt": "怕君恩未许，______。",
+   "answer": "此意徘徊",
+   "options": [
+    "此意徘徊",
+    "知我者",
+    "身闲贵早",
+    "春兰可佩"
+   ],
+   "explain": "出自《沁园春（带湖新居将成）》：「怕君恩未许，此意徘徊」，「此意徘徊」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-fill-1",
+   "type": "fill",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "鹤怨猿□",
+   "answer": "惊",
+   "options": [
+    "来",
+    "惊",
+    "啼",
+    "去",
+    "鸣",
+    "怨"
+   ],
+   "explain": "出自《沁园春》（带湖新居将成）：「鹤怨猿惊」，「惊」与「怨」互文，怪主人迟不归来。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-fill-2",
+   "type": "fill",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "意倦□还",
+   "answer": "须",
+   "options": [
+    "须",
+    "便",
+    "宜",
+    "即",
+    "欲",
+    "当"
+   ],
+   "explain": "出自《沁园春》（带湖新居将成）：「意倦须还」，「须」是应当，写心倦当归。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-author-1",
+   "type": "author",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 1,
+   "prompt": "《沁园春（带湖新居将成）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "李清照",
+    "辛弃疾",
+    "韦应物",
+    "关汉卿"
+   ],
+   "explain": "《沁园春（带湖新居将成）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "「看惊弦雁避，骇浪船回」的深层寓意是？",
+   "answer": "以江上之险喻仕途险恶，宜早抽身",
+   "options": [
+    "以江上之险喻仕途险恶，宜早抽身",
+    "描写打猎和航海",
+    "教人游泳",
+    "赞美大雁聪明"
+   ],
+   "explain": "雁避惊弦、船避骇浪，皆喻官场险恶，回应「身闲贵早」。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-scene-1",
+   "type": "scene",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "「三径初成」的「三径」指什么？",
+   "answer": "隐居的家园",
+   "options": [
+    "隐居的家园",
+    "三条马路",
+    "三条河流",
+    "三个菜园"
+   ],
+   "explain": "「三径」用蒋诩归隐开三径的典故，指新居隐居之所。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-judge-1",
+   "type": "judge",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 1,
+   "prompt": "判断：「骇浪船回」是《沁园春（带湖新居将成）》中的句子。",
+   "claimLine": "骇浪船回",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「骇浪船回」确为《沁园春（带湖新居将成）》中的句子。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-judge-2",
+   "type": "judge",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《沁园春（带湖新居将成）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《沁园春（带湖新居将成）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-order-1",
+   "type": "order",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《沁园春（带湖新居将成）》",
+   "answer": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "items": [
+    "先应种柳",
+    "身闲贵早",
+    "三径初成",
+    "此意徘徊"
+   ],
+   "options": [
+    "先应种柳",
+    "身闲贵早",
+    "三径初成",
+    "此意徘徊"
+   ],
+   "explain": "《沁园春（带湖新居将成）》原诗顺序为：三径初成 → 身闲贵早 → 先应种柳 → 此意徘徊。"
+  },
+  {
+   "id": "xx_qinyuanchun_daichun-trans-1",
+   "type": "trans",
+   "poemId": "xx_qinyuanchun_daichun",
+   "difficulty": 3,
+   "prompt": "能得清闲，贵在趁早",
+   "answer": "身闲贵早",
+   "options": [
+    "衣冠磊落",
+    "谓经海底问无由",
+    "身闲贵早",
+    "一笑人间万事"
+   ],
+   "explain": "对应「意倦须还，身闲贵早」：归隐宜早不宜迟。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-next-1",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 1,
+   "prompt": "叠嶂西驰，______。",
+   "answer": "万马回旋",
+   "options": [
+    "万马回旋",
+    "断鸿声里",
+    "略相似",
+    "回首叫、云飞风起"
+   ],
+   "explain": "出自《沁园春（灵山齐庵赋）》：「叠嶂西驰，万马回旋」，「万马回旋」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-next-2",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 1,
+   "prompt": "在龙蛇影外，______。",
+   "answer": "风雨声中",
+   "options": [
+    "两三点雨山前",
+    "路转溪桥忽见",
+    "纵横触破",
+    "风雨声中"
+   ],
+   "explain": "出自《沁园春（灵山齐庵赋）》：「在龙蛇影外，风雨声中」，「风雨声中」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-next-3",
+   "type": "next",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 1,
+   "prompt": "问偃湖何日，______。",
+   "answer": "烟水蒙蒙",
+   "options": [
+    "雄深雅健",
+    "江南游子",
+    "疏篱护竹",
+    "烟水蒙蒙"
+   ],
+   "explain": "出自《沁园春（灵山齐庵赋）》：「问偃湖何日，烟水蒙蒙」，「烟水蒙蒙」紧承上句。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-fill-1",
+   "type": "fill",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "叠嶂西□",
+   "answer": "驰",
+   "options": [
+    "去",
+    "横",
+    "奔",
+    "旋",
+    "走",
+    "驰"
+   ],
+   "explain": "出自《沁园春》（灵山齐庵赋）：「叠嶂西驰」，「驰」以万马奔驰写山势奔腾。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-fill-2",
+   "type": "fill",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "众山□东",
+   "answer": "欲",
+   "options": [
+    "尽",
+    "要",
+    "似",
+    "趋",
+    "将",
+    "欲"
+   ],
+   "explain": "出自《沁园春》（灵山齐庵赋）：「众山欲东」，「欲」写群山掉头向东的动势。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-author-1",
+   "type": "author",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 1,
+   "prompt": "《沁园春（灵山齐庵赋）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "戴叔伦",
+    "白朴",
+    "王安石"
+   ],
+   "explain": "《沁园春（灵山齐庵赋）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "「雄深雅健，如对文章太史公」以什么比喻什么？",
+   "answer": "以司马迁的文章比喻山的气象",
+   "options": [
+    "以司马迁的文章比喻山的气象",
+    "以山比喻写文章",
+    "太史公是山的名字",
+    "在评论一篇作文"
+   ],
+   "explain": "以太史公文章的雄深雅健，喻灵山群峰的气象。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-scene-1",
+   "type": "scene",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "「跳珠倒溅，缺月初弓」描写的是哪两处景物？",
+   "answer": "急湍飞瀑与小桥",
+   "options": [
+    "急湍飞瀑与小桥",
+    "月亮与星星",
+    "松树与竹林",
+    "菊花与梅花"
+   ],
+   "explain": "「惊湍直下，跳珠倒溅」写水，「小桥横截，缺月初弓」写桥如新月。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-judge-1",
+   "type": "judge",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 1,
+   "prompt": "判断：「风雨声中」是《沁园春（灵山齐庵赋）》中的句子。",
+   "claimLine": "风雨声中",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「风雨声中」确为《沁园春（灵山齐庵赋）》中的句子。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-judge-2",
+   "type": "judge",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《沁园春（灵山齐庵赋）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《沁园春（灵山齐庵赋）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-order-1",
+   "type": "order",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《沁园春（灵山齐庵赋）》",
+   "answer": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "items": [
+    "叠嶂西驰",
+    "烟水蒙蒙",
+    "衣冠磊落",
+    "天教多事"
+   ],
+   "options": [
+    "叠嶂西驰",
+    "烟水蒙蒙",
+    "衣冠磊落",
+    "天教多事"
+   ],
+   "explain": "《沁园春（灵山齐庵赋）》原诗顺序为：叠嶂西驰 → 天教多事 → 衣冠磊落 → 烟水蒙蒙。"
+  },
+  {
+   "id": "xx_qinyuanchun_lingshan-trans-1",
+   "type": "trans",
+   "poemId": "xx_qinyuanchun_lingshan",
+   "difficulty": 3,
+   "prompt": "检阅管理这十万棵高大的松树",
+   "answer": "检校长身十万松",
+   "options": [
+    "更能消、几番风雨",
+    "至今遗恨迷烟树",
+    "不恨古人吾不见",
+    "检校长身十万松"
+   ],
+   "explain": "对应「天教多事，检校长身十万松」：以调侃语写与松为伴。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-next-1",
+   "type": "next",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 1,
+   "prompt": "茅檐低小，______。",
+   "answer": "溪上青青草",
+   "options": [
+    "溪上青青草",
+    "几阵干戈",
+    "醉里吴音相媚好",
+    "我觉其间"
+   ],
+   "explain": "出自《清平乐（村居）》：「茅檐低小，溪上青青草」，「溪上青青草」紧承上句。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-next-2",
+   "type": "next",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 1,
+   "prompt": "白发谁家翁媪，______。",
+   "answer": "大儿锄豆溪东",
+   "options": [
+    "天教多事",
+    "可惜流年",
+    "大儿锄豆溪东",
+    "清风半夜鸣蝉"
+   ],
+   "explain": "出自《清平乐（村居）》：「白发谁家翁媪，大儿锄豆溪东」，「大儿锄豆溪东」紧承上句。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-next-3",
+   "type": "next",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 1,
+   "prompt": "最喜小儿亡赖，______。",
+   "answer": "溪头卧剥莲蓬",
+   "options": [
+    "溪头卧剥莲蓬",
+    "千金纵买相如赋",
+    "哎，楚三闾休怪",
+    "有洞庭柑、东阳酒、西湖蟹"
+   ],
+   "explain": "出自《清平乐（村居）》：「最喜小儿亡赖，溪头卧剥莲蓬」，「溪头卧剥莲蓬」紧承上句。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-fill-1",
+   "type": "fill",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "溪上□青草",
+   "answer": "青",
+   "options": [
+    "芳",
+    "绿",
+    "青",
+    "碧",
+    "翠",
+    "萋"
+   ],
+   "explain": "出自《清平乐》（村居）：「溪上青青草」，「青青」写溪畔草色。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-fill-2",
+   "type": "fill",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "白发谁家□媪",
+   "answer": "翁",
+   "options": [
+    "夫",
+    "公",
+    "叟",
+    "人",
+    "老",
+    "翁"
+   ],
+   "explain": "出自《清平乐》（村居）：「白发谁家翁媪」，「翁媪」指老公公老婆婆。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-author-1",
+   "type": "author",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 1,
+   "prompt": "《清平乐（村居）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "王安石",
+    "钱起",
+    "辛弃疾",
+    "文天祥"
+   ],
+   "explain": "《清平乐（村居）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "「最喜小儿亡赖」的「亡赖」意思是？",
+   "answer": "顽皮可爱（褒义）",
+   "options": [
+    "顽皮可爱（褒义）",
+    "品行不端",
+    "没有依靠",
+    "懒惰不干活"
+   ],
+   "explain": "「亡赖」同「无赖」，此处是昵称，写小儿天真顽皮。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-scene-1",
+   "type": "scene",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "词中描绘的一家人从事的活动都是？",
+   "answer": "农家劳动与生活（锄豆、织鸡笼、剥莲蓬）",
+   "options": [
+    "农家劳动与生活（锄豆、织鸡笼、剥莲蓬）",
+    "读书考试",
+    "骑马打猎",
+    "集市买卖"
+   ],
+   "explain": "三个儿子各做农事，翁媪闲话，是完整的农家生活图景。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-judge-1",
+   "type": "judge",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 1,
+   "prompt": "判断：「大儿锄豆溪东」是《清平乐（村居）》中的句子。",
+   "claimLine": "大儿锄豆溪东",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「大儿锄豆溪东」确为《清平乐（村居）》中的句子。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-judge-2",
+   "type": "judge",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《清平乐（村居）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《清平乐（村居）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-order-1",
+   "type": "order",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《清平乐（村居）》",
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "items": [
+    "茅檐低小",
+    "中儿正织鸡笼",
+    "溪头卧剥莲蓬",
+    "醉里吴音相媚好"
+   ],
+   "options": [
+    "茅檐低小",
+    "中儿正织鸡笼",
+    "溪头卧剥莲蓬",
+    "醉里吴音相媚好"
+   ],
+   "explain": "《清平乐（村居）》原诗顺序为：茅檐低小 → 醉里吴音相媚好 → 中儿正织鸡笼 → 溪头卧剥莲蓬。"
+  },
+  {
+   "id": "xx_qingpingle_cunju-trans-1",
+   "type": "trans",
+   "poemId": "xx_qingpingle_cunju",
+   "difficulty": 3,
+   "prompt": "带着醉意的吴地口音，听起来温柔悦耳",
+   "answer": "醉里吴音相媚好",
+   "options": [
+    "准拟佳期又误",
+    "醉里吴音相媚好",
+    "落日楼头",
+    "先应种柳"
+   ],
+   "explain": "对应「醉里吴音相媚好，白发谁家翁媪」：老夫妇醉后软语相谈。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-next-1",
+   "type": "next",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 1,
+   "prompt": "明月别枝惊鹊，______。",
+   "answer": "清风半夜鸣蝉",
+   "options": [
+    "岂识浊醪妙理",
+    "两三点雨山前",
+    "清风半夜鸣蝉",
+    "甚矣吾衰矣"
+   ],
+   "explain": "出自《西江月（夜行黄沙道中）》：「明月别枝惊鹊，清风半夜鸣蝉」，「清风半夜鸣蝉」紧承上句。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-next-2",
+   "type": "next",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 1,
+   "prompt": "听取蛙声一片，______。",
+   "answer": "七八个星天外",
+   "options": [
+    "才簪又重数",
+    "树犹如此",
+    "七八个星天外",
+    "但长风、浩浩送中秋"
+   ],
+   "explain": "出自《西江月（夜行黄沙道中）》：「听取蛙声一片，七八个星天外」，「七八个星天外」紧承上句。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-next-3",
+   "type": "next",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 1,
+   "prompt": "旧时茅店社林边，______。",
+   "answer": "路转溪桥忽见",
+   "options": [
+    "路转溪桥忽见",
+    "更能消、几番风雨",
+    "读书人一声长叹",
+    "争先见面重重"
+   ],
+   "explain": "出自《西江月（夜行黄沙道中）》：「旧时茅店社林边，路转溪桥忽见」，「路转溪桥忽见」紧承上句。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-fill-1",
+   "type": "fill",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "明月别枝□鹊",
+   "answer": "惊",
+   "options": [
+    "宿",
+    "惊",
+    "栖",
+    "落",
+    "飞",
+    "啼"
+   ],
+   "explain": "出自《西江月》（夜行黄沙道中）：「明月别枝惊鹊」，「惊」写月明惊飞枝上乌鹊。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-fill-2",
+   "type": "fill",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "稻花香里□丰年",
+   "answer": "说",
+   "options": [
+    "报",
+    "说",
+    "道",
+    "论",
+    "庆",
+    "话"
+   ],
+   "explain": "出自《西江月》（夜行黄沙道中）：「稻花香里说丰年」，「说」以蛙声如话写丰年之喜。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-author-1",
+   "type": "author",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 1,
+   "prompt": "《西江月（夜行黄沙道中）》的作者是？",
+   "answer": "辛弃疾",
+   "options": [
+    "辛弃疾",
+    "岑参",
+    "柳宗元",
+    "李益"
+   ],
+   "explain": "《西江月（夜行黄沙道中）》的作者是辛弃疾（宋）。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "「七八个星天外，两三点雨山前」的数字运用有何效果？",
+   "answer": "以少数字写疏星微雨，清新真切",
+   "options": [
+    "以少数字写疏星微雨，清新真切",
+    "表示真的数过星星",
+    "说明雨下得很大",
+    "为了凑字数"
+   ],
+   "explain": "「七八个」「两三点」以约数写稀疏之景，是炼字的名例。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-scene-1",
+   "type": "scene",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "「旧时茅店社林边，路转溪桥忽见」的「见」读音与意思是？",
+   "answer": "xiàn，出现",
+   "options": [
+    "xiàn，出现",
+    "jiàn，看见",
+    "jiàn，拜见",
+    "xiàn，表现"
+   ],
+   "explain": "「见」同「现」，读 xiàn，写茅店转过溪桥忽然出现。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-judge-1",
+   "type": "judge",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 1,
+   "prompt": "判断：「七八个星天外」是《西江月（夜行黄沙道中）》中的句子。",
+   "claimLine": "七八个星天外",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「七八个星天外」确为《西江月（夜行黄沙道中）》中的句子。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-judge-2",
+   "type": "judge",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《西江月（夜行黄沙道中）》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《西江月（夜行黄沙道中）》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-order-1",
+   "type": "order",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《西江月（夜行黄沙道中）》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "稻花香里说丰年",
+    "两三点雨山前",
+    "路转溪桥忽见",
+    "明月别枝惊鹊"
+   ],
+   "options": [
+    "稻花香里说丰年",
+    "两三点雨山前",
+    "路转溪桥忽见",
+    "明月别枝惊鹊"
+   ],
+   "explain": "《西江月（夜行黄沙道中）》原诗顺序为：明月别枝惊鹊 → 稻花香里说丰年 → 两三点雨山前 → 路转溪桥忽见。"
+  },
+  {
+   "id": "xx_xijiangyue_huangshadao-trans-1",
+   "type": "trans",
+   "poemId": "xx_xijiangyue_huangshadao",
+   "difficulty": 3,
+   "prompt": "听着那一片热闹的蛙鸣",
+   "answer": "听取蛙声一片",
+   "options": [
+    "天教多事",
+    "看爽气朝来三数峰",
+    "二三子",
+    "听取蛙声一片"
+   ],
+   "explain": "对应「稻花香里说丰年，听取蛙声一片」：蛙声如报丰年。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-next-1",
+   "type": "next",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 1,
+   "prompt": "骊山四顾，______。",
+   "answer": "阿房一炬",
+   "options": [
+    "生灵涂炭",
+    "阿房一炬",
+    "我觉其间",
+    "清风半夜鸣蝉"
+   ],
+   "explain": "出自《山坡羊·骊山怀古》：「骊山四顾，阿房一炬」，「阿房一炬」紧承上句。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-next-2",
+   "type": "next",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 1,
+   "prompt": "只见草萧疏，______。",
+   "answer": "水萦纡",
+   "options": [
+    "水萦纡",
+    "身闲贵早",
+    "清风半夜鸣蝉",
+    "几阵干戈"
+   ],
+   "explain": "出自《山坡羊·骊山怀古》：「只见草萧疏，水萦纡」，「水萦纡」紧承上句。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-next-3",
+   "type": "next",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 1,
+   "prompt": "赢，都变做了土，______。",
+   "answer": "输，都变做了土",
+   "options": [
+    "问偃湖何日",
+    "输，都变做了土",
+    "阿房一炬",
+    "江左沉酣求名者"
+   ],
+   "explain": "出自《山坡羊·骊山怀古》：「赢，都变做了土，输，都变做了土」，「输，都变做了土」紧承上句。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-fill-1",
+   "type": "fill",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "阿房一□",
+   "answer": "炬",
+   "options": [
+    "炬",
+    "火",
+    "烬",
+    "焚",
+    "焰",
+    "烧"
+   ],
+   "explain": "出自《山坡羊·骊山怀古》：「阿房一炬」，「炬」指一把火，项羽焚阿房宫。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-fill-2",
+   "type": "fill",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "水□纡",
+   "answer": "萦",
+   "options": [
+    "绕",
+    "环",
+    "弯",
+    "流",
+    "萦",
+    "回"
+   ],
+   "explain": "出自《山坡羊·骊山怀古》：「水萦纡」，「萦纡」写水流曲折回旋。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-author-1",
+   "type": "author",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 1,
+   "prompt": "《山坡羊·骊山怀古》的作者是？",
+   "answer": "张养浩",
+   "options": [
+    "欧阳修",
+    "张九龄",
+    "黄庭坚",
+    "张养浩"
+   ],
+   "explain": "《山坡羊·骊山怀古》的作者是张养浩（元）。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "「赢，都变做了土；输，都变做了土」表达的主旨是？",
+   "answer": "无论成败，历代兴亡终归尘土",
+   "options": [
+    "无论成败，历代兴亡终归尘土",
+    "赢家可以分到土地",
+    "输家应该搬家",
+    "土壤很宝贵"
+   ],
+   "explain": "成败同归黄土，是对历代争战的冷峻总结。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-scene-1",
+   "type": "scene",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "曲中怀古的地点是？",
+   "answer": "骊山（阿房宫旧址附近）",
+   "options": [
+    "骊山（阿房宫旧址附近）",
+    "赤壁",
+    "乌江",
+    "玉门关"
+   ],
+   "explain": "题为「骊山怀古」，「阿房一炬」即骊山下阿房宫的兴亡。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-judge-1",
+   "type": "judge",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 1,
+   "prompt": "判断：「水萦纡」是《山坡羊·骊山怀古》中的句子。",
+   "claimLine": "水萦纡",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「水萦纡」确为《山坡羊·骊山怀古》中的句子。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-judge-2",
+   "type": "judge",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《山坡羊·骊山怀古》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《山坡羊·骊山怀古》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-order-1",
+   "type": "order",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《山坡羊·骊山怀古》",
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "items": [
+    "只见草萧疏",
+    "输，都变做了土",
+    "骊山四顾",
+    "至今遗恨迷烟树"
+   ],
+   "options": [
+    "只见草萧疏",
+    "输，都变做了土",
+    "骊山四顾",
+    "至今遗恨迷烟树"
+   ],
+   "explain": "《山坡羊·骊山怀古》原诗顺序为：骊山四顾 → 只见草萧疏 → 至今遗恨迷烟树 → 输，都变做了土。"
+  },
+  {
+   "id": "xx_shanpoyang_lishan-trans-1",
+   "type": "trans",
+   "poemId": "xx_shanpoyang_lishan",
+   "difficulty": 3,
+   "prompt": "当年的奢侈繁华如今在哪里呢",
+   "answer": "当时奢侈今何处",
+   "options": [
+    "当时奢侈今何处",
+    "纵横触破",
+    "落日楼头",
+    "玉簪螺髻"
+   ],
+   "explain": "对应「阿房一炬，当时奢侈今何处」：昔日繁华已成焦土。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-next-1",
+   "type": "next",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 1,
+   "prompt": "美人自刎乌江岸，______。",
+   "answer": "战火曾烧赤壁山",
+   "options": [
+    "听取蛙声一片",
+    "千金纵买相如赋",
+    "若道都齐无恙",
+    "战火曾烧赤壁山"
+   ],
+   "explain": "出自《卖花声·怀古》：「美人自刎乌江岸，战火曾烧赤壁山」，「战火曾烧赤壁山」紧承上句。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-next-2",
+   "type": "next",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 1,
+   "prompt": "将军空老玉门关，______。",
+   "answer": "伤心秦汉",
+   "options": [
+    "雄深雅健",
+    "伤心秦汉",
+    "刘郎才气",
+    "秋菊堪餐"
+   ],
+   "explain": "出自《卖花声·怀古》：「将军空老玉门关，伤心秦汉」，「伤心秦汉」紧承上句。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-next-3",
+   "type": "next",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 1,
+   "prompt": "生灵涂炭，______。",
+   "answer": "读书人一声长叹",
+   "options": [
+    "读书人一声长叹",
+    "哎，楚三闾休怪",
+    "新堤路",
+    "留待先生手自栽"
+   ],
+   "explain": "出自《卖花声·怀古》：「生灵涂炭，读书人一声长叹」，「读书人一声长叹」紧承上句。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-fill-1",
+   "type": "fill",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "美人自□乌江岸",
+   "answer": "刎",
+   "options": [
+    "堕",
+    "殉",
+    "死",
+    "刎",
+    "沉",
+    "投"
+   ],
+   "explain": "出自《卖花声·怀古》：「美人自刎乌江岸」，「刎」指以剑自刭。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-fill-2",
+   "type": "fill",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "生灵□炭",
+   "answer": "涂",
+   "options": [
+    "如",
+    "炭",
+    "水",
+    "泥",
+    "尽",
+    "涂"
+   ],
+   "explain": "出自《卖花声·怀古》：「生灵涂炭」，「涂」与「炭」合指泥沼与火坑，喻百姓困苦。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-author-1",
+   "type": "author",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 1,
+   "prompt": "《卖花声·怀古》的作者是？",
+   "answer": "张可久",
+   "options": [
+    "虞集",
+    "文天祥",
+    "张可久",
+    "孟浩然"
+   ],
+   "explain": "《卖花声·怀古》的作者是张可久（元）。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "「将军空老玉门关」用的是谁的典故？",
+   "answer": "班超",
+   "options": [
+    "班超",
+    "卫青",
+    "霍去病",
+    "李广"
+   ],
+   "explain": "班超久戍西域求归玉门关，「空老」叹功高而不得归。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-scene-1",
+   "type": "scene",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "「战火曾烧赤壁山」涉及的历史事件是？",
+   "answer": "赤壁之战",
+   "options": [
+    "赤壁之战",
+    "淝水之战",
+    "官渡之战",
+    "长平之战"
+   ],
+   "explain": "赤壁山之战即三国孙刘联军破曹操之役。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-judge-1",
+   "type": "judge",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 1,
+   "prompt": "判断：「伤心秦汉」是《卖花声·怀古》中的句子。",
+   "claimLine": "伤心秦汉",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「伤心秦汉」确为《卖花声·怀古》中的句子。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-judge-2",
+   "type": "judge",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《卖花声·怀古》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《卖花声·怀古》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-order-1",
+   "type": "order",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《卖花声·怀古》",
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "items": [
+    "读书人一声长叹",
+    "伤心秦汉",
+    "将军空老玉门关",
+    "美人自刎乌江岸"
+   ],
+   "options": [
+    "读书人一声长叹",
+    "伤心秦汉",
+    "将军空老玉门关",
+    "美人自刎乌江岸"
+   ],
+   "explain": "《卖花声·怀古》原诗顺序为：美人自刎乌江岸 → 将军空老玉门关 → 伤心秦汉 → 读书人一声长叹。"
+  },
+  {
+   "id": "xx_maihuasheng_huaigu-trans-1",
+   "type": "trans",
+   "poemId": "xx_maihuasheng_huaigu",
+   "difficulty": 3,
+   "prompt": "读书人只能发出一声长长的叹息",
+   "answer": "读书人一声长叹",
+   "options": [
+    "画檐蛛网",
+    "读书人一声长叹",
+    "骇浪船回",
+    "十日九风雨"
+   ],
+   "explain": "对应「伤心秦汉，生灵涂炭，读书人一声长叹」：史事伤心，唯余长叹。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-next-1",
+   "type": "next",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 1,
+   "prompt": "咸阳百二山河，______。",
+   "answer": "两字功名",
+   "options": [
+    "溪头卧剥莲蓬",
+    "少年不识愁滋味",
+    "飞镜无根谁系",
+    "两字功名"
+   ],
+   "explain": "出自《蟾宫曲·叹世》：「咸阳百二山河，两字功名」，「两字功名」紧承上句。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-next-2",
+   "type": "next",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 1,
+   "prompt": "刘兴西蜀，______。",
+   "answer": "梦说南柯",
+   "options": [
+    "梦说南柯",
+    "二三子",
+    "一尊搔首东窗里",
+    "成也萧何"
+   ],
+   "explain": "出自《蟾宫曲·叹世》：「刘兴西蜀，梦说南柯」，「梦说南柯」紧承上句。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-next-3",
+   "type": "next",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 1,
+   "prompt": "败也萧何，______。",
+   "answer": "醉了由他",
+   "options": [
+    "楚天千里清秋",
+    "休去倚危栏",
+    "醉了由他",
+    "骊山四顾"
+   ],
+   "explain": "出自《蟾宫曲·叹世》：「败也萧何，醉了由他」，「醉了由他」紧承上句。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-fill-1",
+   "type": "fill",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "两字□名",
+   "answer": "功",
+   "options": [
+    "虚",
+    "官",
+    "功",
+    "利",
+    "浮",
+    "声"
+   ],
+   "explain": "出自《蟾宫曲·叹世》：「两字功名」，「功名」即全曲所叹之事。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-fill-2",
+   "type": "fill",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "梦说□柯",
+   "answer": "南",
+   "options": [
+    "华",
+    "旧",
+    "南",
+    "黄",
+    "一",
+    "槐"
+   ],
+   "explain": "出自《蟾宫曲·叹世》：「梦说南柯」，用南柯一梦的典故喻富贵如梦。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-author-1",
+   "type": "author",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 1,
+   "prompt": "《蟾宫曲·叹世》的作者是？",
+   "answer": "马致远",
+   "options": [
+    "晏殊",
+    "白居易",
+    "马致远",
+    "戴叔伦"
+   ],
+   "explain": "《蟾宫曲·叹世》的作者是马致远（元）。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "「成也萧何，败也萧何」说的是谁的遭遇？",
+   "answer": "韩信",
+   "options": [
+    "韩信",
+    "项羽",
+    "刘邦",
+    "张良"
+   ],
+   "explain": "萧何荐韩信为将（成），又与吕后设计诛韩信（败），故云。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-scene-1",
+   "type": "scene",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "「项废东吴，刘兴西蜀」写的是哪两个历史人物？",
+   "answer": "项羽与刘邦",
+   "options": [
+    "项羽与刘邦",
+    "孙权与刘备",
+    "曹操与孙权",
+    "勾践与夫差"
+   ],
+   "explain": "项羽败亡乌江（东吴一带），刘邦兴于汉中（西蜀方向）。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-judge-1",
+   "type": "judge",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 1,
+   "prompt": "判断：「梦说南柯」是《蟾宫曲·叹世》中的句子。",
+   "claimLine": "梦说南柯",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「梦说南柯」确为《蟾宫曲·叹世》中的句子。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-judge-2",
+   "type": "judge",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《蟾宫曲·叹世》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《蟾宫曲·叹世》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-order-1",
+   "type": "order",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《蟾宫曲·叹世》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "咸阳百二山河",
+    "项废东吴",
+    "蒯通言那里是风魔",
+    "醉了由他"
+   ],
+   "options": [
+    "咸阳百二山河",
+    "项废东吴",
+    "蒯通言那里是风魔",
+    "醉了由他"
+   ],
+   "explain": "《蟾宫曲·叹世》原诗顺序为：咸阳百二山河 → 项废东吴 → 蒯通言那里是风魔 → 醉了由他。"
+  },
+  {
+   "id": "xx_changongqu_tanshi-trans-1",
+   "type": "trans",
+   "poemId": "xx_changongqu_tanshi",
+   "difficulty": 3,
+   "prompt": "不如喝醉了，任他世事如何",
+   "answer": "醉了由他",
+   "options": [
+    "江南游子",
+    "那边才见",
+    "醉了由他",
+    "爱上层楼，为赋新词强说愁"
+   ],
+   "explain": "对应「成也萧何，败也萧何，醉了由他」：看破功名，唯余沉醉。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-next-1",
+   "type": "next",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 1,
+   "prompt": "黄芦岸白蘋渡口，______。",
+   "answer": "绿柳堤红蓼滩头",
+   "options": [
+    "惜春长怕花开早",
+    "绿柳堤红蓼滩头",
+    "要小舟行钓",
+    "才簪又重数"
+   ],
+   "explain": "出自《沉醉东风·渔夫》：「黄芦岸白蘋渡口，绿柳堤红蓼滩头」，「绿柳堤红蓼滩头」紧承上句。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-next-2",
+   "type": "next",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 1,
+   "prompt": "虽无刎颈交，______。",
+   "answer": "却有忘机友",
+   "options": [
+    "问云何、玉兔解沉浮",
+    "却有忘机友",
+    "把吴钩看了",
+    "怅平生、交游零落"
+   ],
+   "explain": "出自《沉醉东风·渔夫》：「虽无刎颈交，却有忘机友」，「却有忘机友」紧承上句。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-next-3",
+   "type": "next",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 1,
+   "prompt": "傲杀人间万户侯，______。",
+   "answer": "不识字烟波钓叟",
+   "options": [
+    "白发谁家翁媪",
+    "水萦纡",
+    "不识字烟波钓叟",
+    "回首叫、云飞风起"
+   ],
+   "explain": "出自《沉醉东风·渔夫》：「傲杀人间万户侯，不识字烟波钓叟」，「不识字烟波钓叟」紧承上句。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-fill-1",
+   "type": "fill",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "却有□机友",
+   "answer": "忘",
+   "options": [
+    "忘",
+    "无",
+    "失",
+    "息",
+    "化",
+    "消"
+   ],
+   "explain": "出自《沉醉东风·渔夫》：「却有忘机友」，「忘机」指没有机心，与鸥鹭为友。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-fill-2",
+   "type": "fill",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "点秋江白鹭沙□",
+   "answer": "鸥",
+   "options": [
+    "鹤",
+    "鹭",
+    "凫",
+    "鸥",
+    "鸿",
+    "雁"
+   ],
+   "explain": "出自《沉醉东风·渔夫》：「点秋江白鹭沙鸥」，「鸥」与「鹭」同为忘机之友。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-author-1",
+   "type": "author",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 1,
+   "prompt": "《沉醉东风·渔夫》的作者是？",
+   "answer": "白朴",
+   "options": [
+    "苏轼",
+    "周德清",
+    "白朴",
+    "张继"
+   ],
+   "explain": "《沉醉东风·渔夫》的作者是白朴（元）。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "「傲杀人间万户侯」的「傲杀」意思是？",
+   "answer": "傲视、足以傲煞（极言其傲）",
+   "options": [
+    "傲视、足以傲煞（极言其傲）",
+    "杀死了万户侯",
+    "害怕万户侯",
+    "与万户侯交朋友"
+   ],
+   "explain": "「杀」是程度副词，「傲杀」即傲煞、足以傲视。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-scene-1",
+   "type": "scene",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "曲中渔夫生活的环境是哪里？",
+   "answer": "秋江渡口滩头",
+   "options": [
+    "秋江渡口滩头",
+    "深宫大内",
+    "繁华市井",
+    "边塞战场"
+   ],
+   "explain": "黄芦岸、白蘋渡口、绿柳堤、红蓼滩头，皆江边景物。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-judge-1",
+   "type": "judge",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 1,
+   "prompt": "判断：「却有忘机友」是《沉醉东风·渔夫》中的句子。",
+   "claimLine": "却有忘机友",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「却有忘机友」确为《沉醉东风·渔夫》中的句子。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-judge-2",
+   "type": "judge",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《沉醉东风·渔夫》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《沉醉东风·渔夫》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-order-1",
+   "type": "order",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《沉醉东风·渔夫》",
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "items": [
+    "不识字烟波钓叟",
+    "点秋江白鹭沙鸥",
+    "虽无刎颈交",
+    "黄芦岸白蘋渡口"
+   ],
+   "options": [
+    "不识字烟波钓叟",
+    "点秋江白鹭沙鸥",
+    "虽无刎颈交",
+    "黄芦岸白蘋渡口"
+   ],
+   "explain": "《沉醉东风·渔夫》原诗顺序为：黄芦岸白蘋渡口 → 虽无刎颈交 → 点秋江白鹭沙鸥 → 不识字烟波钓叟。"
+  },
+  {
+   "id": "xx_chenzuifeng_yufu-trans-1",
+   "type": "trans",
+   "poemId": "xx_chenzuifeng_yufu",
+   "difficulty": 3,
+   "prompt": "烟波里不识字的钓鱼老头",
+   "answer": "不识字烟波钓叟",
+   "options": [
+    "嫦娥不嫁谁留",
+    "大儿锄豆溪东",
+    "不识字烟波钓叟",
+    "惜春长怕花开早"
+   ],
+   "explain": "对应末句：以「不识字」自傲，不受功名羁绊。"
+  },
+  {
+   "id": "xx_baduan-next-1",
+   "type": "next",
+   "poemId": "xx_baduan",
+   "difficulty": 1,
+   "prompt": "菊花开，______。",
+   "answer": "正归来",
+   "options": [
+    "两三点雨山前",
+    "输，都变做了土",
+    "君莫舞",
+    "正归来"
+   ],
+   "explain": "出自《拨不断》：「菊花开，正归来」，「正归来」紧承上句。"
+  },
+  {
+   "id": "xx_baduan-next-2",
+   "type": "next",
+   "poemId": "xx_baduan",
+   "difficulty": 1,
+   "prompt": "伴虎溪僧、鹤林友、龙山客，______。",
+   "answer": "似杜工部、陶渊明、李太白",
+   "options": [
+    "读书人一声长叹",
+    "争先见面重重",
+    "似杜工部、陶渊明、李太白",
+    "一尊搔首东窗里"
+   ],
+   "explain": "出自《拨不断》：「伴虎溪僧、鹤林友、龙山客，似杜工部、陶渊明、李太白」，「似杜工部、陶渊明、李太白」紧承上句。"
+  },
+  {
+   "id": "xx_baduan-next-3",
+   "type": "next",
+   "poemId": "xx_baduan",
+   "difficulty": 1,
+   "prompt": "有洞庭柑、东阳酒、西湖蟹，______。",
+   "answer": "哎，楚三闾休怪",
+   "options": [
+    "生灵涂炭",
+    "玉殿琼楼",
+    "先应种柳",
+    "哎，楚三闾休怪"
+   ],
+   "explain": "出自《拨不断》：「有洞庭柑、东阳酒、西湖蟹，哎，楚三闾休怪」，「哎，楚三闾休怪」紧承上句。"
+  },
+  {
+   "id": "xx_baduan-fill-1",
+   "type": "fill",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "菊花□",
+   "answer": "开",
+   "options": [
+    "开",
+    "落",
+    "香",
+    "放",
+    "黄",
+    "残"
+   ],
+   "explain": "出自《拨不断》：「菊花开，正归来」，「开」点明重阳前后归隐之时。"
+  },
+  {
+   "id": "xx_baduan-fill-2",
+   "type": "fill",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "正□来",
+   "answer": "归",
+   "options": [
+    "返",
+    "欲",
+    "还",
+    "回",
+    "归",
+    "未"
+   ],
+   "explain": "出自《拨不断》：「正归来」，「归」是归隐归来之意。"
+  },
+  {
+   "id": "xx_baduan-author-1",
+   "type": "author",
+   "poemId": "xx_baduan",
+   "difficulty": 1,
+   "prompt": "《拨不断》的作者是？",
+   "answer": "马致远",
+   "options": [
+    "王勃",
+    "陶渊明",
+    "马致远",
+    "柳宗元"
+   ],
+   "explain": "《拨不断》的作者是马致远（元）。"
+  },
+  {
+   "id": "xx_baduan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "「哎，楚三闾休怪」的「楚三闾」是谁？",
+   "answer": "屈原",
+   "options": [
+    "屈原",
+    "项羽",
+    "陶渊明",
+    "李白"
+   ],
+   "explain": "屈原曾任三闾大夫，忧国沉江；曲末请屈原莫怪自己归隐自乐。"
+  },
+  {
+   "id": "xx_baduan-scene-1",
+   "type": "scene",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "「有洞庭柑、东阳酒、西湖蟹」写的是什么？",
+   "answer": "归隐后可享的江南风物",
+   "options": [
+    "归隐后可享的江南风物",
+    "宴席上的菜单",
+    "做生意的货物",
+    "祭祀的供品"
+   ],
+   "explain": "柑、酒、蟹三样江南风物，写归隐生活的口腹之乐。"
+  },
+  {
+   "id": "xx_baduan-judge-1",
+   "type": "judge",
+   "poemId": "xx_baduan",
+   "difficulty": 1,
+   "prompt": "判断：「似杜工部、陶渊明、李太白」是《拨不断》中的句子。",
+   "claimLine": "似杜工部、陶渊明、李太白",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「似杜工部、陶渊明、李太白」确为《拨不断》中的句子。"
+  },
+  {
+   "id": "xx_baduan-judge-2",
+   "type": "judge",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "判断：「更能消、几番风雨」是《拨不断》中的句子。",
+   "claimLine": "更能消、几番风雨",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「更能消、几番风雨」并非《拨不断》中的句子，它出自《摸鱼儿（更能消几番风雨）》（辛弃疾）。"
+  },
+  {
+   "id": "xx_baduan-order-1",
+   "type": "order",
+   "poemId": "xx_baduan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《拨不断》",
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "items": [
+    "哎，楚三闾休怪",
+    "似杜工部、陶渊明、李太白",
+    "伴虎溪僧、鹤林友、龙山客",
+    "菊花开"
+   ],
+   "options": [
+    "哎，楚三闾休怪",
+    "似杜工部、陶渊明、李太白",
+    "伴虎溪僧、鹤林友、龙山客",
+    "菊花开"
+   ],
+   "explain": "《拨不断》原诗顺序为：菊花开 → 伴虎溪僧、鹤林友、龙山客 → 似杜工部、陶渊明、李太白 → 哎，楚三闾休怪。"
+  },
+  {
+   "id": "xx_baduan-trans-1",
+   "type": "trans",
+   "poemId": "xx_baduan",
+   "difficulty": 3,
+   "prompt": "与高僧、道友、雅客相伴",
+   "answer": "伴虎溪僧、鹤林友、龙山客",
+   "options": [
+    "似杜工部、陶渊明、李太白",
+    "伴虎溪僧、鹤林友、龙山客",
+    "楚天千里清秋",
+    "匆匆春又归去"
+   ],
+   "explain": "对应第三句：以三类高士为伴，写交游之清。"
+  }
+ ],
+ "skipped": []
+}

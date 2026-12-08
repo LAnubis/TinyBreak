@@ -1,0 +1,1058 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 4/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_jueshi1",
+      "title": "绝句（两个黄鹂鸣翠柳）",
+      "author": "杜甫",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "春景"
+      ],
+      "lines": [
+        "两个黄鹂鸣翠柳",
+        "一行白鹭上青天",
+        "窗含西岭千秋雪",
+        "门泊东吴万里船"
+      ],
+      "pinyinLines": [
+        "liǎng gè huáng lí míng cuì liǔ",
+        "yì háng bái lù shàng qīng tiān",
+        "chuāng hán xī lǐng qiān qiū xuě",
+        "mén bó dōng wú wàn lǐ chuán"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "鸣翠柳",
+          "gloss": "在翠绿的柳树间鸣叫。"
+        },
+        {
+          "word": "窗含",
+          "gloss": "从窗户望去，像含着一样。"
+        },
+        {
+          "word": "泊",
+          "gloss": "停靠。"
+        }
+      ],
+      "translation": "两只黄鹂在翠绿的柳树间鸣叫，一行白鹭飞上青天。从窗户望去，西岭的千年积雪像含在窗框里；门外停泊着来自东吴、远行万里的船只。",
+      "appreciation": "黄、翠、白、青四种颜色两两相对，一句一景，把草堂外的春天装进了一副对联里。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·绝句（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·绝句（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chunyexiyu",
+      "title": "春夜喜雨",
+      "author": "杜甫",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "春雨",
+        "喜悦"
+      ],
+      "lines": [
+        "好雨知时节",
+        "当春乃发生",
+        "随风潜入夜",
+        "润物细无声",
+        "野径云俱黑",
+        "江船火独明",
+        "晓看红湿处",
+        "花重锦官城"
+      ],
+      "pinyinLines": [
+        "hǎo yǔ zhī shí jié",
+        "dāng chūn nǎi fā shēng",
+        "suí fēng qián rù yè",
+        "rùn wù xì wú shēng",
+        "yě jìng yún jù hēi",
+        "jiāng chuán huǒ dú míng",
+        "xiǎo kàn hóng shī chù",
+        "huā zhòng jǐn guān chéng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "乃",
+          "gloss": "就。"
+        },
+        {
+          "word": "潜",
+          "gloss": "悄悄地。"
+        },
+        {
+          "word": "锦官城",
+          "gloss": "成都的别称。"
+        }
+      ],
+      "translation": "好雨好像知道时节，一到春天就下起来。它随着春风在夜里悄悄落下，细细滋润万物，悄无声息。田野小路和云一样漆黑，只有江上渔船的灯火独自明亮。明早看那被雨打湿的红花，沉甸甸地开满锦官城。",
+      "appreciation": "「潜」「细」两个字把夜雨写成了悄悄做好事的人，最后想象雨后花重，喜意才完全放开。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·春夜喜雨（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·春夜喜雨（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_jueshi2",
+      "title": "绝句（迟日江山丽）",
+      "author": "杜甫",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "春景"
+      ],
+      "lines": [
+        "迟日江山丽",
+        "春风花草香",
+        "泥融飞燕子",
+        "沙暖睡鸳鸯"
+      ],
+      "pinyinLines": [
+        "chí rì jiāng shān lì",
+        "chūn fēng huā cǎo xiāng",
+        "ní róng fēi yàn zi",
+        "shā nuǎn shuì yuān yāng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "迟日",
+          "gloss": "春日，白天渐长的太阳（《诗经》有「春日迟迟」）。"
+        },
+        {
+          "word": "泥融",
+          "gloss": "泥土融化变软。"
+        },
+        {
+          "word": "鸳鸯",
+          "gloss": "一种成双成对的水鸟。"
+        }
+      ],
+      "translation": "春天的太阳照得江山秀丽，春风送来花草的香气。泥土融化，燕子飞来飞去衔泥；沙滩温暖，鸳鸯成对睡在上面。",
+      "appreciation": "一句一景，从江山写到花草、燕子、鸳鸯，全是明丽安闲的春日小镜头。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·绝句（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·绝句（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_jiangpan",
+      "title": "江畔独步寻花（黄师塔前江水东）",
+      "author": "杜甫",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "春景",
+        "桃花"
+      ],
+      "lines": [
+        "黄师塔前江水东",
+        "春光懒困倚微风",
+        "桃花一簇开无主",
+        "可爱深红爱浅红"
+      ],
+      "pinyinLines": [
+        "huáng shī tǎ qián jiāng shuǐ dōng",
+        "chūn guāng lǎn kùn yǐ wēi fēng",
+        "táo huā yī cù kāi wú zhǔ",
+        "kě ài shēn hóng ài qiǎn hóng"
+      ],
+      "variants": [
+        "「可爱深红爱浅红」一作「可爱深红映浅红」"
+      ],
+      "notes": [
+        {
+          "word": "黄师塔",
+          "gloss": "一位黄姓和尚的墓塔。"
+        },
+        {
+          "word": "一簇",
+          "gloss": "一丛。"
+        },
+        {
+          "word": "无主",
+          "gloss": "没有主人，任人欣赏。"
+        }
+      ],
+      "translation": "黄师塔前，江水滚滚向东流；春光让人慵懒困倦，斜倚在微风里。一丛桃花盛开着，没有主人看管；你更爱深红的，还是浅红的？",
+      "appreciation": "结尾用「可爱深红爱浅红」一个自问，把爱花爱到挑花眼的喜悦写得像孩子。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·江畔独步寻花（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·江畔独步寻花（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_fengqiao",
+      "title": "枫桥夜泊",
+      "author": "张继",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "秋夜",
+        "羁旅"
+      ],
+      "lines": [
+        "月落乌啼霜满天",
+        "江枫渔火对愁眠",
+        "姑苏城外寒山寺",
+        "夜半钟声到客船"
+      ],
+      "pinyinLines": [
+        "yuè luò wū tí shuāng mǎn tiān",
+        "jiāng fēng yú huǒ duì chóu mián",
+        "gū sū chéng wài hán shān sì",
+        "yè bàn zhōng shēng dào kè chuán"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "江枫",
+          "gloss": "江边的枫树。"
+        },
+        {
+          "word": "渔火",
+          "gloss": "渔船上的灯火。"
+        },
+        {
+          "word": "姑苏",
+          "gloss": "苏州的别称。"
+        }
+      ],
+      "translation": "月亮落下，乌鸦啼叫，寒霜满天；江边的枫树和渔船的灯火，伴着忧愁难眠的人。姑苏城外的寒山寺里，半夜的钟声传到了客船上。",
+      "appreciation": "月落、乌啼、霜天、渔火和一声夜半钟声搅在一个不眠之夜里，「愁」字只出现一次，却处处是愁。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·枫桥夜泊（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·枫桥夜泊（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chuzhouxijian",
+      "title": "滁州西涧",
+      "author": "韦应物",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水",
+        "闲适"
+      ],
+      "lines": [
+        "独怜幽草涧边生",
+        "上有黄鹂深树鸣",
+        "春潮带雨晚来急",
+        "野渡无人舟自横"
+      ],
+      "pinyinLines": [
+        "dú lián yōu cǎo jiàn biān shēng",
+        "shàng yǒu huáng lí shēn shù míng",
+        "chūn cháo dài yǔ wǎn lái jí",
+        "yě dù wú rén zhōu zì héng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "独怜",
+          "gloss": "偏爱。"
+        },
+        {
+          "word": "幽草",
+          "gloss": "幽深地方的小草。"
+        },
+        {
+          "word": "野渡",
+          "gloss": "野外无人管理的渡口。"
+        }
+      ],
+      "translation": "偏爱那涧边幽静的小草，岸上有黄鹂在深树间鸣叫。春潮夹着夜雨，傍晚涨得湍急；野外的渡口空无一人，只有小船横在水面上。",
+      "appreciation": "前两句一静一动写春景，后两句让空渡口的小船自己「横」着，闲淡里透出一点寂寞。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·滁州西涧（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·滁州西涧（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yugezi",
+      "title": "渔歌子",
+      "author": "张志和",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "渔乐",
+        "词"
+      ],
+      "lines": [
+        "西塞山前白鹭飞",
+        "桃花流水鳜鱼肥",
+        "青箬笠",
+        "绿蓑衣",
+        "斜风细雨不须归"
+      ],
+      "pinyinLines": [
+        "xī sài shān qián bái lù fēi",
+        "táo huā liú shuǐ guì yú féi",
+        "qīng ruò lì",
+        "lǜ suō yī",
+        "xié fēng xì yǔ bù xū guī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "鳜鱼",
+          "gloss": "一种味道鲜美的鱼。"
+        },
+        {
+          "word": "箬笠",
+          "gloss": "用竹叶编的斗笠。"
+        },
+        {
+          "word": "蓑衣",
+          "gloss": "用草或棕编的雨衣。"
+        }
+      ],
+      "translation": "西塞山前，白鹭在飞翔；桃花盛开，江水上涨，鳜鱼正肥美。戴着青色的斗笠，披着绿色的蓑衣，斜风细雨中也不用回去。",
+      "appreciation": "青、绿配着桃花流水，风是斜的、雨是细的，「不须归」三个字把渔父的自在写透了。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·渔歌子（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "21世纪教育网·小学必背古诗75首原文·渔歌子（https://zy.21cnjy.com/3834681）"
+      ]
+    },
+    {
+      "id": "p_saixiaqu",
+      "title": "塞下曲（月黑雁飞高）",
+      "author": "卢纶",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "边塞"
+      ],
+      "lines": [
+        "月黑雁飞高",
+        "单于夜遁逃",
+        "欲将轻骑逐",
+        "大雪满弓刀"
+      ],
+      "pinyinLines": [
+        "yuè hēi yàn fēi gāo",
+        "chán yú yè dùn táo",
+        "yù jiāng qīng qí zhú",
+        "dà xuě mǎn gōng dāo"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "单于",
+          "gloss": "匈奴首领的称号。"
+        },
+        {
+          "word": "遁逃",
+          "gloss": "逃跑。"
+        },
+        {
+          "word": "轻骑",
+          "gloss": "轻装快速的骑兵。"
+        }
+      ],
+      "translation": "月黑之夜，大雁惊飞得高高的，原来是单于趁着夜色逃跑。正要率领轻骑兵去追赶，大雪已经落满了弓和刀。",
+      "appreciation": "前两句写敌军夜遁的紧张，后两句不写追击结果，只让大雪落满弓刀，把想象留给读者。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·塞下曲（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·塞下曲（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_jueshi1-judge-1",
+      "type": "judge",
+      "poemId": "p_jueshi1",
+      "difficulty": 2,
+      "prompt": "判断：「窗含西岭千秋雪」是《绝句（两个黄鹂鸣翠柳）》中的句子。",
+      "claimLine": "窗含西岭千秋雪",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「窗含西岭千秋雪」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_jueshi1-judge-2",
+      "type": "judge",
+      "poemId": "p_jueshi1",
+      "difficulty": 2,
+      "prompt": "判断：「春风花草香」是《绝句（两个黄鹂鸣翠柳）》中的句子。",
+      "claimLine": "春风花草香",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「春风花草香」出自杜甫《绝句（迟日江山丽）》，不是《绝句（两个黄鹂鸣翠柳）》的句子。"
+    },
+    {
+      "id": "xb_p_jueshi1-order-1",
+      "type": "order",
+      "poemId": "p_jueshi1",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "门泊东吴万里船",
+        "两个黄鹂鸣翠柳",
+        "窗含西岭千秋雪",
+        "一行白鹭上青天"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "门泊东吴万里船",
+        "两个黄鹂鸣翠柳",
+        "窗含西岭千秋雪",
+        "一行白鹭上青天"
+      ],
+      "explain": "原序：「两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船」。"
+    },
+    {
+      "id": "xb_p_jueshi1-trans-1",
+      "type": "trans",
+      "poemId": "p_jueshi1",
+      "difficulty": 2,
+      "prompt": "一行白鹭飞上青天。",
+      "answer": "一行白鹭上青天",
+      "options": [
+        "一行白鹭上青天",
+        "两个黄鹂鸣翠柳",
+        "门泊东吴万里船",
+        "好雨知时节"
+      ],
+      "explain": "「一行白鹭上青天」与上句黄翠白青相映成趣。"
+    },
+    {
+      "id": "xb_p_jueshi1-scene-1",
+      "type": "scene",
+      "poemId": "p_jueshi1",
+      "difficulty": 1,
+      "prompt": "「两个黄鹂鸣翠柳，一行白鹭上青天」描绘的季节是？",
+      "answer": "春天",
+      "options": [
+        "春天",
+        "夏天",
+        "秋天",
+        "冬天"
+      ],
+      "explain": "黄鹂鸣柳、白鹭青天，写的是草堂春色。"
+    },
+    {
+      "id": "xb_p_chunyexiyu-judge-1",
+      "type": "judge",
+      "poemId": "p_chunyexiyu",
+      "difficulty": 2,
+      "prompt": "判断：「润物细无声」是《春夜喜雨》中的句子。",
+      "claimLine": "润物细无声",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「润物细无声」正是《春夜喜雨》第四句。"
+    },
+    {
+      "id": "xb_p_chunyexiyu-judge-2",
+      "type": "judge",
+      "poemId": "p_chunyexiyu",
+      "difficulty": 2,
+      "prompt": "判断：「独怜幽草涧边生」是《春夜喜雨》中的句子。",
+      "claimLine": "独怜幽草涧边生",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「独怜幽草涧边生」出自韦应物《滁州西涧》，不是《春夜喜雨》的句子。"
+    },
+    {
+      "id": "xb_p_chunyexiyu-order-1",
+      "type": "order",
+      "poemId": "p_chunyexiyu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "晓看红湿处",
+        "好雨知时节",
+        "花重锦官城",
+        "当春乃发生"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "晓看红湿处",
+        "好雨知时节",
+        "花重锦官城",
+        "当春乃发生"
+      ],
+      "explain": "原序：「好雨知时节，当春乃发生」起，「晓看红湿处，花重锦官城」收。"
+    },
+    {
+      "id": "xb_p_chunyexiyu-trans-1",
+      "type": "trans",
+      "poemId": "p_chunyexiyu",
+      "difficulty": 2,
+      "prompt": "细细滋润万物，悄无声息。",
+      "answer": "润物细无声",
+      "options": [
+        "润物细无声",
+        "随风潜入夜",
+        "当春乃发生",
+        "月落乌啼霜满天"
+      ],
+      "explain": "「润物细无声」写夜雨的温柔无私。"
+    },
+    {
+      "id": "xb_p_chunyexiyu-scene-1",
+      "type": "scene",
+      "poemId": "p_chunyexiyu",
+      "difficulty": 1,
+      "prompt": "「好雨知时节，当春乃发生」写的是哪个季节的雨？",
+      "answer": "春天",
+      "options": [
+        "春天",
+        "夏天",
+        "秋天",
+        "冬天"
+      ],
+      "explain": "「当春乃发生」点明是春天的好雨。"
+    },
+    {
+      "id": "xb_p_jueshi2-judge-1",
+      "type": "judge",
+      "poemId": "p_jueshi2",
+      "difficulty": 2,
+      "prompt": "判断：「泥融飞燕子」是《绝句（迟日江山丽）》中的句子。",
+      "claimLine": "泥融飞燕子",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「泥融飞燕子」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_jueshi2-judge-2",
+      "type": "judge",
+      "poemId": "p_jueshi2",
+      "difficulty": 2,
+      "prompt": "判断：「桃花流水鳜鱼肥」是《绝句（迟日江山丽）》中的句子。",
+      "claimLine": "桃花流水鳜鱼肥",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「桃花流水鳜鱼肥」出自张志和《渔歌子》，不是《绝句（迟日江山丽）》的句子。"
+    },
+    {
+      "id": "xb_p_jueshi2-order-1",
+      "type": "order",
+      "poemId": "p_jueshi2",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "沙暖睡鸳鸯",
+        "迟日江山丽",
+        "泥融飞燕子",
+        "春风花草香"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "沙暖睡鸳鸯",
+        "迟日江山丽",
+        "泥融飞燕子",
+        "春风花草香"
+      ],
+      "explain": "原序：「迟日江山丽，春风花草香。泥融飞燕子，沙暖睡鸳鸯」。"
+    },
+    {
+      "id": "xb_p_jueshi2-trans-1",
+      "type": "trans",
+      "poemId": "p_jueshi2",
+      "difficulty": 2,
+      "prompt": "泥土融化，燕子飞来飞去地衔泥。",
+      "answer": "泥融飞燕子",
+      "options": [
+        "泥融飞燕子",
+        "沙暖睡鸳鸯",
+        "迟日江山丽",
+        "江枫渔火对愁眠"
+      ],
+      "explain": "「泥融飞燕子」写春暖泥软、燕子筑巢。"
+    },
+    {
+      "id": "xb_p_jueshi2-scene-1",
+      "type": "scene",
+      "poemId": "p_jueshi2",
+      "difficulty": 1,
+      "prompt": "「迟日江山丽，春风花草香」描绘的季节是？",
+      "answer": "春天",
+      "options": [
+        "春天",
+        "夏天",
+        "秋天",
+        "冬天"
+      ],
+      "explain": "迟日、春风、花草写的是明丽的春天。"
+    },
+    {
+      "id": "xb_p_jiangpan-judge-1",
+      "type": "judge",
+      "poemId": "p_jiangpan",
+      "difficulty": 2,
+      "prompt": "判断：「可爱深红爱浅红」是《江畔独步寻花（黄师塔前江水东）》中的句子。",
+      "claimLine": "可爱深红爱浅红",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「可爱深红爱浅红」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_jiangpan-judge-2",
+      "type": "judge",
+      "poemId": "p_jiangpan",
+      "difficulty": 2,
+      "prompt": "判断：「上有黄鹂深树鸣」是《江畔独步寻花（黄师塔前江水东）》中的句子。",
+      "claimLine": "上有黄鹂深树鸣",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「上有黄鹂深树鸣」出自韦应物《滁州西涧》，不是《江畔独步寻花》的句子。"
+    },
+    {
+      "id": "xb_p_jiangpan-order-1",
+      "type": "order",
+      "poemId": "p_jiangpan",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "桃花一簇开无主",
+        "黄师塔前江水东",
+        "可爱深红爱浅红",
+        "春光懒困倚微风"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "桃花一簇开无主",
+        "黄师塔前江水东",
+        "可爱深红爱浅红",
+        "春光懒困倚微风"
+      ],
+      "explain": "原序：「黄师塔前江水东，春光懒困倚微风。桃花一簇开无主，可爱深红爱浅红」。"
+    },
+    {
+      "id": "xb_p_jiangpan-trans-1",
+      "type": "trans",
+      "poemId": "p_jiangpan",
+      "difficulty": 2,
+      "prompt": "一丛桃花盛开着，没有主人看管。",
+      "answer": "桃花一簇开无主",
+      "options": [
+        "桃花一簇开无主",
+        "可爱深红爱浅红",
+        "春光懒困倚微风",
+        "两个黄鹂鸣翠柳"
+      ],
+      "explain": "「桃花一簇开无主」写野桃花自由盛开。"
+    },
+    {
+      "id": "xb_p_jiangpan-scene-1",
+      "type": "scene",
+      "poemId": "p_jiangpan",
+      "difficulty": 1,
+      "prompt": "「桃花一簇开无主，可爱深红爱浅红」写的是什么花？",
+      "answer": "桃花",
+      "options": [
+        "桃花",
+        "荷花",
+        "菊花",
+        "梅花"
+      ],
+      "explain": "诗中明写桃花，深红浅红供人赏玩。"
+    },
+    {
+      "id": "xb_p_fengqiao-judge-1",
+      "type": "judge",
+      "poemId": "p_fengqiao",
+      "difficulty": 2,
+      "prompt": "判断：「夜半钟声到客船」是《枫桥夜泊》中的句子。",
+      "claimLine": "夜半钟声到客船",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「夜半钟声到客船」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_fengqiao-judge-2",
+      "type": "judge",
+      "poemId": "p_fengqiao",
+      "difficulty": 2,
+      "prompt": "判断：「大雪满弓刀」是《枫桥夜泊》中的句子。",
+      "claimLine": "大雪满弓刀",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「大雪满弓刀」出自卢纶《塞下曲》，不是《枫桥夜泊》的句子。"
+    },
+    {
+      "id": "xb_p_fengqiao-order-1",
+      "type": "order",
+      "poemId": "p_fengqiao",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "姑苏城外寒山寺",
+        "月落乌啼霜满天",
+        "夜半钟声到客船",
+        "江枫渔火对愁眠"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "姑苏城外寒山寺",
+        "月落乌啼霜满天",
+        "夜半钟声到客船",
+        "江枫渔火对愁眠"
+      ],
+      "explain": "原序：「月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船」。"
+    },
+    {
+      "id": "xb_p_fengqiao-trans-1",
+      "type": "trans",
+      "poemId": "p_fengqiao",
+      "difficulty": 2,
+      "prompt": "江边的枫树和渔船的灯火，伴着忧愁难眠的人。",
+      "answer": "江枫渔火对愁眠",
+      "options": [
+        "江枫渔火对愁眠",
+        "月落乌啼霜满天",
+        "夜半钟声到客船",
+        "泥融飞燕子"
+      ],
+      "explain": "「江枫渔火对愁眠」写旅人对着渔火满怀乡愁。"
+    },
+    {
+      "id": "xb_p_fengqiao-scene-1",
+      "type": "scene",
+      "poemId": "p_fengqiao",
+      "difficulty": 1,
+      "prompt": "「姑苏城外寒山寺，夜半钟声到客船」写的是哪个古城的夜景？",
+      "answer": "苏州（姑苏）",
+      "options": [
+        "苏州（姑苏）",
+        "杭州",
+        "扬州",
+        "金陵"
+      ],
+      "explain": "「姑苏」是苏州的别称。"
+    },
+    {
+      "id": "xb_p_chuzhouxijian-judge-1",
+      "type": "judge",
+      "poemId": "p_chuzhouxijian",
+      "difficulty": 2,
+      "prompt": "判断：「野渡无人舟自横」是《滁州西涧》中的句子。",
+      "claimLine": "野渡无人舟自横",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「野渡无人舟自横」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_chuzhouxijian-judge-2",
+      "type": "judge",
+      "poemId": "p_chuzhouxijian",
+      "difficulty": 2,
+      "prompt": "判断：「门泊东吴万里船」是《滁州西涧》中的句子。",
+      "claimLine": "门泊东吴万里船",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「门泊东吴万里船」出自杜甫《绝句（两个黄鹂鸣翠柳）》，不是《滁州西涧》的句子。"
+    },
+    {
+      "id": "xb_p_chuzhouxijian-order-1",
+      "type": "order",
+      "poemId": "p_chuzhouxijian",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "春潮带雨晚来急",
+        "独怜幽草涧边生",
+        "野渡无人舟自横",
+        "上有黄鹂深树鸣"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "春潮带雨晚来急",
+        "独怜幽草涧边生",
+        "野渡无人舟自横",
+        "上有黄鹂深树鸣"
+      ],
+      "explain": "原序：「独怜幽草涧边生，上有黄鹂深树鸣。春潮带雨晚来急，野渡无人舟自横」。"
+    },
+    {
+      "id": "xb_p_chuzhouxijian-trans-1",
+      "type": "trans",
+      "poemId": "p_chuzhouxijian",
+      "difficulty": 2,
+      "prompt": "野外的渡口空无一人，只有小船横在水面上。",
+      "answer": "野渡无人舟自横",
+      "options": [
+        "野渡无人舟自横",
+        "春潮带雨晚来急",
+        "独怜幽草涧边生",
+        "斜风细雨不须归"
+      ],
+      "explain": "「野渡无人舟自横」写荒渡野趣与闲淡。"
+    },
+    {
+      "id": "xb_p_chuzhouxijian-scene-1",
+      "type": "scene",
+      "poemId": "p_chuzhouxijian",
+      "difficulty": 1,
+      "prompt": "「独怜幽草涧边生，上有黄鹂深树鸣」写的是哪里的景色？",
+      "answer": "山涧幽谷",
+      "options": [
+        "山涧幽谷",
+        "繁华都市",
+        "边塞关隘",
+        "海上渔村"
+      ],
+      "explain": "涧边幽草、深树黄鹂，写的正是山涧景色。"
+    },
+    {
+      "id": "xb_p_yugezi-judge-1",
+      "type": "judge",
+      "poemId": "p_yugezi",
+      "difficulty": 2,
+      "prompt": "判断：「斜风细雨不须归」是《渔歌子》中的句子。",
+      "claimLine": "斜风细雨不须归",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「斜风细雨不须归」正是《渔歌子》末句。"
+    },
+    {
+      "id": "xb_p_yugezi-judge-2",
+      "type": "judge",
+      "poemId": "p_yugezi",
+      "difficulty": 2,
+      "prompt": "判断：「月落乌啼霜满天」是《渔歌子》中的句子。",
+      "claimLine": "月落乌啼霜满天",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「月落乌啼霜满天」出自张继《枫桥夜泊》，不是《渔歌子》的句子。"
+    },
+    {
+      "id": "xb_p_yugezi-order-1",
+      "type": "order",
+      "poemId": "p_yugezi",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "青箬笠",
+        "西塞山前白鹭飞",
+        "斜风细雨不须归",
+        "桃花流水鳜鱼肥"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "青箬笠",
+        "西塞山前白鹭飞",
+        "斜风细雨不须归",
+        "桃花流水鳜鱼肥"
+      ],
+      "explain": "原序：「西塞山前白鹭飞，桃花流水鳜鱼肥。青箬笠」之后「绿蓑衣，斜风细雨不须归」。"
+    },
+    {
+      "id": "xb_p_yugezi-trans-1",
+      "type": "trans",
+      "poemId": "p_yugezi",
+      "difficulty": 2,
+      "prompt": "斜风细雨之中，也不用回去。",
+      "answer": "斜风细雨不须归",
+      "options": [
+        "斜风细雨不须归",
+        "青箬笠",
+        "桃花流水鳜鱼肥",
+        "好雨知时节"
+      ],
+      "explain": "「斜风细雨不须归」写渔父风雨中的自在。"
+    },
+    {
+      "id": "xb_p_yugezi-scene-1",
+      "type": "scene",
+      "poemId": "p_yugezi",
+      "difficulty": 1,
+      "prompt": "「西塞山前白鹭飞，桃花流水鳜鱼肥」描绘的是什么时节？",
+      "answer": "春汛时节",
+      "options": [
+        "春汛时节",
+        "深秋",
+        "隆冬",
+        "初春"
+      ],
+      "explain": "桃花开、鳜鱼肥，正是江南春汛。"
+    },
+    {
+      "id": "xb_p_saixiaqu-judge-1",
+      "type": "judge",
+      "poemId": "p_saixiaqu",
+      "difficulty": 2,
+      "prompt": "判断：「大雪满弓刀」是《塞下曲（月黑雁飞高）》中的句子。",
+      "claimLine": "大雪满弓刀",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「大雪满弓刀」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_saixiaqu-judge-2",
+      "type": "judge",
+      "poemId": "p_saixiaqu",
+      "difficulty": 2,
+      "prompt": "判断：「可爱深红爱浅红」是《塞下曲（月黑雁飞高）》中的句子。",
+      "claimLine": "可爱深红爱浅红",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「可爱深红爱浅红」出自杜甫《江畔独步寻花》，不是《塞下曲》的句子。"
+    },
+    {
+      "id": "xb_p_saixiaqu-order-1",
+      "type": "order",
+      "poemId": "p_saixiaqu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "欲将轻骑逐",
+        "月黑雁飞高",
+        "大雪满弓刀",
+        "单于夜遁逃"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "欲将轻骑逐",
+        "月黑雁飞高",
+        "大雪满弓刀",
+        "单于夜遁逃"
+      ],
+      "explain": "原序：「月黑雁飞高，单于夜遁逃。欲将轻骑逐，大雪满弓刀」。"
+    },
+    {
+      "id": "xb_p_saixiaqu-trans-1",
+      "type": "trans",
+      "poemId": "p_saixiaqu",
+      "difficulty": 2,
+      "prompt": "单于趁着夜色逃跑。",
+      "answer": "单于夜遁逃",
+      "options": [
+        "单于夜遁逃",
+        "月黑雁飞高",
+        "大雪满弓刀",
+        "江枫渔火对愁眠"
+      ],
+      "explain": "「单于夜遁逃」写敌军趁夜逃跑。"
+    },
+    {
+      "id": "xb_p_saixiaqu-scene-1",
+      "type": "scene",
+      "poemId": "p_saixiaqu",
+      "difficulty": 1,
+      "prompt": "「月黑雁飞高，单于夜遁逃」写的是什么场景？",
+      "answer": "雪夜追敌",
+      "options": [
+        "雪夜追敌",
+        "草原放牧",
+        "沙场宴饮",
+        "春日围猎"
+      ],
+      "explain": "月黑、雁飞、遁逃、弓刀写的是雪夜追敌。"
+    }
+  ],
+  "skipped": []
+}

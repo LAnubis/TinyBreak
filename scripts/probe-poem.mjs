@@ -83,7 +83,9 @@ for (const [w, h] of [[360, 780], [390, 844], [430, 932]]) {
   await shot(`probe-poem-${w}-fill.png`);
   // 飞花令（真实轮次优先，无则注入）
   await ev(`(() => {
-    for (let i = 0; i <= 8; i++) window.__poem.state.cleared[i] = true;
+    const s = window.__poem.state;
+    if (!s.tracks.mixed) s.tracks.mixed = { stars: {}, cleared: {}, bossFirst: {} };
+    for (let i = 0; i <= 8; i++) s.tracks.mixed.cleared[i] = true;
     const mk = (kw, yes, no) => ({
       keyword: kw,
       options: [
@@ -91,8 +93,8 @@ for (const [w, h] of [[360, 780], [390, 844], [430, 932]]) {
         ...no.map((l) => ({ masked: l.slice(0, 1) + '□' + l.slice(2), char: l[1], line: l, has: false })),
       ],
     });
-    const rounds = (window.PoemPack.feihua || {})['9'] || [mk('月', ['床前明月光', '举头望明月', '月落乌啼霜满天'], ['春眠不觉晓', '白毛浮绿水', '汗滴禾下土']), mk('花', ['花落知多少', '感时花溅泪', '花重锦官城'], ['床前明月光', '白毛浮绿水', '锄禾日当午']), mk('春', ['春眠不觉晓', '春风不度玉门关', '春风吹又生'], ['床前明月光', '汗滴禾下土', '更上一层楼'])];
-    return window.__poem.startBoss(9, rounds);
+    const rounds = (window.PoemPack.feihua || {})['mixed:9'] || [mk('月', ['床前明月光', '举头望明月', '月落乌啼霜满天'], ['春眠不觉晓', '白毛浮绿水', '汗滴禾下土']), mk('花', ['花落知多少', '感时花溅泪', '花重锦官城'], ['床前明月光', '白毛浮绿水', '锄禾日当午']), mk('春', ['春眠不觉晓', '春风不度玉门关', '春风吹又生'], ['床前明月光', '汗滴禾下土', '更上一层楼'])];
+    return window.__poem.startBoss('mixed', 9, rounds);
   })()`);
   await sleep(250);
   results.push(await measure(`boss@${w}`));

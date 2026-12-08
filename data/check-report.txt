@@ -1,6 +1,5 @@
-诗书闯关题库构建报告 · 2026-12-08T01:16:41.466Z
-诗 147 首（小学 76 / 初中 41 / 高中 30）/ 题 735 道 / 关卡 60 / 飞花令 6 关
-终检错误 0 · 警告 1
-去重跳过（与核心包同篇）：24 首
-「宁缺毋错」隔离：0 首
-[警告] 关卡数 60 ≠ 20（P0 规格）
+诗书闯关题库构建报告 v3 · 2026-12-08T03:22:00.207Z
+诗 465 首（小学 155 / 初中 117 / 高中 86 / 家长 107）/ 题 6438 / 关卡 250（混合 50关 / 小学 50关 / 初中 50关 / 高中 50关 / 家长 50关）/ 飞花令 25 关
+终检错误 0 · 警告 0 · 去重跳过诗 215 · 孤儿题 0 · 跨题干去重 562 · 坏题丢弃 9 · 整首隔离 0
+  [坏题丢弃] xb_qibushi-author-1：题 xb_qibushi-author-1：「哪个时期」形态 answer「三国魏」≠ xa_qbs 朝代「三国」 | xx_bashengganzhou-next-2：题 xx_bashengganzhou-next-2：干扰项「倚阑杆处」不在本项目诗库（§5.3 干扰项只从诗库取） | xx_bashengganzhou-next-3：题 xx_bashengganzhou-next-3：题干不是 《八声甘州（对潇潇暮雨洒江天）》 的原句 | xx_bashengganzhou-fill-2：题 xx_bashengganzhou-fill-2：prompt 与 xs_basheng 任何「挖 1 字」句都不吻合 | xx_sumuzhe_fan-trans-1：题 xx_sumuzhe_fan-trans-1：trans 干扰项「唯有长江水」不在本项目诗库 | xx_guizhixiang-next-2：题 xx_guizhixiang-next-2：answer 不是相邻下一句（应为「念往昔」） | xx_guizhixiang-judge-1：题 xx_guizhixiang-judge-1：claimOk=true 与「念往昔、繁华竞逐」实为非原句不符 | xx_guizhixiang-order-1：题 xx_guizhixiang-order-1：order 句块「背西风、酒旗斜矗」不是该诗原句 | xx_dubujian-next-3：题 xx_dubujian-next-3：干扰项「误几回、天际识归舟」不在本项目诗库（§5.3 干扰项只从诗库取）
+  [同题干丢弃] p_chilege-next-1（next）、p_chilege-fill-1（fill）、p_chilege-meaning-1（meaning）、p_yonge-next-1（next）、p_yonge-next-2（next）、p_yonge-author-1（author）、p_yonge-meaning-1（meaning）、p_yongliu-next-1（next）、p_yongliu-next-2（next）、p_yongliu-author-1（author）、p_dengguanque-next-1（next）、p_dengguanque-next-2（next）、p_dengguanque-meaning-1（meaning）、p_chunxiao-next-1（next）、p_chunxiao-next-2（next）、p_chunxiao-author-1（author）、p_chunxiao-meaning-1（meaning）、p_jingyesi-next-1（next）、p_jingyesi-next-2（next）、p_jingyesi-fill-1（fill）…

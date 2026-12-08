@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {"id": "xb_p_chunri-judge-1", "type": "judge", "poemId": "p_chunri", "difficulty": 2, "prompt": "判断：「万紫千红总是春」是《春日》中的句子。", "claimLine": "万紫千红总是春", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「万紫千红总是春」正是《春日》末句。"},
+    {"id": "xb_p_chunri-judge-2", "type": "judge", "poemId": "p_chunri", "difficulty": 2, "prompt": "判断：「一枝红杏出墙来」是《春日》中的句子。", "claimLine": "一枝红杏出墙来", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「一枝红杏出墙来」出自叶绍翁《游园不值》，不是《春日》的句子。"},
+    {"id": "xb_p_chunri-order-1", "type": "order", "poemId": "p_chunri", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["等闲识得东风面", "胜日寻芳泗水滨", "万紫千红总是春", "无边光景一时新"], "answer": [1, 3, 0, 2], "options": ["等闲识得东风面", "胜日寻芳泗水滨", "万紫千红总是春", "无边光景一时新"], "explain": "原序：「胜日寻芳泗水滨，无边光景一时新。等闲识得东风面，万紫千红总是春」。"},
+    {"id": "xb_p_chunri-trans-1", "type": "trans", "poemId": "p_chunri", "difficulty": 2, "prompt": "在天气晴朗的日子到泗水边踏青寻芳。", "answer": "胜日寻芳泗水滨", "options": ["胜日寻芳泗水滨", "无边光景一时新", "万紫千红总是春", "要留清白在人间"], "explain": "「胜日寻芳泗水滨」写春日出游的起点。"},
+    {"id": "xb_p_chunri-scene-1", "type": "scene", "poemId": "p_chunri", "difficulty": 1, "prompt": "「等闲识得东风面，万紫千红总是春」写的是什么季节？", "answer": "春天", "options": ["春天", "夏天", "秋天", "冬天"], "explain": "东风、万紫千红都是春天的景象。"},
+
+    {"id": "xb_p_guanshuyougan-judge-1", "type": "judge", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "判断：「为有源头活水来」是《观书有感（其一）》中的句子。", "claimLine": "为有源头活水来", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「为有源头活水来」正是该诗末句。"},
+    {"id": "xb_p_guanshuyougan-judge-2", "type": "judge", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "判断：「立根原在破岩中」是《观书有感（其一）》中的句子。", "claimLine": "立根原在破岩中", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「立根原在破岩中」出自郑燮《竹石》，不是《观书有感（其一）》的句子。"},
+    {"id": "xb_p_guanshuyougan-order-1", "type": "order", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["问渠那得清如许", "半亩方塘一鉴开", "为有源头活水来", "天光云影共徘徊"], "answer": [1, 3, 0, 2], "options": ["问渠那得清如许", "半亩方塘一鉴开", "为有源头活水来", "天光云影共徘徊"], "explain": "原序：「半亩方塘一鉴开，天光云影共徘徊。问渠那得清如许，为有源头活水来」。"},
+    {"id": "xb_p_guanshuyougan-trans-1", "type": "trans", "poemId": "p_guanshuyougan", "difficulty": 2, "prompt": "天光和云影在水面上来回荡漾。", "answer": "天光云影共徘徊", "options": ["天光云影共徘徊", "半亩方塘一鉴开", "为有源头活水来", "直把杭州作汴州"], "explain": "「天光云影共徘徊」写塘水清澈映照天光云影。"},
+    {"id": "xb_p_guanshuyougan-scene-1", "type": "scene", "poemId": "p_guanshuyougan", "difficulty": 1, "prompt": "「半亩方塘一鉴开」把方塘比作什么？", "answer": "镜子", "options": ["镜子", "玉盘", "银盆", "水井"], "explain": "「一鉴开」即像一面打开的镜子。"},
+
+    {"id": "xb_p_tilinandi-judge-1", "type": "judge", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "判断：「西湖歌舞几时休」是《题临安邸》中的句子。", "claimLine": "西湖歌舞几时休", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「西湖歌舞几时休」正是该诗第二句。"},
+    {"id": "xb_p_tilinandi-judge-2", "type": "judge", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "判断：「朵朵花开淡墨痕」是《题临安邸》中的句子。", "claimLine": "朵朵花开淡墨痕", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「朵朵花开淡墨痕」出自王冕《墨梅》，不是《题临安邸》的句子。"},
+    {"id": "xb_p_tilinandi-order-1", "type": "order", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["暖风熏得游人醉", "山外青山楼外楼", "直把杭州作汴州", "西湖歌舞几时休"], "answer": [1, 3, 0, 2], "options": ["暖风熏得游人醉", "山外青山楼外楼", "直把杭州作汴州", "西湖歌舞几时休"], "explain": "原序：「山外青山楼外楼，西湖歌舞几时休。暖风熏得游人醉，直把杭州作汴州」。"},
+    {"id": "xb_p_tilinandi-trans-1", "type": "trans", "poemId": "p_tilinandi", "difficulty": 2, "prompt": "暖洋洋的风把游人熏得陶醉。", "answer": "暖风熏得游人醉", "options": ["暖风熏得游人醉", "直把杭州作汴州", "西湖歌舞几时休", "半亩方塘一鉴开"], "explain": "「暖风熏得游人醉」写醉生梦死的讽刺。"},
+    {"id": "xb_p_tilinandi-scene-1", "type": "scene", "poemId": "p_tilinandi", "difficulty": 1, "prompt": "「直把杭州作汴州」中的「汴州」是哪座古都？", "answer": "北宋都城汴梁", "options": ["北宋都城汴梁", "南宋都城临安", "唐朝长安", "东晋建康"], "explain": "汴州即北宋都城汴梁（今开封）。"},
+
+    {"id": "xb_p_youyuan-judge-1", "type": "judge", "poemId": "p_youyuan", "difficulty": 2, "prompt": "判断：「小扣柴扉久不开」是《游园不值》中的句子。", "claimLine": "小扣柴扉久不开", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「小扣柴扉久不开」正是该诗第二句。"},
+    {"id": "xb_p_youyuan-judge-2", "type": "judge", "poemId": "p_youyuan", "difficulty": 2, "prompt": "判断：「千锤万凿出深山」是《游园不值》中的句子。", "claimLine": "千锤万凿出深山", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「千锤万凿出深山」出自于谦《石灰吟》，不是《游园不值》的句子。"},
+    {"id": "xb_p_youyuan-order-1", "type": "order", "poemId": "p_youyuan", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["一枝红杏出墙来", "应怜屐齿印苍苔", "春色满园关不住", "小扣柴扉久不开"], "answer": [1, 3, 2, 0], "options": ["一枝红杏出墙来", "应怜屐齿印苍苔", "春色满园关不住", "小扣柴扉久不开"], "explain": "原序：「应怜屐齿印苍苔，小扣柴扉久不开。春色满园关不住，一枝红杏出墙来」。"},
+    {"id": "xb_p_youyuan-trans-1", "type": "trans", "poemId": "p_youyuan", "difficulty": 2, "prompt": "轻轻地敲着柴门，久久没有人来开。", "answer": "小扣柴扉久不开", "options": ["小扣柴扉久不开", "应怜屐齿印苍苔", "一枝红杏出墙来", "万紫千红总是春"], "explain": "「小扣柴扉久不开」写访友不遇。"},
+    {"id": "xb_p_youyuan-scene-1", "type": "scene", "poemId": "p_youyuan", "difficulty": 1, "prompt": "「春色满园关不住，一枝红杏出墙来」写的是什么季节？", "answer": "春天", "options": ["春天", "夏天", "秋天", "冬天"], "explain": "红杏出墙正是满园春色。"},
+
+    {"id": "xb_p_xiangcunsiyue-judge-1", "type": "judge", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "判断：「才了蚕桑又插田」是《乡村四月》中的句子。", "claimLine": "才了蚕桑又插田", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「才了蚕桑又插田」正是该诗末句。"},
+    {"id": "xb_p_xiangcunsiyue-judge-2", "type": "judge", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "判断：「要留清白在人间」是《乡村四月》中的句子。", "claimLine": "要留清白在人间", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「要留清白在人间」出自于谦《石灰吟》，不是《乡村四月》的句子。"},
+    {"id": "xb_p_xiangcunsiyue-order-1", "type": "order", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["乡村四月闲人少", "绿遍山原白满川", "才了蚕桑又插田", "子规声里雨如烟"], "answer": [1, 3, 0, 2], "options": ["乡村四月闲人少", "绿遍山原白满川", "才了蚕桑又插田", "子规声里雨如烟"], "explain": "原序：「绿遍山原白满川，子规声里雨如烟。乡村四月闲人少，才了蚕桑又插田」。"},
+    {"id": "xb_p_xiangcunsiyue-trans-1", "type": "trans", "poemId": "p_xiangcunsiyue", "difficulty": 2, "prompt": "刚刚忙完养蚕采桑，又开始插秧。", "answer": "才了蚕桑又插田", "options": ["才了蚕桑又插田", "乡村四月闲人少", "绿遍山原白满川", "只留清气满乾坤"], "explain": "「才了蚕桑又插田」写农事一环扣一环。"},
+    {"id": "xb_p_xiangcunsiyue-scene-1", "type": "scene", "poemId": "p_xiangcunsiyue", "difficulty": 1, "prompt": "「乡村四月闲人少，才了蚕桑又插田」写的是什么时节的农忙？", "answer": "农历四月", "options": ["农历四月", "正月", "八月", "腊月"], "explain": "诗题《乡村四月》，正是蚕桑插秧的农忙。"},
+
+    {"id": "xb_p_momei-judge-1", "type": "judge", "poemId": "p_momei", "difficulty": 2, "prompt": "判断：「不要人夸好颜色」是《墨梅》中的句子。", "claimLine": "不要人夸好颜色", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「不要人夸好颜色」正是《墨梅》第三句。"},
+    {"id": "xb_p_momei-judge-2", "type": "judge", "poemId": "p_momei", "difficulty": 2, "prompt": "判断：「无边光景一时新」是《墨梅》中的句子。", "claimLine": "无边光景一时新", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「无边光景一时新」出自朱熹《春日》，不是《墨梅》的句子。"},
+    {"id": "xb_p_momei-order-1", "type": "order", "poemId": "p_momei", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["只留清气满乾坤", "吾家洗砚池头树", "不要人夸好颜色", "朵朵花开淡墨痕"], "answer": [1, 3, 2, 0], "options": ["只留清气满乾坤", "吾家洗砚池头树", "不要人夸好颜色", "朵朵花开淡墨痕"], "explain": "原序：「吾家洗砚池头树，朵朵花开淡墨痕。不要人夸好颜色，只留清气满乾坤」。"},
+    {"id": "xb_p_momei-trans-1", "type": "trans", "poemId": "p_momei", "difficulty": 2, "prompt": "它不需要别人夸赞颜色好看。", "answer": "不要人夸好颜色", "options": ["不要人夸好颜色", "只留清气满乾坤", "朵朵花开淡墨痕", "千磨万击还坚劲"], "explain": "「不要人夸好颜色」写墨梅不向世俗献媚。"},
+    {"id": "xb_p_momei-scene-1", "type": "scene", "poemId": "p_momei", "difficulty": 1, "prompt": "「吾家洗砚池头树，朵朵花开淡墨痕」写的是什么花？", "answer": "梅花", "options": ["梅花", "荷花", "菊花", "桃花"], "explain": "诗题《墨梅》，写用水墨画的梅花。"},
+
+    {"id": "xb_p_shihuiyin-judge-1", "type": "judge", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "判断：「烈火焚烧若等闲」是《石灰吟》中的句子。", "claimLine": "烈火焚烧若等闲", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「烈火焚烧若等闲」正是《石灰吟》第二句。"},
+    {"id": "xb_p_shihuiyin-judge-2", "type": "judge", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "判断：「任尔东西南北风」是《石灰吟》中的句子。", "claimLine": "任尔东西南北风", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「任尔东西南北风」出自郑燮《竹石》，不是《石灰吟》的句子。"},
+    {"id": "xb_p_shihuiyin-order-1", "type": "order", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["要留清白在人间", "千锤万凿出深山", "粉骨碎身浑不怕", "烈火焚烧若等闲"], "answer": [1, 3, 2, 0], "options": ["要留清白在人间", "千锤万凿出深山", "粉骨碎身浑不怕", "烈火焚烧若等闲"], "explain": "原序：「千锤万凿出深山，烈火焚烧若等闲。粉骨碎身浑不怕，要留清白在人间」。"},
+    {"id": "xb_p_shihuiyin-trans-1", "type": "trans", "poemId": "p_shihuiyin", "difficulty": 2, "prompt": "即使粉身碎骨也全然不怕。", "answer": "粉骨碎身浑不怕", "options": ["粉骨碎身浑不怕", "要留清白在人间", "千锤万凿出深山", "朵朵花开淡墨痕"], "explain": "「粉骨碎身浑不怕」写石灰的坚贞。"},
+    {"id": "xb_p_shihuiyin-scene-1", "type": "scene", "poemId": "p_shihuiyin", "difficulty": 1, "prompt": "「千锤万凿出深山，烈火焚烧若等闲」写的是什么的炼制？", "answer": "石灰", "options": ["石灰", "钢铁", "陶器", "食盐"], "explain": "诗题《石灰吟》，写石灰石炼成石灰的过程。"},
+
+    {"id": "xb_p_zhushi-judge-1", "type": "judge", "poemId": "p_zhushi", "difficulty": 2, "prompt": "判断：「咬定青山不放松」是《竹石》中的句子。", "claimLine": "咬定青山不放松", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「咬定青山不放松」正是《竹石》首句。"},
+    {"id": "xb_p_zhushi-judge-2", "type": "judge", "poemId": "p_zhushi", "difficulty": 2, "prompt": "判断：「要留清白在人间」是《竹石》中的句子。", "claimLine": "要留清白在人间", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「要留清白在人间」出自于谦《石灰吟》，不是《竹石》的句子。"},
+    {"id": "xb_p_zhushi-order-1", "type": "order", "poemId": "p_zhushi", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["任尔东西南北风", "咬定青山不放松", "千磨万击还坚劲", "立根原在破岩中"], "answer": [1, 3, 2, 0], "options": ["任尔东西南北风", "咬定青山不放松", "千磨万击还坚劲", "立根原在破岩中"], "explain": "原序：「咬定青山不放松，立根原在破岩中。千磨万击还坚劲，任尔东西南北风」。"},
+    {"id": "xb_p_zhushi-trans-1", "type": "trans", "poemId": "p_zhushi", "difficulty": 2, "prompt": "经历千万次磨炼打击，仍然坚韧挺拔。", "answer": "千磨万击还坚劲", "options": ["千磨万击还坚劲", "任尔东西南北风", "立根原在破岩中", "只留清气满乾坤"], "explain": "「千磨万击还坚劲」写竹子的坚韧不屈。"},
+    {"id": "xb_p_zhushi-scene-1", "type": "scene", "poemId": "p_zhushi", "difficulty": 1, "prompt": "「咬定青山不放松，立根原在破岩中」写的是什么植物？", "answer": "竹子", "options": ["竹子", "松树", "梅花", "菊花"], "explain": "诗题《竹石》，写扎根破岩的竹子。"}
+  ]
+}

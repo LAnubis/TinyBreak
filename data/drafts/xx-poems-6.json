@@ -1,0 +1,4071 @@
+{
+ "stage": "家长",
+ "poems": [
+  {
+   "id": "xx_qianqiusuiyin",
+   "title": "千秋岁引（别馆寒砧）",
+   "author": "王安石",
+   "dynasty": "宋",
+   "theme": [
+    "秋思",
+    "名利之叹"
+   ],
+   "lines": [
+    "别馆寒砧",
+    "孤城画角",
+    "一派秋声入寥廓",
+    "东归燕从海上去",
+    "南来雁向沙头落",
+    "楚台风",
+    "庾楼月",
+    "宛如昨",
+    "无奈被些名利缚",
+    "无奈被他情担阁",
+    "可惜风流总闲却",
+    "当初谩留华表语",
+    "而今误我秦楼约",
+    "梦阑时",
+    "酒醒后",
+    "思量着"
+   ],
+   "pinyinLines": [
+    "bié guǎn hán zhēn",
+    "gū chéng huà jiǎo",
+    "yī pài qiū shēng rù liáo kuò",
+    "dōng guī yàn cóng hǎi shàng qù",
+    "nán lái yàn xiàng shā tóu luò",
+    "chǔ tái fēng",
+    "yǔ lóu yuè",
+    "wǎn rú zuó",
+    "wú nài bèi xiē míng lì fù",
+    "wú nài bèi tā qíng dān gé",
+    "kě xī fēng liú zǒng xián què",
+    "dāng chū mán liú huá biǎo yǔ",
+    "ér jīn wù wǒ qín lóu yuē",
+    "mèng lán shí",
+    "jiǔ xǐng hòu",
+    "sī liang zhe"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "别馆",
+     "gloss": "客馆、驿馆。"
+    },
+    {
+     "word": "楚台风",
+     "gloss": "楚王兰台之风，宋玉《风赋》典故，指昔日风雅之游。"
+    },
+    {
+     "word": "华表语",
+     "gloss": "丁令威化鹤归来的典故，指归隐之约。"
+    }
+   ],
+   "translation": "客馆传来寒秋捣衣声，孤城吹起画角，一派秋声融入高远的天空。东归的燕子从海上飞去，南来的大雁落在沙头。楚台的风，庾楼的月，宛如昨日。无奈被名利束缚，无奈被世情耽搁，可惜风流雅事总被闲置。当初空留归隐的约言，如今误了秦楼的欢约。梦断之时，酒醒之后，细细思量。",
+   "appreciation": "两个「无奈」连下，把一生牵累归为名利与世情；「楚台风，庾楼月，宛如昨」以风月依旧反衬事与愿违，结句「思量着」三字低回不尽。",
+   "sources": [
+    "识典古籍·临川先生文集·王安石《千秋岁引》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qingyuan_hezhu",
+   "title": "青玉案（凌波不过横塘路）",
+   "author": "贺铸",
+   "dynasty": "宋",
+   "theme": [
+    "闲愁",
+    "相思"
+   ],
+   "lines": [
+    "凌波不过横塘路",
+    "但目送、芳尘去",
+    "锦瑟华年谁与度",
+    "月桥花院",
+    "琐窗朱户",
+    "只有春知处",
+    "飞云冉冉蘅皋暮",
+    "彩笔新题断肠句",
+    "试问闲情都几许",
+    "一川烟草",
+    "满城风絮",
+    "梅子黄时雨"
+   ],
+   "pinyinLines": [
+    "líng bō bú guò héng táng lù",
+    "dàn mù sòng、fāng chén qù",
+    "jǐn sè huá nián shuí yǔ dù",
+    "yuè qiáo huā yuàn",
+    "suǒ chuāng zhū hù",
+    "zhǐ yǒu chūn zhī chù",
+    "fēi yún rǎn rǎn héng gāo mù",
+    "cǎi bǐ xīn tí duàn cháng jù",
+    "shì wèn xián qíng dōu jǐ xǔ",
+    "yī chuān yān cǎo",
+    "mǎn chéng fēng xù",
+    "méi zǐ huáng shí yǔ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "凌波",
+     "gloss": "形容女子步履轻盈，语出曹植《洛神赋》「凌波微步」。"
+    },
+    {
+     "word": "蘅皋",
+     "gloss": "长着香草的水边高地。"
+    },
+    {
+     "word": "锦瑟华年",
+     "gloss": "美好的青春年华。"
+    }
+   ],
+   "translation": "她轻盈的脚步不过横塘路，只能目送她的芳尘远去。这锦瑟般的华年与谁共度？月桥花院、琐窗朱户，只有春风知道她的住处。飞云缓缓，香草水边已到黄昏，用彩笔新题出断肠的诗句。试问这闲愁共有多少？一川烟草迷蒙，满城风絮飘飞，还有那梅子黄时的绵绵细雨。",
+   "appreciation": "「一川烟草，满城风絮，梅子黄时雨」连用三个比喻写「闲情」，虚愁写成满目实景，贺铸因此得「贺梅子」之号；末三句是宋词博喻的巅峰。",
+   "sources": [
+    "识典古籍·东山词·贺铸《青玉案》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_liuzhougetou",
+   "title": "六州歌头（少年侠气）",
+   "author": "贺铸",
+   "dynasty": "宋",
+   "theme": [
+    "壮志",
+    "失意"
+   ],
+   "lines": [
+    "少年侠气",
+    "交结五都雄",
+    "肝胆洞",
+    "毛发耸",
+    "立谈中",
+    "死生同",
+    "一诺千金重",
+    "推翘勇",
+    "矜豪纵",
+    "轻盖拥",
+    "联飞鞚",
+    "斗城东",
+    "轰饮酒垆",
+    "春色浮寒瓮",
+    "吸海垂虹",
+    "闲呼鹰嗾犬",
+    "白羽摘雕弓",
+    "狡穴俄空",
+    "乐匆匆",
+    "似黄粱梦",
+    "辞丹凤",
+    "明月共",
+    "漾孤篷",
+    "官冗从",
+    "怀倥偬",
+    "尘俗笼",
+    "笳鼓动",
+    "渔阳弄",
+    "思悲翁",
+    "不请长缨",
+    "系取天骄种",
+    "剑吼西风",
+    "恨登山临水",
+    "手寄七弦桐",
+    "目送归鸿"
+   ],
+   "pinyinLines": [
+    "shào nián xiá qì",
+    "jiāo jié wǔ dū xióng",
+    "gān dǎn tòng",
+    "máo fà sǒng",
+    "lì tán zhōng",
+    "sǐ shēng tóng",
+    "yī nuò qiān jīn zhòng",
+    "tuī qiào yǒng",
+    "jīn háo zòng",
+    "qīng gài yōng",
+    "lián fēi kòng",
+    "dòu chéng dōng",
+    "hōng yǐn jiǔ lú",
+    "chūn sè fú hán wèng",
+    "xī hǎi chuí hóng",
+    "xián hū yīng sǒu quǎn",
+    "bái yǔ zhāi diāo gōng",
+    "jiǎo xué é kōng",
+    "lè cōng cōng",
+    "sì huáng liáng mèng",
+    "cí dān fèng",
+    "míng yuè gòng",
+    "yàng gū péng",
+    "guān rǒng zòng",
+    "huái kǒng zǒng",
+    "chén sú lóng",
+    "jiā gǔ dòng",
+    "yú yáng nòng",
+    "sī bēi wēng",
+    "bù qǐng cháng yīng",
+    "xì qǔ tiān jiāo zhǒng",
+    "jiàn hǒu xī fēng",
+    "hèn dēng shān lín shuǐ",
+    "shǒu jì qī xián tóng",
+    "mù sòng guī hóng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "五都",
+     "gloss": "泛指各大都市。"
+    },
+    {
+     "word": "飞鞚",
+     "gloss": "飞驰的马。鞚，有嚼口的马络头。"
+    },
+    {
+     "word": "请长缨",
+     "gloss": "用终军请缨缚南越王的典故，指从军报国。"
+    }
+   ],
+   "translation": "少年时侠气纵横，结交五都的英雄豪杰。肝胆相照，怒发冲冠，立谈之间便结下死生之交，一诺千金。以骁勇见推，以豪纵自矜。轻车拥簇，飞马连辔，驰骋斗城之东。轰饮于酒垆，春色浮在寒瓮之上，气如长虹吸海。闲来呼鹰嗾犬，张弓射雕，狡兔巢穴顷刻搜空。欢乐匆匆，像一场黄粱梦。辞别京城，只有明月相伴，驾一叶孤舟漂荡。官职不过是冗从，怀抱倥偬，被尘俗牢笼。渔阳鼙鼓动地来，令人想起悲壮的战事。不能请长缨去擒敌酋，宝剑在西风中怒吼。可恨登山临水之际，只能手抚七弦琴，目送归鸿远去。",
+   "appreciation": "三字句连排如急鼓，把少年豪侠写得须眉皆动；下片「不请长缨，系取天骄种，剑吼西风」壮志难酬之气喷薄而出，是宋词中罕见的豪放长调。",
+   "sources": [
+    "识典古籍·东山词·贺铸《六州歌头》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shizhouyin",
+   "title": "石州引（薄雨初寒）",
+   "author": "贺铸",
+   "dynasty": "宋",
+   "theme": [
+    "离别",
+    "春愁"
+   ],
+   "lines": [
+    "薄雨初寒",
+    "斜照弄晴",
+    "春意空阔",
+    "长亭柳色才黄",
+    "远客一枝先折",
+    "烟横水际",
+    "映带几点归鸿",
+    "东风销尽龙沙雪",
+    "还记出关来",
+    "恰而今时节",
+    "将发",
+    "画楼芳酒",
+    "红泪清歌",
+    "顿成轻别",
+    "回首经年",
+    "杳杳音尘都绝",
+    "欲知方寸",
+    "共有几许新愁",
+    "芭蕉不展丁香结",
+    "枉望断天涯",
+    "两厌厌风月"
+   ],
+   "pinyinLines": [
+    "bó yǔ chū hán",
+    "xié zhào nòng qíng",
+    "chūn yì kōng kuò",
+    "cháng tíng liǔ sè cái huáng",
+    "yuǎn kè yī zhī xiān zhé",
+    "yān héng shuì jì",
+    "yìng dài jǐ diǎn guī hóng",
+    "dōng fēng xiāo jìn lóng shā xuě",
+    "hái jì chū guān lái",
+    "qià ér jīn shí jié",
+    "jiāng fā",
+    "huà lóu fāng jiǔ",
+    "hóng lèi qīng gē",
+    "dùn chéng qīng bié",
+    "huí shǒu jīng nián",
+    "yǎo yǎo yīn chén dōu jué",
+    "yù zhī fāng cùn",
+    "gòng yǒu jǐ xǔ xīn chóu",
+    "bā jiāo bù zhǎn dīng xiāng jié",
+    "wǎng wàng duàn tiān yá",
+    "liǎng yàn yàn fēng yuè"
+   ],
+   "variants": [
+    "「薄雨初寒」一作「薄雨收寒」"
+   ],
+   "notes": [
+    {
+     "word": "龙沙",
+     "gloss": "塞外白龙堆沙漠，泛指边塞。"
+    },
+    {
+     "word": "方寸",
+     "gloss": "心。"
+    },
+    {
+     "word": "丁香结",
+     "gloss": "丁香的花蕾，喻愁思郁结，李商隐「丁香空结雨中愁」。"
+    }
+   ],
+   "translation": "薄雨初寒，斜阳弄晴，春意空阔。长亭柳色才黄，远行客先折一枝。烟横水边，映带着几点归雁，东风已把龙沙的积雪销尽。还记得出关而来，正与如今时节相同。将要出发时，画楼上芳酒红泪清歌，转眼就成了轻易的离别。回首已过一年，音信杳然断绝。要知道我心中共有多少新愁，就像芭蕉不展、丁香花结。徒然望断天涯，两地风月同此恹恹。",
+   "appreciation": "「芭蕉不展丁香结」借李商隐诗句写两地新愁；上片「长亭柳色才黄，远客一枝先折」把折柳送别的旧俗写进早春景色，时空在「恰而今时节」一笔中叠合。",
+   "sources": [
+    "识典古籍·东山词·贺铸《石州引》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_lanlingwang",
+   "title": "兰陵王（柳）",
+   "author": "周邦彦",
+   "dynasty": "宋",
+   "theme": [
+    "送别",
+    "柳"
+   ],
+   "lines": [
+    "柳阴直",
+    "烟里丝丝弄碧",
+    "隋堤上、曾见几番",
+    "拂水飘绵送行色",
+    "登临望故国",
+    "谁识京华倦客",
+    "长亭路",
+    "年去岁来",
+    "应折柔条过千尺",
+    "闲寻旧踪迹",
+    "又酒趁哀弦",
+    "灯照离席",
+    "梨花榆火催寒食",
+    "愁一箭风快",
+    "半篙波暖",
+    "回头迢递便数驿",
+    "望人在天北",
+    "凄恻",
+    "恨堆积",
+    "渐别浦萦回",
+    "津堠岑寂",
+    "斜阳冉冉春无极",
+    "念月榭携手",
+    "露桥闻笛",
+    "沉思前事",
+    "似梦里",
+    "泪暗滴"
+   ],
+   "pinyinLines": [
+    "liǔ yīn zhí",
+    "yān lǐ sī sī nòng bì",
+    "suí dī shàng、céng jiàn jǐ fān",
+    "fú shuǐ piāo mián sòng xíng sè",
+    "dēng lín wàng gù guó",
+    "shuí shí jīng huá juàn kè",
+    "cháng tíng lù",
+    "nián qù suì lái",
+    "yīng zhé róu tiáo guò qiān chǐ",
+    "xún xún jiù zōng jì",
+    "yòu jiǔ chèn āi xián",
+    "dēng zhào lí xí",
+    "lí huā yú huǒ cuī hán shí",
+    "chóu yī jiàn fēng kuài",
+    "bàn gāo bō nuǎn",
+    "huí tóu tiáo dì biàn shù yì",
+    "wàng rén zài tiān běi",
+    "qī cè",
+    "hèn duī jī",
+    "jiàn bié pǔ yíng huí",
+    "jīn hòu cén jì",
+    "xié yáng rǎn rǎn chūn wú jí",
+    "niàn yuè xiè xié shǒu",
+    "lù qiáo wén dí",
+    "chén sī qián shì",
+    "sì mèng lǐ",
+    "lèi àn dī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "隋堤",
+     "gloss": "隋炀帝所筑汴河堤，堤上多植柳。"
+    },
+    {
+     "word": "榆火",
+     "gloss": "寒食后取榆柳之火赐百官，称改火。"
+    },
+    {
+     "word": "津堠",
+     "gloss": "渡口的土堡、驿站。"
+    }
+   ],
+   "translation": "柳树的阴影笔直，烟雾里丝丝柳条摆弄碧色。隋堤上曾见过多少次，柳丝拂水、柳绵飘飞地送别行客。登临远望故乡，谁理解我这京城的倦客？长亭路上年去岁来，被折的柔条怕已超过千尺。闲来重寻旧日踪迹，又是哀弦伴酒，灯火照着离别的筵席，梨花榆火催着寒食节到来。愁船快如一箭，竹篙半没暖波，回头已过了几个驿站，望你远在天北。凄恻，离恨层层堆积。渐渐别浦萦回，渡口驿堡冷寂，斜阳缓缓，春色无边。想那月榭携手、露桥闻笛的往事，沉思起来像梦一样，暗暗滴下泪来。",
+   "appreciation": "三叠分写柳、送行、别后：「斜阳冉冉春无极」一句把苍茫写进无边春色，被谭献评为「微吟千百遍，当入三昧」；全词由柳起兴，是周邦彦咏柳送别的压卷。",
+   "sources": [
+    "识典古籍·片玉词·周邦彦《兰陵王》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_xihe",
+   "title": "西河（金陵怀古）",
+   "author": "周邦彦",
+   "dynasty": "宋",
+   "theme": [
+    "怀古",
+    "金陵"
+   ],
+   "lines": [
+    "佳丽地",
+    "南朝盛事谁记",
+    "山围故国绕清江",
+    "髻鬟对起",
+    "怒涛寂寞打孤城",
+    "风樯遥度天际",
+    "断崖树",
+    "犹倒倚",
+    "莫愁艇子曾系",
+    "空余旧迹郁苍苍",
+    "雾沉半垒",
+    "夜深月过女墙来",
+    "伤心东望淮水",
+    "酒旗戏鼓甚处市",
+    "想依稀、王谢邻里",
+    "燕子不知何世",
+    "入寻常、巷陌人家",
+    "相对如说兴亡",
+    "斜阳里"
+   ],
+   "pinyinLines": [
+    "jiā lì dì",
+    "nán cháo shèng shì shuí jì",
+    "shān wéi gù guó rào qīng jiāng",
+    "jì huán duì qǐ",
+    "nù tāo jì mò dǎ gū chéng",
+    "fēng qiáng yáo dù tiān jì",
+    "duàn yá shù",
+    "yóu dào yǐ",
+    "mò chóu tǐng zǐ céng xì",
+    "kōng yú jiù jì yù cāng cāng",
+    "wù chén bàn lěi",
+    "yè shēn yuè guò nǚ qiáng lái",
+    "shāng xīn dōng wàng huái shuǐ",
+    "jiǔ qí xì gǔ shèn chù shì",
+    "xiǎng yī xī、wáng xiè lín lǐ",
+    "yàn zǐ bù zhī hé shì",
+    "rù xún cháng、xiàng mò rén jiā",
+    "xiāng duì rú shuō xīng wáng",
+    "xié yáng lǐ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "髻鬟",
+     "gloss": "发髻，喻长江两岸对峙的青山。"
+    },
+    {
+     "word": "莫愁",
+     "gloss": "南朝女子莫愁，居金陵，古乐府「莫愁在何处，莫愁石城西，艇子打两桨，催送莫愁来」。"
+    },
+    {
+     "word": "女墙",
+     "gloss": "城垣上的矮墙。"
+    }
+   ],
+   "translation": "金陵是佳丽之地，南朝的盛事还有谁记得。青山围绕着故都，清江环绕，两岸峰峦如髻鬟对起。怒涛寂寞地拍打着孤城，风帆远远消失在天际。断崖上的树还倒挂着，莫愁的小艇曾经系在这里。空余旧迹，草木郁郁苍苍，雾气沉没了半截营垒。深夜月光越过女墙照来，伤心东望秦淮河水。酒旗戏鼓如今是什么街市？想来依稀是王谢的邻里。燕子不知今是何世，飞入寻常巷陌人家，相对呢喃，好像在诉说兴亡，在这斜阳里。",
+   "appreciation": "全词檃栝刘禹锡《石头城》与《乌衣巷》两诗而浑然天成：「燕子不知何世」翻出新意，「相对如说兴亡，斜阳里」以燕语收，比原诗更多一层苍茫。",
+   "sources": [
+    "识典古籍·片玉词·周邦彦《西河》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shaonianyou_zhou",
+   "title": "少年游（并刀如水）",
+   "author": "周邦彦",
+   "dynasty": "宋",
+   "theme": [
+    "恋情",
+    "闺情"
+   ],
+   "lines": [
+    "并刀如水",
+    "吴盐胜雪",
+    "纤手破新橙",
+    "锦幄初温",
+    "兽烟不断",
+    "相对坐调笙",
+    "低声问向谁行宿",
+    "城上已三更",
+    "马滑霜浓",
+    "不如休去",
+    "直是少人行"
+   ],
+   "pinyinLines": [
+    "bìng dāo rú shuǐ",
+    "wú yán shèng xuě",
+    "xiān shǒu pò xīn chéng",
+    "jǐn wò chū wēn",
+    "shòu yān bù duàn",
+    "xiāng duì zuò tiáo shēng",
+    "dī shēng wèn xiàng shuí xíng sù",
+    "chéng shàng yǐ sān gēng",
+    "mǎ huá shuāng nóng",
+    "bù rú xiū qù",
+    "zhí shì shǎo rén xíng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "并刀",
+     "gloss": "并州（今太原）出产的快刀，以锋利著称。"
+    },
+    {
+     "word": "吴盐",
+     "gloss": "吴地出产的细白盐，唐人喜以盐佐橙。"
+    },
+    {
+     "word": "兽烟",
+     "gloss": "兽形香炉中升起的香烟。"
+    }
+   ],
+   "translation": "并州的刀光洁如水，吴地的盐细白胜雪，纤纤素手剖开新橙。锦帐刚刚温起，兽炉香烟不断，两人相对坐着调笙。她低声问：你今晚到哪里去住？城上已经打过三更。马蹄打滑、霜气浓重，不如别走了，路上真的少有行人。",
+   "appreciation": "「并刀如水，吴盐胜雪」十六字写尽闺房清丽；结句「不如休去，直是少人行」以低声挽留作结，口吻情态如闻，是清真词中写情的名篇。",
+   "sources": [
+    "识典古籍·片玉词·周邦彦《少年游》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_mantingfang_zhou",
+   "title": "满庭芳（夏日溧水无想山作）",
+   "author": "周邦彦",
+   "dynasty": "宋",
+   "theme": [
+    "贬谪",
+    "倦愁"
+   ],
+   "lines": [
+    "风老莺雏",
+    "雨肥梅子",
+    "午阴嘉树清圆",
+    "地卑山近",
+    "衣润费炉烟",
+    "人静乌鸢自乐",
+    "小桥外、新绿溅溅",
+    "凭阑久",
+    "黄芦苦竹",
+    "疑泛九江船",
+    "年年",
+    "如社燕",
+    "飘流瀚海",
+    "来寄修椽",
+    "且莫思身外",
+    "长近尊前",
+    "憔悴江南倦客",
+    "不堪听、急管繁弦",
+    "歌筵畔",
+    "先安簟枕",
+    "容我醉时眠"
+   ],
+   "pinyinLines": [
+    "fēng lǎo yīng chú",
+    "yǔ féi méi zǐ",
+    "wǔ yīn jiā shù qīng yuán",
+    "dì bēi shān jìn",
+    "yī rùn fèi lú yān",
+    "rén jìng wū yuān zì lè",
+    "xiǎo qiáo wài、xīn lǜ jiàn jiàn",
+    "píng lán jiǔ",
+    "huáng lú kǔ zhú",
+    "yí fàn jiǔ jiāng chuán",
+    "nián nián",
+    "rú shè yàn",
+    "piāo liú hàn hǎi",
+    "lái jì xiū chuán",
+    "qiě mò sī shēn wài",
+    "cháng jìn zūn qián",
+    "qiáo cuì jiāng nán juàn kè",
+    "bù kān tīng、jí guǎn fán xián",
+    "gē yán pàn",
+    "xiān ān diàn zhěn",
+    "róng wǒ zuì shí mián"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "乌鸢",
+     "gloss": "乌鸦与鹞鹰。"
+    },
+    {
+     "word": "社燕",
+     "gloss": "燕子春社来、秋社去，故称社燕。"
+    },
+    {
+     "word": "修椽",
+     "gloss": "长屋椽，燕子筑巢之处。"
+    }
+   ],
+   "translation": "暖风使雏莺长成，雨水催肥了梅子，午间树荫清圆。地势低洼靠近山，衣服潮湿，费去不少炉烟烘干。人声寂静，乌鸢自得其乐，小桥外新绿的溪水溅溅作响。凭栏久了，见黄芦苦竹，疑心自己像白居易一样泛舟九江。年年像社燕一样，飘流瀚海，暂寄在长椽之下。且莫想身外之事，长伴酒杯。我这憔悴的江南倦客，听不得急管繁弦。在歌筵旁先安放竹席枕头，容我醉时高卧。",
+   "appreciation": "「风老莺雏，雨肥梅子」以「老」「肥」作使动，炼字极精；「黄芦苦竹」暗用白居易《琵琶行》贬谪之意，「人静乌鸢自乐」以鸟之乐反衬人之倦。",
+   "sources": [
+    "识典古籍·片玉词·周邦彦《满庭芳》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_jieyuhua",
+   "title": "解语花（风消绛蜡）",
+   "author": "周邦彦",
+   "dynasty": "宋",
+   "theme": [
+    "元宵",
+    "羁旅"
+   ],
+   "lines": [
+    "风消绛蜡",
+    "露浥红莲",
+    "灯市光相射",
+    "桂华流瓦",
+    "纤云散",
+    "耿耿素娥欲下",
+    "衣裳淡雅",
+    "看楚女、纤腰一把",
+    "箫鼓喧",
+    "人影参差",
+    "满路飘香麝",
+    "因念都城放夜",
+    "望千门如昼",
+    "嬉笑游冶",
+    "钿车罗帕",
+    "相逢处",
+    "自有暗尘随马",
+    "年光是也",
+    "唯只见、旧情衰谢",
+    "清漏移",
+    "飞盖归来",
+    "从舞休歌罢"
+   ],
+   "pinyinLines": [
+    "fēng xiāo jiàng là",
+    "lù yì hóng lián",
+    "dēng shì guāng xiāng shè",
+    "guì huá liú wǎ",
+    "xiān yún sàn",
+    "gěng gěng sè é yù xià",
+    "yī cháng dàn yǎ",
+    "kàn chǔ nǚ、xiān yāo yī bǎ",
+    "xiāo gǔ xuān",
+    "rén yǐng cēn cī",
+    "mǎn lù piāo xiāng shè",
+    "yīn niàn dū chéng fàng yè",
+    "wàng qiān mén rú zhòu",
+    "xī xiào yóu yě",
+    "diàn chē luó pà",
+    "xiāng féng chù",
+    "zì yǒu àn chén suí mǎ",
+    "nián guāng shì yě",
+    "wéi zhǐ jiàn、jiù qíng shuāi xiè",
+    "qīng lòu yí",
+    "fēi gài guī lái",
+    "cóng wǔ xiū gē bà"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "绛蜡",
+     "gloss": "红烛。"
+    },
+    {
+     "word": "红莲",
+     "gloss": "莲花灯。"
+    },
+    {
+     "word": "放夜",
+     "gloss": "元宵节前后解除宵禁，开放夜市。"
+    }
+   ],
+   "translation": "风把红烛吹得烛泪消融，露水沾湿莲花灯，灯市上光影交相映射。月华如水泻流屋瓦，纤云散尽，明亮的嫦娥仿佛要降临人间。仕女衣裳淡雅，看楚地女子纤腰一握。箫鼓喧闹，人影参差，满路飘着香麝的气味。因而想起京城开放夜禁的元宵，千门万户亮如白昼，嬉笑游冶。镶金的车、香罗手帕，相逢之处，自有暗尘随马。年光还是这般，只是旧日的豪情已经衰谢。更漏移动，飞车归来，任凭歌舞停歇吧。",
+   "appreciation": "上片写眼前灯市之盛，下片「因念都城放夜」转入回忆，以「年光是也，唯只见、旧情衰谢」收束，热闹与衰谢对看，是清真词「抚今追昔」的典型结构。",
+   "sources": [
+    "识典古籍·片玉词·周邦彦《解语花》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qitianjiang",
+   "title": "齐天乐（蟋蟀）",
+   "author": "姜夔",
+   "dynasty": "宋",
+   "theme": [
+    "咏物",
+    "愁思"
+   ],
+   "lines": [
+    "庾郎先自吟愁赋",
+    "凄凄更闻私语",
+    "露湿铜铺",
+    "苔侵石井",
+    "都是曾听伊处",
+    "哀音似诉",
+    "正思妇无眠",
+    "起寻机杼",
+    "曲曲屏山",
+    "夜凉独自甚情绪",
+    "西窗又吹暗雨",
+    "为谁频断续",
+    "相和砧杵",
+    "候馆迎秋",
+    "离宫吊月",
+    "别有伤心无数",
+    "豳诗漫与",
+    "笑篱落呼灯",
+    "世间儿女",
+    "写入琴丝",
+    "一声声更苦"
+   ],
+   "pinyinLines": [
+    "yǔ láng xiān zì yín chóu fù",
+    "qī qī gèng wén sī yǔ",
+    "lù shī tóng pù",
+    "tái qīn shí jǐng",
+    "dōu shì céng tīng yī chù",
+    "āi yīn sì sù",
+    "zhèng sī fù wú mián",
+    "qǐ xún jī zhù",
+    "qū qū píng shān",
+    "yè liáng dú zì shèn qíng xù",
+    "xī chuāng yòu chuī àn yǔ",
+    "wèi shuí pín duàn xù",
+    "xiāng hé zhēn chǔ",
+    "hòu guǎn yíng qiū",
+    "lí gōng diào yuè",
+    "bié yǒu shāng xīn wú shù",
+    "bīn shī màn yǔ",
+    "xiào lí luò hū dēng",
+    "shì jiān ér nǚ",
+    "xiě rù qín sī",
+    "yī shēng shēng gèng kǔ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "庾郎",
+     "gloss": "北周庾信，作《愁赋》，此代指愁人。"
+    },
+    {
+     "word": "铜铺",
+     "gloss": "铜制的门环底座，指门前。"
+    },
+    {
+     "word": "豳诗",
+     "gloss": "《诗经·豳风·七月》有「十月蟋蟀，入我床下」之句。"
+    }
+   ],
+   "translation": "庾信般的愁人先自吟着《愁赋》，又听得蟋蟀凄凄如私语。露水打湿铜铺门环，青苔侵上石井，都是曾听过它鸣叫的地方。哀音如泣如诉，正是思妇无眠，起身寻机织布。曲曲屏山，夜凉中独自是怎样的情绪。西窗又吹来暗雨，它为谁频频断续，与捣衣声相应和。客馆迎来秋意，离宫对着孤月，别有无数伤心。《豳风》诗随口吟成，笑看篱落间呼灯捉蟋蟀的世间儿女。把这蟋蟀声写入琴丝，一声声更加凄苦。",
+   "appreciation": "咏蟋蟀而不止于蟋蟀：铜铺石井、思妇候馆、离宫豳诗，一路把虫声接入人间悲欢；「笑篱落呼灯，世间儿女」一放即收，末以琴声作结，「一声声更苦」余响不绝。",
+   "sources": [
+    "识典古籍·白石道人歌曲·姜夔《齐天乐》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_gaoyangtai",
+   "title": "高阳台（西湖春感）",
+   "author": "姜夔",
+   "dynasty": "宋",
+   "theme": [
+    "西湖",
+    "亡国之痛"
+   ],
+   "lines": [
+    "接叶巢莺",
+    "平波卷絮",
+    "断桥斜日归船",
+    "能几番游",
+    "看花又是明年",
+    "东风且伴蔷薇住",
+    "到蔷薇、春已堪怜",
+    "更凄然",
+    "万绿西泠",
+    "一抹荒烟",
+    "当年燕子知何处",
+    "但苔深韦曲",
+    "草暗斜川",
+    "见说新愁",
+    "如今也到鸥边",
+    "无心再续笙歌梦",
+    "掩重门、浅醉闲眠",
+    "莫开帘",
+    "怕见飞花",
+    "怕听啼鹃"
+   ],
+   "pinyinLines": [
+    "jiē yè cháo yīng",
+    "píng bō juǎn xù",
+    "duàn qiáo xié rì guī chuán",
+    "néng jǐ fān yóu",
+    "kàn huā yòu shì míng nián",
+    "dōng fēng qiě bàn qiáng wēi zhù",
+    "dào qiáng wēi、chūn yǐ kān lián",
+    "gèng qī rán",
+    "wàn lǜ xī líng",
+    "yī mǒ huāng yān",
+    "dāng nián yàn zǐ zhī hé chù",
+    "dàn tái shēn wéi qū",
+    "cǎo àn xié chuān",
+    "jiàn shuō xīn chóu",
+    "rú jīn yě dào ōu biān",
+    "wú xīn zài xù shēng gē mèng",
+    "yǎn chóng mén、qiǎn zuì xián mián",
+    "mò kāi lián",
+    "pà jiàn fēi huā",
+    "pà tīng tí juān"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "西泠",
+     "gloss": "西湖桥名，在孤山侧。"
+    },
+    {
+     "word": "韦曲",
+     "gloss": "唐代长安韦氏世居之地，此指昔日繁华旧地。"
+    },
+    {
+     "word": "啼鹃",
+     "gloss": "杜鹃啼声，俗谓啼血，声如「不如归去」。"
+    }
+   ],
+   "translation": "密叶间黄莺筑巢，平波卷着柳絮，断桥边斜照里归船。还能游几番？看花又要等到明年。东风暂且伴着蔷薇留下，到蔷薇开时，春光已堪怜惜。更凄然的是，万绿丛中的西泠桥，只剩一抹荒烟。当年的燕子飞到哪里去了？只见苔藓深掩旧日繁华，斜川荒草暗绿。听说新愁如今也到了鸥鸟身边。无心再续笙歌旧梦，关上重重门户，浅醉闲眠。莫要开帘，怕见飞花，怕听杜鹃啼叫。",
+   "appreciation": "「怕见飞花，怕听啼鹃」两个「怕」字收束全篇：飞花是春去，啼鹃是「不如归去」的亡国之音；姜夔以清客身份写西湖春感，亡国之痛说得低回掩抑。",
+   "sources": [
+    "识典古籍·白石道人歌曲·姜夔《高阳台》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_fenghuangtai",
+   "title": "凤凰台上忆吹箫（香冷金猊）",
+   "author": "李清照",
+   "dynasty": "宋",
+   "theme": [
+    "离愁",
+    "闺情"
+   ],
+   "lines": [
+    "香冷金猊",
+    "被翻红浪",
+    "起来慵自梳头",
+    "任宝奁尘满",
+    "日上帘钩",
+    "生怕离怀别苦",
+    "多少事、欲说还休",
+    "新来瘦",
+    "非干病酒",
+    "不是悲秋",
+    "休休",
+    "这回去也",
+    "千万遍阳关",
+    "也则难留",
+    "念武陵人远",
+    "烟锁秦楼",
+    "惟有楼前流水",
+    "应念我、终日凝眸",
+    "凝眸处",
+    "从今又添",
+    "一段新愁"
+   ],
+   "pinyinLines": [
+    "xiāng lěng jīn ní",
+    "bèi fān hóng làng",
+    "qǐ lái yōng zì shū tóu",
+    "rèn bǎo lián chén mǎn",
+    "rì shàng lián gōu",
+    "shēng pà lí huái bié kǔ",
+    "duō shǎo shì、yù shuō hái xiū",
+    "xīn lái shòu",
+    "fēi gān bìng jiǔ",
+    "bú shì bēi qiū",
+    "xiū xiū",
+    "zhè huí qù yě",
+    "qiān wàn biàn yáng guān",
+    "yě zé nán liú",
+    "niàn wǔ líng rén yuǎn",
+    "yān suǒ qín lóu",
+    "wéi yǒu lóu qián liú shuǐ",
+    "yīng niàn wǒ、zhōng rì níng móu",
+    "níng móu chù",
+    "cóng jīn yòu tiān",
+    "yī duàn xīn chóu"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "金猊",
+     "gloss": "狻猊（狮子）形的铜香炉。"
+    },
+    {
+     "word": "宝奁",
+     "gloss": "华美的梳妆镜匣。"
+    },
+    {
+     "word": "阳关",
+     "gloss": "《阳关三叠》，送别之曲。"
+    }
+   ],
+   "translation": "狮形铜炉里的香已冷，红被翻乱如波浪，起来慵懒得懒得梳头。任凭镜匣落满尘土，日头已上帘钩。最怕离怀别苦，多少事想说又罢休。近来瘦了，不是因为饮酒伤身，也不是悲秋。罢了罢了，这回离去，就算唱千万遍《阳关》，也留不住。想那武陵人远去，烟雾锁着秦楼。只有楼前的流水，应会想念我整日凝望。凝望之处，从今又添一段新愁。",
+   "appreciation": "「新来瘦，非干病酒，不是悲秋」用排除法说瘦，却不点破为谁——「欲说还休」是全词词眼；「惟有楼前流水，应念我、终日凝眸」把无情流水写成唯一的知己。",
+   "sources": [
+    "识典古籍·漱玉词·李清照《凤凰台上忆吹箫》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_linjiangxian_yan",
+   "title": "临江仙（梦后楼台高锁）",
+   "author": "晏几道",
+   "dynasty": "宋",
+   "theme": [
+    "怀人",
+    "春恨"
+   ],
+   "lines": [
+    "梦后楼台高锁",
+    "酒醒帘幕低垂",
+    "去年春恨却来时",
+    "落花人独立",
+    "微雨燕双飞",
+    "记得小蘋初见",
+    "两重心字罗衣",
+    "琵琶弦上说相思",
+    "当时明月在",
+    "曾照彩云归"
+   ],
+   "pinyinLines": [
+    "mèng hòu lóu tái gāo suǒ",
+    "jiǔ xǐng lián mù dī chuí",
+    "qù nián chūn hèn què lái shí",
+    "luò huā rén dú lì",
+    "wēi yǔ yàn shuāng fēi",
+    "jì de xiǎo pín chū jiàn",
+    "liǎng chóng xīn zì luó yī",
+    "pí pá xián shàng shuō xiāng sī",
+    "dāng shí míng yuè zài",
+    "céng zhào cǎi yún guī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "小蘋",
+     "gloss": "歌女名，词人旧识。"
+    },
+    {
+     "word": "心字罗衣",
+     "gloss": "绣有心字纹的罗衣，或指心字香熏过的衣。"
+    },
+    {
+     "word": "彩云",
+     "gloss": "喻美丽的女子，此指小蘋。"
+    }
+   ],
+   "translation": "梦醒之后楼台高锁，酒醒之时帘幕低垂。去年的春恨又到此时。落花中人独自伫立，微雨里燕子成双飞舞。记得与小蘋初次相见，她穿着两重心字纹的罗衣，在琵琶弦上诉说相思。当时的明月还在，曾照着她彩云般的身影归去。",
+   "appreciation": "「落花人独立，微雨燕双飞」原是五代翁宏的成句，被晏几道嵌入词中顿成名篇：人独立与燕双飞对照，孤独加倍；「当时明月在，曾照彩云归」以月色收，人去而月长在。",
+   "sources": [
+    "识典古籍·小山词·晏几道《临江仙》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao",
+   "title": "念奴娇（萧条庭院）",
+   "author": "李清照",
+   "dynasty": "宋",
+   "theme": [
+    "春愁",
+    "怀人"
+   ],
+   "lines": [
+    "萧条庭院",
+    "又斜风细雨",
+    "重门须闭",
+    "宠柳娇花寒食近",
+    "种种恼人天气",
+    "险韵诗成",
+    "扶头酒醒",
+    "别是闲滋味",
+    "征鸿过尽",
+    "万千心事难寄",
+    "楼上几日春寒",
+    "帘垂四面",
+    "玉阑干慵倚",
+    "被冷香消新梦觉",
+    "不许愁人不起",
+    "清露晨流",
+    "新桐初引",
+    "多少游春意",
+    "日高烟敛",
+    "更看今日晴未"
+   ],
+   "pinyinLines": [
+    "xiāo tiáo tíng yuàn",
+    "yòu xié fēng xì yǔ",
+    "chóng mén xū bì",
+    "chǒng liǔ jiāo huā hán shí jìn",
+    "zhǒng zhǒng nǎo rén tiān qì",
+    "xiǎn yùn shī chéng",
+    "fú tóu jiǔ xǐng",
+    "bié shì xián zī wèi",
+    "zhēng hóng guò jìn",
+    "wàn qiān xīn shì nán jì",
+    "lóu shàng jǐ rì chūn hán",
+    "lián chuí sì miàn",
+    "yù lán gān yōng yǐ",
+    "bèi lěng xiāng xiāo xīn mèng jué",
+    "bù xǔ chóu rén bù qǐ",
+    "qīng lù chén liú",
+    "xīn tóng chū yǐn",
+    "duō shǎo yóu chūn yì",
+    "rì gāo yān liǎn",
+    "gèng kàn jīn rì qíng wèi"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "险韵",
+     "gloss": "用生僻难押的韵脚作诗。"
+    },
+    {
+     "word": "扶头酒",
+     "gloss": "易醉的烈酒，或谓扶头醒酒之饮。"
+    },
+    {
+     "word": "征鸿",
+     "gloss": "远飞的大雁，古有鸿雁传书之说。"
+    }
+   ],
+   "translation": "庭院一片萧条，又是斜风细雨，重重门户须得紧闭。宠柳娇花的寒食节近了，种种恼人的天气。用险韵作成诗，烈酒醒来，别有一种空闲的滋味。远飞的大雁都过尽了，万千心事无从寄去。楼上连日春寒，四面帘子垂着，玉栏杆也懒得倚靠。被冷香消，新梦醒来，不容愁人不起床。清晨清露流转，新桐叶刚刚抽出，勾起多少游春之意。太阳升高烟霭收起，且看看今日是否放晴。",
+   "appreciation": "「宠柳娇花寒食近，种种恼人天气」以「宠」「娇」写花柳得春，人却不得；「更看今日晴未」以问天收束，一丝游春之望与满怀愁绪相搏，是易安词的婉转。",
+   "sources": [
+    "识典古籍·漱玉词·李清照《念奴娇》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao",
+   "title": "永遇乐（落日熔金）",
+   "author": "李清照",
+   "dynasty": "宋",
+   "theme": [
+    "元宵",
+    "今昔之感"
+   ],
+   "lines": [
+    "落日熔金",
+    "暮云合璧",
+    "人在何处",
+    "染柳烟浓",
+    "吹梅笛怨",
+    "春意知几许",
+    "元宵佳节",
+    "融和天气",
+    "次第岂无风雨",
+    "来相召、香车宝马",
+    "谢他酒朋诗侣",
+    "中州盛日",
+    "闺门多暇",
+    "记得偏重三五",
+    "铺翠冠儿",
+    "捻金雪柳",
+    "簇带争济楚",
+    "如今憔悴",
+    "风鬟霜鬓",
+    "怕见夜间出去",
+    "不如向、帘儿底下",
+    "听人笑语"
+   ],
+   "pinyinLines": [
+    "luò rì róng jīn",
+    "mù yún hé bì",
+    "rén zài hé chù",
+    "rǎn liǔ yān nóng",
+    "chuī méi dí yuàn",
+    "chūn yì zhī jǐ xǔ",
+    "yuán xiāo jiā jié",
+    "róng hé tiān qì",
+    "cì dì qǐ wú fēng yǔ",
+    "lái xiāng zhào、xiāng chē bǎo mǎ",
+    "xiè tā jiǔ péng shī lǚ",
+    "zhōng zhōu shèng rì",
+    "guī mén duō xiá",
+    "jì de piān zhòng sān wǔ",
+    "pū cuì guān ér",
+    "niǎn jīn xuě liǔ",
+    "cù dài zhēng jì chǔ",
+    "rú jīn qiáo cuì",
+    "fēng huán shuāng bìn",
+    "pà jiàn yè jiān chū qù",
+    "bù rú xiàng、lián ér dǐ xià",
+    "tīng rén xiào yǔ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "中州",
+     "gloss": "今河南一带，此指北宋都城汴京。"
+    },
+    {
+     "word": "三五",
+     "gloss": "正月十五元宵节。"
+    },
+    {
+     "word": "捻金雪柳",
+     "gloss": "元宵节妇女佩戴的金线饰物。"
+    }
+   ],
+   "translation": "落日像熔化的金子，暮云合拢如璧玉，我如今身在何处。烟雾染浓了柳色，笛子吹着《梅花落》的哀怨，春意还有多少。元宵佳节天气融和，可转眼间难道就没有风雨。朋友们驾着香车宝马来相邀，我谢绝了这些酒朋诗侣。记得当年汴京繁盛之时，闺中多闲暇，特别看重元宵佳节。戴着铺翠的冠儿，插着捻金雪柳，穿戴整齐争相比美。如今容颜憔悴，风鬟霜鬓，怕夜间出去见人。不如就在帘子底下，听别人的笑语。",
+   "appreciation": "「落日熔金，暮云合璧」起得何等明丽，却接「人在何处」一顿；今昔元宵对写，「不如向、帘儿底下，听人笑语」以他人之笑衬自己之悲，南宋刘辰翁诵此词为之涕下。",
+   "sources": [
+    "识典古籍·漱玉词·李清照《永遇乐》（https://www.shidianguji.com/）",
+    "维基文库·全宋词（https://zh.wikisource.org/wiki/全宋词）比对核校"
+   ],
+   "stage": "家长"
+  }
+ ],
+ "questions": [
+  {
+   "id": "xx_qianqiusuiyin-next-1",
+   "type": "next",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 1,
+   "prompt": "别馆寒砧，______。",
+   "answer": "孤城画角",
+   "options": [
+    "飘流瀚海",
+    "孤城画角",
+    "曲曲屏山",
+    "相逢处"
+   ],
+   "explain": "出自《千秋岁引（别馆寒砧）》：「别馆寒砧，孤城画角」，「孤城画角」紧承上句。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-next-2",
+   "type": "next",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 1,
+   "prompt": "宛如昨，______。",
+   "answer": "无奈被些名利缚",
+   "options": [
+    "露湿铜铺",
+    "无奈被些名利缚",
+    "雾沉半垒",
+    "也则难留"
+   ],
+   "explain": "出自《千秋岁引（别馆寒砧）》：「宛如昨，无奈被些名利缚」，「无奈被些名利缚」紧承上句。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-next-3",
+   "type": "next",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 1,
+   "prompt": "酒醒后，______。",
+   "answer": "思量着",
+   "options": [
+    "思量着",
+    "不如向、帘儿底下",
+    "目送归鸿",
+    "怕听啼鹃"
+   ],
+   "explain": "出自《千秋岁引（别馆寒砧）》：「酒醒后，思量着」，「思量着」紧承上句。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-fill-1",
+   "type": "fill",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "一派秋声入□廓",
+   "answer": "寥",
+   "options": [
+    "寥",
+    "碧",
+    "空",
+    "远",
+    "苍",
+    "阔"
+   ],
+   "explain": "出自《千秋岁引》：「一派秋声入寥廓」，「寥廓」写秋声融入高远的天空。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-fill-2",
+   "type": "fill",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "无奈被些名利□",
+   "answer": "缚",
+   "options": [
+    "锁",
+    "困",
+    "绊",
+    "缚",
+    "牵",
+    "累"
+   ],
+   "explain": "出自《千秋岁引》：「无奈被些名利缚」，「缚」写为名利所捆缚。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-author-1",
+   "type": "author",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 1,
+   "prompt": "《千秋岁引（别馆寒砧）》的作者是？",
+   "answer": "王安石",
+   "options": [
+    "秦韬玉",
+    "贺铸",
+    "王安石",
+    "李端"
+   ],
+   "explain": "《千秋岁引（别馆寒砧）》的作者是王安石（宋）。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "「当初谩留华表语，而今误我秦楼约」的感慨是？",
+   "answer": "归隐与欢约都因名利世情而落空",
+   "options": [
+    "归隐与欢约都因名利世情而落空",
+    "华表坏了要修",
+    "秦楼的客人太多",
+    "当初说错了话"
+   ],
+   "explain": "华表语指归隐之约（丁令威典），秦楼约指与所爱之约，两者皆误。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-scene-1",
+   "type": "scene",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "「东归燕从海上去，南来雁向沙头落」点明的时令是？",
+   "answer": "秋天",
+   "options": [
+    "秋天",
+    "春天",
+    "夏天",
+    "冬天"
+   ],
+   "explain": "燕去雁来是秋日候鸟迁徙之景，与「一派秋声」相应。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-judge-1",
+   "type": "judge",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 1,
+   "prompt": "判断：「无奈被些名利缚」是《千秋岁引（别馆寒砧）》中的句子。",
+   "claimLine": "无奈被些名利缚",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「无奈被些名利缚」确为《千秋岁引（别馆寒砧）》中的句子。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-judge-2",
+   "type": "judge",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "判断：「凌波不过横塘路」是《千秋岁引（别馆寒砧）》中的句子。",
+   "claimLine": "凌波不过横塘路",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「凌波不过横塘路」并非《千秋岁引（别馆寒砧）》中的句子，它出自《青玉案（凌波不过横塘路）》（贺铸）。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-order-1",
+   "type": "order",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《千秋岁引（别馆寒砧）》",
+   "answer": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "items": [
+    "楚台风",
+    "可惜风流总闲却",
+    "别馆寒砧",
+    "思量着"
+   ],
+   "options": [
+    "楚台风",
+    "可惜风流总闲却",
+    "别馆寒砧",
+    "思量着"
+   ],
+   "explain": "《千秋岁引（别馆寒砧）》原诗顺序为：别馆寒砧 → 楚台风 → 可惜风流总闲却 → 思量着。"
+  },
+  {
+   "id": "xx_qianqiusuiyin-trans-1",
+   "type": "trans",
+   "poemId": "xx_qianqiusuiyin",
+   "difficulty": 3,
+   "prompt": "梦醒的时候",
+   "answer": "梦阑时",
+   "options": [
+    "梦阑时",
+    "欲知方寸",
+    "梨花榆火催寒食",
+    "自有暗尘随马"
+   ],
+   "explain": "对应「梦阑时，酒醒后，思量着」：夜深梦断，酒醒思量。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-next-1",
+   "type": "next",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 1,
+   "prompt": "凌波不过横塘路，______。",
+   "answer": "但目送、芳尘去",
+   "options": [
+    "纤云散",
+    "惟有楼前流水",
+    "但目送、芳尘去",
+    "酒醒帘幕低垂"
+   ],
+   "explain": "出自《青玉案（凌波不过横塘路）》：「凌波不过横塘路，但目送、芳尘去」，「但目送、芳尘去」紧承上句。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-next-2",
+   "type": "next",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 1,
+   "prompt": "只有春知处，______。",
+   "answer": "飞云冉冉蘅皋暮",
+   "options": [
+    "相和砧杵",
+    "飞云冉冉蘅皋暮",
+    "且莫思身外",
+    "地卑山近"
+   ],
+   "explain": "出自《青玉案（凌波不过横塘路）》：「只有春知处，飞云冉冉蘅皋暮」，「飞云冉冉蘅皋暮」紧承上句。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-next-3",
+   "type": "next",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 1,
+   "prompt": "满城风絮，______。",
+   "answer": "梅子黄时雨",
+   "options": [
+    "梅子黄时雨",
+    "别是闲滋味",
+    "柳阴直",
+    "生怕离怀别苦"
+   ],
+   "explain": "出自《青玉案（凌波不过横塘路）》：「满城风絮，梅子黄时雨」，「梅子黄时雨」紧承上句。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-fill-1",
+   "type": "fill",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "琐窗□户",
+   "answer": "朱",
+   "options": [
+    "朱",
+    "彩",
+    "绣",
+    "碧",
+    "金",
+    "红"
+   ],
+   "explain": "出自《青玉案》（凌波不过）：「琐窗朱户」，「朱户」指红漆的门户。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-fill-2",
+   "type": "fill",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "梅子□时雨",
+   "answer": "黄",
+   "options": [
+    "青",
+    "飘",
+    "黄",
+    "落",
+    "熟",
+    "红"
+   ],
+   "explain": "出自《青玉案》末句：「梅子黄时雨」，「黄」点明江南梅雨时节。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-author-1",
+   "type": "author",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 1,
+   "prompt": "《青玉案（凌波不过横塘路）》的作者是？",
+   "answer": "贺铸",
+   "options": [
+    "张若虚",
+    "罗隐",
+    "贺知章",
+    "贺铸"
+   ],
+   "explain": "《青玉案（凌波不过横塘路）》的作者是贺铸（宋）。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "「一川烟草，满城风絮，梅子黄时雨」写的是什么？",
+   "answer": "以三组迷蒙景象比喻无形的闲愁之多",
+   "options": [
+    "以三组迷蒙景象比喻无形的闲愁之多",
+    "描写三种农作物",
+    "天气预报的内容",
+    "旅行看到的风景"
+   ],
+   "explain": "烟草、风絮、梅雨三喻叠用，把「闲情几许」写得可见可感。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-scene-1",
+   "type": "scene",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "「梅子黄时雨」点明的季节是？",
+   "answer": "江南梅雨季（初夏）",
+   "options": [
+    "江南梅雨季（初夏）",
+    "深秋",
+    "隆冬",
+    "仲春"
+   ],
+   "explain": "梅子黄熟时江南多雨，俗称黄梅天。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-judge-1",
+   "type": "judge",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 1,
+   "prompt": "判断：「飞云冉冉蘅皋暮」是《青玉案（凌波不过横塘路）》中的句子。",
+   "claimLine": "飞云冉冉蘅皋暮",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「飞云冉冉蘅皋暮」确为《青玉案（凌波不过横塘路）》中的句子。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-judge-2",
+   "type": "judge",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《青玉案（凌波不过横塘路）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《青玉案（凌波不过横塘路）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-order-1",
+   "type": "order",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《青玉案（凌波不过横塘路）》",
+   "answer": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "items": [
+    "琐窗朱户",
+    "凌波不过横塘路",
+    "梅子黄时雨",
+    "彩笔新题断肠句"
+   ],
+   "options": [
+    "琐窗朱户",
+    "凌波不过横塘路",
+    "梅子黄时雨",
+    "彩笔新题断肠句"
+   ],
+   "explain": "《青玉案（凌波不过横塘路）》原诗顺序为：凌波不过横塘路 → 琐窗朱户 → 彩笔新题断肠句 → 梅子黄时雨。"
+  },
+  {
+   "id": "xx_qingyuan_hezhu-trans-1",
+   "type": "trans",
+   "poemId": "xx_qingyuan_hezhu",
+   "difficulty": 3,
+   "prompt": "只能目送她带起的芳香尘埃远去",
+   "answer": "但目送、芳尘去",
+   "options": [
+    "铺翠冠儿",
+    "但目送、芳尘去",
+    "如社燕",
+    "相和砧杵"
+   ],
+   "explain": "对应「凌波不过横塘路，但目送、芳尘去」：佳人不至，唯目送而已。"
+  },
+  {
+   "id": "xx_liuzhougetou-next-1",
+   "type": "next",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 1,
+   "prompt": "少年侠气，______。",
+   "answer": "交结五都雄",
+   "options": [
+    "地卑山近",
+    "宛如昨",
+    "交结五都雄",
+    "南来雁向沙头落"
+   ],
+   "explain": "出自《六州歌头（少年侠气）》：「少年侠气，交结五都雄」，「交结五都雄」紧承上句。"
+  },
+  {
+   "id": "xx_liuzhougetou-next-2",
+   "type": "next",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 1,
+   "prompt": "白羽摘雕弓，______。",
+   "answer": "狡穴俄空",
+   "options": [
+    "楼上几日春寒",
+    "相对坐调笙",
+    "落花人独立",
+    "狡穴俄空"
+   ],
+   "explain": "出自《六州歌头（少年侠气）》：「白羽摘雕弓，狡穴俄空」，「狡穴俄空」紧承上句。"
+  },
+  {
+   "id": "xx_liuzhougetou-next-3",
+   "type": "next",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 1,
+   "prompt": "手寄七弦桐，______。",
+   "answer": "目送归鸿",
+   "options": [
+    "肝胆洞",
+    "目送归鸿",
+    "次第岂无风雨",
+    "年年"
+   ],
+   "explain": "出自《六州歌头（少年侠气）》：「手寄七弦桐，目送归鸿」，「目送归鸿」紧承上句。"
+  },
+  {
+   "id": "xx_liuzhougetou-fill-1",
+   "type": "fill",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "一□千金重",
+   "answer": "诺",
+   "options": [
+    "誓",
+    "信",
+    "话",
+    "言",
+    "诺",
+    "语"
+   ],
+   "explain": "出自《六州歌头》：「一诺千金重」，「诺」指承诺，用季布一诺千金的典故。"
+  },
+  {
+   "id": "xx_liuzhougetou-fill-2",
+   "type": "fill",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "目送归□",
+   "answer": "鸿",
+   "options": [
+    "鹭",
+    "鸿",
+    "雁",
+    "鹤",
+    "凫",
+    "鸥"
+   ],
+   "explain": "出自《六州歌头》末句：「手寄七弦桐，目送归鸿」，「鸿」是远飞的大雁。"
+  },
+  {
+   "id": "xx_liuzhougetou-author-1",
+   "type": "author",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 1,
+   "prompt": "《六州歌头（少年侠气）》的作者是？",
+   "answer": "贺铸",
+   "options": [
+    "张养浩",
+    "柳宗元",
+    "贺铸",
+    "贾岛"
+   ],
+   "explain": "《六州歌头（少年侠气）》的作者是贺铸（宋）。"
+  },
+  {
+   "id": "xx_liuzhougetou-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "「不请长缨，系取天骄种」用的是什么典故？",
+   "answer": "终军请缨缚南越王，指从军报国",
+   "options": [
+    "终军请缨缚南越王，指从军报国",
+    "用长绳子量地",
+    "系船的缆绳",
+    "古代的乐器"
+   ],
+   "explain": "西汉终军自请长缨缚南越王，「请长缨」即从军杀敌、报国立功。"
+  },
+  {
+   "id": "xx_liuzhougetou-scene-1",
+   "type": "scene",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "「轰饮酒垆」「呼鹰嗾犬」回忆的是词人哪个人生阶段？",
+   "answer": "少年豪侠时期",
+   "options": [
+    "少年豪侠时期",
+    "晚年归隐",
+    "幼年读书",
+    "贬谪途中"
+   ],
+   "explain": "上片以「少年侠气」领起，酒垆、鹰犬都是豪侠生活的写照。"
+  },
+  {
+   "id": "xx_liuzhougetou-judge-1",
+   "type": "judge",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 1,
+   "prompt": "判断：「狡穴俄空」是《六州歌头（少年侠气）》中的句子。",
+   "claimLine": "狡穴俄空",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「狡穴俄空」确为《六州歌头（少年侠气）》中的句子。"
+  },
+  {
+   "id": "xx_liuzhougetou-judge-2",
+   "type": "judge",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《六州歌头（少年侠气）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《六州歌头（少年侠气）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_liuzhougetou-order-1",
+   "type": "order",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《六州歌头（少年侠气）》",
+   "answer": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "items": [
+    "斗城东",
+    "少年侠气",
+    "目送归鸿",
+    "官冗从"
+   ],
+   "options": [
+    "斗城东",
+    "少年侠气",
+    "目送归鸿",
+    "官冗从"
+   ],
+   "explain": "《六州歌头（少年侠气）》原诗顺序为：少年侠气 → 斗城东 → 官冗从 → 目送归鸿。"
+  },
+  {
+   "id": "xx_liuzhougetou-trans-1",
+   "type": "trans",
+   "poemId": "xx_liuzhougetou",
+   "difficulty": 3,
+   "prompt": "宝剑在西风中仿佛怒吼",
+   "answer": "剑吼西风",
+   "options": [
+    "轻盖拥",
+    "念月榭携手",
+    "剑吼西风",
+    "手寄七弦桐"
+   ],
+   "explain": "对应「不请长缨……剑吼西风」：请缨无路，剑鸣不平。"
+  },
+  {
+   "id": "xx_shizhouyin-next-1",
+   "type": "next",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 1,
+   "prompt": "薄雨初寒，______。",
+   "answer": "斜照弄晴",
+   "options": [
+    "斜照弄晴",
+    "斜阳冉冉春无极",
+    "轻盖拥",
+    "笑篱落呼灯"
+   ],
+   "explain": "出自《石州引（薄雨初寒）》：「薄雨初寒，斜照弄晴」，「斜照弄晴」紧承上句。"
+  },
+  {
+   "id": "xx_shizhouyin-next-2",
+   "type": "next",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 1,
+   "prompt": "恰而今时节，______。",
+   "answer": "将发",
+   "options": [
+    "彩笔新题断肠句",
+    "灯市光相射",
+    "征鸿过尽",
+    "将发"
+   ],
+   "explain": "出自《石州引（薄雨初寒）》：「恰而今时节，将发」，「将发」紧承上句。"
+  },
+  {
+   "id": "xx_shizhouyin-next-3",
+   "type": "next",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 1,
+   "prompt": "枉望断天涯，______。",
+   "answer": "两厌厌风月",
+   "options": [
+    "笳鼓动",
+    "两厌厌风月",
+    "怀倥偬",
+    "中州盛日"
+   ],
+   "explain": "出自《石州引（薄雨初寒）》：「枉望断天涯，两厌厌风月」，「两厌厌风月」紧承上句。"
+  },
+  {
+   "id": "xx_shizhouyin-fill-1",
+   "type": "fill",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "长亭柳色才□",
+   "answer": "黄",
+   "options": [
+    "青",
+    "新",
+    "残",
+    "绿",
+    "黄",
+    "嫩"
+   ],
+   "explain": "出自《石州引》：「长亭柳色才黄」，「黄」写早春柳芽初黄，正是折柳送别之时。"
+  },
+  {
+   "id": "xx_shizhouyin-fill-2",
+   "type": "fill",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "芭蕉不展丁香□",
+   "answer": "结",
+   "options": [
+    "结",
+    "恨",
+    "锁",
+    "怨",
+    "蹙",
+    "愁"
+   ],
+   "explain": "出自《石州引》：「芭蕉不展丁香结」，「结」写丁香花蕾，喻愁思郁结。"
+  },
+  {
+   "id": "xx_shizhouyin-author-1",
+   "type": "author",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 1,
+   "prompt": "《石州引（薄雨初寒）》的作者是？",
+   "answer": "贺铸",
+   "options": [
+    "贺铸",
+    "虞集",
+    "王建",
+    "文天祥"
+   ],
+   "explain": "《石州引（薄雨初寒）》的作者是贺铸（宋）。"
+  },
+  {
+   "id": "xx_shizhouyin-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "「芭蕉不展丁香结」在词中的作用是？",
+   "answer": "以植物形态比喻双方郁结的新愁",
+   "options": [
+    "以植物形态比喻双方郁结的新愁",
+    "描写庭院植物茂盛",
+    "说明春天植物发芽",
+    "写芭蕉和丁香的种植方法"
+   ],
+   "explain": "芭蕉叶不展、丁香花含苞，皆如愁结不解，喻两处新愁。"
+  },
+  {
+   "id": "xx_shizhouyin-scene-1",
+   "type": "scene",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "「东风销尽龙沙雪」点明词人身处何方？",
+   "answer": "边塞（北方）",
+   "options": [
+    "边塞（北方）",
+    "江南水乡",
+    "岭南",
+    "海岛"
+   ],
+   "explain": "龙沙是塞外地名，雪销东风起，点明北地春迟。"
+  },
+  {
+   "id": "xx_shizhouyin-judge-1",
+   "type": "judge",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 1,
+   "prompt": "判断：「将发」是《石州引（薄雨初寒）》中的句子。",
+   "claimLine": "将发",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「将发」确为《石州引（薄雨初寒）》中的句子。"
+  },
+  {
+   "id": "xx_shizhouyin-judge-2",
+   "type": "judge",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《石州引（薄雨初寒）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《石州引（薄雨初寒）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_shizhouyin-order-1",
+   "type": "order",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《石州引（薄雨初寒）》",
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "items": [
+    "两厌厌风月",
+    "薄雨初寒",
+    "顿成轻别",
+    "东风销尽龙沙雪"
+   ],
+   "options": [
+    "两厌厌风月",
+    "薄雨初寒",
+    "顿成轻别",
+    "东风销尽龙沙雪"
+   ],
+   "explain": "《石州引（薄雨初寒）》原诗顺序为：薄雨初寒 → 东风销尽龙沙雪 → 顿成轻别 → 两厌厌风月。"
+  },
+  {
+   "id": "xx_shizhouyin-trans-1",
+   "type": "trans",
+   "poemId": "xx_shizhouyin",
+   "difficulty": 3,
+   "prompt": "映照着几点归来的大雁",
+   "answer": "映带几点归鸿",
+   "options": [
+    "苔侵石井",
+    "联飞鞚",
+    "别馆寒砧",
+    "映带几点归鸿"
+   ],
+   "explain": "对应「烟横水际，映带几点归鸿」：水烟归雁，牵动乡思。"
+  },
+  {
+   "id": "xx_lanlingwang-next-1",
+   "type": "next",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 1,
+   "prompt": "柳阴直，______。",
+   "answer": "烟里丝丝弄碧",
+   "options": [
+    "烟里丝丝弄碧",
+    "更看今日晴未",
+    "捻金雪柳",
+    "簇带争济楚"
+   ],
+   "explain": "出自《兰陵王（柳）》：「柳阴直，烟里丝丝弄碧」，「烟里丝丝弄碧」紧承上句。"
+  },
+  {
+   "id": "xx_lanlingwang-next-2",
+   "type": "next",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 1,
+   "prompt": "梨花榆火催寒食，______。",
+   "answer": "愁一箭风快",
+   "options": [
+    "津堠岑寂",
+    "又斜风细雨",
+    "无奈被他情担阁",
+    "愁一箭风快"
+   ],
+   "explain": "出自《兰陵王（柳）》：「梨花榆火催寒食，愁一箭风快」，「愁一箭风快」紧承上句。"
+  },
+  {
+   "id": "xx_lanlingwang-next-3",
+   "type": "next",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 1,
+   "prompt": "似梦里，______。",
+   "answer": "泪暗滴",
+   "options": [
+    "城上已三更",
+    "断桥斜日归船",
+    "莫愁艇子曾系",
+    "泪暗滴"
+   ],
+   "explain": "出自《兰陵王（柳）》：「似梦里，泪暗滴」，「泪暗滴」紧承上句。"
+  },
+  {
+   "id": "xx_lanlingwang-fill-1",
+   "type": "fill",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "柳□直",
+   "answer": "阴",
+   "options": [
+    "柔",
+    "丝",
+    "阴",
+    "深",
+    "绿",
+    "长"
+   ],
+   "explain": "出自《兰陵王》（柳）：「柳阴直」，「柳阴」写堤柳成行，阴影如线。"
+  },
+  {
+   "id": "xx_lanlingwang-fill-2",
+   "type": "fill",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "应折□条过千尺",
+   "answer": "柔",
+   "options": [
+    "新",
+    "垂",
+    "柔",
+    "柳",
+    "长",
+    "弱"
+   ],
+   "explain": "出自《兰陵王》：「应折柔条过千尺」，「柔条」指柳条，折柳送别之俗。"
+  },
+  {
+   "id": "xx_lanlingwang-author-1",
+   "type": "author",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 1,
+   "prompt": "《兰陵王（柳）》的作者是？",
+   "answer": "周邦彦",
+   "options": [
+    "孟郊",
+    "张先",
+    "周邦彦",
+    "王元鼎"
+   ],
+   "explain": "《兰陵王（柳）》的作者是周邦彦（宋）。"
+  },
+  {
+   "id": "xx_lanlingwang-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "「斜阳冉冉春无极」的意境特点是？",
+   "answer": "夕阳渐下而春色无边，苍茫中含无穷怅惘",
+   "options": [
+    "夕阳渐下而春色无边，苍茫中含无穷怅惘",
+    "描写春天农作物丰收",
+    "说春天很快结束",
+    "写太阳升起来了"
+   ],
+   "explain": "「春无极」的无边与「斜阳冉冉」的将暮相对，怅惘无极。"
+  },
+  {
+   "id": "xx_lanlingwang-scene-1",
+   "type": "scene",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "「梨花榆火催寒食」点明的节令是？",
+   "answer": "寒食清明前后",
+   "options": [
+    "寒食清明前后",
+    "中秋重阳",
+    "除夕元日",
+    "端午"
+   ],
+   "explain": "梨花开、取榆柳新火，都是寒食清明时的风物。"
+  },
+  {
+   "id": "xx_lanlingwang-judge-1",
+   "type": "judge",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 1,
+   "prompt": "判断：「愁一箭风快」是《兰陵王（柳）》中的句子。",
+   "claimLine": "愁一箭风快",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「愁一箭风快」确为《兰陵王（柳）》中的句子。"
+  },
+  {
+   "id": "xx_lanlingwang-judge-2",
+   "type": "judge",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《兰陵王（柳）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《兰陵王（柳）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_lanlingwang-order-1",
+   "type": "order",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《兰陵王（柳）》",
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "items": [
+    "柳阴直",
+    "凄恻",
+    "泪暗滴",
+    "闲寻旧踪迹"
+   ],
+   "options": [
+    "柳阴直",
+    "凄恻",
+    "泪暗滴",
+    "闲寻旧踪迹"
+   ],
+   "explain": "《兰陵王（柳）》原诗顺序为：柳阴直 → 闲寻旧踪迹 → 凄恻 → 泪暗滴。"
+  },
+  {
+   "id": "xx_lanlingwang-trans-1",
+   "type": "trans",
+   "poemId": "xx_lanlingwang",
+   "difficulty": 3,
+   "prompt": "谁能理解我这厌倦京城漂泊的倦客",
+   "answer": "谁识京华倦客",
+   "options": [
+    "酒旗戏鼓甚处市",
+    "飞云冉冉蘅皋暮",
+    "谁识京华倦客",
+    "官冗从"
+   ],
+   "explain": "对应「登临望故国，谁识京华倦客」：倦游思归，无人相知。"
+  },
+  {
+   "id": "xx_xihe-next-1",
+   "type": "next",
+   "poemId": "xx_xihe",
+   "difficulty": 1,
+   "prompt": "佳丽地，______。",
+   "answer": "南朝盛事谁记",
+   "options": [
+    "但目送、芳尘去",
+    "从今又添",
+    "南朝盛事谁记",
+    "庾楼月"
+   ],
+   "explain": "出自《西河（金陵怀古）》：「佳丽地，南朝盛事谁记」，「南朝盛事谁记」紧承上句。"
+  },
+  {
+   "id": "xx_xihe-next-2",
+   "type": "next",
+   "poemId": "xx_xihe",
+   "difficulty": 1,
+   "prompt": "莫愁艇子曾系，______。",
+   "answer": "空余旧迹郁苍苍",
+   "options": [
+    "夜凉独自甚情绪",
+    "空余旧迹郁苍苍",
+    "候馆迎秋",
+    "楼上几日春寒"
+   ],
+   "explain": "出自《西河（金陵怀古）》：「莫愁艇子曾系，空余旧迹郁苍苍」，「空余旧迹郁苍苍」紧承上句。"
+  },
+  {
+   "id": "xx_xihe-next-3",
+   "type": "next",
+   "poemId": "xx_xihe",
+   "difficulty": 1,
+   "prompt": "相对如说兴亡，______。",
+   "answer": "斜阳里",
+   "options": [
+    "恨堆积",
+    "斜阳里",
+    "渐别浦萦回",
+    "髻鬟对起"
+   ],
+   "explain": "出自《西河（金陵怀古）》：「相对如说兴亡，斜阳里」，「斜阳里」紧承上句。"
+  },
+  {
+   "id": "xx_xihe-fill-1",
+   "type": "fill",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "怒涛寂寞□孤城",
+   "answer": "打",
+   "options": [
+    "撼",
+    "打",
+    "卷",
+    "冲",
+    "拍",
+    "绕"
+   ],
+   "explain": "出自《西河》：「怒涛寂寞打孤城」，「打」字本自刘禹锡「潮打空城寂寞回」。"
+  },
+  {
+   "id": "xx_xihe-fill-2",
+   "type": "fill",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "伤心□望淮水",
+   "answer": "东",
+   "options": [
+    "独",
+    "北",
+    "南",
+    "东",
+    "遥",
+    "西"
+   ],
+   "explain": "出自《西河》：「伤心东望淮水」，「东望」是眺望秦淮河的方向。"
+  },
+  {
+   "id": "xx_xihe-author-1",
+   "type": "author",
+   "poemId": "xx_xihe",
+   "difficulty": 1,
+   "prompt": "《西河（金陵怀古）》的作者是？",
+   "answer": "周邦彦",
+   "options": [
+    "贺铸",
+    "周邦彦",
+    "贺知章",
+    "晏殊"
+   ],
+   "explain": "《西河（金陵怀古）》的作者是周邦彦（宋）。"
+  },
+  {
+   "id": "xx_xihe-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "「燕子不知何世，入寻常、巷陌人家」檃栝的是哪首唐诗？",
+   "answer": "刘禹锡《乌衣巷》",
+   "options": [
+    "刘禹锡《乌衣巷》",
+    "杜牧《泊秦淮》",
+    "李白《登金陵凤凰台》",
+    "韦庄《台城》"
+   ],
+   "explain": "化用「旧时王谢堂前燕，飞入寻常百姓家」，叹世事变迁。"
+  },
+  {
+   "id": "xx_xihe-scene-1",
+   "type": "scene",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "词中「怒涛寂寞打孤城」的「孤城」指哪里？",
+   "answer": "金陵（石头城）",
+   "options": [
+    "金陵（石头城）",
+    "扬州",
+    "镇江",
+    "武汉"
+   ],
+   "explain": "词题「金陵怀古」，孤城即金陵石头城。"
+  },
+  {
+   "id": "xx_xihe-judge-1",
+   "type": "judge",
+   "poemId": "xx_xihe",
+   "difficulty": 1,
+   "prompt": "判断：「空余旧迹郁苍苍」是《西河（金陵怀古）》中的句子。",
+   "claimLine": "空余旧迹郁苍苍",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「空余旧迹郁苍苍」确为《西河（金陵怀古）》中的句子。"
+  },
+  {
+   "id": "xx_xihe-judge-2",
+   "type": "judge",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《西河（金陵怀古）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《西河（金陵怀古）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_xihe-order-1",
+   "type": "order",
+   "poemId": "xx_xihe",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《西河（金陵怀古）》",
+   "answer": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "items": [
+    "伤心东望淮水",
+    "断崖树",
+    "佳丽地",
+    "斜阳里"
+   ],
+   "options": [
+    "伤心东望淮水",
+    "断崖树",
+    "佳丽地",
+    "斜阳里"
+   ],
+   "explain": "《西河（金陵怀古）》原诗顺序为：佳丽地 → 断崖树 → 伤心东望淮水 → 斜阳里。"
+  },
+  {
+   "id": "xx_xihe-trans-1",
+   "type": "trans",
+   "poemId": "xx_xihe",
+   "difficulty": 3,
+   "prompt": "雾气沉没了半截旧营垒",
+   "answer": "雾沉半垒",
+   "options": [
+    "楚台风",
+    "雾沉半垒",
+    "联飞鞚",
+    "拂水飘绵送行色"
+   ],
+   "explain": "对应「空余旧迹郁苍苍，雾沉半垒」：旧垒半没雾中，遗迹苍苍。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-next-1",
+   "type": "next",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 1,
+   "prompt": "并刀如水，______。",
+   "answer": "吴盐胜雪",
+   "options": [
+    "不请长缨",
+    "城上已三更",
+    "吴盐胜雪",
+    "来寄修椽"
+   ],
+   "explain": "出自《少年游（并刀如水）》：「并刀如水，吴盐胜雪」，「吴盐胜雪」紧承上句。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-next-2",
+   "type": "next",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 1,
+   "prompt": "兽烟不断，______。",
+   "answer": "相对坐调笙",
+   "options": [
+    "能几番游",
+    "相对坐调笙",
+    "映带几点归鸿",
+    "次第岂无风雨"
+   ],
+   "explain": "出自《少年游（并刀如水）》：「兽烟不断，相对坐调笙」，「相对坐调笙」紧承上句。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-next-3",
+   "type": "next",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 1,
+   "prompt": "不如休去，______。",
+   "answer": "直是少人行",
+   "options": [
+    "共有几许新愁",
+    "直是少人行",
+    "锦幄初温",
+    "笳鼓动"
+   ],
+   "explain": "出自《少年游（并刀如水）》：「不如休去，直是少人行」，「直是少人行」紧承上句。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-fill-1",
+   "type": "fill",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "纤手□新橙",
+   "answer": "破",
+   "options": [
+    "剖",
+    "破",
+    "擘",
+    "切",
+    "开",
+    "剥"
+   ],
+   "explain": "出自《少年游》（并刀如水）：「纤手破新橙」，「破」写以并刀剖开新橙。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-fill-2",
+   "type": "fill",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "不如□去",
+   "answer": "休",
+   "options": [
+    "还",
+    "休",
+    "暂",
+    "便",
+    "且",
+    "莫"
+   ],
+   "explain": "出自《少年游》末句：「不如休去」，「休」是不要，写低声挽留。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-author-1",
+   "type": "author",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 1,
+   "prompt": "《少年游（并刀如水）》的作者是？",
+   "answer": "周邦彦",
+   "options": [
+    "周邦彦",
+    "马致远",
+    "晏殊",
+    "王元鼎"
+   ],
+   "explain": "《少年游（并刀如水）》的作者是周邦彦（宋）。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "「低声问向谁行宿」是谁在问？",
+   "answer": "女子挽留将别的男子",
+   "options": [
+    "女子挽留将别的男子",
+    "官府盘问路人",
+    "母亲问孩子",
+    "店家问客人"
+   ],
+   "explain": "「低声问」三字写女子口吻与情态，挽留对方过夜。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-scene-1",
+   "type": "scene",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "「马滑霜浓，不如休去」暗示的天气与时间是？",
+   "answer": "深秋霜夜三更天",
+   "options": [
+    "深秋霜夜三更天",
+    "春天的清晨",
+    "夏日午后",
+    "冬日正午"
+   ],
+   "explain": "「城上已三更」「霜浓」点明深夜霜重，故劝其留宿。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-judge-1",
+   "type": "judge",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 1,
+   "prompt": "判断：「相对坐调笙」是《少年游（并刀如水）》中的句子。",
+   "claimLine": "相对坐调笙",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「相对坐调笙」确为《少年游（并刀如水）》中的句子。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-judge-2",
+   "type": "judge",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《少年游（并刀如水）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《少年游（并刀如水）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-order-1",
+   "type": "order",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《少年游（并刀如水）》",
+   "answer": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "items": [
+    "并刀如水",
+    "直是少人行",
+    "城上已三更",
+    "锦幄初温"
+   ],
+   "options": [
+    "并刀如水",
+    "直是少人行",
+    "城上已三更",
+    "锦幄初温"
+   ],
+   "explain": "《少年游（并刀如水）》原诗顺序为：并刀如水 → 锦幄初温 → 城上已三更 → 直是少人行。"
+  },
+  {
+   "id": "xx_shaonianyou_zhou-trans-1",
+   "type": "trans",
+   "poemId": "xx_shaonianyou_zhou",
+   "difficulty": 3,
+   "prompt": "两人相对而坐，调试笙簧",
+   "answer": "相对坐调笙",
+   "options": [
+    "试问闲情都几许",
+    "笑篱落呼灯",
+    "钿车罗帕",
+    "相对坐调笙"
+   ],
+   "explain": "对应「锦幄初温，兽烟不断，相对坐调笙」：闺中温存之景。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-next-1",
+   "type": "next",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 1,
+   "prompt": "风老莺雏，______。",
+   "answer": "雨肥梅子",
+   "options": [
+    "两重心字罗衣",
+    "似黄粱梦",
+    "只有春知处",
+    "雨肥梅子"
+   ],
+   "explain": "出自《满庭芳（夏日溧水无想山作）》：「风老莺雏，雨肥梅子」，「雨肥梅子」紧承上句。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-next-2",
+   "type": "next",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 1,
+   "prompt": "疑泛九江船，______。",
+   "answer": "年年",
+   "options": [
+    "风鬟霜鬓",
+    "系取天骄种",
+    "年年",
+    "不堪听、急管繁弦"
+   ],
+   "explain": "出自《满庭芳（夏日溧水无想山作）》：「疑泛九江船，年年」，「年年」紧承上句。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-next-3",
+   "type": "next",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 1,
+   "prompt": "先安簟枕，______。",
+   "answer": "容我醉时眠",
+   "options": [
+    "明月共",
+    "容我醉时眠",
+    "帘垂四面",
+    "一抹荒烟"
+   ],
+   "explain": "出自《满庭芳（夏日溧水无想山作）》：「先安簟枕，容我醉时眠」，「容我醉时眠」紧承上句。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-fill-1",
+   "type": "fill",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "风□莺雏",
+   "answer": "老",
+   "options": [
+    "送",
+    "催",
+    "长",
+    "养",
+    "老",
+    "肥"
+   ],
+   "explain": "出自《满庭芳》（夏日溧水）：「风老莺雏」，「老」作使动，写暖风使雏莺长成。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-fill-2",
+   "type": "fill",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "雨□梅子",
+   "answer": "肥",
+   "options": [
+    "肥",
+    "润",
+    "催",
+    "打",
+    "熟",
+    "湿"
+   ],
+   "explain": "出自《满庭芳》（夏日溧水）：「雨肥梅子」，「肥」作使动，写雨水催梅子长大。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-author-1",
+   "type": "author",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 1,
+   "prompt": "《满庭芳（夏日溧水无想山作）》的作者是？",
+   "answer": "周邦彦",
+   "options": [
+    "周邦彦",
+    "张先",
+    "岑参",
+    "王元鼎"
+   ],
+   "explain": "《满庭芳（夏日溧水无想山作）》的作者是周邦彦（宋）。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "「黄芦苦竹，疑泛九江船」暗用谁的典故？",
+   "answer": "白居易《琵琶行》（谪居浔阳）",
+   "options": [
+    "白居易《琵琶行》（谪居浔阳）",
+    "李白《早发白帝城》",
+    "杜甫《登高》",
+    "苏轼《赤壁赋》"
+   ],
+   "explain": "「黄芦苦竹绕宅生」是《琵琶行》中白居易谪居浔阳之句，词人借以自况。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-scene-1",
+   "type": "scene",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "「人静乌鸢自乐，小桥外、新绿溅溅」的描写角度是？",
+   "answer": "以鸟之自乐反衬人的寂寥",
+   "options": [
+    "以鸟之自乐反衬人的寂寥",
+    "纯粹赞美自然风光",
+    "描写打猎场景",
+    "写市场热闹"
+   ],
+   "explain": "乌鸢自乐与人之憔悴相对，静景中透出倦愁。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-judge-1",
+   "type": "judge",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 1,
+   "prompt": "判断：「年年」是《满庭芳（夏日溧水无想山作）》中的句子。",
+   "claimLine": "年年",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「年年」确为《满庭芳（夏日溧水无想山作）》中的句子。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-judge-2",
+   "type": "judge",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《满庭芳（夏日溧水无想山作）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《满庭芳（夏日溧水无想山作）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-order-1",
+   "type": "order",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《满庭芳（夏日溧水无想山作）》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "风老莺雏",
+    "凭阑久",
+    "来寄修椽",
+    "容我醉时眠"
+   ],
+   "options": [
+    "风老莺雏",
+    "凭阑久",
+    "来寄修椽",
+    "容我醉时眠"
+   ],
+   "explain": "《满庭芳（夏日溧水无想山作）》原诗顺序为：风老莺雏 → 凭阑久 → 来寄修椽 → 容我醉时眠。"
+  },
+  {
+   "id": "xx_mantingfang_zhou-trans-1",
+   "type": "trans",
+   "poemId": "xx_mantingfang_zhou",
+   "difficulty": 3,
+   "prompt": "暂且寄身在人家的屋椽之下",
+   "answer": "来寄修椽",
+   "options": [
+    "苔侵石井",
+    "来寄修椽",
+    "入寻常、巷陌人家",
+    "两厌厌风月"
+   ],
+   "explain": "对应「如社燕，飘流瀚海，来寄修椽」：以社燕自喻漂泊寄居。"
+  },
+  {
+   "id": "xx_jieyuhua-next-1",
+   "type": "next",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 1,
+   "prompt": "风消绛蜡，______。",
+   "answer": "露浥红莲",
+   "options": [
+    "燕子不知何世",
+    "露浥红莲",
+    "中州盛日",
+    "长近尊前"
+   ],
+   "explain": "出自《解语花（风消绛蜡）》：「风消绛蜡，露浥红莲」，「露浥红莲」紧承上句。"
+  },
+  {
+   "id": "xx_jieyuhua-next-2",
+   "type": "next",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 1,
+   "prompt": "满路飘香麝，______。",
+   "answer": "因念都城放夜",
+   "options": [
+    "因念都城放夜",
+    "离宫吊月",
+    "如今也到鸥边",
+    "闺门多暇"
+   ],
+   "explain": "出自《解语花（风消绛蜡）》：「满路飘香麝，因念都城放夜」，「因念都城放夜」紧承上句。"
+  },
+  {
+   "id": "xx_jieyuhua-next-3",
+   "type": "next",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 1,
+   "prompt": "飞盖归来，______。",
+   "answer": "从舞休歌罢",
+   "options": [
+    "不如休去",
+    "庾楼月",
+    "从舞休歌罢",
+    "无奈被他情担阁"
+   ],
+   "explain": "出自《解语花（风消绛蜡）》：「飞盖归来，从舞休歌罢」，「从舞休歌罢」紧承上句。"
+  },
+  {
+   "id": "xx_jieyuhua-fill-1",
+   "type": "fill",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "风消□蜡",
+   "answer": "绛",
+   "options": [
+    "金",
+    "红",
+    "绛",
+    "银",
+    "翠",
+    "残"
+   ],
+   "explain": "出自《解语花》：「风消绛蜡」，「绛蜡」是红烛，写灯市烛影。"
+  },
+  {
+   "id": "xx_jieyuhua-fill-2",
+   "type": "fill",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "耿耿□娥欲下",
+   "answer": "素",
+   "options": [
+    "皓",
+    "嫦",
+    "仙",
+    "月",
+    "青",
+    "素"
+   ],
+   "explain": "出自《解语花》：「耿耿素娥欲下」，「素娥」即嫦娥，代指明月。"
+  },
+  {
+   "id": "xx_jieyuhua-author-1",
+   "type": "author",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 1,
+   "prompt": "《解语花（风消绛蜡）》的作者是？",
+   "answer": "周邦彦",
+   "options": [
+    "卢纶",
+    "李贺",
+    "王建",
+    "周邦彦"
+   ],
+   "explain": "《解语花（风消绛蜡）》的作者是周邦彦（宋）。"
+  },
+  {
+   "id": "xx_jieyuhua-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "「因念都城放夜」的「放夜」指什么？",
+   "answer": "元宵前后解除宵禁，开放夜市",
+   "options": [
+    "元宵前后解除宵禁，开放夜市",
+    "放假不用上朝",
+    "放鞭炮的夜晚",
+    "夜晚放河灯"
+   ],
+   "explain": "宋代元宵节前后弛禁开放夜市，称「放夜」。"
+  },
+  {
+   "id": "xx_jieyuhua-scene-1",
+   "type": "scene",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "「露浥红莲」的「红莲」指什么？",
+   "answer": "莲花形的彩灯",
+   "options": [
+    "莲花形的彩灯",
+    "池塘里的荷花",
+    "红色的莲藕",
+    "红色的衣裳"
+   ],
+   "explain": "灯市中的莲花灯被露水沾湿，与「灯市光相射」相应。"
+  },
+  {
+   "id": "xx_jieyuhua-judge-1",
+   "type": "judge",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 1,
+   "prompt": "判断：「因念都城放夜」是《解语花（风消绛蜡）》中的句子。",
+   "claimLine": "因念都城放夜",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「因念都城放夜」确为《解语花（风消绛蜡）》中的句子。"
+  },
+  {
+   "id": "xx_jieyuhua-judge-2",
+   "type": "judge",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《解语花（风消绛蜡）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《解语花（风消绛蜡）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_jieyuhua-order-1",
+   "type": "order",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《解语花（风消绛蜡）》",
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "items": [
+    "看楚女、纤腰一把",
+    "从舞休歌罢",
+    "钿车罗帕",
+    "风消绛蜡"
+   ],
+   "options": [
+    "看楚女、纤腰一把",
+    "从舞休歌罢",
+    "钿车罗帕",
+    "风消绛蜡"
+   ],
+   "explain": "《解语花（风消绛蜡）》原诗顺序为：风消绛蜡 → 看楚女、纤腰一把 → 钿车罗帕 → 从舞休歌罢。"
+  },
+  {
+   "id": "xx_jieyuhua-trans-1",
+   "type": "trans",
+   "poemId": "xx_jieyuhua",
+   "difficulty": 3,
+   "prompt": "更漏声声移动，夜渐渐深了",
+   "answer": "清漏移",
+   "options": [
+    "清漏移",
+    "染柳烟浓",
+    "隋堤上、曾见几番",
+    "雨肥梅子"
+   ],
+   "explain": "对应「清漏移，飞盖归来」：夜深更移，乘车归去。"
+  },
+  {
+   "id": "xx_qitianjiang-next-1",
+   "type": "next",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 1,
+   "prompt": "庾郎先自吟愁赋，______。",
+   "answer": "凄凄更闻私语",
+   "options": [
+    "凄凄更闻私语",
+    "年去岁来",
+    "交结五都雄",
+    "豳诗漫与"
+   ],
+   "explain": "出自《齐天乐（蟋蟀）》：「庾郎先自吟愁赋，凄凄更闻私语」，「凄凄更闻私语」紧承上句。"
+  },
+  {
+   "id": "xx_qitianjiang-next-2",
+   "type": "next",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 1,
+   "prompt": "夜凉独自甚情绪，______。",
+   "answer": "西窗又吹暗雨",
+   "options": [
+    "险韵诗成",
+    "酒旗戏鼓甚处市",
+    "西窗又吹暗雨",
+    "东归燕从海上去"
+   ],
+   "explain": "出自《齐天乐（蟋蟀）》：「夜凉独自甚情绪，西窗又吹暗雨」，「西窗又吹暗雨」紧承上句。"
+  },
+  {
+   "id": "xx_qitianjiang-next-3",
+   "type": "next",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 1,
+   "prompt": "写入琴丝，______。",
+   "answer": "一声声更苦",
+   "options": [
+    "一声声更苦",
+    "更凄然",
+    "怕见飞花",
+    "死生同"
+   ],
+   "explain": "出自《齐天乐（蟋蟀）》：「写入琴丝，一声声更苦」，「一声声更苦」紧承上句。"
+  },
+  {
+   "id": "xx_qitianjiang-fill-1",
+   "type": "fill",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "露□铜铺",
+   "answer": "湿",
+   "options": [
+    "滴",
+    "染",
+    "湿",
+    "冷",
+    "满",
+    "凝"
+   ],
+   "explain": "出自《齐天乐》（蟋蟀）：「露湿铜铺」，「湿」写露水沾湿门前铜铺。"
+  },
+  {
+   "id": "xx_qitianjiang-fill-2",
+   "type": "fill",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "夜凉独自□情绪",
+   "answer": "甚",
+   "options": [
+    "怎",
+    "几",
+    "无",
+    "甚",
+    "何",
+    "有"
+   ],
+   "explain": "出自《齐天乐》（蟋蟀）：「夜凉独自甚情绪」，「甚」即怎、何，问夜凉中的心绪。"
+  },
+  {
+   "id": "xx_qitianjiang-author-1",
+   "type": "author",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 1,
+   "prompt": "《齐天乐（蟋蟀）》的作者是？",
+   "answer": "姜夔",
+   "options": [
+    "范仲淹",
+    "张祜",
+    "姜夔",
+    "马致远"
+   ],
+   "explain": "《齐天乐（蟋蟀）》的作者是姜夔（宋）。"
+  },
+  {
+   "id": "xx_qitianjiang-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "「豳诗漫与」的「豳诗」指哪一篇？",
+   "answer": "《诗经·豳风·七月》",
+   "options": [
+    "《诗经·豳风·七月》",
+    "《诗经·关雎》",
+    "《楚辞·离骚》",
+    "《古诗十九首》"
+   ],
+   "explain": "《豳风·七月》有「十月蟋蟀，入我床下」，故以豳诗切蟋蟀。"
+  },
+  {
+   "id": "xx_qitianjiang-scene-1",
+   "type": "scene",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "「相和砧杵」中与蟋蟀声相应和的声音是？",
+   "answer": "捣衣声",
+   "options": [
+    "捣衣声",
+    "笙歌声",
+    "更鼓声",
+    "读书声"
+   ],
+   "explain": "砧杵是捣衣之声，秋夜虫声与捣衣声相和，倍增凄清。"
+  },
+  {
+   "id": "xx_qitianjiang-judge-1",
+   "type": "judge",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 1,
+   "prompt": "判断：「西窗又吹暗雨」是《齐天乐（蟋蟀）》中的句子。",
+   "claimLine": "西窗又吹暗雨",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「西窗又吹暗雨」确为《齐天乐（蟋蟀）》中的句子。"
+  },
+  {
+   "id": "xx_qitianjiang-judge-2",
+   "type": "judge",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《齐天乐（蟋蟀）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《齐天乐（蟋蟀）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_qitianjiang-order-1",
+   "type": "order",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《齐天乐（蟋蟀）》",
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "items": [
+    "候馆迎秋",
+    "一声声更苦",
+    "起寻机杼",
+    "庾郎先自吟愁赋"
+   ],
+   "options": [
+    "候馆迎秋",
+    "一声声更苦",
+    "起寻机杼",
+    "庾郎先自吟愁赋"
+   ],
+   "explain": "《齐天乐（蟋蟀）》原诗顺序为：庾郎先自吟愁赋 → 起寻机杼 → 候馆迎秋 → 一声声更苦。"
+  },
+  {
+   "id": "xx_qitianjiang-trans-1",
+   "type": "trans",
+   "poemId": "xx_qitianjiang",
+   "difficulty": 3,
+   "prompt": "哀切的声音像在低声倾诉",
+   "answer": "哀音似诉",
+   "options": [
+    "闲呼鹰嗾犬",
+    "哀音似诉",
+    "簇带争济楚",
+    "犹倒倚"
+   ],
+   "explain": "对应「哀音似诉，正思妇无眠」：虫声如诉，思妇闻之无眠。"
+  },
+  {
+   "id": "xx_gaoyangtai-next-1",
+   "type": "next",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 1,
+   "prompt": "接叶巢莺，______。",
+   "answer": "平波卷絮",
+   "options": [
+    "风鬟霜鬓",
+    "征鸿过尽",
+    "死生同",
+    "平波卷絮"
+   ],
+   "explain": "出自《高阳台（西湖春感）》：「接叶巢莺，平波卷絮」，「平波卷絮」紧承上句。"
+  },
+  {
+   "id": "xx_gaoyangtai-next-2",
+   "type": "next",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 1,
+   "prompt": "一抹荒烟，______。",
+   "answer": "当年燕子知何处",
+   "options": [
+    "记得偏重三五",
+    "纤手破新橙",
+    "候馆迎秋",
+    "当年燕子知何处"
+   ],
+   "explain": "出自《高阳台（西湖春感）》：「一抹荒烟，当年燕子知何处」，「当年燕子知何处」紧承上句。"
+  },
+  {
+   "id": "xx_gaoyangtai-next-3",
+   "type": "next",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 1,
+   "prompt": "怕见飞花，______。",
+   "answer": "怕听啼鹃",
+   "options": [
+    "断崖树",
+    "怕听啼鹃",
+    "被翻红浪",
+    "彩笔新题断肠句"
+   ],
+   "explain": "出自《高阳台（西湖春感）》：「怕见飞花，怕听啼鹃」，「怕听啼鹃」紧承上句。"
+  },
+  {
+   "id": "xx_gaoyangtai-fill-1",
+   "type": "fill",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "接叶□莺",
+   "answer": "巢",
+   "options": [
+    "栖",
+    "隐",
+    "唤",
+    "巢",
+    "藏",
+    "语"
+   ],
+   "explain": "出自《高阳台》（西湖春感）：「接叶巢莺」，「巢」作动词，写密叶间黄莺筑巢。"
+  },
+  {
+   "id": "xx_gaoyangtai-fill-2",
+   "type": "fill",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "怕见□花",
+   "answer": "飞",
+   "options": [
+    "飞",
+    "飘",
+    "落",
+    "乱",
+    "残",
+    "坠"
+   ],
+   "explain": "出自《高阳台》末句：「怕见飞花」，「飞花」即飘飞的落花，触发春去之惧。"
+  },
+  {
+   "id": "xx_gaoyangtai-author-1",
+   "type": "author",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 1,
+   "prompt": "《高阳台（西湖春感）》的作者是？",
+   "answer": "姜夔",
+   "options": [
+    "王之涣",
+    "柳宗元",
+    "朱庆馀",
+    "姜夔"
+   ],
+   "explain": "《高阳台（西湖春感）》的作者是姜夔（宋）。"
+  },
+  {
+   "id": "xx_gaoyangtai-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "「无心再续笙歌梦」流露的心境是？",
+   "answer": "心灰意懒，无复当年逸兴",
+   "options": [
+    "心灰意懒，无复当年逸兴",
+    "想学音乐",
+    "准备参加宴会",
+    "想睡午觉"
+   ],
+   "explain": "笙歌梦指旧日游赏之乐，「无心再续」写尽心绪颓唐。"
+  },
+  {
+   "id": "xx_gaoyangtai-scene-1",
+   "type": "scene",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "词中「万绿西泠，一抹荒烟」描绘的是哪处名胜？",
+   "answer": "杭州西湖西泠桥",
+   "options": [
+    "杭州西湖西泠桥",
+    "南京秦淮河",
+    "苏州虎丘",
+    "扬州瘦西湖"
+   ],
+   "explain": "西泠是西湖孤山侧的桥名，「一抹荒烟」写昔日繁华之地的荒落。"
+  },
+  {
+   "id": "xx_gaoyangtai-judge-1",
+   "type": "judge",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 1,
+   "prompt": "判断：「当年燕子知何处」是《高阳台（西湖春感）》中的句子。",
+   "claimLine": "当年燕子知何处",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「当年燕子知何处」确为《高阳台（西湖春感）》中的句子。"
+  },
+  {
+   "id": "xx_gaoyangtai-judge-2",
+   "type": "judge",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《高阳台（西湖春感）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《高阳台（西湖春感）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_gaoyangtai-order-1",
+   "type": "order",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《高阳台（西湖春感）》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "接叶巢莺",
+    "到蔷薇、春已堪怜",
+    "见说新愁",
+    "怕听啼鹃"
+   ],
+   "options": [
+    "接叶巢莺",
+    "到蔷薇、春已堪怜",
+    "见说新愁",
+    "怕听啼鹃"
+   ],
+   "explain": "《高阳台（西湖春感）》原诗顺序为：接叶巢莺 → 到蔷薇、春已堪怜 → 见说新愁 → 怕听啼鹃。"
+  },
+  {
+   "id": "xx_gaoyangtai-trans-1",
+   "type": "trans",
+   "poemId": "xx_gaoyangtai",
+   "difficulty": 3,
+   "prompt": "要再看花，又得等到明年了",
+   "answer": "看花又是明年",
+   "options": [
+    "入寻常、巷陌人家",
+    "看花又是明年",
+    "不堪听、急管繁弦",
+    "香冷金猊"
+   ],
+   "explain": "对应「能几番游，看花又是明年」：良游无多，春光难再。"
+  },
+  {
+   "id": "xx_fenghuangtai-next-1",
+   "type": "next",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 1,
+   "prompt": "香冷金猊，______。",
+   "answer": "被翻红浪",
+   "options": [
+    "马滑霜浓",
+    "被翻红浪",
+    "酒醒后",
+    "尘俗笼"
+   ],
+   "explain": "出自《凤凰台上忆吹箫（香冷金猊）》：「香冷金猊，被翻红浪」，「被翻红浪」紧承上句。"
+  },
+  {
+   "id": "xx_fenghuangtai-next-2",
+   "type": "next",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 1,
+   "prompt": "不是悲秋，______。",
+   "answer": "休休",
+   "options": [
+    "休休",
+    "白羽摘雕弓",
+    "庾郎先自吟愁赋",
+    "来相召、香车宝马"
+   ],
+   "explain": "出自《凤凰台上忆吹箫（香冷金猊）》：「不是悲秋，休休」，「休休」紧承上句。"
+  },
+  {
+   "id": "xx_fenghuangtai-next-3",
+   "type": "next",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 1,
+   "prompt": "从今又添，______。",
+   "answer": "一段新愁",
+   "options": [
+    "联飞鞚",
+    "衣润费炉烟",
+    "玉阑干慵倚",
+    "一段新愁"
+   ],
+   "explain": "出自《凤凰台上忆吹箫（香冷金猊）》：「从今又添，一段新愁」，「一段新愁」紧承上句。"
+  },
+  {
+   "id": "xx_fenghuangtai-fill-1",
+   "type": "fill",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "香□金猊",
+   "answer": "冷",
+   "options": [
+    "烬",
+    "灭",
+    "残",
+    "销",
+    "冷",
+    "尽"
+   ],
+   "explain": "出自《凤凰台上忆吹箫》：「香冷金猊」，「冷」写炉香已冷，人亦慵懒。"
+  },
+  {
+   "id": "xx_fenghuangtai-fill-2",
+   "type": "fill",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "非□病酒",
+   "answer": "干",
+   "options": [
+    "因",
+    "缘",
+    "由",
+    "关",
+    "为",
+    "干"
+   ],
+   "explain": "出自《凤凰台上忆吹箫》：「非干病酒」，「干」是关涉之意，「非干」即无关。"
+  },
+  {
+   "id": "xx_fenghuangtai-author-1",
+   "type": "author",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 1,
+   "prompt": "《凤凰台上忆吹箫（香冷金猊）》的作者是？",
+   "answer": "李清照",
+   "options": [
+    "章质夫",
+    "王建",
+    "周德清",
+    "李清照"
+   ],
+   "explain": "《凤凰台上忆吹箫（香冷金猊）》的作者是李清照（宋）。"
+  },
+  {
+   "id": "xx_fenghuangtai-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "「新来瘦，非干病酒，不是悲秋」为什么不说破瘦的原因？",
+   "answer": "以排除法暗示为离愁而瘦，含蓄更深",
+   "options": [
+    "以排除法暗示为离愁而瘦，含蓄更深",
+    "词人忘了原因",
+    "只是随便说说",
+    "为了凑字数"
+   ],
+   "explain": "排除病酒与悲秋，剩下的正是「离怀别苦」，不说破而情更切。"
+  },
+  {
+   "id": "xx_fenghuangtai-scene-1",
+   "type": "scene",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "「念武陵人远，烟锁秦楼」借用了哪两个典故？",
+   "answer": "刘晨阮肇入天台（武陵）与弄玉吹箫（秦楼）",
+   "options": [
+    "刘晨阮肇入天台（武陵）与弄玉吹箫（秦楼）",
+    "刘备三顾茅庐与昭君出塞",
+    "孟姜女哭长城与牛郎织女",
+    "嫦娥奔月与精卫填海"
+   ],
+   "explain": "武陵人指远去的爱人，秦楼指夫妻曾共处的居所，两典合写离别。"
+  },
+  {
+   "id": "xx_fenghuangtai-judge-1",
+   "type": "judge",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 1,
+   "prompt": "判断：「休休」是《凤凰台上忆吹箫（香冷金猊）》中的句子。",
+   "claimLine": "休休",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「休休」确为《凤凰台上忆吹箫（香冷金猊）》中的句子。"
+  },
+  {
+   "id": "xx_fenghuangtai-judge-2",
+   "type": "judge",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《凤凰台上忆吹箫（香冷金猊）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《凤凰台上忆吹箫（香冷金猊）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_fenghuangtai-order-1",
+   "type": "order",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《凤凰台上忆吹箫（香冷金猊）》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "新来瘦",
+    "也则难留",
+    "一段新愁",
+    "香冷金猊"
+   ],
+   "options": [
+    "新来瘦",
+    "也则难留",
+    "一段新愁",
+    "香冷金猊"
+   ],
+   "explain": "《凤凰台上忆吹箫（香冷金猊）》原诗顺序为：香冷金猊 → 新来瘦 → 也则难留 → 一段新愁。"
+  },
+  {
+   "id": "xx_fenghuangtai-trans-1",
+   "type": "trans",
+   "poemId": "xx_fenghuangtai",
+   "difficulty": 3,
+   "prompt": "红锦被翻卷得像波浪一样凌乱",
+   "answer": "被翻红浪",
+   "options": [
+    "被翻红浪",
+    "离宫吊月",
+    "香冷金猊",
+    "莫愁艇子曾系"
+   ],
+   "explain": "对应「香冷金猊，被翻红浪」：炉冷被乱，写晨起慵懒。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-next-1",
+   "type": "next",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 1,
+   "prompt": "梦后楼台高锁，______。",
+   "answer": "酒醒帘幕低垂",
+   "options": [
+    "相对如说兴亡",
+    "酒醒帘幕低垂",
+    "去年春恨却来时",
+    "一声声更苦"
+   ],
+   "explain": "出自《临江仙（梦后楼台高锁）》：「梦后楼台高锁，酒醒帘幕低垂」，「酒醒帘幕低垂」紧承上句。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-next-2",
+   "type": "next",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 1,
+   "prompt": "微雨燕双飞，______。",
+   "answer": "记得小蘋初见",
+   "options": [
+    "无心再续笙歌梦",
+    "记得小蘋初见",
+    "可惜风流总闲却",
+    "微雨燕双飞"
+   ],
+   "explain": "出自《临江仙（梦后楼台高锁）》：「微雨燕双飞，记得小蘋初见」，「记得小蘋初见」紧承上句。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-next-3",
+   "type": "next",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 1,
+   "prompt": "当时明月在，______。",
+   "answer": "曾照彩云归",
+   "options": [
+    "但苔深韦曲",
+    "曾照彩云归",
+    "如社燕",
+    "接叶巢莺"
+   ],
+   "explain": "出自《临江仙（梦后楼台高锁）》：「当时明月在，曾照彩云归」，「曾照彩云归」紧承上句。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-fill-1",
+   "type": "fill",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "梦后楼台高□",
+   "answer": "锁",
+   "options": [
+    "杳",
+    "锁",
+    "静",
+    "掩",
+    "深",
+    "闭"
+   ],
+   "explain": "出自《临江仙》（梦后楼台）：「梦后楼台高锁」，「锁」写人去楼空、深锁不开。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-fill-2",
+   "type": "fill",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "曾照□云归",
+   "answer": "彩",
+   "options": [
+    "浮",
+    "白",
+    "彩",
+    "片",
+    "行",
+    "孤"
+   ],
+   "explain": "出自《临江仙》末句：「曾照彩云归」，「彩云」喻美丽的小蘋，人如彩云归去。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-author-1",
+   "type": "author",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 1,
+   "prompt": "《临江仙（梦后楼台高锁）》的作者是？",
+   "answer": "晏几道",
+   "options": [
+    "刘昚虚",
+    "李益",
+    "晏几道",
+    "骆宾王"
+   ],
+   "explain": "《临江仙（梦后楼台高锁）》的作者是晏几道（宋）。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "「落花人独立，微雨燕双飞」的对比效果是？",
+   "answer": "燕双飞反衬人独立，孤独更深",
+   "options": [
+    "燕双飞反衬人独立，孤独更深",
+    "描写燕子筑巢",
+    "赞美春天景色",
+    "写人和燕子玩耍"
+   ],
+   "explain": "人独、燕双，以成双之景反衬独立之愁。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-scene-1",
+   "type": "scene",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "「记得小蘋初见」的「小蘋」是谁？",
+   "answer": "词人旧识的歌女",
+   "options": [
+    "词人旧识的歌女",
+    "词人的妹妹",
+    "一种植物",
+    "邻居的女孩"
+   ],
+   "explain": "小蘋是晏几道友人家的歌女，词中追忆的主人公。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-judge-1",
+   "type": "judge",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 1,
+   "prompt": "判断：「记得小蘋初见」是《临江仙（梦后楼台高锁）》中的句子。",
+   "claimLine": "记得小蘋初见",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「记得小蘋初见」确为《临江仙（梦后楼台高锁）》中的句子。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-judge-2",
+   "type": "judge",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《临江仙（梦后楼台高锁）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《临江仙（梦后楼台高锁）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-order-1",
+   "type": "order",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《临江仙（梦后楼台高锁）》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "梦后楼台高锁",
+    "落花人独立",
+    "两重心字罗衣",
+    "曾照彩云归"
+   ],
+   "options": [
+    "梦后楼台高锁",
+    "落花人独立",
+    "两重心字罗衣",
+    "曾照彩云归"
+   ],
+   "explain": "《临江仙（梦后楼台高锁）》原诗顺序为：梦后楼台高锁 → 落花人独立 → 两重心字罗衣 → 曾照彩云归。"
+  },
+  {
+   "id": "xx_linjiangxian_yan-trans-1",
+   "type": "trans",
+   "poemId": "xx_linjiangxian_yan",
+   "difficulty": 3,
+   "prompt": "酒醒时只见帘幕低低垂着",
+   "answer": "酒醒帘幕低垂",
+   "options": [
+    "谢他酒朋诗侣",
+    "酒醒帘幕低垂",
+    "疑泛九江船",
+    "少年侠气"
+   ],
+   "explain": "对应「梦后楼台高锁，酒醒帘幕低垂」：梦回酒醒，满目凄清。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-next-1",
+   "type": "next",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "萧条庭院，______。",
+   "answer": "又斜风细雨",
+   "options": [
+    "生怕离怀别苦",
+    "枉望断天涯",
+    "渔阳弄",
+    "又斜风细雨"
+   ],
+   "explain": "出自《念奴娇（萧条庭院）》：「萧条庭院，又斜风细雨」，「又斜风细雨」紧承上句。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-next-2",
+   "type": "next",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "万千心事难寄，______。",
+   "answer": "楼上几日春寒",
+   "options": [
+    "曾照彩云归",
+    "楼上几日春寒",
+    "风老莺雏",
+    "人静乌鸢自乐"
+   ],
+   "explain": "出自《念奴娇（萧条庭院）》：「万千心事难寄，楼上几日春寒」，「楼上几日春寒」紧承上句。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-next-3",
+   "type": "next",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "日高烟敛，______。",
+   "answer": "更看今日晴未",
+   "options": [
+    "更看今日晴未",
+    "但苔深韦曲",
+    "不请长缨",
+    "梨花榆火催寒食"
+   ],
+   "explain": "出自《念奴娇（萧条庭院）》：「日高烟敛，更看今日晴未」，「更看今日晴未」紧承上句。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-fill-1",
+   "type": "fill",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "□柳娇花寒食近",
+   "answer": "宠",
+   "options": [
+    "爱",
+    "惜",
+    "喜",
+    "怜",
+    "护",
+    "宠"
+   ],
+   "explain": "出自《念奴娇》（萧条庭院）：「宠柳娇花寒食近」，「宠」写花柳备受春光宠爱。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-fill-2",
+   "type": "fill",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "更看今日□未",
+   "answer": "晴",
+   "options": [
+    "暖",
+    "雨",
+    "阴",
+    "风",
+    "寒",
+    "晴"
+   ],
+   "explain": "出自《念奴娇》末句：「更看今日晴未」，「晴」字收束全篇的天气之恼与游春之望。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-author-1",
+   "type": "author",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "《念奴娇（萧条庭院）》的作者是？",
+   "answer": "李清照",
+   "options": [
+    "李清照",
+    "贺铸",
+    "晏殊",
+    "刘昚虚"
+   ],
+   "explain": "《念奴娇（萧条庭院）》的作者是李清照（宋）。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "「征鸿过尽，万千心事难寄」的含义是？",
+   "answer": "鸿雁都飞尽了，思念无从寄达",
+   "options": [
+    "鸿雁都飞尽了，思念无从寄达",
+    "大雁迷路了",
+    "信写得太多",
+    "想养一只大雁"
+   ],
+   "explain": "鸿雁传书的典故反用：雁已过尽，书信无由寄，心事难达。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-scene-1",
+   "type": "scene",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "「清露晨流，新桐初引」点明的时令是？",
+   "answer": "清明寒食前后的早春",
+   "options": [
+    "清明寒食前后的早春",
+    "盛夏",
+    "深秋",
+    "隆冬"
+   ],
+   "explain": "寒食近、新桐引、清露流，皆早春清明时的物候。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-judge-1",
+   "type": "judge",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "判断：「楼上几日春寒」是《念奴娇（萧条庭院）》中的句子。",
+   "claimLine": "楼上几日春寒",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「楼上几日春寒」确为《念奴娇（萧条庭院）》中的句子。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-judge-2",
+   "type": "judge",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《念奴娇（萧条庭院）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《念奴娇（萧条庭院）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-order-1",
+   "type": "order",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《念奴娇（萧条庭院）》",
+   "answer": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "items": [
+    "被冷香消新梦觉",
+    "萧条庭院",
+    "扶头酒醒",
+    "更看今日晴未"
+   ],
+   "options": [
+    "被冷香消新梦觉",
+    "萧条庭院",
+    "扶头酒醒",
+    "更看今日晴未"
+   ],
+   "explain": "《念奴娇（萧条庭院）》原诗顺序为：萧条庭院 → 扶头酒醒 → 被冷香消新梦觉 → 更看今日晴未。"
+  },
+  {
+   "id": "xx_niannujiao_lizhaozhao-trans-1",
+   "type": "trans",
+   "poemId": "xx_niannujiao_lizhaozhao",
+   "difficulty": 3,
+   "prompt": "重重院门必须紧紧关闭",
+   "answer": "重门须闭",
+   "options": [
+    "不请长缨",
+    "重门须闭",
+    "尘俗笼",
+    "风消绛蜡"
+   ],
+   "explain": "对应「又斜风细雨，重门须闭」：风雨闭门，独处愁城。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-next-1",
+   "type": "next",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "落日熔金，______。",
+   "answer": "暮云合璧",
+   "options": [
+    "黄芦苦竹",
+    "这回去也",
+    "梦后楼台高锁",
+    "暮云合璧"
+   ],
+   "explain": "出自《永遇乐（落日熔金）》：「落日熔金，暮云合璧」，「暮云合璧」紧承上句。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-next-2",
+   "type": "next",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "谢他酒朋诗侣，______。",
+   "answer": "中州盛日",
+   "options": [
+    "但苔深韦曲",
+    "更看今日晴未",
+    "唯只见、旧情衰谢",
+    "中州盛日"
+   ],
+   "explain": "出自《永遇乐（落日熔金）》：「谢他酒朋诗侣，中州盛日」，「中州盛日」紧承上句。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-next-3",
+   "type": "next",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "不如向、帘儿底下，______。",
+   "answer": "听人笑语",
+   "options": [
+    "闺门多暇",
+    "听人笑语",
+    "城上已三更",
+    "先安簟枕"
+   ],
+   "explain": "出自《永遇乐（落日熔金）》：「不如向、帘儿底下，听人笑语」，「听人笑语」紧承上句。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-fill-1",
+   "type": "fill",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "暮云合□",
+   "answer": "璧",
+   "options": [
+    "璧",
+    "镜",
+    "玉",
+    "环",
+    "盘",
+    "翠"
+   ],
+   "explain": "出自《永遇乐》（落日熔金）：「暮云合璧」，「璧」以圆形玉璧喻暮云合拢。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-fill-2",
+   "type": "fill",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "吹□笛怨",
+   "answer": "梅",
+   "options": [
+    "雪",
+    "柳",
+    "落",
+    "梅",
+    "竹",
+    "春"
+   ],
+   "explain": "出自《永遇乐》（落日熔金）：「吹梅笛怨」，「梅」指笛曲《梅花落》，曲调哀怨。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-author-1",
+   "type": "author",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "《永遇乐（落日熔金）》的作者是？",
+   "answer": "李清照",
+   "options": [
+    "马致远",
+    "李清照",
+    "刘昚虚",
+    "罗隐"
+   ],
+   "explain": "《永遇乐（落日熔金）》的作者是李清照（宋）。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "「如今憔悴，风鬟霜鬓，怕见夜间出去」反映词人怎样的处境？",
+   "answer": "南渡后年老憔悴，无复当年游兴",
+   "options": [
+    "南渡后年老憔悴，无复当年游兴",
+    "害怕走夜路",
+    "准备早点睡觉",
+    "不喜欢元宵节"
+   ],
+   "explain": "风鬟霜鬓写年老，怕见出去写盛衰之感、今昔之痛。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-scene-1",
+   "type": "scene",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "词中描写的节日是？",
+   "answer": "元宵节（正月十五）",
+   "options": [
+    "元宵节（正月十五）",
+    "中秋节",
+    "重阳节",
+    "端午节"
+   ],
+   "explain": "「元宵佳节」「记得偏重三五」，三五即正月十五。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-judge-1",
+   "type": "judge",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 1,
+   "prompt": "判断：「中州盛日」是《永遇乐（落日熔金）》中的句子。",
+   "claimLine": "中州盛日",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「中州盛日」确为《永遇乐（落日熔金）》中的句子。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-judge-2",
+   "type": "judge",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "判断：「别馆寒砧」是《永遇乐（落日熔金）》中的句子。",
+   "claimLine": "别馆寒砧",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别馆寒砧」并非《永遇乐（落日熔金）》中的句子，它出自《千秋岁引（别馆寒砧）》（王安石）。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-order-1",
+   "type": "order",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《永遇乐（落日熔金）》",
+   "answer": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "items": [
+    "铺翠冠儿",
+    "融和天气",
+    "落日熔金",
+    "听人笑语"
+   ],
+   "options": [
+    "铺翠冠儿",
+    "融和天气",
+    "落日熔金",
+    "听人笑语"
+   ],
+   "explain": "《永遇乐（落日熔金）》原诗顺序为：落日熔金 → 融和天气 → 铺翠冠儿 → 听人笑语。"
+  },
+  {
+   "id": "xx_yongyule_lizhaozhao-trans-1",
+   "type": "trans",
+   "poemId": "xx_yongyule_lizhaozhao",
+   "difficulty": 3,
+   "prompt": "隔着帘子听别人家的欢声笑语",
+   "answer": "听人笑语",
+   "options": [
+    "笑篱落呼灯",
+    "想依稀、王谢邻里",
+    "相逢处",
+    "听人笑语"
+   ],
+   "explain": "对应「不如向、帘儿底下，听人笑语」：以他人之乐衬己之哀。"
+  }
+ ],
+ "skipped": []
+}

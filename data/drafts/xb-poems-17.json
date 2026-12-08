@@ -1,0 +1,1059 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 5/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_youziyin",
+      "title": "游子吟",
+      "author": "孟郊",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "母爱"
+      ],
+      "lines": [
+        "慈母手中线",
+        "游子身上衣",
+        "临行密密缝",
+        "意恐迟迟归",
+        "谁言寸草心",
+        "报得三春晖"
+      ],
+      "pinyinLines": [
+        "cí mǔ shǒu zhōng xiàn",
+        "yóu zǐ shēn shàng yī",
+        "lín xíng mì mì féng",
+        "yì kǒng chí chí guī",
+        "shuí yán cùn cǎo xīn",
+        "bào dé sān chūn huī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "游子",
+          "gloss": "出门远行的人。"
+        },
+        {
+          "word": "意恐",
+          "gloss": "担心。"
+        },
+        {
+          "word": "三春晖",
+          "gloss": "春天的阳光，比喻慈母的恩情。"
+        }
+      ],
+      "translation": "慈爱的母亲手里拿着针线，为远行的儿子缝制衣衫。临行前一针针缝得密密实实，担心儿子迟迟不能归来。谁说子女像小草一样的心，能报答得了春晖般的母恩呢？",
+      "appreciation": "只写缝衣一个动作，最后用小草和春光一问，母爱的分量就压在了每个人心上。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·游子吟（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·游子吟（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_zaochun",
+      "title": "早春呈水部张十八员外",
+      "author": "韩愈",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "早春"
+      ],
+      "lines": [
+        "天街小雨润如酥",
+        "草色遥看近却无",
+        "最是一年春好处",
+        "绝胜烟柳满皇都"
+      ],
+      "pinyinLines": [
+        "tiān jiē xiǎo yǔ rùn rú sū",
+        "cǎo sè yáo kàn jìn què wú",
+        "zuì shì yì nián chūn hǎo chù",
+        "jué shèng yān liǔ mǎn huáng dū"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "天街",
+          "gloss": "京城的街道。"
+        },
+        {
+          "word": "酥",
+          "gloss": "酥油，这里形容雨的细滑。"
+        },
+        {
+          "word": "绝胜",
+          "gloss": "远远胜过。"
+        }
+      ],
+      "translation": "京城街道上小雨细滑如酥油，草色远看一片嫩绿，近看却没有了。这正是一年中春光最好的时节，远远胜过满城烟柳的晚春。",
+      "appreciation": "「遥看近却无」五个字把早春草色写活了，后两句直接投票：早春胜过满城烟柳。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·早春呈水部张十八员外（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·早春呈水部张十八员外（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_wangdongting",
+      "title": "望洞庭",
+      "author": "刘禹锡",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水",
+        "月"
+      ],
+      "lines": [
+        "湖光秋月两相和",
+        "潭面无风镜未磨",
+        "遥望洞庭山水翠",
+        "白银盘里一青螺"
+      ],
+      "pinyinLines": [
+        "hú guāng qiū yuè liǎng xiāng hé",
+        "tán miàn wú fēng jìng wèi mó",
+        "yáo wàng dòng tíng shān shuǐ cuì",
+        "bái yín pán lǐ yī qīng luó"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "和",
+          "gloss": "和谐，交相辉映。"
+        },
+        {
+          "word": "镜未磨",
+          "gloss": "未经打磨的铜镜，比喻湖面平静朦胧。"
+        },
+        {
+          "word": "青螺",
+          "gloss": "比喻洞庭湖中的君山。"
+        }
+      ],
+      "translation": "湖水和秋月交相辉映，风平浪静的湖面像一面没有磨过的铜镜。远远望去，洞庭湖山水青翠，君山就像白银盘里放着的一只青螺。",
+      "appreciation": "把湖比作白银盘、把君山比作青螺，一句俯瞰的比喻，让八百里洞庭变得又小又可爱。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·望洞庭（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·望洞庭（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_langtaosha",
+      "title": "浪淘沙",
+      "author": "刘禹锡",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "黄河",
+        "想象"
+      ],
+      "lines": [
+        "九曲黄河万里沙",
+        "浪淘风簸自天涯",
+        "如今直上银河去",
+        "同到牵牛织女家"
+      ],
+      "pinyinLines": [
+        "jiǔ qǔ huáng hé wàn lǐ shā",
+        "làng táo fēng bǒ zì tiān yá",
+        "rú jīn zhí shàng yín hé qù",
+        "tóng dào qiān niú zhī nǚ jiā"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "九曲",
+          "gloss": "形容河道弯弯曲曲。"
+        },
+        {
+          "word": "浪淘风簸",
+          "gloss": "浪卷泥沙，风浪颠簸。"
+        },
+        {
+          "word": "牵牛织女",
+          "gloss": "牛郎织女，神话人物。"
+        }
+      ],
+      "translation": "黄河弯弯曲曲，挟带万里泥沙，波涛卷着风浪，仿佛从天边奔来。如今要沿着黄河直上银河去，一同到牛郎织女的家里做客。",
+      "appreciation": "前两句写黄河挟沙奔腾的气势，后两句忽然骑河上银河，把壮阔写成了一场浪漫的旅行。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·浪淘沙（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·浪淘沙（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_fudecaoyuan",
+      "title": "赋得古原草送别",
+      "author": "白居易",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "咏物"
+      ],
+      "lines": [
+        "离离原上草",
+        "一岁一枯荣",
+        "野火烧不尽",
+        "春风吹又生",
+        "远芳侵古道",
+        "晴翠接荒城",
+        "又送王孙去",
+        "萋萋满别情"
+      ],
+      "pinyinLines": [
+        "lí lí yuán shàng cǎo",
+        "yí suì yì kū róng",
+        "yě huǒ shāo bù jìn",
+        "chūn fēng chuī yòu shēng",
+        "yuǎn fāng qīn gǔ dào",
+        "qíng cuì jiē huāng chéng",
+        "yòu sòng wáng sūn qù",
+        "qī qī mǎn bié qíng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "离离",
+          "gloss": "草木繁盛的样子。"
+        },
+        {
+          "word": "枯荣",
+          "gloss": "枯萎和繁盛，草一年一循环。"
+        },
+        {
+          "word": "王孙",
+          "gloss": "原指贵族子弟，这里指远行的朋友。"
+        }
+      ],
+      "translation": "原野上的野草长得多么茂盛，每年秋冬枯萎、春夏繁盛。野火烧不完它，春风一吹它又生长起来。芬芳的野草蔓延上古道，阳光下翠绿的草色连接着荒城。又要送别远行的朋友，茂盛的春草里满是离别之情。",
+      "appreciation": "「野火烧不尽，春风吹又生」写草的生命力，最后两句把草色化成离情，景与情接得毫无痕迹。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·赋得古原草送别（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·赋得古原草送别（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chishang",
+      "title": "池上",
+      "author": "白居易",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "童趣"
+      ],
+      "lines": [
+        "小娃撑小艇",
+        "偷采白莲回",
+        "不解藏踪迹",
+        "浮萍一道开"
+      ],
+      "pinyinLines": [
+        "xiǎo wá chēng xiǎo tǐng",
+        "tōu cǎi bái lián huí",
+        "bù jiě cáng zōng jì",
+        "fú píng yī dào kāi"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "小娃",
+          "gloss": "小孩子。"
+        },
+        {
+          "word": "解",
+          "gloss": "懂得，知道。"
+        },
+        {
+          "word": "一道开",
+          "gloss": "浮萍被船冲开一条水路。"
+        }
+      ],
+      "translation": "一个小娃娃撑着小船，偷偷采了白莲回来。他不知道掩盖行踪，小船驶过，浮萍被冲开了一条清清楚楚的水路。",
+      "appreciation": "不写小娃的表情，只写浮萍上的一道痕迹，「偷」字的天真就全出来了。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·池上（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·池上（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yijiangnan",
+      "title": "忆江南",
+      "author": "白居易",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "江南",
+        "词"
+      ],
+      "lines": [
+        "江南好",
+        "风景旧曾谙",
+        "日出江花红胜火",
+        "春来江水绿如蓝",
+        "能不忆江南"
+      ],
+      "pinyinLines": [
+        "jiāng nán hǎo",
+        "fēng jǐng jiù céng ān",
+        "rì chū jiāng huā hóng shèng huǒ",
+        "chūn lái jiāng shuǐ lǜ rú lán",
+        "néng bù yì jiāng nán"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "谙",
+          "gloss": "熟悉。"
+        },
+        {
+          "word": "江花",
+          "gloss": "江边的花。"
+        },
+        {
+          "word": "蓝",
+          "gloss": "蓝草，叶子可以做青绿色染料。"
+        }
+      ],
+      "translation": "江南真好啊，那里的风景我从前就很熟悉。太阳出来，江边的花红得胜过火焰；春天来到，江水绿得像蓝草染过一样。怎能叫人不怀念江南？",
+      "appreciation": "红胜火、绿如蓝，两组颜色一比，结尾一句反问，把怀念变成了所有人的怀念。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·忆江南（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·忆江南（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_xiaoerchuidiao",
+      "title": "小儿垂钓",
+      "author": "胡令能",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "童趣"
+      ],
+      "lines": [
+        "蓬头稚子学垂纶",
+        "侧坐莓苔草映身",
+        "路人借问遥招手",
+        "怕得鱼惊不应人"
+      ],
+      "pinyinLines": [
+        "péng tóu zhì zǐ xué chuí lún",
+        "cè zuò méi tái cǎo yìng shēn",
+        "lù rén jiè wèn yáo zhāo shǒu",
+        "pà dé yú jīng bù yìng rén"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "垂纶",
+          "gloss": "垂钓。纶，钓丝。"
+        },
+        {
+          "word": "莓苔",
+          "gloss": "长在阴湿处的苔藓。"
+        },
+        {
+          "word": "应人",
+          "gloss": "回答别人。"
+        }
+      ],
+      "translation": "一个头发蓬乱的小孩在河边学钓鱼，侧身坐在长满莓苔的地方，野草掩映着他的身子。过路人问路，他远远地招招手，生怕惊动了鱼儿，不敢开口答应。",
+      "appreciation": "只写「遥招手」和「不应人」两个小动作，就把孩子怕鱼被吓跑的认真劲儿写活了。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·小儿垂钓（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "湖北省教育厅公众号「朗诵篇目·小儿垂钓」（https://mp.weixin.qq.com/s?__biz=MzIwMDQwNTM4OA==&mid=2650343102&idx=3&sn=da5172d41204ee7f3a285b8812d02082）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_youziyin-judge-1",
+      "type": "judge",
+      "poemId": "p_youziyin",
+      "difficulty": 2,
+      "prompt": "判断：「意恐迟迟归」是《游子吟》中的句子。",
+      "claimLine": "意恐迟迟归",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「意恐迟迟归」正是《游子吟》第四句。"
+    },
+    {
+      "id": "xb_p_youziyin-judge-2",
+      "type": "judge",
+      "poemId": "p_youziyin",
+      "difficulty": 2,
+      "prompt": "判断：「浮萍一道开」是《游子吟》中的句子。",
+      "claimLine": "浮萍一道开",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「浮萍一道开」出自白居易《池上》，不是《游子吟》的句子。"
+    },
+    {
+      "id": "xb_p_youziyin-order-1",
+      "type": "order",
+      "poemId": "p_youziyin",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "报得三春晖",
+        "慈母手中线",
+        "谁言寸草心",
+        "游子身上衣"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "报得三春晖",
+        "慈母手中线",
+        "谁言寸草心",
+        "游子身上衣"
+      ],
+      "explain": "原序：「慈母手中线，游子身上衣」在前，「谁言寸草心，报得三春晖」在末。"
+    },
+    {
+      "id": "xb_p_youziyin-trans-1",
+      "type": "trans",
+      "poemId": "p_youziyin",
+      "difficulty": 2,
+      "prompt": "临行前一针针缝得密密实实。",
+      "answer": "临行密密缝",
+      "options": [
+        "临行密密缝",
+        "意恐迟迟归",
+        "游子身上衣",
+        "日出江花红胜火"
+      ],
+      "explain": "「临行密密缝」写母亲缝衣的细心。"
+    },
+    {
+      "id": "xb_p_youziyin-scene-1",
+      "type": "scene",
+      "poemId": "p_youziyin",
+      "difficulty": 1,
+      "prompt": "「慈母手中线，游子身上衣」写的是什么感情？",
+      "answer": "母爱",
+      "options": [
+        "母爱",
+        "友情",
+        "乡愁",
+        "爱国"
+      ],
+      "explain": "慈母缝衣、寸草春晖，写的正是母爱。"
+    },
+    {
+      "id": "xb_p_zaochun-judge-1",
+      "type": "judge",
+      "poemId": "p_zaochun",
+      "difficulty": 2,
+      "prompt": "判断：「草色遥看近却无」是《早春呈水部张十八员外》中的句子。",
+      "claimLine": "草色遥看近却无",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「草色遥看近却无」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_zaochun-judge-2",
+      "type": "judge",
+      "poemId": "p_zaochun",
+      "difficulty": 2,
+      "prompt": "判断：「春风吹又生」是《早春呈水部张十八员外》中的句子。",
+      "claimLine": "春风吹又生",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「春风吹又生」出自白居易《赋得古原草送别》，不是《早春》的句子。"
+    },
+    {
+      "id": "xb_p_zaochun-order-1",
+      "type": "order",
+      "poemId": "p_zaochun",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "绝胜烟柳满皇都",
+        "天街小雨润如酥",
+        "最是一年春好处",
+        "草色遥看近却无"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "绝胜烟柳满皇都",
+        "天街小雨润如酥",
+        "最是一年春好处",
+        "草色遥看近却无"
+      ],
+      "explain": "原序：「天街小雨润如酥，草色遥看近却无。最是一年春好处，绝胜烟柳满皇都」。"
+    },
+    {
+      "id": "xb_p_zaochun-trans-1",
+      "type": "trans",
+      "poemId": "p_zaochun",
+      "difficulty": 2,
+      "prompt": "京城街道上小雨细滑如酥油。",
+      "answer": "天街小雨润如酥",
+      "options": [
+        "天街小雨润如酥",
+        "草色遥看近却无",
+        "最是一年春好处",
+        "偷采白莲回"
+      ],
+      "explain": "「天街小雨润如酥」写早春小雨的细滑滋润。"
+    },
+    {
+      "id": "xb_p_zaochun-scene-1",
+      "type": "scene",
+      "poemId": "p_zaochun",
+      "difficulty": 1,
+      "prompt": "「天街小雨润如酥，草色遥看近却无」写的是什么时节？",
+      "answer": "早春",
+      "options": [
+        "早春",
+        "盛夏",
+        "深秋",
+        "隆冬"
+      ],
+      "explain": "草色若有若无，正是早春景色。"
+    },
+    {
+      "id": "xb_p_wangdongting-judge-1",
+      "type": "judge",
+      "poemId": "p_wangdongting",
+      "difficulty": 2,
+      "prompt": "判断：「白银盘里一青螺」是《望洞庭》中的句子。",
+      "claimLine": "白银盘里一青螺",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白银盘里一青螺」正是《望洞庭》末句。"
+    },
+    {
+      "id": "xb_p_wangdongting-judge-2",
+      "type": "judge",
+      "poemId": "p_wangdongting",
+      "difficulty": 2,
+      "prompt": "判断：「能不忆江南」是《望洞庭》中的句子。",
+      "claimLine": "能不忆江南",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「能不忆江南」出自白居易《忆江南》，不是《望洞庭》的句子。"
+    },
+    {
+      "id": "xb_p_wangdongting-order-1",
+      "type": "order",
+      "poemId": "p_wangdongting",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "遥望洞庭山水翠",
+        "湖光秋月两相和",
+        "白银盘里一青螺",
+        "潭面无风镜未磨"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "遥望洞庭山水翠",
+        "湖光秋月两相和",
+        "白银盘里一青螺",
+        "潭面无风镜未磨"
+      ],
+      "explain": "原序：「湖光秋月两相和，潭面无风镜未磨。遥望洞庭山水翠，白银盘里一青螺」。"
+    },
+    {
+      "id": "xb_p_wangdongting-trans-1",
+      "type": "trans",
+      "poemId": "p_wangdongting",
+      "difficulty": 2,
+      "prompt": "风平浪静的湖面像一面没有磨过的铜镜。",
+      "answer": "潭面无风镜未磨",
+      "options": [
+        "潭面无风镜未磨",
+        "湖光秋月两相和",
+        "白银盘里一青螺",
+        "蓬头稚子学垂纶"
+      ],
+      "explain": "「潭面无风镜未磨」用未磨的铜镜比湖面的朦胧平静。"
+    },
+    {
+      "id": "xb_p_wangdongting-scene-1",
+      "type": "scene",
+      "poemId": "p_wangdongting",
+      "difficulty": 1,
+      "prompt": "「遥望洞庭山水翠，白银盘里一青螺」把什么比作青螺？",
+      "answer": "君山",
+      "options": [
+        "君山",
+        "湖水",
+        "月亮",
+        "渔船"
+      ],
+      "explain": "青螺比喻洞庭湖中的君山。"
+    },
+    {
+      "id": "xb_p_langtaosha-judge-1",
+      "type": "judge",
+      "poemId": "p_langtaosha",
+      "difficulty": 2,
+      "prompt": "判断：「浪淘风簸自天涯」是《浪淘沙》中的句子。",
+      "claimLine": "浪淘风簸自天涯",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「浪淘风簸自天涯」正是《浪淘沙》第二句。"
+    },
+    {
+      "id": "xb_p_langtaosha-judge-2",
+      "type": "judge",
+      "poemId": "p_langtaosha",
+      "difficulty": 2,
+      "prompt": "判断：「湖光秋月两相和」是《浪淘沙》中的句子。",
+      "claimLine": "湖光秋月两相和",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「湖光秋月两相和」出自刘禹锡《望洞庭》，不是《浪淘沙》的句子。"
+    },
+    {
+      "id": "xb_p_langtaosha-order-1",
+      "type": "order",
+      "poemId": "p_langtaosha",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "同到牵牛织女家",
+        "九曲黄河万里沙",
+        "如今直上银河去",
+        "浪淘风簸自天涯"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "同到牵牛织女家",
+        "九曲黄河万里沙",
+        "如今直上银河去",
+        "浪淘风簸自天涯"
+      ],
+      "explain": "原序：「九曲黄河万里沙，浪淘风簸自天涯。如今直上银河去，同到牵牛织女家」。"
+    },
+    {
+      "id": "xb_p_langtaosha-trans-1",
+      "type": "trans",
+      "poemId": "p_langtaosha",
+      "difficulty": 2,
+      "prompt": "波涛卷着风浪，仿佛从天边奔来。",
+      "answer": "浪淘风簸自天涯",
+      "options": [
+        "浪淘风簸自天涯",
+        "九曲黄河万里沙",
+        "同到牵牛织女家",
+        "草色遥看近却无"
+      ],
+      "explain": "「浪淘风簸自天涯」写黄河挟沙奔腾的气势。"
+    },
+    {
+      "id": "xb_p_langtaosha-scene-1",
+      "type": "scene",
+      "poemId": "p_langtaosha",
+      "difficulty": 1,
+      "prompt": "「如今直上银河去，同到牵牛织女家」写诗人沿着什么河上溯银河？",
+      "answer": "黄河",
+      "options": [
+        "黄河",
+        "长江",
+        "淮河",
+        "珠江"
+      ],
+      "explain": "诗题《浪淘沙》写黄河，想象沿黄河直上银河。"
+    },
+    {
+      "id": "xb_p_fudecaoyuan-judge-1",
+      "type": "judge",
+      "poemId": "p_fudecaoyuan",
+      "difficulty": 2,
+      "prompt": "判断：「野火烧不尽」是《赋得古原草送别》中的句子。",
+      "claimLine": "野火烧不尽",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「野火烧不尽」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_fudecaoyuan-judge-2",
+      "type": "judge",
+      "poemId": "p_fudecaoyuan",
+      "difficulty": 2,
+      "prompt": "判断：「怕得鱼惊不应人」是《赋得古原草送别》中的句子。",
+      "claimLine": "怕得鱼惊不应人",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「怕得鱼惊不应人」出自胡令能《小儿垂钓》，不是《赋得古原草送别》的句子。"
+    },
+    {
+      "id": "xb_p_fudecaoyuan-order-1",
+      "type": "order",
+      "poemId": "p_fudecaoyuan",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "春风吹又生",
+        "离离原上草",
+        "野火烧不尽",
+        "一岁一枯荣"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "春风吹又生",
+        "离离原上草",
+        "野火烧不尽",
+        "一岁一枯荣"
+      ],
+      "explain": "原序：「离离原上草，一岁一枯荣。野火烧不尽，春风吹又生」。"
+    },
+    {
+      "id": "xb_p_fudecaoyuan-trans-1",
+      "type": "trans",
+      "poemId": "p_fudecaoyuan",
+      "difficulty": 2,
+      "prompt": "野草每年秋冬枯萎、春夏繁盛。",
+      "answer": "一岁一枯荣",
+      "options": [
+        "一岁一枯荣",
+        "离离原上草",
+        "野火烧不尽",
+        "潭面无风镜未磨"
+      ],
+      "explain": "「一岁一枯荣」写野草一年一循环的生长规律。"
+    },
+    {
+      "id": "xb_p_fudecaoyuan-scene-1",
+      "type": "scene",
+      "poemId": "p_fudecaoyuan",
+      "difficulty": 1,
+      "prompt": "「野火烧不尽，春风吹又生」赞美的是什么？",
+      "answer": "野草的生命力",
+      "options": [
+        "野草的生命力",
+        "大火的威力",
+        "春风的温暖",
+        "农人的勤劳"
+      ],
+      "explain": "野火烧不尽、春风吹又生，赞美草的顽强生命力。"
+    },
+    {
+      "id": "xb_p_chishang-judge-1",
+      "type": "judge",
+      "poemId": "p_chishang",
+      "difficulty": 2,
+      "prompt": "判断：「不解藏踪迹」是《池上》中的句子。",
+      "claimLine": "不解藏踪迹",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「不解藏踪迹」正是《池上》第三句。"
+    },
+    {
+      "id": "xb_p_chishang-judge-2",
+      "type": "judge",
+      "poemId": "p_chishang",
+      "difficulty": 2,
+      "prompt": "判断：「日出江花红胜火」是《池上》中的句子。",
+      "claimLine": "日出江花红胜火",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「日出江花红胜火」出自白居易《忆江南》，不是《池上》的句子。"
+    },
+    {
+      "id": "xb_p_chishang-order-1",
+      "type": "order",
+      "poemId": "p_chishang",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "浮萍一道开",
+        "小娃撑小艇",
+        "不解藏踪迹",
+        "偷采白莲回"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "浮萍一道开",
+        "小娃撑小艇",
+        "不解藏踪迹",
+        "偷采白莲回"
+      ],
+      "explain": "原序：「小娃撑小艇，偷采白莲回。不解藏踪迹，浮萍一道开」。"
+    },
+    {
+      "id": "xb_p_chishang-trans-1",
+      "type": "trans",
+      "poemId": "p_chishang",
+      "difficulty": 2,
+      "prompt": "小船驶过，浮萍被冲开一条水路。",
+      "answer": "浮萍一道开",
+      "options": [
+        "浮萍一道开",
+        "不解藏踪迹",
+        "偷采白莲回",
+        "天街小雨润如酥"
+      ],
+      "explain": "「浮萍一道开」用一条水路泄露了小娃的秘密。"
+    },
+    {
+      "id": "xb_p_chishang-scene-1",
+      "type": "scene",
+      "poemId": "p_chishang",
+      "difficulty": 1,
+      "prompt": "「小娃撑小艇，偷采白莲回」写的是什么活动？",
+      "answer": "偷采白莲",
+      "options": [
+        "偷采白莲",
+        "河边钓鱼",
+        "湖上采菱",
+        "下水游泳"
+      ],
+      "explain": "小娃撑艇偷采白莲，写的是孩子的淘气可爱。"
+    },
+    {
+      "id": "xb_p_yijiangnan-judge-1",
+      "type": "judge",
+      "poemId": "p_yijiangnan",
+      "difficulty": 2,
+      "prompt": "判断：「日出江花红胜火」是《忆江南》中的句子。",
+      "claimLine": "日出江花红胜火",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「日出江花红胜火」正是《忆江南》第三句。"
+    },
+    {
+      "id": "xb_p_yijiangnan-judge-2",
+      "type": "judge",
+      "poemId": "p_yijiangnan",
+      "difficulty": 2,
+      "prompt": "判断：「白银盘里一青螺」是《忆江南》中的句子。",
+      "claimLine": "白银盘里一青螺",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白银盘里一青螺」出自刘禹锡《望洞庭》，不是《忆江南》的句子。"
+    },
+    {
+      "id": "xb_p_yijiangnan-order-1",
+      "type": "order",
+      "poemId": "p_yijiangnan",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "能不忆江南",
+        "江南好",
+        "日出江花红胜火",
+        "风景旧曾谙"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "能不忆江南",
+        "江南好",
+        "日出江花红胜火",
+        "风景旧曾谙"
+      ],
+      "explain": "原序：「江南好，风景旧曾谙。日出江花红胜火」，末句「能不忆江南」。"
+    },
+    {
+      "id": "xb_p_yijiangnan-trans-1",
+      "type": "trans",
+      "poemId": "p_yijiangnan",
+      "difficulty": 2,
+      "prompt": "太阳出来，江边的花红得胜过火焰。",
+      "answer": "日出江花红胜火",
+      "options": [
+        "日出江花红胜火",
+        "能不忆江南",
+        "风景旧曾谙",
+        "慈母手中线"
+      ],
+      "explain": "「日出江花红胜火」写江花在朝阳下红得似火。"
+    },
+    {
+      "id": "xb_p_yijiangnan-scene-1",
+      "type": "scene",
+      "poemId": "p_yijiangnan",
+      "difficulty": 1,
+      "prompt": "「日出江花红胜火，春来江水绿如蓝」写的是哪里的春景？",
+      "answer": "江南",
+      "options": [
+        "江南",
+        "塞北",
+        "中原",
+        "巴蜀"
+      ],
+      "explain": "词题《忆江南》，写的正是江南春色。"
+    },
+    {
+      "id": "xb_p_xiaoerchuidiao-judge-1",
+      "type": "judge",
+      "poemId": "p_xiaoerchuidiao",
+      "difficulty": 2,
+      "prompt": "判断：「怕得鱼惊不应人」是《小儿垂钓》中的句子。",
+      "claimLine": "怕得鱼惊不应人",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「怕得鱼惊不应人」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_xiaoerchuidiao-judge-2",
+      "type": "judge",
+      "poemId": "p_xiaoerchuidiao",
+      "difficulty": 2,
+      "prompt": "判断：「浮萍一道开」是《小儿垂钓》中的句子。",
+      "claimLine": "浮萍一道开",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「浮萍一道开」出自白居易《池上》，不是《小儿垂钓》的句子。"
+    },
+    {
+      "id": "xb_p_xiaoerchuidiao-order-1",
+      "type": "order",
+      "poemId": "p_xiaoerchuidiao",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "路人借问遥招手",
+        "蓬头稚子学垂纶",
+        "怕得鱼惊不应人",
+        "侧坐莓苔草映身"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "路人借问遥招手",
+        "蓬头稚子学垂纶",
+        "怕得鱼惊不应人",
+        "侧坐莓苔草映身"
+      ],
+      "explain": "原序：「蓬头稚子学垂纶，侧坐莓苔草映身。路人借问遥招手，怕得鱼惊不应人」。"
+    },
+    {
+      "id": "xb_p_xiaoerchuidiao-trans-1",
+      "type": "trans",
+      "poemId": "p_xiaoerchuidiao",
+      "difficulty": 2,
+      "prompt": "过路人问路，他远远地招招手。",
+      "answer": "路人借问遥招手",
+      "options": [
+        "路人借问遥招手",
+        "怕得鱼惊不应人",
+        "侧坐莓苔草映身",
+        "一岁一枯荣"
+      ],
+      "explain": "「路人借问遥招手」写孩子怕惊鱼不敢出声。"
+    },
+    {
+      "id": "xb_p_xiaoerchuidiao-scene-1",
+      "type": "scene",
+      "poemId": "p_xiaoerchuidiao",
+      "difficulty": 1,
+      "prompt": "「蓬头稚子学垂纶，侧坐莓苔草映身」写的是什么活动？",
+      "answer": "小孩钓鱼",
+      "options": [
+        "小孩钓鱼",
+        "牧童放牛",
+        "采莲女采莲",
+        "农夫插秧"
+      ],
+      "explain": "垂纶即垂钓，写孩子学钓鱼的专注。"
+    }
+  ],
+  "skipped": []
+}

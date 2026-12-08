@@ -1,0 +1,147 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_xjh2", "title": "相见欢（林花谢了春红）", "author": "李煜", "dynasty": "五代", "stage": "初中",
+      "theme": ["惜春", "愁恨"],
+      "lines": ["林花谢了春红", "太匆匆", "无奈朝来寒雨晚来风", "胭脂泪", "相留醉", "几时重", "自是人生长恨水长东"],
+      "pinyinLines": ["lín huā xiè le chūn hóng", "tài cōng cōng", "wú nài zhāo lái hán yǔ wǎn lái fēng", "yān zhī lèi", "xiāng liú zuì", "jǐ shí chóng", "zì shì rén shēng cháng hèn shuǐ cháng dōng"],
+      "variants": [],
+      "notes": [
+        { "word": "谢了", "gloss": "凋谢了。" },
+        { "word": "胭脂泪", "gloss": "女子带泪的容颜，也指落花如胭脂沾泪。" },
+        { "word": "相留醉", "gloss": "互相留恋，为花沉醉。" }
+      ],
+      "translation": "林间的春花已经凋谢，实在太匆匆。无可奈何，早上是寒雨，晚上又是晚风。落花如胭脂沾泪，令人留恋沉醉，这样的美景何时才能再重逢？人生长恨，就像江水永远向东流去。",
+      "appreciation": "从一林落花推向人生长恨，末句「水长东」把无尽的愁化成一个永恒的画面；三字句一顿一顿，像叹息。",
+      "sources": ["维基文库·南唐二主词·李煜（https://zh.wikisource.org/wiki/南唐二主詞）", "识典古籍·相见欢·林花谢了春红（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_ltsl", "title": "浪淘沙令（帘外雨潺潺）", "author": "李煜", "dynasty": "五代", "stage": "初中",
+      "theme": ["亡国", "囚愁"],
+      "lines": ["帘外雨潺潺", "春意阑珊", "罗衾不耐五更寒", "梦里不知身是客", "一晌贪欢", "独自莫凭栏", "无限江山", "别时容易见时难", "流水落花春去也", "天上人间"],
+      "pinyinLines": ["lián wài yǔ chán chán", "chūn yì lán shān", "luó qīn bù nài wǔ gēng hán", "mèng lǐ bù zhī shēn shì kè", "yī shǎng tān huān", "dú zì mò píng lán", "wú xiàn jiāng shān", "bié shí róng yì jiàn shí nán", "liú shuǐ luò huā chūn qù yě", "tiān shàng rén jiān"],
+      "variants": [],
+      "notes": [
+        { "word": "阑珊", "gloss": "将尽、衰残。" },
+        { "word": "罗衾", "gloss": "丝绸被子。" },
+        { "word": "一晌贪欢", "gloss": "贪恋片刻的欢乐。一晌，一会儿。" }
+      ],
+      "translation": "帘外雨声潺潺，春意已经衰残。丝绸的被子挡不住五更的寒气。梦里不知道自己已是囚徒，贪恋着片刻的欢乐。独自一人不要凭栏远望，那无限的江山，离别容易再见却难。像流水落花送走春天，天上人间，相隔何远。",
+      "appreciation": "梦里的「一晌贪欢」与醒后的「五更寒」对照，把亡国之君的处境写得极冷；「别时容易见时难」人人可感，落到「天上人间」便成绝响。",
+      "sources": ["维基文库·南唐二主词·李煜（https://zh.wikisource.org/wiki/南唐二主詞）", "识典古籍·浪淘沙令·帘外雨潺潺（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_szq", "title": "生查子·元夕", "author": "欧阳修", "dynasty": "宋", "stage": "初中",
+      "theme": ["元宵", "怀人"],
+      "lines": ["去年元夜时", "花市灯如昼", "月上柳梢头", "人约黄昏后", "今年元夜时", "月与灯依旧", "不见去年人", "泪湿春衫袖"],
+      "pinyinLines": ["qù nián yuán yè shí", "huā shì dēng rú zhòu", "yuè shàng liǔ shāo tóu", "rén yuē huáng hūn hòu", "jīn nián yuán yè shí", "yuè yǔ dēng yī jiù", "bú jiàn qù nián rén", "lèi shī chūn shān xiù"],
+      "variants": [],
+      "notes": [
+        { "word": "元夜", "gloss": "元宵之夜，农历正月十五。" },
+        { "word": "如昼", "gloss": "像白天一样明亮。" },
+        { "word": "依旧", "gloss": "照旧，还和从前一样。" }
+      ],
+      "translation": "去年元宵之夜，花市上的花灯亮得如同白天。月亮爬上柳梢头，我们在黄昏之后相约相见。今年元宵之夜，月光和花灯依旧，却不见了去年的那个人，泪水打湿了春衫的衣袖。",
+      "appreciation": "上下片只换几个字：灯月依旧而人事已非，「月上柳梢头，人约黄昏后」有多暖，「不见去年人」就有多冷。",
+      "sources": ["维基文库·全宋词·欧阳修（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·生查子·元夕（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_szh", "title": "诉衷情（当年万里觅封侯）", "author": "陆游", "dynasty": "宋", "stage": "初中",
+      "theme": ["爱国", "壮志难酬"],
+      "lines": ["当年万里觅封侯", "匹马戍梁州", "关河梦断何处", "尘暗旧貂裘", "胡未灭", "鬓先秋", "泪空流", "此生谁料", "心在天山", "身老沧洲"],
+      "pinyinLines": ["dāng nián wàn lǐ mì fēng hóu", "pǐ mǎ shù liáng zhōu", "guān hé mèng duàn hé chǔ", "chén àn jiù diāo qiú", "hú wèi miè", "bìn xiān qiū", "lèi kōng liú", "cǐ shēng shuí liào", "xīn zài tiān shān", "shēn lǎo cāng zhōu"],
+      "variants": [],
+      "notes": [
+        { "word": "觅封侯", "gloss": "寻求建功立业的机会。" },
+        { "word": "貂裘", "gloss": "貂皮战袍，指从军时的装束。" },
+        { "word": "沧洲", "gloss": "水边之地，指隐居处。" }
+      ],
+      "translation": "当年不远万里寻求建功立业，独自骑马戍守梁州。边关的从军梦早已断绝，旧日的貂裘战袍积满灰尘。胡虏还没有消灭，两鬓已经先斑白了，泪水空自流。这一生谁能料到：心还在天山前线，人却老在了沧洲水边。",
+      "appreciation": "「心在天山，身老沧洲」把理想与现实劈成两半；「尘暗旧貂裘」用苏秦典故，写壮志闲置的落寞。",
+      "sources": ["维基文库·全宋词·陆游（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·诉衷情·当年万里觅封侯（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_hxs4", "title": "浣溪沙（漠漠轻寒上小楼）", "author": "秦观", "dynasty": "宋", "stage": "初中",
+      "theme": ["春愁", "婉约"],
+      "lines": ["漠漠轻寒上小楼", "晓阴无赖似穷秋", "淡烟流水画屏幽", "自在飞花轻似梦", "无边丝雨细如愁", "宝帘闲挂小银钩"],
+      "pinyinLines": ["mò mò qīng hán shàng xiǎo lóu", "xiǎo yīn wú lài sì qióng qiū", "dàn yān liú shuǐ huà píng yōu", "zì zài fēi huā qīng sì mèng", "wú biān sī yǔ xì rú chóu", "bǎo lián xián guà xiǎo yín gōu"],
+      "variants": [],
+      "notes": [
+        { "word": "漠漠", "gloss": "弥漫的样子。" },
+        { "word": "无赖", "gloss": "无可奈何、令人无可如何。" },
+        { "word": "晓阴", "gloss": "清晨天色阴沉。" }
+      ],
+      "translation": "轻淡的寒气弥漫着，悄悄爬上小楼；清晨天色阴沉，无可奈何，竟像深秋一般。画屏上淡烟流水，一片清幽。自在飘飞的花轻得像梦，无边的细雨细得像愁。宝帘随意地挂在小小的银钩上。",
+      "appreciation": "「飞花轻似梦，丝雨细如愁」两个比喻互文：梦如花轻，愁如雨细，把看不见的愁绪写得可感；结尾帘挂银钩，闲静中透着百无聊赖。",
+      "sources": ["维基文库·全宋词·秦观（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·浣溪沙·漠漠轻寒上小楼（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_xjh2-next-1","type":"next","poemId":"xj2_xjh2","difficulty":1,"prompt":"林花谢了春红，______。","answer":"太匆匆","options":["太匆匆","胭脂泪","相留醉","几时重"],"explain":"出自《相见欢（林花谢了春红）》第二句：「太匆匆」，叹春光去得太快。"},
+    {"id":"xj2_xjh2-next-2","type":"next","poemId":"xj2_xjh2","difficulty":2,"prompt":"太匆匆，______。","answer":"无奈朝来寒雨晚来风","options":["无奈朝来寒雨晚来风","自是人生长恨水长东","林花谢了春红","几时重"],"explain":"出自《相见欢（林花谢了春红）》第三句，写风雨催花的无可奈何。"},
+    {"id":"xj2_xjh2-next-3","type":"next","poemId":"xj2_xjh2","difficulty":1,"prompt":"胭脂泪，______。","answer":"相留醉","options":["相留醉","几时重","太匆匆","自是人生长恨水长东"],"explain":"出自《相见欢（林花谢了春红）》第五句：「相留醉」，写为落花沉醉留恋。"},
+    {"id":"xj2_xjh2-fill-1","type":"fill","poemId":"xj2_xjh2","difficulty":2,"prompt":"林花谢了春□","answer":"红","options":["红","色","华","花","艳","光"],"explain":"「林花谢了春红」的「红」字指红艳的春花，谢去令人惋惜。"},
+    {"id":"xj2_xjh2-fill-2","type":"fill","poemId":"xj2_xjh2","difficulty":2,"prompt":"自是人生长恨水长□","answer":"东","options":["东","流","去","远","悠","长"],"explain":"「自是人生长恨水长东」的「东」字以江水东流不返喻长恨无尽。"},
+    {"id":"xj2_xjh2-author-1","type":"author","poemId":"xj2_xjh2","difficulty":1,"prompt":"《相见欢（林花谢了春红）》的作者是？","answer":"李煜","options":["李煜","温庭筠","冯延巳","李璟"],"explain":"《相见欢·林花谢了春红》是南唐后主李煜的名作。"},
+    {"id":"xj2_xjh2-meaning-1","type":"meaning","poemId":"xj2_xjh2","difficulty":2,"prompt":"「几时重」的「重」是？","answer":"重逢、重现","options":["重逢、重现","重新开放","重复","重量"],"explain":"「几时重」意为这样的美景何时才能重逢，「重」是重逢、重现。"},
+    {"id":"xj2_xjh2-judge-1","type":"judge","poemId":"xj2_xjh2","difficulty":1,"prompt":"判断：「自是人生长恨水长东」是《相见欢（林花谢了春红）》中的句子。","claimLine":"自是人生长恨水长东","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《相见欢（林花谢了春红）》末句，以江水东流喻长恨。"},
+    {"id":"xj2_xjh2-judge-2","type":"judge","poemId":"xj2_xjh2","difficulty":1,"prompt":"判断：「无言独上西楼」是《相见欢（林花谢了春红）》中的句子。","claimLine":"无言独上西楼","claimOk":false,"answer":"错","options":["对","错"],"explain":"「无言独上西楼」出自李煜《相见欢（无言独上西楼）》，是同词牌的另一首。"},
+    {"id":"xj2_xjh2-order-1","type":"order","poemId":"xj2_xjh2","difficulty":2,"prompt":"把《相见欢（林花谢了春红）》的下面四句按原诗顺序排好","items":["太匆匆","自是人生长恨水长东","林花谢了春红","相留醉"],"answer":[2,0,3,1],"options":["太匆匆","自是人生长恨水长东","林花谢了春红","相留醉"],"explain":"原词顺序：林花谢了春红—太匆匆—相留醉—自是人生长恨水长东。"},
+    {"id":"xj2_xjh2-trans-1","type":"trans","poemId":"xj2_xjh2","difficulty":2,"prompt":"人生长长的遗憾，就像江水永远向东流去，一去不回。","answer":"自是人生长恨水长东","options":["自是人生长恨水长东","无奈朝来寒雨晚来风","林花谢了春红","流水落花春去也"],"explain":"「自是人生长恨水长东」意为人生长恨如江水东流无尽。"},
+    {"id":"xj2_xjh2-scene-1","type":"scene","poemId":"xj2_xjh2","difficulty":2,"prompt":"「林花谢了春红，太匆匆」抒发的是什么情绪？","answer":"对春光易逝的惋惜","options":["对春光易逝的惋惜","对丰收的喜悦","对友人的思念","对战场的豪情"],"explain":"春花匆匆凋谢，抒发的是对春光易逝的惋惜。"},
+
+    {"id":"xj2_ltsl-next-1","type":"next","poemId":"xj2_ltsl","difficulty":1,"prompt":"帘外雨潺潺，______。","answer":"春意阑珊","options":["春意阑珊","罗衾不耐五更寒","一晌贪欢","无限江山"],"explain":"出自《浪淘沙令（帘外雨潺潺）》第二句：「春意阑珊」，写春光将尽。"},
+    {"id":"xj2_ltsl-next-2","type":"next","poemId":"xj2_ltsl","difficulty":1,"prompt":"罗衾不耐五更寒，______。","answer":"梦里不知身是客","options":["梦里不知身是客","一晌贪欢","春意阑珊","别时容易见时难"],"explain":"出自《浪淘沙令（帘外雨潺潺）》第四句，写梦中忘了囚徒身份。"},
+    {"id":"xj2_ltsl-next-3","type":"next","poemId":"xj2_ltsl","difficulty":2,"prompt":"独自莫凭栏，______。","answer":"无限江山","options":["无限江山","别时容易见时难","天上人间","一晌贪欢"],"explain":"出自《浪淘沙令（帘外雨潺潺）》第七句：「无限江山」，凭栏所见是失去的故国山河。"},
+    {"id":"xj2_ltsl-fill-1","type":"fill","poemId":"xj2_ltsl","difficulty":2,"prompt":"罗衾不耐五更□","answer":"寒","options":["寒","冷","凉","冻","清","霜"],"explain":"「罗衾不耐五更寒」的「寒」字写五更寒气透衾，衬囚居之苦。"},
+    {"id":"xj2_ltsl-fill-2","type":"fill","poemId":"xj2_ltsl","difficulty":2,"prompt":"一晌贪□","answer":"欢","options":["欢","醉","杯","眠","笑","赏"],"explain":"「一晌贪欢」的「欢」字写梦中片刻的欢乐，与醒来之寒对照。"},
+    {"id":"xj2_ltsl-author-1","type":"author","poemId":"xj2_ltsl","difficulty":1,"prompt":"《浪淘沙令（帘外雨潺潺）》是哪个时期的作品？","answer":"五代","options":["五代","唐","宋","元"],"explain":"《浪淘沙令·帘外雨潺潺》是五代南唐后主李煜被俘后的作品。"},
+    {"id":"xj2_ltsl-meaning-1","type":"meaning","poemId":"xj2_ltsl","difficulty":2,"prompt":"「春意阑珊」的「阑珊」是？","answer":"将尽、衰残","options":["将尽、衰残","浓盛","散乱","明亮"],"explain":"「阑珊」意为将尽、衰残，写春光快要过去了。"},
+    {"id":"xj2_ltsl-judge-1","type":"judge","poemId":"xj2_ltsl","difficulty":1,"prompt":"判断：「别时容易见时难」是《浪淘沙令（帘外雨潺潺）》中的句子。","claimLine":"别时容易见时难","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《浪淘沙令（帘外雨潺潺）》第八句，叹故国难归。"},
+    {"id":"xj2_ltsl-judge-2","type":"judge","poemId":"xj2_ltsl","difficulty":1,"prompt":"判断：「相见时难别亦难」是《浪淘沙令（帘外雨潺潺）》中的句子。","claimLine":"相见时难别亦难","claimOk":false,"answer":"错","options":["对","错"],"explain":"「相见时难别亦难」出自李商隐《无题》，形近而不同。"},
+    {"id":"xj2_ltsl-order-1","type":"order","poemId":"xj2_ltsl","difficulty":2,"prompt":"把《浪淘沙令（帘外雨潺潺）》的下面四句按原诗顺序排好","items":["无限江山","帘外雨潺潺","一晌贪欢","梦里不知身是客"],"answer":[1,3,2,0],"options":["无限江山","帘外雨潺潺","一晌贪欢","梦里不知身是客"],"explain":"原词顺序：帘外雨潺潺—梦里不知身是客—一晌贪欢—无限江山。"},
+    {"id":"xj2_ltsl-trans-1","type":"trans","poemId":"xj2_ltsl","difficulty":2,"prompt":"梦里不知道自己已经是寄居他乡的囚徒。","answer":"梦里不知身是客","options":["梦里不知身是客","一晌贪欢","罗衾不耐五更寒","肠断白蘋洲"],"explain":"「梦里不知身是客」意为梦中忘了自己已是阶下之囚。"},
+    {"id":"xj2_ltsl-scene-1","type":"scene","poemId":"xj2_ltsl","difficulty":2,"prompt":"「流水落花春去也，天上人间」感慨的是？","answer":"故国不再、今昔天壤之别","options":["故国不再、今昔天壤之别","春日郊游的欢乐","归乡途中的急切","宴饮达旦的畅快"],"explain":"流水落花送春归去，天上人间喻今昔相隔之远，感慨故国不再。"},
+
+    {"id":"xj2_szq-next-1","type":"next","poemId":"xj2_szq","difficulty":1,"prompt":"去年元夜时，______。","answer":"花市灯如昼","options":["花市灯如昼","月上柳梢头","人约黄昏后","不见去年人"],"explain":"出自《生查子·元夕》第二句：「花市灯如昼」，写元宵花灯之盛。"},
+    {"id":"xj2_szq-next-2","type":"next","poemId":"xj2_szq","difficulty":1,"prompt":"花市灯如昼，______。","answer":"月上柳梢头","options":["月上柳梢头","人约黄昏后","泪湿春衫袖","月与灯依旧"],"explain":"出自《生查子·元夕》第三句：「月上柳梢头」，写月上柳梢的约期。"},
+    {"id":"xj2_szq-next-3","type":"next","poemId":"xj2_szq","difficulty":2,"prompt":"月与灯依旧，______。","answer":"不见去年人","options":["不见去年人","泪湿春衫袖","月上柳梢头","花市灯如昼"],"explain":"出自《生查子·元夕》第七句：「不见去年人」，灯月依旧而人事已非。"},
+    {"id":"xj2_szq-fill-1","type":"fill","poemId":"xj2_szq","difficulty":2,"prompt":"花市灯如□","answer":"昼","options":["昼","画","雪","银","水","镜"],"explain":"「花市灯如昼」的「昼」字写花灯照得夜如白昼。"},
+    {"id":"xj2_szq-fill-2","type":"fill","poemId":"xj2_szq","difficulty":2,"prompt":"人约黄昏□","answer":"后","options":["后","前","时","里","际","初"],"explain":"「人约黄昏后」的「后」字点明相约在黄昏之后。"},
+    {"id":"xj2_szq-author-1","type":"author","poemId":"xj2_szq","difficulty":1,"prompt":"《生查子·元夕》的作者是？","answer":"欧阳修","options":["欧阳修","秦观","晏殊","李清照"],"explain":"《生查子·元夕》是北宋欧阳修写元宵怀人的名作。"},
+    {"id":"xj2_szq-meaning-1","type":"meaning","poemId":"xj2_szq","difficulty":1,"prompt":"「花市灯如昼」的「如昼」是？","answer":"像白天一样明亮","options":["像白天一样明亮","像集市一样拥挤","像白昼一样漫长","灯火像星星"],"explain":"「如昼」意为花灯照得像白天一样明亮。"},
+    {"id":"xj2_szq-judge-1","type":"judge","poemId":"xj2_szq","difficulty":1,"prompt":"判断：「月上柳梢头」是《生查子·元夕》中的句子。","claimLine":"月上柳梢头","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《生查子·元夕》第三句，写月上柳梢的黄昏后。"},
+    {"id":"xj2_szq-judge-2","type":"judge","poemId":"xj2_szq","difficulty":1,"prompt":"判断：「月满西楼」是《生查子·元夕》中的句子。","claimLine":"月满西楼","claimOk":false,"answer":"错","options":["对","错"],"explain":"「月满西楼」出自李清照《一剪梅（红藕香残玉簟秋）》，不在《生查子·元夕》中。"},
+    {"id":"xj2_szq-order-1","type":"order","poemId":"xj2_szq","difficulty":2,"prompt":"把《生查子·元夕》的下面四句按原诗顺序排好","items":["不见去年人","花市灯如昼","月上柳梢头","去年元夜时"],"answer":[3,1,2,0],"options":["不见去年人","花市灯如昼","月上柳梢头","去年元夜时"],"explain":"原词顺序：去年元夜时—花市灯如昼—月上柳梢头—不见去年人。"},
+    {"id":"xj2_szq-trans-1","type":"trans","poemId":"xj2_szq","difficulty":2,"prompt":"我们相约在黄昏之后相见。","answer":"人约黄昏后","options":["人约黄昏后","月上柳梢头","花市灯如昼","泪湿春衫袖"],"explain":"「人约黄昏后」意为相约在黄昏之后会面。"},
+    {"id":"xj2_szq-scene-1","type":"scene","poemId":"xj2_szq","difficulty":2,"prompt":"「月上柳梢头，人约黄昏后」写的是什么场景？","answer":"元宵夜情侣相约","options":["元宵夜情侣相约","中秋赏月思乡","清明踏青祭扫","重阳登高望远"],"explain":"元夜灯月之下情侣相约，是千古传诵的浪漫场景。"},
+
+    {"id":"xj2_szh-next-1","type":"next","poemId":"xj2_szh","difficulty":1,"prompt":"当年万里觅封侯，______。","answer":"匹马戍梁州","options":["匹马戍梁州","尘暗旧貂裘","鬓先秋","身老沧洲"],"explain":"出自《诉衷情》第二句：「匹马戍梁州」，回忆当年从军戍边。"},
+    {"id":"xj2_szh-next-2","type":"next","poemId":"xj2_szh","difficulty":1,"prompt":"关河梦断何处，______。","answer":"尘暗旧貂裘","options":["尘暗旧貂裘","胡未灭","心在天山","匹马戍梁州"],"explain":"出自《诉衷情》第四句：「尘暗旧貂裘」，写旧战袍积尘、壮志闲置。"},
+    {"id":"xj2_szh-next-3","type":"next","poemId":"xj2_szh","difficulty":2,"prompt":"此生谁料，______。","answer":"心在天山","options":["心在天山","身老沧洲","泪空流","鬓先秋"],"explain":"出自《诉衷情》第九句：「心在天山」，与「身老沧洲」成对照。"},
+    {"id":"xj2_szh-fill-1","type":"fill","poemId":"xj2_szh","difficulty":2,"prompt":"匹马戍梁□","answer":"州","options":["州","城","关","塞","川","营"],"explain":"「匹马戍梁州」的「州」字点明当年戍守的地点梁州。"},
+    {"id":"xj2_szh-fill-2","type":"fill","poemId":"xj2_szh","difficulty":2,"prompt":"尘暗旧貂□","answer":"裘","options":["裘","袍","甲","衣","带","冠"],"explain":"「尘暗旧貂裘」的「裘」字指貂皮战袍，积尘见久已不从军。"},
+    {"id":"xj2_szh-author-1","type":"author","poemId":"xj2_szh","difficulty":1,"prompt":"《诉衷情（当年万里觅封侯）》的作者是？","answer":"陆游","options":["陆游","辛弃疾","岳飞","张孝祥"],"explain":"《诉衷情·当年万里觅封侯》是陆游晚年回顾平生的爱国词。"},
+    {"id":"xj2_szh-meaning-1","type":"meaning","poemId":"xj2_szh","difficulty":2,"prompt":"「鬓先秋」的「秋」是？","answer":"像秋天一样斑白","options":["像秋天一样斑白","秋天出生","收成不好","天气凉爽"],"explain":"「鬓先秋」指两鬓先像秋霜一样斑白了。"},
+    {"id":"xj2_szh-judge-1","type":"judge","poemId":"xj2_szh","difficulty":1,"prompt":"判断：「心在天山」是《诉衷情（当年万里觅封侯）》中的句子。","claimLine":"心在天山","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《诉衷情》第九句，写心犹在抗敌前线。"},
+    {"id":"xj2_szh-judge-2","type":"judge","poemId":"xj2_szh","difficulty":1,"prompt":"判断：「心远地自偏」是《诉衷情（当年万里觅封侯）》中的句子。","claimLine":"心远地自偏","claimOk":false,"answer":"错","options":["对","错"],"explain":"「心远地自偏」出自陶渊明《饮酒（其五）》，不在《诉衷情》中。"},
+    {"id":"xj2_szh-order-1","type":"order","poemId":"xj2_szh","difficulty":2,"prompt":"把《诉衷情（当年万里觅封侯）》的下面四句按原诗顺序排好","items":["心在天山","尘暗旧貂裘","匹马戍梁州","鬓先秋"],"answer":[2,1,3,0],"options":["心在天山","尘暗旧貂裘","匹马戍梁州","鬓先秋"],"explain":"原词顺序：匹马戍梁州—尘暗旧貂裘—鬓先秋—心在天山。"},
+    {"id":"xj2_szh-trans-1","type":"trans","poemId":"xj2_szh","difficulty":2,"prompt":"两鬓却已经像秋天的霜一样斑白了。","answer":"鬓先秋","options":["鬓先秋","胡未灭","泪空流","身老沧洲"],"explain":"「鬓先秋」意为两鬓先白，壮志未酬而年华已老。"},
+    {"id":"xj2_szh-scene-1","type":"scene","poemId":"xj2_szh","difficulty":2,"prompt":"「心在天山，身老沧洲」表达的是？","answer":"壮志在前线而身老田园的矛盾","options":["壮志在前线而身老田园的矛盾","隐居生活的闲适","边塞风光的壮美","送别友人的不舍"],"explain":"心在前线、身老水边，写的是理想与现实的尖锐矛盾。"},
+
+    {"id":"xj2_hxs4-next-1","type":"next","poemId":"xj2_hxs4","difficulty":1,"prompt":"漠漠轻寒上小楼，______。","answer":"晓阴无赖似穷秋","options":["晓阴无赖似穷秋","淡烟流水画屏幽","自在飞花轻似梦","宝帘闲挂小银钩"],"explain":"出自《浣溪沙（漠漠轻寒上小楼）》第二句，写清晨阴冷如深秋。"},
+    {"id":"xj2_hxs4-next-2","type":"next","poemId":"xj2_hxs4","difficulty":1,"prompt":"淡烟流水画屏幽，______。","answer":"自在飞花轻似梦","options":["自在飞花轻似梦","无边丝雨细如愁","晓阴无赖似穷秋","宝帘闲挂小银钩"],"explain":"出自《浣溪沙（漠漠轻寒上小楼）》第四句，写飞花轻如梦。"},
+    {"id":"xj2_hxs4-next-3","type":"next","poemId":"xj2_hxs4","difficulty":1,"prompt":"自在飞花轻似梦，______。","answer":"无边丝雨细如愁","options":["无边丝雨细如愁","宝帘闲挂小银钩","漠漠轻寒上小楼","淡烟流水画屏幽"],"explain":"出自《浣溪沙（漠漠轻寒上小楼）》第五句，写丝雨细如愁。"},
+    {"id":"xj2_hxs4-fill-1","type":"fill","poemId":"xj2_hxs4","difficulty":2,"prompt":"晓阴无赖似穷□","answer":"秋","options":["秋","冬","夜","愁","寒","晚"],"explain":"「晓阴无赖似穷秋」的「秋」字说春晨阴冷竟像深秋。"},
+    {"id":"xj2_hxs4-fill-2","type":"fill","poemId":"xj2_hxs4","difficulty":2,"prompt":"宝帘闲挂小银□","answer":"钩","options":["钩","环","扣","帘","窗","屏"],"explain":"「宝帘闲挂小银钩」的「钩」字写帘挂银钩的闲静细节。"},
+    {"id":"xj2_hxs4-author-1","type":"author","poemId":"xj2_hxs4","difficulty":1,"prompt":"《浣溪沙（漠漠轻寒上小楼）》的作者是？","answer":"秦观","options":["秦观","晏殊","欧阳修","李之仪"],"explain":"《浣溪沙·漠漠轻寒上小楼》是秦观的婉约名作。"},
+    {"id":"xj2_hxs4-meaning-1","type":"meaning","poemId":"xj2_hxs4","difficulty":2,"prompt":"「晓阴无赖似穷秋」的「无赖」是？","answer":"无可奈何、恼人","options":["无可奈何、恼人","调皮捣乱","无所事事","没有依赖"],"explain":"「无赖」在这里是无可奈何、恼人的意思，写阴沉天气令人无可如何。"},
+    {"id":"xj2_hxs4-judge-1","type":"judge","poemId":"xj2_hxs4","difficulty":1,"prompt":"判断：「无边丝雨细如愁」是《浣溪沙（漠漠轻寒上小楼）》中的句子。","claimLine":"无边丝雨细如愁","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《浣溪沙（漠漠轻寒上小楼）》第五句，以丝雨喻愁。"},
+    {"id":"xj2_hxs4-judge-2","type":"judge","poemId":"xj2_hxs4","difficulty":1,"prompt":"判断：「一蓑烟雨任平生」是《浣溪沙（漠漠轻寒上小楼）》中的句子。","claimLine":"一蓑烟雨任平生","claimOk":false,"answer":"错","options":["对","错"],"explain":"「一蓑烟雨任平生」出自苏轼《定风波（莫听穿林打叶声）》，不在本词中。"},
+    {"id":"xj2_hxs4-order-1","type":"order","poemId":"xj2_hxs4","difficulty":2,"prompt":"把《浣溪沙（漠漠轻寒上小楼）》的下面四句按原诗顺序排好","items":["无边丝雨细如愁","宝帘闲挂小银钩","漠漠轻寒上小楼","晓阴无赖似穷秋"],"answer":[2,3,0,1],"options":["无边丝雨细如愁","宝帘闲挂小银钩","漠漠轻寒上小楼","晓阴无赖似穷秋"],"explain":"原词顺序：漠漠轻寒上小楼—晓阴无赖似穷秋—无边丝雨细如愁—宝帘闲挂小银钩。"},
+    {"id":"xj2_hxs4-trans-1","type":"trans","poemId":"xj2_hxs4","difficulty":2,"prompt":"自在飘飞的落花，轻得就像一场梦。","answer":"自在飞花轻似梦","options":["自在飞花轻似梦","无边丝雨细如愁","漠漠轻寒上小楼","应是绿肥红瘦"],"explain":"「自在飞花轻似梦」意为飞花轻盈如梦，比喻新巧。"},
+    {"id":"xj2_hxs4-scene-1","type":"scene","poemId":"xj2_hxs4","difficulty":2,"prompt":"「自在飞花轻似梦，无边丝雨细如愁」把飞花丝雨比作什么？","answer":"梦与愁","options":["梦与愁","烟与雾","雪与霜","酒与茶"],"explain":"飞花比梦、丝雨比愁，两个比喻互相映照。"}
+  ],
+  "skipped": []
+}

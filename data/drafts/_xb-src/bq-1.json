@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {"id": "xb_p_jiangnan-judge-1", "type": "judge", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "判断：「莲叶何田田」是《江南》中的句子。", "claimLine": "莲叶何田田", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「莲叶何田田」正是《江南》第二句，写莲叶茂盛。"},
+    {"id": "xb_p_jiangnan-judge-2", "type": "judge", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "判断：「曲项向天歌」是《江南》中的句子。", "claimLine": "曲项向天歌", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「曲项向天歌」出自骆宾王《咏鹅》，不是《江南》的句子。"},
+    {"id": "xb_p_jiangnan-order-1", "type": "order", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["鱼戏莲叶西", "江南可采莲", "莲叶何田田", "鱼戏莲叶间"], "answer": [1, 2, 3, 0], "options": ["鱼戏莲叶西", "江南可采莲", "莲叶何田田", "鱼戏莲叶间"], "explain": "原序：「江南可采莲，莲叶何田田。鱼戏莲叶间」，「鱼戏莲叶西」在其后。"},
+    {"id": "xb_p_jiangnan-trans-1", "type": "trans", "poemId": "p_jiangnan", "difficulty": 2, "prompt": "鱼儿在莲叶间嬉戏玩耍。", "answer": "鱼戏莲叶间", "options": ["鱼戏莲叶间", "莲叶何田田", "青青园中葵", "白毛浮绿水"], "explain": "「鱼戏莲叶间」写鱼在莲叶间游来游去的自在。"},
+    {"id": "xb_p_jiangnan-scene-1", "type": "scene", "poemId": "p_jiangnan", "difficulty": 1, "prompt": "「江南可采莲，莲叶何田田」描绘的是什么时节的景象？", "answer": "夏天（采莲时节）", "options": ["夏天（采莲时节）", "寒冬", "深秋", "早春"], "explain": "莲叶田田、正是采莲的夏季。"},
+
+    {"id": "xb_p_changgexing-judge-1", "type": "judge", "poemId": "p_changgexing", "difficulty": 2, "prompt": "判断：「焜黄华叶衰」是《长歌行》中的句子。", "claimLine": "焜黄华叶衰", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「焜黄华叶衰」正是《长歌行》第六句。"},
+    {"id": "xb_p_changgexing-judge-2", "type": "judge", "poemId": "p_changgexing", "difficulty": 2, "prompt": "判断：「笼盖四野」是《长歌行》中的句子。", "claimLine": "笼盖四野", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「笼盖四野」出自北朝民歌《敕勒歌》，不是《长歌行》的句子。"},
+    {"id": "xb_p_changgexing-order-1", "type": "order", "poemId": "p_changgexing", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["少壮不努力", "青青园中葵", "老大徒伤悲", "朝露待日晞"], "answer": [1, 3, 0, 2], "options": ["少壮不努力", "青青园中葵", "老大徒伤悲", "朝露待日晞"], "explain": "原序：「青青园中葵，朝露待日晞」在前，「少壮不努力，老大徒伤悲」在末。"},
+    {"id": "xb_p_changgexing-trans-1", "type": "trans", "poemId": "p_changgexing", "difficulty": 2, "prompt": "年轻力壮的时候不努力。", "answer": "少壮不努力", "options": ["少壮不努力", "老大徒伤悲", "青青园中葵", "天苍苍"], "explain": "「少壮不努力」劝人趁年少努力。"},
+    {"id": "xb_p_changgexing-scene-1", "type": "scene", "poemId": "p_changgexing", "difficulty": 1, "prompt": "「青青园中葵，朝露待日晞」写的是什么时候的园景？", "answer": "春天清晨", "options": ["春天清晨", "夏日正午", "秋日黄昏", "冬夜"], "explain": "葵菜青青、朝露待晞，正是春日清晨。"},
+
+    {"id": "xb_p_chilege-judge-1", "type": "judge", "poemId": "p_chilege", "difficulty": 2, "prompt": "判断：「风吹草低见牛羊」是《敕勒歌》中的句子。", "claimLine": "风吹草低见牛羊", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「风吹草低见牛羊」正是《敕勒歌》末句。"},
+    {"id": "xb_p_chilege-judge-2", "type": "judge", "poemId": "p_chilege", "difficulty": 2, "prompt": "判断：「白毛浮绿水」是《敕勒歌》中的句子。", "claimLine": "白毛浮绿水", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「白毛浮绿水」出自骆宾王《咏鹅》，不是《敕勒歌》的句子。"},
+    {"id": "xb_p_chilege-order-1", "type": "order", "poemId": "p_chilege", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["天苍苍", "敕勒川", "风吹草低见牛羊", "阴山下"], "answer": [1, 3, 0, 2], "options": ["天苍苍", "敕勒川", "风吹草低见牛羊", "阴山下"], "explain": "原序：「敕勒川，阴山下」在前，「天苍苍」居中，「风吹草低见牛羊」收尾。"},
+    {"id": "xb_p_chilege-trans-1", "type": "trans", "poemId": "p_chilege", "difficulty": 2, "prompt": "天空像一座巨大的毡帐，笼罩着四面八方。", "answer": "笼盖四野", "options": ["笼盖四野", "天似穹庐", "风吹草低见牛羊", "万条垂下绿丝绦"], "explain": "「笼盖四野」写天空像毡帐罩住草原四方。"},
+    {"id": "xb_p_chilege-scene-1", "type": "scene", "poemId": "p_chilege", "difficulty": 1, "prompt": "「风吹草低见牛羊」描绘的是什么地方的生活？", "answer": "北方草原", "options": ["北方草原", "江南水乡", "山村梯田", "海岛渔村"], "explain": "敕勒川在阴山下，写的正是北方草原风光。"},
+
+    {"id": "xb_p_yonge-judge-1", "type": "judge", "poemId": "p_yonge", "difficulty": 2, "prompt": "判断：「曲项向天歌」是《咏鹅》中的句子。", "claimLine": "曲项向天歌", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「曲项向天歌」正是《咏鹅》第二句。"},
+    {"id": "xb_p_yonge-judge-2", "type": "judge", "poemId": "p_yonge", "difficulty": 2, "prompt": "判断：「二月春风似剪刀」是《咏鹅》中的句子。", "claimLine": "二月春风似剪刀", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「二月春风似剪刀」出自贺知章《咏柳》，不是《咏鹅》的句子。"},
+    {"id": "xb_p_yonge-order-1", "type": "order", "poemId": "p_yonge", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["红掌拨清波", "鹅，鹅，鹅", "白毛浮绿水", "曲项向天歌"], "answer": [1, 3, 2, 0], "options": ["红掌拨清波", "鹅，鹅，鹅", "白毛浮绿水", "曲项向天歌"], "explain": "原序：「鹅，鹅，鹅，曲项向天歌。白毛浮绿水，红掌拨清波」。"},
+    {"id": "xb_p_yonge-trans-1", "type": "trans", "poemId": "p_yonge", "difficulty": 2, "prompt": "洁白的羽毛浮在碧绿的水面上。", "answer": "白毛浮绿水", "options": ["白毛浮绿水", "红掌拨清波", "曲项向天歌", "少小离家老大回"], "explain": "「白毛浮绿水」写白鹅浮水的鲜明色彩。"},
+    {"id": "xb_p_yonge-scene-1", "type": "scene", "poemId": "p_yonge", "difficulty": 1, "prompt": "「白毛浮绿水，红掌拨清波」描绘的是什么动物？", "answer": "白鹅", "options": ["白鹅", "白鹭", "鸭子", "天鹅"], "explain": "诗题《咏鹅》，写的正是白鹅戏水。"},
+
+    {"id": "xb_p_feng1-judge-1", "type": "judge", "poemId": "p_feng1", "difficulty": 2, "prompt": "判断：「过江千尺浪」是《风》中的句子。", "claimLine": "过江千尺浪", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「过江千尺浪」正是《风》第三句。"},
+    {"id": "xb_p_feng1-judge-2", "type": "judge", "poemId": "p_feng1", "difficulty": 2, "prompt": "判断：「笑问客从何处来」是《风》中的句子。", "claimLine": "笑问客从何处来", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「笑问客从何处来」出自贺知章《回乡偶书》，不是《风》的句子。"},
+    {"id": "xb_p_feng1-order-1", "type": "order", "poemId": "p_feng1", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["入竹万竿斜", "解落三秋叶", "过江千尺浪", "能开二月花"], "answer": [1, 3, 2, 0], "options": ["入竹万竿斜", "解落三秋叶", "过江千尺浪", "能开二月花"], "explain": "原序：「解落三秋叶，能开二月花。过江千尺浪，入竹万竿斜」。"},
+    {"id": "xb_p_feng1-trans-1", "type": "trans", "poemId": "p_feng1", "difficulty": 2, "prompt": "吹进竹林，能压斜万竿翠竹。", "answer": "入竹万竿斜", "options": ["入竹万竿斜", "过江千尺浪", "能开二月花", "一片孤城万仞山"], "explain": "「入竹万竿斜」写风过竹林的巨大力量。"},
+    {"id": "xb_p_feng1-scene-1", "type": "scene", "poemId": "p_feng1", "difficulty": 1, "prompt": "「解落三秋叶，能开二月花」写的是哪种自然现象？", "answer": "风", "options": ["风", "雨", "雪", "霜"], "explain": "全诗句句写风却不着一个「风」字。"},
+
+    {"id": "xb_p_yongliu-judge-1", "type": "judge", "poemId": "p_yongliu", "difficulty": 2, "prompt": "判断：「不知细叶谁裁出」是《咏柳》中的句子。", "claimLine": "不知细叶谁裁出", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「不知细叶谁裁出」正是《咏柳》第三句。"},
+    {"id": "xb_p_yongliu-judge-2", "type": "judge", "poemId": "p_yongliu", "difficulty": 2, "prompt": "判断：「青青园中葵」是《咏柳》中的句子。", "claimLine": "青青园中葵", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「青青园中葵」出自汉乐府《长歌行》，不是《咏柳》的句子。"},
+    {"id": "xb_p_yongliu-order-1", "type": "order", "poemId": "p_yongliu", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["二月春风似剪刀", "碧玉妆成一树高", "不知细叶谁裁出", "万条垂下绿丝绦"], "answer": [1, 3, 2, 0], "options": ["二月春风似剪刀", "碧玉妆成一树高", "不知细叶谁裁出", "万条垂下绿丝绦"], "explain": "原序：「碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀」。"},
+    {"id": "xb_p_yongliu-trans-1", "type": "trans", "poemId": "p_yongliu", "difficulty": 2, "prompt": "这细细的柳叶是谁裁剪出来的呢？", "answer": "不知细叶谁裁出", "options": ["不知细叶谁裁出", "二月春风似剪刀", "碧玉妆成一树高", "敕勒川"], "explain": "「不知细叶谁裁出」以设问引出春风如剪。"},
+    {"id": "xb_p_yongliu-scene-1", "type": "scene", "poemId": "p_yongliu", "difficulty": 1, "prompt": "「碧玉妆成一树高，万条垂下绿丝绦」写的是什么树？", "answer": "柳树", "options": ["柳树", "松树", "桃树", "梧桐"], "explain": "诗题《咏柳》，写早春的柳树。"},
+
+    {"id": "xb_p_huixiangoushu-judge-1", "type": "judge", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "判断：「儿童相见不相识」是《回乡偶书》中的句子。", "claimLine": "儿童相见不相识", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「儿童相见不相识」正是《回乡偶书》第三句。"},
+    {"id": "xb_p_huixiangoushu-judge-2", "type": "judge", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "判断：「风吹草低见牛羊」是《回乡偶书》中的句子。", "claimLine": "风吹草低见牛羊", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「风吹草低见牛羊」出自北朝民歌《敕勒歌》，不是《回乡偶书》的句子。"},
+    {"id": "xb_p_huixiangoushu-order-1", "type": "order", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["笑问客从何处来", "少小离家老大回", "儿童相见不相识", "乡音无改鬓毛衰"], "answer": [1, 3, 2, 0], "options": ["笑问客从何处来", "少小离家老大回", "儿童相见不相识", "乡音无改鬓毛衰"], "explain": "原序：「少小离家老大回，乡音无改鬓毛衰。儿童相见不相识，笑问客从何处来」。"},
+    {"id": "xb_p_huixiangoushu-trans-1", "type": "trans", "poemId": "p_huixiangoushu", "difficulty": 2, "prompt": "孩子们见了我，都不认识我了。", "answer": "儿童相见不相识", "options": ["儿童相见不相识", "笑问客从何处来", "乡音无改鬓毛衰", "能开二月花"], "explain": "「儿童相见不相识」写离家太久，儿童已不识故人。"},
+    {"id": "xb_p_huixiangoushu-scene-1", "type": "scene", "poemId": "p_huixiangoushu", "difficulty": 1, "prompt": "「少小离家老大回，乡音无改鬓毛衰」写的是什么情境？", "answer": "老年还乡", "options": ["老年还乡", "出征边塞", "赶考落第", "旅店投宿"], "explain": "少小离家、老大方回，写的是晚年还乡。"},
+
+    {"id": "xb_p_liangzhouci1-judge-1", "type": "judge", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "判断：「羌笛何须怨杨柳」是《凉州词（黄河远上白云间）》中的句子。", "claimLine": "羌笛何须怨杨柳", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「羌笛何须怨杨柳」正是该诗第三句。"},
+    {"id": "xb_p_liangzhouci1-judge-2", "type": "judge", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "判断：「少壮不努力」是《凉州词（黄河远上白云间）》中的句子。", "claimLine": "少壮不努力", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「少壮不努力」出自汉乐府《长歌行》，不是《凉州词》的句子。"},
+    {"id": "xb_p_liangzhouci1-order-1", "type": "order", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["春风不度玉门关", "黄河远上白云间", "羌笛何须怨杨柳", "一片孤城万仞山"], "answer": [1, 3, 2, 0], "options": ["春风不度玉门关", "黄河远上白云间", "羌笛何须怨杨柳", "一片孤城万仞山"], "explain": "原序：「黄河远上白云间，一片孤城万仞山。羌笛何须怨杨柳，春风不度玉门关」。"},
+    {"id": "xb_p_liangzhouci1-trans-1", "type": "trans", "poemId": "p_liangzhouci1", "difficulty": 2, "prompt": "一座孤城矗立在万丈高山之下。", "answer": "一片孤城万仞山", "options": ["一片孤城万仞山", "黄河远上白云间", "春风不度玉门关", "曲项向天歌"], "explain": "「一片孤城万仞山」写边城的孤危与山的高峻。"},
+    {"id": "xb_p_liangzhouci1-scene-1", "type": "scene", "poemId": "p_liangzhouci1", "difficulty": 1, "prompt": "「黄河远上白云间，一片孤城万仞山」描绘的是哪里的风光？", "answer": "西北边塞", "options": ["西北边塞", "江南水乡", "中原田园", "岭南山区"], "explain": "黄河、孤城、玉门关都是西北边塞景象。"}
+  ]
+}

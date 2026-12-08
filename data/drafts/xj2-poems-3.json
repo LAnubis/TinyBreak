@@ -1,0 +1,147 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_qcs", "title": "羌村三首（其三）", "author": "杜甫", "dynasty": "唐", "stage": "初中",
+      "theme": ["乱世", "乡情"],
+      "lines": ["群鸡正乱叫", "客至鸡斗争", "驱鸡上树木", "始闻叩柴荆", "父老四五人", "问我久远行", "手中各有携", "倾榼浊复清", "莫辞酒味薄", "黍地无人耕", "兵戈既未息", "儿童尽东征", "请为父老歌", "艰难愧深情", "歌罢仰天叹", "四座泪纵横"],
+      "pinyinLines": ["qún jī zhèng luàn jiào", "kè zhì jī dòu zhēng", "qū jī shàng shù mù", "shǐ wén kòu chái jīng", "fù lǎo sì wǔ rén", "wèn wǒ jiǔ yuǎn xíng", "shǒu zhōng gè yǒu xié", "qīng kē zhuó fù qīng", "mò cí jiǔ wèi báo", "shǔ dì wú rén gēng", "bīng gē jì wèi xī", "ér tóng jìn dōng zhēng", "qǐng wèi fù lǎo gē", "jiān nán kuì shēn qíng", "gē bà yǎng tiān tàn", "sì zuò lèi zòng héng"],
+      "variants": [],
+      "notes": [
+        { "word": "柴荆", "gloss": "柴门，用柴草、荆条编成的院门。" },
+        { "word": "倾榼", "gloss": "倒出酒器里的酒。榼，kē，盛酒的器具。" },
+        { "word": "黍地无人耕", "gloss": "田地荒芜无人耕种，写战乱中农村凋敝。" }
+      ],
+      "translation": "一群鸡正在乱叫，客人到来鸡互相争斗。把鸡赶上树去，才听见敲打柴门的声音。四五位父老乡亲，慰问我这远行归来的人。手里各自提着东西，倒出的酒有浊有清。莫嫌酒味薄，黍田早已无人耕种；战乱还没有平息，年轻人都被征去东征。请让我为父老们唱支歌，在这艰难时世实在愧对你们的深情。歌唱罢仰天长叹，四座乡亲泪流纵横。",
+      "appreciation": "像一幕小戏：鸡叫、叩门、倒酒、唱歌、落泪全是白描；「酒味薄」与「黍地无人耕」一转，歉意里全是乱世的痛。",
+      "sources": ["维基文库·全唐诗·杜甫（https://zh.wikisource.org/wiki/全唐诗）", "人教版九年级下册课外古诗词·羌村三首（https://www.ehuixue.com/）"]
+    },
+    {
+      "id": "xj2_dl", "title": "登楼", "author": "杜甫", "dynasty": "唐", "stage": "初中",
+      "theme": ["忧国", "登高"],
+      "lines": ["花近高楼伤客心", "万方多难此登临", "锦江春色来天地", "玉垒浮云变古今", "北极朝廷终不改", "西山寇盗莫相侵", "可怜后主还祠庙", "日暮聊为梁甫吟"],
+      "pinyinLines": ["huā jìn gāo lóu shāng kè xīn", "wàn fāng duō nàn cǐ dēng lín", "jǐn jiāng chūn sè lái tiān dì", "yù lěi fú yún biàn gǔ jīn", "běi jí cháo tíng zhōng bù gǎi", "xī shān kòu dào mò xiāng qīn", "kě lián hòu zhǔ hái cí miào", "rì mù liáo wéi liáng fǔ yín"],
+      "variants": [],
+      "notes": [
+        { "word": "万方多难", "gloss": "指安史之乱后各地动荡、吐蕃侵扰的时局。" },
+        { "word": "玉垒", "gloss": "玉垒山，在今四川都江堰，借指蜀地山川。" },
+        { "word": "梁甫吟", "gloss": "诸葛亮隐居时常吟的乐府诗，这里借指忧国的吟咏。" }
+      ],
+      "translation": "繁花靠近高楼，反而更使客居的我伤心；在这万方多难的时局里，我登上高楼远望。锦江的春色铺天盖地而来，玉垒山的浮云古今变幻不定。朝廷如北极星一样终不可改，西山的吐蕃寇盗不要再来相侵。可叹后主刘禅还有祠庙享祭，日暮时分我姑且吟一曲《梁甫吟》。",
+      "appreciation": "以乐景写哀情开篇：春色越满，伤心越重；「浮云变古今」把眼前山水写成历史的变幻，尾联借后主、诸葛亮寄忧国之思。",
+      "sources": ["维基文库·全唐诗·杜甫（https://zh.wikisource.org/wiki/全唐诗）", "人教版九年级下册课外古诗词·登楼（https://www.ehuixue.com/）"]
+    },
+    {
+      "id": "xj2_rml2", "title": "如梦令（昨夜雨疏风骤）", "author": "李清照", "dynasty": "宋", "stage": "初中",
+      "theme": ["惜春", "闺情"],
+      "lines": ["昨夜雨疏风骤", "浓睡不消残酒", "试问卷帘人", "却道海棠依旧", "知否，知否", "应是绿肥红瘦"],
+      "pinyinLines": ["zuó yè yǔ shū fēng zhòu", "nóng shuì bù xiāo cán jiǔ", "shì wèn juàn lián rén", "què dào hǎi táng yī jiù", "zhī fǒu，zhī fǒu", "yìng shì lǜ féi hóng shòu"],
+      "variants": [],
+      "notes": [
+        { "word": "雨疏风骤", "gloss": "雨点稀疏，风声急骤。" },
+        { "word": "卷帘人", "gloss": "正在卷帘的侍女。" },
+        { "word": "绿肥红瘦", "gloss": "绿叶繁茂，红花凋零。" }
+      ],
+      "translation": "昨夜雨点稀疏而风声急骤，沉沉一觉醒来酒意仍未全消。试着问卷帘的侍女，她却说海棠花依然如旧。知道吗，知道吗？该是绿叶繁茂、红花凋零了。",
+      "appreciation": "一句问、一句答、两句反驳，全在对话里完成；「绿肥红瘦」四字把叶盛花残写得又准确又新鲜，惜春之情尽在颜色的加减里。",
+      "sources": ["维基文库·全宋词·李清照（https://zh.wikisource.org/wiki/全宋词）", "识典古籍·如梦令·昨夜雨疏风骤（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_hxs2", "title": "浣溪沙（身向云山那畔行）", "author": "纳兰性德", "dynasty": "清", "stage": "初中",
+      "theme": ["边塞", "羁旅"],
+      "lines": ["身向云山那畔行", "北风吹断马嘶声", "深秋远塞若为情", "一抹晚烟荒戍垒", "半竿斜日旧关城", "古今幽恨几时平"],
+      "pinyinLines": ["shēn xiàng yún shān nà pàn xíng", "běi fēng chuī duàn mǎ sī shēng", "shēn qiū yuǎn sài ruò wéi qíng", "yī mǒ wǎn yān huāng shù lěi", "bàn gān xié rì jiù guān chéng", "gǔ jīn yōu hèn jǐ shí píng"],
+      "variants": [],
+      "notes": [
+        { "word": "那畔", "gloss": "那边。" },
+        { "word": "若为情", "gloss": "何以为情，即情何以堪。" },
+        { "word": "戍垒", "gloss": "边防驻军的营垒。" }
+      ],
+      "translation": "向着云山的那边前行，北风吹断了马的嘶鸣声。深秋时节远赴边塞，此情何以堪？一抹晚烟笼罩着荒凉的营垒，半竿高的斜日照着旧日的关城。古往今来的幽恨，什么时候才能平息？",
+      "appreciation": "上片以「吹断」写风声之烈，下片用「一抹」「半竿」两个淡量词收住晚烟斜日，苍凉而不浓烈，末句把眼前关城的荒寂推给古今幽恨。",
+      "sources": ["维基文库·饮水词·纳兰性德（https://zh.wikisource.org/wiki/飲水詞）", "识典古籍·浣溪沙·身向云山那畔行（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_hxs3", "title": "浣溪沙（谁念西风独自凉）", "author": "纳兰性德", "dynasty": "清", "stage": "初中",
+      "theme": ["悼亡", "怀人"],
+      "lines": ["谁念西风独自凉", "萧萧黄叶闭疏窗", "沉思往事立残阳", "被酒莫惊春睡重", "赌书消得泼茶香", "当时只道是寻常"],
+      "pinyinLines": ["shuí niàn xī fēng dú zì liáng", "xiāo xiāo huáng yè bì shū chuāng", "chén sī wǎng shì lì cán yáng", "bèi jiǔ mò jīng chūn shuì zhòng", "dǔ shū xiāo de pō chá xiāng", "dāng shí zhǐ dào shì píng cháng"],
+      "variants": [],
+      "notes": [
+        { "word": "疏窗", "gloss": "雕有花纹的窗子。" },
+        { "word": "被酒", "gloss": "醉酒之后。被，此处指带着醉意。" },
+        { "word": "赌书泼茶", "gloss": "用李清照、赵明诚赌书泼茶的典故，指夫妻间的文雅趣事。" }
+      ],
+      "translation": "西风起了，有谁惦记我独自受凉？萧萧黄叶飘落，我掩上稀疏的窗子，在残阳里沉思往事。酒后春睡正浓，莫要惊醒我；当年赌书泼茶，茶香满衣。当时只觉得是寻常小事罢了。",
+      "appreciation": "全词最痛在末句「当时只道是寻常」：回忆里的每件小事越平常，失去后越不可复得；西风黄叶的冷与泼茶的香一对照，悼亡之痛不言自明。",
+      "sources": ["维基文库·饮水词·纳兰性德（https://zh.wikisource.org/wiki/飲水詞）", "识典古籍·浣溪沙·谁念西风独自凉（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_qcs-next-1","type":"next","poemId":"xj2_qcs","difficulty":1,"prompt":"群鸡正乱叫，______。","answer":"客至鸡斗争","options":["客至鸡斗争","驱鸡上树木","始闻叩柴荆","儿童尽东征"],"explain":"出自《羌村三首（其三）》第二句：「客至鸡斗争」，写客人到门时鸡群乱斗的乡居实景。"},
+    {"id":"xj2_qcs-next-2","type":"next","poemId":"xj2_qcs","difficulty":1,"prompt":"驱鸡上树木，______。","answer":"始闻叩柴荆","options":["始闻叩柴荆","父老四五人","手中各有携","群鸡正乱叫"],"explain":"出自《羌村三首（其三）》第四句：「始闻叩柴荆」，鸡静下来才听见叩门声。"},
+    {"id":"xj2_qcs-next-3","type":"next","poemId":"xj2_qcs","difficulty":2,"prompt":"请为父老歌，______。","answer":"艰难愧深情","options":["艰难愧深情","歌罢仰天叹","四座泪纵横","黍地无人耕"],"explain":"出自《羌村三首（其三）》第十四句：「艰难愧深情」，写乱世中愧对父老厚意。"},
+    {"id":"xj2_qcs-fill-1","type":"fill","poemId":"xj2_qcs","difficulty":2,"prompt":"驱鸡上树□","answer":"木","options":["木","林","梢","枝","头","巅"],"explain":"「驱鸡上树木」的「木」字写把鸡赶上树的乡居细节，画面生动。"},
+    {"id":"xj2_qcs-fill-2","type":"fill","poemId":"xj2_qcs","difficulty":2,"prompt":"手中各有□","answer":"携","options":["携","提","物","酒","礼","肴"],"explain":"「手中各有携」的「携」字写父老们各自带着酒食前来慰问。"},
+    {"id":"xj2_qcs-author-1","type":"author","poemId":"xj2_qcs","difficulty":1,"prompt":"《羌村三首（其三）》的作者是？","answer":"杜甫","options":["杜甫","岑参","高适","白居易"],"explain":"《羌村三首》是杜甫至德二载回羌村探家时所作的组诗。"},
+    {"id":"xj2_qcs-meaning-1","type":"meaning","poemId":"xj2_qcs","difficulty":2,"prompt":"「莫辞酒味薄」的「辞」是？","answer":"推辞、嫌弃","options":["推辞、嫌弃","告辞","言辞","躲避"],"explain":"「辞」是推辞、嫌弃，父老请诗人不要嫌酒味薄。"},
+    {"id":"xj2_qcs-judge-1","type":"judge","poemId":"xj2_qcs","difficulty":1,"prompt":"判断：「儿童尽东征」是《羌村三首（其三）》中的句子。","claimLine":"儿童尽东征","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《羌村三首（其三）》第十二句，写年轻人都被征去打仗。"},
+    {"id":"xj2_qcs-judge-2","type":"judge","poemId":"xj2_qcs","difficulty":1,"prompt":"判断：「浓睡不消残酒」是《羌村三首（其三）》中的句子。","claimLine":"浓睡不消残酒","claimOk":false,"answer":"错","options":["对","错"],"explain":"「浓睡不消残酒」出自李清照《如梦令（昨夜雨疏风骤）》，不在《羌村三首（其三）》中。"},
+    {"id":"xj2_qcs-order-1","type":"order","poemId":"xj2_qcs","difficulty":2,"prompt":"把《羌村三首（其三）》的下面四句按原诗顺序排好","items":["艰难愧深情","群鸡正乱叫","四座泪纵横","始闻叩柴荆"],"answer":[1,3,0,2],"options":["艰难愧深情","群鸡正乱叫","四座泪纵横","始闻叩柴荆"],"explain":"原诗顺序：群鸡正乱叫—始闻叩柴荆—艰难愧深情—四座泪纵横。"},
+    {"id":"xj2_qcs-trans-1","type":"trans","poemId":"xj2_qcs","difficulty":2,"prompt":"把鸡赶上树去，才听见有人敲打柴门。","answer":"始闻叩柴荆","options":["始闻叩柴荆","驱鸡上树木","群鸡正乱叫","夜饮东坡醒复醉"],"explain":"「始闻叩柴荆」意为鸡群静下来才听见叩门声。"},
+    {"id":"xj2_qcs-scene-1","type":"scene","poemId":"xj2_qcs","difficulty":2,"prompt":"「莫辞酒味薄，黍地无人耕」写酒味薄的原因是？","answer":"战乱中田地荒芜无人耕种","options":["战乱中田地荒芜无人耕种","主人吝啬舍不得酿酒","酿酒的时间太短","客人太多酒不够喝"],"explain":"黍地无人耕、兵戈未息，酒薄正是农村凋敝的实情。"},
+
+    {"id":"xj2_dl-next-1","type":"next","poemId":"xj2_dl","difficulty":1,"prompt":"花近高楼伤客心，______。","answer":"万方多难此登临","options":["万方多难此登临","锦江春色来天地","北极朝廷终不改","可怜后主还祠庙"],"explain":"出自《登楼》第二句：「万方多难此登临」，点明登楼时的乱世背景。"},
+    {"id":"xj2_dl-next-2","type":"next","poemId":"xj2_dl","difficulty":1,"prompt":"锦江春色来天地，______。","answer":"玉垒浮云变古今","options":["玉垒浮云变古今","西山寇盗莫相侵","日暮聊为梁甫吟","万方多难此登临"],"explain":"出自《登楼》第四句：「玉垒浮云变古今」，以浮云变幻写古今兴亡。"},
+    {"id":"xj2_dl-next-3","type":"next","poemId":"xj2_dl","difficulty":2,"prompt":"北极朝廷终不改，______。","answer":"西山寇盗莫相侵","options":["西山寇盗莫相侵","可怜后主还祠庙","玉垒浮云变古今","花近高楼伤客心"],"explain":"出自《登楼》第六句：「西山寇盗莫相侵」，警告吐蕃不要侵扰。"},
+    {"id":"xj2_dl-fill-1","type":"fill","poemId":"xj2_dl","difficulty":2,"prompt":"万方多难此登□","answer":"临","options":["临","楼","高","览","望","眺"],"explain":"「万方多难此登临」的「临」字是登临之意，点出登楼远望的动作。"},
+    {"id":"xj2_dl-fill-2","type":"fill","poemId":"xj2_dl","difficulty":2,"prompt":"玉垒浮云变古□","answer":"今","options":["今","往","旧","史","事","时"],"explain":"「玉垒浮云变古今」的「今」字与「古」对举，写世事变幻不定。"},
+    {"id":"xj2_dl-author-1","type":"author","poemId":"xj2_dl","difficulty":1,"prompt":"《登楼》是哪个时期的作品？","answer":"唐","options":["唐","宋","元","明"],"explain":"《登楼》是唐代诗人杜甫在成都所作的七律。"},
+    {"id":"xj2_dl-meaning-1","type":"meaning","poemId":"xj2_dl","difficulty":2,"prompt":"「万方多难此登临」的「万方多难」指？","answer":"各地动荡不安的时局","options":["各地动荡不安的时局","万种方法难以实行","许多人来登楼","路途遥远难行"],"explain":"「万方多难」指安史之乱后各地动荡、外族侵扰的时局。"},
+    {"id":"xj2_dl-judge-1","type":"judge","poemId":"xj2_dl","difficulty":1,"prompt":"判断：「玉垒浮云变古今」是《登楼》中的句子。","claimLine":"玉垒浮云变古今","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《登楼》第四句，写浮云变幻喻古今兴亡。"},
+    {"id":"xj2_dl-judge-2","type":"judge","poemId":"xj2_dl","difficulty":1,"prompt":"判断：「一览众山小」是《登楼》中的句子。","claimLine":"一览众山小","claimOk":false,"answer":"错","options":["对","错"],"explain":"「一览众山小」出自杜甫《望岳》，不在《登楼》中。"},
+    {"id":"xj2_dl-order-1","type":"order","poemId":"xj2_dl","difficulty":2,"prompt":"把《登楼》的下面四句按原诗顺序排好","items":["玉垒浮云变古今","花近高楼伤客心","西山寇盗莫相侵","锦江春色来天地"],"answer":[1,3,0,2],"options":["玉垒浮云变古今","花近高楼伤客心","西山寇盗莫相侵","锦江春色来天地"],"explain":"原诗顺序：花近高楼伤客心—锦江春色来天地—玉垒浮云变古今—西山寇盗莫相侵。"},
+    {"id":"xj2_dl-trans-1","type":"trans","poemId":"xj2_dl","difficulty":2,"prompt":"玉垒山的浮云，古往今来变幻不定。","answer":"玉垒浮云变古今","options":["玉垒浮云变古今","锦江春色来天地","北极朝廷终不改","白云千载空悠悠"],"explain":"「玉垒浮云变古今」意为浮云变幻，正如古今世事无常。"},
+    {"id":"xj2_dl-scene-1","type":"scene","poemId":"xj2_dl","difficulty":2,"prompt":"「花近高楼伤客心」用繁花美景反衬伤心，这种写法是？","answer":"以乐景写哀情","options":["以乐景写哀情","纯客观的白描","托物言志","虚实结合的想象"],"explain":"春色越美反而越伤心，是以乐景写哀情的典型句法。"},
+
+    {"id":"xj2_rml2-next-1","type":"next","poemId":"xj2_rml2","difficulty":1,"prompt":"昨夜雨疏风骤，______。","answer":"浓睡不消残酒","options":["浓睡不消残酒","试问卷帘人","却道海棠依旧","应是绿肥红瘦"],"explain":"出自《如梦令（昨夜雨疏风骤）》第二句：「浓睡不消残酒」，写酒醒后残酒未消。"},
+    {"id":"xj2_rml2-next-2","type":"next","poemId":"xj2_rml2","difficulty":1,"prompt":"试问卷帘人，______。","answer":"却道海棠依旧","options":["却道海棠依旧","应是绿肥红瘦","浓睡不消残酒","知否，知否"],"explain":"出自《如梦令（昨夜雨疏风骤）》第四句：「却道海棠依旧」，侍女漫不经心的回答。"},
+    {"id":"xj2_rml2-next-3","type":"next","poemId":"xj2_rml2","difficulty":2,"prompt":"知否，知否，______。","answer":"应是绿肥红瘦","options":["应是绿肥红瘦","浓睡不消残酒","却道海棠依旧","试问卷帘人"],"explain":"出自《如梦令（昨夜雨疏风骤）》末句：「应是绿肥红瘦」，词人对侍女的纠正。"},
+    {"id":"xj2_rml2-fill-1","type":"fill","poemId":"xj2_rml2","difficulty":2,"prompt":"浓睡不消残□","answer":"酒","options":["酒","梦","愁","睡","香","晕"],"explain":"「浓睡不消残酒」的「酒」字交代昨夜饮酒，残酒未消。"},
+    {"id":"xj2_rml2-fill-2","type":"fill","poemId":"xj2_rml2","difficulty":2,"prompt":"应是绿肥红□","answer":"瘦","options":["瘦","残","稀","落","老","尽"],"explain":"「应是绿肥红瘦」的「瘦」字写红花凋零，与「肥」字对照见惜春。"},
+    {"id":"xj2_rml2-author-1","type":"author","poemId":"xj2_rml2","difficulty":1,"prompt":"《如梦令（昨夜雨疏风骤）》的作者是？","answer":"李清照","options":["李清照","朱敦儒","欧阳修","秦观"],"explain":"《如梦令·昨夜雨疏风骤》是李清照早期的惜春名作。"},
+    {"id":"xj2_rml2-meaning-1","type":"meaning","poemId":"xj2_rml2","difficulty":2,"prompt":"「绿肥红瘦」的意思是？","answer":"绿叶繁茂而红花凋零","options":["绿叶繁茂而红花凋零","叶子肥大花枝纤细","雨水多而花期短","春色浓而秋意淡"],"explain":"「绿肥红瘦」指雨后绿叶更盛、红花被风雨打残。"},
+    {"id":"xj2_rml2-judge-1","type":"judge","poemId":"xj2_rml2","difficulty":1,"prompt":"判断：「应是绿肥红瘦」是《如梦令（昨夜雨疏风骤）》中的句子。","claimLine":"应是绿肥红瘦","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《如梦令（昨夜雨疏风骤）》末句，是千古名句。"},
+    {"id":"xj2_rml2-judge-2","type":"judge","poemId":"xj2_rml2","difficulty":1,"prompt":"判断：「争渡，争渡」是《如梦令（昨夜雨疏风骤）》中的句子。","claimLine":"争渡，争渡","claimOk":false,"answer":"错","options":["对","错"],"explain":"「争渡，争渡」出自李清照《如梦令（常记溪亭日暮）》，不在《昨夜雨疏风骤》一首中。"},
+    {"id":"xj2_rml2-order-1","type":"order","poemId":"xj2_rml2","difficulty":2,"prompt":"把《如梦令（昨夜雨疏风骤）》的下面四句按原诗顺序排好","items":["应是绿肥红瘦","昨夜雨疏风骤","却道海棠依旧","浓睡不消残酒"],"answer":[1,3,2,0],"options":["应是绿肥红瘦","昨夜雨疏风骤","却道海棠依旧","浓睡不消残酒"],"explain":"原词顺序：昨夜雨疏风骤—浓睡不消残酒—却道海棠依旧—应是绿肥红瘦。"},
+    {"id":"xj2_rml2-trans-1","type":"trans","poemId":"xj2_rml2","difficulty":2,"prompt":"她却说海棠花还和从前一样。","answer":"却道海棠依旧","options":["却道海棠依旧","试问卷帘人","浓睡不消残酒","人面不知何处"],"explain":"「却道海棠依旧」意为侍女回答说海棠花依然如旧。"},
+    {"id":"xj2_rml2-scene-1","type":"scene","poemId":"xj2_rml2","difficulty":2,"prompt":"「知否，知否？应是绿肥红瘦」隐含的季节景象是？","answer":"暮春雨后的叶盛花残","options":["暮春雨后的叶盛花残","初春百花初绽","盛夏荷叶田田","深秋黄叶飘零"],"explain":"一夜风雨后海棠花残叶盛，正是暮春景象。"},
+
+    {"id":"xj2_hxs2-next-1","type":"next","poemId":"xj2_hxs2","difficulty":1,"prompt":"身向云山那畔行，______。","answer":"北风吹断马嘶声","options":["北风吹断马嘶声","深秋远塞若为情","半竿斜日旧关城","古今幽恨几时平"],"explain":"出自《浣溪沙（身向云山那畔行）》第二句：「北风吹断马嘶声」，写北风之烈。"},
+    {"id":"xj2_hxs2-next-2","type":"next","poemId":"xj2_hxs2","difficulty":2,"prompt":"北风吹断马嘶声，______。","answer":"深秋远塞若为情","options":["深秋远塞若为情","一抹晚烟荒戍垒","身向云山那畔行","古今幽恨几时平"],"explain":"出自《浣溪沙（身向云山那畔行）》第三句：「深秋远塞若为情」，写远赴边塞的难堪之情。"},
+    {"id":"xj2_hxs2-next-3","type":"next","poemId":"xj2_hxs2","difficulty":1,"prompt":"一抹晚烟荒戍垒，______。","answer":"半竿斜日旧关城","options":["半竿斜日旧关城","古今幽恨几时平","北风吹断马嘶声","深秋远塞若为情"],"explain":"出自《浣溪沙（身向云山那畔行）》第五句：「半竿斜日旧关城」，写斜日照旧关城。"},
+    {"id":"xj2_hxs2-fill-1","type":"fill","poemId":"xj2_hxs2","difficulty":2,"prompt":"一抹晚烟荒戍□","answer":"垒","options":["垒","楼","城","堡","台","营"],"explain":"「一抹晚烟荒戍垒」的「垒」字指边防营垒，荒废在晚烟中。"},
+    {"id":"xj2_hxs2-fill-2","type":"fill","poemId":"xj2_hxs2","difficulty":2,"prompt":"半竿斜日旧关□","answer":"城","options":["城","楼","门","塞","墙","堡"],"explain":"「半竿斜日旧关城」的「城」字收住画面，旧关城沐浴斜日。"},
+    {"id":"xj2_hxs2-author-1","type":"author","poemId":"xj2_hxs2","difficulty":1,"prompt":"《浣溪沙（身向云山那畔行）》的作者是？","answer":"纳兰性德","options":["纳兰性德","苏轼","晏殊","温庭筠"],"explain":"《浣溪沙·身向云山那畔行》是清代词人纳兰性德的边塞行旅词。"},
+    {"id":"xj2_hxs2-meaning-1","type":"meaning","poemId":"xj2_hxs2","difficulty":2,"prompt":"「深秋远塞若为情」的「若为情」是？","answer":"何以为情、情何以堪","options":["何以为情、情何以堪","好像有感情","若要谈感情","若是故人情"],"explain":"「若为情」即何以为情，写远赴边塞难以自遣。"},
+    {"id":"xj2_hxs2-judge-1","type":"judge","poemId":"xj2_hxs2","difficulty":1,"prompt":"判断：「北风吹断马嘶声」是《浣溪沙（身向云山那畔行）》中的句子。","claimLine":"北风吹断马嘶声","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《浣溪沙（身向云山那畔行）》第二句，写北风盖过马嘶。"},
+    {"id":"xj2_hxs2-judge-2","type":"judge","poemId":"xj2_hxs2","difficulty":1,"prompt":"判断：「北风卷地白草折」是《浣溪沙（身向云山那畔行）》中的句子。","claimLine":"北风卷地白草折","claimOk":false,"answer":"错","options":["对","错"],"explain":"「北风卷地白草折」出自岑参《白雪歌送武判官归京》，不在本词中。"},
+    {"id":"xj2_hxs2-order-1","type":"order","poemId":"xj2_hxs2","difficulty":2,"prompt":"把《浣溪沙（身向云山那畔行）》的下面四句按原诗顺序排好","items":["半竿斜日旧关城","身向云山那畔行","古今幽恨几时平","深秋远塞若为情"],"answer":[1,3,0,2],"options":["半竿斜日旧关城","身向云山那畔行","古今幽恨几时平","深秋远塞若为情"],"explain":"原词顺序：身向云山那畔行—深秋远塞若为情—半竿斜日旧关城—古今幽恨几时平。"},
+    {"id":"xj2_hxs2-trans-1","type":"trans","poemId":"xj2_hxs2","difficulty":2,"prompt":"一抹傍晚的烟霭，笼罩着荒凉的边防营垒。","answer":"一抹晚烟荒戍垒","options":["一抹晚烟荒戍垒","半竿斜日旧关城","深秋远塞若为情","长烟落日孤城闭"],"explain":"「一抹晚烟荒戍垒」意为晚烟一抹，营垒荒凉。"},
+    {"id":"xj2_hxs2-scene-1","type":"scene","poemId":"xj2_hxs2","difficulty":2,"prompt":"「一抹晚烟荒戍垒，半竿斜日旧关城」描绘的画面色调是？","answer":"苍凉萧瑟的边塞黄昏","options":["苍凉萧瑟的边塞黄昏","明丽温暖的春日","热闹喧嚣的市集","清幽静谧的山林"],"explain":"晚烟、荒垒、斜日、旧关，构成苍凉萧瑟的边塞黄昏。"},
+
+    {"id":"xj2_hxs3-next-1","type":"next","poemId":"xj2_hxs3","difficulty":1,"prompt":"谁念西风独自凉，______。","answer":"萧萧黄叶闭疏窗","options":["萧萧黄叶闭疏窗","沉思往事立残阳","赌书消得泼茶香","当时只道是寻常"],"explain":"出自《浣溪沙（谁念西风独自凉）》第二句：「萧萧黄叶闭疏窗」，写闭窗独对秋色。"},
+    {"id":"xj2_hxs3-next-2","type":"next","poemId":"xj2_hxs3","difficulty":2,"prompt":"萧萧黄叶闭疏窗，______。","answer":"沉思往事立残阳","options":["沉思往事立残阳","被酒莫惊春睡重","谁念西风独自凉","当时只道是寻常"],"explain":"出自《浣溪沙（谁念西风独自凉）》第三句：「沉思往事立残阳」，写残阳中追忆往事。"},
+    {"id":"xj2_hxs3-next-3","type":"next","poemId":"xj2_hxs3","difficulty":1,"prompt":"被酒莫惊春睡重，______。","answer":"赌书消得泼茶香","options":["赌书消得泼茶香","当时只道是寻常","沉思往事立残阳","萧萧黄叶闭疏窗"],"explain":"出自《浣溪沙（谁念西风独自凉）》第五句：「赌书消得泼茶香」，用赌书泼茶写夫妻雅趣。"},
+    {"id":"xj2_hxs3-fill-1","type":"fill","poemId":"xj2_hxs3","difficulty":2,"prompt":"萧萧黄叶闭疏□","answer":"窗","options":["窗","门","户","帘","轩","堂"],"explain":"「萧萧黄叶闭疏窗」的「窗」字写闭窗独处，把秋色关在窗外。"},
+    {"id":"xj2_hxs3-fill-2","type":"fill","poemId":"xj2_hxs3","difficulty":2,"prompt":"沉思往事立残□","answer":"阳","options":["阳","照","晖","日","霞","影"],"explain":"「沉思往事立残阳」的「阳」字点明伫立残阳、追忆之久。"},
+    {"id":"xj2_hxs3-author-1","type":"author","poemId":"xj2_hxs3","difficulty":1,"prompt":"《浣溪沙（谁念西风独自凉）》是哪个时期的作品？","answer":"清","options":["清","明","宋","元"],"explain":"《浣溪沙·谁念西风独自凉》是清代纳兰性德的悼亡词。"},
+    {"id":"xj2_hxs3-meaning-1","type":"meaning","poemId":"xj2_hxs3","difficulty":2,"prompt":"「赌书消得泼茶香」的「赌书」是？","answer":"比赛记忆书中内容的雅戏","options":["比赛记忆书中内容的雅戏","赌博输掉书本","以书为赌注","读书打赌"],"explain":"「赌书」用李清照、赵明诚典故，指夫妻比赛记忆书中内容的雅戏。"},
+    {"id":"xj2_hxs3-judge-1","type":"judge","poemId":"xj2_hxs3","difficulty":1,"prompt":"判断：「当时只道是寻常」是《浣溪沙（谁念西风独自凉）》中的句子。","claimLine":"当时只道是寻常","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《浣溪沙（谁念西风独自凉）》末句，是纳兰悼亡名句。"},
+    {"id":"xj2_hxs3-judge-2","type":"judge","poemId":"xj2_hxs3","difficulty":1,"prompt":"判断：「也无风雨也无晴」是《浣溪沙（谁念西风独自凉）》中的句子。","claimLine":"也无风雨也无晴","claimOk":false,"answer":"错","options":["对","错"],"explain":"「也无风雨也无晴」出自苏轼《定风波（莫听穿林打叶声）》，不在本词中。"},
+    {"id":"xj2_hxs3-order-1","type":"order","poemId":"xj2_hxs3","difficulty":2,"prompt":"把《浣溪沙（谁念西风独自凉）》的下面四句按原诗顺序排好","items":["当时只道是寻常","谁念西风独自凉","赌书消得泼茶香","沉思往事立残阳"],"answer":[1,3,2,0],"options":["当时只道是寻常","谁念西风独自凉","赌书消得泼茶香","沉思往事立残阳"],"explain":"原词顺序：谁念西风独自凉—沉思往事立残阳—赌书消得泼茶香—当时只道是寻常。"},
+    {"id":"xj2_hxs3-trans-1","type":"trans","poemId":"xj2_hxs3","difficulty":2,"prompt":"在夕阳残照里久久伫立，沉思着往事。","answer":"沉思往事立残阳","options":["沉思往事立残阳","萧萧黄叶闭疏窗","当时只道是寻常","月明直见嵩山雪"],"explain":"「沉思往事立残阳」意为伫立残阳之中追忆往事。"},
+    {"id":"xj2_hxs3-scene-1","type":"scene","poemId":"xj2_hxs3","difficulty":2,"prompt":"「萧萧黄叶闭疏窗，沉思往事立残阳」营造的氛围是？","answer":"深秋黄昏的孤寂追忆","options":["深秋黄昏的孤寂追忆","春日午后的慵懒","盛夏夜晚的清凉","节庆团圆的欢愉"],"explain":"西风、黄叶、疏窗、残阳，层层渲染孤寂的追忆氛围。"}
+  ],
+  "skipped": []
+}

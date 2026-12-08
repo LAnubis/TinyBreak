@@ -1,0 +1,3847 @@
+{
+ "stage": "supplement",
+ "poems": [],
+ "questions": [
+  {
+   "id": "sup_c_tianjingsha_judge1",
+   "type": "judge",
+   "poemId": "c_tianjingsha",
+   "poemTitle": "天净沙·秋思",
+   "poemAuthor": "马致远",
+   "difficulty": 1,
+   "prompt": "判断：「断肠人在天涯」是《天净沙·秋思》中的句子。",
+   "claimLine": "断肠人在天涯",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《天净沙·秋思》第5句：「断肠人在天涯」，漂泊天涯的游子愁肠寸断。"
+  },
+  {
+   "id": "sup_c_tianjingsha_judge2",
+   "type": "judge",
+   "poemId": "c_tianjingsha",
+   "poemTitle": "天净沙·秋思",
+   "poemAuthor": "马致远",
+   "difficulty": 2,
+   "prompt": "判断：「古道西风瘦驴」是《天净沙·秋思》中的句子。",
+   "claimLine": "古道西风瘦驴",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《天净沙·秋思》第3句原句作「古道西风瘦马」，此处「马」误作「驴」，并非原文。"
+  },
+  {
+   "id": "sup_c_tianjingsha_order",
+   "type": "order",
+   "poemId": "c_tianjingsha",
+   "poemTitle": "天净沙·秋思",
+   "poemAuthor": "马致远",
+   "difficulty": 2,
+   "prompt": "把下面四句按《天净沙·秋思》的原诗顺序排好",
+   "items": [
+    "小桥流水人家",
+    "枯藤老树昏鸦",
+    "古道西风瘦马",
+    "断肠人在天涯"
+   ],
+   "answer": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "options": [
+    "小桥流水人家",
+    "枯藤老树昏鸦",
+    "古道西风瘦马",
+    "断肠人在天涯"
+   ],
+   "explain": "出自《天净沙·秋思》，按原诗顺序为：枯藤老树昏鸦 → 小桥流水人家 → 古道西风瘦马 → 断肠人在天涯。五句以意象并置，写深秋游子的羁旅之思。"
+  },
+  {
+   "id": "sup_c_tianjingsha_trans",
+   "type": "trans",
+   "poemId": "c_tianjingsha",
+   "poemTitle": "天净沙·秋思",
+   "poemAuthor": "马致远",
+   "difficulty": 2,
+   "prompt": "那个伤心断肠的人，正漂泊在遥远的天涯。",
+   "answer": "断肠人在天涯",
+   "options": [
+    "断肠人在天涯",
+    "茅飞渡江洒江郊",
+    "双兔傍地走，安能辨我是雄雌",
+    "醉卧沙场君莫笑"
+   ],
+   "explain": "「断肠人在天涯」出自《天净沙·秋思》第5句，漂泊天涯的游子愁肠寸断。"
+  },
+  {
+   "id": "sup_c_tianjingsha_scene",
+   "type": "scene",
+   "poemId": "c_tianjingsha",
+   "poemTitle": "天净沙·秋思",
+   "poemAuthor": "马致远",
+   "difficulty": 2,
+   "prompt": "「枯藤老树昏鸦，小桥流水人家」渲染了什么氛围？",
+   "answer": "萧瑟凄凉的秋意",
+   "options": [
+    "萧瑟凄凉的秋意",
+    "热闹繁华的市井",
+    "生机勃勃的春景",
+    "宁静喜悦的丰收"
+   ],
+   "explain": "出自《天净沙·秋思》第1句：「枯藤老树昏鸦」。枯藤老树昏鸦意象萧瑟，衬游子漂泊之悲。"
+  },
+  {
+   "id": "sup_c_shanpoyang_judge1",
+   "type": "judge",
+   "poemId": "c_shanpoyang",
+   "poemTitle": "山坡羊·潼关怀古",
+   "poemAuthor": "张养浩",
+   "difficulty": 1,
+   "prompt": "判断：「兴，百姓苦」是《山坡羊·潼关怀古》中的句子。",
+   "claimLine": "兴，百姓苦",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《山坡羊·潼关怀古》第8句：「兴，百姓苦」，王朝兴盛，受苦的也是百姓。"
+  },
+  {
+   "id": "sup_c_shanpoyang_judge2",
+   "type": "judge",
+   "poemId": "c_shanpoyang",
+   "poemTitle": "山坡羊·潼关怀古",
+   "poemAuthor": "张养浩",
+   "difficulty": 2,
+   "prompt": "判断：「宫阙万间都做了尘」是《山坡羊·潼关怀古》中的句子。",
+   "claimLine": "宫阙万间都做了尘",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《山坡羊·潼关怀古》第7句原句作「宫阙万间都做了土」，此处「土」误作「尘」，并非原文。"
+  },
+  {
+   "id": "sup_c_shanpoyang_order",
+   "type": "order",
+   "poemId": "c_shanpoyang",
+   "poemTitle": "山坡羊·潼关怀古",
+   "poemAuthor": "张养浩",
+   "difficulty": 2,
+   "prompt": "把下面四句按《山坡羊·潼关怀古》的原诗顺序排好",
+   "items": [
+    "峰峦如聚",
+    "兴，百姓苦",
+    "波涛如怒",
+    "亡，百姓苦"
+   ],
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "options": [
+    "峰峦如聚",
+    "兴，百姓苦",
+    "波涛如怒",
+    "亡，百姓苦"
+   ],
+   "explain": "出自《山坡羊·潼关怀古》，按原诗顺序为：峰峦如聚 → 波涛如怒 → 兴，百姓苦 → 亡，百姓苦。四句写山河形胜，归结为百姓之苦。"
+  },
+  {
+   "id": "sup_c_shanpoyang_trans",
+   "type": "trans",
+   "poemId": "c_shanpoyang",
+   "poemTitle": "山坡羊·潼关怀古",
+   "poemAuthor": "张养浩",
+   "difficulty": 2,
+   "prompt": "王朝兴起的时候，受苦的是老百姓。",
+   "answer": "兴，百姓苦",
+   "options": [
+    "手把文书口称敕",
+    "世味年来薄似纱",
+    "忽魂悸以魄动",
+    "兴，百姓苦"
+   ],
+   "explain": "「兴，百姓苦」出自《山坡羊·潼关怀古》第8句，王朝兴盛，受苦的也是百姓。"
+  },
+  {
+   "id": "sup_c_shanpoyang_scene",
+   "type": "scene",
+   "poemId": "c_shanpoyang",
+   "poemTitle": "山坡羊·潼关怀古",
+   "poemAuthor": "张养浩",
+   "difficulty": 2,
+   "prompt": "「兴，百姓苦；亡，百姓苦」表达了什么主旨？",
+   "answer": "对百姓苦难的深切同情",
+   "options": [
+    "对百姓苦难的深切同情",
+    "对战争胜利的歌颂",
+    "对山水形胜的喜爱",
+    "对建功立业的追求"
+   ],
+   "explain": "出自《山坡羊·潼关怀古》第9句：「亡，百姓苦」。无论朝代兴亡，受苦的都是百姓，一语揭破。"
+  },
+  {
+   "id": "sup_c_jihai_judge1",
+   "type": "judge",
+   "poemId": "c_jihai",
+   "poemTitle": "己亥杂诗（其五）",
+   "poemAuthor": "龚自珍",
+   "difficulty": 1,
+   "prompt": "判断：「化作春泥更护花」是《己亥杂诗（其五）》中的句子。",
+   "claimLine": "化作春泥更护花",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《己亥杂诗（其五）》第4句：「化作春泥更护花」，落花化作春泥，仍然滋养新花。"
+  },
+  {
+   "id": "sup_c_jihai_judge2",
+   "type": "judge",
+   "poemId": "c_jihai",
+   "poemTitle": "己亥杂诗（其五）",
+   "poemAuthor": "龚自珍",
+   "difficulty": 2,
+   "prompt": "判断：「落红不是有情物」是《己亥杂诗（其五）》中的句子。",
+   "claimLine": "落红不是有情物",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《己亥杂诗（其五）》第3句原句作「落红不是无情物」，此处「无」误作「有」，并非原文。"
+  },
+  {
+   "id": "sup_c_jihai_order",
+   "type": "order",
+   "poemId": "c_jihai",
+   "poemTitle": "己亥杂诗（其五）",
+   "poemAuthor": "龚自珍",
+   "difficulty": 2,
+   "prompt": "把下面四句按《己亥杂诗（其五）》的原诗顺序排好",
+   "items": [
+    "吟鞭东指即天涯",
+    "化作春泥更护花",
+    "浩荡离愁白日斜",
+    "落红不是无情物"
+   ],
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "options": [
+    "吟鞭东指即天涯",
+    "化作春泥更护花",
+    "浩荡离愁白日斜",
+    "落红不是无情物"
+   ],
+   "explain": "出自《己亥杂诗（其五）》，按原诗顺序为：浩荡离愁白日斜 → 吟鞭东指即天涯 → 落红不是无情物 → 化作春泥更护花。四句写辞官离京的愁绪与奉献之心。"
+  },
+  {
+   "id": "sup_c_jihai_trans",
+   "type": "trans",
+   "poemId": "c_jihai",
+   "poemTitle": "己亥杂诗（其五）",
+   "poemAuthor": "龚自珍",
+   "difficulty": 2,
+   "prompt": "即使化作春天的泥土，也要去滋养新的花朵。",
+   "answer": "化作春泥更护花",
+   "options": [
+    "欲将轻骑逐",
+    "意恐迟迟归",
+    "山气日夕佳",
+    "化作春泥更护花"
+   ],
+   "explain": "「化作春泥更护花」出自《己亥杂诗（其五）》第4句，落花化作春泥，仍然滋养新花。"
+  },
+  {
+   "id": "sup_c_jihai_scene",
+   "type": "scene",
+   "poemId": "c_jihai",
+   "poemTitle": "己亥杂诗（其五）",
+   "poemAuthor": "龚自珍",
+   "difficulty": 2,
+   "prompt": "「落红不是无情物，化作春泥更护花」寄托了诗人什么志向？",
+   "answer": "虽辞官仍愿奉献",
+   "options": [
+    "虽辞官仍愿奉献",
+    "对落花的怜惜",
+    "向往田园生活",
+    "对友人的思念"
+   ],
+   "explain": "出自《己亥杂诗（其五）》第3句：「落红不是无情物」。以落花自喻，退出官场仍心系国家。"
+  },
+  {
+   "id": "sup_c_wangjiangnan_judge1",
+   "type": "judge",
+   "poemId": "c_wangjiangnan",
+   "poemTitle": "望江南（梳洗罢）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 1,
+   "prompt": "判断：「过尽千帆皆不是」是《望江南（梳洗罢）》中的句子。",
+   "claimLine": "过尽千帆皆不是",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《望江南（梳洗罢）》第3句：「过尽千帆皆不是」，千百只船驶过，都不是心上人的归舟。"
+  },
+  {
+   "id": "sup_c_wangjiangnan_judge2",
+   "type": "judge",
+   "poemId": "c_wangjiangnan",
+   "poemTitle": "望江南（梳洗罢）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 2,
+   "prompt": "判断：「独倚望江阁」是《望江南（梳洗罢）》中的句子。",
+   "claimLine": "独倚望江阁",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《望江南（梳洗罢）》第2句原句作「独倚望江楼」，此处「楼」误作「阁」，并非原文。"
+  },
+  {
+   "id": "sup_c_wangjiangnan_order",
+   "type": "order",
+   "poemId": "c_wangjiangnan",
+   "poemTitle": "望江南（梳洗罢）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 2,
+   "prompt": "把下面四句按《望江南（梳洗罢）》的原诗顺序排好",
+   "items": [
+    "梳洗罢",
+    "肠断白蘋洲",
+    "过尽千帆皆不是",
+    "独倚望江楼"
+   ],
+   "answer": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "options": [
+    "梳洗罢",
+    "肠断白蘋洲",
+    "过尽千帆皆不是",
+    "独倚望江楼"
+   ],
+   "explain": "出自《望江南（梳洗罢）》，按原诗顺序为：梳洗罢 → 独倚望江楼 → 过尽千帆皆不是 → 肠断白蘋洲。五句写思妇倚楼望归帆，失望而肠断。"
+  },
+  {
+   "id": "sup_c_wangjiangnan_trans",
+   "type": "trans",
+   "poemId": "c_wangjiangnan",
+   "poemTitle": "望江南（梳洗罢）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 2,
+   "prompt": "无数只船驶过来了，却没有一艘是等的那条船。",
+   "answer": "过尽千帆皆不是",
+   "options": [
+    "鬓如霜",
+    "洪波涌起",
+    "青楼梦好",
+    "过尽千帆皆不是"
+   ],
+   "explain": "「过尽千帆皆不是」出自《望江南（梳洗罢）》第3句，千百只船驶过，都不是心上人的归舟。"
+  },
+  {
+   "id": "sup_c_wangjiangnan_scene",
+   "type": "scene",
+   "poemId": "c_wangjiangnan",
+   "poemTitle": "望江南（梳洗罢）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 2,
+   "prompt": "「斜晖脉脉水悠悠，肠断白蘋洲」抒发了什么情感？",
+   "answer": "思妇望穿秋水的失落",
+   "options": [
+    "思妇望穿秋水的失落",
+    "渔夫晚归的喜悦",
+    "对江水的赞美",
+    "对友人的挽留"
+   ],
+   "explain": "出自《望江南（梳洗罢）》第4句：「斜晖脉脉水悠悠」。夕阳流水含情脉脉，衬思妇失望之深。"
+  },
+  {
+   "id": "sup_c_wulingchun_judge1",
+   "type": "judge",
+   "poemId": "c_wulingchun",
+   "poemTitle": "武陵春（风住尘香花已尽）",
+   "poemAuthor": "李清照",
+   "difficulty": 1,
+   "prompt": "判断：「载不动许多愁」是《武陵春（风住尘香花已尽）》中的句子。",
+   "claimLine": "载不动许多愁",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《武陵春（风住尘香花已尽）》第8句：「载不动许多愁」，愁绪重得连小船都载不动。"
+  },
+  {
+   "id": "sup_c_wulingchun_judge2",
+   "type": "judge",
+   "poemId": "c_wulingchun",
+   "poemTitle": "武陵春（风住尘香花已尽）",
+   "poemAuthor": "李清照",
+   "difficulty": 2,
+   "prompt": "判断：「物是人非事事了」是《武陵春（风住尘香花已尽）》中的句子。",
+   "claimLine": "物是人非事事了",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《武陵春（风住尘香花已尽）》第3句原句作「物是人非事事休」，此处「休」误作「了」，并非原文。"
+  },
+  {
+   "id": "sup_c_wulingchun_order",
+   "type": "order",
+   "poemId": "c_wulingchun",
+   "poemTitle": "武陵春（风住尘香花已尽）",
+   "poemAuthor": "李清照",
+   "difficulty": 2,
+   "prompt": "把下面四句按《武陵春（风住尘香花已尽）》的原诗顺序排好",
+   "items": [
+    "风住尘香花已尽",
+    "欲语泪先流",
+    "载不动许多愁",
+    "物是人非事事休"
+   ],
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "options": [
+    "风住尘香花已尽",
+    "欲语泪先流",
+    "载不动许多愁",
+    "物是人非事事休"
+   ],
+   "explain": "出自《武陵春（风住尘香花已尽）》，按原诗顺序为：风住尘香花已尽 → 物是人非事事休 → 欲语泪先流 → 载不动许多愁。四句写暮春触景伤情，愁绪化为有重量的实体。"
+  },
+  {
+   "id": "sup_c_wulingchun_trans",
+   "type": "trans",
+   "poemId": "c_wulingchun",
+   "poemTitle": "武陵春（风住尘香花已尽）",
+   "poemAuthor": "李清照",
+   "difficulty": 2,
+   "prompt": "那小船恐怕载不动我这满腔的愁绪。",
+   "answer": "载不动许多愁",
+   "options": [
+    "黑云压城城欲摧",
+    "东船西舫悄无言",
+    "最是一年春好处",
+    "载不动许多愁"
+   ],
+   "explain": "「载不动许多愁」出自《武陵春（风住尘香花已尽）》第8句，愁绪重得连小船都载不动。"
+  },
+  {
+   "id": "sup_c_wulingchun_scene",
+   "type": "scene",
+   "poemId": "c_wulingchun",
+   "poemTitle": "武陵春（风住尘香花已尽）",
+   "poemAuthor": "李清照",
+   "difficulty": 2,
+   "prompt": "「只恐双溪舴艋舟，载不动许多愁」用什么手法写愁？",
+   "answer": "化抽象为具体",
+   "options": [
+    "化抽象为具体",
+    "夸张排比",
+    "借景抒情",
+    "托物言志"
+   ],
+   "explain": "出自《武陵春（风住尘香花已尽）》第7句：「只恐双溪舴艋舟」。把无形的愁写成有重量、载不动的实物。"
+  },
+  {
+   "id": "sup_c_guanju_judge1",
+   "type": "judge",
+   "poemId": "c_guanju",
+   "poemTitle": "关雎",
+   "poemAuthor": "佚名",
+   "difficulty": 1,
+   "prompt": "判断：「窈窕淑女，君子好逑」是《关雎》中的句子。",
+   "claimLine": "窈窕淑女，君子好逑",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《关雎》第2句：「窈窕淑女，君子好逑」，美丽善良的姑娘，是君子的好配偶。"
+  },
+  {
+   "id": "sup_c_guanju_judge2",
+   "type": "judge",
+   "poemId": "c_guanju",
+   "poemTitle": "关雎",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "判断：「求之不得，寤寐思念」是《关雎》中的句子。",
+   "claimLine": "求之不得，寤寐思念",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《关雎》第5句原句作「求之不得，寤寐思服」，此处「服」误作「念」，并非原文。"
+  },
+  {
+   "id": "sup_c_guanju_order",
+   "type": "order",
+   "poemId": "c_guanju",
+   "poemTitle": "关雎",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "把下面四句按《关雎》的原诗顺序排好",
+   "items": [
+    "关关雎鸠，在河之洲",
+    "窈窕淑女，君子好逑",
+    "参差荇菜，左右流之",
+    "窈窕淑女，寤寐求之"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "options": [
+    "关关雎鸠，在河之洲",
+    "窈窕淑女，君子好逑",
+    "参差荇菜，左右流之",
+    "窈窕淑女，寤寐求之"
+   ],
+   "explain": "出自《关雎》，按原诗顺序为：关关雎鸠，在河之洲 → 窈窕淑女，君子好逑 → 参差荇菜，左右流之 → 窈窕淑女，寤寐求之。四句由雎鸠和鸣引出君子对淑女的爱慕。"
+  },
+  {
+   "id": "sup_c_guanju_trans",
+   "type": "trans",
+   "poemId": "c_guanju",
+   "poemTitle": "关雎",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "美丽贤淑的姑娘，正是君子的理想配偶。",
+   "answer": "窈窕淑女，君子好逑",
+   "options": [
+    "窈窕淑女，君子好逑",
+    "万紫千红总是春",
+    "潮平两岸阔",
+    "不可断绝"
+   ],
+   "explain": "「窈窕淑女，君子好逑」出自《关雎》第2句，美丽善良的姑娘，是君子的好配偶。"
+  },
+  {
+   "id": "sup_c_guanju_scene",
+   "type": "scene",
+   "poemId": "c_guanju",
+   "poemTitle": "关雎",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "「求之不得，寤寐思服。悠哉悠哉，辗转反侧」写的是什么状态？",
+   "answer": "求而不得的相思难眠",
+   "options": [
+    "求而不得的相思难眠",
+    "丰收之后的喜悦",
+    "战场上的紧张激烈",
+    "登山途中的疲惫"
+   ],
+   "explain": "出自《关雎》第6句：「悠哉悠哉，辗转反侧」。求之不得便日夜思念，翻来覆去难以入睡。"
+  },
+  {
+   "id": "sup_c_jianjia_judge1",
+   "type": "judge",
+   "poemId": "c_jianjia",
+   "poemTitle": "蒹葭",
+   "poemAuthor": "佚名",
+   "difficulty": 1,
+   "prompt": "判断：「所谓伊人，在水一方」是《蒹葭》中的句子。",
+   "claimLine": "所谓伊人，在水一方",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《蒹葭》第2句：「所谓伊人，在水一方」，所思念的那个人，就在河水的那一方。"
+  },
+  {
+   "id": "sup_c_jianjia_judge2",
+   "type": "judge",
+   "poemId": "c_jianjia",
+   "poemTitle": "蒹葭",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "判断：「关关雎鸠，在河之洲」是《蒹葭》中的句子。",
+   "claimLine": "关关雎鸠，在河之洲",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「关关雎鸠，在河之洲」出自《关雎》（佚名），不是《蒹葭》中的句子。"
+  },
+  {
+   "id": "sup_c_jianjia_order",
+   "type": "order",
+   "poemId": "c_jianjia",
+   "poemTitle": "蒹葭",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "把下面四句按《蒹葭》的原诗顺序排好",
+   "items": [
+    "蒹葭苍苍，白露为霜",
+    "溯洄从之，道阻且长",
+    "溯游从之，宛在水中央",
+    "所谓伊人，在水一方"
+   ],
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "options": [
+    "蒹葭苍苍，白露为霜",
+    "溯洄从之，道阻且长",
+    "溯游从之，宛在水中央",
+    "所谓伊人，在水一方"
+   ],
+   "explain": "出自《蒹葭》，按原诗顺序为：蒹葭苍苍，白露为霜 → 所谓伊人，在水一方 → 溯洄从之，道阻且长 → 溯游从之，宛在水中央。四句写深秋追寻伊人而不可得的怅惘。"
+  },
+  {
+   "id": "sup_c_jianjia_trans",
+   "type": "trans",
+   "poemId": "c_jianjia",
+   "poemTitle": "蒹葭",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "我所思念的人啊，就在河水的那一边。",
+   "answer": "所谓伊人，在水一方",
+   "options": [
+    "又恐琼楼玉宇",
+    "多歧路",
+    "一一风荷举",
+    "所谓伊人，在水一方"
+   ],
+   "explain": "「所谓伊人，在水一方」出自《蒹葭》第2句，所思念的那个人，就在河水的那一方。"
+  },
+  {
+   "id": "sup_c_jianjia_scene",
+   "type": "scene",
+   "poemId": "c_jianjia",
+   "poemTitle": "蒹葭",
+   "poemAuthor": "佚名",
+   "difficulty": 2,
+   "prompt": "「蒹葭苍苍，白露为霜」点明的季节是？",
+   "answer": "深秋",
+   "options": [
+    "深秋",
+    "盛夏",
+    "初春",
+    "隆冬"
+   ],
+   "explain": "出自《蒹葭》第1句：「蒹葭苍苍，白露为霜」。蒹葭苍苍、白露成霜，正是深秋清冷之景。"
+  },
+  {
+   "id": "sup_c_shiwucongjun_judge1",
+   "type": "judge",
+   "poemId": "c_shiwucongjun",
+   "poemTitle": "十五从军征",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "判断：「十五从军征」是《十五从军征》中的句子。",
+   "claimLine": "十五从军征",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《十五从军征》第1句：「十五从军征」，十五岁就被征召去从军打仗。"
+  },
+  {
+   "id": "sup_c_shiwucongjun_judge2",
+   "type": "judge",
+   "poemId": "c_shiwucongjun",
+   "poemTitle": "十五从军征",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "判断：「八十始得回」是《十五从军征》中的句子。",
+   "claimLine": "八十始得回",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《十五从军征》第2句原句作「八十始得归」，此处「归」误作「回」，并非原文。"
+  },
+  {
+   "id": "sup_c_shiwucongjun_order",
+   "type": "order",
+   "poemId": "c_shiwucongjun",
+   "poemTitle": "十五从军征",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "把下面四句按《十五从军征》的原诗顺序排好",
+   "items": [
+    "道逢乡里人",
+    "八十始得归",
+    "家中有阿谁",
+    "十五从军征"
+   ],
+   "answer": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "options": [
+    "道逢乡里人",
+    "八十始得归",
+    "家中有阿谁",
+    "十五从军征"
+   ],
+   "explain": "出自《十五从军征》，按原诗顺序为：十五从军征 → 八十始得归 → 道逢乡里人 → 家中有阿谁。四句写少年从军、暮年才归的悲剧。"
+  },
+  {
+   "id": "sup_c_shiwucongjun_trans",
+   "type": "trans",
+   "poemId": "c_shiwucongjun",
+   "poemTitle": "十五从军征",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "十五岁那年，我就被征召去打仗了。",
+   "answer": "十五从军征",
+   "options": [
+    "若出其里",
+    "卷地风来忽吹散",
+    "一车炭",
+    "十五从军征"
+   ],
+   "explain": "「十五从军征」出自《十五从军征》第1句，十五岁就被征召去从军打仗。"
+  },
+  {
+   "id": "sup_c_shiwucongjun_scene",
+   "type": "scene",
+   "poemId": "c_shiwucongjun",
+   "poemTitle": "十五从军征",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "「兔从狗窦入，雉从梁上飞」描写的是什么景象？",
+   "answer": "家园荒芜破败",
+   "options": [
+    "家园荒芜破败",
+    "庭院热闹欢腾",
+    "战场激烈厮杀",
+    "集市繁华喧闹"
+   ],
+   "explain": "出自《十五从军征》第7句：「兔从狗窦入」。野兔野雉在旧宅出没，写家破人亡的荒凉。"
+  },
+  {
+   "id": "sup_c_guancanghai_judge1",
+   "type": "judge",
+   "poemId": "c_guancanghai",
+   "poemTitle": "观沧海",
+   "poemAuthor": "曹操",
+   "difficulty": 1,
+   "prompt": "判断：「若出其中」是《观沧海》中的句子。",
+   "claimLine": "若出其中",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《观沧海》第10句：「若出其中」，日月的运行，好像都从这大海中升起。"
+  },
+  {
+   "id": "sup_c_guancanghai_judge2",
+   "type": "judge",
+   "poemId": "c_guancanghai",
+   "poemTitle": "观沧海",
+   "poemAuthor": "曹操",
+   "difficulty": 2,
+   "prompt": "判断：「山岛耸峙」是《观沧海》中的句子。",
+   "claimLine": "山岛耸峙",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《观沧海》第4句原句作「山岛竦峙」，此处「竦」误作「耸」，并非原文。"
+  },
+  {
+   "id": "sup_c_guancanghai_order",
+   "type": "order",
+   "poemId": "c_guancanghai",
+   "poemTitle": "观沧海",
+   "poemAuthor": "曹操",
+   "difficulty": 2,
+   "prompt": "把下面四句按《观沧海》的原诗顺序排好",
+   "items": [
+    "洪波涌起",
+    "水何澹澹",
+    "若出其中",
+    "东临碣石"
+   ],
+   "answer": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "options": [
+    "洪波涌起",
+    "水何澹澹",
+    "若出其中",
+    "东临碣石"
+   ],
+   "explain": "出自《观沧海》，按原诗顺序为：东临碣石 → 水何澹澹 → 洪波涌起 → 若出其中。四句写大海苍茫动荡、吞吐日月的气象。"
+  },
+  {
+   "id": "sup_c_guancanghai_trans",
+   "type": "trans",
+   "poemId": "c_guancanghai",
+   "poemTitle": "观沧海",
+   "poemAuthor": "曹操",
+   "difficulty": 2,
+   "prompt": "日月升落，好像都是从这大海中出来的。",
+   "answer": "若出其中",
+   "options": [
+    "若出其中",
+    "孤帆一片日边来",
+    "怀旧空吟闻笛赋",
+    "姑苏城外寒山寺"
+   ],
+   "explain": "「若出其中」出自《观沧海》第10句，日月的运行，好像都从这大海中升起。"
+  },
+  {
+   "id": "sup_c_guancanghai_scene",
+   "type": "scene",
+   "poemId": "c_guancanghai",
+   "poemTitle": "观沧海",
+   "poemAuthor": "曹操",
+   "difficulty": 2,
+   "prompt": "「秋风萧瑟，洪波涌起」写的是大海怎样的景象？",
+   "answer": "秋风中波涛汹涌",
+   "options": [
+    "秋风中波涛汹涌",
+    "春日里风平浪静",
+    "夏日里荷花盛开",
+    "冬日里海面结冰"
+   ],
+   "explain": "出自《观沧海》第7句：「秋风萧瑟」。秋风呼啸，巨浪涌起，写大海的壮阔动荡。"
+  },
+  {
+   "id": "sup_c_yinjiu_judge1",
+   "type": "judge",
+   "poemId": "c_yinjiu",
+   "poemTitle": "饮酒（其五）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 1,
+   "prompt": "判断：「悠然见南山」是《饮酒（其五）》中的句子。",
+   "claimLine": "悠然见南山",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《饮酒（其五）》第6句：「悠然见南山」，悠然自得间，抬头望见远处的南山。"
+  },
+  {
+   "id": "sup_c_yinjiu_judge2",
+   "type": "judge",
+   "poemId": "c_yinjiu",
+   "poemTitle": "饮酒（其五）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 2,
+   "prompt": "判断：「采菊东篱旁」是《饮酒（其五）》中的句子。",
+   "claimLine": "采菊东篱旁",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《饮酒（其五）》第5句原句作「采菊东篱下」，此处「下」误作「旁」，并非原文。"
+  },
+  {
+   "id": "sup_c_yinjiu_order",
+   "type": "order",
+   "poemId": "c_yinjiu",
+   "poemTitle": "饮酒（其五）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 2,
+   "prompt": "把下面四句按《饮酒（其五）》的原诗顺序排好",
+   "items": [
+    "采菊东篱下",
+    "结庐在人境",
+    "悠然见南山",
+    "而无车马喧"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "采菊东篱下",
+    "结庐在人境",
+    "悠然见南山",
+    "而无车马喧"
+   ],
+   "explain": "出自《饮酒（其五）》，按原诗顺序为：结庐在人境 → 而无车马喧 → 采菊东篱下 → 悠然见南山。四句写心远地偏、采菊见山的悠然意趣。"
+  },
+  {
+   "id": "sup_c_yinjiu_trans",
+   "type": "trans",
+   "poemId": "c_yinjiu",
+   "poemTitle": "饮酒（其五）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 2,
+   "prompt": "不经意间，悠然地望见了远处的南山。",
+   "answer": "悠然见南山",
+   "options": [
+    "生当作人杰",
+    "五月渔郎相忆否",
+    "悠然见南山",
+    "大珠小珠落玉盘"
+   ],
+   "explain": "「悠然见南山」出自《饮酒（其五）》第6句，悠然自得间，抬头望见远处的南山。"
+  },
+  {
+   "id": "sup_c_yinjiu_scene",
+   "type": "scene",
+   "poemId": "c_yinjiu",
+   "poemTitle": "饮酒（其五）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 2,
+   "prompt": "「山气日夕佳，飞鸟相与还」寄托了诗人什么心境？",
+   "answer": "归返自然的恬静",
+   "options": [
+    "归返自然的恬静",
+    "对官场的留恋",
+    "对友人的思念",
+    "对时光流逝的焦虑"
+   ],
+   "explain": "出自《饮酒（其五）》第7句：「山气日夕佳」。傍晚山气佳美、飞鸟归巢，喻诗人归田的心境。"
+  },
+  {
+   "id": "sup_c_mulanshi_judge1",
+   "type": "judge",
+   "poemId": "c_mulanshi",
+   "poemTitle": "木兰诗",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 1,
+   "prompt": "判断：「万里赴戎机，关山度若飞」是《木兰诗》中的句子。",
+   "claimLine": "万里赴戎机，关山度若飞",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《木兰诗》第15句：「万里赴戎机，关山度若飞」，远行万里奔赴战事，像飞一样跨过关塞山岭。"
+  },
+  {
+   "id": "sup_c_mulanshi_judge2",
+   "type": "judge",
+   "poemId": "c_mulanshi",
+   "poemTitle": "木兰诗",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "判断：「朔气传金析，寒光照铁衣」是《木兰诗》中的句子。",
+   "claimLine": "朔气传金析，寒光照铁衣",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《木兰诗》第16句原句作「朔气传金柝，寒光照铁衣」，此处「柝」误作「析」，并非原文。"
+  },
+  {
+   "id": "sup_c_mulanshi_order",
+   "type": "order",
+   "poemId": "c_mulanshi",
+   "poemTitle": "木兰诗",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "把下面四句按《木兰诗》的原诗顺序排好",
+   "items": [
+    "朔气传金柝，寒光照铁衣",
+    "万里赴戎机，关山度若飞",
+    "南市买辔头，北市买长鞭",
+    "东市买骏马，西市买鞍鞯"
+   ],
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "options": [
+    "朔气传金柝，寒光照铁衣",
+    "万里赴戎机，关山度若飞",
+    "南市买辔头，北市买长鞭",
+    "东市买骏马，西市买鞍鞯"
+   ],
+   "explain": "出自《木兰诗》，按原诗顺序为：东市买骏马，西市买鞍鞯 → 南市买辔头，北市买长鞭 → 万里赴戎机，关山度若飞 → 朔气传金柝，寒光照铁衣。四句写木兰买马出征与奔赴战场的矫健。"
+  },
+  {
+   "id": "sup_c_mulanshi_trans",
+   "type": "trans",
+   "poemId": "c_mulanshi",
+   "poemTitle": "木兰诗",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "远行万里投身战事，像飞一样跨过一道道关山。",
+   "answer": "万里赴戎机，关山度若飞",
+   "options": [
+    "能开二月花",
+    "江上往来人",
+    "万里赴戎机，关山度若飞",
+    "浪淘尽"
+   ],
+   "explain": "「万里赴戎机，关山度若飞」出自《木兰诗》第15句，远行万里奔赴战事，像飞一样跨过关塞山岭。"
+  },
+  {
+   "id": "sup_c_mulanshi_scene",
+   "type": "scene",
+   "poemId": "c_mulanshi",
+   "poemTitle": "木兰诗",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "「朔气传金柝，寒光照铁衣」描写的是什么生活？",
+   "answer": "北方军旅的艰苦",
+   "options": [
+    "北方军旅的艰苦",
+    "江南水乡的宁静",
+    "宫廷宴饮的奢华",
+    "田园耕作的繁忙"
+   ],
+   "explain": "出自《木兰诗》第16句：「朔气传金柝，寒光照铁衣」。北方寒气传送打更之声，月光照着铁甲，写军旅苦寒。"
+  },
+  {
+   "id": "sup_c_songdushaofu_judge1",
+   "type": "judge",
+   "poemId": "c_songdushaofu",
+   "poemTitle": "送杜少府之任蜀州",
+   "poemAuthor": "王勃",
+   "difficulty": 1,
+   "prompt": "判断：「海内存知己」是《送杜少府之任蜀州》中的句子。",
+   "claimLine": "海内存知己",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《送杜少府之任蜀州》第5句：「海内存知己」，四海之内都有知心的朋友。"
+  },
+  {
+   "id": "sup_c_songdushaofu_judge2",
+   "type": "judge",
+   "poemId": "c_songdushaofu",
+   "poemTitle": "送杜少府之任蜀州",
+   "poemAuthor": "王勃",
+   "difficulty": 2,
+   "prompt": "判断：「无为在歧途」是《送杜少府之任蜀州》中的句子。",
+   "claimLine": "无为在歧途",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《送杜少府之任蜀州》第7句原句作「无为在歧路」，此处「路」误作「途」，并非原文。"
+  },
+  {
+   "id": "sup_c_songdushaofu_order",
+   "type": "order",
+   "poemId": "c_songdushaofu",
+   "poemTitle": "送杜少府之任蜀州",
+   "poemAuthor": "王勃",
+   "difficulty": 2,
+   "prompt": "把下面四句按《送杜少府之任蜀州》的原诗顺序排好",
+   "items": [
+    "与君离别意",
+    "儿女共沾巾",
+    "天涯若比邻",
+    "城阙辅三秦"
+   ],
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "options": [
+    "与君离别意",
+    "儿女共沾巾",
+    "天涯若比邻",
+    "城阙辅三秦"
+   ],
+   "explain": "出自《送杜少府之任蜀州》，按原诗顺序为：城阙辅三秦 → 与君离别意 → 天涯若比邻 → 儿女共沾巾。四句写送别勉慰，一洗悲酸之气。"
+  },
+  {
+   "id": "sup_c_songdushaofu_trans",
+   "type": "trans",
+   "poemId": "c_songdushaofu",
+   "poemTitle": "送杜少府之任蜀州",
+   "poemAuthor": "王勃",
+   "difficulty": 2,
+   "prompt": "只要四海之内有知心的朋友。",
+   "answer": "海内存知己",
+   "options": [
+    "曲终收拨当心画",
+    "子规声里雨如烟",
+    "海内存知己",
+    "何日去"
+   ],
+   "explain": "「海内存知己」出自《送杜少府之任蜀州》第5句，四海之内都有知心的朋友。"
+  },
+  {
+   "id": "sup_c_songdushaofu_scene",
+   "type": "scene",
+   "poemId": "c_songdushaofu",
+   "poemTitle": "送杜少府之任蜀州",
+   "poemAuthor": "王勃",
+   "difficulty": 2,
+   "prompt": "「海内存知己，天涯若比邻」表达了什么观点？",
+   "answer": "真挚友情不受距离阻隔",
+   "options": [
+    "真挚友情不受距离阻隔",
+    "天下没有不散的筵席",
+    "远方的风景更美",
+    "要经常写信联络"
+   ],
+   "explain": "出自《送杜少府之任蜀州》第6句：「天涯若比邻」。只要知己同心，远隔天涯也如近邻。"
+  },
+  {
+   "id": "sup_c_dengyouzhou_judge1",
+   "type": "judge",
+   "poemId": "c_dengyouzhou",
+   "poemTitle": "登幽州台歌",
+   "poemAuthor": "陈子昂",
+   "difficulty": 1,
+   "prompt": "判断：「念天地之悠悠」是《登幽州台歌》中的句子。",
+   "claimLine": "念天地之悠悠",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《登幽州台歌》第3句：「念天地之悠悠」，想到天地广阔、时间悠远无穷。"
+  },
+  {
+   "id": "sup_c_dengyouzhou_judge2",
+   "type": "judge",
+   "poemId": "c_dengyouzhou",
+   "poemTitle": "登幽州台歌",
+   "poemAuthor": "陈子昂",
+   "difficulty": 2,
+   "prompt": "判断：「独怆然而涕落」是《登幽州台歌》中的句子。",
+   "claimLine": "独怆然而涕落",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《登幽州台歌》第4句原句作「独怆然而涕下」，此处「下」误作「落」，并非原文。"
+  },
+  {
+   "id": "sup_c_dengyouzhou_order",
+   "type": "order",
+   "poemId": "c_dengyouzhou",
+   "poemTitle": "登幽州台歌",
+   "poemAuthor": "陈子昂",
+   "difficulty": 2,
+   "prompt": "把下面四句按《登幽州台歌》的原诗顺序排好",
+   "items": [
+    "念天地之悠悠",
+    "前不见古人",
+    "独怆然而涕下",
+    "后不见来者"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "念天地之悠悠",
+    "前不见古人",
+    "独怆然而涕下",
+    "后不见来者"
+   ],
+   "explain": "出自《登幽州台歌》，按原诗顺序为：前不见古人 → 后不见来者 → 念天地之悠悠 → 独怆然而涕下。四句写登台远眺、怀才不遇的孤独悲怆。"
+  },
+  {
+   "id": "sup_c_dengyouzhou_trans",
+   "type": "trans",
+   "poemId": "c_dengyouzhou",
+   "poemTitle": "登幽州台歌",
+   "poemAuthor": "陈子昂",
+   "difficulty": 2,
+   "prompt": "想到天地是这样悠远无穷。",
+   "answer": "念天地之悠悠",
+   "options": [
+    "卷我屋上三重茅",
+    "十年生死两茫茫",
+    "念天地之悠悠",
+    "大漠穷秋塞草腓"
+   ],
+   "explain": "「念天地之悠悠」出自《登幽州台歌》第3句，想到天地广阔、时间悠远无穷。"
+  },
+  {
+   "id": "sup_c_dengyouzhou_scene",
+   "type": "scene",
+   "poemId": "c_dengyouzhou",
+   "poemTitle": "登幽州台歌",
+   "poemAuthor": "陈子昂",
+   "difficulty": 2,
+   "prompt": "「前不见古人，后不见来者」抒发了什么情感？",
+   "answer": "怀才不遇的孤独苦闷",
+   "options": [
+    "怀才不遇的孤独苦闷",
+    "对古代圣贤的崇拜",
+    "对后来者的期待",
+    "登高望远的喜悦"
+   ],
+   "explain": "出自《登幽州台歌》第1句：「前不见古人」。古今茫茫独凭吊，写生不逢时的孤独。"
+  },
+  {
+   "id": "sup_c_cibeigushanxia_judge1",
+   "type": "judge",
+   "poemId": "c_cibeigushanxia",
+   "poemTitle": "次北固山下",
+   "poemAuthor": "王湾",
+   "difficulty": 1,
+   "prompt": "判断：「海日生残夜」是《次北固山下》中的句子。",
+   "claimLine": "海日生残夜",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《次北固山下》第5句：「海日生残夜」，夜还未尽，海上已涌出一轮红日。"
+  },
+  {
+   "id": "sup_c_cibeigushanxia_judge2",
+   "type": "judge",
+   "poemId": "c_cibeigushanxia",
+   "poemTitle": "次北固山下",
+   "poemAuthor": "王湾",
+   "difficulty": 2,
+   "prompt": "判断：「江春入旧岁」是《次北固山下》中的句子。",
+   "claimLine": "江春入旧岁",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《次北固山下》第6句原句作「江春入旧年」，此处「年」误作「岁」，并非原文。"
+  },
+  {
+   "id": "sup_c_cibeigushanxia_order",
+   "type": "order",
+   "poemId": "c_cibeigushanxia",
+   "poemTitle": "次北固山下",
+   "poemAuthor": "王湾",
+   "difficulty": 2,
+   "prompt": "把下面四句按《次北固山下》的原诗顺序排好",
+   "items": [
+    "行舟绿水前",
+    "客路青山外",
+    "江春入旧年",
+    "海日生残夜"
+   ],
+   "answer": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "options": [
+    "行舟绿水前",
+    "客路青山外",
+    "江春入旧年",
+    "海日生残夜"
+   ],
+   "explain": "出自《次北固山下》，按原诗顺序为：客路青山外 → 行舟绿水前 → 海日生残夜 → 江春入旧年。四句写江行所见，含时序更替的乡思。"
+  },
+  {
+   "id": "sup_c_cibeigushanxia_trans",
+   "type": "trans",
+   "poemId": "c_cibeigushanxia",
+   "poemTitle": "次北固山下",
+   "poemAuthor": "王湾",
+   "difficulty": 2,
+   "prompt": "夜色将尽未尽，海面上已升起了红日。",
+   "answer": "海日生残夜",
+   "options": [
+    "海日生残夜",
+    "相看白刃血纷纷",
+    "鼓瑟吹笙",
+    "立根原在破岩中"
+   ],
+   "explain": "「海日生残夜」出自《次北固山下》第5句，夜还未尽，海上已涌出一轮红日。"
+  },
+  {
+   "id": "sup_c_cibeigushanxia_scene",
+   "type": "scene",
+   "poemId": "c_cibeigushanxia",
+   "poemTitle": "次北固山下",
+   "poemAuthor": "王湾",
+   "difficulty": 2,
+   "prompt": "「乡书何处达？归雁洛阳边」借什么寄托乡思？",
+   "answer": "北归的大雁",
+   "options": [
+    "北归的大雁",
+    "西下的夕阳",
+    "江上的孤舟",
+    "驿站的马匹"
+   ],
+   "explain": "出自《次北固山下》第8句：「归雁洛阳边」。托北归大雁捎去家书，寄游子乡思。"
+  },
+  {
+   "id": "sup_c_shizhisaishang_judge1",
+   "type": "judge",
+   "poemId": "c_shizhisaishang",
+   "poemTitle": "使至塞上",
+   "poemAuthor": "王维",
+   "difficulty": 1,
+   "prompt": "判断：「大漠孤烟直」是《使至塞上》中的句子。",
+   "claimLine": "大漠孤烟直",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《使至塞上》第5句：「大漠孤烟直」，沙漠中一缕烽烟笔直地升起。"
+  },
+  {
+   "id": "sup_c_shizhisaishang_judge2",
+   "type": "judge",
+   "poemId": "c_shizhisaishang",
+   "poemTitle": "使至塞上",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "判断：「长河落日红」是《使至塞上》中的句子。",
+   "claimLine": "长河落日红",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《使至塞上》第6句原句作「长河落日圆」，此处「圆」误作「红」，并非原文。"
+  },
+  {
+   "id": "sup_c_shizhisaishang_order",
+   "type": "order",
+   "poemId": "c_shizhisaishang",
+   "poemTitle": "使至塞上",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "把下面四句按《使至塞上》的原诗顺序排好",
+   "items": [
+    "属国过居延",
+    "长河落日圆",
+    "大漠孤烟直",
+    "单车欲问边"
+   ],
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "options": [
+    "属国过居延",
+    "长河落日圆",
+    "大漠孤烟直",
+    "单车欲问边"
+   ],
+   "explain": "出自《使至塞上》，按原诗顺序为：单车欲问边 → 属国过居延 → 大漠孤烟直 → 长河落日圆。四句写奉使出塞所见的雄浑边塞风光。"
+  },
+  {
+   "id": "sup_c_shizhisaishang_trans",
+   "type": "trans",
+   "poemId": "c_shizhisaishang",
+   "poemTitle": "使至塞上",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "浩瀚的沙漠中，一缕烽烟笔直地升上天空。",
+   "answer": "大漠孤烟直",
+   "options": [
+    "云之君兮纷纷而来下",
+    "烽火扬州路",
+    "此地空余黄鹤楼",
+    "大漠孤烟直"
+   ],
+   "explain": "「大漠孤烟直」出自《使至塞上》第5句，沙漠中一缕烽烟笔直地升起。"
+  },
+  {
+   "id": "sup_c_shizhisaishang_scene",
+   "type": "scene",
+   "poemId": "c_shizhisaishang",
+   "poemTitle": "使至塞上",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "「大漠孤烟直，长河落日圆」描绘的是什么地方的风光？",
+   "answer": "西北边塞大漠",
+   "options": [
+    "西北边塞大漠",
+    "江南水乡泽国",
+    "中原沃野田园",
+    "东南沿海渔村"
+   ],
+   "explain": "出自《使至塞上》第6句：「长河落日圆」。大漠、孤烟、长河、落日，尽是边塞雄浑之景。"
+  },
+  {
+   "id": "sup_c_wenchangling_judge1",
+   "type": "judge",
+   "poemId": "c_wenchangling",
+   "poemTitle": "闻王昌龄左迁龙标遥有此寄",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "判断：「我寄愁心与明月」是《闻王昌龄左迁龙标遥有此寄》中的句子。",
+   "claimLine": "我寄愁心与明月",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《闻王昌龄左迁龙标遥有此寄》第3句：「我寄愁心与明月」，把满腔愁思托付给天上的明月。"
+  },
+  {
+   "id": "sup_c_wenchangling_judge2",
+   "type": "judge",
+   "poemId": "c_wenchangling",
+   "poemTitle": "闻王昌龄左迁龙标遥有此寄",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "判断：「随君直到夜郎东」是《闻王昌龄左迁龙标遥有此寄》中的句子。",
+   "claimLine": "随君直到夜郎东",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《闻王昌龄左迁龙标遥有此寄》第4句原句作「随君直到夜郎西」，此处「西」误作「东」，并非原文。"
+  },
+  {
+   "id": "sup_c_wenchangling_order",
+   "type": "order",
+   "poemId": "c_wenchangling",
+   "poemTitle": "闻王昌龄左迁龙标遥有此寄",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "把下面四句按《闻王昌龄左迁龙标遥有此寄》的原诗顺序排好",
+   "items": [
+    "随君直到夜郎西",
+    "杨花落尽子规啼",
+    "我寄愁心与明月",
+    "闻道龙标过五溪"
+   ],
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "options": [
+    "随君直到夜郎西",
+    "杨花落尽子规啼",
+    "我寄愁心与明月",
+    "闻道龙标过五溪"
+   ],
+   "explain": "出自《闻王昌龄左迁龙标遥有此寄》，按原诗顺序为：杨花落尽子规啼 → 闻道龙标过五溪 → 我寄愁心与明月 → 随君直到夜郎西。四句写暮春闻友人被贬，托明月寄情。"
+  },
+  {
+   "id": "sup_c_wenchangling_trans",
+   "type": "trans",
+   "poemId": "c_wenchangling",
+   "poemTitle": "闻王昌龄左迁龙标遥有此寄",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "我把为你担忧的心托付给天上的明月。",
+   "answer": "我寄愁心与明月",
+   "options": [
+    "我寄愁心与明月",
+    "算而今重到须惊",
+    "边庭飘飖那可度",
+    "元嘉草草"
+   ],
+   "explain": "「我寄愁心与明月」出自《闻王昌龄左迁龙标遥有此寄》第3句，把满腔愁思托付给天上的明月。"
+  },
+  {
+   "id": "sup_c_wenchangling_scene",
+   "type": "scene",
+   "poemId": "c_wenchangling",
+   "poemTitle": "闻王昌龄左迁龙标遥有此寄",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "「杨花落尽子规啼」点明的时令是？",
+   "answer": "暮春",
+   "options": [
+    "暮春",
+    "盛夏",
+    "深秋",
+    "隆冬"
+   ],
+   "explain": "出自《闻王昌龄左迁龙标遥有此寄》第1句：「杨花落尽子规啼」。杨花飘尽、杜鹃啼鸣，正是暮春景象。"
+  },
+  {
+   "id": "sup_c_xinglunan_judge1",
+   "type": "judge",
+   "poemId": "c_xinglunan",
+   "poemTitle": "行路难（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "判断：「长风破浪会有时」是《行路难（其一）》中的句子。",
+   "claimLine": "长风破浪会有时",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《行路难（其一）》第12句：「长风破浪会有时」，总有一天能乘长风破万里浪。"
+  },
+  {
+   "id": "sup_c_xinglunan_judge2",
+   "type": "judge",
+   "poemId": "c_xinglunan",
+   "poemTitle": "行路难（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "判断：「直挂云帆济沧洲」是《行路难（其一）》中的句子。",
+   "claimLine": "直挂云帆济沧洲",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《行路难（其一）》第13句原句作「直挂云帆济沧海」，此处「海」误作「洲」，并非原文。"
+  },
+  {
+   "id": "sup_c_xinglunan_order",
+   "type": "order",
+   "poemId": "c_xinglunan",
+   "poemTitle": "行路难（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "把下面四句按《行路难（其一）》的原诗顺序排好",
+   "items": [
+    "直挂云帆济沧海",
+    "将登太行雪满山",
+    "欲渡黄河冰塞川",
+    "长风破浪会有时"
+   ],
+   "answer": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "options": [
+    "直挂云帆济沧海",
+    "将登太行雪满山",
+    "欲渡黄河冰塞川",
+    "长风破浪会有时"
+   ],
+   "explain": "出自《行路难（其一）》，按原诗顺序为：欲渡黄河冰塞川 → 将登太行雪满山 → 长风破浪会有时 → 直挂云帆济沧海。四句写仕途艰难而信念不改的乐观豪情。"
+  },
+  {
+   "id": "sup_c_xinglunan_trans",
+   "type": "trans",
+   "poemId": "c_xinglunan",
+   "poemTitle": "行路难（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "总有一天，我能乘着长风破开万里浪。",
+   "answer": "长风破浪会有时",
+   "options": [
+    "池鱼思故渊",
+    "持节云中",
+    "城春草木深",
+    "长风破浪会有时"
+   ],
+   "explain": "「长风破浪会有时」出自《行路难（其一）》第12句，总有一天能乘长风破万里浪。"
+  },
+  {
+   "id": "sup_c_xinglunan_scene",
+   "type": "scene",
+   "poemId": "c_xinglunan",
+   "poemTitle": "行路难（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 2,
+   "prompt": "「欲渡黄河冰塞川，将登太行雪满山」比喻什么？",
+   "answer": "仕途艰难、前途受阻",
+   "options": [
+    "仕途艰难、前途受阻",
+    "黄河结冰的自然现象",
+    "太行山雪景的壮美",
+    "要渡河登山远行"
+   ],
+   "explain": "出自《行路难（其一）》第5句：「欲渡黄河冰塞川」。冰塞川、雪满山，喻人生道路的重重险阻。"
+  },
+  {
+   "id": "sup_c_huanghelou_judge1",
+   "type": "judge",
+   "poemId": "c_huanghelou",
+   "poemTitle": "黄鹤楼",
+   "poemAuthor": "崔颢",
+   "difficulty": 1,
+   "prompt": "判断：「烟波江上使人愁」是《黄鹤楼》中的句子。",
+   "claimLine": "烟波江上使人愁",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《黄鹤楼》第8句：「烟波江上使人愁」，江上烟波迷蒙，惹起游子的乡愁。"
+  },
+  {
+   "id": "sup_c_huanghelou_judge2",
+   "type": "judge",
+   "poemId": "c_huanghelou",
+   "poemTitle": "黄鹤楼",
+   "poemAuthor": "崔颢",
+   "difficulty": 2,
+   "prompt": "判断：「日暮乡关何处寻」是《黄鹤楼》中的句子。",
+   "claimLine": "日暮乡关何处寻",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《黄鹤楼》第7句原句作「日暮乡关何处是」，此处「是」误作「寻」，并非原文。"
+  },
+  {
+   "id": "sup_c_huanghelou_order",
+   "type": "order",
+   "poemId": "c_huanghelou",
+   "poemTitle": "黄鹤楼",
+   "poemAuthor": "崔颢",
+   "difficulty": 2,
+   "prompt": "把下面四句按《黄鹤楼》的原诗顺序排好",
+   "items": [
+    "昔人已乘黄鹤去",
+    "日暮乡关何处是",
+    "此地空余黄鹤楼",
+    "烟波江上使人愁"
+   ],
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "options": [
+    "昔人已乘黄鹤去",
+    "日暮乡关何处是",
+    "此地空余黄鹤楼",
+    "烟波江上使人愁"
+   ],
+   "explain": "出自《黄鹤楼》，按原诗顺序为：昔人已乘黄鹤去 → 此地空余黄鹤楼 → 日暮乡关何处是 → 烟波江上使人愁。四句从黄鹤楼的传说写到日暮乡愁。"
+  },
+  {
+   "id": "sup_c_huanghelou_trans",
+   "type": "trans",
+   "poemId": "c_huanghelou",
+   "poemTitle": "黄鹤楼",
+   "poemAuthor": "崔颢",
+   "difficulty": 2,
+   "prompt": "江面上烟波茫茫，更增添了人的乡愁。",
+   "answer": "烟波江上使人愁",
+   "options": [
+    "算而今重到须惊",
+    "焜黄华叶衰",
+    "烟波江上使人愁",
+    "安能摧眉折腰事权贵"
+   ],
+   "explain": "「烟波江上使人愁」出自《黄鹤楼》第8句，江上烟波迷蒙，惹起游子的乡愁。"
+  },
+  {
+   "id": "sup_c_huanghelou_scene",
+   "type": "scene",
+   "poemId": "c_huanghelou",
+   "poemTitle": "黄鹤楼",
+   "poemAuthor": "崔颢",
+   "difficulty": 2,
+   "prompt": "「晴川历历汉阳树，芳草萋萋鹦鹉洲」写的是何处的景色？",
+   "answer": "武汉长江边的景象",
+   "options": [
+    "武汉长江边的景象",
+    "南京秦淮河的景象",
+    "杭州西湖的景象",
+    "长安城内的景象"
+   ],
+   "explain": "出自《黄鹤楼》第6句：「芳草萋萋鹦鹉洲」。汉阳树、鹦鹉洲都在长江武汉一带。"
+  },
+  {
+   "id": "sup_c_wangyue_judge1",
+   "type": "judge",
+   "poemId": "c_wangyue",
+   "poemTitle": "望岳",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "判断：「一览众山小」是《望岳》中的句子。",
+   "claimLine": "一览众山小",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《望岳》第8句：「一览众山小」，登顶俯瞰，群山都显得渺小。"
+  },
+  {
+   "id": "sup_c_wangyue_judge2",
+   "type": "judge",
+   "poemId": "c_wangyue",
+   "poemTitle": "望岳",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "判断：「会当凌绝峰」是《望岳》中的句子。",
+   "claimLine": "会当凌绝峰",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《望岳》第7句原句作「会当凌绝顶」，此处「顶」误作「峰」，并非原文。"
+  },
+  {
+   "id": "sup_c_wangyue_order",
+   "type": "order",
+   "poemId": "c_wangyue",
+   "poemTitle": "望岳",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "把下面四句按《望岳》的原诗顺序排好",
+   "items": [
+    "一览众山小",
+    "齐鲁青未了",
+    "岱宗夫如何",
+    "会当凌绝顶"
+   ],
+   "answer": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "options": [
+    "一览众山小",
+    "齐鲁青未了",
+    "岱宗夫如何",
+    "会当凌绝顶"
+   ],
+   "explain": "出自《望岳》，按原诗顺序为：岱宗夫如何 → 齐鲁青未了 → 会当凌绝顶 → 一览众山小。四句写远望泰山，抒发登临绝顶的壮志。"
+  },
+  {
+   "id": "sup_c_wangyue_trans",
+   "type": "trans",
+   "poemId": "c_wangyue",
+   "poemTitle": "望岳",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "站在高处一看，群山都变得矮小了。",
+   "answer": "一览众山小",
+   "options": [
+    "蒹葭苍苍，白露为霜",
+    "只缘身在此山中",
+    "不闻爷娘唤女声，但闻黄河流水鸣溅溅",
+    "一览众山小"
+   ],
+   "explain": "「一览众山小」出自《望岳》第8句，登顶俯瞰，群山都显得渺小。"
+  },
+  {
+   "id": "sup_c_wangyue_scene",
+   "type": "scene",
+   "poemId": "c_wangyue",
+   "poemTitle": "望岳",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "「岱宗夫如何？齐鲁青未了」写泰山的什么特点？",
+   "answer": "山色苍翠、绵延广阔",
+   "options": [
+    "山色苍翠、绵延广阔",
+    "山势险峻难以攀登",
+    "山上寺庙众多",
+    "山中野兽出没"
+   ],
+   "explain": "出自《望岳》第2句：「齐鲁青未了」。泰山青翠的山色在齐鲁大地上绵延不尽。"
+  },
+  {
+   "id": "sup_c_chunwang_judge1",
+   "type": "judge",
+   "poemId": "c_chunwang",
+   "poemTitle": "春望",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "判断：「家书抵万金」是《春望》中的句子。",
+   "claimLine": "家书抵万金",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《春望》第6句：「家书抵万金」，一封家书珍贵得抵得上万两黄金。"
+  },
+  {
+   "id": "sup_c_chunwang_judge2",
+   "type": "judge",
+   "poemId": "c_chunwang",
+   "poemTitle": "春望",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "判断：「白头搔更稀」是《春望》中的句子。",
+   "claimLine": "白头搔更稀",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《春望》第7句原句作「白头搔更短」，此处「短」误作「稀」，并非原文。"
+  },
+  {
+   "id": "sup_c_chunwang_order",
+   "type": "order",
+   "poemId": "c_chunwang",
+   "poemTitle": "春望",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "把下面四句按《春望》的原诗顺序排好",
+   "items": [
+    "国破山河在",
+    "烽火连三月",
+    "家书抵万金",
+    "城春草木深"
+   ],
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "options": [
+    "国破山河在",
+    "烽火连三月",
+    "家书抵万金",
+    "城春草木深"
+   ],
+   "explain": "出自《春望》，按原诗顺序为：国破山河在 → 城春草木深 → 烽火连三月 → 家书抵万金。四句写安史之乱中长安破败、思亲盼信。"
+  },
+  {
+   "id": "sup_c_chunwang_trans",
+   "type": "trans",
+   "poemId": "c_chunwang",
+   "poemTitle": "春望",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "一封家书珍贵得抵得上万两黄金。",
+   "answer": "家书抵万金",
+   "options": [
+    "楼船夜雪瓜洲渡",
+    "明月何时照我还",
+    "家书抵万金",
+    "寒雨连江夜入吴"
+   ],
+   "explain": "「家书抵万金」出自《春望》第6句，一封家书珍贵得抵得上万两黄金。"
+  },
+  {
+   "id": "sup_c_chunwang_scene",
+   "type": "scene",
+   "poemId": "c_chunwang",
+   "poemTitle": "春望",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "「国破山河在，城春草木深」描绘了怎样的景象？",
+   "answer": "国都沦陷、草木荒芜",
+   "options": [
+    "国都沦陷、草木荒芜",
+    "春日繁花似锦",
+    "城中热闹繁华",
+    "山河壮丽如画"
+   ],
+   "explain": "出自《春望》第2句：「城春草木深」。国都破败而草木疯长，写战乱后的荒凉。"
+  },
+  {
+   "id": "sup_c_maowuwei_judge1",
+   "type": "judge",
+   "poemId": "c_maowuwei",
+   "poemTitle": "茅屋为秋风所破歌",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "判断：「安得广厦千万间」是《茅屋为秋风所破歌》中的句子。",
+   "claimLine": "安得广厦千万间",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《茅屋为秋风所破歌》第19句：「安得广厦千万间」，如何能得到千万间宽敞的大屋。"
+  },
+  {
+   "id": "sup_c_maowuwei_judge2",
+   "type": "judge",
+   "poemId": "c_maowuwei",
+   "poemTitle": "茅屋为秋风所破歌",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "判断：「大庇天下寒士俱欢笑」是《茅屋为秋风所破歌》中的句子。",
+   "claimLine": "大庇天下寒士俱欢笑",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《茅屋为秋风所破歌》第20句原句作「大庇天下寒士俱欢颜」，此处「颜」误作「笑」，并非原文。"
+  },
+  {
+   "id": "sup_c_maowuwei_order",
+   "type": "order",
+   "poemId": "c_maowuwei",
+   "poemTitle": "茅屋为秋风所破歌",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "把下面四句按《茅屋为秋风所破歌》的原诗顺序排好",
+   "items": [
+    "大庇天下寒士俱欢颜",
+    "安得广厦千万间",
+    "八月秋高风怒号",
+    "卷我屋上三重茅"
+   ],
+   "answer": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "options": [
+    "大庇天下寒士俱欢颜",
+    "安得广厦千万间",
+    "八月秋高风怒号",
+    "卷我屋上三重茅"
+   ],
+   "explain": "出自《茅屋为秋风所破歌》，按原诗顺序为：八月秋高风怒号 → 卷我屋上三重茅 → 安得广厦千万间 → 大庇天下寒士俱欢颜。四句由秋风破屋写到推己及人的博大胸怀。"
+  },
+  {
+   "id": "sup_c_maowuwei_trans",
+   "type": "trans",
+   "poemId": "c_maowuwei",
+   "poemTitle": "茅屋为秋风所破歌",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "怎样才能得到千万间宽敞的大房子。",
+   "answer": "安得广厦千万间",
+   "options": [
+    "安得广厦千万间",
+    "泪落沾我衣",
+    "方宅十余亩",
+    "无边光景一时新"
+   ],
+   "explain": "「安得广厦千万间」出自《茅屋为秋风所破歌》第19句，如何能得到千万间宽敞的大屋。"
+  },
+  {
+   "id": "sup_c_maowuwei_scene",
+   "type": "scene",
+   "poemId": "c_maowuwei",
+   "poemTitle": "茅屋为秋风所破歌",
+   "poemAuthor": "杜甫",
+   "difficulty": 2,
+   "prompt": "「安得广厦千万间，大庇天下寒士俱欢颜」体现了诗人什么情怀？",
+   "answer": "忧国忧民、推己及人",
+   "options": [
+    "忧国忧民、推己及人",
+    "对豪宅的羡慕",
+    "对寒冷的抱怨",
+    "对邻里的不满"
+   ],
+   "explain": "出自《茅屋为秋风所破歌》第20句：「大庇天下寒士俱欢颜」。宁愿自受冻而愿天下寒士俱得安居。"
+  },
+  {
+   "id": "sup_c_baixuege_judge1",
+   "type": "judge",
+   "poemId": "c_baixuege",
+   "poemTitle": "白雪歌送武判官归京",
+   "poemAuthor": "岑参",
+   "difficulty": 1,
+   "prompt": "判断：「千树万树梨花开」是《白雪歌送武判官归京》中的句子。",
+   "claimLine": "千树万树梨花开",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《白雪歌送武判官归京》第4句：「千树万树梨花开」，漫天雪花挂满枝头，像千万棵梨树开花。"
+  },
+  {
+   "id": "sup_c_baixuege_judge2",
+   "type": "judge",
+   "poemId": "c_baixuege",
+   "poemTitle": "白雪歌送武判官归京",
+   "poemAuthor": "岑参",
+   "difficulty": 2,
+   "prompt": "判断：「胡天八月即飞霜」是《白雪歌送武判官归京》中的句子。",
+   "claimLine": "胡天八月即飞霜",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《白雪歌送武判官归京》第2句原句作「胡天八月即飞雪」，此处「雪」误作「霜」，并非原文。"
+  },
+  {
+   "id": "sup_c_baixuege_order",
+   "type": "order",
+   "poemId": "c_baixuege",
+   "poemTitle": "白雪歌送武判官归京",
+   "poemAuthor": "岑参",
+   "difficulty": 2,
+   "prompt": "把下面四句按《白雪歌送武判官归京》的原诗顺序排好",
+   "items": [
+    "忽如一夜春风来",
+    "千树万树梨花开",
+    "胡天八月即飞雪",
+    "北风卷地白草折"
+   ],
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "options": [
+    "忽如一夜春风来",
+    "千树万树梨花开",
+    "胡天八月即飞雪",
+    "北风卷地白草折"
+   ],
+   "explain": "出自《白雪歌送武判官归京》，按原诗顺序为：北风卷地白草折 → 胡天八月即飞雪 → 忽如一夜春风来 → 千树万树梨花开。四句写塞外八月飞雪，以梨花喻雪。"
+  },
+  {
+   "id": "sup_c_baixuege_trans",
+   "type": "trans",
+   "poemId": "c_baixuege",
+   "poemTitle": "白雪歌送武判官归京",
+   "poemAuthor": "岑参",
+   "difficulty": 2,
+   "prompt": "一夜之间就像春风吹来，千万棵梨树开满了花。",
+   "answer": "千树万树梨花开",
+   "options": [
+    "最爱湖东行不足",
+    "石破天惊逗秋雨",
+    "千树万树梨花开",
+    "上有黄鹂深树鸣"
+   ],
+   "explain": "「千树万树梨花开」出自《白雪歌送武判官归京》第4句，漫天雪花挂满枝头，像千万棵梨树开花。"
+  },
+  {
+   "id": "sup_c_baixuege_scene",
+   "type": "scene",
+   "poemId": "c_baixuege",
+   "poemTitle": "白雪歌送武判官归京",
+   "poemAuthor": "岑参",
+   "difficulty": 2,
+   "prompt": "「风掣红旗冻不翻」侧面写出了什么？",
+   "answer": "边塞奇寒的天气",
+   "options": [
+    "边塞奇寒的天气",
+    "红旗质量很好",
+    "风力非常柔和",
+    "将士们的热情"
+   ],
+   "explain": "出自《白雪歌送武判官归京》第14句：「风掣红旗冻不翻」。红旗冻得不能翻卷，极言边地酷寒。"
+  },
+  {
+   "id": "sup_c_chouletian_judge1",
+   "type": "judge",
+   "poemId": "c_chouletian",
+   "poemTitle": "酬乐天扬州初逢席上见赠",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 1,
+   "prompt": "判断：「病树前头万木春」是《酬乐天扬州初逢席上见赠》中的句子。",
+   "claimLine": "病树前头万木春",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《酬乐天扬州初逢席上见赠》第6句：「病树前头万木春」，枯树前面，万千树木正欣欣向荣。"
+  },
+  {
+   "id": "sup_c_chouletian_judge2",
+   "type": "judge",
+   "poemId": "c_chouletian",
+   "poemTitle": "酬乐天扬州初逢席上见赠",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 2,
+   "prompt": "判断：「沉舟侧畔千帆发」是《酬乐天扬州初逢席上见赠》中的句子。",
+   "claimLine": "沉舟侧畔千帆发",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《酬乐天扬州初逢席上见赠》第5句原句作「沉舟侧畔千帆过」，此处「过」误作「发」，并非原文。"
+  },
+  {
+   "id": "sup_c_chouletian_order",
+   "type": "order",
+   "poemId": "c_chouletian",
+   "poemTitle": "酬乐天扬州初逢席上见赠",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 2,
+   "prompt": "把下面四句按《酬乐天扬州初逢席上见赠》的原诗顺序排好",
+   "items": [
+    "巴山楚水凄凉地",
+    "怀旧空吟闻笛赋",
+    "到乡翻似烂柯人",
+    "二十三年弃置身"
+   ],
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "options": [
+    "巴山楚水凄凉地",
+    "怀旧空吟闻笛赋",
+    "到乡翻似烂柯人",
+    "二十三年弃置身"
+   ],
+   "explain": "出自《酬乐天扬州初逢席上见赠》，按原诗顺序为：巴山楚水凄凉地 → 二十三年弃置身 → 怀旧空吟闻笛赋 → 到乡翻似烂柯人。四句写贬谪归来，以豁达之语作答友人。"
+  },
+  {
+   "id": "sup_c_chouletian_trans",
+   "type": "trans",
+   "poemId": "c_chouletian",
+   "poemTitle": "酬乐天扬州初逢席上见赠",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 2,
+   "prompt": "枯树的前面，万木争春、生机勃勃。",
+   "answer": "病树前头万木春",
+   "options": [
+    "病树前头万木春",
+    "感时花溅泪",
+    "天生我材必有用",
+    "歌声振林樾"
+   ],
+   "explain": "「病树前头万木春」出自《酬乐天扬州初逢席上见赠》第6句，枯树前面，万千树木正欣欣向荣。"
+  },
+  {
+   "id": "sup_c_chouletian_scene",
+   "type": "scene",
+   "poemId": "c_chouletian",
+   "poemTitle": "酬乐天扬州初逢席上见赠",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 2,
+   "prompt": "「沉舟侧畔千帆过，病树前头万木春」蕴含什么哲理？",
+   "answer": "新事物必将取代旧事物",
+   "options": [
+    "新事物必将取代旧事物",
+    "船多了容易翻沉",
+    "生病了要多休息",
+    "春天树木长得快"
+   ],
+   "explain": "出自《酬乐天扬州初逢席上见赠》第5句：「沉舟侧畔千帆过」。沉舟病树喻旧，千帆万木喻新，写新陈代谢之势。"
+  },
+  {
+   "id": "sup_c_maitanweng_judge1",
+   "type": "judge",
+   "poemId": "c_maitanweng",
+   "poemTitle": "卖炭翁",
+   "poemAuthor": "白居易",
+   "difficulty": 1,
+   "prompt": "判断：「心忧炭贱愿天寒」是《卖炭翁》中的句子。",
+   "claimLine": "心忧炭贱愿天寒",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《卖炭翁》第8句：「心忧炭贱愿天寒」，担心炭价低贱，反而盼着天更冷。"
+  },
+  {
+   "id": "sup_c_maitanweng_judge2",
+   "type": "judge",
+   "poemId": "c_maitanweng",
+   "poemTitle": "卖炭翁",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "判断：「满面尘灰烟火气」是《卖炭翁》中的句子。",
+   "claimLine": "满面尘灰烟火气",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《卖炭翁》第3句原句作「满面尘灰烟火色」，此处「色」误作「气」，并非原文。"
+  },
+  {
+   "id": "sup_c_maitanweng_order",
+   "type": "order",
+   "poemId": "c_maitanweng",
+   "poemTitle": "卖炭翁",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "把下面四句按《卖炭翁》的原诗顺序排好",
+   "items": [
+    "两鬓苍苍十指黑",
+    "卖炭翁",
+    "伐薪烧炭南山中",
+    "满面尘灰烟火色"
+   ],
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "options": [
+    "两鬓苍苍十指黑",
+    "卖炭翁",
+    "伐薪烧炭南山中",
+    "满面尘灰烟火色"
+   ],
+   "explain": "出自《卖炭翁》，按原诗顺序为：卖炭翁 → 伐薪烧炭南山中 → 满面尘灰烟火色 → 两鬓苍苍十指黑。四句写烧炭老人劳苦困顿的形象。"
+  },
+  {
+   "id": "sup_c_maitanweng_trans",
+   "type": "trans",
+   "poemId": "c_maitanweng",
+   "poemTitle": "卖炭翁",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "他担心炭卖不上价钱，反而盼着天更冷些。",
+   "answer": "心忧炭贱愿天寒",
+   "options": [
+    "旦辞黄河去，暮至黑山头",
+    "心忧炭贱愿天寒",
+    "悠然见南山",
+    "是离愁"
+   ],
+   "explain": "「心忧炭贱愿天寒」出自《卖炭翁》第8句，担心炭价低贱，反而盼着天更冷。"
+  },
+  {
+   "id": "sup_c_maitanweng_scene",
+   "type": "scene",
+   "poemId": "c_maitanweng",
+   "poemTitle": "卖炭翁",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "「可怜身上衣正单，心忧炭贱愿天寒」的矛盾心理说明了什么？",
+   "answer": "为生计所迫的悲苦",
+   "options": [
+    "为生计所迫的悲苦",
+    "老人喜欢寒冷天气",
+    "炭的价格很高",
+    "老人身体很强壮"
+   ],
+   "explain": "出自《卖炭翁》第7句：「可怜身上衣正单」。衣单却盼天寒，反常心理写尽卖炭翁的辛酸。"
+  },
+  {
+   "id": "sup_c_qiantanghu_judge1",
+   "type": "judge",
+   "poemId": "c_qiantanghu",
+   "poemTitle": "钱塘湖春行",
+   "poemAuthor": "白居易",
+   "difficulty": 1,
+   "prompt": "判断：「几处早莺争暖树」是《钱塘湖春行》中的句子。",
+   "claimLine": "几处早莺争暖树",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《钱塘湖春行》第3句：「几处早莺争暖树」，几处早来的黄莺争着飞向向阳的树。"
+  },
+  {
+   "id": "sup_c_qiantanghu_judge2",
+   "type": "judge",
+   "poemId": "c_qiantanghu",
+   "poemTitle": "钱塘湖春行",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "判断：「谁家新燕衔春泥」是《钱塘湖春行》中的句子。",
+   "claimLine": "谁家新燕衔春泥",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《钱塘湖春行》第4句原句作「谁家新燕啄春泥」，此处「啄」误作「衔」，并非原文。"
+  },
+  {
+   "id": "sup_c_qiantanghu_order",
+   "type": "order",
+   "poemId": "c_qiantanghu",
+   "poemTitle": "钱塘湖春行",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "把下面四句按《钱塘湖春行》的原诗顺序排好",
+   "items": [
+    "水面初平云脚低",
+    "谁家新燕啄春泥",
+    "几处早莺争暖树",
+    "孤山寺北贾亭西"
+   ],
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "options": [
+    "水面初平云脚低",
+    "谁家新燕啄春泥",
+    "几处早莺争暖树",
+    "孤山寺北贾亭西"
+   ],
+   "explain": "出自《钱塘湖春行》，按原诗顺序为：孤山寺北贾亭西 → 水面初平云脚低 → 几处早莺争暖树 → 谁家新燕啄春泥。四句写湖上早春的盎然生机。"
+  },
+  {
+   "id": "sup_c_qiantanghu_trans",
+   "type": "trans",
+   "poemId": "c_qiantanghu",
+   "poemTitle": "钱塘湖春行",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "几处早出的黄莺争着飞上向阳的树枝。",
+   "answer": "几处早莺争暖树",
+   "options": [
+    "正梳妆",
+    "闻道龙标过五溪",
+    "笑语盈盈暗香去",
+    "几处早莺争暖树"
+   ],
+   "explain": "「几处早莺争暖树」出自《钱塘湖春行》第3句，几处早来的黄莺争着飞向向阳的树。"
+  },
+  {
+   "id": "sup_c_qiantanghu_scene",
+   "type": "scene",
+   "poemId": "c_qiantanghu",
+   "poemTitle": "钱塘湖春行",
+   "poemAuthor": "白居易",
+   "difficulty": 2,
+   "prompt": "「乱花渐欲迷人眼，浅草才能没马蹄」写的是什么时候的景色？",
+   "answer": "早春",
+   "options": [
+    "早春",
+    "盛夏",
+    "深秋",
+    "隆冬"
+   ],
+   "explain": "出自《钱塘湖春行》第6句：「浅草才能没马蹄」。花初开、草初生，正是早春湖畔景象。"
+  },
+  {
+   "id": "sup_c_yanmen_judge1",
+   "type": "judge",
+   "poemId": "c_yanmen",
+   "poemTitle": "雁门太守行",
+   "poemAuthor": "李贺",
+   "difficulty": 1,
+   "prompt": "判断：「黑云压城城欲摧」是《雁门太守行》中的句子。",
+   "claimLine": "黑云压城城欲摧",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《雁门太守行》第1句：「黑云压城城欲摧」，敌军如黑云压城，城池将要被攻破。"
+  },
+  {
+   "id": "sup_c_yanmen_judge2",
+   "type": "judge",
+   "poemId": "c_yanmen",
+   "poemTitle": "雁门太守行",
+   "poemAuthor": "李贺",
+   "difficulty": 2,
+   "prompt": "判断：「甲光向日金鳞闪」是《雁门太守行》中的句子。",
+   "claimLine": "甲光向日金鳞闪",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《雁门太守行》第2句原句作「甲光向日金鳞开」，此处「开」误作「闪」，并非原文。"
+  },
+  {
+   "id": "sup_c_yanmen_order",
+   "type": "order",
+   "poemId": "c_yanmen",
+   "poemTitle": "雁门太守行",
+   "poemAuthor": "李贺",
+   "difficulty": 2,
+   "prompt": "把下面四句按《雁门太守行》的原诗顺序排好",
+   "items": [
+    "黑云压城城欲摧",
+    "塞上燕脂凝夜紫",
+    "角声满天秋色里",
+    "甲光向日金鳞开"
+   ],
+   "answer": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "options": [
+    "黑云压城城欲摧",
+    "塞上燕脂凝夜紫",
+    "角声满天秋色里",
+    "甲光向日金鳞开"
+   ],
+   "explain": "出自《雁门太守行》，按原诗顺序为：黑云压城城欲摧 → 甲光向日金鳞开 → 角声满天秋色里 → 塞上燕脂凝夜紫。四句写敌军压城的危急与誓死报国的壮志。"
+  },
+  {
+   "id": "sup_c_yanmen_trans",
+   "type": "trans",
+   "poemId": "c_yanmen",
+   "poemTitle": "雁门太守行",
+   "poemAuthor": "李贺",
+   "difficulty": 2,
+   "prompt": "敌军兵临城下，像黑云压来，城墙快要坍塌。",
+   "answer": "黑云压城城欲摧",
+   "options": [
+    "关关雎鸠，在河之洲",
+    "黑云压城城欲摧",
+    "羁鸟恋旧林",
+    "泉眼无声惜细流"
+   ],
+   "explain": "「黑云压城城欲摧」出自《雁门太守行》第1句，敌军如黑云压城，城池将要被攻破。"
+  },
+  {
+   "id": "sup_c_yanmen_scene",
+   "type": "scene",
+   "poemId": "c_yanmen",
+   "poemTitle": "雁门太守行",
+   "poemAuthor": "李贺",
+   "difficulty": 2,
+   "prompt": "「角声满天秋色里，塞上燕脂凝夜紫」渲染了什么氛围？",
+   "answer": "战场的悲壮惨烈",
+   "options": [
+    "战场的悲壮惨烈",
+    "田园的宁静美好",
+    "宫廷的富丽堂皇",
+    "市井的喧嚣热闹"
+   ],
+   "explain": "出自《雁门太守行》第4句：「塞上燕脂凝夜紫」。号角声中血凝成紫色，写战地的惨烈。"
+  },
+  {
+   "id": "sup_p_jiangnan_judge1",
+   "type": "judge",
+   "poemId": "p_jiangnan",
+   "poemTitle": "江南",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "判断：「莲叶何田田」是《江南》中的句子。",
+   "claimLine": "莲叶何田田",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《江南》第2句：「莲叶何田田」，莲叶浮出水面，多么茂盛饱满。"
+  },
+  {
+   "id": "sup_p_jiangnan_judge2",
+   "type": "judge",
+   "poemId": "p_jiangnan",
+   "poemTitle": "江南",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "判断：「江南可采荷」是《江南》中的句子。",
+   "claimLine": "江南可采荷",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《江南》第1句原句作「江南可采莲」，此处「莲」误作「荷」，并非原文。"
+  },
+  {
+   "id": "sup_p_jiangnan_order",
+   "type": "order",
+   "poemId": "p_jiangnan",
+   "poemTitle": "江南",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "把下面四句按《江南》的原诗顺序排好",
+   "items": [
+    "莲叶何田田",
+    "鱼戏莲叶东",
+    "鱼戏莲叶间",
+    "江南可采莲"
+   ],
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "options": [
+    "莲叶何田田",
+    "鱼戏莲叶东",
+    "鱼戏莲叶间",
+    "江南可采莲"
+   ],
+   "explain": "出自《江南》，按原诗顺序为：江南可采莲 → 莲叶何田田 → 鱼戏莲叶间 → 鱼戏莲叶东。七句写江南采莲时鱼戏莲叶的欢乐。"
+  },
+  {
+   "id": "sup_p_jiangnan_trans",
+   "type": "trans",
+   "poemId": "p_jiangnan",
+   "poemTitle": "江南",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "莲叶浮在水面，长得多么茂盛饱满。",
+   "answer": "莲叶何田田",
+   "options": [
+    "沉舟侧畔千帆过",
+    "莲叶何田田",
+    "日晚倦梳头",
+    "镜中衰鬓已先斑"
+   ],
+   "explain": "「莲叶何田田」出自《江南》第2句，莲叶浮出水面，多么茂盛饱满。"
+  },
+  {
+   "id": "sup_p_jiangnan_scene",
+   "type": "scene",
+   "poemId": "p_jiangnan",
+   "poemTitle": "江南",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "「鱼戏莲叶东，鱼戏莲叶西……」写的是什么情景？",
+   "answer": "鱼儿在莲叶间嬉戏",
+   "options": [
+    "鱼儿在莲叶间嬉戏",
+    "渔夫在湖上划船",
+    "蜻蜓立在荷叶上",
+    "采莲女在对唱山歌"
+   ],
+   "explain": "出自《江南》第4句：「鱼戏莲叶东」。东西南北铺排鱼戏，写采莲时的欢快。"
+  },
+  {
+   "id": "sup_p_changgexing_judge1",
+   "type": "judge",
+   "poemId": "p_changgexing",
+   "poemTitle": "长歌行",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "判断：「少壮不努力」是《长歌行》中的句子。",
+   "claimLine": "少壮不努力",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《长歌行》第9句：「少壮不努力」，年轻力壮时不努力上进。"
+  },
+  {
+   "id": "sup_p_changgexing_judge2",
+   "type": "judge",
+   "poemId": "p_changgexing",
+   "poemTitle": "长歌行",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "判断：「老大空伤悲」是《长歌行》中的句子。",
+   "claimLine": "老大空伤悲",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《长歌行》第10句原句作「老大徒伤悲」，此处「徒」误作「空」，并非原文。"
+  },
+  {
+   "id": "sup_p_changgexing_order",
+   "type": "order",
+   "poemId": "p_changgexing",
+   "poemTitle": "长歌行",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "把下面四句按《长歌行》的原诗顺序排好",
+   "items": [
+    "老大徒伤悲",
+    "少壮不努力",
+    "青青园中葵",
+    "朝露待日晞"
+   ],
+   "answer": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "options": [
+    "老大徒伤悲",
+    "少壮不努力",
+    "青青园中葵",
+    "朝露待日晞"
+   ],
+   "explain": "出自《长歌行》，按原诗顺序为：青青园中葵 → 朝露待日晞 → 少壮不努力 → 老大徒伤悲。十句由园葵朝露起兴，归结为惜时劝学。"
+  },
+  {
+   "id": "sup_p_changgexing_trans",
+   "type": "trans",
+   "poemId": "p_changgexing",
+   "poemTitle": "长歌行",
+   "poemAuthor": "汉乐府",
+   "difficulty": 2,
+   "prompt": "年轻力壮的时候不努力上进。",
+   "answer": "少壮不努力",
+   "options": [
+    "江娥啼竹素女愁",
+    "少壮不努力",
+    "小扣柴扉久不开",
+    "过尽千帆皆不是"
+   ],
+   "explain": "「少壮不努力」出自《长歌行》第9句，年轻力壮时不努力上进。"
+  },
+  {
+   "id": "sup_p_changgexing_scene",
+   "type": "scene",
+   "poemId": "p_changgexing",
+   "poemTitle": "长歌行",
+   "poemAuthor": "汉乐府",
+   "difficulty": 1,
+   "prompt": "「百川东到海，何时复西归」用什么说明时光一去不返？",
+   "answer": "江河东流入海不再返回",
+   "options": [
+    "江河东流入海不再返回",
+    "大海的辽阔宽广",
+    "西边的山峰很高",
+    "船行的速度很慢"
+   ],
+   "explain": "出自《长歌行》第7句：「百川东到海」。以百川入海不回，喻光阴易逝、一去不返。"
+  },
+  {
+   "id": "sup_p_chilege_judge1",
+   "type": "judge",
+   "poemId": "p_chilege",
+   "poemTitle": "敕勒歌",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 1,
+   "prompt": "判断：「天苍苍」是《敕勒歌》中的句子。",
+   "claimLine": "天苍苍",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《敕勒歌》第5句：「天苍苍」，天空苍蓝，旷远无边。"
+  },
+  {
+   "id": "sup_p_chilege_judge2",
+   "type": "judge",
+   "poemId": "p_chilege",
+   "poemTitle": "敕勒歌",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "判断：「风吹草低见牛马」是《敕勒歌》中的句子。",
+   "claimLine": "风吹草低见牛马",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《敕勒歌》第7句原句作「风吹草低见牛羊」，此处「羊」误作「马」，并非原文。"
+  },
+  {
+   "id": "sup_p_chilege_order",
+   "type": "order",
+   "poemId": "p_chilege",
+   "poemTitle": "敕勒歌",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 1,
+   "prompt": "将《敕勒歌》中的下面四句按原诗先后顺序排列",
+   "items": [
+    "野茫茫",
+    "笼盖四野",
+    "天似穹庐",
+    "天苍苍"
+   ],
+   "answer": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "options": [
+    "野茫茫",
+    "笼盖四野",
+    "天似穹庐",
+    "天苍苍"
+   ],
+   "explain": "出自《敕勒歌》，按原诗顺序为：天似穹庐 → 笼盖四野 → 天苍苍 → 野茫茫。四句以穹庐喻天，写草原的苍茫辽阔。"
+  },
+  {
+   "id": "sup_p_chilege_trans",
+   "type": "trans",
+   "poemId": "p_chilege",
+   "poemTitle": "敕勒歌",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 2,
+   "prompt": "天空苍蓝苍蓝的，望不到边际。",
+   "answer": "天苍苍",
+   "options": [
+    "衡阳雁去无留意",
+    "小时不识月",
+    "黑云翻墨未遮山",
+    "天苍苍"
+   ],
+   "explain": "「天苍苍」出自《敕勒歌》第5句，天空苍蓝，旷远无边。"
+  },
+  {
+   "id": "sup_p_chilege_scene",
+   "type": "scene",
+   "poemId": "p_chilege",
+   "poemTitle": "敕勒歌",
+   "poemAuthor": "北朝民歌",
+   "difficulty": 1,
+   "prompt": "「天似穹庐，笼盖四野」把天空比作什么？",
+   "answer": "牧民居住的圆顶帐篷",
+   "options": [
+    "牧民居住的圆顶帐篷",
+    "一口倒扣的大铁锅",
+    "一把撑开的油纸伞",
+    "一顶华丽的官轿"
+   ],
+   "explain": "出自《敕勒歌》第3句：「天似穹庐」。穹庐即蒙古包，喻天空如帐篷笼罩四野。"
+  },
+  {
+   "id": "sup_p_yonge_judge1",
+   "type": "judge",
+   "poemId": "p_yonge",
+   "poemTitle": "咏鹅",
+   "poemAuthor": "骆宾王",
+   "difficulty": 1,
+   "prompt": "判断：「红掌拨清波」是《咏鹅》中的句子。",
+   "claimLine": "红掌拨清波",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《咏鹅》第4句：「红掌拨清波」，红红的脚掌划开清清的水波。"
+  },
+  {
+   "id": "sup_p_yonge_judge2",
+   "type": "judge",
+   "poemId": "p_yonge",
+   "poemTitle": "咏鹅",
+   "poemAuthor": "骆宾王",
+   "difficulty": 2,
+   "prompt": "判断：「曲项向天唱」是《咏鹅》中的句子。",
+   "claimLine": "曲项向天唱",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《咏鹅》第2句原句作「曲项向天歌」，此处「歌」误作「唱」，并非原文。"
+  },
+  {
+   "id": "sup_p_yonge_order",
+   "type": "order",
+   "poemId": "p_yonge",
+   "poemTitle": "咏鹅",
+   "poemAuthor": "骆宾王",
+   "difficulty": 1,
+   "prompt": "将《咏鹅》中的下面四句按原诗先后顺序排列",
+   "items": [
+    "红掌拨清波",
+    "鹅，鹅，鹅",
+    "曲项向天歌",
+    "白毛浮绿水"
+   ],
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "options": [
+    "红掌拨清波",
+    "鹅，鹅，鹅",
+    "曲项向天歌",
+    "白毛浮绿水"
+   ],
+   "explain": "出自《咏鹅》，按原诗顺序为：鹅，鹅，鹅 → 曲项向天歌 → 白毛浮绿水 → 红掌拨清波。四句写白鹅的外形与游姿，色彩明丽。"
+  },
+  {
+   "id": "sup_p_yonge_trans",
+   "type": "trans",
+   "poemId": "p_yonge",
+   "poemTitle": "咏鹅",
+   "poemAuthor": "骆宾王",
+   "difficulty": 2,
+   "prompt": "红红的脚掌在清清的水波里划动。",
+   "answer": "红掌拨清波",
+   "options": [
+    "井上生旅葵",
+    "红掌拨清波",
+    "昆山玉碎凤凰叫",
+    "茅檐长扫净无苔"
+   ],
+   "explain": "「红掌拨清波」出自《咏鹅》第4句，红红的脚掌划开清清的水波。"
+  },
+  {
+   "id": "sup_p_yonge_scene",
+   "type": "scene",
+   "poemId": "p_yonge",
+   "poemTitle": "咏鹅",
+   "poemAuthor": "骆宾王",
+   "difficulty": 1,
+   "prompt": "「鹅，鹅，鹅，曲项向天歌」写白鹅在做什么？",
+   "answer": "弯曲脖子仰头鸣叫",
+   "options": [
+    "弯曲脖子仰头鸣叫",
+    "低头在岸边觅食",
+    "振翅准备起飞",
+    "安静地卧着睡觉"
+   ],
+   "explain": "出自《咏鹅》第2句：「曲项向天歌」。「曲项向天歌」写白鹅弯曲脖子朝天鸣叫。"
+  },
+  {
+   "id": "sup_p_feng1_judge1",
+   "type": "judge",
+   "poemId": "p_feng1",
+   "poemTitle": "风",
+   "poemAuthor": "李峤",
+   "difficulty": 1,
+   "prompt": "判断：「能开二月花」是《风》中的句子。",
+   "claimLine": "能开二月花",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《风》第2句：「能开二月花」，能吹开二月里盛开的百花。"
+  },
+  {
+   "id": "sup_p_feng1_judge2",
+   "type": "judge",
+   "poemId": "p_feng1",
+   "poemTitle": "风",
+   "poemAuthor": "李峤",
+   "difficulty": 2,
+   "prompt": "判断：「解落三秋草」是《风》中的句子。",
+   "claimLine": "解落三秋草",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《风》第1句原句作「解落三秋叶」，此处「叶」误作「草」，并非原文。"
+  },
+  {
+   "id": "sup_p_feng1_order",
+   "type": "order",
+   "poemId": "p_feng1",
+   "poemTitle": "风",
+   "poemAuthor": "李峤",
+   "difficulty": 1,
+   "prompt": "把下面四句按《风》的原诗顺序排好",
+   "items": [
+    "入竹万竿斜",
+    "解落三秋叶",
+    "能开二月花",
+    "过江千尺浪"
+   ],
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "options": [
+    "入竹万竿斜",
+    "解落三秋叶",
+    "能开二月花",
+    "过江千尺浪"
+   ],
+   "explain": "出自《风》，按原诗顺序为：解落三秋叶 → 能开二月花 → 过江千尺浪 → 入竹万竿斜。四句句句写风的作用，却不露一个「风」字。"
+  },
+  {
+   "id": "sup_p_feng1_trans",
+   "type": "trans",
+   "poemId": "p_feng1",
+   "poemTitle": "风",
+   "poemAuthor": "李峤",
+   "difficulty": 2,
+   "prompt": "能吹得二月里百花盛开。",
+   "answer": "能开二月花",
+   "options": [
+    "能开二月花",
+    "野茫茫",
+    "玉壶光转",
+    "春潮带雨晚来急"
+   ],
+   "explain": "「能开二月花」出自《风》第2句，能吹开二月里盛开的百花。"
+  },
+  {
+   "id": "sup_p_feng1_scene",
+   "type": "scene",
+   "poemId": "p_feng1",
+   "poemTitle": "风",
+   "poemAuthor": "李峤",
+   "difficulty": 1,
+   "prompt": "《风》这首诗句句写风，却通篇不出现哪个字？",
+   "answer": "「风」字",
+   "options": [
+    "「风」字",
+    "「花」字",
+    "「秋」字",
+    "「竹」字"
+   ],
+   "explain": "出自《风》第3句：「过江千尺浪」。全诗句句写风的作用，却不露一个「风」字。"
+  },
+  {
+   "id": "sup_p_yongliu_judge1",
+   "type": "judge",
+   "poemId": "p_yongliu",
+   "poemTitle": "咏柳",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "判断：「碧玉妆成一树高」是《咏柳》中的句子。",
+   "claimLine": "碧玉妆成一树高",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《咏柳》第1句：「碧玉妆成一树高」，高高的柳树像碧玉妆饰成的一般。"
+  },
+  {
+   "id": "sup_p_yongliu_judge2",
+   "type": "judge",
+   "poemId": "p_yongliu",
+   "poemTitle": "咏柳",
+   "poemAuthor": "贺知章",
+   "difficulty": 2,
+   "prompt": "判断：「不知细叶谁剪出」是《咏柳》中的句子。",
+   "claimLine": "不知细叶谁剪出",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《咏柳》第3句原句作「不知细叶谁裁出」，此处「裁」误作「剪」，并非原文。"
+  },
+  {
+   "id": "sup_p_yongliu_order",
+   "type": "order",
+   "poemId": "p_yongliu",
+   "poemTitle": "咏柳",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "将《咏柳》中的下面四句按原诗先后顺序排列",
+   "items": [
+    "万条垂下绿丝绦",
+    "不知细叶谁裁出",
+    "二月春风似剪刀",
+    "碧玉妆成一树高"
+   ],
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "options": [
+    "万条垂下绿丝绦",
+    "不知细叶谁裁出",
+    "二月春风似剪刀",
+    "碧玉妆成一树高"
+   ],
+   "explain": "出自《咏柳》，按原诗顺序为：碧玉妆成一树高 → 万条垂下绿丝绦 → 不知细叶谁裁出 → 二月春风似剪刀。四句连用三个比喻，写出柳树的风姿。"
+  },
+  {
+   "id": "sup_p_yongliu_trans",
+   "type": "trans",
+   "poemId": "p_yongliu",
+   "poemTitle": "咏柳",
+   "poemAuthor": "贺知章",
+   "difficulty": 2,
+   "prompt": "高高的柳树，像用碧玉装扮起来一样。",
+   "answer": "碧玉妆成一树高",
+   "options": [
+    "古道西风瘦马",
+    "碧玉妆成一树高",
+    "悠悠我心",
+    "月黑雁飞高"
+   ],
+   "explain": "「碧玉妆成一树高」出自《咏柳》第1句，高高的柳树像碧玉妆饰成的一般。"
+  },
+  {
+   "id": "sup_p_yongliu_scene",
+   "type": "scene",
+   "poemId": "p_yongliu",
+   "poemTitle": "咏柳",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "「不知细叶谁裁出，二月春风似剪刀」把春风比作什么？",
+   "answer": "剪刀",
+   "options": [
+    "剪刀",
+    "梳子",
+    "画笔",
+    "丝线"
+   ],
+   "explain": "出自《咏柳》第3句：「不知细叶谁裁出」。春风如剪，裁出细叶，设想新奇。"
+  },
+  {
+   "id": "sup_p_huixiangoushu_judge1",
+   "type": "judge",
+   "poemId": "p_huixiangoushu",
+   "poemTitle": "回乡偶书",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "判断：「笑问客从何处来」是《回乡偶书》中的句子。",
+   "claimLine": "笑问客从何处来",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《回乡偶书》第4句：「笑问客从何处来」，孩子们笑着问：客人是从哪里来的。"
+  },
+  {
+   "id": "sup_p_huixiangoushu_judge2",
+   "type": "judge",
+   "poemId": "p_huixiangoushu",
+   "poemTitle": "回乡偶书",
+   "poemAuthor": "贺知章",
+   "difficulty": 2,
+   "prompt": "判断：「少小离家老大归」是《回乡偶书》中的句子。",
+   "claimLine": "少小离家老大归",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《回乡偶书》第1句原句作「少小离家老大回」，此处「回」误作「归」，并非原文。"
+  },
+  {
+   "id": "sup_p_huixiangoushu_order",
+   "type": "order",
+   "poemId": "p_huixiangoushu",
+   "poemTitle": "回乡偶书",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "把下面四句按《回乡偶书》的原诗顺序排好",
+   "items": [
+    "笑问客从何处来",
+    "乡音无改鬓毛衰",
+    "儿童相见不相识",
+    "少小离家老大回"
+   ],
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "options": [
+    "笑问客从何处来",
+    "乡音无改鬓毛衰",
+    "儿童相见不相识",
+    "少小离家老大回"
+   ],
+   "explain": "出自《回乡偶书》，按原诗顺序为：少小离家老大回 → 乡音无改鬓毛衰 → 儿童相见不相识 → 笑问客从何处来。四句写久客还乡、物是人非的感慨。"
+  },
+  {
+   "id": "sup_p_huixiangoushu_trans",
+   "type": "trans",
+   "poemId": "p_huixiangoushu",
+   "poemTitle": "回乡偶书",
+   "poemAuthor": "贺知章",
+   "difficulty": 2,
+   "prompt": "孩子们笑着问我：客人是从哪里来的。",
+   "answer": "笑问客从何处来",
+   "options": [
+    "物是人非事事休",
+    "笑问客从何处来",
+    "秋风萧瑟",
+    "空山不见人"
+   ],
+   "explain": "「笑问客从何处来」出自《回乡偶书》第4句，孩子们笑着问：客人是从哪里来的。"
+  },
+  {
+   "id": "sup_p_huixiangoushu_scene",
+   "type": "scene",
+   "poemId": "p_huixiangoushu",
+   "poemTitle": "回乡偶书",
+   "poemAuthor": "贺知章",
+   "difficulty": 1,
+   "prompt": "「少小离家老大回，乡音无改鬓毛衰」写的是什么？",
+   "answer": "久客还乡的衰老之感",
+   "options": [
+    "久客还乡的衰老之感",
+    "少年离家的兴奋",
+    "征战归来的喜悦",
+    "搬家途中的劳累"
+   ],
+   "explain": "出自《回乡偶书》第2句：「乡音无改鬓毛衰」。口音未改而鬓发已白，写岁月流逝。"
+  },
+  {
+   "id": "sup_p_liangzhouci1_judge1",
+   "type": "judge",
+   "poemId": "p_liangzhouci1",
+   "poemTitle": "凉州词（黄河远上白云间）",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "判断：「春风不度玉门关」是《凉州词（黄河远上白云间）》中的句子。",
+   "claimLine": "春风不度玉门关",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《凉州词（黄河远上白云间）》第4句：「春风不度玉门关」，温暖的春风吹不到玉门关外。"
+  },
+  {
+   "id": "sup_p_liangzhouci1_judge2",
+   "type": "judge",
+   "poemId": "p_liangzhouci1",
+   "poemTitle": "凉州词（黄河远上白云间）",
+   "poemAuthor": "王之涣",
+   "difficulty": 2,
+   "prompt": "判断：「一片孤城万仞峰」是《凉州词（黄河远上白云间）》中的句子。",
+   "claimLine": "一片孤城万仞峰",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《凉州词（黄河远上白云间）》第2句原句作「一片孤城万仞山」，此处「山」误作「峰」，并非原文。"
+  },
+  {
+   "id": "sup_p_liangzhouci1_order",
+   "type": "order",
+   "poemId": "p_liangzhouci1",
+   "poemTitle": "凉州词（黄河远上白云间）",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "把下面四句按《凉州词（黄河远上白云间）》的原诗顺序排好",
+   "items": [
+    "羌笛何须怨杨柳",
+    "黄河远上白云间",
+    "春风不度玉门关",
+    "一片孤城万仞山"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "羌笛何须怨杨柳",
+    "黄河远上白云间",
+    "春风不度玉门关",
+    "一片孤城万仞山"
+   ],
+   "explain": "出自《凉州词（黄河远上白云间）》，按原诗顺序为：黄河远上白云间 → 一片孤城万仞山 → 羌笛何须怨杨柳 → 春风不度玉门关。四句写边塞的荒凉与戍卒的哀怨。"
+  },
+  {
+   "id": "sup_p_liangzhouci1_trans",
+   "type": "trans",
+   "poemId": "p_liangzhouci1",
+   "poemTitle": "凉州词（黄河远上白云间）",
+   "poemAuthor": "王之涣",
+   "difficulty": 2,
+   "prompt": "温暖的春风吹不过玉门关。",
+   "answer": "春风不度玉门关",
+   "options": [
+    "春风不度玉门关",
+    "银汉迢迢暗度",
+    "野渡无人舟自横",
+    "黄河入海流"
+   ],
+   "explain": "「春风不度玉门关」出自《凉州词（黄河远上白云间）》第4句，温暖的春风吹不到玉门关外。"
+  },
+  {
+   "id": "sup_p_liangzhouci1_scene",
+   "type": "scene",
+   "poemId": "p_liangzhouci1",
+   "poemTitle": "凉州词（黄河远上白云间）",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "「羌笛何须怨杨柳，春风不度玉门关」抒发了什么？",
+   "answer": "戍边将士的思乡哀怨",
+   "options": [
+    "戍边将士的思乡哀怨",
+    "对羌笛音乐的喜爱",
+    "对杨柳树的赞美",
+    "对春风的期待"
+   ],
+   "explain": "出自《凉州词（黄河远上白云间）》第3句：「羌笛何须怨杨柳」。羌笛《折杨柳》曲勾起乡思，怨关外无春。"
+  },
+  {
+   "id": "sup_p_dengguanque_judge1",
+   "type": "judge",
+   "poemId": "p_dengguanque",
+   "poemTitle": "登鹳雀楼",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "判断：「白日依山尽」是《登鹳雀楼》中的句子。",
+   "claimLine": "白日依山尽",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《登鹳雀楼》第1句：「白日依山尽」，夕阳挨着群山渐渐落下。"
+  },
+  {
+   "id": "sup_p_dengguanque_judge2",
+   "type": "judge",
+   "poemId": "p_dengguanque",
+   "poemTitle": "登鹳雀楼",
+   "poemAuthor": "王之涣",
+   "difficulty": 2,
+   "prompt": "判断：「黄河入海去」是《登鹳雀楼》中的句子。",
+   "claimLine": "黄河入海去",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《登鹳雀楼》第2句原句作「黄河入海流」，此处「流」误作「去」，并非原文。"
+  },
+  {
+   "id": "sup_p_dengguanque_order",
+   "type": "order",
+   "poemId": "p_dengguanque",
+   "poemTitle": "登鹳雀楼",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "将《登鹳雀楼》中的下面四句按原诗先后顺序排列",
+   "items": [
+    "欲穷千里目",
+    "白日依山尽",
+    "黄河入海流",
+    "更上一层楼"
+   ],
+   "answer": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "options": [
+    "欲穷千里目",
+    "白日依山尽",
+    "黄河入海流",
+    "更上一层楼"
+   ],
+   "explain": "出自《登鹳雀楼》，按原诗顺序为：白日依山尽 → 黄河入海流 → 欲穷千里目 → 更上一层楼。四句写登楼所见的壮阔景象与其中哲理。"
+  },
+  {
+   "id": "sup_p_dengguanque_trans",
+   "type": "trans",
+   "poemId": "p_dengguanque",
+   "poemTitle": "登鹳雀楼",
+   "poemAuthor": "王之涣",
+   "difficulty": 2,
+   "prompt": "太阳靠着群山慢慢落下去了。",
+   "answer": "白日依山尽",
+   "options": [
+    "星汉灿烂",
+    "白日依山尽",
+    "胜日寻芳泗水滨",
+    "化作春泥更护花"
+   ],
+   "explain": "「白日依山尽」出自《登鹳雀楼》第1句，夕阳挨着群山渐渐落下。"
+  },
+  {
+   "id": "sup_p_dengguanque_scene",
+   "type": "scene",
+   "poemId": "p_dengguanque",
+   "poemTitle": "登鹳雀楼",
+   "poemAuthor": "王之涣",
+   "difficulty": 1,
+   "prompt": "「白日依山尽，黄河入海流」写的是什么景象？",
+   "answer": "夕阳落山、黄河奔海",
+   "options": [
+    "夕阳落山、黄河奔海",
+    "春日花开、溪水潺潺",
+    "大雪纷飞、江面封冻",
+    "明月高挂、夜色深沉"
+   ],
+   "explain": "出自《登鹳雀楼》第2句：「黄河入海流」。落日依山与大河奔海，气象宏大。"
+  },
+  {
+   "id": "sup_p_chunxiao_judge1",
+   "type": "judge",
+   "poemId": "p_chunxiao",
+   "poemTitle": "春晓",
+   "poemAuthor": "孟浩然",
+   "difficulty": 1,
+   "prompt": "判断：「处处闻啼鸟」是《春晓》中的句子。",
+   "claimLine": "处处闻啼鸟",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《春晓》第2句：「处处闻啼鸟」，四处都听得见鸟儿的啼叫。"
+  },
+  {
+   "id": "sup_p_chunxiao_judge2",
+   "type": "judge",
+   "poemId": "p_chunxiao",
+   "poemTitle": "春晓",
+   "poemAuthor": "孟浩然",
+   "difficulty": 2,
+   "prompt": "判断：「夜来风雨急」是《春晓》中的句子。",
+   "claimLine": "夜来风雨急",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《春晓》第3句原句作「夜来风雨声」，此处「声」误作「急」，并非原文。"
+  },
+  {
+   "id": "sup_p_chunxiao_order",
+   "type": "order",
+   "poemId": "p_chunxiao",
+   "poemTitle": "春晓",
+   "poemAuthor": "孟浩然",
+   "difficulty": 1,
+   "prompt": "将《春晓》中的下面四句按原诗先后顺序排列",
+   "items": [
+    "花落知多少",
+    "处处闻啼鸟",
+    "夜来风雨声",
+    "春眠不觉晓"
+   ],
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "options": [
+    "花落知多少",
+    "处处闻啼鸟",
+    "夜来风雨声",
+    "春眠不觉晓"
+   ],
+   "explain": "出自《春晓》，按原诗顺序为：春眠不觉晓 → 处处闻啼鸟 → 夜来风雨声 → 花落知多少。四句写春晨的听觉感受与惜春之情。"
+  },
+  {
+   "id": "sup_p_chunxiao_trans",
+   "type": "trans",
+   "poemId": "p_chunxiao",
+   "poemTitle": "春晓",
+   "poemAuthor": "孟浩然",
+   "difficulty": 2,
+   "prompt": "醒来只听见四处都有鸟儿在叫。",
+   "answer": "处处闻啼鸟",
+   "options": [
+    "处处闻啼鸟",
+    "斗酒十千恣欢谑",
+    "归雁入胡天",
+    "千里江陵一日还"
+   ],
+   "explain": "「处处闻啼鸟」出自《春晓》第2句，四处都听得见鸟儿的啼叫。"
+  },
+  {
+   "id": "sup_p_chunxiao_scene",
+   "type": "scene",
+   "poemId": "p_chunxiao",
+   "poemTitle": "春晓",
+   "poemAuthor": "孟浩然",
+   "difficulty": 1,
+   "prompt": "「春眠不觉晓」点明了什么时令？",
+   "answer": "春天",
+   "options": [
+    "春天",
+    "夏天",
+    "秋天",
+    "冬天"
+   ],
+   "explain": "出自《春晓》第1句：「春眠不觉晓」。题为《春晓》，写春日睡起不觉天已亮。"
+  },
+  {
+   "id": "sup_p_liangzhouci2_judge1",
+   "type": "judge",
+   "poemId": "p_liangzhouci2",
+   "poemTitle": "凉州词（葡萄美酒夜光杯）",
+   "poemAuthor": "王翰",
+   "difficulty": 1,
+   "prompt": "判断：「古来征战几人回」是《凉州词（葡萄美酒夜光杯）》中的句子。",
+   "claimLine": "古来征战几人回",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《凉州词（葡萄美酒夜光杯）》第4句：「古来征战几人回」，自古出征的人有几个能活着回来。"
+  },
+  {
+   "id": "sup_p_liangzhouci2_judge2",
+   "type": "judge",
+   "poemId": "p_liangzhouci2",
+   "poemTitle": "凉州词（葡萄美酒夜光杯）",
+   "poemAuthor": "王翰",
+   "difficulty": 2,
+   "prompt": "判断：「醉卧沙场君莫怪」是《凉州词（葡萄美酒夜光杯）》中的句子。",
+   "claimLine": "醉卧沙场君莫怪",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《凉州词（葡萄美酒夜光杯）》第3句原句作「醉卧沙场君莫笑」，此处「笑」误作「怪」，并非原文。"
+  },
+  {
+   "id": "sup_p_liangzhouci2_order",
+   "type": "order",
+   "poemId": "p_liangzhouci2",
+   "poemTitle": "凉州词（葡萄美酒夜光杯）",
+   "poemAuthor": "王翰",
+   "difficulty": 1,
+   "prompt": "把下面四句按《凉州词（葡萄美酒夜光杯）》的原诗顺序排好",
+   "items": [
+    "葡萄美酒夜光杯",
+    "醉卧沙场君莫笑",
+    "古来征战几人回",
+    "欲饮琵琶马上催"
+   ],
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "options": [
+    "葡萄美酒夜光杯",
+    "醉卧沙场君莫笑",
+    "古来征战几人回",
+    "欲饮琵琶马上催"
+   ],
+   "explain": "出自《凉州词（葡萄美酒夜光杯）》，按原诗顺序为：葡萄美酒夜光杯 → 欲饮琵琶马上催 → 醉卧沙场君莫笑 → 古来征战几人回。四句写军中豪饮，悲壮而旷达。"
+  },
+  {
+   "id": "sup_p_liangzhouci2_trans",
+   "type": "trans",
+   "poemId": "p_liangzhouci2",
+   "poemTitle": "凉州词（葡萄美酒夜光杯）",
+   "poemAuthor": "王翰",
+   "difficulty": 2,
+   "prompt": "自古以来出征打仗的人有几个能回来。",
+   "answer": "古来征战几人回",
+   "options": [
+    "我劝天公重抖擞",
+    "舍南舍北皆春水",
+    "忙趁东风放纸鸢",
+    "古来征战几人回"
+   ],
+   "explain": "「古来征战几人回」出自《凉州词（葡萄美酒夜光杯）》第4句，自古出征的人有几个能活着回来。"
+  },
+  {
+   "id": "sup_p_liangzhouci2_scene",
+   "type": "scene",
+   "poemId": "p_liangzhouci2",
+   "poemTitle": "凉州词（葡萄美酒夜光杯）",
+   "poemAuthor": "王翰",
+   "difficulty": 1,
+   "prompt": "「葡萄美酒夜光杯，欲饮琵琶马上催」写的是什么场面？",
+   "answer": "边塞军中的豪饮",
+   "options": [
+    "边塞军中的豪饮",
+    "宫廷里的宴乐",
+    "文人的雅集聚会",
+    "婚宴上的喜酒"
+   ],
+   "explain": "出自《凉州词（葡萄美酒夜光杯）》第1句：「葡萄美酒夜光杯」。美酒宝杯、琵琶催饮，写军中宴饮的豪放。"
+  },
+  {
+   "id": "sup_p_chusai_judge1",
+   "type": "judge",
+   "poemId": "p_chusai",
+   "poemTitle": "出塞",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "判断：「不教胡马度阴山」是《出塞》中的句子。",
+   "claimLine": "不教胡马度阴山",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《出塞》第4句：「不教胡马度阴山」，不让敌人的战马越过阴山一步。"
+  },
+  {
+   "id": "sup_p_chusai_judge2",
+   "type": "judge",
+   "poemId": "p_chusai",
+   "poemTitle": "出塞",
+   "poemAuthor": "王昌龄",
+   "difficulty": 2,
+   "prompt": "判断：「万里长征人未归」是《出塞》中的句子。",
+   "claimLine": "万里长征人未归",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《出塞》第2句原句作「万里长征人未还」，此处「还」误作「归」，并非原文。"
+  },
+  {
+   "id": "sup_p_chusai_order",
+   "type": "order",
+   "poemId": "p_chusai",
+   "poemTitle": "出塞",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "把下面四句按《出塞》的原诗顺序排好",
+   "items": [
+    "不教胡马度阴山",
+    "但使龙城飞将在",
+    "秦时明月汉时关",
+    "万里长征人未还"
+   ],
+   "answer": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "options": [
+    "不教胡马度阴山",
+    "但使龙城飞将在",
+    "秦时明月汉时关",
+    "万里长征人未还"
+   ],
+   "explain": "出自《出塞》，按原诗顺序为：秦时明月汉时关 → 万里长征人未还 → 但使龙城飞将在 → 不教胡马度阴山。四句写边塞之思，盼望良将守边。"
+  },
+  {
+   "id": "sup_p_chusai_trans",
+   "type": "trans",
+   "poemId": "p_chusai",
+   "poemTitle": "出塞",
+   "poemAuthor": "王昌龄",
+   "difficulty": 2,
+   "prompt": "绝不让敌人的骑兵越过阴山一步。",
+   "answer": "不教胡马度阴山",
+   "options": [
+    "今上岳阳楼",
+    "家中有阿谁",
+    "不教胡马度阴山",
+    "古道西风瘦马"
+   ],
+   "explain": "「不教胡马度阴山」出自《出塞》第4句，不让敌人的战马越过阴山一步。"
+  },
+  {
+   "id": "sup_p_chusai_scene",
+   "type": "scene",
+   "poemId": "p_chusai",
+   "poemTitle": "出塞",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "「秦时明月汉时关，万里长征人未还」用了什么手法？",
+   "answer": "互文见义",
+   "options": [
+    "互文见义",
+    "夸张比喻",
+    "拟人排比",
+    "借代双关"
+   ],
+   "explain": "出自《出塞》第1句：「秦时明月汉时关」。明月关塞秦汉皆然，时空交织见边患之久。"
+  },
+  {
+   "id": "sup_p_furonglou_judge1",
+   "type": "judge",
+   "poemId": "p_furonglou",
+   "poemTitle": "芙蓉楼送辛渐",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "判断：「一片冰心在玉壶」是《芙蓉楼送辛渐》中的句子。",
+   "claimLine": "一片冰心在玉壶",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《芙蓉楼送辛渐》第4句：「一片冰心在玉壶」，我的心像玉壶中的冰一样纯洁。"
+  },
+  {
+   "id": "sup_p_furonglou_judge2",
+   "type": "judge",
+   "poemId": "p_furonglou",
+   "poemTitle": "芙蓉楼送辛渐",
+   "poemAuthor": "王昌龄",
+   "difficulty": 2,
+   "prompt": "判断：「平明送客楚山独」是《芙蓉楼送辛渐》中的句子。",
+   "claimLine": "平明送客楚山独",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《芙蓉楼送辛渐》第2句原句作「平明送客楚山孤」，此处「孤」误作「独」，并非原文。"
+  },
+  {
+   "id": "sup_p_furonglou_order",
+   "type": "order",
+   "poemId": "p_furonglou",
+   "poemTitle": "芙蓉楼送辛渐",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "把下面四句按《芙蓉楼送辛渐》的原诗顺序排好",
+   "items": [
+    "一片冰心在玉壶",
+    "寒雨连江夜入吴",
+    "洛阳亲友如相问",
+    "平明送客楚山孤"
+   ],
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "options": [
+    "一片冰心在玉壶",
+    "寒雨连江夜入吴",
+    "洛阳亲友如相问",
+    "平明送客楚山孤"
+   ],
+   "explain": "出自《芙蓉楼送辛渐》，按原诗顺序为：寒雨连江夜入吴 → 平明送客楚山孤 → 洛阳亲友如相问 → 一片冰心在玉壶。四句写雨中送别，以冰心自明心迹。"
+  },
+  {
+   "id": "sup_p_furonglou_trans",
+   "type": "trans",
+   "poemId": "p_furonglou",
+   "poemTitle": "芙蓉楼送辛渐",
+   "poemAuthor": "王昌龄",
+   "difficulty": 2,
+   "prompt": "我的心像玉壶里的冰一样晶莹纯洁。",
+   "answer": "一片冰心在玉壶",
+   "options": [
+    "故人西辞黄鹤楼",
+    "一片冰心在玉壶",
+    "新帖绣罗襦",
+    "轻舟已过万重山"
+   ],
+   "explain": "「一片冰心在玉壶」出自《芙蓉楼送辛渐》第4句，我的心像玉壶中的冰一样纯洁。"
+  },
+  {
+   "id": "sup_p_furonglou_scene",
+   "type": "scene",
+   "poemId": "p_furonglou",
+   "poemTitle": "芙蓉楼送辛渐",
+   "poemAuthor": "王昌龄",
+   "difficulty": 1,
+   "prompt": "「寒雨连江夜入吴，平明送客楚山孤」写送别的时间与天气是？",
+   "answer": "秋雨连绵的夜晚到清晨",
+   "options": [
+    "秋雨连绵的夜晚到清晨",
+    "春光明媚的午后",
+    "大雪纷飞的傍晚",
+    "月圆风清的深夜"
+   ],
+   "explain": "出自《芙蓉楼送辛渐》第1句：「寒雨连江夜入吴」。寒雨入夜、平明送客，凄清之景衬离情。"
+  },
+  {
+   "id": "sup_p_luchai_judge1",
+   "type": "judge",
+   "poemId": "p_luchai",
+   "poemTitle": "鹿柴",
+   "poemAuthor": "王维",
+   "difficulty": 1,
+   "prompt": "判断：「返景入深林」是《鹿柴》中的句子。",
+   "claimLine": "返景入深林",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《鹿柴》第3句：「返景入深林」，夕阳返照的光射进深林。"
+  },
+  {
+   "id": "sup_p_luchai_judge2",
+   "type": "judge",
+   "poemId": "p_luchai",
+   "poemTitle": "鹿柴",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "判断：「复照青苔里」是《鹿柴》中的句子。",
+   "claimLine": "复照青苔里",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "《鹿柴》第4句原句作「复照青苔上」，此处「上」误作「里」，并非原文。"
+  },
+  {
+   "id": "sup_p_luchai_order",
+   "type": "order",
+   "poemId": "p_luchai",
+   "poemTitle": "鹿柴",
+   "poemAuthor": "王维",
+   "difficulty": 1,
+   "prompt": "把下面四句按《鹿柴》的原诗顺序排好",
+   "items": [
+    "复照青苔上",
+    "空山不见人",
+    "返景入深林",
+    "但闻人语响"
+   ],
+   "answer": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "options": [
+    "复照青苔上",
+    "空山不见人",
+    "返景入深林",
+    "但闻人语响"
+   ],
+   "explain": "出自《鹿柴》，按原诗顺序为：空山不见人 → 但闻人语响 → 返景入深林 → 复照青苔上。四句写空山深林的幽静与光影。"
+  },
+  {
+   "id": "sup_p_luchai_trans",
+   "type": "trans",
+   "poemId": "p_luchai",
+   "poemTitle": "鹿柴",
+   "poemAuthor": "王维",
+   "difficulty": 2,
+   "prompt": "落日返照的阳光射进幽深的树林。",
+   "answer": "返景入深林",
+   "options": [
+    "露脚斜飞湿寒兔",
+    "闻道龙标过五溪",
+    "海日生残夜",
+    "返景入深林"
+   ],
+   "explain": "「返景入深林」出自《鹿柴》第3句，夕阳返照的光射进深林。"
+  },
+  {
+   "id": "sup_p_luchai_scene",
+   "type": "scene",
+   "poemId": "p_luchai",
+   "poemTitle": "鹿柴",
+   "poemAuthor": "王维",
+   "difficulty": 1,
+   "prompt": "「空山不见人，但闻人语响」用了什么手法写静？",
+   "answer": "以声衬静",
+   "options": [
+    "以声衬静",
+    "夸张对比",
+    "拟人比喻",
+    "借景抒情"
+   ],
+   "explain": "出自《鹿柴》第2句：「但闻人语响」。不见人而闻人语，以声响反衬空山之静。"
+  }
+ ],
+ "skipped": []
+}

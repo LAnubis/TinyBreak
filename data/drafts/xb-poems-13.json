@@ -1,0 +1,1075 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 1/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_jiangnan",
+      "title": "江南",
+      "author": "汉乐府",
+      "dynasty": "汉",
+      "stage": "小学",
+      "theme": [
+        "江南",
+        "采莲"
+      ],
+      "lines": [
+        "江南可采莲",
+        "莲叶何田田",
+        "鱼戏莲叶间",
+        "鱼戏莲叶东",
+        "鱼戏莲叶西",
+        "鱼戏莲叶南",
+        "鱼戏莲叶北"
+      ],
+      "pinyinLines": [
+        "jiāng nán kě cǎi lián",
+        "lián yè hé tián tián",
+        "yú xì lián yè jiān",
+        "yú xì lián yè dōng",
+        "yú xì lián yè xī",
+        "yú xì lián yè nán",
+        "yú xì lián yè běi"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "田田",
+          "gloss": "莲叶茂密挺秀的样子。"
+        },
+        {
+          "word": "何",
+          "gloss": "多么。"
+        },
+        {
+          "word": "戏",
+          "gloss": "嬉戏，玩耍。"
+        }
+      ],
+      "translation": "江南又到了可以采莲的好时节，莲叶长得多么茂盛挺秀。鱼儿在莲叶间嬉戏，一会儿游到东边，一会儿游到西边，一会儿游到南边，一会儿游到北边。",
+      "appreciation": "前两句写莲叶，后五句用「东、西、南、北」四个方位反复吟唱，把鱼儿的自在游动唱成了一支采莲曲。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·江南（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·江南（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_changgexing",
+      "title": "长歌行",
+      "author": "汉乐府",
+      "dynasty": "汉",
+      "stage": "小学",
+      "theme": [
+        "惜时",
+        "乐府"
+      ],
+      "lines": [
+        "青青园中葵",
+        "朝露待日晞",
+        "阳春布德泽",
+        "万物生光辉",
+        "常恐秋节至",
+        "焜黄华叶衰",
+        "百川东到海",
+        "何时复西归",
+        "少壮不努力",
+        "老大徒伤悲"
+      ],
+      "pinyinLines": [
+        "qīng qīng yuán zhōng kuí",
+        "zhāo lù dài rì xī",
+        "yáng chūn bù dé zé",
+        "wàn wù shēng guāng huī",
+        "cháng kǒng qiū jié zhì",
+        "kūn huáng huā yè shuāi",
+        "bǎi chuān dōng dào hǎi",
+        "hé shí fù xī guī",
+        "shào zhuàng bù nǔ lì",
+        "lǎo dà tú shāng bēi"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "晞",
+          "gloss": "晒干。"
+        },
+        {
+          "word": "华",
+          "gloss": "同「花」。"
+        },
+        {
+          "word": "焜黄",
+          "gloss": "草木枯黄的样子。"
+        }
+      ],
+      "translation": "园中的葵菜郁郁葱葱，清晨的露水等待阳光晒干。春天把恩泽洒向大地，万物都焕发出光辉。常常担心秋天一到，花叶就会枯黄衰败。条条大河向东流进大海，什么时候才能再流回来？年轻时不努力，老了只能白白悲伤。",
+      "appreciation": "从园中葵写到百川入海，一层层把时光推向尽头，最后「少壮不努力，老大徒伤悲」一锤定音，景物全成了催人奋进的鼓点。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·长歌行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·长歌行（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chilege",
+      "title": "敕勒歌",
+      "author": "北朝民歌",
+      "dynasty": "南北朝",
+      "stage": "小学",
+      "theme": [
+        "草原",
+        "民歌"
+      ],
+      "lines": [
+        "敕勒川",
+        "阴山下",
+        "天似穹庐",
+        "笼盖四野",
+        "天苍苍",
+        "野茫茫",
+        "风吹草低见牛羊"
+      ],
+      "pinyinLines": [
+        "chì lè chuān",
+        "yīn shān xià",
+        "tiān sì qióng lú",
+        "lǒng gài sì yě",
+        "tiān cāng cāng",
+        "yě máng máng",
+        "fēng chuī cǎo dī xiàn niú yáng"
+      ],
+      "variants": [
+        "「笼盖四野」一作「笼罩四野」"
+      ],
+      "notes": [
+        {
+          "word": "穹庐",
+          "gloss": "毡帐，即蒙古包。"
+        },
+        {
+          "word": "苍苍",
+          "gloss": "青蓝色。"
+        },
+        {
+          "word": "见",
+          "gloss": "同「现」，显露（教材读 xiàn）。"
+        }
+      ],
+      "translation": "敕勒族生活的大平原，就在阴山脚下。天空像一座巨大的毡帐，笼罩着四面八方。天蓝蓝的，草原辽阔无边，风吹草低，成群的牛羊显露出来。",
+      "appreciation": "从大山写到天空，再落到风吹草低的一瞬，二十七个字画出整片草原，最后才让牛羊出场。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·敕勒歌（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·敕勒歌（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yonge",
+      "title": "咏鹅",
+      "author": "骆宾王",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "童趣",
+        "咏物"
+      ],
+      "lines": [
+        "鹅，鹅，鹅",
+        "曲项向天歌",
+        "白毛浮绿水",
+        "红掌拨清波"
+      ],
+      "pinyinLines": [
+        "é, é, é",
+        "qū xiàng xiàng tiān gē",
+        "bái máo fú lǜ shuǐ",
+        "hóng zhǎng bō qīng bō"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "曲项",
+          "gloss": "弯着脖子。"
+        },
+        {
+          "word": "拨",
+          "gloss": "划动。"
+        },
+        {
+          "word": "掌",
+          "gloss": "脚掌。"
+        }
+      ],
+      "translation": "白鹅啊白鹅，弯着脖子朝天歌唱。洁白的羽毛浮在碧绿的水面上，红红的脚掌划开清清的水波。",
+      "appreciation": "三个「鹅」字先声夺人，再用白、绿、红、清四种颜色，把白鹅戏水画成了一幅小画。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·咏鹅（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·咏鹅（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_feng1",
+      "title": "风",
+      "author": "李峤",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "咏物"
+      ],
+      "lines": [
+        "解落三秋叶",
+        "能开二月花",
+        "过江千尺浪",
+        "入竹万竿斜"
+      ],
+      "pinyinLines": [
+        "jiě luò sān qiū yè",
+        "néng kāi èr yuè huā",
+        "guò jiāng qiān chǐ làng",
+        "rù zhú wàn gān xié"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "解落",
+          "gloss": "吹落，散落。"
+        },
+        {
+          "word": "三秋",
+          "gloss": "晚秋，农历九月。"
+        },
+        {
+          "word": "斜",
+          "gloss": "倾斜（今读 xié）。"
+        }
+      ],
+      "translation": "风能吹落晚秋的树叶，能催开早春二月的鲜花。它吹过江面能掀起千尺巨浪，吹进竹林能压斜万竿翠竹。",
+      "appreciation": "全诗没有一个「风」字，只用叶落、花开、浪起、竹斜四幅画面，把看不见的风写得处处可见。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·风（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·风（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_yongliu",
+      "title": "咏柳",
+      "author": "贺知章",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "咏物",
+        "春景"
+      ],
+      "lines": [
+        "碧玉妆成一树高",
+        "万条垂下绿丝绦",
+        "不知细叶谁裁出",
+        "二月春风似剪刀"
+      ],
+      "pinyinLines": [
+        "bì yù zhuāng chéng yī shù gāo",
+        "wàn tiáo chuí xià lǜ sī tāo",
+        "bù zhī xì yè shuí cái chū",
+        "èr yuè chūn fēng sì jiǎn dāo"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "碧玉",
+          "gloss": "碧绿色的玉，比喻嫩绿的柳叶。"
+        },
+        {
+          "word": "丝绦",
+          "gloss": "用丝编成的绳带，比喻柳条。"
+        },
+        {
+          "word": "裁",
+          "gloss": "裁剪。"
+        }
+      ],
+      "translation": "高高的柳树像用碧玉装扮而成，万千柳条垂下来，如同绿色的丝带。这细细的柳叶是谁裁剪出来的呢？二月的春风就像一把剪刀。",
+      "appreciation": "不直接写柳，先问「谁裁出」，再答「春风似剪刀」，把春风变成了春天的巧手。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·咏柳（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·咏柳（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_huixiangoushu",
+      "title": "回乡偶书",
+      "author": "贺知章",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "思乡"
+      ],
+      "lines": [
+        "少小离家老大回",
+        "乡音无改鬓毛衰",
+        "儿童相见不相识",
+        "笑问客从何处来"
+      ],
+      "pinyinLines": [
+        "shào xiǎo lí jiā lǎo dà huí",
+        "xiāng yīn wú gǎi bìn máo shuāi",
+        "ér tóng xiāng jiàn bù xiāng shí",
+        "xiào wèn kè cóng hé chù lái"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "乡音",
+          "gloss": "家乡的口音。"
+        },
+        {
+          "word": "鬓毛",
+          "gloss": "耳边的头发。"
+        },
+        {
+          "word": "衰",
+          "gloss": "稀疏、斑白（今读 shuāi）。"
+        }
+      ],
+      "translation": "年少时离开家乡，老了才回来；口音没有改变，鬓角的头发却已稀疏斑白。孩子们见了我都不认识，笑着问：客人您是从哪里来的？",
+      "appreciation": "前两句用「无改」和「衰」对照写岁月，后两句让儿童的一「笑」一「问」，把回乡的感慨说得又轻又深。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·回乡偶书（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·回乡偶书（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_liangzhouci1",
+      "title": "凉州词（黄河远上白云间）",
+      "author": "王之涣",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "边塞"
+      ],
+      "lines": [
+        "黄河远上白云间",
+        "一片孤城万仞山",
+        "羌笛何须怨杨柳",
+        "春风不度玉门关"
+      ],
+      "pinyinLines": [
+        "huáng hé yuǎn shàng bái yún jiān",
+        "yí piàn gū chéng wàn rèn shān",
+        "qiāng dí hé xū yuàn yáng liǔ",
+        "chūn fēng bù dù yù mén guān"
+      ],
+      "variants": [
+        "「黄河远上白云间」一作「黄沙直上白云间」",
+        "「春风不度玉门关」一作「春光不度玉门关」"
+      ],
+      "notes": [
+        {
+          "word": "万仞",
+          "gloss": "形容山极高。仞，古代长度单位。"
+        },
+        {
+          "word": "羌笛",
+          "gloss": "羌族的一种管乐器。"
+        },
+        {
+          "word": "度",
+          "gloss": "越过。"
+        }
+      ],
+      "translation": "黄河远远奔流，仿佛直上白云之间；一座孤城矗立在万丈高山之下。羌笛何必吹奏《折杨柳》来埋怨春天不来？春风从来就吹不到玉门关外。",
+      "appreciation": "前两句把黄河、白云、孤城、高山拉成一幅苍凉边景，后两句借羌笛一声问，把戍边人的乡愁吹了出来。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·凉州词（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·凉州词（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_jiangnan-judge-1",
+      "type": "judge",
+      "poemId": "p_jiangnan",
+      "difficulty": 2,
+      "prompt": "判断：「莲叶何田田」是《江南》中的句子。",
+      "claimLine": "莲叶何田田",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「莲叶何田田」正是《江南》第二句，写莲叶茂盛。"
+    },
+    {
+      "id": "xb_p_jiangnan-judge-2",
+      "type": "judge",
+      "poemId": "p_jiangnan",
+      "difficulty": 2,
+      "prompt": "判断：「曲项向天歌」是《江南》中的句子。",
+      "claimLine": "曲项向天歌",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「曲项向天歌」出自骆宾王《咏鹅》，不是《江南》的句子。"
+    },
+    {
+      "id": "xb_p_jiangnan-order-1",
+      "type": "order",
+      "poemId": "p_jiangnan",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "鱼戏莲叶西",
+        "江南可采莲",
+        "莲叶何田田",
+        "鱼戏莲叶间"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "options": [
+        "鱼戏莲叶西",
+        "江南可采莲",
+        "莲叶何田田",
+        "鱼戏莲叶间"
+      ],
+      "explain": "原序：「江南可采莲，莲叶何田田。鱼戏莲叶间」，「鱼戏莲叶西」在其后。"
+    },
+    {
+      "id": "xb_p_jiangnan-trans-1",
+      "type": "trans",
+      "poemId": "p_jiangnan",
+      "difficulty": 2,
+      "prompt": "鱼儿在莲叶间嬉戏玩耍。",
+      "answer": "鱼戏莲叶间",
+      "options": [
+        "鱼戏莲叶间",
+        "莲叶何田田",
+        "青青园中葵",
+        "白毛浮绿水"
+      ],
+      "explain": "「鱼戏莲叶间」写鱼在莲叶间游来游去的自在。"
+    },
+    {
+      "id": "xb_p_jiangnan-scene-1",
+      "type": "scene",
+      "poemId": "p_jiangnan",
+      "difficulty": 1,
+      "prompt": "「江南可采莲，莲叶何田田」描绘的是什么时节的景象？",
+      "answer": "夏天（采莲时节）",
+      "options": [
+        "夏天（采莲时节）",
+        "寒冬",
+        "深秋",
+        "早春"
+      ],
+      "explain": "莲叶田田、正是采莲的夏季。"
+    },
+    {
+      "id": "xb_p_changgexing-judge-1",
+      "type": "judge",
+      "poemId": "p_changgexing",
+      "difficulty": 2,
+      "prompt": "判断：「焜黄华叶衰」是《长歌行》中的句子。",
+      "claimLine": "焜黄华叶衰",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「焜黄华叶衰」正是《长歌行》第六句。"
+    },
+    {
+      "id": "xb_p_changgexing-judge-2",
+      "type": "judge",
+      "poemId": "p_changgexing",
+      "difficulty": 2,
+      "prompt": "判断：「笼盖四野」是《长歌行》中的句子。",
+      "claimLine": "笼盖四野",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「笼盖四野」出自北朝民歌《敕勒歌》，不是《长歌行》的句子。"
+    },
+    {
+      "id": "xb_p_changgexing-order-1",
+      "type": "order",
+      "poemId": "p_changgexing",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "少壮不努力",
+        "青青园中葵",
+        "老大徒伤悲",
+        "朝露待日晞"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "少壮不努力",
+        "青青园中葵",
+        "老大徒伤悲",
+        "朝露待日晞"
+      ],
+      "explain": "原序：「青青园中葵，朝露待日晞」在前，「少壮不努力，老大徒伤悲」在末。"
+    },
+    {
+      "id": "xb_p_changgexing-trans-1",
+      "type": "trans",
+      "poemId": "p_changgexing",
+      "difficulty": 2,
+      "prompt": "年轻力壮的时候不努力。",
+      "answer": "少壮不努力",
+      "options": [
+        "少壮不努力",
+        "老大徒伤悲",
+        "青青园中葵",
+        "天苍苍"
+      ],
+      "explain": "「少壮不努力」劝人趁年少努力。"
+    },
+    {
+      "id": "xb_p_changgexing-scene-1",
+      "type": "scene",
+      "poemId": "p_changgexing",
+      "difficulty": 1,
+      "prompt": "「青青园中葵，朝露待日晞」写的是什么时候的园景？",
+      "answer": "春天清晨",
+      "options": [
+        "春天清晨",
+        "夏日正午",
+        "秋日黄昏",
+        "冬夜"
+      ],
+      "explain": "葵菜青青、朝露待晞，正是春日清晨。"
+    },
+    {
+      "id": "xb_p_chilege-judge-1",
+      "type": "judge",
+      "poemId": "p_chilege",
+      "difficulty": 2,
+      "prompt": "判断：「风吹草低见牛羊」是《敕勒歌》中的句子。",
+      "claimLine": "风吹草低见牛羊",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「风吹草低见牛羊」正是《敕勒歌》末句。"
+    },
+    {
+      "id": "xb_p_chilege-judge-2",
+      "type": "judge",
+      "poemId": "p_chilege",
+      "difficulty": 2,
+      "prompt": "判断：「白毛浮绿水」是《敕勒歌》中的句子。",
+      "claimLine": "白毛浮绿水",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白毛浮绿水」出自骆宾王《咏鹅》，不是《敕勒歌》的句子。"
+    },
+    {
+      "id": "xb_p_chilege-order-1",
+      "type": "order",
+      "poemId": "p_chilege",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "天苍苍",
+        "敕勒川",
+        "风吹草低见牛羊",
+        "阴山下"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "天苍苍",
+        "敕勒川",
+        "风吹草低见牛羊",
+        "阴山下"
+      ],
+      "explain": "原序：「敕勒川，阴山下」在前，「天苍苍」居中，「风吹草低见牛羊」收尾。"
+    },
+    {
+      "id": "xb_p_chilege-trans-1",
+      "type": "trans",
+      "poemId": "p_chilege",
+      "difficulty": 2,
+      "prompt": "天空像一座巨大的毡帐，笼罩着四面八方。",
+      "answer": "笼盖四野",
+      "options": [
+        "笼盖四野",
+        "天似穹庐",
+        "风吹草低见牛羊",
+        "万条垂下绿丝绦"
+      ],
+      "explain": "「笼盖四野」写天空像毡帐罩住草原四方。"
+    },
+    {
+      "id": "xb_p_chilege-scene-1",
+      "type": "scene",
+      "poemId": "p_chilege",
+      "difficulty": 1,
+      "prompt": "「风吹草低见牛羊」描绘的是什么地方的生活？",
+      "answer": "北方草原",
+      "options": [
+        "北方草原",
+        "江南水乡",
+        "山村梯田",
+        "海岛渔村"
+      ],
+      "explain": "敕勒川在阴山下，写的正是北方草原风光。"
+    },
+    {
+      "id": "xb_p_yonge-judge-1",
+      "type": "judge",
+      "poemId": "p_yonge",
+      "difficulty": 2,
+      "prompt": "判断：「曲项向天歌」是《咏鹅》中的句子。",
+      "claimLine": "曲项向天歌",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「曲项向天歌」正是《咏鹅》第二句。"
+    },
+    {
+      "id": "xb_p_yonge-judge-2",
+      "type": "judge",
+      "poemId": "p_yonge",
+      "difficulty": 2,
+      "prompt": "判断：「二月春风似剪刀」是《咏鹅》中的句子。",
+      "claimLine": "二月春风似剪刀",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「二月春风似剪刀」出自贺知章《咏柳》，不是《咏鹅》的句子。"
+    },
+    {
+      "id": "xb_p_yonge-order-1",
+      "type": "order",
+      "poemId": "p_yonge",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "红掌拨清波",
+        "鹅，鹅，鹅",
+        "白毛浮绿水",
+        "曲项向天歌"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "红掌拨清波",
+        "鹅，鹅，鹅",
+        "白毛浮绿水",
+        "曲项向天歌"
+      ],
+      "explain": "原序：「鹅，鹅，鹅，曲项向天歌。白毛浮绿水，红掌拨清波」。"
+    },
+    {
+      "id": "xb_p_yonge-trans-1",
+      "type": "trans",
+      "poemId": "p_yonge",
+      "difficulty": 2,
+      "prompt": "洁白的羽毛浮在碧绿的水面上。",
+      "answer": "白毛浮绿水",
+      "options": [
+        "白毛浮绿水",
+        "红掌拨清波",
+        "曲项向天歌",
+        "少小离家老大回"
+      ],
+      "explain": "「白毛浮绿水」写白鹅浮水的鲜明色彩。"
+    },
+    {
+      "id": "xb_p_yonge-scene-1",
+      "type": "scene",
+      "poemId": "p_yonge",
+      "difficulty": 1,
+      "prompt": "「白毛浮绿水，红掌拨清波」描绘的是什么动物？",
+      "answer": "白鹅",
+      "options": [
+        "白鹅",
+        "白鹭",
+        "鸭子",
+        "天鹅"
+      ],
+      "explain": "诗题《咏鹅》，写的正是白鹅戏水。"
+    },
+    {
+      "id": "xb_p_feng1-judge-1",
+      "type": "judge",
+      "poemId": "p_feng1",
+      "difficulty": 2,
+      "prompt": "判断：「过江千尺浪」是《风》中的句子。",
+      "claimLine": "过江千尺浪",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「过江千尺浪」正是《风》第三句。"
+    },
+    {
+      "id": "xb_p_feng1-judge-2",
+      "type": "judge",
+      "poemId": "p_feng1",
+      "difficulty": 2,
+      "prompt": "判断：「笑问客从何处来」是《风》中的句子。",
+      "claimLine": "笑问客从何处来",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「笑问客从何处来」出自贺知章《回乡偶书》，不是《风》的句子。"
+    },
+    {
+      "id": "xb_p_feng1-order-1",
+      "type": "order",
+      "poemId": "p_feng1",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "入竹万竿斜",
+        "解落三秋叶",
+        "过江千尺浪",
+        "能开二月花"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "入竹万竿斜",
+        "解落三秋叶",
+        "过江千尺浪",
+        "能开二月花"
+      ],
+      "explain": "原序：「解落三秋叶，能开二月花。过江千尺浪，入竹万竿斜」。"
+    },
+    {
+      "id": "xb_p_feng1-trans-1",
+      "type": "trans",
+      "poemId": "p_feng1",
+      "difficulty": 2,
+      "prompt": "吹进竹林，能压斜万竿翠竹。",
+      "answer": "入竹万竿斜",
+      "options": [
+        "入竹万竿斜",
+        "过江千尺浪",
+        "能开二月花",
+        "一片孤城万仞山"
+      ],
+      "explain": "「入竹万竿斜」写风过竹林的巨大力量。"
+    },
+    {
+      "id": "xb_p_feng1-scene-1",
+      "type": "scene",
+      "poemId": "p_feng1",
+      "difficulty": 1,
+      "prompt": "「解落三秋叶，能开二月花」写的是哪种自然现象？",
+      "answer": "风",
+      "options": [
+        "风",
+        "雨",
+        "雪",
+        "霜"
+      ],
+      "explain": "全诗句句写风却不着一个「风」字。"
+    },
+    {
+      "id": "xb_p_yongliu-judge-1",
+      "type": "judge",
+      "poemId": "p_yongliu",
+      "difficulty": 2,
+      "prompt": "判断：「不知细叶谁裁出」是《咏柳》中的句子。",
+      "claimLine": "不知细叶谁裁出",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「不知细叶谁裁出」正是《咏柳》第三句。"
+    },
+    {
+      "id": "xb_p_yongliu-judge-2",
+      "type": "judge",
+      "poemId": "p_yongliu",
+      "difficulty": 2,
+      "prompt": "判断：「青青园中葵」是《咏柳》中的句子。",
+      "claimLine": "青青园中葵",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「青青园中葵」出自汉乐府《长歌行》，不是《咏柳》的句子。"
+    },
+    {
+      "id": "xb_p_yongliu-order-1",
+      "type": "order",
+      "poemId": "p_yongliu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "二月春风似剪刀",
+        "碧玉妆成一树高",
+        "不知细叶谁裁出",
+        "万条垂下绿丝绦"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "二月春风似剪刀",
+        "碧玉妆成一树高",
+        "不知细叶谁裁出",
+        "万条垂下绿丝绦"
+      ],
+      "explain": "原序：「碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀」。"
+    },
+    {
+      "id": "xb_p_yongliu-trans-1",
+      "type": "trans",
+      "poemId": "p_yongliu",
+      "difficulty": 2,
+      "prompt": "这细细的柳叶是谁裁剪出来的呢？",
+      "answer": "不知细叶谁裁出",
+      "options": [
+        "不知细叶谁裁出",
+        "二月春风似剪刀",
+        "碧玉妆成一树高",
+        "敕勒川"
+      ],
+      "explain": "「不知细叶谁裁出」以设问引出春风如剪。"
+    },
+    {
+      "id": "xb_p_yongliu-scene-1",
+      "type": "scene",
+      "poemId": "p_yongliu",
+      "difficulty": 1,
+      "prompt": "「碧玉妆成一树高，万条垂下绿丝绦」写的是什么树？",
+      "answer": "柳树",
+      "options": [
+        "柳树",
+        "松树",
+        "桃树",
+        "梧桐"
+      ],
+      "explain": "诗题《咏柳》，写早春的柳树。"
+    },
+    {
+      "id": "xb_p_huixiangoushu-judge-1",
+      "type": "judge",
+      "poemId": "p_huixiangoushu",
+      "difficulty": 2,
+      "prompt": "判断：「儿童相见不相识」是《回乡偶书》中的句子。",
+      "claimLine": "儿童相见不相识",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「儿童相见不相识」正是《回乡偶书》第三句。"
+    },
+    {
+      "id": "xb_p_huixiangoushu-judge-2",
+      "type": "judge",
+      "poemId": "p_huixiangoushu",
+      "difficulty": 2,
+      "prompt": "判断：「风吹草低见牛羊」是《回乡偶书》中的句子。",
+      "claimLine": "风吹草低见牛羊",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「风吹草低见牛羊」出自北朝民歌《敕勒歌》，不是《回乡偶书》的句子。"
+    },
+    {
+      "id": "xb_p_huixiangoushu-order-1",
+      "type": "order",
+      "poemId": "p_huixiangoushu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "笑问客从何处来",
+        "少小离家老大回",
+        "儿童相见不相识",
+        "乡音无改鬓毛衰"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "笑问客从何处来",
+        "少小离家老大回",
+        "儿童相见不相识",
+        "乡音无改鬓毛衰"
+      ],
+      "explain": "原序：「少小离家老大回，乡音无改鬓毛衰。儿童相见不相识，笑问客从何处来」。"
+    },
+    {
+      "id": "xb_p_huixiangoushu-trans-1",
+      "type": "trans",
+      "poemId": "p_huixiangoushu",
+      "difficulty": 2,
+      "prompt": "孩子们见了我，都不认识我了。",
+      "answer": "儿童相见不相识",
+      "options": [
+        "儿童相见不相识",
+        "笑问客从何处来",
+        "乡音无改鬓毛衰",
+        "能开二月花"
+      ],
+      "explain": "「儿童相见不相识」写离家太久，儿童已不识故人。"
+    },
+    {
+      "id": "xb_p_huixiangoushu-scene-1",
+      "type": "scene",
+      "poemId": "p_huixiangoushu",
+      "difficulty": 1,
+      "prompt": "「少小离家老大回，乡音无改鬓毛衰」写的是什么情境？",
+      "answer": "老年还乡",
+      "options": [
+        "老年还乡",
+        "出征边塞",
+        "赶考落第",
+        "旅店投宿"
+      ],
+      "explain": "少小离家、老大方回，写的是晚年还乡。"
+    },
+    {
+      "id": "xb_p_liangzhouci1-judge-1",
+      "type": "judge",
+      "poemId": "p_liangzhouci1",
+      "difficulty": 2,
+      "prompt": "判断：「羌笛何须怨杨柳」是《凉州词（黄河远上白云间）》中的句子。",
+      "claimLine": "羌笛何须怨杨柳",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「羌笛何须怨杨柳」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_liangzhouci1-judge-2",
+      "type": "judge",
+      "poemId": "p_liangzhouci1",
+      "difficulty": 2,
+      "prompt": "判断：「少壮不努力」是《凉州词（黄河远上白云间）》中的句子。",
+      "claimLine": "少壮不努力",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「少壮不努力」出自汉乐府《长歌行》，不是《凉州词》的句子。"
+    },
+    {
+      "id": "xb_p_liangzhouci1-order-1",
+      "type": "order",
+      "poemId": "p_liangzhouci1",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "春风不度玉门关",
+        "黄河远上白云间",
+        "羌笛何须怨杨柳",
+        "一片孤城万仞山"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "春风不度玉门关",
+        "黄河远上白云间",
+        "羌笛何须怨杨柳",
+        "一片孤城万仞山"
+      ],
+      "explain": "原序：「黄河远上白云间，一片孤城万仞山。羌笛何须怨杨柳，春风不度玉门关」。"
+    },
+    {
+      "id": "xb_p_liangzhouci1-trans-1",
+      "type": "trans",
+      "poemId": "p_liangzhouci1",
+      "difficulty": 2,
+      "prompt": "一座孤城矗立在万丈高山之下。",
+      "answer": "一片孤城万仞山",
+      "options": [
+        "一片孤城万仞山",
+        "黄河远上白云间",
+        "春风不度玉门关",
+        "曲项向天歌"
+      ],
+      "explain": "「一片孤城万仞山」写边城的孤危与山的高峻。"
+    },
+    {
+      "id": "xb_p_liangzhouci1-scene-1",
+      "type": "scene",
+      "poemId": "p_liangzhouci1",
+      "difficulty": 1,
+      "prompt": "「黄河远上白云间，一片孤城万仞山」描绘的是哪里的风光？",
+      "answer": "西北边塞",
+      "options": [
+        "西北边塞",
+        "江南水乡",
+        "中原田园",
+        "岭南山区"
+      ],
+      "explain": "黄河、孤城、玉门关都是西北边塞景象。"
+    }
+  ],
+  "skipped": []
+}

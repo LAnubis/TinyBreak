@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-08T01:16:41.554Z",
+  "generatedAt": "2026-12-08T03:30:29.675Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -70,7 +70,7 @@
           "noBand": true,
           "weeklyNoTop": true,
           "sign": "签到 +1",
-          "chip": "6 / 174",
+          "chip": "6 / 492",
           "lv": "⭐ Lv.130/100 XP"
         },
         "weeklyOverlay": {
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.015600000023841858,
+          "avgMsPerMove": 0.003600000023841858,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,11 +694,11 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796692621641
+                "at": 1796700648812
               },
               {
                 "ms": 30000,
-                "at": 1796692621641
+                "at": 1796700648812
               }
             ],
             "clears": 1,
@@ -789,7 +789,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796692621641
+                "at": 1796700648812
               }
             ],
             "clears": 1,
@@ -846,7 +846,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7666666666666667,
+          "easyBlockRate": 0.8,
           "realMoves": 2
         },
         "persist": {
@@ -1126,7 +1126,7 @@
             "log": [
               {
                 "ms": 3203,
-                "at": 1796692658013
+                "at": 1796700685283
               }
             ]
           },
@@ -1440,7 +1440,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1466,33 +1466,79 @@
       "status": "PASS",
       "details": {
         "data": {
-          "poems": 147,
-          "questions": 735,
-          "levels": 60,
+          "poems": 465,
+          "questions": 6438,
+          "levels": 250,
+          "tracks": [
+            "mixed",
+            "primary",
+            "junior",
+            "senior",
+            "parent"
+          ],
           "errs": []
         },
         "entry": {
           "view": true,
           "start": true,
           "linear": true,
-          "text": "小学 · 第 1 关 已通 0 / 60 关 · 星级 ★ 0 开始第 1 关 每关 5 题 · 3 条命 · 答错看讲"
+          "text": "混合小学初中高中家长 混合篇 · 第 1 关 已通 0 / 50 关 · 星级 ★ 0 开始第 1 关 每关 20 题 "
         },
+        "types": [
+          "judge",
+          "trans",
+          "order",
+          "next",
+          "scene",
+          "fill",
+          "meaning",
+          "author"
+        ],
         "start": {
           "game": true,
           "snap": {
+            "track": "mixed",
             "mode": "normal",
             "levelIdx": 0,
             "qi": 0,
-            "lives": 3,
+            "lives": 5,
             "correct": 0,
             "over": false,
             "hintsUsed": 0,
             "revived": 0,
+            "total": 20,
             "boss": null,
             "state": {
               "stars": {},
               "cleared": {},
               "bossFirst": {},
+              "tracks": {
+                "mixed": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "primary": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "junior": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "senior": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "parent": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                }
+              },
               "cards": [],
               "chapterClear": {},
               "cardBonus": {},
@@ -1509,42 +1555,87 @@
         },
         "feedback": {
           "open": true,
-          "text": "答错了 骆宾王 《咏鹅》 · 骆宾王 《咏鹅》是初唐诗人骆宾王七岁时的作品。 继续"
+          "text": "答错了 清辉照衣裳 《阙题》 · 刘昚虚 出自《阙题》：「幽映每白日，清辉照衣裳」，「清辉照衣裳」紧承上句。 继续"
         },
         "win": {
           "ok": true,
           "walletDelta": 1,
           "open": true,
-          "text": "★★☆ 二星通关 第 1 关 正确4 / 5 用时00:05 金币+1 诗卡新收 2 张 下一关 再玩一次 回地图",
+          "text": "★★★ 三星通关 第 1 关 正确18 / 20 用时00:19 金币+1 连击诗仙 ×7 诗卡新收 18 张 下一关 再玩一次 回地图",
           "snap": {
+            "track": "mixed",
             "mode": "normal",
             "levelIdx": 0,
-            "qi": 5,
-            "lives": 2,
-            "correct": 4,
+            "qi": 20,
+            "lives": 3,
+            "correct": 18,
             "over": true,
             "hintsUsed": 0,
             "revived": 0,
+            "total": 20,
             "boss": null,
             "state": {
-              "stars": {
-                "0": 2
-              },
-              "cleared": {
-                "0": true
-              },
+              "stars": {},
+              "cleared": {},
               "bossFirst": {},
+              "tracks": {
+                "mixed": {
+                  "stars": {
+                    "0": 3
+                  },
+                  "cleared": {
+                    "0": true
+                  },
+                  "bossFirst": {}
+                },
+                "primary": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "junior": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "senior": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                },
+                "parent": {
+                  "stars": {},
+                  "cleared": {},
+                  "bossFirst": {}
+                }
+              },
               "cards": [
-                "yonge",
-                "jingyesi"
+                "jiangxue",
+                "xs_xincheng",
+                "xx_changongqu_tanshi",
+                "xx_dianqianhuan_duiju",
+                "xa_qx",
+                "xx_queti",
+                "xa_gsyg2",
+                "xj2_zzc",
+                "xx_taoyao",
+                "xs_yonghuai",
+                "p_tilinandi",
+                "xs_taxing2",
+                "g_sx",
+                "c_wulingchun",
+                "xs_fuyi",
+                "xj2_ht",
+                "xj2_byj",
+                "xiaochi"
               ],
               "chapterClear": {},
               "cardBonus": {},
               "stats": {
-                "correct": 4,
-                "answered": 5,
+                "correct": 18,
+                "answered": 20,
                 "clears": 1,
-                "star3": 0,
+                "star3": 1,
                 "bossPerfect": 0
               },
               "daily": {}
@@ -1553,9 +1644,9 @@
         },
         "persist": {
           "ok": true,
-          "stars0": 2,
+          "stars0": 3,
           "cleared0": true,
-          "cards": 2
+          "cards": 18
         },
         "hint": {
           "ok": true,
@@ -1592,6 +1683,7 @@
         "screenshots": [
           "build/selftest/shots/60-poem-home.png",
           "build/selftest/shots/62-poem-quiz.png",
+          "build/selftest/shots/63-poem-feedback.png",
           "build/selftest/shots/63-poem-feedback.png",
           "build/selftest/shots/64-poem-result.png",
           "build/selftest/shots/65-poem-boss.png"

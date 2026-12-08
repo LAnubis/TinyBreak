@@ -1,0 +1,1282 @@
+{
+ "stage": "高中",
+ "poems": [],
+ "questions": [
+  {
+   "id": "xs2_extra_g_dgx-next-1",
+   "type": "next",
+   "poemId": "g_dgx",
+   "poemTitle": "短歌行",
+   "poemAuthor": "曹操",
+   "difficulty": 1,
+   "prompt": "人生几何，______。",
+   "answer": "譬如朝露",
+   "options": [
+    "譬如朝露",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《短歌行》第3句：「譬如朝露」，紧接上句「人生几何」。"
+  },
+  {
+   "id": "xs2_extra_g_gytj-next-1",
+   "type": "next",
+   "poemId": "g_gytj",
+   "poemTitle": "归园田居（其一）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 1,
+   "prompt": "少无适俗韵，______。",
+   "answer": "性本爱丘山",
+   "options": [
+    "性本爱丘山",
+    "且放白鹿青崖间",
+    "开国何茫然",
+    "身当恩遇常轻敌"
+   ],
+   "explain": "出自《归园田居（其一）》第2句：「性本爱丘山」，紧接上句「少无适俗韵」。"
+  },
+  {
+   "id": "xs2_extra_g_sjcrf-next-1",
+   "type": "next",
+   "poemId": "g_sjcrf",
+   "poemTitle": "涉江采芙蓉",
+   "poemAuthor": "无名氏",
+   "difficulty": 1,
+   "prompt": "兰泽多芳草，______。",
+   "answer": "采之欲遗谁",
+   "options": [
+    "采之欲遗谁",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《涉江采芙蓉》第3句：「采之欲遗谁」，紧接上句「兰泽多芳草」。"
+  },
+  {
+   "id": "xs2_extra_g_mytmylb-next-1",
+   "type": "next",
+   "poemId": "g_mytmylb",
+   "poemTitle": "梦游天姥吟留别",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "水澹澹兮生烟，______。",
+   "answer": "列缺霹雳",
+   "options": [
+    "列缺霹雳",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《梦游天姥吟留别》第3句：「列缺霹雳」，紧接上句「水澹澹兮生烟」。"
+  },
+  {
+   "id": "xs2_extra_g_jjj-next-1",
+   "type": "next",
+   "poemId": "g_jjj",
+   "poemTitle": "将进酒",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "君不见黄河之水天上来，______。",
+   "answer": "奔流到海不复回",
+   "options": [
+    "奔流到海不复回",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《将进酒》第2句：「奔流到海不复回」，紧接上句「君不见黄河之水天上来」。"
+  },
+  {
+   "id": "xs2_extra_g_sdn-next-1",
+   "type": "next",
+   "poemId": "g_sdn",
+   "poemTitle": "蜀道难",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "噫吁嚱，______。",
+   "answer": "危乎高哉",
+   "options": [
+    "危乎高哉",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《蜀道难》第2句：「危乎高哉」，紧接上句「噫吁嚱」。"
+  },
+  {
+   "id": "xs2_extra_g_sjqm-next-1",
+   "type": "next",
+   "poemId": "g_sjqm",
+   "poemTitle": "山居秋暝",
+   "poemAuthor": "王维",
+   "difficulty": 1,
+   "prompt": "天气晚来秋，______。",
+   "answer": "明月松间照",
+   "options": [
+    "明月松间照",
+    "会须一饮三百杯",
+    "扪参历井仰胁息",
+    "至今犹忆李将军"
+   ],
+   "explain": "出自《山居秋暝》第3句：「明月松间照」，紧接上句「天气晚来秋」。"
+  },
+  {
+   "id": "xs2_extra_g_ygx-next-1",
+   "type": "next",
+   "poemId": "g_ygx",
+   "poemTitle": "燕歌行",
+   "poemAuthor": "高适",
+   "difficulty": 1,
+   "prompt": "汉家烟尘在东北，______。",
+   "answer": "汉将辞家破残贼",
+   "options": [
+    "汉将辞家破残贼",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《燕歌行》第2句：「汉将辞家破残贼」，紧接上句「汉家烟尘在东北」。"
+  },
+  {
+   "id": "xs2_extra_g_sx-next-1",
+   "type": "next",
+   "poemId": "g_sx",
+   "poemTitle": "蜀相",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "锦官城外柏森森，______。",
+   "answer": "映阶碧草自春色",
+   "options": [
+    "映阶碧草自春色",
+    "别君去兮何时还",
+    "蚕丛及鱼凫",
+    "孤城落日斗兵稀"
+   ],
+   "explain": "出自《蜀相》第3句：「映阶碧草自春色」，紧接上句「锦官城外柏森森」。"
+  },
+  {
+   "id": "xs2_extra_g_kz-next-1",
+   "type": "next",
+   "poemId": "g_kz",
+   "poemTitle": "客至",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "舍南舍北皆春水，______。",
+   "answer": "但见群鸥日日来",
+   "options": [
+    "但见群鸥日日来",
+    "訇然中开",
+    "惟有饮者留其名",
+    "汉家烟尘在东北"
+   ],
+   "explain": "出自《客至》第2句：「但见群鸥日日来」，紧接上句「舍南舍北皆春水」。"
+  },
+  {
+   "id": "xs2_extra_g_dg-next-1",
+   "type": "next",
+   "poemId": "g_dg",
+   "poemTitle": "登高",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "渚清沙白鸟飞回，______。",
+   "answer": "无边落木萧萧下",
+   "options": [
+    "无边落木萧萧下",
+    "别君去兮何时还",
+    "蚕丛及鱼凫",
+    "孤城落日斗兵稀"
+   ],
+   "explain": "出自《登高》第3句：「无边落木萧萧下」，紧接上句「渚清沙白鸟飞回」。"
+  },
+  {
+   "id": "xs2_extra_g_dyyl-next-1",
+   "type": "next",
+   "poemId": "g_dyyl",
+   "poemTitle": "登岳阳楼",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "今上岳阳楼，______。",
+   "answer": "吴楚东南坼",
+   "options": [
+    "吴楚东南坼",
+    "会须一饮三百杯",
+    "扪参历井仰胁息",
+    "至今犹忆李将军"
+   ],
+   "explain": "出自《登岳阳楼》第3句：「吴楚东南坼」，紧接上句「今上岳阳楼」。"
+  },
+  {
+   "id": "xs2_extra_g_ppx-next-1",
+   "type": "next",
+   "poemId": "g_ppx",
+   "poemTitle": "琵琶行",
+   "poemAuthor": "白居易",
+   "difficulty": 1,
+   "prompt": "小弦切切如私语，______。",
+   "answer": "嘈嘈切切错杂弹",
+   "options": [
+    "嘈嘈切切错杂弹",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《琵琶行》第3句：「嘈嘈切切错杂弹」，紧接上句「小弦切切如私语」。"
+  },
+  {
+   "id": "xs2_extra_g_lpkhy-next-1",
+   "type": "next",
+   "poemId": "g_lpkhy",
+   "poemTitle": "李凭箜篌引",
+   "poemAuthor": "李贺",
+   "difficulty": 1,
+   "prompt": "空山凝云颓不流，______。",
+   "answer": "江娥啼竹素女愁",
+   "options": [
+    "江娥啼竹素女愁",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《李凭箜篌引》第3句：「江娥啼竹素女愁」，紧接上句「空山凝云颓不流」。"
+  },
+  {
+   "id": "xs2_extra_g_psmxs-next-1",
+   "type": "next",
+   "poemId": "g_psmxs",
+   "poemTitle": "菩萨蛮（小山重叠金明灭）",
+   "poemAuthor": "温庭筠",
+   "difficulty": 1,
+   "prompt": "鬓云欲度香腮雪，______。",
+   "answer": "懒起画蛾眉",
+   "options": [
+    "懒起画蛾眉",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《菩萨蛮（小山重叠金明灭）》第3句：「懒起画蛾眉」，紧接上句「鬓云欲度香腮雪」。"
+  },
+  {
+   "id": "xs2_extra_g_js-next-1",
+   "type": "next",
+   "poemId": "g_js",
+   "poemTitle": "锦瑟",
+   "poemAuthor": "李商隐",
+   "difficulty": 1,
+   "prompt": "一弦一柱思华年，______。",
+   "answer": "庄生晓梦迷蝴蝶",
+   "options": [
+    "庄生晓梦迷蝴蝶",
+    "别君去兮何时还",
+    "蚕丛及鱼凫",
+    "孤城落日斗兵稀"
+   ],
+   "explain": "出自《锦瑟》第3句：「庄生晓梦迷蝴蝶」，紧接上句「一弦一柱思华年」。"
+  },
+  {
+   "id": "xs2_extra_g_ymr-next-1",
+   "type": "next",
+   "poemId": "g_ymr",
+   "poemTitle": "虞美人（春花秋月何时了）",
+   "poemAuthor": "李煜",
+   "difficulty": 1,
+   "prompt": "往事知多少，______。",
+   "answer": "小楼昨夜又东风",
+   "options": [
+    "小楼昨夜又东风",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《虞美人（春花秋月何时了）》第3句：「小楼昨夜又东风」，紧接上句「往事知多少」。"
+  },
+  {
+   "id": "xs2_extra_g_yll-next-1",
+   "type": "next",
+   "poemId": "g_yll",
+   "poemTitle": "雨霖铃（寒蝉凄切）",
+   "poemAuthor": "柳永",
+   "difficulty": 1,
+   "prompt": "寒蝉凄切，______。",
+   "answer": "对长亭晚",
+   "options": [
+    "对长亭晚",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《雨霖铃（寒蝉凄切）》第2句：「对长亭晚」，紧接上句「寒蝉凄切」。"
+  },
+  {
+   "id": "xs2_extra_g_zhy-next-1",
+   "type": "next",
+   "poemId": "g_zhy",
+   "poemTitle": "醉花阴（薄雾浓云愁永昼）",
+   "poemAuthor": "李清照",
+   "difficulty": 1,
+   "prompt": "瑞脑消金兽，______。",
+   "answer": "佳节又重阳",
+   "options": [
+    "佳节又重阳",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《醉花阴（薄雾浓云愁永昼）》第3句：「佳节又重阳」，紧接上句「瑞脑消金兽」。"
+  },
+  {
+   "id": "xs2_extra_g_ssm-next-1",
+   "type": "next",
+   "poemId": "g_ssm",
+   "poemTitle": "声声慢（寻寻觅觅）",
+   "poemAuthor": "李清照",
+   "difficulty": 1,
+   "prompt": "冷冷清清，______。",
+   "answer": "凄凄惨惨戚戚",
+   "options": [
+    "凄凄惨惨戚戚",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《声声慢（寻寻觅觅）》第3句：「凄凄惨惨戚戚」，紧接上句「冷冷清清」。"
+  },
+  {
+   "id": "xs2_extra_g_qqx-next-1",
+   "type": "next",
+   "poemId": "g_qqx",
+   "poemTitle": "鹊桥仙（纤云弄巧）",
+   "poemAuthor": "秦观",
+   "difficulty": 1,
+   "prompt": "飞星传恨，______。",
+   "answer": "银汉迢迢暗度",
+   "options": [
+    "银汉迢迢暗度",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《鹊桥仙（纤云弄巧）》第3句：「银汉迢迢暗度」，紧接上句「飞星传恨」。"
+  },
+  {
+   "id": "xs2_extra_g_smz-next-1",
+   "type": "next",
+   "poemId": "g_smz",
+   "poemTitle": "苏幕遮（燎沉香）",
+   "poemAuthor": "周邦彦",
+   "difficulty": 1,
+   "prompt": "燎沉香，______。",
+   "answer": "消溽暑",
+   "options": [
+    "消溽暑",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《苏幕遮（燎沉香）》第2句：「消溽暑」，紧接上句「燎沉香」。"
+  },
+  {
+   "id": "xs2_extra_g_nnjcbhg-next-1",
+   "type": "next",
+   "poemId": "g_nnjcbhg",
+   "poemTitle": "念奴娇·赤壁怀古",
+   "poemAuthor": "苏轼",
+   "difficulty": 1,
+   "prompt": "浪淘尽，______。",
+   "answer": "千古风流人物",
+   "options": [
+    "千古风流人物",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《念奴娇·赤壁怀古》第3句：「千古风流人物」，紧接上句「浪淘尽」。"
+  },
+  {
+   "id": "xs2_extra_g_jcz-next-1",
+   "type": "next",
+   "poemId": "g_jcz",
+   "poemTitle": "江城子·乙卯正月二十日夜记梦",
+   "poemAuthor": "苏轼",
+   "difficulty": 1,
+   "prompt": "十年生死两茫茫，______。",
+   "answer": "不思量",
+   "options": [
+    "不思量",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《江城子·乙卯正月二十日夜记梦》第2句：「不思量」，紧接上句「十年生死两茫茫」。"
+  },
+  {
+   "id": "xs2_extra_g_sf-next-1",
+   "type": "next",
+   "poemId": "g_sf",
+   "poemTitle": "书愤",
+   "poemAuthor": "陆游",
+   "difficulty": 1,
+   "prompt": "中原北望气如山，______。",
+   "answer": "楼船夜雪瓜洲渡",
+   "options": [
+    "楼船夜雪瓜洲渡",
+    "别君去兮何时还",
+    "蚕丛及鱼凫",
+    "孤城落日斗兵稀"
+   ],
+   "explain": "出自《书愤》第3句：「楼船夜雪瓜洲渡」，紧接上句「中原北望气如山」。"
+  },
+  {
+   "id": "xs2_extra_g_lacycj-next-1",
+   "type": "next",
+   "poemId": "g_lacycj",
+   "poemTitle": "临安春雨初霁",
+   "poemAuthor": "陆游",
+   "difficulty": 1,
+   "prompt": "谁令骑马客京华，______。",
+   "answer": "小楼一夜听春雨",
+   "options": [
+    "小楼一夜听春雨",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《临安春雨初霁》第3句：「小楼一夜听春雨」，紧接上句「谁令骑马客京华」。"
+  },
+  {
+   "id": "xs2_extra_g_qya-next-1",
+   "type": "next",
+   "poemId": "g_qya",
+   "poemTitle": "青玉案·元夕",
+   "poemAuthor": "辛弃疾",
+   "difficulty": 1,
+   "prompt": "更吹落、星如雨，______。",
+   "answer": "宝马雕车香满路",
+   "options": [
+    "宝马雕车香满路",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《青玉案·元夕》第3句：「宝马雕车香满路」，紧接上句「更吹落、星如雨」。"
+  },
+  {
+   "id": "xs2_extra_g_yyl-next-1",
+   "type": "next",
+   "poemId": "g_yyl",
+   "poemTitle": "永遇乐·京口北固亭怀古",
+   "poemAuthor": "辛弃疾",
+   "difficulty": 1,
+   "prompt": "英雄无觅，______。",
+   "answer": "孙仲谋处",
+   "options": [
+    "孙仲谋处",
+    "君不见高堂明镜悲白发",
+    "然后天梯石栈相钩连",
+    "边庭飘飖那可度"
+   ],
+   "explain": "出自《永遇乐·京口北固亭怀古》第3句：「孙仲谋处」，紧接上句「英雄无觅」。"
+  },
+  {
+   "id": "xs2_extra_g_yzm-next-1",
+   "type": "next",
+   "poemId": "g_yzm",
+   "poemTitle": "扬州慢（淮左名都）",
+   "poemAuthor": "姜夔",
+   "difficulty": 1,
+   "prompt": "淮左名都，______。",
+   "answer": "竹西佳处",
+   "options": [
+    "竹西佳处",
+    "忽魂悸以魄动",
+    "呼儿将出换美酒",
+    "单于猎火照狼山"
+   ],
+   "explain": "出自《扬州慢（淮左名都）》第2句：「竹西佳处」，紧接上句「淮左名都」。"
+  },
+  {
+   "id": "xs2_extra_g_psmzkb-next-1",
+   "type": "next",
+   "poemId": "g_psmzkb",
+   "poemTitle": "菩萨蛮·书江西造口壁",
+   "poemAuthor": "辛弃疾",
+   "difficulty": 1,
+   "prompt": "中间多少行人泪，______。",
+   "answer": "西北望长安",
+   "options": [
+    "西北望长安",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《菩萨蛮·书江西造口壁》第3句：「西北望长安」，紧接上句「中间多少行人泪」。"
+  },
+  {
+   "id": "xs2_extra_xs_meng-next-1",
+   "type": "next",
+   "poemId": "xs_meng",
+   "poemTitle": "氓",
+   "poemAuthor": "佚名",
+   "difficulty": 1,
+   "prompt": "抱布贸丝，______。",
+   "answer": "匪来贸丝",
+   "options": [
+    "匪来贸丝",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《氓》第3句：「匪来贸丝」，紧接上句「抱布贸丝」。"
+  },
+  {
+   "id": "xs2_extra_xs_fuyi-next-1",
+   "type": "next",
+   "poemId": "xs_fuyi",
+   "poemTitle": "芣苢",
+   "poemAuthor": "佚名",
+   "difficulty": 1,
+   "prompt": "采采芣苢，薄言有之，______。",
+   "answer": "采采芣苢，薄言掇之",
+   "options": [
+    "采采芣苢，薄言掇之",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《芣苢》第3句：「采采芣苢，薄言掇之」，紧接上句「采采芣苢，薄言有之」。"
+  },
+  {
+   "id": "xs2_extra_xs_caiwei-next-1",
+   "type": "next",
+   "poemId": "xs_caiwei",
+   "poemTitle": "采薇（节选）",
+   "poemAuthor": "佚名",
+   "difficulty": 1,
+   "prompt": "杨柳依依，______。",
+   "answer": "今我来思",
+   "options": [
+    "今我来思",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《采薇（节选）》第3句：「今我来思」，紧接上句「杨柳依依」。"
+  },
+  {
+   "id": "xs2_extra_xs_lisao-next-1",
+   "type": "next",
+   "poemId": "xs_lisao",
+   "poemTitle": "离骚（节选）",
+   "poemAuthor": "屈原",
+   "difficulty": 1,
+   "prompt": "朕皇考曰伯庸，______。",
+   "answer": "摄提贞于孟陬兮",
+   "options": [
+    "摄提贞于孟陬兮",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《离骚（节选）》第3句：「摄提贞于孟陬兮」，紧接上句「朕皇考曰伯庸」。"
+  },
+  {
+   "id": "xs2_extra_xs_xiangfuren-next-1",
+   "type": "next",
+   "poemId": "xs_xiangfuren",
+   "poemTitle": "湘夫人",
+   "poemAuthor": "屈原",
+   "difficulty": 1,
+   "prompt": "目眇眇兮愁予，______。",
+   "answer": "袅袅兮秋风",
+   "options": [
+    "袅袅兮秋风",
+    "男儿本自重横行",
+    "蓬门今始为君开",
+    "吴丝蜀桐张高秋"
+   ],
+   "explain": "出自《湘夫人》第3句：「袅袅兮秋风」，紧接上句「目眇眇兮愁予」。"
+  },
+  {
+   "id": "xs2_extra_xs_tiaotiao-next-1",
+   "type": "next",
+   "poemId": "xs_tiaotiao",
+   "poemTitle": "迢迢牵牛星",
+   "poemAuthor": "无名氏",
+   "difficulty": 1,
+   "prompt": "皎皎河汉女，______。",
+   "answer": "纤纤擢素手",
+   "options": [
+    "纤纤擢素手",
+    "青泥何盘盘",
+    "死节从来岂顾勋",
+    "嘈嘈切切错杂弹"
+   ],
+   "explain": "出自《迢迢牵牛星》第3句：「纤纤擢素手」，紧接上句「皎皎河汉女」。"
+  },
+  {
+   "id": "xs2_extra_xs_baima-next-1",
+   "type": "next",
+   "poemId": "xs_baima",
+   "poemTitle": "白马篇",
+   "poemAuthor": "曹植",
+   "difficulty": 1,
+   "prompt": "连翩西北驰，______。",
+   "answer": "借问谁家子",
+   "options": [
+    "借问谁家子",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《白马篇》第3句：「借问谁家子」，紧接上句「连翩西北驰」。"
+  },
+  {
+   "id": "xs2_extra_xs_yonghuai-next-1",
+   "type": "next",
+   "poemId": "xs_yonghuai",
+   "poemTitle": "咏怀八十二首（其一）",
+   "poemAuthor": "阮籍",
+   "difficulty": 1,
+   "prompt": "起坐弹鸣琴，______。",
+   "answer": "薄帷鉴明月",
+   "options": [
+    "薄帷鉴明月",
+    "青泥何盘盘",
+    "死节从来岂顾勋",
+    "嘈嘈切切错杂弹"
+   ],
+   "explain": "出自《咏怀八十二首（其一）》第3句：「薄帷鉴明月」，紧接上句「起坐弹鸣琴」。"
+  },
+  {
+   "id": "xs2_extra_xs_zashi-next-1",
+   "type": "next",
+   "poemId": "xs_zashi",
+   "poemTitle": "杂诗十二首（其二）",
+   "poemAuthor": "陶渊明",
+   "difficulty": 1,
+   "prompt": "素月出东岭，______。",
+   "answer": "遥遥万里辉",
+   "options": [
+    "遥遥万里辉",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《杂诗十二首（其二）》第3句：「遥遥万里辉」，紧接上句「素月出东岭」。"
+  },
+  {
+   "id": "xs2_extra_xs_hejinling-next-1",
+   "type": "next",
+   "poemId": "xs_hejinling",
+   "poemTitle": "和晋陵陆丞早春游望",
+   "poemAuthor": "杜审言",
+   "difficulty": 1,
+   "prompt": "偏惊物候新，______。",
+   "answer": "云霞出海曙",
+   "options": [
+    "云霞出海曙",
+    "清泉石上流",
+    "三顾频烦天下计",
+    "此时无声胜有声"
+   ],
+   "explain": "出自《和晋陵陆丞早春游望》第3句：「云霞出海曙」，紧接上句「偏惊物候新」。"
+  },
+  {
+   "id": "xs2_extra_xs_chunye-next-1",
+   "type": "next",
+   "poemId": "xs_chunye",
+   "poemTitle": "春夜别友人（其一）",
+   "poemAuthor": "陈子昂",
+   "difficulty": 1,
+   "prompt": "金樽对绮筵，______。",
+   "answer": "离堂思琴瑟",
+   "options": [
+    "离堂思琴瑟",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《春夜别友人（其一）》第3句：「离堂思琴瑟」，紧接上句「金樽对绮筵」。"
+  },
+  {
+   "id": "xs2_extra_xs_congjunxing-next-1",
+   "type": "next",
+   "poemId": "xs_congjunxing",
+   "poemTitle": "从军行",
+   "poemAuthor": "杨炯",
+   "difficulty": 1,
+   "prompt": "心中自不平，______。",
+   "answer": "牙璋辞凤阙",
+   "options": [
+    "牙璋辞凤阙",
+    "胡骑凭陵杂风雨",
+    "无边落木萧萧下",
+    "二十三丝动紫皇"
+   ],
+   "explain": "出自《从军行》第3句：「牙璋辞凤阙」，紧接上句「心中自不平」。"
+  },
+  {
+   "id": "xs2_extra_xs_tengwangge-next-1",
+   "type": "next",
+   "poemId": "xs_tengwangge",
+   "poemTitle": "滕王阁",
+   "poemAuthor": "王勃",
+   "difficulty": 1,
+   "prompt": "佩玉鸣鸾罢歌舞，______。",
+   "answer": "画栋朝飞南浦云",
+   "options": [
+    "画栋朝飞南浦云",
+    "男儿本自重横行",
+    "蓬门今始为君开",
+    "吴丝蜀桐张高秋"
+   ],
+   "explain": "出自《滕王阁》第3句：「画栋朝飞南浦云」，紧接上句「佩玉鸣鸾罢歌舞」。"
+  },
+  {
+   "id": "xs2_extra_xs_wangyuehuaiyuan-next-1",
+   "type": "next",
+   "poemId": "xs_wangyuehuaiyuan",
+   "poemTitle": "望月怀远",
+   "poemAuthor": "张九龄",
+   "difficulty": 1,
+   "prompt": "天涯共此时，______。",
+   "answer": "情人怨遥夜",
+   "options": [
+    "情人怨遥夜",
+    "但见群鸥日日来",
+    "东船西舫悄无言",
+    "只是朱颜改"
+   ],
+   "explain": "出自《望月怀远》第3句：「情人怨遥夜」，紧接上句「天涯共此时」。"
+  },
+  {
+   "id": "xs2_extra_xs_yuzhuzi-next-1",
+   "type": "next",
+   "poemId": "xs_yuzhuzi",
+   "poemTitle": "与诸子登岘山",
+   "poemAuthor": "孟浩然",
+   "difficulty": 1,
+   "prompt": "往来成古今，______。",
+   "answer": "江山留胜迹",
+   "options": [
+    "江山留胜迹",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《与诸子登岘山》第3句：「江山留胜迹」，紧接上句「往来成古今」。"
+  },
+  {
+   "id": "xs2_extra_xs_yelugemen-next-1",
+   "type": "next",
+   "poemId": "xs_yelugemen",
+   "poemTitle": "夜归鹿门歌",
+   "poemAuthor": "孟浩然",
+   "difficulty": 1,
+   "prompt": "渔梁渡头争渡喧，______。",
+   "answer": "人随沙岸向江村",
+   "options": [
+    "人随沙岸向江村",
+    "清泉石上流",
+    "三顾频烦天下计",
+    "此时无声胜有声"
+   ],
+   "explain": "出自《夜归鹿门歌》第3句：「人随沙岸向江村」，紧接上句「渔梁渡头争渡喧」。"
+  },
+  {
+   "id": "xs2_extra_xs_zoumachuan-next-1",
+   "type": "next",
+   "poemId": "xs_zoumachuan",
+   "poemTitle": "走马川行奉送封大夫出师西征",
+   "poemAuthor": "岑参",
+   "difficulty": 1,
+   "prompt": "君不见走马川行雪海边，______。",
+   "answer": "平沙莽莽黄入天",
+   "options": [
+    "平沙莽莽黄入天",
+    "百步九折萦岩峦",
+    "君不见沙场征战苦",
+    "大珠小珠落玉盘"
+   ],
+   "explain": "出自《走马川行奉送封大夫出师西征》第2句：「平沙莽莽黄入天」，紧接上句「君不见走马川行雪海边」。"
+  },
+  {
+   "id": "xs2_extra_xs_yuexiaduzhuo-next-1",
+   "type": "next",
+   "poemId": "xs_yuexiaduzhuo",
+   "poemTitle": "月下独酌（其一）",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "独酌无相亲，______。",
+   "answer": "举杯邀明月",
+   "options": [
+    "举杯邀明月",
+    "铁衣远戍辛勤久",
+    "今上岳阳楼",
+    "小山重叠金明灭"
+   ],
+   "explain": "出自《月下独酌（其一）》第3句：「举杯邀明月」，紧接上句「独酌无相亲」。"
+  },
+  {
+   "id": "xs2_extra_xs_songyouren-next-1",
+   "type": "next",
+   "poemId": "xs_songyouren",
+   "poemTitle": "送友人",
+   "poemAuthor": "李白",
+   "difficulty": 1,
+   "prompt": "白水绕东城，______。",
+   "answer": "此地一为别",
+   "options": [
+    "此地一为别",
+    "男儿本自重横行",
+    "蓬门今始为君开",
+    "吴丝蜀桐张高秋"
+   ],
+   "explain": "出自《送友人》第3句：「此地一为别」，紧接上句「白水绕东城」。"
+  },
+  {
+   "id": "xs2_extra_xs_bingchexing-next-1",
+   "type": "next",
+   "poemId": "xs_bingchexing",
+   "poemTitle": "兵车行",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "马萧萧，______。",
+   "answer": "行人弓箭各在腰",
+   "options": [
+    "行人弓箭各在腰",
+    "胡骑凭陵杂风雨",
+    "无边落木萧萧下",
+    "二十三丝动紫皇"
+   ],
+   "explain": "出自《兵车行》第3句：「行人弓箭各在腰」，紧接上句「马萧萧」。"
+  },
+  {
+   "id": "xs2_extra_xs_lvye-next-1",
+   "type": "next",
+   "poemId": "xs_lvye",
+   "poemTitle": "旅夜书怀",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "危樯独夜舟，______。",
+   "answer": "星垂平野阔",
+   "options": [
+    "星垂平野阔",
+    "钟鼓馔玉不足贵",
+    "莲动下渔舟",
+    "出师未捷身先死"
+   ],
+   "explain": "出自《旅夜书怀》第3句：「星垂平野阔」，紧接上句「危樯独夜舟」。"
+  },
+  {
+   "id": "xs2_extra_xs_qiuxing1-next-1",
+   "type": "next",
+   "poemId": "xs_qiuxing1",
+   "poemTitle": "秋兴八首（其一）",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "巫山巫峡气萧森，______。",
+   "answer": "江间波浪兼天涌",
+   "options": [
+    "江间波浪兼天涌",
+    "青泥何盘盘",
+    "死节从来岂顾勋",
+    "嘈嘈切切错杂弹"
+   ],
+   "explain": "出自《秋兴八首（其一）》第3句：「江间波浪兼天涌」，紧接上句「巫山巫峡气萧森」。"
+  },
+  {
+   "id": "xs2_extra_xs_yueye-next-1",
+   "type": "next",
+   "poemId": "xs_yueye",
+   "poemTitle": "月夜",
+   "poemAuthor": "杜甫",
+   "difficulty": 1,
+   "prompt": "闺中只独看，______。",
+   "answer": "遥怜小儿女",
+   "options": [
+    "遥怜小儿女",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《月夜》第3句：「遥怜小儿女」，紧接上句「闺中只独看」。"
+  },
+  {
+   "id": "xs2_extra_xs_jilidan-next-1",
+   "type": "next",
+   "poemId": "xs_jilidan",
+   "poemTitle": "寄李儋元锡",
+   "poemAuthor": "韦应物",
+   "difficulty": 1,
+   "prompt": "今日花开已一年，______。",
+   "answer": "世事茫茫难自料",
+   "options": [
+    "世事茫茫难自料",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《寄李儋元锡》第3句：「世事茫茫难自料」，紧接上句「今日花开已一年」。"
+  },
+  {
+   "id": "xs2_extra_xs_dengliuzhou-next-1",
+   "type": "next",
+   "poemId": "xs_dengliuzhou",
+   "poemTitle": "登柳州城楼寄漳汀封连四州刺史",
+   "poemAuthor": "柳宗元",
+   "difficulty": 1,
+   "prompt": "海天愁思正茫茫，______。",
+   "answer": "惊风乱飐芙蓉水",
+   "options": [
+    "惊风乱飐芙蓉水",
+    "胡骑凭陵杂风雨",
+    "无边落木萧萧下",
+    "二十三丝动紫皇"
+   ],
+   "explain": "出自《登柳州城楼寄漳汀封连四州刺史》第3句：「惊风乱飐芙蓉水」，紧接上句「海天愁思正茫茫」。"
+  },
+  {
+   "id": "xs2_extra_xs_zuoqian-next-1",
+   "type": "next",
+   "poemId": "xs_zuoqian",
+   "poemTitle": "左迁至蓝关示侄孙湘",
+   "poemAuthor": "韩愈",
+   "difficulty": 1,
+   "prompt": "夕贬潮州路八千，______。",
+   "answer": "欲为圣明除弊事",
+   "options": [
+    "欲为圣明除弊事",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《左迁至蓝关示侄孙湘》第3句：「欲为圣明除弊事」，紧接上句「夕贬潮州路八千」。"
+  },
+  {
+   "id": "xs2_extra_xs_xisai-next-1",
+   "type": "next",
+   "poemId": "xs_xisai",
+   "poemTitle": "西塞山怀古",
+   "poemAuthor": "刘禹锡",
+   "difficulty": 1,
+   "prompt": "金陵王气黯然收，______。",
+   "answer": "千寻铁锁沉江底",
+   "options": [
+    "千寻铁锁沉江底",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《西塞山怀古》第3句：「千寻铁锁沉江底」，紧接上句「金陵王气黯然收」。"
+  },
+  {
+   "id": "xs2_extra_xs_wangyueyougan-next-1",
+   "type": "next",
+   "poemId": "xs_wangyueyougan",
+   "poemTitle": "望月有感",
+   "poemAuthor": "白居易",
+   "difficulty": 1,
+   "prompt": "时难年荒世业空，______。",
+   "answer": "弟兄羁旅各西东",
+   "options": [
+    "弟兄羁旅各西东",
+    "战士军前半死生",
+    "不尽长江滚滚来",
+    "女娲炼石补天处"
+   ],
+   "explain": "出自《望月有感》第2句：「弟兄羁旅各西东」，紧接上句「时难年荒世业空」。"
+  },
+  {
+   "id": "xs2_extra_xs_anding-next-1",
+   "type": "next",
+   "poemId": "xs_anding",
+   "poemTitle": "安定城楼",
+   "poemAuthor": "李商隐",
+   "difficulty": 1,
+   "prompt": "绿杨枝外尽汀洲，______。",
+   "answer": "贾生年少虚垂泪",
+   "options": [
+    "贾生年少虚垂泪",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《安定城楼》第3句：「贾生年少虚垂泪」，紧接上句「绿杨枝外尽汀洲」。"
+  },
+  {
+   "id": "xs2_extra_xs_pusa_weizhuang-next-1",
+   "type": "next",
+   "poemId": "xs_pusa_weizhuang",
+   "poemTitle": "菩萨蛮（人人尽说江南好）",
+   "poemAuthor": "韦庄",
+   "difficulty": 1,
+   "prompt": "游人只合江南老，______。",
+   "answer": "春水碧于天",
+   "options": [
+    "春水碧于天",
+    "映阶碧草自春色",
+    "凝绝不通声暂歇",
+    "此情可待成追忆"
+   ],
+   "explain": "出自《菩萨蛮（人人尽说江南好）》第3句：「春水碧于天」，紧接上句「游人只合江南老」。"
+  },
+  {
+   "id": "xs2_extra_xs_mawei-next-1",
+   "type": "next",
+   "poemId": "xs_mawei",
+   "poemTitle": "马嵬（其二）",
+   "poemAuthor": "李商隐",
+   "difficulty": 1,
+   "prompt": "他生未卜此生休，______。",
+   "answer": "空闻虎旅传宵柝",
+   "options": [
+    "空闻虎旅传宵柝",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《马嵬（其二）》第3句：「空闻虎旅传宵柝」，紧接上句「他生未卜此生休」。"
+  },
+  {
+   "id": "xs2_extra_xs_jiuri-next-1",
+   "type": "next",
+   "poemId": "xs_jiuri",
+   "poemTitle": "九日齐山登高",
+   "poemAuthor": "杜牧",
+   "difficulty": 1,
+   "prompt": "与客携壶上翠微，______。",
+   "answer": "尘世难逢开口笑",
+   "options": [
+    "尘世难逢开口笑",
+    "径须沽取对君酌",
+    "摐金伐鼓下榆关",
+    "樽酒家贫只旧醅"
+   ],
+   "explain": "出自《九日齐山登高》第3句：「尘世难逢开口笑」，紧接上句「与客携壶上翠微」。"
+  },
+  {
+   "id": "xs2_extra_xs_jiyangzhou-next-1",
+   "type": "next",
+   "poemId": "xs_jiyangzhou",
+   "poemTitle": "寄扬州韩绰判官",
+   "poemAuthor": "杜牧",
+   "difficulty": 1,
+   "prompt": "二十四桥明月夜，______。",
+   "answer": "玉人何处教吹箫",
+   "options": [
+    "玉人何处教吹箫",
+    "力尽关山未解围",
+    "昔闻洞庭水",
+    "露脚斜飞湿寒兔"
+   ],
+   "explain": "出自《寄扬州韩绰判官》第4句：「玉人何处教吹箫」，紧接上句「二十四桥明月夜」。"
+  },
+  {
+   "id": "xs2_extra_xs_shangshan-next-1",
+   "type": "next",
+   "poemId": "xs_shangshan",
+   "poemTitle": "商山早行",
+   "poemAuthor": "温庭筠",
+   "difficulty": 1,
+   "prompt": "客行悲故乡，______。",
+   "answer": "鸡声茅店月",
+   "options": [
+    "鸡声茅店月",
+    "清泉石上流",
+    "三顾频烦天下计",
+    "此时无声胜有声"
+   ],
+   "explain": "出自《商山早行》第3句：「鸡声茅店月」，紧接上句「客行悲故乡」。"
+  },
+  {
+   "id": "xs2_extra_xs_taxing1-next-1",
+   "type": "next",
+   "poemId": "xs_taxing1",
+   "poemTitle": "踏莎行（候馆梅残）",
+   "poemAuthor": "欧阳修",
+   "difficulty": 1,
+   "prompt": "溪桥柳细，______。",
+   "answer": "草薰风暖摇征辔",
+   "options": [
+    "草薰风暖摇征辔",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《踏莎行（候馆梅残）》第3句：「草薰风暖摇征辔」，紧接上句「溪桥柳细」。"
+  },
+  {
+   "id": "xs2_extra_xs_tianxianzi-next-1",
+   "type": "next",
+   "poemId": "xs_tianxianzi",
+   "poemTitle": "天仙子（水调数声持酒听）",
+   "poemAuthor": "张先",
+   "difficulty": 1,
+   "prompt": "午醉醒来愁未醒，______。",
+   "answer": "送春春去几时回",
+   "options": [
+    "送春春去几时回",
+    "男儿本自重横行",
+    "蓬门今始为君开",
+    "吴丝蜀桐张高秋"
+   ],
+   "explain": "出自《天仙子（水调数声持酒听）》第3句：「送春春去几时回」，紧接上句「午醉醒来愁未醒」。"
+  },
+  {
+   "id": "xs2_extra_xs_basheng-next-1",
+   "type": "next",
+   "poemId": "xs_basheng",
+   "poemTitle": "八声甘州（对潇潇暮雨洒江天）",
+   "poemAuthor": "柳永",
+   "difficulty": 1,
+   "prompt": "一番洗清秋，______。",
+   "answer": "渐霜风凄紧",
+   "options": [
+    "渐霜风凄紧",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《八声甘州（对潇潇暮雨洒江天）》第3句：「渐霜风凄紧」，紧接上句「一番洗清秋」。"
+  },
+  {
+   "id": "xs2_extra_xs_taxing2-next-1",
+   "type": "next",
+   "poemId": "xs_taxing2",
+   "poemTitle": "踏莎行（雾失楼台）",
+   "poemAuthor": "秦观",
+   "difficulty": 1,
+   "prompt": "月迷津渡，______。",
+   "answer": "桃源望断无寻处",
+   "options": [
+    "桃源望断无寻处",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《踏莎行（雾失楼台）》第3句：「桃源望断无寻处」，紧接上句「月迷津渡」。"
+  },
+  {
+   "id": "xs2_extra_xs_hengtanglu-next-1",
+   "type": "next",
+   "poemId": "xs_hengtanglu",
+   "poemTitle": "横塘路（凌波不过横塘路）",
+   "poemAuthor": "贺铸",
+   "difficulty": 1,
+   "prompt": "但目送芳尘去，______。",
+   "answer": "锦瑟华年谁与度",
+   "options": [
+    "锦瑟华年谁与度",
+    "男儿本自重横行",
+    "蓬门今始为君开",
+    "吴丝蜀桐张高秋"
+   ],
+   "explain": "出自《横塘路（凌波不过横塘路）》第3句：「锦瑟华年谁与度」，紧接上句「但目送芳尘去」。"
+  },
+  {
+   "id": "xs2_extra_xs_manjianghong-next-1",
+   "type": "next",
+   "poemId": "xs_manjianghong",
+   "poemTitle": "满江红（怒发冲冠）",
+   "poemAuthor": "岳飞",
+   "difficulty": 1,
+   "prompt": "凭栏处，______。",
+   "answer": "潇潇雨歇",
+   "options": [
+    "潇潇雨歇",
+    "铁衣远戍辛勤久",
+    "今上岳阳楼",
+    "小山重叠金明灭"
+   ],
+   "explain": "出自《满江红（怒发冲冠）》第3句：「潇潇雨歇」，紧接上句「凭栏处」。"
+  },
+  {
+   "id": "xs2_extra_xs_xincheng-next-1",
+   "type": "next",
+   "poemId": "xs_xincheng",
+   "poemTitle": "新城道中（其一）",
+   "poemAuthor": "苏轼",
+   "difficulty": 1,
+   "prompt": "吹断檐间积雨声，______。",
+   "answer": "岭上晴云披絮帽",
+   "options": [
+    "岭上晴云披絮帽",
+    "青泥何盘盘",
+    "死节从来岂顾勋",
+    "嘈嘈切切错杂弹"
+   ],
+   "explain": "出自《新城道中（其一）》第3句：「岭上晴云披絮帽」，紧接上句「吹断檐间积雨声」。"
+  },
+  {
+   "id": "xs2_extra_xs_chayang-next-1",
+   "type": "next",
+   "poemId": "xs_chayang",
+   "poemTitle": "插秧歌",
+   "poemAuthor": "杨万里",
+   "difficulty": 1,
+   "prompt": "小儿拔秧大儿插，______。",
+   "answer": "笠是兜鍪蓑是甲",
+   "options": [
+    "笠是兜鍪蓑是甲",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《插秧歌》第3句：「笠是兜鍪蓑是甲」，紧接上句「小儿拔秧大儿插」。"
+  },
+  {
+   "id": "xs2_extra_xs_wenshi-next-1",
+   "type": "next",
+   "poemId": "xs_wenshi",
+   "poemTitle": "文氏外孙入村收麦",
+   "poemAuthor": "苏辙",
+   "difficulty": 1,
+   "prompt": "赖有诸孙替老人，______。",
+   "answer": "三夜阴霪败场圃",
+   "options": [
+    "三夜阴霪败场圃",
+    "蜀道之难",
+    "美人帐下犹歌舞",
+    "万里悲秋常作客"
+   ],
+   "explain": "出自《文氏外孙入村收麦》第3句：「三夜阴霪败场圃」，紧接上句「赖有诸孙替老人」。"
+  },
+  {
+   "id": "xs2_extra_xs_youyuan-next-1",
+   "type": "next",
+   "poemId": "xs_youyuan",
+   "poemTitle": "游园【皂罗袍】",
+   "poemAuthor": "汤显祖",
+   "difficulty": 1,
+   "prompt": "似这般都付与断井颓垣，______。",
+   "answer": "良辰美景奈何天",
+   "options": [
+    "良辰美景奈何天",
+    "可以横绝峨眉巅",
+    "少妇城南欲断肠",
+    "乾坤日夜浮"
+   ],
+   "explain": "出自《游园【皂罗袍】》第3句：「良辰美景奈何天」，紧接上句「似这般都付与断井颓垣」。"
+  },
+  {
+   "id": "xs2_extra_xs_changxiangsi-next-1",
+   "type": "next",
+   "poemId": "xs_changxiangsi",
+   "poemTitle": "长相思（山一程）",
+   "poemAuthor": "纳兰性德",
+   "difficulty": 1,
+   "prompt": "水一程，______。",
+   "answer": "身向榆关那畔行",
+   "options": [
+    "身向榆关那畔行",
+    "铁衣远戍辛勤久",
+    "今上岳阳楼",
+    "小山重叠金明灭"
+   ],
+   "explain": "出自《长相思（山一程）》第3句：「身向榆关那畔行」，紧接上句「水一程」。"
+  }
+ ],
+ "skipped": []
+}

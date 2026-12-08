@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACK_PATH = path.join(ROOT, 'data', 'poem-pack.json');
 const REPORT_PATH = path.join(ROOT, 'data', 'check-report.txt');
-const TYPES = new Set(['next', 'fill', 'author', 'meaning']);
-const LEVEL_TYPES = { next: 2, fill: 1, author: 1, meaning: 1 };
+const TYPES = new Set(['next', 'fill', 'author', 'meaning', 'judge', 'order', 'trans', 'scene']);
+const LEVEL_TYPES = { next: 4, fill: 3, author: 2, meaning: 2, judge: 3, order: 2, trans: 2, scene: 2 };
 
 /** 校验一个内容包（也供 build-poem-data.mjs 复用） */
 export function checkPack(pack) {
@@ -57,14 +57,48 @@ export function checkPack(pack) {
     if (!TYPES.has(q.type)) err(`${tag}：type 非法（${q.type}）`);
     const poem = (pack.poems || []).find((p) => p.id === q.poemId);
     if (!poem) { err(`${tag}：poemId 不存在（${q.poemId}）`); continue; }
-    if (!q.prompt) err(`${tag}：缺 prompt`);
+    if (!q.prompt && q.type !== 'order') err(`${tag}：缺 prompt`);
     if (!q.explain) err(`${tag}：缺 explain`);
     const opts = q.options || [];
-    const want = q.type === 'fill' ? 6 : 4;
-    if (opts.length !== want) err(`${tag}：options 应为 ${want} 个（实为 ${opts.length}）`);
-    if (new Set(opts).size !== opts.length) err(`${tag}：options 有重复`);
-    if (!opts.includes(q.answer)) err(`${tag}：answer 不在 options 中`);
+    const want = q.type === 'fill' ? 6 : q.type === 'judge' ? 2 : 4;
+    if (q.type === 'order') {
+      // 排序题：items 4 个本诗不同句；answer 为 [0..3] 的排列且按序还原原诗顺序
+      const items = q.items || [];
+      if (items.length !== 4) err(`${tag}：order 应 4 个句块`);
+      if (new Set(items).size !== items.length) err(`${tag}：order 句块有重复`);
+      for (const it of items) if (!poem.lines.includes(it)) err(`${tag}：order 句块「${it}」不是该诗原句`);
+      const ans = q.answer;
+      const okPerm = Array.isArray(ans) && ans.length === 4 && new Set(ans).size === 4 && ans.every((x) => x >= 0 && x <= 3);
+      if (!okPerm) err(`${tag}：order answer 应为 [0..3] 排列`);
+      else {
+        const seq = ans.map((i) => poem.lines.indexOf(items[i]));
+        if (seq.some((x) => x < 0) || seq.some((x, i) => i > 0 && x <= seq[i - 1])) {
+          err(`${tag}：order answer 未按原诗顺序`);
+        }
+      }
+    } else {
+      if (opts.length !== want) err(`${tag}：options 应为 ${want} 个（实为 ${opts.length}）`);
+      if (new Set(opts).size !== opts.length) err(`${tag}：options 有重复`);
+      if (!opts.includes(q.answer)) err(`${tag}：answer 不在 options 中`);
+    }
     for (const o of opts) if (variantTexts.has(o)) err(`${tag}：干扰项是异文「${o}」——异文只注不考`);
+    if (q.type === 'judge') {
+      // 判断题：claimLine/claimOk 结构化；claimOk ⇔ 该句是本诗原句；answer 与 claimOk 一致
+      if (typeof q.claimOk !== 'boolean') err(`${tag}：judge 缺 claimOk`);
+      else {
+        const real = poem.lines.includes(q.claimLine);
+        if (real !== q.claimOk) err(`${tag}：claimOk=${q.claimOk} 与「${q.claimLine}」实为${real ? '' : '非'}原句不符`);
+        if ((q.answer === '对') !== q.claimOk) err(`${tag}：judge answer 与 claimOk 不一致`);
+        if (!q.claimLine) err(`${tag}：judge 缺 claimLine`);
+      }
+    }
+    if (q.type === 'trans') {
+      if (!poem.lines.includes(q.answer)) err(`${tag}：trans answer「${q.answer}」不是该诗原句`);
+      for (const o of opts) {
+        if (o !== q.answer && !allLines.has(o)) err(`${tag}：trans 干扰项「${o}」不在本项目诗库`);
+      }
+    }
+    if (q.type === 'scene' && q.answer === '') err(`${tag}：scene answer 为空`);
     if (q.type === 'fill') {
       // □ 唯一可还原：能找到且只能找到一个「诗句 + 挖 1 字」与 prompt 吻合，且挖掉的字 = answer
       const hits = [];
@@ -119,28 +153,33 @@ export function checkPack(pack) {
 
   /* ── 关卡 ── */
   const levels = pack.levels || [];
-  if (levels.length && levels.length !== 20) warn(`关卡数 ${levels.length} ≠ 20（P0 规格）`);
-  const usedQ = new Set();
+  const usedQByTrack = new Map();   // 题目去重按模式（track）隔离：同题可进不同模式，不可同模式跨关
   for (const lv of levels) {
-    const tag = `关 ${lv.index}`;
+    const tag = `关 ${lv.track || ''} ${lv.index}`;
     if (lv.boss) continue;   // boss 关走飞花令，题目配比不适用
+    const usedQ = usedQByTrack.get(lv.track || 'default') || new Set();
+    usedQByTrack.set(lv.track || 'default', usedQ);
     const qs = (lv.questionIds || []).map((id) => (pack.questions || []).find((q) => q.id === id));
-    if (qs.length !== 5) { err(`${tag}：题量 ${qs.length} ≠ 5`); continue; }
+    if (qs.length !== 20) { err(`${tag}：题量 ${qs.length} ≠ 20`); continue; }
     if (qs.some((q) => !q)) { err(`${tag}：有未知题目 id`); continue; }
     for (const id of lv.questionIds) {
       if (usedQ.has(id)) err(`${tag}：题目 ${id} 跨关重复（用户反馈红线）`);
       usedQ.add(id);
     }
     const mix = {};
-    for (const q of qs) mix[q.type] = (mix[q.type] | 0) + 1;
+    const perPoem = {};
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      mix[q.type] = (mix[q.type] | 0) + 1;
+      perPoem[q.poemId] = (perPoem[q.poemId] | 0) + 1;
+      if (i > 0 && qs[i].poemId === qs[i - 1].poemId) err(`${tag}：第 ${i + 1} 题与上一题同诗（${q.poemId}）`);
+    }
     for (const [t, n] of Object.entries(LEVEL_TYPES)) {
       if ((mix[t] | 0) !== n) err(`${tag}：${t} 应 ${n} 题（实 ${mix[t] | 0}）`);
     }
-    for (let i = 1; i < qs.length; i++) {
-      if (qs[i].poemId === qs[i - 1].poemId) err(`${tag}：第 ${i + 1} 题与上一题同诗（${qs[i].poemId}）`);
+    for (const [pid, n] of Object.entries(perPoem)) {
+      if (n > 2) err(`${tag}：${pid} 出现 ${n} 次（同诗一关最多 2 次）`);
     }
-    const poemCount = new Set(qs.map((q) => q.poemId)).size;
-    if (poemCount > 2) err(`${tag}：涉及 ${poemCount} 首诗（应 1~2 首）`);
   }
 
   /* ── 飞花令（第 115 轮挖字回忆模式） ── */

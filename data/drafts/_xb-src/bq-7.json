@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {"id": "xb_p_jiangshang-judge-1", "type": "judge", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "判断：「出没风波里」是《江上渔者》中的句子。", "claimLine": "出没风波里", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「出没风波里」正是该诗末句。"},
+    {"id": "xb_p_jiangshang-judge-2", "type": "judge", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "判断：「春风送暖入屠苏」是《江上渔者》中的句子。", "claimLine": "春风送暖入屠苏", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「春风送暖入屠苏」出自王安石《元日》，不是《江上渔者》的句子。"},
+    {"id": "xb_p_jiangshang-order-1", "type": "order", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["君看一叶舟", "江上往来人", "出没风波里", "但爱鲈鱼美"], "answer": [1, 3, 0, 2], "options": ["君看一叶舟", "江上往来人", "出没风波里", "但爱鲈鱼美"], "explain": "原序：「江上往来人，但爱鲈鱼美。君看一叶舟，出没风波里」。"},
+    {"id": "xb_p_jiangshang-trans-1", "type": "trans", "poemId": "p_jiangshang", "difficulty": 2, "prompt": "请看那像一片树叶的小船，在风浪里忽隐忽现。", "answer": "出没风波里", "options": ["出没风波里", "君看一叶舟", "但爱鲈鱼美", "千门万户曈曈日"], "explain": "「出没风波里」写打鱼人在风浪中谋生之险。"},
+    {"id": "xb_p_jiangshang-scene-1", "type": "scene", "poemId": "p_jiangshang", "difficulty": 1, "prompt": "「君看一叶舟，出没风波里」写的是什么人的艰辛？", "answer": "打鱼人", "options": ["打鱼人", "赶考书生", "戍边将士", "行商旅客"], "explain": "一叶舟出没风波，写的是渔人的辛苦。"},
+
+    {"id": "xb_p_yuanri-judge-1", "type": "judge", "poemId": "p_yuanri", "difficulty": 2, "prompt": "判断：「千门万户曈曈日」是《元日》中的句子。", "claimLine": "千门万户曈曈日", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「千门万户曈曈日」正是《元日》第三句。"},
+    {"id": "xb_p_yuanri-judge-2", "type": "judge", "poemId": "p_yuanri", "difficulty": 2, "prompt": "判断：「两山排闼送青来」是《元日》中的句子。", "claimLine": "两山排闼送青来", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「两山排闼送青来」出自王安石《书湖阴先生壁》，不是《元日》的句子。"},
+    {"id": "xb_p_yuanri-order-1", "type": "order", "poemId": "p_yuanri", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["总把新桃换旧符", "爆竹声中一岁除", "千门万户曈曈日", "春风送暖入屠苏"], "answer": [1, 3, 2, 0], "options": ["总把新桃换旧符", "爆竹声中一岁除", "千门万户曈曈日", "春风送暖入屠苏"], "explain": "原序：「爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符」。"},
+    {"id": "xb_p_yuanri-trans-1", "type": "trans", "poemId": "p_yuanri", "difficulty": 2, "prompt": "爆竹声中旧的一年过去了。", "answer": "爆竹声中一岁除", "options": ["爆竹声中一岁除", "春风送暖入屠苏", "总把新桃换旧符", "但爱鲈鱼美"], "explain": "「爆竹声中一岁除」写新年到来的热闹。"},
+    {"id": "xb_p_yuanri-scene-1", "type": "scene", "poemId": "p_yuanri", "difficulty": 1, "prompt": "「爆竹声中一岁除，春风送暖入屠苏」写的是哪个节日？", "answer": "春节", "options": ["春节", "元宵节", "端午节", "中秋节"], "explain": "爆竹、屠苏、桃符都是春节的习俗。"},
+
+    {"id": "xb_p_bochuanguazhou-judge-1", "type": "judge", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "判断：「明月何时照我还」是《泊船瓜洲》中的句子。", "claimLine": "明月何时照我还", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「明月何时照我还」正是该诗末句。"},
+    {"id": "xb_p_bochuanguazhou-judge-2", "type": "judge", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "判断：「望湖楼下水如天」是《泊船瓜洲》中的句子。", "claimLine": "望湖楼下水如天", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「望湖楼下水如天」出自苏轼《六月二十七日望湖楼醉书》，不是《泊船瓜洲》的句子。"},
+    {"id": "xb_p_bochuanguazhou-order-1", "type": "order", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["春风又绿江南岸", "京口瓜洲一水间", "明月何时照我还", "钟山只隔数重山"], "answer": [1, 3, 0, 2], "options": ["春风又绿江南岸", "京口瓜洲一水间", "明月何时照我还", "钟山只隔数重山"], "explain": "原序：「京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还」。"},
+    {"id": "xb_p_bochuanguazhou-trans-1", "type": "trans", "poemId": "p_bochuanguazhou", "difficulty": 2, "prompt": "京口和瓜洲之间只隔着一条江水。", "answer": "京口瓜洲一水间", "options": ["京口瓜洲一水间", "钟山只隔数重山", "明月何时照我还", "淡妆浓抹总相宜"], "explain": "「京口瓜洲一水间」写泊船之地与家乡近在咫尺。"},
+    {"id": "xb_p_bochuanguazhou-scene-1", "type": "scene", "poemId": "p_bochuanguazhou", "difficulty": 1, "prompt": "「春风又绿江南岸，明月何时照我还」抒发的是什么情感？", "answer": "思乡", "options": ["思乡", "喜悦", "愤怒", "闲适"], "explain": "明月照我还，写的是盼归的思乡之情。"},
+
+    {"id": "xb_p_shuhuyin-judge-1", "type": "judge", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "判断：「两山排闼送青来」是《书湖阴先生壁》中的句子。", "claimLine": "两山排闼送青来", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「两山排闼送青来」正是该诗末句。"},
+    {"id": "xb_p_shuhuyin-judge-2", "type": "judge", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "判断：「春江水暖鸭先知」是《书湖阴先生壁》中的句子。", "claimLine": "春江水暖鸭先知", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「春江水暖鸭先知」出自苏轼《惠崇春江晚景》，不是《书湖阴先生壁》的句子。"},
+    {"id": "xb_p_shuhuyin-order-1", "type": "order", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["一水护田将绿绕", "茅檐长扫净无苔", "两山排闼送青来", "花木成畦手自栽"], "answer": [1, 3, 0, 2], "options": ["一水护田将绿绕", "茅檐长扫净无苔", "两山排闼送青来", "花木成畦手自栽"], "explain": "原序：「茅檐长扫净无苔，花木成畦手自栽。一水护田将绿绕，两山排闼送青来」。"},
+    {"id": "xb_p_shuhuyin-trans-1", "type": "trans", "poemId": "p_shuhuyin", "difficulty": 2, "prompt": "茅屋的庭院因为常常打扫，干净得没有青苔。", "answer": "茅檐长扫净无苔", "options": ["茅檐长扫净无苔", "花木成畦手自栽", "两山排闼送青来", "横看成岭侧成峰"], "explain": "「茅檐长扫净无苔」写主人的勤劳洁净。"},
+    {"id": "xb_p_shuhuyin-scene-1", "type": "scene", "poemId": "p_shuhuyin", "difficulty": 1, "prompt": "「一水护田将绿绕，两山排闼送青来」写的是哪里的环境？", "answer": "农家庭院", "options": ["农家庭院", "皇宫御苑", "边塞军营", "江上渔船"], "explain": "茅檐、花畦、护田、青山写的都是湖阴先生家的田园。"},
+
+    {"id": "xb_p_wanghulou-judge-1", "type": "judge", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "判断：「白雨跳珠乱入船」是《六月二十七日望湖楼醉书》中的句子。", "claimLine": "白雨跳珠乱入船", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「白雨跳珠乱入船」正是该诗第二句。"},
+    {"id": "xb_p_wanghulou-judge-2", "type": "judge", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "判断：「出没风波里」是《六月二十七日望湖楼醉书》中的句子。", "claimLine": "出没风波里", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「出没风波里」出自范仲淹《江上渔者》，不是《望湖楼醉书》的句子。"},
+    {"id": "xb_p_wanghulou-order-1", "type": "order", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["望湖楼下水如天", "黑云翻墨未遮山", "卷地风来忽吹散", "白雨跳珠乱入船"], "answer": [1, 3, 2, 0], "options": ["望湖楼下水如天", "黑云翻墨未遮山", "卷地风来忽吹散", "白雨跳珠乱入船"], "explain": "原序：「黑云翻墨未遮山，白雨跳珠乱入船。卷地风来忽吹散，望湖楼下水如天」。"},
+    {"id": "xb_p_wanghulou-trans-1", "type": "trans", "poemId": "p_wanghulou", "difficulty": 2, "prompt": "白色的雨点像珍珠一样乱蹦进船里。", "answer": "白雨跳珠乱入船", "options": ["白雨跳珠乱入船", "黑云翻墨未遮山", "望湖楼下水如天", "淡妆浓抹总相宜"], "explain": "「白雨跳珠乱入船」写骤雨的急与大。"},
+    {"id": "xb_p_wanghulou-scene-1", "type": "scene", "poemId": "p_wanghulou", "difficulty": 1, "prompt": "「黑云翻墨未遮山，白雨跳珠乱入船」写的是什么天气？", "answer": "夏日骤雨", "options": ["夏日骤雨", "秋日细雨", "冬天大雪", "春天晨雾"], "explain": "六月西湖的阵雨来去匆匆，正是夏日骤雨。"},
+
+    {"id": "xb_p_yinhu-judge-1", "type": "judge", "poemId": "p_yinhu", "difficulty": 2, "prompt": "判断：「山色空蒙雨亦奇」是《饮湖上初晴后雨》中的句子。", "claimLine": "山色空蒙雨亦奇", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「山色空蒙雨亦奇」正是该诗第二句。"},
+    {"id": "xb_p_yinhu-judge-2", "type": "judge", "poemId": "p_yinhu", "difficulty": 2, "prompt": "判断：「总把新桃换旧符」是《饮湖上初晴后雨》中的句子。", "claimLine": "总把新桃换旧符", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「总把新桃换旧符」出自王安石《元日》，不是《饮湖上初晴后雨》的句子。"},
+    {"id": "xb_p_yinhu-order-1", "type": "order", "poemId": "p_yinhu", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["淡妆浓抹总相宜", "水光潋滟晴方好", "欲把西湖比西子", "山色空蒙雨亦奇"], "answer": [1, 3, 2, 0], "options": ["淡妆浓抹总相宜", "水光潋滟晴方好", "欲把西湖比西子", "山色空蒙雨亦奇"], "explain": "原序：「水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜」。"},
+    {"id": "xb_p_yinhu-trans-1", "type": "trans", "poemId": "p_yinhu", "difficulty": 2, "prompt": "下雨时山色迷茫，也很奇妙。", "answer": "山色空蒙雨亦奇", "options": ["山色空蒙雨亦奇", "水光潋滟晴方好", "淡妆浓抹总相宜", "两山排闼送青来"], "explain": "「山色空蒙雨亦奇」写西湖雨景之美。"},
+    {"id": "xb_p_yinhu-scene-1", "type": "scene", "poemId": "p_yinhu", "difficulty": 1, "prompt": "「欲把西湖比西子」中的「西子」是谁？", "answer": "西施", "options": ["西施", "王昭君", "貂蝉", "杨贵妃"], "explain": "「西子」即西施，以美人比西湖。"},
+
+    {"id": "xb_p_huichong-judge-1", "type": "judge", "poemId": "p_huichong", "difficulty": 2, "prompt": "判断：「蒌蒿满地芦芽短」是《惠崇春江晚景》中的句子。", "claimLine": "蒌蒿满地芦芽短", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「蒌蒿满地芦芽短」正是该诗第三句。"},
+    {"id": "xb_p_huichong-judge-2", "type": "judge", "poemId": "p_huichong", "difficulty": 2, "prompt": "判断：「春风又绿江南岸」是《惠崇春江晚景》中的句子。", "claimLine": "春风又绿江南岸", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「春风又绿江南岸」出自王安石《泊船瓜洲》，不是《惠崇春江晚景》的句子。"},
+    {"id": "xb_p_huichong-order-1", "type": "order", "poemId": "p_huichong", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["正是河豚欲上时", "竹外桃花三两枝", "蒌蒿满地芦芽短", "春江水暖鸭先知"], "answer": [1, 3, 2, 0], "options": ["正是河豚欲上时", "竹外桃花三两枝", "蒌蒿满地芦芽短", "春江水暖鸭先知"], "explain": "原序：「竹外桃花三两枝，春江水暖鸭先知。蒌蒿满地芦芽短，正是河豚欲上时」。"},
+    {"id": "xb_p_huichong-trans-1", "type": "trans", "poemId": "p_huichong", "difficulty": 2, "prompt": "春江水暖，鸭子最先知道。", "answer": "春江水暖鸭先知", "options": ["春江水暖鸭先知", "蒌蒿满地芦芽短", "正是河豚欲上时", "千门万户曈曈日"], "explain": "「春江水暖鸭先知」写鸭子最先感知春天。"},
+    {"id": "xb_p_huichong-scene-1", "type": "scene", "poemId": "p_huichong", "difficulty": 1, "prompt": "「竹外桃花三两枝，春江水暖鸭先知」写的是什么时节？", "answer": "早春", "options": ["早春", "盛夏", "深秋", "隆冬"], "explain": "桃花初开、春江水暖，正是早春。"},
+
+    {"id": "xb_p_tixilinbi-judge-1", "type": "judge", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "判断：「远近高低各不同」是《题西林壁》中的句子。", "claimLine": "远近高低各不同", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「远近高低各不同」正是该诗第二句。"},
+    {"id": "xb_p_tixilinbi-judge-2", "type": "judge", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "判断：「一水护田将绿绕」是《题西林壁》中的句子。", "claimLine": "一水护田将绿绕", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「一水护田将绿绕」出自王安石《书湖阴先生壁》，不是《题西林壁》的句子。"},
+    {"id": "xb_p_tixilinbi-order-1", "type": "order", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["只缘身在此山中", "横看成岭侧成峰", "不识庐山真面目", "远近高低各不同"], "answer": [1, 3, 2, 0], "options": ["只缘身在此山中", "横看成岭侧成峰", "不识庐山真面目", "远近高低各不同"], "explain": "原序：「横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中」。"},
+    {"id": "xb_p_tixilinbi-trans-1", "type": "trans", "poemId": "p_tixilinbi", "difficulty": 2, "prompt": "横着看是连绵的山岭，侧着看是高耸的山峰。", "answer": "横看成岭侧成峰", "options": ["横看成岭侧成峰", "远近高低各不同", "只缘身在此山中", "白雨跳珠乱入船"], "explain": "「横看成岭侧成峰」写观察角度不同景色不同。"},
+    {"id": "xb_p_tixilinbi-scene-1", "type": "scene", "poemId": "p_tixilinbi", "difficulty": 1, "prompt": "「横看成岭侧成峰，远近高低各不同」写的是哪座山？", "answer": "庐山", "options": ["庐山", "华山", "泰山", "黄山"], "explain": "诗题《题西林壁》，写的是庐山。"}
+  ]
+}

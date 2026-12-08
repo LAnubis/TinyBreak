@@ -1,0 +1,1046 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 2/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_dengguanque",
+      "title": "登鹳雀楼",
+      "author": "王之涣",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "登高",
+        "哲理"
+      ],
+      "lines": [
+        "白日依山尽",
+        "黄河入海流",
+        "欲穷千里目",
+        "更上一层楼"
+      ],
+      "pinyinLines": [
+        "bái rì yī shān jìn",
+        "huáng hé rù hǎi liú",
+        "yù qióng qiān lǐ mù",
+        "gèng shàng yì céng lóu"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "依",
+          "gloss": "靠着，挨着。"
+        },
+        {
+          "word": "穷",
+          "gloss": "尽，使达到极点。"
+        },
+        {
+          "word": "千里目",
+          "gloss": "能看到很远很远的目光。"
+        }
+      ],
+      "translation": "白日沿着山峦渐渐落下，黄河朝着大海滚滚奔流。想要看到更远的景色，就要再登上一层楼。",
+      "appreciation": "前两句写尽山河之大，后两句把登楼的动作，变成人人能懂的道理。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·登鹳雀楼（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·登鹳雀楼（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chunxiao",
+      "title": "春晓",
+      "author": "孟浩然",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "春景",
+        "惜春"
+      ],
+      "lines": [
+        "春眠不觉晓",
+        "处处闻啼鸟",
+        "夜来风雨声",
+        "花落知多少"
+      ],
+      "pinyinLines": [
+        "chūn mián bù jué xiǎo",
+        "chù chù wén tí niǎo",
+        "yè lái fēng yǔ shēng",
+        "huā luò zhī duō shǎo"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "晓",
+          "gloss": "天亮。"
+        },
+        {
+          "word": "闻",
+          "gloss": "听见。"
+        },
+        {
+          "word": "啼鸟",
+          "gloss": "鸟的叫声。"
+        }
+      ],
+      "translation": "春天里睡得香甜，不知不觉天已亮了，醒来听见四处传来鸟儿的啼叫。想起夜里似乎有风雨之声，不知花儿被打落了多少。",
+      "appreciation": "前两句写醒来的喜悦，后两句由风雨声想到落花，情绪从热闹轻轻翻到惋惜。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·春晓（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·春晓（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_liangzhouci2",
+      "title": "凉州词（葡萄美酒夜光杯）",
+      "author": "王翰",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "边塞"
+      ],
+      "lines": [
+        "葡萄美酒夜光杯",
+        "欲饮琵琶马上催",
+        "醉卧沙场君莫笑",
+        "古来征战几人回"
+      ],
+      "pinyinLines": [
+        "pú táo měi jiǔ yè guāng bēi",
+        "yù yǐn pí pá mǎ shàng cuī",
+        "zuì wò shā chǎng jūn mò xiào",
+        "gǔ lái zhēng zhàn jǐ rén huí"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "夜光杯",
+          "gloss": "用美玉制成的名贵酒杯。"
+        },
+        {
+          "word": "沙场",
+          "gloss": "战场。"
+        },
+        {
+          "word": "征战",
+          "gloss": "出征作战。"
+        }
+      ],
+      "translation": "精美的夜光杯里斟满葡萄美酒，正要痛饮，琵琶声已在马上响起。就算醉倒在战场上也请不要嘲笑，自古出征的人有几个能回来？",
+      "appreciation": "前两句把美酒和琵琶并置，后两句在豪饮和生死之间一转，把边塞的豪迈写出了悲凉的底色。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·凉州词（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·凉州词（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_chusai",
+      "title": "出塞",
+      "author": "王昌龄",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "边塞"
+      ],
+      "lines": [
+        "秦时明月汉时关",
+        "万里长征人未还",
+        "但使龙城飞将在",
+        "不教胡马度阴山"
+      ],
+      "pinyinLines": [
+        "qín shí míng yuè hàn shí guān",
+        "wàn lǐ cháng zhēng rén wèi huán",
+        "dàn shǐ lóng chéng fēi jiàng zài",
+        "bù jiào hú mǎ dù yīn shān"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "关",
+          "gloss": "边关，要塞。"
+        },
+        {
+          "word": "但使",
+          "gloss": "只要。"
+        },
+        {
+          "word": "飞将",
+          "gloss": "汉代名将李广，匈奴称他「飞将军」。"
+        }
+      ],
+      "translation": "明月还是秦汉时的明月，边关还是秦汉时的边关；万里远征的将士至今没有归来。只要有像飞将军李广那样的猛将在，就不会让匈奴的战马越过阴山。",
+      "appreciation": "开头「秦时」「汉时」把一轮明月拉过千年，后两句一气呵成，把对良将的渴望说得掷地有声。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·出塞（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·出塞（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_furonglou",
+      "title": "芙蓉楼送辛渐",
+      "author": "王昌龄",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "言志"
+      ],
+      "lines": [
+        "寒雨连江夜入吴",
+        "平明送客楚山孤",
+        "洛阳亲友如相问",
+        "一片冰心在玉壶"
+      ],
+      "pinyinLines": [
+        "hán yǔ lián jiāng yè rù wú",
+        "píng míng sòng kè chǔ shān gū",
+        "luò yáng qīn yǒu rú xiāng wèn",
+        "yí piàn bīng xīn zài yù hú"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "平明",
+          "gloss": "天亮的时候。"
+        },
+        {
+          "word": "楚山",
+          "gloss": "镇江一带的山，古时属楚地。"
+        },
+        {
+          "word": "冰心",
+          "gloss": "像冰一样纯洁的心，比喻品行高洁。"
+        }
+      ],
+      "translation": "昨夜冷雨洒满江天，我乘船来到吴地；天亮时送别好友，只见楚山孤零零地立着。如果洛阳的亲友问起我，就说我依然冰心一片，装在玉壶之中。",
+      "appreciation": "送别诗不写难舍，却用「一片冰心在玉壶」向亲友表白心迹，孤山和冰心互相映衬。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·芙蓉楼送辛渐（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·芙蓉楼送辛渐（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_luchai",
+      "title": "鹿柴",
+      "author": "王维",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水"
+      ],
+      "lines": [
+        "空山不见人",
+        "但闻人语响",
+        "返景入深林",
+        "复照青苔上"
+      ],
+      "pinyinLines": [
+        "kōng shān bù jiàn rén",
+        "dàn wén rén yǔ xiǎng",
+        "fǎn yǐng rù shēn lín",
+        "fù zhào qīng tái shàng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "但闻",
+          "gloss": "只听见。"
+        },
+        {
+          "word": "返景",
+          "gloss": "夕阳返照的光。「景」同「影」（读 yǐng）。"
+        },
+        {
+          "word": "复",
+          "gloss": "又。"
+        }
+      ],
+      "translation": "空旷的山里看不见人影，只听得见人说话的回声。夕阳返照的光射进幽深的树林，又照在青青的苔藓上。",
+      "appreciation": "用「不见人」写空，用「人语响」写静，最后一抹返照的光落在青苔上，越写越幽静。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·鹿柴（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·鹿柴（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_songyuaner",
+      "title": "送元二使安西",
+      "author": "王维",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "友情"
+      ],
+      "lines": [
+        "渭城朝雨浥轻尘",
+        "客舍青青柳色新",
+        "劝君更尽一杯酒",
+        "西出阳关无故人"
+      ],
+      "pinyinLines": [
+        "wèi chéng zhāo yǔ yì qīng chén",
+        "kè shè qīng qīng liǔ sè xīn",
+        "quàn jūn gèng jìn yī bēi jiǔ",
+        "xī chū yáng guān wú gù rén"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "浥",
+          "gloss": "沾湿。"
+        },
+        {
+          "word": "更尽",
+          "gloss": "再喝完。更，再。"
+        },
+        {
+          "word": "阳关",
+          "gloss": "古关名，在今甘肃敦煌西南，出塞必经之地。"
+        }
+      ],
+      "translation": "渭城清晨的细雨湿润了轻扬的尘土，客舍旁的柳树青翠一新。劝您再干了这杯酒吧，西出阳关之后，就再也见不到老朋友了。",
+      "appreciation": "前两句把离别放进雨后新柳的清新画面里，后两句把千言万语压进一杯酒，「无故人」让离情一下子有了重量。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·送元二使安西（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·送元二使安西（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_jiuyuejiuri",
+      "title": "九月九日忆山东兄弟",
+      "author": "王维",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "思乡",
+        "节日"
+      ],
+      "lines": [
+        "独在异乡为异客",
+        "每逢佳节倍思亲",
+        "遥知兄弟登高处",
+        "遍插茱萸少一人"
+      ],
+      "pinyinLines": [
+        "dú zài yì xiāng wéi yì kè",
+        "měi féng jiā jié bèi sī qīn",
+        "yáo zhī xiōng dì dēng gāo chù",
+        "biàn chā zhū yú shǎo yì rén"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "异客",
+          "gloss": "客居异乡的人。"
+        },
+        {
+          "word": "倍",
+          "gloss": "更加。"
+        },
+        {
+          "word": "茱萸",
+          "gloss": "一种香草，重阳节佩戴以求辟邪。"
+        }
+      ],
+      "translation": "独自客居异乡，每到佳节就加倍思念亲人。遥想兄弟们今天登高望远，个个插戴茱萸时，只少了我一人。",
+      "appreciation": "前两句直抒「每逢佳节倍思亲」，后两句从对面写来，兄弟们「少一人」的遗憾，比自己说想念更深。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·九月九日忆山东兄弟（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·九月九日忆山东兄弟（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_dengguanque-judge-1",
+      "type": "judge",
+      "poemId": "p_dengguanque",
+      "difficulty": 2,
+      "prompt": "判断：「欲穷千里目」是《登鹳雀楼》中的句子。",
+      "claimLine": "欲穷千里目",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「欲穷千里目」正是《登鹳雀楼》第三句。"
+    },
+    {
+      "id": "xb_p_dengguanque-judge-2",
+      "type": "judge",
+      "poemId": "p_dengguanque",
+      "difficulty": 2,
+      "prompt": "判断：「处处闻啼鸟」是《登鹳雀楼》中的句子。",
+      "claimLine": "处处闻啼鸟",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「处处闻啼鸟」出自孟浩然《春晓》，不是《登鹳雀楼》的句子。"
+    },
+    {
+      "id": "xb_p_dengguanque-order-1",
+      "type": "order",
+      "poemId": "p_dengguanque",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "更上一层楼",
+        "白日依山尽",
+        "欲穷千里目",
+        "黄河入海流"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "更上一层楼",
+        "白日依山尽",
+        "欲穷千里目",
+        "黄河入海流"
+      ],
+      "explain": "原序：「白日依山尽，黄河入海流。欲穷千里目，更上一层楼」。"
+    },
+    {
+      "id": "xb_p_dengguanque-trans-1",
+      "type": "trans",
+      "poemId": "p_dengguanque",
+      "difficulty": 2,
+      "prompt": "想要看到更远的景色，就要再登上一层楼。",
+      "answer": "更上一层楼",
+      "options": [
+        "更上一层楼",
+        "欲穷千里目",
+        "黄河入海流",
+        "春眠不觉晓"
+      ],
+      "explain": "「更上一层楼」把登高望远写成人人能懂的道理。"
+    },
+    {
+      "id": "xb_p_dengguanque-scene-1",
+      "type": "scene",
+      "poemId": "p_dengguanque",
+      "difficulty": 1,
+      "prompt": "「白日依山尽，黄河入海流」写的是哪条大河？",
+      "answer": "黄河",
+      "options": [
+        "黄河",
+        "长江",
+        "淮河",
+        "珠江"
+      ],
+      "explain": "「黄河入海流」点明写的是黄河。"
+    },
+    {
+      "id": "xb_p_chunxiao-judge-1",
+      "type": "judge",
+      "poemId": "p_chunxiao",
+      "difficulty": 2,
+      "prompt": "判断：「夜来风雨声」是《春晓》中的句子。",
+      "claimLine": "夜来风雨声",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「夜来风雨声」正是《春晓》第三句。"
+    },
+    {
+      "id": "xb_p_chunxiao-judge-2",
+      "type": "judge",
+      "poemId": "p_chunxiao",
+      "difficulty": 2,
+      "prompt": "判断：「更上一层楼」是《春晓》中的句子。",
+      "claimLine": "更上一层楼",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「更上一层楼」出自王之涣《登鹳雀楼》，不是《春晓》的句子。"
+    },
+    {
+      "id": "xb_p_chunxiao-order-1",
+      "type": "order",
+      "poemId": "p_chunxiao",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "花落知多少",
+        "春眠不觉晓",
+        "夜来风雨声",
+        "处处闻啼鸟"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "花落知多少",
+        "春眠不觉晓",
+        "夜来风雨声",
+        "处处闻啼鸟"
+      ],
+      "explain": "原序：「春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少」。"
+    },
+    {
+      "id": "xb_p_chunxiao-trans-1",
+      "type": "trans",
+      "poemId": "p_chunxiao",
+      "difficulty": 2,
+      "prompt": "醒来听见四处传来鸟儿的啼叫。",
+      "answer": "处处闻啼鸟",
+      "options": [
+        "处处闻啼鸟",
+        "春眠不觉晓",
+        "花落知多少",
+        "一片冰心在玉壶"
+      ],
+      "explain": "「处处闻啼鸟」写春晨醒来处处鸟鸣。"
+    },
+    {
+      "id": "xb_p_chunxiao-scene-1",
+      "type": "scene",
+      "poemId": "p_chunxiao",
+      "difficulty": 1,
+      "prompt": "「春眠不觉晓，处处闻啼鸟」写的是一天中的什么时候？",
+      "answer": "春天的清晨",
+      "options": [
+        "春天的清晨",
+        "夏日的正午",
+        "秋天的黄昏",
+        "冬夜"
+      ],
+      "explain": "「不觉晓」「闻啼鸟」写春天早晨睡醒时分。"
+    },
+    {
+      "id": "xb_p_liangzhouci2-judge-1",
+      "type": "judge",
+      "poemId": "p_liangzhouci2",
+      "difficulty": 2,
+      "prompt": "判断：「醉卧沙场君莫笑」是《凉州词（葡萄美酒夜光杯）》中的句子。",
+      "claimLine": "醉卧沙场君莫笑",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「醉卧沙场君莫笑」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_liangzhouci2-judge-2",
+      "type": "judge",
+      "poemId": "p_liangzhouci2",
+      "difficulty": 2,
+      "prompt": "判断：「平明送客楚山孤」是《凉州词（葡萄美酒夜光杯）》中的句子。",
+      "claimLine": "平明送客楚山孤",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「平明送客楚山孤」出自王昌龄《芙蓉楼送辛渐》，不是《凉州词》的句子。"
+    },
+    {
+      "id": "xb_p_liangzhouci2-order-1",
+      "type": "order",
+      "poemId": "p_liangzhouci2",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "古来征战几人回",
+        "葡萄美酒夜光杯",
+        "醉卧沙场君莫笑",
+        "欲饮琵琶马上催"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "古来征战几人回",
+        "葡萄美酒夜光杯",
+        "醉卧沙场君莫笑",
+        "欲饮琵琶马上催"
+      ],
+      "explain": "原序：「葡萄美酒夜光杯，欲饮琵琶马上催。醉卧沙场君莫笑，古来征战几人回」。"
+    },
+    {
+      "id": "xb_p_liangzhouci2-trans-1",
+      "type": "trans",
+      "poemId": "p_liangzhouci2",
+      "difficulty": 2,
+      "prompt": "正要痛饮，琵琶声已在催人出征。",
+      "answer": "欲饮琵琶马上催",
+      "options": [
+        "欲饮琵琶马上催",
+        "葡萄美酒夜光杯",
+        "醉卧沙场君莫笑",
+        "但闻人语响"
+      ],
+      "explain": "「欲饮琵琶马上催」写酒宴与出征几乎同时。"
+    },
+    {
+      "id": "xb_p_liangzhouci2-scene-1",
+      "type": "scene",
+      "poemId": "p_liangzhouci2",
+      "difficulty": 1,
+      "prompt": "「葡萄美酒夜光杯，欲饮琵琶马上催」写的是什么场合？",
+      "answer": "边塞军中宴饮",
+      "options": [
+        "边塞军中宴饮",
+        "宫廷夜宴",
+        "农家过年",
+        "文人雅集"
+      ],
+      "explain": "美酒、琵琶、沙场写的是边塞军中的酒宴。"
+    },
+    {
+      "id": "xb_p_chusai-judge-1",
+      "type": "judge",
+      "poemId": "p_chusai",
+      "difficulty": 2,
+      "prompt": "判断：「万里长征人未还」是《出塞》中的句子。",
+      "claimLine": "万里长征人未还",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「万里长征人未还」正是《出塞》第二句。"
+    },
+    {
+      "id": "xb_p_chusai-judge-2",
+      "type": "judge",
+      "poemId": "p_chusai",
+      "difficulty": 2,
+      "prompt": "判断：「客舍青青柳色新」是《出塞》中的句子。",
+      "claimLine": "客舍青青柳色新",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「客舍青青柳色新」出自王维《送元二使安西》，不是《出塞》的句子。"
+    },
+    {
+      "id": "xb_p_chusai-order-1",
+      "type": "order",
+      "poemId": "p_chusai",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "不教胡马度阴山",
+        "秦时明月汉时关",
+        "但使龙城飞将在",
+        "万里长征人未还"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "不教胡马度阴山",
+        "秦时明月汉时关",
+        "但使龙城飞将在",
+        "万里长征人未还"
+      ],
+      "explain": "原序：「秦时明月汉时关，万里长征人未还。但使龙城飞将在，不教胡马度阴山」。"
+    },
+    {
+      "id": "xb_p_chusai-trans-1",
+      "type": "trans",
+      "poemId": "p_chusai",
+      "difficulty": 2,
+      "prompt": "只要有像飞将军李广那样的猛将在。",
+      "answer": "但使龙城飞将在",
+      "options": [
+        "但使龙城飞将在",
+        "不教胡马度阴山",
+        "万里长征人未还",
+        "每逢佳节倍思亲"
+      ],
+      "explain": "「但使龙城飞将在」表达对良将守边的盼望。"
+    },
+    {
+      "id": "xb_p_chusai-scene-1",
+      "type": "scene",
+      "poemId": "p_chusai",
+      "difficulty": 1,
+      "prompt": "「秦时明月汉时关，万里长征人未还」写的是什么主题？",
+      "answer": "边塞戍守",
+      "options": [
+        "边塞戍守",
+        "田园丰收",
+        "送别友人",
+        "节日思亲"
+      ],
+      "explain": "明月、边关、长征人都是边塞诗的常见意象。"
+    },
+    {
+      "id": "xb_p_furonglou-judge-1",
+      "type": "judge",
+      "poemId": "p_furonglou",
+      "difficulty": 2,
+      "prompt": "判断：「平明送客楚山孤」是《芙蓉楼送辛渐》中的句子。",
+      "claimLine": "平明送客楚山孤",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「平明送客楚山孤」正是《芙蓉楼送辛渐》第二句。"
+    },
+    {
+      "id": "xb_p_furonglou-judge-2",
+      "type": "judge",
+      "poemId": "p_furonglou",
+      "difficulty": 2,
+      "prompt": "判断：「遥知兄弟登高处」是《芙蓉楼送辛渐》中的句子。",
+      "claimLine": "遥知兄弟登高处",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「遥知兄弟登高处」出自王维《九月九日忆山东兄弟》，不是《芙蓉楼送辛渐》的句子。"
+    },
+    {
+      "id": "xb_p_furonglou-order-1",
+      "type": "order",
+      "poemId": "p_furonglou",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "一片冰心在玉壶",
+        "寒雨连江夜入吴",
+        "洛阳亲友如相问",
+        "平明送客楚山孤"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "一片冰心在玉壶",
+        "寒雨连江夜入吴",
+        "洛阳亲友如相问",
+        "平明送客楚山孤"
+      ],
+      "explain": "原序：「寒雨连江夜入吴，平明送客楚山孤。洛阳亲友如相问，一片冰心在玉壶」。"
+    },
+    {
+      "id": "xb_p_furonglou-trans-1",
+      "type": "trans",
+      "poemId": "p_furonglou",
+      "difficulty": 2,
+      "prompt": "如果洛阳的亲友问起我的近况。",
+      "answer": "洛阳亲友如相问",
+      "options": [
+        "洛阳亲友如相问",
+        "一片冰心在玉壶",
+        "平明送客楚山孤",
+        "秦时明月汉时关"
+      ],
+      "explain": "「洛阳亲友如相问」带出以冰心自明的回答。"
+    },
+    {
+      "id": "xb_p_furonglou-scene-1",
+      "type": "scene",
+      "poemId": "p_furonglou",
+      "difficulty": 1,
+      "prompt": "「寒雨连江夜入吴，平明送客楚山孤」写的是什么事件？",
+      "answer": "雨夜送别",
+      "options": [
+        "雨夜送别",
+        "登高望远",
+        "边塞出征",
+        "元日团聚"
+      ],
+      "explain": "夜入吴、平明送客，写的是江雨中的送别。"
+    },
+    {
+      "id": "xb_p_luchai-judge-1",
+      "type": "judge",
+      "poemId": "p_luchai",
+      "difficulty": 2,
+      "prompt": "判断：「返景入深林」是《鹿柴》中的句子。",
+      "claimLine": "返景入深林",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「返景入深林」正是《鹿柴》第三句。"
+    },
+    {
+      "id": "xb_p_luchai-judge-2",
+      "type": "judge",
+      "poemId": "p_luchai",
+      "difficulty": 2,
+      "prompt": "判断：「葡萄美酒夜光杯」是《鹿柴》中的句子。",
+      "claimLine": "葡萄美酒夜光杯",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「葡萄美酒夜光杯」出自王翰《凉州词》，不是《鹿柴》的句子。"
+    },
+    {
+      "id": "xb_p_luchai-order-1",
+      "type": "order",
+      "poemId": "p_luchai",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "复照青苔上",
+        "空山不见人",
+        "返景入深林",
+        "但闻人语响"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "复照青苔上",
+        "空山不见人",
+        "返景入深林",
+        "但闻人语响"
+      ],
+      "explain": "原序：「空山不见人，但闻人语响。返景入深林，复照青苔上」。"
+    },
+    {
+      "id": "xb_p_luchai-trans-1",
+      "type": "trans",
+      "poemId": "p_luchai",
+      "difficulty": 2,
+      "prompt": "只听得见人说话的回声。",
+      "answer": "但闻人语响",
+      "options": [
+        "但闻人语响",
+        "空山不见人",
+        "复照青苔上",
+        "渭城朝雨浥轻尘"
+      ],
+      "explain": "「但闻人语响」以人声反衬空山之静。"
+    },
+    {
+      "id": "xb_p_luchai-scene-1",
+      "type": "scene",
+      "poemId": "p_luchai",
+      "difficulty": 1,
+      "prompt": "「空山不见人，但闻人语响」营造的氛围是？",
+      "answer": "幽静空寂",
+      "options": [
+        "幽静空寂",
+        "热闹喧腾",
+        "紧张激烈",
+        "悲壮苍凉"
+      ],
+      "explain": "不见人而闻人语，越写越静。"
+    },
+    {
+      "id": "xb_p_songyuaner-judge-1",
+      "type": "judge",
+      "poemId": "p_songyuaner",
+      "difficulty": 2,
+      "prompt": "判断：「西出阳关无故人」是《送元二使安西》中的句子。",
+      "claimLine": "西出阳关无故人",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「西出阳关无故人」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_songyuaner-judge-2",
+      "type": "judge",
+      "poemId": "p_songyuaner",
+      "difficulty": 2,
+      "prompt": "判断：「白日依山尽」是《送元二使安西》中的句子。",
+      "claimLine": "白日依山尽",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白日依山尽」出自王之涣《登鹳雀楼》，不是《送元二使安西》的句子。"
+    },
+    {
+      "id": "xb_p_songyuaner-order-1",
+      "type": "order",
+      "poemId": "p_songyuaner",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "劝君更尽一杯酒",
+        "渭城朝雨浥轻尘",
+        "西出阳关无故人",
+        "客舍青青柳色新"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "劝君更尽一杯酒",
+        "渭城朝雨浥轻尘",
+        "西出阳关无故人",
+        "客舍青青柳色新"
+      ],
+      "explain": "原序：「渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人」。"
+    },
+    {
+      "id": "xb_p_songyuaner-trans-1",
+      "type": "trans",
+      "poemId": "p_songyuaner",
+      "difficulty": 2,
+      "prompt": "渭城清晨的细雨湿润了轻扬的尘土。",
+      "answer": "渭城朝雨浥轻尘",
+      "options": [
+        "渭城朝雨浥轻尘",
+        "客舍青青柳色新",
+        "劝君更尽一杯酒",
+        "秦时明月汉时关"
+      ],
+      "explain": "「渭城朝雨浥轻尘」写送别清晨的清新雨景。"
+    },
+    {
+      "id": "xb_p_songyuaner-scene-1",
+      "type": "scene",
+      "poemId": "p_songyuaner",
+      "difficulty": 1,
+      "prompt": "「劝君更尽一杯酒，西出阳关无故人」写的是什么场合？",
+      "answer": "饯行送别",
+      "options": [
+        "饯行送别",
+        "凯旋庆功",
+        "重阳登高",
+        "除夕守岁"
+      ],
+      "explain": "劝酒、阳关都是送别名场面。"
+    },
+    {
+      "id": "xb_p_jiuyuejiuri-judge-1",
+      "type": "judge",
+      "poemId": "p_jiuyuejiuri",
+      "difficulty": 2,
+      "prompt": "判断：「每逢佳节倍思亲」是《九月九日忆山东兄弟》中的句子。",
+      "claimLine": "每逢佳节倍思亲",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「每逢佳节倍思亲」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_jiuyuejiuri-judge-2",
+      "type": "judge",
+      "poemId": "p_jiuyuejiuri",
+      "difficulty": 2,
+      "prompt": "判断：「一片冰心在玉壶」是《九月九日忆山东兄弟》中的句子。",
+      "claimLine": "一片冰心在玉壶",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「一片冰心在玉壶」出自王昌龄《芙蓉楼送辛渐》，不是《九月九日忆山东兄弟》的句子。"
+    },
+    {
+      "id": "xb_p_jiuyuejiuri-order-1",
+      "type": "order",
+      "poemId": "p_jiuyuejiuri",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "遍插茱萸少一人",
+        "独在异乡为异客",
+        "遥知兄弟登高处",
+        "每逢佳节倍思亲"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "遍插茱萸少一人",
+        "独在异乡为异客",
+        "遥知兄弟登高处",
+        "每逢佳节倍思亲"
+      ],
+      "explain": "原序：「独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人」。"
+    },
+    {
+      "id": "xb_p_jiuyuejiuri-trans-1",
+      "type": "trans",
+      "poemId": "p_jiuyuejiuri",
+      "difficulty": 2,
+      "prompt": "遥想兄弟们今天登高望远。",
+      "answer": "遥知兄弟登高处",
+      "options": [
+        "遥知兄弟登高处",
+        "遍插茱萸少一人",
+        "每逢佳节倍思亲",
+        "空山不见人"
+      ],
+      "explain": "「遥知兄弟登高处」从对面写家乡的重阳。"
+    },
+    {
+      "id": "xb_p_jiuyuejiuri-scene-1",
+      "type": "scene",
+      "poemId": "p_jiuyuejiuri",
+      "difficulty": 1,
+      "prompt": "「遥知兄弟登高处，遍插茱萸少一人」写的是哪个节日？",
+      "answer": "重阳节",
+      "options": [
+        "重阳节",
+        "中秋节",
+        "端午节",
+        "元宵节"
+      ],
+      "explain": "登高、插茱萸都是重阳节的习俗。"
+    }
+  ],
+  "skipped": []
+}

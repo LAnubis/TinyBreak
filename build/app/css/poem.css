@@ -43,6 +43,18 @@
 .pp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4F7A5A, #C9A45C); }
 .pp-start { font-size: 16px; padding: 14px 30px; }
 .pp-hint { font-size: 11px; color: #6B6257; margin-top: 14px; line-height: 1.9; }
+.pp-tracks { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 0 10px; }
+/* 排序/判断题 */
+.pm-options.order .order-opt { position: relative; text-align: left; padding-left: 44px; }
+.pm-options.order .order-opt .ord-n {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%; background: rgba(178, 58, 46, .12);
+  color: #B23A2E; font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.pm-options.order .order-opt.picked { border-color: #C9A45C; background: rgba(201, 164, 92, .18); }
+.pm-options.judge .judge-opt { font-size: 22px; padding: 18px 0; }
+.ord-row { font-size: 11px; color: #6B6257; text-align: center; padding: 4px 0 0; }
 
 /* ── 诗卡图鉴 ── */
 .pm-card-top { display: flex; align-items: baseline; gap: 10px; margin: 2px 2px 8px; }
@@ -152,7 +164,14 @@
 .fb-line span { color: #B23A2E; font-size: 10px; flex: none; align-self: center; }
 .fb-line.has span { color: #4F7A5A; }
 .fb-card .row, .rs-card .row { display: flex; gap: 9px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
-/* 按钮在 .prompt 弹层内要压过 app.css 的 .prompt .row button（特异度 0,2,1）——曾被整层覆盖致看不清 */
+/* 按钮基础层（弹层外用）；弹层内还需压过 app.css 的 .prompt .row button（0,2,1）——见下方覆盖层 */
+.pm-btn {
+  font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  border-radius: 999px; padding: 11px 18px; border: 1.5px solid rgba(43, 43, 43, .5);
+  background: #FFFFFF; color: #2B2B2B;
+}
+.pm-btn.primary { background: #4F7A5A; color: #F7F0E1; border-color: transparent; }
+.pm-btn.ghost { background: rgba(255, 255, 255, .85); color: #2B2B2B; border-color: rgba(43, 43, 43, .35); }
 .prompt .row .pm-btn {
   font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
   border-radius: 999px; padding: 11px 18px; border: 1.5px solid rgba(43, 43, 43, .5);

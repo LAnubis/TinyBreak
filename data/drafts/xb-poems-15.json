@@ -1,0 +1,1053 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 3/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_jingyesi",
+      "title": "静夜思",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "思乡",
+        "月"
+      ],
+      "lines": [
+        "床前明月光",
+        "疑是地上霜",
+        "举头望明月",
+        "低头思故乡"
+      ],
+      "pinyinLines": [
+        "chuáng qián míng yuè guāng",
+        "yí shì dì shàng shuāng",
+        "jǔ tóu wàng míng yuè",
+        "dī tóu sī gù xiāng"
+      ],
+      "variants": [
+        "一作「床前看月光」",
+        "一作「举头望山月」"
+      ],
+      "notes": [
+        {
+          "word": "疑",
+          "gloss": "好像。"
+        },
+        {
+          "word": "举头",
+          "gloss": "抬头。"
+        },
+        {
+          "word": "故乡",
+          "gloss": "出生或长期居住过的地方。"
+        }
+      ],
+      "translation": "明亮的月光洒在床前，好像地上泛起了一层白霜。抬起头望着天上的明月，又低下头思念远方的故乡。",
+      "appreciation": "全诗只用白描，「举头」「低头」两个动作，就把目光从眼前月光推到了千里之外的故乡。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·静夜思（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·静夜思（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_gulangyuexing",
+      "title": "古朗月行（节选）",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "童趣",
+        "月"
+      ],
+      "lines": [
+        "小时不识月",
+        "呼作白玉盘",
+        "又疑瑶台镜",
+        "飞在青云端"
+      ],
+      "pinyinLines": [
+        "xiǎo shí bù shí yuè",
+        "hū zuò bái yù pán",
+        "yòu yí yáo tái jìng",
+        "fēi zài qīng yún duān"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "呼作",
+          "gloss": "称作，叫作。"
+        },
+        {
+          "word": "瑶台",
+          "gloss": "传说中神仙居住的地方。"
+        },
+        {
+          "word": "疑",
+          "gloss": "怀疑，疑心。"
+        }
+      ],
+      "translation": "小时候不认识月亮，把它叫作白玉做的盘子。又怀疑那是瑶台仙人的镜子，飞在青云的上端。",
+      "appreciation": "用「白玉盘」「瑶台镜」两个比喻写月亮，孩子气的「呼」「疑」二字，把天真全写了出来。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·古朗月行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "中国文明网「书声琅琅」·古朗月行（人教版小学语文一年级上册篇目，https://mp.weixin.qq.com/s/1UiP7MYfL73740X4pCWmQg）"
+      ]
+    },
+    {
+      "id": "p_wanglushanpu",
+      "title": "望庐山瀑布",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水",
+        "瀑布"
+      ],
+      "lines": [
+        "日照香炉生紫烟",
+        "遥看瀑布挂前川",
+        "飞流直下三千尺",
+        "疑是银河落九天"
+      ],
+      "pinyinLines": [
+        "rì zhào xiāng lú shēng zǐ yān",
+        "yáo kàn pù bù guà qián chuān",
+        "fēi liú zhí xià sān qiān chǐ",
+        "yí shì yín hé luò jiǔ tiān"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "香炉",
+          "gloss": "香炉峰，庐山的山峰。"
+        },
+        {
+          "word": "川",
+          "gloss": "河流。"
+        },
+        {
+          "word": "九天",
+          "gloss": "天空的最高处。"
+        }
+      ],
+      "translation": "阳光照在香炉峰上，升起紫色的云烟。远远望去，瀑布像一条河挂在山前。飞奔的水流直直落下有三千尺长，让人怀疑是银河从天上落了下来。",
+      "appreciation": "「挂」字把瀑布写成一幅静画，「落」字又把银河拉下来，一静一动之间全是想象力。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·望庐山瀑布（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·望庐山瀑布（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_zengwanglun",
+      "title": "赠汪伦",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "友情"
+      ],
+      "lines": [
+        "李白乘舟将欲行",
+        "忽闻岸上踏歌声",
+        "桃花潭水深千尺",
+        "不及汪伦送我情"
+      ],
+      "pinyinLines": [
+        "lǐ bái chéng zhōu jiāng yù xíng",
+        "hū wén àn shàng tà gē shēng",
+        "táo huā tán shuǐ shēn qiān chǐ",
+        "bù jí wāng lún sòng wǒ qíng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "将欲行",
+          "gloss": "将要出发。"
+        },
+        {
+          "word": "踏歌",
+          "gloss": "一边用脚打拍子一边唱歌。"
+        },
+        {
+          "word": "不及",
+          "gloss": "比不上。"
+        }
+      ],
+      "translation": "李白坐上小船正要出发，忽然听见岸上传来踏歌的声音。桃花潭的水即使有一千尺深，也比不上汪伦送我的这份情谊。",
+      "appreciation": "用潭水的「深」量友情的「深」，一转笔说潭水也比不上，夸张得又直白又动人。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·赠汪伦（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·赠汪伦（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_huanghelou",
+      "title": "黄鹤楼送孟浩然之广陵",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "友情"
+      ],
+      "lines": [
+        "故人西辞黄鹤楼",
+        "烟花三月下扬州",
+        "孤帆远影碧空尽",
+        "唯见长江天际流"
+      ],
+      "pinyinLines": [
+        "gù rén xī cí huáng hè lóu",
+        "yān huā sān yuè xià yáng zhōu",
+        "gū fān yuǎn yǐng bì kōng jìn",
+        "wéi jiàn cháng jiāng tiān jì liú"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "黄鹤楼",
+          "gloss": "武昌名楼，传说有仙人乘黄鹤经过。"
+        },
+        {
+          "word": "烟花",
+          "gloss": "形容春天繁花如烟的美景。"
+        },
+        {
+          "word": "唯见",
+          "gloss": "只见。"
+        }
+      ],
+      "translation": "老朋友在西边的黄鹤楼与我告别，在繁花似烟的三月顺流去扬州。孤船的帆影渐渐消失在碧空尽头，只看见长江水向天边流去。",
+      "appreciation": "全诗不写一个「愁」字，只让孤帆远影慢慢融进天际，送别的目光一直望到看不见为止。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·黄鹤楼送孟浩然之广陵（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·黄鹤楼送孟浩然之广陵（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_baidicheng",
+      "title": "早发白帝城",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水",
+        "行舟"
+      ],
+      "lines": [
+        "朝辞白帝彩云间",
+        "千里江陵一日还",
+        "两岸猿声啼不住",
+        "轻舟已过万重山"
+      ],
+      "pinyinLines": [
+        "zhāo cí bái dì cǎi yún jiān",
+        "qiān lǐ jiāng líng yí rì huán",
+        "liǎng àn yuán shēng tí bú zhù",
+        "qīng zhōu yǐ guò wàn chóng shān"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "白帝",
+          "gloss": "白帝城，在今重庆奉节。"
+        },
+        {
+          "word": "江陵",
+          "gloss": "今湖北荆州。"
+        },
+        {
+          "word": "万重山",
+          "gloss": "层层叠叠的山峦。"
+        }
+      ],
+      "translation": "清晨告别彩云缭绕的白帝城，千里之外的江陵一天就到了。两岸的猿声还在耳边啼个不停，轻快的小船已经驶过了万重山峦。",
+      "appreciation": "「千里」对「一日」，万重山被轻舟甩在身后，四句一路顺流而下，把遇赦东归的轻快全写在速度里。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·早发白帝城（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·早发白帝城（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_wangtianmenshan",
+      "title": "望天门山",
+      "author": "李白",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "山水"
+      ],
+      "lines": [
+        "天门中断楚江开",
+        "碧水东流至此回",
+        "两岸青山相对出",
+        "孤帆一片日边来"
+      ],
+      "pinyinLines": [
+        "tiān mén zhōng duàn chǔ jiāng kāi",
+        "bì shuǐ dōng liú zhì cǐ huí",
+        "liǎng àn qīng shān xiāng duì chū",
+        "gū fān yí piàn rì biān lái"
+      ],
+      "variants": [
+        "「至此回」一作「至北回」"
+      ],
+      "notes": [
+        {
+          "word": "楚江",
+          "gloss": "长江流经古楚地的一段。"
+        },
+        {
+          "word": "回",
+          "gloss": "回转，回旋。"
+        },
+        {
+          "word": "日边来",
+          "gloss": "从天水相接处驶来，像从太阳边来。"
+        }
+      ],
+      "translation": "天门山被长江从中间断开，碧绿的江水东流到这里回旋。两岸青山相对耸立，一叶孤帆从太阳升起的方向驶来。",
+      "appreciation": "人在顺流的船上，才有「青山相对出」的动感，四句诗全是行舟中的一个「望」字。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·望天门山（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·望天门山（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_biedongda",
+      "title": "别董大",
+      "author": "高适",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "送别",
+        "友情"
+      ],
+      "lines": [
+        "千里黄云白日曛",
+        "北风吹雁雪纷纷",
+        "莫愁前路无知己",
+        "天下谁人不识君"
+      ],
+      "pinyinLines": [
+        "qiān lǐ huáng yún bái rì xūn",
+        "běi fēng chuī yàn xuě fēn fēn",
+        "mò chóu qián lù wú zhī jǐ",
+        "tiān xià shuí rén bù shí jūn"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "曛",
+          "gloss": "昏黄，太阳落山时的余光。"
+        },
+        {
+          "word": "知己",
+          "gloss": "知心朋友。"
+        },
+        {
+          "word": "君",
+          "gloss": "指董大，唐玄宗时的著名琴师。"
+        }
+      ],
+      "translation": "千里黄云遮住了昏黄的太阳，北风吹着大雁，大雪纷纷扬扬。不要担心前路上没有知心朋友，天下有谁不认识您呢？",
+      "appreciation": "前两句把离别写得又冷又暗，后两句突然把调子扬起来，一句「天下谁人不识君」胜过万语安慰。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·别董大（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·别董大（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_jingyesi-judge-1",
+      "type": "judge",
+      "poemId": "p_jingyesi",
+      "difficulty": 2,
+      "prompt": "判断：「举头望明月」是《静夜思》中的句子。",
+      "claimLine": "举头望明月",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「举头望明月」正是《静夜思》第三句。"
+    },
+    {
+      "id": "xb_p_jingyesi-judge-2",
+      "type": "judge",
+      "poemId": "p_jingyesi",
+      "difficulty": 2,
+      "prompt": "判断：「飞流直下三千尺」是《静夜思》中的句子。",
+      "claimLine": "飞流直下三千尺",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「飞流直下三千尺」出自李白《望庐山瀑布》，不是《静夜思》的句子。"
+    },
+    {
+      "id": "xb_p_jingyesi-order-1",
+      "type": "order",
+      "poemId": "p_jingyesi",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "低头思故乡",
+        "床前明月光",
+        "举头望明月",
+        "疑是地上霜"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "低头思故乡",
+        "床前明月光",
+        "举头望明月",
+        "疑是地上霜"
+      ],
+      "explain": "原序：「床前明月光，疑是地上霜。举头望明月，低头思故乡」。"
+    },
+    {
+      "id": "xb_p_jingyesi-trans-1",
+      "type": "trans",
+      "poemId": "p_jingyesi",
+      "difficulty": 2,
+      "prompt": "月光白得好像地上泛起了一层白霜。",
+      "answer": "疑是地上霜",
+      "options": [
+        "疑是地上霜",
+        "床前明月光",
+        "低头思故乡",
+        "呼作白玉盘"
+      ],
+      "explain": "「疑是地上霜」写月色的皎洁清冷。"
+    },
+    {
+      "id": "xb_p_jingyesi-scene-1",
+      "type": "scene",
+      "poemId": "p_jingyesi",
+      "difficulty": 1,
+      "prompt": "「床前明月光，疑是地上霜」写的是什么时候的景色？",
+      "answer": "深夜（月夜）",
+      "options": [
+        "深夜（月夜）",
+        "清晨",
+        "正午",
+        "黄昏"
+      ],
+      "explain": "明月光、地上霜写的是夜深人静的月夜。"
+    },
+    {
+      "id": "xb_p_gulangyuexing-judge-1",
+      "type": "judge",
+      "poemId": "p_gulangyuexing",
+      "difficulty": 2,
+      "prompt": "判断：「又疑瑶台镜」是《古朗月行（节选）》中的句子。",
+      "claimLine": "又疑瑶台镜",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「又疑瑶台镜」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_gulangyuexing-judge-2",
+      "type": "judge",
+      "poemId": "p_gulangyuexing",
+      "difficulty": 2,
+      "prompt": "判断：「桃花潭水深千尺」是《古朗月行（节选）》中的句子。",
+      "claimLine": "桃花潭水深千尺",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「桃花潭水深千尺」出自李白《赠汪伦》，不是《古朗月行》的句子。"
+    },
+    {
+      "id": "xb_p_gulangyuexing-order-1",
+      "type": "order",
+      "poemId": "p_gulangyuexing",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "飞在青云端",
+        "小时不识月",
+        "又疑瑶台镜",
+        "呼作白玉盘"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "飞在青云端",
+        "小时不识月",
+        "又疑瑶台镜",
+        "呼作白玉盘"
+      ],
+      "explain": "原序：「小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端」。"
+    },
+    {
+      "id": "xb_p_gulangyuexing-trans-1",
+      "type": "trans",
+      "poemId": "p_gulangyuexing",
+      "difficulty": 2,
+      "prompt": "小时候不认识月亮，把它叫作白玉做的盘子。",
+      "answer": "呼作白玉盘",
+      "options": [
+        "呼作白玉盘",
+        "小时不识月",
+        "飞在青云端",
+        "日照香炉生紫烟"
+      ],
+      "explain": "「呼作白玉盘」写孩子把圆月叫作白玉盘。"
+    },
+    {
+      "id": "xb_p_gulangyuexing-scene-1",
+      "type": "scene",
+      "poemId": "p_gulangyuexing",
+      "difficulty": 1,
+      "prompt": "「小时不识月，呼作白玉盘」把月亮比作什么？",
+      "answer": "白玉盘",
+      "options": [
+        "白玉盘",
+        "银镜子",
+        "铜锣",
+        "玉佩"
+      ],
+      "explain": "孩子把圆圆的月亮比作白玉盘。"
+    },
+    {
+      "id": "xb_p_wanglushanpu-judge-1",
+      "type": "judge",
+      "poemId": "p_wanglushanpu",
+      "difficulty": 2,
+      "prompt": "判断：「遥看瀑布挂前川」是《望庐山瀑布》中的句子。",
+      "claimLine": "遥看瀑布挂前川",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「遥看瀑布挂前川」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_wanglushanpu-judge-2",
+      "type": "judge",
+      "poemId": "p_wanglushanpu",
+      "difficulty": 2,
+      "prompt": "判断：「疑是地上霜」是《望庐山瀑布》中的句子。",
+      "claimLine": "疑是地上霜",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「疑是地上霜」出自李白《静夜思》，不是《望庐山瀑布》的句子。"
+    },
+    {
+      "id": "xb_p_wanglushanpu-order-1",
+      "type": "order",
+      "poemId": "p_wanglushanpu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "疑是银河落九天",
+        "日照香炉生紫烟",
+        "飞流直下三千尺",
+        "遥看瀑布挂前川"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "疑是银河落九天",
+        "日照香炉生紫烟",
+        "飞流直下三千尺",
+        "遥看瀑布挂前川"
+      ],
+      "explain": "原序：「日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天」。"
+    },
+    {
+      "id": "xb_p_wanglushanpu-trans-1",
+      "type": "trans",
+      "poemId": "p_wanglushanpu",
+      "difficulty": 2,
+      "prompt": "飞奔的水流直直落下，有三千尺长。",
+      "answer": "飞流直下三千尺",
+      "options": [
+        "飞流直下三千尺",
+        "疑是银河落九天",
+        "遥看瀑布挂前川",
+        "孤帆远影碧空尽"
+      ],
+      "explain": "「飞流直下三千尺」用夸张写瀑布的高峻。"
+    },
+    {
+      "id": "xb_p_wanglushanpu-scene-1",
+      "type": "scene",
+      "poemId": "p_wanglushanpu",
+      "difficulty": 1,
+      "prompt": "「飞流直下三千尺，疑是银河落九天」写的是什么景物？",
+      "answer": "瀑布",
+      "options": [
+        "瀑布",
+        "江潮",
+        "大雪",
+        "银河"
+      ],
+      "explain": "诗题《望庐山瀑布》，写的正是庐山瀑布。"
+    },
+    {
+      "id": "xb_p_zengwanglun-judge-1",
+      "type": "judge",
+      "poemId": "p_zengwanglun",
+      "difficulty": 2,
+      "prompt": "判断：「桃花潭水深千尺」是《赠汪伦》中的句子。",
+      "claimLine": "桃花潭水深千尺",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「桃花潭水深千尺」正是《赠汪伦》第三句。"
+    },
+    {
+      "id": "xb_p_zengwanglun-judge-2",
+      "type": "judge",
+      "poemId": "p_zengwanglun",
+      "difficulty": 2,
+      "prompt": "判断：「碧水东流至此回」是《赠汪伦》中的句子。",
+      "claimLine": "碧水东流至此回",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「碧水东流至此回」出自李白《望天门山》，不是《赠汪伦》的句子。"
+    },
+    {
+      "id": "xb_p_zengwanglun-order-1",
+      "type": "order",
+      "poemId": "p_zengwanglun",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "不及汪伦送我情",
+        "李白乘舟将欲行",
+        "桃花潭水深千尺",
+        "忽闻岸上踏歌声"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "不及汪伦送我情",
+        "李白乘舟将欲行",
+        "桃花潭水深千尺",
+        "忽闻岸上踏歌声"
+      ],
+      "explain": "原序：「李白乘舟将欲行，忽闻岸上踏歌声。桃花潭水深千尺，不及汪伦送我情」。"
+    },
+    {
+      "id": "xb_p_zengwanglun-trans-1",
+      "type": "trans",
+      "poemId": "p_zengwanglun",
+      "difficulty": 2,
+      "prompt": "忽然听见岸上传来踏歌的声音。",
+      "answer": "忽闻岸上踏歌声",
+      "options": [
+        "忽闻岸上踏歌声",
+        "李白乘舟将欲行",
+        "不及汪伦送我情",
+        "千里江陵一日还"
+      ],
+      "explain": "「忽闻岸上踏歌声」写汪伦踏歌送行的惊喜。"
+    },
+    {
+      "id": "xb_p_zengwanglun-scene-1",
+      "type": "scene",
+      "poemId": "p_zengwanglun",
+      "difficulty": 1,
+      "prompt": "「忽闻岸上踏歌声」写的送别方式有什么特别？",
+      "answer": "踏歌相送",
+      "options": [
+        "踏歌相送",
+        "折柳相送",
+        "饮酒饯行",
+        "骑马相随"
+      ],
+      "explain": "踏歌即踩着节拍唱歌送行，别具一格。"
+    },
+    {
+      "id": "xb_p_huanghelou-judge-1",
+      "type": "judge",
+      "poemId": "p_huanghelou",
+      "difficulty": 2,
+      "prompt": "判断：「唯见长江天际流」是《黄鹤楼送孟浩然之广陵》中的句子。",
+      "claimLine": "唯见长江天际流",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「唯见长江天际流」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_huanghelou-judge-2",
+      "type": "judge",
+      "poemId": "p_huanghelou",
+      "difficulty": 2,
+      "prompt": "判断：「轻舟已过万重山」是《黄鹤楼送孟浩然之广陵》中的句子。",
+      "claimLine": "轻舟已过万重山",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「轻舟已过万重山」出自李白《早发白帝城》，不是《黄鹤楼送孟浩然之广陵》的句子。"
+    },
+    {
+      "id": "xb_p_huanghelou-order-1",
+      "type": "order",
+      "poemId": "p_huanghelou",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "孤帆远影碧空尽",
+        "故人西辞黄鹤楼",
+        "唯见长江天际流",
+        "烟花三月下扬州"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "孤帆远影碧空尽",
+        "故人西辞黄鹤楼",
+        "唯见长江天际流",
+        "烟花三月下扬州"
+      ],
+      "explain": "原序：「故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流」。"
+    },
+    {
+      "id": "xb_p_huanghelou-trans-1",
+      "type": "trans",
+      "poemId": "p_huanghelou",
+      "difficulty": 2,
+      "prompt": "老朋友在西边的黄鹤楼与我告别。",
+      "answer": "故人西辞黄鹤楼",
+      "options": [
+        "故人西辞黄鹤楼",
+        "烟花三月下扬州",
+        "唯见长江天际流",
+        "举头望明月"
+      ],
+      "explain": "「故人西辞黄鹤楼」点明送别的地点。"
+    },
+    {
+      "id": "xb_p_huanghelou-scene-1",
+      "type": "scene",
+      "poemId": "p_huanghelou",
+      "difficulty": 1,
+      "prompt": "「孤帆远影碧空尽，唯见长江天际流」写诗人站在哪里目送？",
+      "answer": "黄鹤楼边的江岸",
+      "options": [
+        "黄鹤楼边的江岸",
+        "行驶的船上",
+        "山顶上",
+        "城门口"
+      ],
+      "explain": "诗人立于江岸目送孤帆远去，直到看不见。"
+    },
+    {
+      "id": "xb_p_baidicheng-judge-1",
+      "type": "judge",
+      "poemId": "p_baidicheng",
+      "difficulty": 2,
+      "prompt": "判断：「千里江陵一日还」是《早发白帝城》中的句子。",
+      "claimLine": "千里江陵一日还",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「千里江陵一日还」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_baidicheng-judge-2",
+      "type": "judge",
+      "poemId": "p_baidicheng",
+      "difficulty": 2,
+      "prompt": "判断：「北风吹雁雪纷纷」是《早发白帝城》中的句子。",
+      "claimLine": "北风吹雁雪纷纷",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「北风吹雁雪纷纷」出自高适《别董大》，不是《早发白帝城》的句子。"
+    },
+    {
+      "id": "xb_p_baidicheng-order-1",
+      "type": "order",
+      "poemId": "p_baidicheng",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "轻舟已过万重山",
+        "朝辞白帝彩云间",
+        "千里江陵一日还",
+        "两岸猿声啼不住"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "options": [
+        "轻舟已过万重山",
+        "朝辞白帝彩云间",
+        "千里江陵一日还",
+        "两岸猿声啼不住"
+      ],
+      "explain": "原序：「朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山」。"
+    },
+    {
+      "id": "xb_p_baidicheng-trans-1",
+      "type": "trans",
+      "poemId": "p_baidicheng",
+      "difficulty": 2,
+      "prompt": "清晨告别彩云缭绕的白帝城。",
+      "answer": "朝辞白帝彩云间",
+      "options": [
+        "朝辞白帝彩云间",
+        "千里江陵一日还",
+        "轻舟已过万重山",
+        "日照香炉生紫烟"
+      ],
+      "explain": "「朝辞白帝彩云间」写清晨从白帝城出发。"
+    },
+    {
+      "id": "xb_p_baidicheng-scene-1",
+      "type": "scene",
+      "poemId": "p_baidicheng",
+      "difficulty": 1,
+      "prompt": "「千里江陵一日还，轻舟已过万重山」写船行有什么特点？",
+      "answer": "极快",
+      "options": [
+        "极快",
+        "极慢",
+        "停泊不前",
+        "逆流而上"
+      ],
+      "explain": "千里一日、轻舟过万重山，写顺流而下之快。"
+    },
+    {
+      "id": "xb_p_wangtianmenshan-judge-1",
+      "type": "judge",
+      "poemId": "p_wangtianmenshan",
+      "difficulty": 2,
+      "prompt": "判断：「两岸青山相对出」是《望天门山》中的句子。",
+      "claimLine": "两岸青山相对出",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「两岸青山相对出」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_wangtianmenshan-judge-2",
+      "type": "judge",
+      "poemId": "p_wangtianmenshan",
+      "difficulty": 2,
+      "prompt": "判断：「孤帆远影碧空尽」是《望天门山》中的句子。",
+      "claimLine": "孤帆远影碧空尽",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「孤帆远影碧空尽」出自李白《黄鹤楼送孟浩然之广陵》，不是《望天门山》的句子。"
+    },
+    {
+      "id": "xb_p_wangtianmenshan-order-1",
+      "type": "order",
+      "poemId": "p_wangtianmenshan",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "孤帆一片日边来",
+        "天门中断楚江开",
+        "两岸青山相对出",
+        "碧水东流至此回"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "孤帆一片日边来",
+        "天门中断楚江开",
+        "两岸青山相对出",
+        "碧水东流至此回"
+      ],
+      "explain": "原序：「天门中断楚江开，碧水东流至此回。两岸青山相对出，孤帆一片日边来」。"
+    },
+    {
+      "id": "xb_p_wangtianmenshan-trans-1",
+      "type": "trans",
+      "poemId": "p_wangtianmenshan",
+      "difficulty": 2,
+      "prompt": "碧绿的江水东流到这里回旋。",
+      "answer": "碧水东流至此回",
+      "options": [
+        "碧水东流至此回",
+        "天门中断楚江开",
+        "孤帆一片日边来",
+        "不及汪伦送我情"
+      ],
+      "explain": "「碧水东流至此回」写江水在天门山下回旋。"
+    },
+    {
+      "id": "xb_p_wangtianmenshan-scene-1",
+      "type": "scene",
+      "poemId": "p_wangtianmenshan",
+      "difficulty": 1,
+      "prompt": "「天门中断楚江开」写的是哪条江冲开天门山？",
+      "answer": "长江",
+      "options": [
+        "长江",
+        "黄河",
+        "珠江",
+        "松花江"
+      ],
+      "explain": "「楚江」即长江流经古楚地的一段。"
+    },
+    {
+      "id": "xb_p_biedongda-judge-1",
+      "type": "judge",
+      "poemId": "p_biedongda",
+      "difficulty": 2,
+      "prompt": "判断：「莫愁前路无知己」是《别董大》中的句子。",
+      "claimLine": "莫愁前路无知己",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「莫愁前路无知己」正是《别董大》第三句。"
+    },
+    {
+      "id": "xb_p_biedongda-judge-2",
+      "type": "judge",
+      "poemId": "p_biedongda",
+      "difficulty": 2,
+      "prompt": "判断：「疑是银河落九天」是《别董大》中的句子。",
+      "claimLine": "疑是银河落九天",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「疑是银河落九天」出自李白《望庐山瀑布》，不是《别董大》的句子。"
+    },
+    {
+      "id": "xb_p_biedongda-order-1",
+      "type": "order",
+      "poemId": "p_biedongda",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "天下谁人不识君",
+        "千里黄云白日曛",
+        "莫愁前路无知己",
+        "北风吹雁雪纷纷"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "天下谁人不识君",
+        "千里黄云白日曛",
+        "莫愁前路无知己",
+        "北风吹雁雪纷纷"
+      ],
+      "explain": "原序：「千里黄云白日曛，北风吹雁雪纷纷。莫愁前路无知己，天下谁人不识君」。"
+    },
+    {
+      "id": "xb_p_biedongda-trans-1",
+      "type": "trans",
+      "poemId": "p_biedongda",
+      "difficulty": 2,
+      "prompt": "不要担心前路上没有知心朋友。",
+      "answer": "莫愁前路无知己",
+      "options": [
+        "莫愁前路无知己",
+        "天下谁人不识君",
+        "北风吹雁雪纷纷",
+        "李白乘舟将欲行"
+      ],
+      "explain": "「莫愁前路无知己」是豪迈的安慰。"
+    },
+    {
+      "id": "xb_p_biedongda-scene-1",
+      "type": "scene",
+      "poemId": "p_biedongda",
+      "difficulty": 1,
+      "prompt": "「千里黄云白日曛，北风吹雁雪纷纷」写的是什么季节的送别？",
+      "answer": "冬天",
+      "options": [
+        "冬天",
+        "春天",
+        "夏天",
+        "秋天"
+      ],
+      "explain": "北风、大雪点明寒冬送别。"
+    }
+  ],
+  "skipped": []
+}

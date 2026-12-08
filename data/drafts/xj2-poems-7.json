@@ -1,0 +1,147 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_jnq", "title": "江南曲", "author": "李益", "dynasty": "唐", "stage": "初中",
+      "theme": ["怨情", "民歌"],
+      "lines": ["嫁得瞿塘贾", "朝朝误妾期", "早知潮有信", "嫁与弄潮儿"],
+      "pinyinLines": ["jià dé qú táng gǔ", "zhāo zhāo wù qiè qī", "zǎo zhī cháo yǒu xìn", "jià yǔ nòng cháo ér"],
+      "variants": [],
+      "notes": [
+        { "word": "瞿塘贾", "gloss": "在瞿塘峡一带做生意的商人。贾，gǔ，商人。" },
+        { "word": "误妾期", "gloss": "耽误了与我约定的归期。" },
+        { "word": "弄潮儿", "gloss": "在潮水中搏击嬉戏的年轻人。" }
+      ],
+      "translation": "嫁给了一个瞿塘峡的商人，天天耽误与我约定的归期。早知道潮水那样守信，还不如嫁给弄潮的儿郎。",
+      "appreciation": "商人重利轻别离，潮水却朝朝有信；「早知」二字把怨气说得又赌气又心酸，民歌风味十足。",
+      "sources": ["维基文库·全唐诗·李益（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·江南曲（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_cy", "title": "春怨", "author": "金昌绪", "dynasty": "唐", "stage": "初中",
+      "theme": ["闺怨", "征人"],
+      "lines": ["打起黄莺儿", "莫教枝上啼", "啼时惊妾梦", "不得到辽西"],
+      "pinyinLines": ["dǎ qǐ huáng yīng ér", "mò jiào zhī shàng tí", "tí shí jīng qiè mèng", "bù dé dào liáo xī"],
+      "variants": [],
+      "notes": [
+        { "word": "打起", "gloss": "赶走。" },
+        { "word": "莫教", "gloss": "不要让。" },
+        { "word": "辽西", "gloss": "辽河以西，当时边防征战之地。" }
+      ],
+      "translation": "快把黄莺儿赶走，别让它在枝头啼叫。它一啼叫就会惊醒我的梦，害我不能在梦中到辽西去。",
+      "appreciation": "全诗像一段嗔语：不直说思夫，只怪鸟啼惊梦；「不得到辽西」五字才点出梦要去的地方是丈夫戍守的辽西。",
+      "sources": ["维基文库·全唐诗·金昌绪（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·春怨（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_gsge", "title": "哥舒歌", "author": "西鄙人", "dynasty": "唐", "stage": "初中",
+      "theme": ["边塞", "颂歌"],
+      "lines": ["北斗七星高", "哥舒夜带刀", "至今窥牧马", "不敢过临洮"],
+      "pinyinLines": ["běi dǒu qī xīng gāo", "gē shū yè dài dāo", "zhì jīn kuī mù mǎ", "bù gǎn guò lín táo"],
+      "variants": [],
+      "notes": [
+        { "word": "哥舒", "gloss": "指哥舒翰，唐代镇守西陲的名将。" },
+        { "word": "窥牧马", "gloss": "敌军窥伺边境牧马，即伺机侵扰。" },
+        { "word": "临洮", "gloss": "今甘肃岷县一带，唐代西北边防要地。" }
+      ],
+      "translation": "北斗七星高挂夜空，哥舒将军夜里带着宝刀巡边。直到今天，敌人只敢窥伺牧马，不敢越过临洮一步。",
+      "appreciation": "先以北斗高悬立起将军的威仪，再用敌人「不敢过临洮」作结，颂扬不着一个「勇」字却尽显军威。",
+      "sources": ["维基文库·全唐诗·西鄙人（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·哥舒歌（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_tlj", "title": "题李凝幽居", "author": "贾岛", "dynasty": "唐", "stage": "初中",
+      "theme": ["隐逸", "幽居"],
+      "lines": ["闲居少邻并", "草径入荒园", "鸟宿池边树", "僧敲月下门", "过桥分野色", "移石动云根", "暂去还来此", "幽期不负言"],
+      "pinyinLines": ["xián jū shǎo lín bìng", "cǎo jìng rù huāng yuán", "niǎo sù chí biān shù", "sēng qiāo yuè xià mén", "guò qiáo fēn yě sè", "yí shí dòng yún gēn", "zàn qù hái lái cǐ", "yōu qī bù fù yán"],
+      "variants": ["「僧敲」一作「僧推」"],
+      "notes": [
+        { "word": "邻并", "gloss": "邻居。" },
+        { "word": "云根", "gloss": "云生之处，古人以为云生于山石，故称石为云根。" },
+        { "word": "幽期", "gloss": "隐居的期约。" }
+      ],
+      "translation": "闲居之处少有邻居，一条长草的小路通向荒芜的园子。鸟儿栖息在池边的树上，月光下僧人敲响了柴门。过桥后原野的景色仿佛分成两片，移动石头仿佛牵动了云根。我暂且离去，还会再来这里，决不辜负这隐居的期约。",
+      "appreciation": "「鸟宿池边树，僧敲月下门」以动衬静，「敲」字敲出满山清寂；「移石动云根」把静景写出奇幻的动感。",
+      "sources": ["维基文库·全唐诗·贾岛（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·题李凝幽居（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_cx", "title": "春雪", "author": "韩愈", "dynasty": "唐", "stage": "初中",
+      "theme": ["春景", "咏雪"],
+      "lines": ["新年都未有芳华", "二月初惊见草芽", "白雪却嫌春色晚", "故穿庭树作飞花"],
+      "pinyinLines": ["xīn nián dōu wèi yǒu fāng huá", "èr yuè chū jīng jiàn cǎo yá", "bái xuě què xián chūn sè wǎn", "gù chuān tíng shù zuò fēi huā"],
+      "variants": [],
+      "notes": [
+        { "word": "芳华", "gloss": "芬芳的花草，指春花。" },
+        { "word": "初惊", "gloss": "才惊喜地发现。" },
+        { "word": "故穿", "gloss": "故意穿过。故，故意。" }
+      ],
+      "translation": "新年过后还一直没有芬芳的花朵，直到二月才惊喜地发现草芽萌发。白雪却嫌春色来得太晚，故意穿过庭院的树间，化作漫天飞花。",
+      "appreciation": "雪被写成一个等不及春天的孩子：「嫌」「故穿」两个拟人，把春雪写得顽皮，也把盼春的心写得活泼。",
+      "sources": ["维基文库·全唐诗·韩愈（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·春雪（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_jnq-next-1","type":"next","poemId":"xj2_jnq","difficulty":1,"prompt":"嫁得瞿塘贾，______。","answer":"朝朝误妾期","options":["朝朝误妾期","早知潮有信","嫁与弄潮儿","打起黄莺儿"],"explain":"出自《江南曲》第二句：「朝朝误妾期」，写商人频频误期。"},
+    {"id":"xj2_jnq-next-2","type":"next","poemId":"xj2_jnq","difficulty":1,"prompt":"朝朝误妾期，______。","answer":"早知潮有信","options":["早知潮有信","嫁与弄潮儿","嫁得瞿塘贾","啼时惊妾梦"],"explain":"出自《江南曲》第三句，转而羡慕潮水有信。"},
+    {"id":"xj2_jnq-next-3","type":"next","poemId":"xj2_jnq","difficulty":1,"prompt":"早知潮有信，______。","answer":"嫁与弄潮儿","options":["嫁与弄潮儿","朝朝误妾期","嫁得瞿塘贾","不敢过临洮"],"explain":"出自《江南曲》末句：「嫁与弄潮儿」，赌气语中见怨情。"},
+    {"id":"xj2_jnq-fill-1","type":"fill","poemId":"xj2_jnq","difficulty":2,"prompt":"朝朝误妾□","answer":"期","options":["期","约","归","信","时","望"],"explain":"「朝朝误妾期」的「期」字指约定的归期，一误再误。"},
+    {"id":"xj2_jnq-fill-2","type":"fill","poemId":"xj2_jnq","difficulty":2,"prompt":"嫁与弄潮□","answer":"儿","options":["儿","郎","人","子","汉","童"],"explain":"「嫁与弄潮儿」的「儿」字收束，是少妇的赌气话。"},
+    {"id":"xj2_jnq-author-1","type":"author","poemId":"xj2_jnq","difficulty":1,"prompt":"《江南曲》的作者是？","answer":"李益","options":["李益","刘禹锡","白居易","崔颢"],"explain":"《江南曲》是唐代诗人李益模仿江南民歌所作。"},
+    {"id":"xj2_jnq-meaning-1","type":"meaning","poemId":"xj2_jnq","difficulty":2,"prompt":"「早知潮有信」的「信」是？","answer":"守信、有规律","options":["守信、有规律","书信","信任","消息"],"explain":"「信」是守信，潮水朝朝按时来去，反衬商人失约。"},
+    {"id":"xj2_jnq-judge-1","type":"judge","poemId":"xj2_jnq","difficulty":1,"prompt":"判断：「朝朝误妾期」是《江南曲》中的句子。","claimLine":"朝朝误妾期","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《江南曲》第二句，写商人天天误归期。"},
+    {"id":"xj2_jnq-judge-2","type":"judge","poemId":"xj2_jnq","difficulty":1,"prompt":"判断：「烟笼寒水月笼沙」是《江南曲》中的句子。","claimLine":"烟笼寒水月笼沙","claimOk":false,"answer":"错","options":["对","错"],"explain":"「烟笼寒水月笼沙」出自杜牧《泊秦淮》，不在《江南曲》中。"},
+    {"id":"xj2_jnq-order-1","type":"order","poemId":"xj2_jnq","difficulty":2,"prompt":"把《江南曲》的下面四句按原诗顺序排好","items":["嫁与弄潮儿","嫁得瞿塘贾","早知潮有信","朝朝误妾期"],"answer":[1,3,2,0],"options":["嫁与弄潮儿","嫁得瞿塘贾","早知潮有信","朝朝误妾期"],"explain":"原诗顺序：嫁得瞿塘贾—朝朝误妾期—早知潮有信—嫁与弄潮儿。"},
+    {"id":"xj2_jnq-trans-1","type":"trans","poemId":"xj2_jnq","difficulty":2,"prompt":"天天耽误了与我约定的归期。","answer":"朝朝误妾期","options":["朝朝误妾期","嫁得瞿塘贾","早知潮有信","嫁与弄潮儿"],"explain":"「朝朝误妾期」意为一天天耽误了约定的归期。"},
+    {"id":"xj2_jnq-scene-1","type":"scene","poemId":"xj2_jnq","difficulty":2,"prompt":"《江南曲》以潮水的「有信」反衬什么？","answer":"商人丈夫的失信","options":["商人丈夫的失信","潮水的汹涌","江南风景之美","弄潮儿的勇敢"],"explain":"潮水有信而商人失约，以潮水反衬丈夫的失信。"},
+
+    {"id":"xj2_cy-next-1","type":"next","poemId":"xj2_cy","difficulty":1,"prompt":"打起黄莺儿，______。","answer":"莫教枝上啼","options":["莫教枝上啼","啼时惊妾梦","不得到辽西","嫁与弄潮儿"],"explain":"出自《春怨》第二句：「莫教枝上啼」，写少妇嗔怪黄莺。"},
+    {"id":"xj2_cy-next-2","type":"next","poemId":"xj2_cy","difficulty":1,"prompt":"莫教枝上啼，______。","answer":"啼时惊妾梦","options":["啼时惊妾梦","不得到辽西","打起黄莺儿","至今窥牧马"],"explain":"出自《春怨》第三句：「啼时惊妾梦」，点出怕鸟啼的原因。"},
+    {"id":"xj2_cy-next-3","type":"next","poemId":"xj2_cy","difficulty":1,"prompt":"啼时惊妾梦，______。","answer":"不得到辽西","options":["不得到辽西","莫教枝上啼","打起黄莺儿","不敢过临洮"],"explain":"出自《春怨》末句：「不得到辽西」，梦中也到不了丈夫身边。"},
+    {"id":"xj2_cy-fill-1","type":"fill","poemId":"xj2_cy","difficulty":2,"prompt":"莫教枝上□","answer":"啼","options":["啼","叫","鸣","唱","噪","语"],"explain":"「莫教枝上啼」的「啼」字写鸟鸣惊梦，全诗由此生发。"},
+    {"id":"xj2_cy-fill-2","type":"fill","poemId":"xj2_cy","difficulty":2,"prompt":"不得到辽□","answer":"西","options":["西","东","北","关","塞","城"],"explain":"「不得到辽西」的「西」字点明丈夫戍守的辽西。"},
+    {"id":"xj2_cy-author-1","type":"author","poemId":"xj2_cy","difficulty":1,"prompt":"《春怨》的作者是？","answer":"金昌绪","options":["金昌绪","李益","刘方平","王昌龄"],"explain":"《春怨》是唐代诗人金昌绪仅存的名作。"},
+    {"id":"xj2_cy-meaning-1","type":"meaning","poemId":"xj2_cy","difficulty":1,"prompt":"「打起黄莺儿」的「打起」是？","answer":"赶走","options":["赶走","拍打致死","拾起","拍打门窗"],"explain":"「打起」是赶走，赶走黄莺以免惊了好梦。"},
+    {"id":"xj2_cy-judge-1","type":"judge","poemId":"xj2_cy","difficulty":1,"prompt":"判断：「啼时惊妾梦」是《春怨》中的句子。","claimLine":"啼时惊妾梦","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《春怨》第三句，写鸟啼惊梦。"},
+    {"id":"xj2_cy-judge-2","type":"judge","poemId":"xj2_cy","difficulty":1,"prompt":"判断：「梦回吹角连营」是《春怨》中的句子。","claimLine":"梦回吹角连营","claimOk":false,"answer":"错","options":["对","错"],"explain":"「梦回吹角连营」出自辛弃疾《破阵子·为陈同甫赋壮词以寄之》，不在《春怨》中。"},
+    {"id":"xj2_cy-order-1","type":"order","poemId":"xj2_cy","difficulty":2,"prompt":"把《春怨》的下面四句按原诗顺序排好","items":["不得到辽西","打起黄莺儿","啼时惊妾梦","莫教枝上啼"],"answer":[1,3,2,0],"options":["不得到辽西","打起黄莺儿","啼时惊妾梦","莫教枝上啼"],"explain":"原诗顺序：打起黄莺儿—莫教枝上啼—啼时惊妾梦—不得到辽西。"},
+    {"id":"xj2_cy-trans-1","type":"trans","poemId":"xj2_cy","difficulty":2,"prompt":"它一啼叫，就会惊醒我的好梦。","answer":"啼时惊妾梦","options":["啼时惊妾梦","莫教枝上啼","打起黄莺儿","不得到辽西"],"explain":"「啼时惊妾梦」意为鸟啼会惊醒梦中人。"},
+    {"id":"xj2_cy-scene-1","type":"scene","poemId":"xj2_cy","difficulty":2,"prompt":"「不得到辽西」透露的背景是？","answer":"丈夫戍边辽西的闺思","options":["丈夫戍边辽西的闺思","商人远行经商","游子科举赴考","友人出使西域"],"explain":"梦要去辽西却不得到，透露丈夫戍边辽西的背景。"},
+
+    {"id":"xj2_gsge-next-1","type":"next","poemId":"xj2_gsge","difficulty":1,"prompt":"北斗七星高，______。","answer":"哥舒夜带刀","options":["哥舒夜带刀","至今窥牧马","不敢过临洮","嫁与弄潮儿"],"explain":"出自《哥舒歌》第二句：「哥舒夜带刀」，写将军夜巡的威仪。"},
+    {"id":"xj2_gsge-next-2","type":"next","poemId":"xj2_gsge","difficulty":1,"prompt":"哥舒夜带刀，______。","answer":"至今窥牧马","options":["至今窥牧马","不敢过临洮","北斗七星高","啼时惊妾梦"],"explain":"出自《哥舒歌》第三句，写敌人只敢窥伺。"},
+    {"id":"xj2_gsge-next-3","type":"next","poemId":"xj2_gsge","difficulty":1,"prompt":"至今窥牧马，______。","answer":"不敢过临洮","options":["不敢过临洮","哥舒夜带刀","北斗七星高","莫教枝上啼"],"explain":"出自《哥舒歌》末句：「不敢过临洮」，写敌人畏服。"},
+    {"id":"xj2_gsge-fill-1","type":"fill","poemId":"xj2_gsge","difficulty":2,"prompt":"哥舒夜带□","answer":"刀","options":["刀","剑","枪","弓","甲","马"],"explain":"「哥舒夜带刀」的「刀」字写将军夜巡带刀的英武。"},
+    {"id":"xj2_gsge-fill-2","type":"fill","poemId":"xj2_gsge","difficulty":2,"prompt":"不敢过临□","answer":"洮","options":["洮","河","关","塞","川","界"],"explain":"「不敢过临洮」的「洮」字点明边防要地临洮。"},
+    {"id":"xj2_gsge-author-1","type":"author","poemId":"xj2_gsge","difficulty":1,"prompt":"《哥舒歌》的作者是？","answer":"西鄙人","options":["西鄙人","高适","岑参","王之涣"],"explain":"「西鄙人」即西部边地的百姓，此诗是民间颂扬哥舒翰之作。"},
+    {"id":"xj2_gsge-meaning-1","type":"meaning","poemId":"xj2_gsge","difficulty":2,"prompt":"「至今窥牧马」的「窥」是？","answer":"偷看、伺机窥伺","options":["偷看、伺机窥伺","仔细观察","小孔","暗中学习"],"explain":"「窥」是暗中偷看，写敌人伺机侵扰而不敢动手。"},
+    {"id":"xj2_gsge-judge-1","type":"judge","poemId":"xj2_gsge","difficulty":1,"prompt":"判断：「哥舒夜带刀」是《哥舒歌》中的句子。","claimLine":"哥舒夜带刀","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《哥舒歌》第二句，写哥舒翰夜巡。"},
+    {"id":"xj2_gsge-judge-2","type":"judge","poemId":"xj2_gsge","difficulty":1,"prompt":"判断：「雪上空留马行处」是《哥舒歌》中的句子。","claimLine":"雪上空留马行处","claimOk":false,"answer":"错","options":["对","错"],"explain":"「雪上空留马行处」出自岑参《白雪歌送武判官归京》，不在《哥舒歌》中。"},
+    {"id":"xj2_gsge-order-1","type":"order","poemId":"xj2_gsge","difficulty":2,"prompt":"把《哥舒歌》的下面四句按原诗顺序排好","items":["不敢过临洮","北斗七星高","至今窥牧马","哥舒夜带刀"],"answer":[1,3,2,0],"options":["不敢过临洮","北斗七星高","至今窥牧马","哥舒夜带刀"],"explain":"原诗顺序：北斗七星高—哥舒夜带刀—至今窥牧马—不敢过临洮。"},
+    {"id":"xj2_gsge-trans-1","type":"trans","poemId":"xj2_gsge","difficulty":2,"prompt":"哥舒将军夜里带着宝刀巡边。","answer":"哥舒夜带刀","options":["哥舒夜带刀","北斗七星高","至今窥牧马","不敢过临洮"],"explain":"「哥舒夜带刀」意为哥舒翰夜间佩刀巡防。"},
+    {"id":"xj2_gsge-scene-1","type":"scene","poemId":"xj2_gsge","difficulty":2,"prompt":"「至今窥牧马，不敢过临洮」写的是？","answer":"敌人畏惧不敢犯边","options":["敌人畏惧不敢犯边","牧马人的悠闲生活","临洮的集市繁荣","夜晚狩猎的场景"],"explain":"敌人只敢窥伺而不敢越过临洮，写边防巩固、军威远扬。"},
+
+    {"id":"xj2_tlj-next-1","type":"next","poemId":"xj2_tlj","difficulty":1,"prompt":"闲居少邻并，______。","answer":"草径入荒园","options":["草径入荒园","僧敲月下门","移石动云根","幽期不负言"],"explain":"出自《题李凝幽居》第二句：「草径入荒园」，写幽居的荒僻。"},
+    {"id":"xj2_tlj-next-2","type":"next","poemId":"xj2_tlj","difficulty":1,"prompt":"鸟宿池边树，______。","answer":"僧敲月下门","options":["僧敲月下门","过桥分野色","草径入荒园","移石动云根"],"explain":"出自《题李凝幽居》第四句：「僧敲月下门」，千古名句。"},
+    {"id":"xj2_tlj-next-3","type":"next","poemId":"xj2_tlj","difficulty":2,"prompt":"过桥分野色，______。","answer":"移石动云根","options":["移石动云根","暂去还来此","幽期不负言","鸟宿池边树"],"explain":"出自《题李凝幽居》第六句：「移石动云根」，写移石动云的奇趣。"},
+    {"id":"xj2_tlj-fill-1","type":"fill","poemId":"xj2_tlj","difficulty":2,"prompt":"鸟宿池边□","answer":"树","options":["树","木","枝","塘","石","岸"],"explain":"「鸟宿池边树」的「树」字写鸟栖池树，静夜无声。"},
+    {"id":"xj2_tlj-fill-2","type":"fill","poemId":"xj2_tlj","difficulty":2,"prompt":"僧敲月下□","answer":"门","options":["门","扉","窗","户","径","阶"],"explain":"「僧敲月下门」的「门」字被一「敲」敲活，以声写静。"},
+    {"id":"xj2_tlj-author-1","type":"author","poemId":"xj2_tlj","difficulty":1,"prompt":"《题李凝幽居》的作者是？","answer":"贾岛","options":["贾岛","孟郊","韩愈","刘长卿"],"explain":"《题李凝幽居》是唐代诗人贾岛的名作，「推敲」典故即出于此。"},
+    {"id":"xj2_tlj-meaning-1","type":"meaning","poemId":"xj2_tlj","difficulty":2,"prompt":"「移石动云根」的「云根」是？","answer":"山石（古人以为云生于石）","options":["山石（古人以为云生于石）","云的根部","树根","水边"],"explain":"「云根」指山石，古人以为云出自山石，移石像牵动了云根。"},
+    {"id":"xj2_tlj-judge-1","type":"judge","poemId":"xj2_tlj","difficulty":1,"prompt":"判断：「僧敲月下门」是《题李凝幽居》中的句子。","claimLine":"僧敲月下门","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《题李凝幽居》第四句，「推敲」典故出自这一句。"},
+    {"id":"xj2_tlj-judge-2","type":"judge","poemId":"xj2_tlj","difficulty":1,"prompt":"判断：「松下问童子」是《题李凝幽居》中的句子。","claimLine":"松下问童子","claimOk":false,"answer":"错","options":["对","错"],"explain":"「松下问童子」出自贾岛《寻隐者不遇》，不在《题李凝幽居》中。"},
+    {"id":"xj2_tlj-order-1","type":"order","poemId":"xj2_tlj","difficulty":2,"prompt":"把《题李凝幽居》的下面四句按原诗顺序排好","items":["僧敲月下门","闲居少邻并","过桥分野色","鸟宿池边树"],"answer":[1,3,0,2],"options":["僧敲月下门","闲居少邻并","过桥分野色","鸟宿池边树"],"explain":"原诗顺序：闲居少邻并—鸟宿池边树—僧敲月下门—过桥分野色。"},
+    {"id":"xj2_tlj-trans-1","type":"trans","poemId":"xj2_tlj","difficulty":2,"prompt":"月光之下，僧人敲响了柴门。","answer":"僧敲月下门","options":["僧敲月下门","鸟宿池边树","移石动云根","松下问童子"],"explain":"「僧敲月下门」意为月夜僧人敲门，以动衬静。"},
+    {"id":"xj2_tlj-scene-1","type":"scene","poemId":"xj2_tlj","difficulty":2,"prompt":"「鸟宿池边树，僧敲月下门」营造的意境是？","answer":"月夜幽居的静谧","options":["月夜幽居的静谧","集市的喧闹","战场的紧张","送别的伤感"],"explain":"鸟宿、月照、敲门声声，写月夜幽居的静谧。"},
+
+    {"id":"xj2_cx-next-1","type":"next","poemId":"xj2_cx","difficulty":1,"prompt":"新年都未有芳华，______。","answer":"二月初惊见草芽","options":["二月初惊见草芽","白雪却嫌春色晚","故穿庭树作飞花","嫁与弄潮儿"],"explain":"出自《春雪》第二句：「二月初惊见草芽」，写盼春的惊喜。"},
+    {"id":"xj2_cx-next-2","type":"next","poemId":"xj2_cx","difficulty":1,"prompt":"二月初惊见草芽，______。","answer":"白雪却嫌春色晚","options":["白雪却嫌春色晚","故穿庭树作飞花","新年都未有芳华","啼时惊妾梦"],"explain":"出自《春雪》第三句，把白雪写成嫌春迟的人。"},
+    {"id":"xj2_cx-next-3","type":"next","poemId":"xj2_cx","difficulty":1,"prompt":"白雪却嫌春色晚，______。","answer":"故穿庭树作飞花","options":["故穿庭树作飞花","二月初惊见草芽","新年都未有芳华","不敢过临洮"],"explain":"出自《春雪》末句：「故穿庭树作飞花」，雪化飞花装点春色。"},
+    {"id":"xj2_cx-fill-1","type":"fill","poemId":"xj2_cx","difficulty":2,"prompt":"二月初惊见草□","answer":"芽","options":["芽","新","青","绿","生","花"],"explain":"「二月初惊见草芽」的「芽」字写早春草芽初萌的惊喜。"},
+    {"id":"xj2_cx-fill-2","type":"fill","poemId":"xj2_cx","difficulty":2,"prompt":"故穿庭树作飞□","answer":"花","options":["花","絮","雪","英","蝶","舞"],"explain":"「故穿庭树作飞花」的「花」字把白雪比作飞花。"},
+    {"id":"xj2_cx-author-1","type":"author","poemId":"xj2_cx","difficulty":1,"prompt":"《春雪》是哪个时期的作品？","answer":"唐","options":["唐","宋","元","明"],"explain":"《春雪》是唐代诗人韩愈的咏雪七绝。"},
+    {"id":"xj2_cx-meaning-1","type":"meaning","poemId":"xj2_cx","difficulty":2,"prompt":"「故穿庭树作飞花」的「故」是？","answer":"故意","options":["故意","所以","缘故","旧的"],"explain":"「故」是故意，把白雪写成有意装点春色的顽皮孩子。"},
+    {"id":"xj2_cx-judge-1","type":"judge","poemId":"xj2_cx","difficulty":1,"prompt":"判断：「白雪却嫌春色晚」是《春雪》中的句子。","claimLine":"白雪却嫌春色晚","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《春雪》第三句，以拟人写白雪盼春。"},
+    {"id":"xj2_cx-judge-2","type":"judge","poemId":"xj2_cx","difficulty":1,"prompt":"判断：「忽如一夜春风来」是《春雪》中的句子。","claimLine":"忽如一夜春风来","claimOk":false,"answer":"错","options":["对","错"],"explain":"「忽如一夜春风来」出自岑参《白雪歌送武判官归京》，不在《春雪》中。"},
+    {"id":"xj2_cx-order-1","type":"order","poemId":"xj2_cx","difficulty":2,"prompt":"把《春雪》的下面四句按原诗顺序排好","items":["故穿庭树作飞花","新年都未有芳华","白雪却嫌春色晚","二月初惊见草芽"],"answer":[1,3,2,0],"options":["故穿庭树作飞花","新年都未有芳华","白雪却嫌春色晚","二月初惊见草芽"],"explain":"原诗顺序：新年都未有芳华—二月初惊见草芽—白雪却嫌春色晚—故穿庭树作飞花。"},
+    {"id":"xj2_cx-trans-1","type":"trans","poemId":"xj2_cx","difficulty":2,"prompt":"直到二月，才惊喜地发现草芽已经萌发。","answer":"二月初惊见草芽","options":["二月初惊见草芽","新年都未有芳华","白雪却嫌春色晚","故穿庭树作飞花"],"explain":"「二月初惊见草芽」意为二月才见草芽，惊喜春的消息。"},
+    {"id":"xj2_cx-scene-1","type":"scene","poemId":"xj2_cx","difficulty":2,"prompt":"「故穿庭树作飞花」把白雪比作什么？","answer":"飞花（春花）","options":["飞花（春花）","柳絮","蝴蝶","白云"],"explain":"白雪穿树纷飞如花，比喻成「飞花」。"}
+  ],
+  "skipped": []
+}

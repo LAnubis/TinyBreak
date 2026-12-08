@@ -1,0 +1,1049 @@
+{
+  "stage": "小学",
+  "note": "小学阶段古诗词 B 批补题 · 第 6/10 文件（现有 8 首 × 新增 5 题）。诗体逐字照抄现有草稿（作者+首句一致，供合并器匹配）；新增题型 judge×2 / order×1 / trans×1 / scene×1，id 前缀 xb_。",
+  "poems": [
+    {
+      "id": "p_minnong1",
+      "title": "悯农（其一）",
+      "author": "李绅",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "悯农"
+      ],
+      "lines": [
+        "春种一粒粟",
+        "秋收万颗子",
+        "四海无闲田",
+        "农夫犹饿死"
+      ],
+      "pinyinLines": [
+        "chūn zhòng yī lì sù",
+        "qiū shōu wàn kē zǐ",
+        "sì hǎi wú xián tián",
+        "nóng fū yóu è sǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "粟",
+          "gloss": "谷子，这里泛指粮食种子。"
+        },
+        {
+          "word": "闲田",
+          "gloss": "荒芜不种的田。"
+        },
+        {
+          "word": "犹",
+          "gloss": "还是，仍然。"
+        }
+      ],
+      "translation": "春天播下一粒种子，秋天就能收获万颗粮食。天下没有一块荒芜的田地，农夫却还是有人要饿死。",
+      "appreciation": "前两句写丰收，第三句再添一句「无闲田」，末句一转「犹饿死」，反差里全是控诉。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·悯农（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·悯农（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_minnong2",
+      "title": "悯农（其二）",
+      "author": "李绅",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "惜粮",
+        "悯农"
+      ],
+      "lines": [
+        "锄禾日当午",
+        "汗滴禾下土",
+        "谁知盘中餐",
+        "粒粒皆辛苦"
+      ],
+      "pinyinLines": [
+        "chú hé rì dāng wǔ",
+        "hàn dī hé xià tǔ",
+        "shuí zhī pán zhōng cān",
+        "lì lì jiē xīn kǔ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "锄禾",
+          "gloss": "给禾苗松土除草。"
+        },
+        {
+          "word": "餐",
+          "gloss": "饭食。"
+        },
+        {
+          "word": "皆",
+          "gloss": "都。"
+        }
+      ],
+      "translation": "正午烈日当头，农夫还在田里锄地，汗水一滴滴落进禾苗下的泥土。有谁知道碗中的饭食，每一粒都饱含着农夫的辛苦？",
+      "appreciation": "前两句把烈日下的劳作定格成画面，后两句一问一答，让「粒粒皆辛苦」有了重量。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·悯农（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·悯农（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_jiangxue",
+      "title": "江雪",
+      "author": "柳宗元",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "孤寂",
+        "冬景"
+      ],
+      "lines": [
+        "千山鸟飞绝",
+        "万径人踪灭",
+        "孤舟蓑笠翁",
+        "独钓寒江雪"
+      ],
+      "pinyinLines": [
+        "qiān shān niǎo fēi jué",
+        "wàn jìng rén zōng miè",
+        "gū zhōu suō lì wēng",
+        "dú diào hán jiāng xuě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "绝",
+          "gloss": "绝迹，一只也没有。"
+        },
+        {
+          "word": "径",
+          "gloss": "小路。"
+        },
+        {
+          "word": "蓑笠",
+          "gloss": "蓑衣和斗笠，防雨雪的装束。"
+        }
+      ],
+      "translation": "群山之中不见一只飞鸟，所有小路上都没有人的踪影。只有一叶小舟上坐着披蓑戴笠的渔翁，独自在飘雪的寒江上垂钓。",
+      "appreciation": "先用「千山」「万径」写空，再用「孤舟」「独钓」写一个人的坚守，画面越冷，渔翁越硬气。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·江雪（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·江雪（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_xunyinzh",
+      "title": "寻隐者不遇",
+      "author": "贾岛",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "隐逸",
+        "问答"
+      ],
+      "lines": [
+        "松下问童子",
+        "言师采药去",
+        "只在此山中",
+        "云深不知处"
+      ],
+      "pinyinLines": [
+        "sōng xià wèn tóng zǐ",
+        "yán shī cǎi yào qù",
+        "zhǐ zài cǐ shān zhōng",
+        "yún shēn bù zhī chù"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "童子",
+          "gloss": "隐者的弟子，未成年的孩子。"
+        },
+        {
+          "word": "言",
+          "gloss": "说，告诉。"
+        },
+        {
+          "word": "处",
+          "gloss": "行踪，所在的地方。"
+        }
+      ],
+      "translation": "在松树下询问隐者的童子，他说师父进山采药去了。只知道人就在这座山里，可云雾深深，不知究竟在何处。",
+      "appreciation": "四句诗像一段小对话，一问三答，没见到隐者，却把隐者写活了。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·寻隐者不遇（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·寻隐者不遇（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_shanxing",
+      "title": "山行",
+      "author": "杜牧",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "秋景"
+      ],
+      "lines": [
+        "远上寒山石径斜",
+        "白云生处有人家",
+        "停车坐爱枫林晚",
+        "霜叶红于二月花"
+      ],
+      "pinyinLines": [
+        "yuǎn shàng hán shān shí jìng xié",
+        "bái yún shēng chù yǒu rén jiā",
+        "tíng chē zuò ài fēng lín wǎn",
+        "shuāng yè hóng yú èr yuè huā"
+      ],
+      "variants": [
+        "「白云生处」一作「白云深处」"
+      ],
+      "notes": [
+        {
+          "word": "寒山",
+          "gloss": "深秋时节的山。"
+        },
+        {
+          "word": "坐",
+          "gloss": "因为。"
+        },
+        {
+          "word": "霜叶",
+          "gloss": "经霜的枫叶。"
+        }
+      ],
+      "translation": "沿着弯弯曲曲的石子小路登上深秋的山，白云飘浮的地方住着人家。停下车来是因为喜爱这傍晚的枫林，经霜的枫叶比二月的春花还要红。",
+      "appreciation": "别人都写悲秋，杜牧偏说秋叶胜过春花，一个「爱」字把秋天写得热烈起来。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·山行（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·山行（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_qingming",
+      "title": "清明",
+      "author": "杜牧",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "节日",
+        "清明"
+      ],
+      "lines": [
+        "清明时节雨纷纷",
+        "路上行人欲断魂",
+        "借问酒家何处有",
+        "牧童遥指杏花村"
+      ],
+      "pinyinLines": [
+        "qīng míng shí jié yǔ fēn fēn",
+        "lù shàng xíng rén yù duàn hún",
+        "jiè wèn jiǔ jiā hé chù yǒu",
+        "mù tóng yáo zhǐ xìng huā cūn"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "断魂",
+          "gloss": "形容非常伤心、神思恍惚。"
+        },
+        {
+          "word": "借问",
+          "gloss": "请问。"
+        },
+        {
+          "word": "遥指",
+          "gloss": "远远地指着。"
+        }
+      ],
+      "translation": "清明时节细雨纷纷飘洒，路上的行人伤心欲绝。请问哪里有酒家？牧童远远地指向杏花村。",
+      "appreciation": "前两句把雨和愁缠在一起，后两句让牧童一指，画面忽然有了暖色和希望。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·清明（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·清明（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_jiangnanchun",
+      "title": "江南春",
+      "author": "杜牧",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "江南",
+        "春景"
+      ],
+      "lines": [
+        "千里莺啼绿映红",
+        "水村山郭酒旗风",
+        "南朝四百八十寺",
+        "多少楼台烟雨中"
+      ],
+      "pinyinLines": [
+        "qiān lǐ tí yīng lǜ yìng hóng",
+        "shuǐ cūn shān guō jiǔ qí fēng",
+        "nán cháo sì bǎi bā shí sì",
+        "duō shǎo lóu tái yān yǔ zhōng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "山郭",
+          "gloss": "靠山的城墙，指山城。"
+        },
+        {
+          "word": "酒旗",
+          "gloss": "酒店门口挂的布招牌。"
+        },
+        {
+          "word": "南朝",
+          "gloss": "宋、齐、梁、陈四个朝代的合称。"
+        }
+      ],
+      "translation": "千里江南，黄莺啼叫，绿树红花相映；水乡山城，酒旗在风中招展。南朝兴建的四百八十座寺庙，如今有多少楼台笼罩在烟雨之中。",
+      "appreciation": "前两句把江南春色铺满千里，后两句让古寺楼台隐入烟雨，明丽中添了一层怀古的迷蒙。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·江南春（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·江南春（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    },
+    {
+      "id": "p_feng2",
+      "title": "蜂",
+      "author": "罗隐",
+      "dynasty": "唐",
+      "stage": "小学",
+      "theme": [
+        "咏物",
+        "蜜蜂"
+      ],
+      "lines": [
+        "不论平地与山尖",
+        "无限风光尽被占",
+        "采得百花成蜜后",
+        "为谁辛苦为谁甜"
+      ],
+      "pinyinLines": [
+        "bù lùn píng dì yǔ shān jiān",
+        "wú xiàn fēng guāng jìn bèi zhàn",
+        "cǎi dé bǎi huā chéng mì hòu",
+        "wèi shuí xīn kǔ wèi shuí tián"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "尽被占",
+          "gloss": "全都被蜜蜂占尽。"
+        },
+        {
+          "word": "百花",
+          "gloss": "各种各样的花。"
+        },
+        {
+          "word": "为谁",
+          "gloss": "为了谁。"
+        }
+      ],
+      "translation": "不论是平地还是山尖，无限的风光都被蜜蜂占尽。它们采遍百花酿成蜜后，为谁辛苦，又为谁甜蜜？",
+      "appreciation": "前两句写蜜蜂占尽春光，后两句连用两个「为谁」发问，把赞美变成了替蜜蜂不平的质问。",
+      "sources": [
+        "中华书局·小学生必背古诗词75首·蜂（https://book.cppinfo.cn/Encyclopedias/home/Index/4449691）",
+        "金锄头文库·新课标小学生必背古诗75首·蜂（https://www.jinchutou.com/shtml/3797b56f6298fa6f9d9be87df62f8b89.html）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "xb_p_minnong1-judge-1",
+      "type": "judge",
+      "poemId": "p_minnong1",
+      "difficulty": 2,
+      "prompt": "判断：「农夫犹饿死」是《悯农（其一）》中的句子。",
+      "claimLine": "农夫犹饿死",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「农夫犹饿死」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_minnong1-judge-2",
+      "type": "judge",
+      "poemId": "p_minnong1",
+      "difficulty": 2,
+      "prompt": "判断：「粒粒皆辛苦」是《悯农（其一）》中的句子。",
+      "claimLine": "粒粒皆辛苦",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「粒粒皆辛苦」出自李绅《悯农（其二）》，不是《悯农（其一）》的句子。"
+    },
+    {
+      "id": "xb_p_minnong1-order-1",
+      "type": "order",
+      "poemId": "p_minnong1",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "四海无闲田",
+        "春种一粒粟",
+        "农夫犹饿死",
+        "秋收万颗子"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "四海无闲田",
+        "春种一粒粟",
+        "农夫犹饿死",
+        "秋收万颗子"
+      ],
+      "explain": "原序：「春种一粒粟，秋收万颗子。四海无闲田，农夫犹饿死」。"
+    },
+    {
+      "id": "xb_p_minnong1-trans-1",
+      "type": "trans",
+      "poemId": "p_minnong1",
+      "difficulty": 2,
+      "prompt": "天下没有一块荒芜不种的田地。",
+      "answer": "四海无闲田",
+      "options": [
+        "四海无闲田",
+        "农夫犹饿死",
+        "春种一粒粟",
+        "独钓寒江雪"
+      ],
+      "explain": "「四海无闲田」写田地全都种满，丰收在望。"
+    },
+    {
+      "id": "xb_p_minnong1-scene-1",
+      "type": "scene",
+      "poemId": "p_minnong1",
+      "difficulty": 1,
+      "prompt": "「春种一粒粟，秋收万颗子」写的是什么劳动？",
+      "answer": "农耕",
+      "options": [
+        "农耕",
+        "捕鱼",
+        "养蚕",
+        "经商"
+      ],
+      "explain": "春种秋收写的正是农耕生活。"
+    },
+    {
+      "id": "xb_p_minnong2-judge-1",
+      "type": "judge",
+      "poemId": "p_minnong2",
+      "difficulty": 2,
+      "prompt": "判断：「汗滴禾下土」是《悯农（其二）》中的句子。",
+      "claimLine": "汗滴禾下土",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「汗滴禾下土」正是该诗第二句。"
+    },
+    {
+      "id": "xb_p_minnong2-judge-2",
+      "type": "judge",
+      "poemId": "p_minnong2",
+      "difficulty": 2,
+      "prompt": "判断：「白云生处有人家」是《悯农（其二）》中的句子。",
+      "claimLine": "白云生处有人家",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「白云生处有人家」出自杜牧《山行》，不是《悯农（其二）》的句子。"
+    },
+    {
+      "id": "xb_p_minnong2-order-1",
+      "type": "order",
+      "poemId": "p_minnong2",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "粒粒皆辛苦",
+        "锄禾日当午",
+        "谁知盘中餐",
+        "汗滴禾下土"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "粒粒皆辛苦",
+        "锄禾日当午",
+        "谁知盘中餐",
+        "汗滴禾下土"
+      ],
+      "explain": "原序：「锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦」。"
+    },
+    {
+      "id": "xb_p_minnong2-trans-1",
+      "type": "trans",
+      "poemId": "p_minnong2",
+      "difficulty": 2,
+      "prompt": "谁知道盘中的饭食来之不易？",
+      "answer": "谁知盘中餐",
+      "options": [
+        "谁知盘中餐",
+        "粒粒皆辛苦",
+        "汗滴禾下土",
+        "多少楼台烟雨中"
+      ],
+      "explain": "「谁知盘中餐」以反问引出粮食来之不易。"
+    },
+    {
+      "id": "xb_p_minnong2-scene-1",
+      "type": "scene",
+      "poemId": "p_minnong2",
+      "difficulty": 1,
+      "prompt": "「锄禾日当午，汗滴禾下土」描绘的是什么场景？",
+      "answer": "正午田间劳作",
+      "options": [
+        "正午田间劳作",
+        "夜晚读书",
+        "清晨赶路",
+        "沙场征战"
+      ],
+      "explain": "烈日当午锄禾、汗滴入土，写农夫正午劳作。"
+    },
+    {
+      "id": "xb_p_jiangxue-judge-1",
+      "type": "judge",
+      "poemId": "p_jiangxue",
+      "difficulty": 2,
+      "prompt": "判断：「孤舟蓑笠翁」是《江雪》中的句子。",
+      "claimLine": "孤舟蓑笠翁",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「孤舟蓑笠翁」正是《江雪》第三句。"
+    },
+    {
+      "id": "xb_p_jiangxue-judge-2",
+      "type": "judge",
+      "poemId": "p_jiangxue",
+      "difficulty": 2,
+      "prompt": "判断：「采得百花成蜜后」是《江雪》中的句子。",
+      "claimLine": "采得百花成蜜后",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「采得百花成蜜后」出自罗隐《蜂》，不是《江雪》的句子。"
+    },
+    {
+      "id": "xb_p_jiangxue-order-1",
+      "type": "order",
+      "poemId": "p_jiangxue",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "独钓寒江雪",
+        "千山鸟飞绝",
+        "孤舟蓑笠翁",
+        "万径人踪灭"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "独钓寒江雪",
+        "千山鸟飞绝",
+        "孤舟蓑笠翁",
+        "万径人踪灭"
+      ],
+      "explain": "原序：「千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪」。"
+    },
+    {
+      "id": "xb_p_jiangxue-trans-1",
+      "type": "trans",
+      "poemId": "p_jiangxue",
+      "difficulty": 2,
+      "prompt": "所有小路上都没有人的踪影。",
+      "answer": "万径人踪灭",
+      "options": [
+        "万径人踪灭",
+        "千山鸟飞绝",
+        "独钓寒江雪",
+        "清明时节雨纷纷"
+      ],
+      "explain": "「万径人踪灭」写雪中天地一片空寂。"
+    },
+    {
+      "id": "xb_p_jiangxue-scene-1",
+      "type": "scene",
+      "poemId": "p_jiangxue",
+      "difficulty": 1,
+      "prompt": "「孤舟蓑笠翁，独钓寒江雪」描绘的季节是？",
+      "answer": "冬天",
+      "options": [
+        "冬天",
+        "春天",
+        "夏天",
+        "秋天"
+      ],
+      "explain": "寒江雪、蓑笠翁写的是严冬。"
+    },
+    {
+      "id": "xb_p_xunyinzh-judge-1",
+      "type": "judge",
+      "poemId": "p_xunyinzh",
+      "difficulty": 2,
+      "prompt": "判断：「只在此山中」是《寻隐者不遇》中的句子。",
+      "claimLine": "只在此山中",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「只在此山中」正是该诗第三句。"
+    },
+    {
+      "id": "xb_p_xunyinzh-judge-2",
+      "type": "judge",
+      "poemId": "p_xunyinzh",
+      "difficulty": 2,
+      "prompt": "判断：「霜叶红于二月花」是《寻隐者不遇》中的句子。",
+      "claimLine": "霜叶红于二月花",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「霜叶红于二月花」出自杜牧《山行》，不是《寻隐者不遇》的句子。"
+    },
+    {
+      "id": "xb_p_xunyinzh-order-1",
+      "type": "order",
+      "poemId": "p_xunyinzh",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "云深不知处",
+        "松下问童子",
+        "只在此山中",
+        "言师采药去"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "云深不知处",
+        "松下问童子",
+        "只在此山中",
+        "言师采药去"
+      ],
+      "explain": "原序：「松下问童子，言师采药去。只在此山中，云深不知处」。"
+    },
+    {
+      "id": "xb_p_xunyinzh-trans-1",
+      "type": "trans",
+      "poemId": "p_xunyinzh",
+      "difficulty": 2,
+      "prompt": "只知道人就在这座山里。",
+      "answer": "只在此山中",
+      "options": [
+        "只在此山中",
+        "云深不知处",
+        "言师采药去",
+        "牧童遥指杏花村"
+      ],
+      "explain": "「只在此山中」是童子的第二答。"
+    },
+    {
+      "id": "xb_p_xunyinzh-scene-1",
+      "type": "scene",
+      "poemId": "p_xunyinzh",
+      "difficulty": 1,
+      "prompt": "「松下问童子，言师采药去」写的是什么人的生活？",
+      "answer": "隐者采药",
+      "options": [
+        "隐者采药",
+        "农夫耕田",
+        "渔翁打鱼",
+        "将士戍边"
+      ],
+      "explain": "松下问答、采药云山，写的是隐者生活。"
+    },
+    {
+      "id": "xb_p_shanxing-judge-1",
+      "type": "judge",
+      "poemId": "p_shanxing",
+      "difficulty": 2,
+      "prompt": "判断：「停车坐爱枫林晚」是《山行》中的句子。",
+      "claimLine": "停车坐爱枫林晚",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「停车坐爱枫林晚」正是《山行》第三句。"
+    },
+    {
+      "id": "xb_p_shanxing-judge-2",
+      "type": "judge",
+      "poemId": "p_shanxing",
+      "difficulty": 2,
+      "prompt": "判断：「多少楼台烟雨中」是《山行》中的句子。",
+      "claimLine": "多少楼台烟雨中",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「多少楼台烟雨中」出自杜牧《江南春》，不是《山行》的句子。"
+    },
+    {
+      "id": "xb_p_shanxing-order-1",
+      "type": "order",
+      "poemId": "p_shanxing",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "霜叶红于二月花",
+        "远上寒山石径斜",
+        "停车坐爱枫林晚",
+        "白云生处有人家"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "霜叶红于二月花",
+        "远上寒山石径斜",
+        "停车坐爱枫林晚",
+        "白云生处有人家"
+      ],
+      "explain": "原序：「远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花」。"
+    },
+    {
+      "id": "xb_p_shanxing-trans-1",
+      "type": "trans",
+      "poemId": "p_shanxing",
+      "difficulty": 2,
+      "prompt": "停下车来，是因为喜爱这傍晚的枫林。",
+      "answer": "停车坐爱枫林晚",
+      "options": [
+        "停车坐爱枫林晚",
+        "霜叶红于二月花",
+        "白云生处有人家",
+        "松下问童子"
+      ],
+      "explain": "「停车坐爱枫林晚」写因爱枫林而停车。"
+    },
+    {
+      "id": "xb_p_shanxing-scene-1",
+      "type": "scene",
+      "poemId": "p_shanxing",
+      "difficulty": 1,
+      "prompt": "「霜叶红于二月花」描绘的季节是？",
+      "answer": "深秋",
+      "options": [
+        "深秋",
+        "早春",
+        "盛夏",
+        "隆冬"
+      ],
+      "explain": "霜叶经霜而红，写的正是深秋。"
+    },
+    {
+      "id": "xb_p_qingming-judge-1",
+      "type": "judge",
+      "poemId": "p_qingming",
+      "difficulty": 2,
+      "prompt": "判断：「牧童遥指杏花村」是《清明》中的句子。",
+      "claimLine": "牧童遥指杏花村",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「牧童遥指杏花村」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_qingming-judge-2",
+      "type": "judge",
+      "poemId": "p_qingming",
+      "difficulty": 2,
+      "prompt": "判断：「独钓寒江雪」是《清明》中的句子。",
+      "claimLine": "独钓寒江雪",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「独钓寒江雪」出自柳宗元《江雪》，不是《清明》的句子。"
+    },
+    {
+      "id": "xb_p_qingming-order-1",
+      "type": "order",
+      "poemId": "p_qingming",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "借问酒家何处有",
+        "清明时节雨纷纷",
+        "牧童遥指杏花村",
+        "路上行人欲断魂"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "借问酒家何处有",
+        "清明时节雨纷纷",
+        "牧童遥指杏花村",
+        "路上行人欲断魂"
+      ],
+      "explain": "原序：「清明时节雨纷纷，路上行人欲断魂。借问酒家何处有，牧童遥指杏花村」。"
+    },
+    {
+      "id": "xb_p_qingming-trans-1",
+      "type": "trans",
+      "poemId": "p_qingming",
+      "difficulty": 2,
+      "prompt": "请问哪里有可以歇脚的酒家？",
+      "answer": "借问酒家何处有",
+      "options": [
+        "借问酒家何处有",
+        "牧童遥指杏花村",
+        "路上行人欲断魂",
+        "春种一粒粟"
+      ],
+      "explain": "「借问酒家何处有」写雨中行人问路寻酒。"
+    },
+    {
+      "id": "xb_p_qingming-scene-1",
+      "type": "scene",
+      "poemId": "p_qingming",
+      "difficulty": 1,
+      "prompt": "「清明时节雨纷纷，路上行人欲断魂」写的是哪个节气？",
+      "answer": "清明",
+      "options": [
+        "清明",
+        "谷雨",
+        "立春",
+        "冬至"
+      ],
+      "explain": "诗题《清明》，写清明时节的春雨。"
+    },
+    {
+      "id": "xb_p_jiangnanchun-judge-1",
+      "type": "judge",
+      "poemId": "p_jiangnanchun",
+      "difficulty": 2,
+      "prompt": "判断：「多少楼台烟雨中」是《江南春》中的句子。",
+      "claimLine": "多少楼台烟雨中",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「多少楼台烟雨中」正是该诗末句。"
+    },
+    {
+      "id": "xb_p_jiangnanchun-judge-2",
+      "type": "judge",
+      "poemId": "p_jiangnanchun",
+      "difficulty": 2,
+      "prompt": "判断：「为谁辛苦为谁甜」是《江南春》中的句子。",
+      "claimLine": "为谁辛苦为谁甜",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「为谁辛苦为谁甜」出自罗隐《蜂》，不是《江南春》的句子。"
+    },
+    {
+      "id": "xb_p_jiangnanchun-order-1",
+      "type": "order",
+      "poemId": "p_jiangnanchun",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "南朝四百八十寺",
+        "千里莺啼绿映红",
+        "多少楼台烟雨中",
+        "水村山郭酒旗风"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "南朝四百八十寺",
+        "千里莺啼绿映红",
+        "多少楼台烟雨中",
+        "水村山郭酒旗风"
+      ],
+      "explain": "原序：「千里莺啼绿映红，水村山郭酒旗风。南朝四百八十寺，多少楼台烟雨中」。"
+    },
+    {
+      "id": "xb_p_jiangnanchun-trans-1",
+      "type": "trans",
+      "poemId": "p_jiangnanchun",
+      "difficulty": 2,
+      "prompt": "水乡山城，酒旗在风中招展。",
+      "answer": "水村山郭酒旗风",
+      "options": [
+        "水村山郭酒旗风",
+        "千里莺啼绿映红",
+        "多少楼台烟雨中",
+        "四海无闲田"
+      ],
+      "explain": "「水村山郭酒旗风」写江南村镇的春日风情。"
+    },
+    {
+      "id": "xb_p_jiangnanchun-scene-1",
+      "type": "scene",
+      "poemId": "p_jiangnanchun",
+      "difficulty": 1,
+      "prompt": "「千里莺啼绿映红，水村山郭酒旗风」描绘的是哪里的春景？",
+      "answer": "江南",
+      "options": [
+        "江南",
+        "塞北",
+        "中原",
+        "巴蜀"
+      ],
+      "explain": "诗题《江南春》，写的正是江南春色。"
+    },
+    {
+      "id": "xb_p_feng2-judge-1",
+      "type": "judge",
+      "poemId": "p_feng2",
+      "difficulty": 2,
+      "prompt": "判断：「采得百花成蜜后」是《蜂》中的句子。",
+      "claimLine": "采得百花成蜜后",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「采得百花成蜜后」正是《蜂》第三句。"
+    },
+    {
+      "id": "xb_p_feng2-judge-2",
+      "type": "judge",
+      "poemId": "p_feng2",
+      "difficulty": 2,
+      "prompt": "判断：「千山鸟飞绝」是《蜂》中的句子。",
+      "claimLine": "千山鸟飞绝",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "「千山鸟飞绝」出自柳宗元《江雪》，不是《蜂》的句子。"
+    },
+    {
+      "id": "xb_p_feng2-order-1",
+      "type": "order",
+      "poemId": "p_feng2",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "为谁辛苦为谁甜",
+        "不论平地与山尖",
+        "采得百花成蜜后",
+        "无限风光尽被占"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "为谁辛苦为谁甜",
+        "不论平地与山尖",
+        "采得百花成蜜后",
+        "无限风光尽被占"
+      ],
+      "explain": "原序：「不论平地与山尖，无限风光尽被占。采得百花成蜜后，为谁辛苦为谁甜」。"
+    },
+    {
+      "id": "xb_p_feng2-trans-1",
+      "type": "trans",
+      "poemId": "p_feng2",
+      "difficulty": 2,
+      "prompt": "它们采遍百花酿成蜜后。",
+      "answer": "采得百花成蜜后",
+      "options": [
+        "采得百花成蜜后",
+        "为谁辛苦为谁甜",
+        "无限风光尽被占",
+        "粒粒皆辛苦"
+      ],
+      "explain": "「采得百花成蜜后」写蜜蜂采花酿蜜的辛劳。"
+    },
+    {
+      "id": "xb_p_feng2-scene-1",
+      "type": "scene",
+      "poemId": "p_feng2",
+      "difficulty": 1,
+      "prompt": "「不论平地与山尖，无限风光尽被占」写的是什么昆虫？",
+      "answer": "蜜蜂",
+      "options": [
+        "蜜蜂",
+        "蝴蝶",
+        "蜻蜓",
+        "蟋蟀"
+      ],
+      "explain": "诗题《蜂》，写蜜蜂飞遍平地山尖采蜜。"
+    }
+  ],
+  "skipped": []
+}

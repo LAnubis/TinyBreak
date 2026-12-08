@@ -1,0 +1,3704 @@
+{
+ "stage": "家长",
+ "poems": [
+  {
+   "id": "xx_xinnianzuo",
+   "title": "新年作",
+   "author": "刘长卿",
+   "dynasty": "唐",
+   "theme": [
+    "思乡",
+    "贬谪",
+    "新年"
+   ],
+   "lines": [
+    "乡心新岁切",
+    "天畔独潸然",
+    "老至居人下",
+    "春归在客先",
+    "岭猿同旦暮",
+    "江柳共风烟",
+    "已似长沙傅",
+    "从今又几年"
+   ],
+   "pinyinLines": [
+    "xiāng xīn xīn suì qiè",
+    "tiān pàn dú shān rán",
+    "lǎo zhì jū rén xià",
+    "chūn guī zài kè xiān",
+    "lǐng yuán tóng dàn mù",
+    "jiāng liǔ gòng fēng yān",
+    "yǐ sì cháng shā fù",
+    "cóng jīn yòu jǐ nián"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "潸然",
+     "gloss": "流泪的样子。"
+    },
+    {
+     "word": "长沙傅",
+     "gloss": "西汉贾谊被贬为长沙王太傅，诗人借以自比。"
+    },
+    {
+     "word": "居人下",
+     "gloss": "身处人下，指屈居下僚、贬谪在外。"
+    }
+   ],
+   "translation": "新年到来，思乡之心更加急切，远在天边独自流泪。年纪渐老还屈居人下，春天都比游子先回到人间。岭上猿猴与我共度朝夕，江边杨柳与我同对风烟。我已经像被贬长沙的贾谊，从今以后还要熬过几年。",
+   "appreciation": "「春归在客先」是被反复称引的名句：春尚有归期而人无归期；末以贾谊自比，把新岁的「新」写成流年之「又」。",
+   "sources": [
+    "识典古籍·全唐诗·刘长卿《新年作》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_tanqin",
+   "title": "听弹琴",
+   "author": "刘长卿",
+   "dynasty": "唐",
+   "theme": [
+    "音乐",
+    "知音",
+    "感怀"
+   ],
+   "lines": [
+    "泠泠七弦上",
+    "静听松风寒",
+    "古调虽自爱",
+    "今人多不弹"
+   ],
+   "pinyinLines": [
+    "líng líng qī xián shàng",
+    "jìng tīng sōng fēng hán",
+    "gǔ diào suī zì ài",
+    "jīn rén duō bù tán"
+   ],
+   "variants": [
+    "题一作《弹琴》"
+   ],
+   "notes": [
+    {
+     "word": "泠泠",
+     "gloss": "形容琴声清越。"
+    },
+    {
+     "word": "七弦",
+     "gloss": "古琴七弦，代指古琴。"
+    },
+    {
+     "word": "古调",
+     "gloss": "古雅的曲调，喻高雅的品格。"
+    }
+   ],
+   "translation": "清越的琴声从七弦上流出，静听之下仿佛松间风声带着寒意。古雅的曲调虽然我自珍爱，如今的人却大多不肯再弹。",
+   "appreciation": "四句说琴也说人：「古调虽自爱，今人多不弹」，以曲高和寡喻不合时俗的操守，牢骚说得淡而有味。",
+   "sources": [
+    "识典古籍·全唐诗·刘长卿《听弹琴》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_songlingche",
+   "title": "送灵澈上人",
+   "author": "刘长卿",
+   "dynasty": "唐",
+   "theme": [
+    "送别",
+    "山寺"
+   ],
+   "lines": [
+    "苍苍竹林寺",
+    "杳杳钟声晚",
+    "荷笠带斜阳",
+    "青山独归远"
+   ],
+   "pinyinLines": [
+    "cāng cāng zhú lín sì",
+    "yǎo yǎo zhōng shēng wǎn",
+    "hè lì dài xié yáng",
+    "qīng shān dú guī yuǎn"
+   ],
+   "variants": [
+    "「荷笠带斜阳」一作「荷笠带夕阳」"
+   ],
+   "notes": [
+    {
+     "word": "灵澈上人",
+     "gloss": "唐代著名诗僧，上人是对僧人的尊称。"
+    },
+    {
+     "word": "杳杳",
+     "gloss": "深远幽暗的样子。"
+    },
+    {
+     "word": "荷笠",
+     "gloss": "背着斗笠。荷，背、扛。"
+    }
+   ],
+   "translation": "苍翠幽深的竹林寺里，传来深远的晚钟声。他背着斗笠，披着斜阳的余晖，独自走向青山，越走越远。",
+   "appreciation": "二十字一幅送僧图：钟声引路，斜阳披身，人没入青山；「独归远」三字把目送的怅然留在山色里。",
+   "sources": [
+    "识典古籍·全唐诗·刘长卿《送灵澈上人》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_songsengguiriben",
+   "title": "送僧归日本",
+   "author": "钱起",
+   "dynasty": "唐",
+   "theme": [
+    "送别",
+    "佛缘",
+    "海行"
+   ],
+   "lines": [
+    "上国随缘住",
+    "来途若梦行",
+    "浮天沧海远",
+    "去世法舟轻",
+    "水月通禅寂",
+    "鱼龙听梵声",
+    "惟怜一灯影",
+    "万里眼中明"
+   ],
+   "pinyinLines": [
+    "shàng guó suí yuán zhù",
+    "lái tú ruò mèng xíng",
+    "fú tiān cāng hǎi yuǎn",
+    "qù shì fǎ zhōu qīng",
+    "shuǐ yuè tōng chán jì",
+    "yú lóng tīng fàn shēng",
+    "wéi lián yī dēng yǐng",
+    "wàn lǐ yǎn zhōng míng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "上国",
+     "gloss": "指唐朝，日本僧人来唐求法之地。"
+    },
+    {
+     "word": "法舟",
+     "gloss": "佛法庇佑的船，兼指僧人归途之舟。"
+    },
+    {
+     "word": "梵声",
+     "gloss": "诵经之声。"
+    }
+   ],
+   "translation": "你随缘来到大唐留住，来时的路途恍如梦中行走。大海浮天，归途辽远，超离尘世的法舟轻快而行。水中月影与禅心相通，鱼龙也来听你诵经之声。最可爱的是那一盏禅灯的光影，照得万里海路在眼前一片光明。",
+   "appreciation": "送人渡海而不作愁语：以「水月」「鱼龙」写佛力所感，末以「一灯影」照破万里波涛，是释家送别诗的气象。",
+   "sources": [
+    "识典古籍·全唐诗·钱起《送僧归日本》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_gukoushuzhai",
+   "title": "谷口书斋寄杨补阙",
+   "author": "钱起",
+   "dynasty": "唐",
+   "theme": [
+    "山居",
+    "邀友"
+   ],
+   "lines": [
+    "泉壑带茅茨",
+    "云霞生薜帷",
+    "竹怜新雨后",
+    "山爱夕阳时",
+    "闲鹭栖常早",
+    "秋花落更迟",
+    "家童扫萝径",
+    "昨与故人期"
+   ],
+   "pinyinLines": [
+    "quán hè dài máo cí",
+    "yún xiá shēng bì wéi",
+    "zhú lián xīn yǔ hòu",
+    "shān ài xī yáng shí",
+    "xián lù qī cháng zǎo",
+    "qiū huā luò gèng chí",
+    "jiā tóng sǎo luó jìng",
+    "zuó yǔ gù rén qī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "谷口",
+     "gloss": "在今陕西泾阳西北，诗人山居之地。"
+    },
+    {
+     "word": "薜帷",
+     "gloss": "薜荔藤蔓垂挂如帷帐。"
+    },
+    {
+     "word": "补阙",
+     "gloss": "官名，掌讽谏，杨补阙即姓杨的补阙官。"
+    }
+   ],
+   "translation": "泉壑环绕着茅屋，云霞从薜荔藤蔓间升起，如生帷帐。新雨之后的竹林最惹人怜爱，夕阳映照下的山色最为可爱。悠闲的白鹭早早归栖，秋花反而落得更迟。家童已把长满藤萝的小路打扫干净，昨天已和老朋友约好来访。",
+   "appreciation": "「竹怜新雨后，山爱夕阳时」用「怜」「爱」二字把雨竹夕山写成有情之物；前六句都是待客的铺垫，末句才点出「期」——山景即请柬。",
+   "sources": [
+    "识典古籍·全唐诗·钱起《谷口书斋寄杨补阙》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_huaishangxihui",
+   "title": "淮上喜会梁川故人",
+   "author": "韦应物",
+   "dynasty": "唐",
+   "theme": [
+    "重逢",
+    "友情",
+    "感怀"
+   ],
+   "lines": [
+    "江汉曾为客",
+    "相逢每醉还",
+    "浮云一别后",
+    "流水十年间",
+    "欢笑情如旧",
+    "萧疏鬓已斑",
+    "何因不归去",
+    "淮上有秋山"
+   ],
+   "pinyinLines": [
+    "jiāng hàn céng wéi kè",
+    "xiāng féng měi zuì huán",
+    "fú yún yī bié hòu",
+    "liú shuǐ shí nián jiān",
+    "huān xiào qíng rú jiù",
+    "xiāo shū bìn yǐ bān",
+    "hé yīn bù guī qù",
+    "huái shàng yǒu qiū shān"
+   ],
+   "variants": [
+    "题一作《淮上喜会梁州故人》",
+    "「何因不归去」一作「何因北归去」",
+    "「淮上有秋山」一作「淮上对秋山」"
+   ],
+   "notes": [
+    {
+     "word": "梁川",
+     "gloss": "地名，一作梁州，故人当年客游之地。"
+    },
+    {
+     "word": "萧疏",
+     "gloss": "稀疏，指鬓发渐少。"
+    },
+    {
+     "word": "淮上",
+     "gloss": "淮水边，今江苏淮阴一带。"
+    }
+   ],
+   "translation": "当年我们曾一同客居江汉，每次相逢都要畅醉而归。离别后如浮云飘散不定，一晃就是流水般的十年。今日重逢欢笑依旧，只是两鬓已稀疏斑白。你问我为什么不回故乡去？只因淮上有秀美的秋山留人。",
+   "appreciation": "「浮云一别后，流水十年间」以浮云对流水，把飘泊与光阴一笔双写；题为「喜会」，通篇却悲喜交集，末句以秋山作答，余味不尽。",
+   "sources": [
+    "识典古籍·全唐诗·韦应物《淮上喜会梁川故人》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_fudemuyu",
+   "title": "赋得暮雨送李胄",
+   "author": "韦应物",
+   "dynasty": "唐",
+   "theme": [
+    "送别",
+    "暮雨"
+   ],
+   "lines": [
+    "楚江微雨里",
+    "建业暮钟时",
+    "漠漠帆来重",
+    "冥冥鸟去迟",
+    "海门深不见",
+    "浦树远含滋",
+    "相送情无限",
+    "沾襟比散丝"
+   ],
+   "pinyinLines": [
+    "chǔ jiāng wēi yǔ lǐ",
+    "jiàn yè mù zhōng shí",
+    "mò mò fān lái zhòng",
+    "míng míng niǎo qù chí",
+    "hǎi mén shēn bú jiàn",
+    "pǔ shù yuǎn hán zī",
+    "xiāng sòng qíng wú xiàn",
+    "zhān jīn bǐ sàn sī"
+   ],
+   "variants": [
+    "题一作《赋得暮雨送李曹》"
+   ],
+   "notes": [
+    {
+     "word": "赋得",
+     "gloss": "按指定题目作诗，唐人科场诗常用此体。"
+    },
+    {
+     "word": "海门",
+     "gloss": "长江入海处，指李胄远行的方向。"
+    },
+    {
+     "word": "散丝",
+     "gloss": "纷飞的雨丝，晋张协「密雨如散丝」。"
+    }
+   ],
+   "translation": "在楚江的微雨之中，正是建业敲响暮钟的时分。雨雾迷蒙，船帆被雨打湿显得沉重；天色昏暗，归鸟也飞得迟缓。长江入海的海门深远望不见，远处浦口的树含着水汽。送别之情无边无际，泪沾衣襟，就像漫天纷飞的雨丝。",
+   "appreciation": "全诗把别情织进暮雨：帆重、鸟迟、树滋都是雨中之景，末句「沾襟比散丝」让泪与雨同落，情景已不可分。",
+   "sources": [
+    "识典古籍·全唐诗·韦应物《赋得暮雨送李胄》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qiuyejiqiu",
+   "title": "秋夜寄丘二十二员外",
+   "author": "韦应物",
+   "dynasty": "唐",
+   "theme": [
+    "怀人",
+    "秋夜",
+    "隐逸"
+   ],
+   "lines": [
+    "怀君属秋夜",
+    "散步咏凉天",
+    "空山松子落",
+    "幽人应未眠"
+   ],
+   "pinyinLines": [
+    "huái jūn shǔ qiū yè",
+    "sàn bù yǒng liáng tiān",
+    "kōng shān sōng zǐ luò",
+    "yōu rén yīng wèi mián"
+   ],
+   "variants": [
+    "题一作《秋夜寄丘员外》"
+   ],
+   "notes": [
+    {
+     "word": "属",
+     "gloss": "正当、适逢。"
+    },
+    {
+     "word": "幽人",
+     "gloss": "隐士，指丘二十二员外（丘丹）。"
+    },
+    {
+     "word": "松子",
+     "gloss": "松树的果实，落时有声。"
+    }
+   ],
+   "translation": "在这秋夜里怀念你，我一边散步一边吟咏凉爽的天时。想那空山之中松子簌簌坠落，你这位幽居的人应该也还没有睡。",
+   "appreciation": "自己在秋夜散步，却写对方在空山听松子落——两地一心，全诗只用「应」字一牵，淡语深情，是韦应物五绝的极品。",
+   "sources": [
+    "识典古籍·全唐诗·韦应物《秋夜寄丘二十二员外》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_chouchengyan",
+   "title": "酬程延秋夜即事见赠",
+   "author": "韩翃",
+   "dynasty": "唐",
+   "theme": [
+    "酬答",
+    "秋夜"
+   ],
+   "lines": [
+    "长簟迎风早",
+    "空城澹月华",
+    "星河秋一雁",
+    "砧杵夜千家",
+    "节候看应晚",
+    "心期卧亦赊",
+    "向来吟秀句",
+    "不觉已鸣鸦"
+   ],
+   "pinyinLines": [
+    "cháng diàn yíng fēng zǎo",
+    "kōng chéng dàn yuè huá",
+    "xīng hé qiū yī yàn",
+    "zhēn chǔ yè qiān jiā",
+    "jié hòu kàn yīng wǎn",
+    "xīn qī wò yì shē",
+    "xiàng lái yín xiù jù",
+    "bù jué yǐ míng yā"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "长簟",
+     "gloss": "长竹席，代指秋凉。"
+    },
+    {
+     "word": "砧杵",
+     "gloss": "捣衣石与槌，秋夜家家捣衣备寒衣。"
+    },
+    {
+     "word": "赊",
+     "gloss": "渺茫、遥远。"
+    }
+   ],
+   "translation": "竹席早早迎上了秋风，空城上浮动着淡淡月色。星河下一只秋雁飞过，夜里千家万户传来捣衣声。看节候已该是深秋了，与你相约相见的心愿却越发渺茫。一直吟诵你寄来的秀美诗句，不知不觉乌鸦已经啼晓。",
+   "appreciation": "「星河秋一雁，砧杵夜千家」是唐诗名对：一雁写空，千家写满，一与千相对，秋夜的寥廓与人间的忙碌尽在其中。",
+   "sources": [
+    "识典古籍·全唐诗·韩翃《酬程延秋夜即事见赠》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_tingzheng",
+   "title": "听筝",
+   "author": "李端",
+   "dynasty": "唐",
+   "theme": [
+    "音乐",
+    "爱情"
+   ],
+   "lines": [
+    "鸣筝金粟柱",
+    "素手玉房前",
+    "欲得周郎顾",
+    "时时误拂弦"
+   ],
+   "pinyinLines": [
+    "míng zhēng jīn sù zhù",
+    "sù shǒu yù fáng qián",
+    "yù dé zhōu láng gù",
+    "shí shí wù fú xián"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "金粟柱",
+     "gloss": "筝上嵌金粟的弦轴，形容筝的华美。"
+    },
+    {
+     "word": "玉房",
+     "gloss": "玉饰的闺房。"
+    },
+    {
+     "word": "周郎顾",
+     "gloss": "三国周瑜精通音律，人奏乐有误必回顾，典出「曲有误，周郎顾」。"
+    }
+   ],
+   "translation": "华美的古筝在弦轴上鸣响，纤纤素手在玉房前弹奏。她想得到那位懂音律的「周郎」一顾，便时不时故意弹错琴弦。",
+   "appreciation": "二十字写一个小心思：弹筝人故意「误拂弦」，借周郎顾曲的典故写女子借误博顾盼，心理刻画精巧之极。",
+   "sources": [
+    "识典古籍·全唐诗·李端《听筝》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_queti",
+   "title": "阙题",
+   "author": "刘昚虚",
+   "dynasty": "唐",
+   "theme": [
+    "山水",
+    "隐居"
+   ],
+   "lines": [
+    "道由白云尽",
+    "春与青溪长",
+    "时有落花至",
+    "远随流水香",
+    "闲门向山路",
+    "深柳读书堂",
+    "幽映每白日",
+    "清辉照衣裳"
+   ],
+   "pinyinLines": [
+    "dào yóu bái yún jìn",
+    "chūn yǔ qīng xī cháng",
+    "shí yǒu luò huā zhì",
+    "yuǎn suí liú shuǐ xiāng",
+    "xián mén xiàng shān lù",
+    "shēn liǔ dú shū táng",
+    "yōu yìng měi bái rì",
+    "qīng huī zhào yī shang"
+   ],
+   "variants": [
+    "「春与青溪长」一作「春与清溪长」"
+   ],
+   "notes": [
+    {
+     "word": "阙题",
+     "gloss": "原题缺失，故称阙题。"
+    },
+    {
+     "word": "幽映",
+     "gloss": "清幽的光影。"
+    },
+    {
+     "word": "清辉",
+     "gloss": "清亮的日光。"
+    }
+   ],
+   "translation": "小路在白云深处尽头，春意伴着青溪悠长。时时有落花飘来，远远地随流水送来清香。清闲的柴门对着山路，深柳丛中掩着读书堂。清幽的光影里常见白日，清亮的光辉照着衣裳。",
+   "appreciation": "「时有落花至，远随流水香」把看不见的「香」交给流水远送，是通感妙笔；全诗无人而有读书堂，写尽隐居之清。",
+   "sources": [
+    "识典古籍·全唐诗·刘昚虚《阙题》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_jiangxiangguren",
+   "title": "江乡故人偶集客舍",
+   "author": "戴叔伦",
+   "dynasty": "唐",
+   "theme": [
+    "羁旅",
+    "故人",
+    "夜集"
+   ],
+   "lines": [
+    "天秋月又满",
+    "城阙夜千重",
+    "还作江南会",
+    "翻疑梦里逢",
+    "风枝惊暗鹊",
+    "露草覆寒虫",
+    "羁旅长堪醉",
+    "相留畏晓钟"
+   ],
+   "pinyinLines": [
+    "tiān qiū yuè yòu mǎn",
+    "chéng què yè qiān chóng",
+    "hái zuò jiāng nán huì",
+    "fān yí mèng lǐ féng",
+    "fēng zhī jīng àn què",
+    "lù cǎo fù hán chóng",
+    "jī lǚ cháng kān zuì",
+    "xiāng liú wèi xiǎo zhōng"
+   ],
+   "variants": [
+    "题一作《客夜与故人偶集》"
+   ],
+   "notes": [
+    {
+     "word": "城阙",
+     "gloss": "城门望楼，代指城池。"
+    },
+    {
+     "word": "翻疑",
+     "gloss": "反而怀疑。翻，反而。"
+    },
+    {
+     "word": "寒虫",
+     "gloss": "秋虫。"
+    }
+   ],
+   "translation": "秋夜天高，月亮又圆了，城中夜色重重。想不到还能在江南与你相会，反而怀疑是在梦里相逢。风吹树枝惊起暗处的鹊鸟，露水打湿的草里藏着秋虫。漂泊在外的人只合长醉，彼此留恋，最怕听到报晓的钟声。",
+   "appreciation": "「还作江南会，翻疑梦里逢」把乱后重逢的惊喜写成疑梦；尾联「畏晓钟」三字，把良宵苦短、客中惜别写透。",
+   "sources": [
+    "识典古籍·全唐诗·戴叔伦《江乡故人偶集客舍》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_songliduan",
+   "title": "送李端",
+   "author": "卢纶",
+   "dynasty": "唐",
+   "theme": [
+    "送别",
+    "乱离"
+   ],
+   "lines": [
+    "故关衰草遍",
+    "离别自堪悲",
+    "路出寒云外",
+    "人归暮雪时",
+    "少孤为客早",
+    "多难识君迟",
+    "掩泪空相向",
+    "风尘何处期"
+   ],
+   "pinyinLines": [
+    "gù guān shuāi cǎo biàn",
+    "lí bié zì kān bēi",
+    "lù chū hán yún wài",
+    "rén guī mù xuě shí",
+    "shào gū wéi kè zǎo",
+    "duō nàn shí jūn chí",
+    "yǎn lèi kōng xiāng xiàng",
+    "fēng chén hé chù qī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "故关",
+     "gloss": "故乡的关隘。"
+    },
+    {
+     "word": "少孤",
+     "gloss": "幼年丧父，此处指身世孤苦。"
+    },
+    {
+     "word": "风尘",
+     "gloss": "战乱流离的世道。"
+    }
+   ],
+   "translation": "故乡关隘前衰草遍地，离别本来就够悲伤。你去的路伸向寒云之外，归来的人已走进暮雪时分。我身世孤苦，早早就漂泊在外，多难之世认识你又太迟。掩面流泪徒然望着你远去的方向，这乱世之中何时才能再见。",
+   "appreciation": "「路出寒云外，人归暮雪时」以寒云写远、暮雪写寒，把别路写得又长又冷；「少孤为客早，多难识君迟」十四字说尽身世，是乱世送别的沉痛。",
+   "sources": [
+    "识典古籍·全唐诗·卢纶《送李端》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_xijianwaidi",
+   "title": "喜见外弟又言别",
+   "author": "李益",
+   "dynasty": "唐",
+   "theme": [
+    "乱离",
+    "重逢",
+    "离别"
+   ],
+   "lines": [
+    "十年离乱后",
+    "长大一相逢",
+    "问姓惊初见",
+    "称名忆旧容",
+    "别来沧海事",
+    "语罢暮天钟",
+    "明日巴陵道",
+    "秋山又几重"
+   ],
+   "pinyinLines": [
+    "shí nián lí luàn hòu",
+    "zhǎng dà yī xiāng féng",
+    "wèn xìng jīng chū jiàn",
+    "chēng míng yì jiù róng",
+    "bié lái cāng hǎi shì",
+    "yǔ bà mù tiān zhōng",
+    "míng rì bā líng dào",
+    "qiū shān yòu jǐ chóng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "外弟",
+     "gloss": "表弟。"
+    },
+    {
+     "word": "称名",
+     "gloss": "说出名字。"
+    },
+    {
+     "word": "巴陵",
+     "gloss": "今湖南岳阳，表弟将往之地。"
+    }
+   ],
+   "translation": "经过十年的离乱之后，彼此都长大了才偶然相逢。先问姓氏，惊讶地以为是初次见面；说出名字，才想起旧日的容貌。别后沧海桑田的种种变故，说完已是暮色里的钟声响起。明天你就要走上巴陵道，重重秋山又将把我们隔开。",
+   "appreciation": "「问姓惊初见，称名忆旧容」把乱后重逢的戏剧性一秒写尽：由惊到忆，二十字抵一篇乱离记；结以「秋山又几重」，喜相逢紧接着又言别。",
+   "sources": [
+    "识典古籍·全唐诗·李益《喜见外弟又言别》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_yunyangguan",
+   "title": "云阳馆与韩绅宿别",
+   "author": "司空曙",
+   "dynasty": "唐",
+   "theme": [
+    "夜宿",
+    "惜别"
+   ],
+   "lines": [
+    "故人江海别",
+    "几度隔山川",
+    "乍见翻疑梦",
+    "相悲各问年",
+    "孤灯寒照雨",
+    "湿竹暗浮烟",
+    "更有明朝恨",
+    "离杯惜共传"
+   ],
+   "pinyinLines": [
+    "gù rén jiāng hǎi bié",
+    "jǐ dù gé shān chuān",
+    "zhà jiàn fān yí mèng",
+    "xiāng bēi gè wèn nián",
+    "gū dēng hán zhào yǔ",
+    "shī zhú àn fú yān",
+    "gèng yǒu míng cháo hèn",
+    "lí bēi xī gòng chuán"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "云阳",
+     "gloss": "今陕西泾阳一带，馆驿所在。"
+    },
+    {
+     "word": "乍见",
+     "gloss": "突然相见。"
+    },
+    {
+     "word": "共传",
+     "gloss": "互相传杯劝饮。"
+    }
+   ],
+   "translation": "老朋友自从江海一别，几度远隔山川。突然相见反而怀疑是在梦里，彼此对悲，各自询问年岁。孤灯带着寒意照着夜雨，湿竹间暗暗浮着烟气。想到明天更有离别之恨，且共传酒杯，珍惜这离别的酒。",
+   "appreciation": "「乍见翻疑梦，相悲各问年」与戴叔伦「翻疑梦里逢」异曲同工，而「相悲」「问年」更见乱后沧桑；「孤灯寒照雨，湿竹暗浮烟」以灯雨竹烟烘托夜话之悲。",
+   "sources": [
+    "识典古籍·全唐诗·司空曙《云阳馆与韩绅宿别》（https://www.shidianguji.com/）",
+    "维基文库·全唐诗（https://zh.wikisource.org/wiki/全唐诗）比对核校"
+   ],
+   "stage": "家长"
+  }
+ ],
+ "questions": [
+  {
+   "id": "xx_xinnianzuo-next-1",
+   "type": "next",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 1,
+   "prompt": "乡心新岁切，______。",
+   "answer": "天畔独潸然",
+   "options": [
+    "道由白云尽",
+    "路出寒云外",
+    "今人多不弹",
+    "天畔独潸然"
+   ],
+   "explain": "出自《新年作》：「乡心新岁切，天畔独潸然」，「天畔独潸然」紧承上句。"
+  },
+  {
+   "id": "xx_xinnianzuo-next-2",
+   "type": "next",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 1,
+   "prompt": "春归在客先，______。",
+   "answer": "岭猿同旦暮",
+   "options": [
+    "乡心新岁切",
+    "岭猿同旦暮",
+    "问姓惊初见",
+    "空山松子落"
+   ],
+   "explain": "出自《新年作》：「春归在客先，岭猿同旦暮」，「岭猿同旦暮」紧承上句。"
+  },
+  {
+   "id": "xx_xinnianzuo-next-3",
+   "type": "next",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 1,
+   "prompt": "已似长沙傅，______。",
+   "answer": "从今又几年",
+   "options": [
+    "从今又几年",
+    "心期卧亦赊",
+    "还作江南会",
+    "山爱夕阳时"
+   ],
+   "explain": "出自《新年作》：「已似长沙傅，从今又几年」，「从今又几年」紧承上句。"
+  },
+  {
+   "id": "xx_xinnianzuo-fill-1",
+   "type": "fill",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "□归在客先",
+   "answer": "春",
+   "options": [
+    "春",
+    "风",
+    "雁",
+    "柳",
+    "燕",
+    "花"
+   ],
+   "explain": "出自《新年作》：「春归在客先」，「春」与「客」对举，春归有信而人归无期。"
+  },
+  {
+   "id": "xx_xinnianzuo-fill-2",
+   "type": "fill",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "天畔□潸然",
+   "answer": "独",
+   "options": [
+    "独",
+    "频",
+    "长",
+    "空",
+    "自",
+    "暗"
+   ],
+   "explain": "出自《新年作》：「天畔独潸然」，「独」写贬谪天畔、无人相伴的孤独。"
+  },
+  {
+   "id": "xx_xinnianzuo-author-1",
+   "type": "author",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 1,
+   "prompt": "《新年作》的作者是？",
+   "answer": "刘长卿",
+   "options": [
+    "李白",
+    "佚名",
+    "王安石",
+    "刘长卿"
+   ],
+   "explain": "《新年作》的作者是刘长卿（唐）。"
+  },
+  {
+   "id": "xx_xinnianzuo-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "「已似长沙傅」借哪位古人自比？",
+   "answer": "贾谊",
+   "options": [
+    "贾谊",
+    "屈原",
+    "司马迁",
+    "韩信"
+   ],
+   "explain": "贾谊被贬长沙王太傅，诗人借以自比贬谪失意。"
+  },
+  {
+   "id": "xx_xinnianzuo-scene-1",
+   "type": "scene",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "「岭猿同旦暮，江柳共风烟」中与诗人朝夕相伴的动物是？",
+   "answer": "岭猿",
+   "options": [
+    "岭猿",
+    "沙鸥",
+    "征雁",
+    "栖鸟"
+   ],
+   "explain": "「岭猿同旦暮」写唯有山中猿猴与自己朝夕相对。"
+  },
+  {
+   "id": "xx_xinnianzuo-judge-1",
+   "type": "judge",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 1,
+   "prompt": "判断：「岭猿同旦暮」是《新年作》中的句子。",
+   "claimLine": "岭猿同旦暮",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「岭猿同旦暮」确为《新年作》中的句子。"
+  },
+  {
+   "id": "xx_xinnianzuo-judge-2",
+   "type": "judge",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "判断：「泠泠七弦上」是《新年作》中的句子。",
+   "claimLine": "泠泠七弦上",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「泠泠七弦上」并非《新年作》中的句子，它出自《听弹琴》（刘长卿）。"
+  },
+  {
+   "id": "xx_xinnianzuo-order-1",
+   "type": "order",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《新年作》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "老至居人下",
+    "江柳共风烟",
+    "从今又几年",
+    "乡心新岁切"
+   ],
+   "options": [
+    "老至居人下",
+    "江柳共风烟",
+    "从今又几年",
+    "乡心新岁切"
+   ],
+   "explain": "《新年作》原诗顺序为：乡心新岁切 → 老至居人下 → 江柳共风烟 → 从今又几年。"
+  },
+  {
+   "id": "xx_xinnianzuo-trans-1",
+   "type": "trans",
+   "poemId": "xx_xinnianzuo",
+   "difficulty": 3,
+   "prompt": "年岁渐老，却还屈居人之下",
+   "answer": "老至居人下",
+   "options": [
+    "明日巴陵道",
+    "老至居人下",
+    "十年离乱后",
+    "江柳共风烟"
+   ],
+   "explain": "对应「老至居人下」：老大无成，贬居下僚。"
+  },
+  {
+   "id": "xx_tanqin-next-1",
+   "type": "next",
+   "poemId": "xx_tanqin",
+   "difficulty": 1,
+   "prompt": "泠泠七弦上，______。",
+   "answer": "静听松风寒",
+   "options": [
+    "静听松风寒",
+    "青山独归远",
+    "春归在客先",
+    "相留畏晓钟"
+   ],
+   "explain": "出自《听弹琴》：「泠泠七弦上，静听松风寒」，「静听松风寒」紧承上句。"
+  },
+  {
+   "id": "xx_tanqin-next-2",
+   "type": "next",
+   "poemId": "xx_tanqin",
+   "difficulty": 1,
+   "prompt": "静听松风寒，______。",
+   "answer": "古调虽自爱",
+   "options": [
+    "古调虽自爱",
+    "杳杳钟声晚",
+    "惟怜一灯影",
+    "城阙夜千重"
+   ],
+   "explain": "出自《听弹琴》：「静听松风寒，古调虽自爱」，「古调虽自爱」紧承上句。"
+  },
+  {
+   "id": "xx_tanqin-next-3",
+   "type": "next",
+   "poemId": "xx_tanqin",
+   "difficulty": 1,
+   "prompt": "古调虽自爱，______。",
+   "answer": "今人多不弹",
+   "options": [
+    "露草覆寒虫",
+    "今人多不弹",
+    "何因不归去",
+    "老至居人下"
+   ],
+   "explain": "出自《听弹琴》：「古调虽自爱，今人多不弹」，「今人多不弹」紧承上句。"
+  },
+  {
+   "id": "xx_tanqin-fill-1",
+   "type": "fill",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "□泠七弦上",
+   "answer": "泠",
+   "options": [
+    "玲",
+    "铃",
+    "伶",
+    "冷",
+    "零",
+    "泠"
+   ],
+   "explain": "出自《听弹琴》首句：「泠泠七弦上」，「泠泠」形容琴声清越，不是「冷」。"
+  },
+  {
+   "id": "xx_tanqin-fill-2",
+   "type": "fill",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "静听松风□",
+   "answer": "寒",
+   "options": [
+    "急",
+    "清",
+    "高",
+    "寒",
+    "吟",
+    "声"
+   ],
+   "explain": "出自《听弹琴》：「静听松风寒」，「寒」写琴声如松风生寒，通感传神。"
+  },
+  {
+   "id": "xx_tanqin-author-1",
+   "type": "author",
+   "poemId": "xx_tanqin",
+   "difficulty": 1,
+   "prompt": "《听弹琴》的作者是？",
+   "answer": "刘长卿",
+   "options": [
+    "王昌龄",
+    "卢照邻",
+    "刘长卿",
+    "温庭筠"
+   ],
+   "explain": "《听弹琴》的作者是刘长卿（唐）。"
+  },
+  {
+   "id": "xx_tanqin-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "「古调虽自爱，今人多不弹」的寓意是？",
+   "answer": "高雅的品格不合时俗，知音稀少",
+   "options": [
+    "高雅的品格不合时俗，知音稀少",
+    "古人弹琴比今人好听",
+    "现在的人不会弹琴",
+    "琴弦坏了要换新的"
+   ],
+   "explain": "以古调喻高格，叹曲高和寡、世无知音。"
+  },
+  {
+   "id": "xx_tanqin-scene-1",
+   "type": "scene",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "「静听松风寒」把琴声比作什么声音？",
+   "answer": "松间风声",
+   "options": [
+    "松间风声",
+    "山间泉声",
+    "雨打芭蕉",
+    "秋夜虫鸣"
+   ],
+   "explain": "琴声清寒如松风过耳，故曰「松风寒」。"
+  },
+  {
+   "id": "xx_tanqin-judge-1",
+   "type": "judge",
+   "poemId": "xx_tanqin",
+   "difficulty": 1,
+   "prompt": "判断：「古调虽自爱」是《听弹琴》中的句子。",
+   "claimLine": "古调虽自爱",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「古调虽自爱」确为《听弹琴》中的句子。"
+  },
+  {
+   "id": "xx_tanqin-judge-2",
+   "type": "judge",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《听弹琴》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《听弹琴》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_tanqin-order-1",
+   "type": "order",
+   "poemId": "xx_tanqin",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《听弹琴》",
+   "answer": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "items": [
+    "古调虽自爱",
+    "今人多不弹",
+    "泠泠七弦上",
+    "静听松风寒"
+   ],
+   "options": [
+    "古调虽自爱",
+    "今人多不弹",
+    "泠泠七弦上",
+    "静听松风寒"
+   ],
+   "explain": "《听弹琴》原诗顺序为：泠泠七弦上 → 静听松风寒 → 古调虽自爱 → 今人多不弹。"
+  },
+  {
+   "id": "xx_tanqin-trans-1",
+   "type": "trans",
+   "poemId": "xx_tanqin",
+   "difficulty": 3,
+   "prompt": "清越的琴声从七根琴弦上流出",
+   "answer": "泠泠七弦上",
+   "options": [
+    "江柳共风烟",
+    "节候看应晚",
+    "素手玉房前",
+    "泠泠七弦上"
+   ],
+   "explain": "对应「泠泠七弦上」：泠泠状声，七弦指古琴。"
+  },
+  {
+   "id": "xx_songlingche-next-1",
+   "type": "next",
+   "poemId": "xx_songlingche",
+   "difficulty": 1,
+   "prompt": "苍苍竹林寺，______。",
+   "answer": "杳杳钟声晚",
+   "options": [
+    "离别自堪悲",
+    "江汉曾为客",
+    "杳杳钟声晚",
+    "时有落花至"
+   ],
+   "explain": "出自《送灵澈上人》：「苍苍竹林寺，杳杳钟声晚」，「杳杳钟声晚」紧承上句。"
+  },
+  {
+   "id": "xx_songlingche-next-2",
+   "type": "next",
+   "poemId": "xx_songlingche",
+   "difficulty": 1,
+   "prompt": "杳杳钟声晚，______。",
+   "answer": "荷笠带斜阳",
+   "options": [
+    "向来吟秀句",
+    "荷笠带斜阳",
+    "心期卧亦赊",
+    "相悲各问年"
+   ],
+   "explain": "出自《送灵澈上人》：「杳杳钟声晚，荷笠带斜阳」，「荷笠带斜阳」紧承上句。"
+  },
+  {
+   "id": "xx_songlingche-next-3",
+   "type": "next",
+   "poemId": "xx_songlingche",
+   "difficulty": 1,
+   "prompt": "荷笠带斜阳，______。",
+   "answer": "青山独归远",
+   "options": [
+    "长簟迎风早",
+    "江柳共风烟",
+    "青山独归远",
+    "今人多不弹"
+   ],
+   "explain": "出自《送灵澈上人》：「荷笠带斜阳，青山独归远」，「青山独归远」紧承上句。"
+  },
+  {
+   "id": "xx_songlingche-fill-1",
+   "type": "fill",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "□杳钟声晚",
+   "answer": "杳",
+   "options": [
+    "遥",
+    "悠",
+    "杳",
+    "深",
+    "远",
+    "渺"
+   ],
+   "explain": "出自《送灵澈上人》：「杳杳钟声晚」，「杳杳」写钟声从深远的山寺传来。"
+  },
+  {
+   "id": "xx_songlingche-fill-2",
+   "type": "fill",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "□笠带斜阳",
+   "answer": "荷",
+   "options": [
+    "戴",
+    "荷",
+    "披",
+    "负",
+    "着",
+    "顶"
+   ],
+   "explain": "出自《送灵澈上人》：「荷笠带斜阳」，「荷」是背、扛之意，不是「戴」。"
+  },
+  {
+   "id": "xx_songlingche-author-1",
+   "type": "author",
+   "poemId": "xx_songlingche",
+   "difficulty": 1,
+   "prompt": "《送灵澈上人》的作者是？",
+   "answer": "刘长卿",
+   "options": [
+    "张可久",
+    "章质夫",
+    "卢纶",
+    "刘长卿"
+   ],
+   "explain": "《送灵澈上人》的作者是刘长卿（唐）。"
+  },
+  {
+   "id": "xx_songlingche-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "「荷笠带斜阳」的「荷」意思是？",
+   "answer": "背、扛",
+   "options": [
+    "背、扛",
+    "荷花",
+    "扛不动",
+    "披着"
+   ],
+   "explain": "「荷」读 hè，是背负之意，「荷笠」即背着斗笠。"
+  },
+  {
+   "id": "xx_songlingche-scene-1",
+   "type": "scene",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "《送灵澈上人》中目送友人归去的背景色调是？",
+   "answer": "斜阳余晖",
+   "options": [
+    "斜阳余晖",
+    "月色如霜",
+    "烟雨迷蒙",
+    "白雪皑皑"
+   ],
+   "explain": "「荷笠带斜阳」以斜阳为归人披一身余晖，末句融入青山。"
+  },
+  {
+   "id": "xx_songlingche-judge-1",
+   "type": "judge",
+   "poemId": "xx_songlingche",
+   "difficulty": 1,
+   "prompt": "判断：「荷笠带斜阳」是《送灵澈上人》中的句子。",
+   "claimLine": "荷笠带斜阳",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「荷笠带斜阳」确为《送灵澈上人》中的句子。"
+  },
+  {
+   "id": "xx_songlingche-judge-2",
+   "type": "judge",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《送灵澈上人》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《送灵澈上人》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_songlingche-order-1",
+   "type": "order",
+   "poemId": "xx_songlingche",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《送灵澈上人》",
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "items": [
+    "苍苍竹林寺",
+    "荷笠带斜阳",
+    "杳杳钟声晚",
+    "青山独归远"
+   ],
+   "options": [
+    "苍苍竹林寺",
+    "荷笠带斜阳",
+    "杳杳钟声晚",
+    "青山独归远"
+   ],
+   "explain": "《送灵澈上人》原诗顺序为：苍苍竹林寺 → 杳杳钟声晚 → 荷笠带斜阳 → 青山独归远。"
+  },
+  {
+   "id": "xx_songlingche-trans-1",
+   "type": "trans",
+   "poemId": "xx_songlingche",
+   "difficulty": 3,
+   "prompt": "独自走进青山，越走越远",
+   "answer": "青山独归远",
+   "options": [
+    "青山独归远",
+    "何因不归去",
+    "山爱夕阳时",
+    "沾襟比散丝"
+   ],
+   "explain": "对应「青山独归远」：灵澈归去，人影渐没于青山。"
+  },
+  {
+   "id": "xx_songsengguiriben-next-1",
+   "type": "next",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 1,
+   "prompt": "上国随缘住，______。",
+   "answer": "来途若梦行",
+   "options": [
+    "欲得周郎顾",
+    "深柳读书堂",
+    "离别自堪悲",
+    "来途若梦行"
+   ],
+   "explain": "出自《送僧归日本》：「上国随缘住，来途若梦行」，「来途若梦行」紧承上句。"
+  },
+  {
+   "id": "xx_songsengguiriben-next-2",
+   "type": "next",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 1,
+   "prompt": "去世法舟轻，______。",
+   "answer": "水月通禅寂",
+   "options": [
+    "水月通禅寂",
+    "何因不归去",
+    "素手玉房前",
+    "鱼龙听梵声"
+   ],
+   "explain": "出自《送僧归日本》：「去世法舟轻，水月通禅寂」，「水月通禅寂」紧承上句。"
+  },
+  {
+   "id": "xx_songsengguiriben-next-3",
+   "type": "next",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 1,
+   "prompt": "惟怜一灯影，______。",
+   "answer": "万里眼中明",
+   "options": [
+    "天畔独潸然",
+    "故关衰草遍",
+    "长大一相逢",
+    "万里眼中明"
+   ],
+   "explain": "出自《送僧归日本》：「惟怜一灯影，万里眼中明」，「万里眼中明」紧承上句。"
+  },
+  {
+   "id": "xx_songsengguiriben-fill-1",
+   "type": "fill",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "□天沧海远",
+   "answer": "浮",
+   "options": [
+    "连",
+    "入",
+    "横",
+    "接",
+    "满",
+    "浮"
+   ],
+   "explain": "出自《送僧归日本》：「浮天沧海远」，「浮」写海天相接、远水浮天之景。"
+  },
+  {
+   "id": "xx_songsengguiriben-fill-2",
+   "type": "fill",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "鱼龙□梵声",
+   "answer": "听",
+   "options": [
+    "随",
+    "伴",
+    "听",
+    "和",
+    "迎",
+    "闻"
+   ],
+   "explain": "出自《送僧归日本》：「鱼龙听梵声」，「听」写梵音感化鱼龙，静中生奇。"
+  },
+  {
+   "id": "xx_songsengguiriben-author-1",
+   "type": "author",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 1,
+   "prompt": "《送僧归日本》的作者是？",
+   "answer": "钱起",
+   "options": [
+    "王安石",
+    "刘禹锡",
+    "钱起",
+    "元稹"
+   ],
+   "explain": "《送僧归日本》的作者是钱起（唐）。"
+  },
+  {
+   "id": "xx_songsengguiriben-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "「去世法舟轻」的「去世」意思是？",
+   "answer": "超离尘世",
+   "options": [
+    "超离尘世",
+    "离开人世",
+    "过去的时代",
+    "到世界上去"
+   ],
+   "explain": "「去世」指超脱尘世，「法舟轻」兼写佛法使归舟轻快。"
+  },
+  {
+   "id": "xx_songsengguiriben-scene-1",
+   "type": "scene",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "诗中象征佛法照亮归途的意象是？",
+   "answer": "一灯影",
+   "options": [
+    "一灯影",
+    "沧海月",
+    "扶桑日",
+    "归帆"
+   ],
+   "explain": "「惟怜一灯影，万里眼中明」以禅灯之光照亮万里海路。"
+  },
+  {
+   "id": "xx_songsengguiriben-judge-1",
+   "type": "judge",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 1,
+   "prompt": "判断：「水月通禅寂」是《送僧归日本》中的句子。",
+   "claimLine": "水月通禅寂",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「水月通禅寂」确为《送僧归日本》中的句子。"
+  },
+  {
+   "id": "xx_songsengguiriben-judge-2",
+   "type": "judge",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《送僧归日本》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《送僧归日本》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_songsengguiriben-order-1",
+   "type": "order",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《送僧归日本》",
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "items": [
+    "万里眼中明",
+    "上国随缘住",
+    "浮天沧海远",
+    "鱼龙听梵声"
+   ],
+   "options": [
+    "万里眼中明",
+    "上国随缘住",
+    "浮天沧海远",
+    "鱼龙听梵声"
+   ],
+   "explain": "《送僧归日本》原诗顺序为：上国随缘住 → 浮天沧海远 → 鱼龙听梵声 → 万里眼中明。"
+  },
+  {
+   "id": "xx_songsengguiriben-trans-1",
+   "type": "trans",
+   "poemId": "xx_songsengguiriben",
+   "difficulty": 3,
+   "prompt": "来时的路途恍如在梦中行走",
+   "answer": "来途若梦行",
+   "options": [
+    "星河秋一雁",
+    "苍苍竹林寺",
+    "淮上有秋山",
+    "来途若梦行"
+   ],
+   "explain": "对应「上国随缘住，来途若梦行」：来唐之路如梦，暗写海上艰辛。"
+  },
+  {
+   "id": "xx_gukoushuzhai-next-1",
+   "type": "next",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 1,
+   "prompt": "泉壑带茅茨，______。",
+   "answer": "云霞生薜帷",
+   "options": [
+    "风尘何处期",
+    "素手玉房前",
+    "云霞生薜帷",
+    "多难识君迟"
+   ],
+   "explain": "出自《谷口书斋寄杨补阙》：「泉壑带茅茨，云霞生薜帷」，「云霞生薜帷」紧承上句。"
+  },
+  {
+   "id": "xx_gukoushuzhai-next-2",
+   "type": "next",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 1,
+   "prompt": "山爱夕阳时，______。",
+   "answer": "闲鹭栖常早",
+   "options": [
+    "老至居人下",
+    "相悲各问年",
+    "闲鹭栖常早",
+    "万里眼中明"
+   ],
+   "explain": "出自《谷口书斋寄杨补阙》：「山爱夕阳时，闲鹭栖常早」，「闲鹭栖常早」紧承上句。"
+  },
+  {
+   "id": "xx_gukoushuzhai-next-3",
+   "type": "next",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 1,
+   "prompt": "家童扫萝径，______。",
+   "answer": "昨与故人期",
+   "options": [
+    "昨与故人期",
+    "天秋月又满",
+    "向来吟秀句",
+    "浮天沧海远"
+   ],
+   "explain": "出自《谷口书斋寄杨补阙》：「家童扫萝径，昨与故人期」，「昨与故人期」紧承上句。"
+  },
+  {
+   "id": "xx_gukoushuzhai-fill-1",
+   "type": "fill",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "竹□新雨后",
+   "answer": "怜",
+   "options": [
+    "好",
+    "惜",
+    "喜",
+    "怜",
+    "爱",
+    "宜"
+   ],
+   "explain": "出自《谷口书斋寄杨补阙》：「竹怜新雨后」，「怜」与下句「爱」互文，皆是喜爱之意。"
+  },
+  {
+   "id": "xx_gukoushuzhai-fill-2",
+   "type": "fill",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "昨与故人□",
+   "answer": "期",
+   "options": [
+    "期",
+    "会",
+    "聚",
+    "至",
+    "约",
+    "逢"
+   ],
+   "explain": "出自《谷口书斋寄杨补阙》末句：「昨与故人期」，「期」是相约之意。"
+  },
+  {
+   "id": "xx_gukoushuzhai-author-1",
+   "type": "author",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 1,
+   "prompt": "《谷口书斋寄杨补阙》的作者是？",
+   "answer": "钱起",
+   "options": [
+    "钱起",
+    "韩愈",
+    "韦应物",
+    "张祜"
+   ],
+   "explain": "《谷口书斋寄杨补阙》的作者是钱起（唐）。"
+  },
+  {
+   "id": "xx_gukoushuzhai-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "「竹怜新雨后，山爱夕阳时」的大意是？",
+   "answer": "雨后的竹、夕阳中的山最可爱",
+   "options": [
+    "雨后的竹、夕阳中的山最可爱",
+    "竹子害怕下雨，山喜欢太阳",
+    "新竹比旧竹更值钱",
+    "夕阳下的山有危险"
+   ],
+   "explain": "「怜」「爱」是喜爱：新雨洗竹、夕阳染山，是书斋最可人的两个时刻。"
+  },
+  {
+   "id": "xx_gukoushuzhai-scene-1",
+   "type": "scene",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "书斋周围的环境特点是？",
+   "answer": "泉壑云霞环绕的山居",
+   "options": [
+    "泉壑云霞环绕的山居",
+    "闹市高楼之间",
+    "海边渔村",
+    "沙漠驿站"
+   ],
+   "explain": "「泉壑带茅茨，云霞生薜帷」写书斋在泉壑云霞之间。"
+  },
+  {
+   "id": "xx_gukoushuzhai-judge-1",
+   "type": "judge",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 1,
+   "prompt": "判断：「闲鹭栖常早」是《谷口书斋寄杨补阙》中的句子。",
+   "claimLine": "闲鹭栖常早",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「闲鹭栖常早」确为《谷口书斋寄杨补阙》中的句子。"
+  },
+  {
+   "id": "xx_gukoushuzhai-judge-2",
+   "type": "judge",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《谷口书斋寄杨补阙》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《谷口书斋寄杨补阙》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_gukoushuzhai-order-1",
+   "type": "order",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《谷口书斋寄杨补阙》",
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "items": [
+    "昨与故人期",
+    "竹怜新雨后",
+    "秋花落更迟",
+    "泉壑带茅茨"
+   ],
+   "options": [
+    "昨与故人期",
+    "竹怜新雨后",
+    "秋花落更迟",
+    "泉壑带茅茨"
+   ],
+   "explain": "《谷口书斋寄杨补阙》原诗顺序为：泉壑带茅茨 → 竹怜新雨后 → 秋花落更迟 → 昨与故人期。"
+  },
+  {
+   "id": "xx_gukoushuzhai-trans-1",
+   "type": "trans",
+   "poemId": "xx_gukoushuzhai",
+   "difficulty": 3,
+   "prompt": "家童已把长满藤萝的小路打扫干净",
+   "answer": "家童扫萝径",
+   "options": [
+    "砧杵夜千家",
+    "相留畏晓钟",
+    "水月通禅寂",
+    "家童扫萝径"
+   ],
+   "explain": "对应「家童扫萝径，昨与故人期」：扫径以待故人。"
+  },
+  {
+   "id": "xx_huaishangxihui-next-1",
+   "type": "next",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 1,
+   "prompt": "江汉曾为客，______。",
+   "answer": "相逢每醉还",
+   "options": [
+    "相逢每醉还",
+    "翻疑梦里逢",
+    "幽人应未眠",
+    "浮云一别后"
+   ],
+   "explain": "出自《淮上喜会梁川故人》：「江汉曾为客，相逢每醉还」，「相逢每醉还」紧承上句。"
+  },
+  {
+   "id": "xx_huaishangxihui-next-2",
+   "type": "next",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 1,
+   "prompt": "流水十年间，______。",
+   "answer": "欢笑情如旧",
+   "options": [
+    "欢笑情如旧",
+    "今人多不弹",
+    "岭猿同旦暮",
+    "古调虽自爱"
+   ],
+   "explain": "出自《淮上喜会梁川故人》：「流水十年间，欢笑情如旧」，「欢笑情如旧」紧承上句。"
+  },
+  {
+   "id": "xx_huaishangxihui-next-3",
+   "type": "next",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 1,
+   "prompt": "何因不归去，______。",
+   "answer": "淮上有秋山",
+   "options": [
+    "流水十年间",
+    "岭猿同旦暮",
+    "不觉已鸣鸦",
+    "淮上有秋山"
+   ],
+   "explain": "出自《淮上喜会梁川故人》：「何因不归去，淮上有秋山」，「淮上有秋山」紧承上句。"
+  },
+  {
+   "id": "xx_huaishangxihui-fill-1",
+   "type": "fill",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "□水十年间",
+   "answer": "流",
+   "options": [
+    "流",
+    "过",
+    "飞",
+    "逝",
+    "转",
+    "弹"
+   ],
+   "explain": "出自《淮上喜会梁川故人》：「流水十年间」，「流水」喻岁月如流，又暗合江汉。"
+  },
+  {
+   "id": "xx_huaishangxihui-fill-2",
+   "type": "fill",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "萧疏鬓已□",
+   "answer": "斑",
+   "options": [
+    "衰",
+    "残",
+    "短",
+    "白",
+    "疏",
+    "斑"
+   ],
+   "explain": "出自《淮上喜会梁川故人》：「萧疏鬓已斑」，「斑」写鬓发花白。"
+  },
+  {
+   "id": "xx_huaishangxihui-author-1",
+   "type": "author",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 1,
+   "prompt": "《淮上喜会梁川故人》的作者是？",
+   "answer": "韦应物",
+   "options": [
+    "李商隐",
+    "陆游",
+    "李贺",
+    "韦应物"
+   ],
+   "explain": "《淮上喜会梁川故人》的作者是韦应物（唐）。"
+  },
+  {
+   "id": "xx_huaishangxihui-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "「浮云一别后，流水十年间」用哪两个比喻写别后十年？",
+   "answer": "以浮云喻飘泊，以流水喻岁月",
+   "options": [
+    "以浮云喻飘泊，以流水喻岁月",
+    "以浮云喻酒，以流水喻泪",
+    "以浮云喻书信，以流水喻道路",
+    "以浮云喻白发，以流水喻江水"
+   ],
+   "explain": "浮云无定喻行踪漂泊，流水不返喻十年光阴，对仗工整而含慨叹。"
+  },
+  {
+   "id": "xx_huaishangxihui-scene-1",
+   "type": "scene",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "诗人答友人「何因不归去」，留下的理由关联的景物是？",
+   "answer": "淮上秋山",
+   "options": [
+    "淮上秋山",
+    "江汉旧游",
+    "汉水孤舟",
+    "长安宫阙"
+   ],
+   "explain": "「何因不归去，淮上有秋山」以秋山可恋作结，答而不尽。"
+  },
+  {
+   "id": "xx_huaishangxihui-judge-1",
+   "type": "judge",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 1,
+   "prompt": "判断：「欢笑情如旧」是《淮上喜会梁川故人》中的句子。",
+   "claimLine": "欢笑情如旧",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「欢笑情如旧」确为《淮上喜会梁川故人》中的句子。"
+  },
+  {
+   "id": "xx_huaishangxihui-judge-2",
+   "type": "judge",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《淮上喜会梁川故人》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《淮上喜会梁川故人》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_huaishangxihui-order-1",
+   "type": "order",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《淮上喜会梁川故人》",
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "items": [
+    "淮上有秋山",
+    "江汉曾为客",
+    "浮云一别后",
+    "萧疏鬓已斑"
+   ],
+   "options": [
+    "淮上有秋山",
+    "江汉曾为客",
+    "浮云一别后",
+    "萧疏鬓已斑"
+   ],
+   "explain": "《淮上喜会梁川故人》原诗顺序为：江汉曾为客 → 浮云一别后 → 萧疏鬓已斑 → 淮上有秋山。"
+  },
+  {
+   "id": "xx_huaishangxihui-trans-1",
+   "type": "trans",
+   "poemId": "xx_huaishangxihui",
+   "difficulty": 3,
+   "prompt": "重逢欢笑，情意还和从前一样",
+   "answer": "欢笑情如旧",
+   "options": [
+    "淮上有秋山",
+    "空山松子落",
+    "老至居人下",
+    "欢笑情如旧"
+   ],
+   "explain": "对应「欢笑情如旧，萧疏鬓已斑」：情如旧而人已老。"
+  },
+  {
+   "id": "xx_fudemuyu-next-1",
+   "type": "next",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 1,
+   "prompt": "楚江微雨里，______。",
+   "answer": "建业暮钟时",
+   "options": [
+    "相留畏晓钟",
+    "建业暮钟时",
+    "静听松风寒",
+    "荷笠带斜阳"
+   ],
+   "explain": "出自《赋得暮雨送李胄》：「楚江微雨里，建业暮钟时」，「建业暮钟时」紧承上句。"
+  },
+  {
+   "id": "xx_fudemuyu-next-2",
+   "type": "next",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 1,
+   "prompt": "冥冥鸟去迟，______。",
+   "answer": "海门深不见",
+   "options": [
+    "翻疑梦里逢",
+    "少孤为客早",
+    "相送情无限",
+    "海门深不见"
+   ],
+   "explain": "出自《赋得暮雨送李胄》：「冥冥鸟去迟，海门深不见」，「海门深不见」紧承上句。"
+  },
+  {
+   "id": "xx_fudemuyu-next-3",
+   "type": "next",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 1,
+   "prompt": "相送情无限，______。",
+   "answer": "沾襟比散丝",
+   "options": [
+    "沾襟比散丝",
+    "更有明朝恨",
+    "故关衰草遍",
+    "城阙夜千重"
+   ],
+   "explain": "出自《赋得暮雨送李胄》：「相送情无限，沾襟比散丝」，「沾襟比散丝」紧承上句。"
+  },
+  {
+   "id": "xx_fudemuyu-fill-1",
+   "type": "fill",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "漠漠□来重",
+   "answer": "帆",
+   "options": [
+    "船",
+    "篷",
+    "帆",
+    "棹",
+    "樯",
+    "舟"
+   ],
+   "explain": "出自《赋得暮雨送李胄》：「漠漠帆来重」，「帆」被暮雨打湿而显沉重。"
+  },
+  {
+   "id": "xx_fudemuyu-fill-2",
+   "type": "fill",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "□襟比散丝",
+   "answer": "沾",
+   "options": [
+    "滴",
+    "染",
+    "湿",
+    "沾",
+    "泪",
+    "落"
+   ],
+   "explain": "出自《赋得暮雨送李胄》末句：「沾襟比散丝」，「沾襟」写别泪沾衣。"
+  },
+  {
+   "id": "xx_fudemuyu-author-1",
+   "type": "author",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 1,
+   "prompt": "《赋得暮雨送李胄》的作者是？",
+   "answer": "韦应物",
+   "options": [
+    "韦应物",
+    "周德清",
+    "白朴",
+    "王元鼎"
+   ],
+   "explain": "《赋得暮雨送李胄》的作者是韦应物（唐）。"
+  },
+  {
+   "id": "xx_fudemuyu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "「冥冥鸟去迟」的「冥冥」形容什么？",
+   "answer": "天色昏暗",
+   "options": [
+    "天色昏暗",
+    "鸟飞得高",
+    "心情沉重",
+    "江水深暗"
+   ],
+   "explain": "「冥冥」写暮雨中天色昏暗，故飞鸟迟缓。"
+  },
+  {
+   "id": "xx_fudemuyu-scene-1",
+   "type": "scene",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "全诗渲染离情的核心天气景象是？",
+   "answer": "暮雨",
+   "options": [
+    "暮雨",
+    "飞雪",
+    "秋霜",
+    "晨雾"
+   ],
+   "explain": "题为「暮雨送」，帆重、鸟迟、树滋、散丝皆雨中景象。"
+  },
+  {
+   "id": "xx_fudemuyu-judge-1",
+   "type": "judge",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 1,
+   "prompt": "判断：「海门深不见」是《赋得暮雨送李胄》中的句子。",
+   "claimLine": "海门深不见",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「海门深不见」确为《赋得暮雨送李胄》中的句子。"
+  },
+  {
+   "id": "xx_fudemuyu-judge-2",
+   "type": "judge",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《赋得暮雨送李胄》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《赋得暮雨送李胄》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_fudemuyu-order-1",
+   "type": "order",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《赋得暮雨送李胄》",
+   "answer": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "items": [
+    "漠漠帆来重",
+    "浦树远含滋",
+    "楚江微雨里",
+    "沾襟比散丝"
+   ],
+   "options": [
+    "漠漠帆来重",
+    "浦树远含滋",
+    "楚江微雨里",
+    "沾襟比散丝"
+   ],
+   "explain": "《赋得暮雨送李胄》原诗顺序为：楚江微雨里 → 漠漠帆来重 → 浦树远含滋 → 沾襟比散丝。"
+  },
+  {
+   "id": "xx_fudemuyu-trans-1",
+   "type": "trans",
+   "poemId": "xx_fudemuyu",
+   "difficulty": 3,
+   "prompt": "远处浦口的树木饱含着雨的水汽",
+   "answer": "浦树远含滋",
+   "options": [
+    "浦树远含滋",
+    "建业暮钟时",
+    "空城澹月华",
+    "泉壑带茅茨"
+   ],
+   "explain": "对应「浦树远含滋」：滋，湿润，写雨中远树。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-next-1",
+   "type": "next",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 1,
+   "prompt": "怀君属秋夜，______。",
+   "answer": "散步咏凉天",
+   "options": [
+    "散步咏凉天",
+    "云霞生薜帷",
+    "冥冥鸟去迟",
+    "乍见翻疑梦"
+   ],
+   "explain": "出自《秋夜寄丘二十二员外》：「怀君属秋夜，散步咏凉天」，「散步咏凉天」紧承上句。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-next-2",
+   "type": "next",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 1,
+   "prompt": "散步咏凉天，______。",
+   "answer": "空山松子落",
+   "options": [
+    "闲门向山路",
+    "空山松子落",
+    "鱼龙听梵声",
+    "乡心新岁切"
+   ],
+   "explain": "出自《秋夜寄丘二十二员外》：「散步咏凉天，空山松子落」，「空山松子落」紧承上句。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-next-3",
+   "type": "next",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 1,
+   "prompt": "空山松子落，______。",
+   "answer": "幽人应未眠",
+   "options": [
+    "闲鹭栖常早",
+    "上国随缘住",
+    "幽人应未眠",
+    "已似长沙傅"
+   ],
+   "explain": "出自《秋夜寄丘二十二员外》：「空山松子落，幽人应未眠」，「幽人应未眠」紧承上句。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-fill-1",
+   "type": "fill",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "怀君属□夜",
+   "answer": "秋",
+   "options": [
+    "凉",
+    "清",
+    "静",
+    "深",
+    "秋",
+    "寒"
+   ],
+   "explain": "出自《秋夜寄丘二十二员外》：「怀君属秋夜」，「秋」点明怀人的时令。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-fill-2",
+   "type": "fill",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "□人应未眠",
+   "answer": "幽",
+   "options": [
+    "山",
+    "高",
+    "幽",
+    "孤",
+    "隐",
+    "闲"
+   ],
+   "explain": "出自《秋夜寄丘二十二员外》末句：「幽人应未眠」，「幽人」指隐居的友人。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-author-1",
+   "type": "author",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 1,
+   "prompt": "《秋夜寄丘二十二员外》的作者是？",
+   "answer": "韦应物",
+   "options": [
+    "沈佺期",
+    "韦应物",
+    "贺铸",
+    "白朴"
+   ],
+   "explain": "《秋夜寄丘二十二员外》的作者是韦应物（唐）。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "「怀君属秋夜」的「属」意思是？",
+   "answer": "正值、适逢",
+   "options": [
+    "正值、适逢",
+    "属于",
+    "托付",
+    "撰写"
+   ],
+   "explain": "「属」读 zhǔ，意为正值——正当这秋夜，怀念起你。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-scene-1",
+   "type": "scene",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "诗人想象友人所在的山中景象是？",
+   "answer": "空山松子坠落",
+   "options": [
+    "空山松子坠落",
+    "长河落日圆",
+    "孤城暮角哀",
+    "深巷卖花声"
+   ],
+   "explain": "「空山松子落」是想象中幽人所处的静夜之境。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-judge-1",
+   "type": "judge",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 1,
+   "prompt": "判断：「空山松子落」是《秋夜寄丘二十二员外》中的句子。",
+   "claimLine": "空山松子落",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「空山松子落」确为《秋夜寄丘二十二员外》中的句子。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-judge-2",
+   "type": "judge",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《秋夜寄丘二十二员外》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《秋夜寄丘二十二员外》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-order-1",
+   "type": "order",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《秋夜寄丘二十二员外》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "散步咏凉天",
+    "空山松子落",
+    "幽人应未眠",
+    "怀君属秋夜"
+   ],
+   "options": [
+    "散步咏凉天",
+    "空山松子落",
+    "幽人应未眠",
+    "怀君属秋夜"
+   ],
+   "explain": "《秋夜寄丘二十二员外》原诗顺序为：怀君属秋夜 → 散步咏凉天 → 空山松子落 → 幽人应未眠。"
+  },
+  {
+   "id": "xx_qiuyejiqiu-trans-1",
+   "type": "trans",
+   "poemId": "xx_qiuyejiqiu",
+   "difficulty": 3,
+   "prompt": "散着步，吟咏这凉爽的秋夜天气",
+   "answer": "散步咏凉天",
+   "options": [
+    "散步咏凉天",
+    "山爱夕阳时",
+    "泠泠七弦上",
+    "苍苍竹林寺"
+   ],
+   "explain": "对应「怀君属秋夜，散步咏凉天」：秋夜怀人，散步遣怀。"
+  },
+  {
+   "id": "xx_chouchengyan-next-1",
+   "type": "next",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 1,
+   "prompt": "长簟迎风早，______。",
+   "answer": "空城澹月华",
+   "options": [
+    "乍见翻疑梦",
+    "空城澹月华",
+    "离别自堪悲",
+    "向来吟秀句"
+   ],
+   "explain": "出自《酬程延秋夜即事见赠》：「长簟迎风早，空城澹月华」，「空城澹月华」紧承上句。"
+  },
+  {
+   "id": "xx_chouchengyan-next-2",
+   "type": "next",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 1,
+   "prompt": "砧杵夜千家，______。",
+   "answer": "节候看应晚",
+   "options": [
+    "时时误拂弦",
+    "苍苍竹林寺",
+    "节候看应晚",
+    "荷笠带斜阳"
+   ],
+   "explain": "出自《酬程延秋夜即事见赠》：「砧杵夜千家，节候看应晚」，「节候看应晚」紧承上句。"
+  },
+  {
+   "id": "xx_chouchengyan-next-3",
+   "type": "next",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 1,
+   "prompt": "向来吟秀句，______。",
+   "answer": "不觉已鸣鸦",
+   "options": [
+    "不觉已鸣鸦",
+    "明日巴陵道",
+    "秋山又几重",
+    "空山松子落"
+   ],
+   "explain": "出自《酬程延秋夜即事见赠》：「向来吟秀句，不觉已鸣鸦」，「不觉已鸣鸦」紧承上句。"
+  },
+  {
+   "id": "xx_chouchengyan-fill-1",
+   "type": "fill",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "空城□月华",
+   "answer": "澹",
+   "options": [
+    "映",
+    "笼",
+    "澹",
+    "浮",
+    "照",
+    "淡"
+   ],
+   "explain": "出自《酬程延秋夜即事见赠》：「空城澹月华」，「澹」写月色如水波般荡漾，非「淡」。"
+  },
+  {
+   "id": "xx_chouchengyan-fill-2",
+   "type": "fill",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "□杵夜千家",
+   "answer": "砧",
+   "options": [
+    "机",
+    "杵",
+    "捣",
+    "砧",
+    "纺",
+    "剪"
+   ],
+   "explain": "出自《酬程延秋夜即事见赠》：「砧杵夜千家」，「砧杵」是捣衣石与槌，秋夜捣衣备寒衣。"
+  },
+  {
+   "id": "xx_chouchengyan-author-1",
+   "type": "author",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 1,
+   "prompt": "《酬程延秋夜即事见赠》的作者是？",
+   "answer": "韩翃",
+   "options": [
+    "韩翃",
+    "白居易",
+    "章质夫",
+    "罗隐"
+   ],
+   "explain": "《酬程延秋夜即事见赠》的作者是韩翃（唐）。"
+  },
+  {
+   "id": "xx_chouchengyan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "「心期卧亦赊」的「赊」意思是？",
+   "answer": "渺茫、遥远",
+   "options": [
+    "渺茫、遥远",
+    "赊欠",
+    "奢侈",
+    "缓慢"
+   ],
+   "explain": "「赊」是远而难期之意：连卧着都在想相见之约，却越发渺茫。"
+  },
+  {
+   "id": "xx_chouchengyan-scene-1",
+   "type": "scene",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "「星河秋一雁，砧杵夜千家」中属于秋夜人间声响的是？",
+   "answer": "砧杵捣衣声",
+   "options": [
+    "砧杵捣衣声",
+    "雁鸣声",
+    "风声",
+    "更鼓声"
+   ],
+   "explain": "「砧杵夜千家」写千家万户夜里捣衣之声，是人间秋声。"
+  },
+  {
+   "id": "xx_chouchengyan-judge-1",
+   "type": "judge",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 1,
+   "prompt": "判断：「节候看应晚」是《酬程延秋夜即事见赠》中的句子。",
+   "claimLine": "节候看应晚",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「节候看应晚」确为《酬程延秋夜即事见赠》中的句子。"
+  },
+  {
+   "id": "xx_chouchengyan-judge-2",
+   "type": "judge",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《酬程延秋夜即事见赠》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《酬程延秋夜即事见赠》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_chouchengyan-order-1",
+   "type": "order",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《酬程延秋夜即事见赠》",
+   "answer": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "items": [
+    "星河秋一雁",
+    "长簟迎风早",
+    "心期卧亦赊",
+    "不觉已鸣鸦"
+   ],
+   "options": [
+    "星河秋一雁",
+    "长簟迎风早",
+    "心期卧亦赊",
+    "不觉已鸣鸦"
+   ],
+   "explain": "《酬程延秋夜即事见赠》原诗顺序为：长簟迎风早 → 星河秋一雁 → 心期卧亦赊 → 不觉已鸣鸦。"
+  },
+  {
+   "id": "xx_chouchengyan-trans-1",
+   "type": "trans",
+   "poemId": "xx_chouchengyan",
+   "difficulty": 3,
+   "prompt": "星河之下，一只秋雁掠过长空",
+   "answer": "星河秋一雁",
+   "options": [
+    "星河秋一雁",
+    "少孤为客早",
+    "欢笑情如旧",
+    "秋花落更迟"
+   ],
+   "explain": "对应「星河秋一雁，砧杵夜千家」：一雁写高空之阔，千家写人间之满。"
+  },
+  {
+   "id": "xx_tingzheng-next-1",
+   "type": "next",
+   "poemId": "xx_tingzheng",
+   "difficulty": 1,
+   "prompt": "鸣筝金粟柱，______。",
+   "answer": "素手玉房前",
+   "options": [
+    "竹怜新雨后",
+    "素手玉房前",
+    "节候看应晚",
+    "空山松子落"
+   ],
+   "explain": "出自《听筝》：「鸣筝金粟柱，素手玉房前」，「素手玉房前」紧承上句。"
+  },
+  {
+   "id": "xx_tingzheng-next-2",
+   "type": "next",
+   "poemId": "xx_tingzheng",
+   "difficulty": 1,
+   "prompt": "素手玉房前，______。",
+   "answer": "欲得周郎顾",
+   "options": [
+    "杳杳钟声晚",
+    "昨与故人期",
+    "欲得周郎顾",
+    "从今又几年"
+   ],
+   "explain": "出自《听筝》：「素手玉房前，欲得周郎顾」，「欲得周郎顾」紧承上句。"
+  },
+  {
+   "id": "xx_tingzheng-next-3",
+   "type": "next",
+   "poemId": "xx_tingzheng",
+   "difficulty": 1,
+   "prompt": "欲得周郎顾，______。",
+   "answer": "时时误拂弦",
+   "options": [
+    "时时误拂弦",
+    "节候看应晚",
+    "欲得周郎顾",
+    "空城澹月华"
+   ],
+   "explain": "出自《听筝》：「欲得周郎顾，时时误拂弦」，「时时误拂弦」紧承上句。"
+  },
+  {
+   "id": "xx_tingzheng-fill-1",
+   "type": "fill",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "欲□周郎顾",
+   "answer": "得",
+   "options": [
+    "待",
+    "邀",
+    "求",
+    "盼",
+    "得",
+    "望"
+   ],
+   "explain": "出自《听筝》：「欲得周郎顾」，「得」与「欲」相连，写一心想得到顾盼。"
+  },
+  {
+   "id": "xx_tingzheng-fill-2",
+   "type": "fill",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "时时□拂弦",
+   "answer": "误",
+   "options": [
+    "乱",
+    "慢",
+    "轻",
+    "误",
+    "急",
+    "错"
+   ],
+   "explain": "出自《听筝》末句：「时时误拂弦」，「误」是故意弹错，以博知音一顾。"
+  },
+  {
+   "id": "xx_tingzheng-author-1",
+   "type": "author",
+   "poemId": "xx_tingzheng",
+   "difficulty": 1,
+   "prompt": "《听筝》的作者是？",
+   "answer": "李端",
+   "options": [
+    "钱起",
+    "李端",
+    "范仲淹",
+    "文天祥"
+   ],
+   "explain": "《听筝》的作者是李端（唐）。"
+  },
+  {
+   "id": "xx_tingzheng-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "「欲得周郎顾，时时误拂弦」写的是什么心理？",
+   "answer": "故意弹错以引起知音者注意",
+   "options": [
+    "故意弹错以引起知音者注意",
+    "技艺生疏总是出错",
+    "筝弦坏了没法弹",
+    "在为周郎送行"
+   ],
+   "explain": "用「曲有误，周郎顾」的典故，写弹筝女子借误博顾盼的心思。"
+  },
+  {
+   "id": "xx_tingzheng-scene-1",
+   "type": "scene",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "《听筝》中弹奏的乐器是？",
+   "answer": "筝",
+   "options": [
+    "筝",
+    "琴",
+    "琵琶",
+    "箜篌"
+   ],
+   "explain": "题为《听筝》，「鸣筝金粟柱」点明乐器是筝。"
+  },
+  {
+   "id": "xx_tingzheng-judge-1",
+   "type": "judge",
+   "poemId": "xx_tingzheng",
+   "difficulty": 1,
+   "prompt": "判断：「欲得周郎顾」是《听筝》中的句子。",
+   "claimLine": "欲得周郎顾",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「欲得周郎顾」确为《听筝》中的句子。"
+  },
+  {
+   "id": "xx_tingzheng-judge-2",
+   "type": "judge",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《听筝》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《听筝》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_tingzheng-order-1",
+   "type": "order",
+   "poemId": "xx_tingzheng",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《听筝》",
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "items": [
+    "时时误拂弦",
+    "欲得周郎顾",
+    "素手玉房前",
+    "鸣筝金粟柱"
+   ],
+   "options": [
+    "时时误拂弦",
+    "欲得周郎顾",
+    "素手玉房前",
+    "鸣筝金粟柱"
+   ],
+   "explain": "《听筝》原诗顺序为：鸣筝金粟柱 → 素手玉房前 → 欲得周郎顾 → 时时误拂弦。"
+  },
+  {
+   "id": "xx_tingzheng-trans-1",
+   "type": "trans",
+   "poemId": "xx_tingzheng",
+   "difficulty": 3,
+   "prompt": "洁白的手在玉饰的闺房前弹奏",
+   "answer": "素手玉房前",
+   "options": [
+    "空山松子落",
+    "风尘何处期",
+    "素手玉房前",
+    "荷笠带斜阳"
+   ],
+   "explain": "对应「鸣筝金粟柱，素手玉房前」：写弹筝人的居处与姿态。"
+  },
+  {
+   "id": "xx_queti-next-1",
+   "type": "next",
+   "poemId": "xx_queti",
+   "difficulty": 1,
+   "prompt": "道由白云尽，______。",
+   "answer": "春与青溪长",
+   "options": [
+    "长簟迎风早",
+    "江柳共风烟",
+    "乍见翻疑梦",
+    "春与青溪长"
+   ],
+   "explain": "出自《阙题》：「道由白云尽，春与青溪长」，「春与青溪长」紧承上句。"
+  },
+  {
+   "id": "xx_queti-next-2",
+   "type": "next",
+   "poemId": "xx_queti",
+   "difficulty": 1,
+   "prompt": "远随流水香，______。",
+   "answer": "闲门向山路",
+   "options": [
+    "秋花落更迟",
+    "相留畏晓钟",
+    "闲门向山路",
+    "鸣筝金粟柱"
+   ],
+   "explain": "出自《阙题》：「远随流水香，闲门向山路」，「闲门向山路」紧承上句。"
+  },
+  {
+   "id": "xx_queti-next-3",
+   "type": "next",
+   "poemId": "xx_queti",
+   "difficulty": 1,
+   "prompt": "幽映每白日，______。",
+   "answer": "清辉照衣裳",
+   "options": [
+    "明日巴陵道",
+    "去世法舟轻",
+    "苍苍竹林寺",
+    "清辉照衣裳"
+   ],
+   "explain": "出自《阙题》：「幽映每白日，清辉照衣裳」，「清辉照衣裳」紧承上句。"
+  },
+  {
+   "id": "xx_queti-fill-1",
+   "type": "fill",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "春□青溪长",
+   "answer": "与",
+   "options": [
+    "同",
+    "伴",
+    "和",
+    "共",
+    "随",
+    "与"
+   ],
+   "explain": "出自《阙题》：「春与青溪长」，「与」把春意与青溪并举，一同悠长。"
+  },
+  {
+   "id": "xx_queti-fill-2",
+   "type": "fill",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "远随□水香",
+   "answer": "流",
+   "options": [
+    "春",
+    "清",
+    "落",
+    "溪",
+    "流",
+    "浮"
+   ],
+   "explain": "出自《阙题》：「远随流水香」，「流水」载花香远去，嗅觉通于视觉。"
+  },
+  {
+   "id": "xx_queti-author-1",
+   "type": "author",
+   "poemId": "xx_queti",
+   "difficulty": 1,
+   "prompt": "《阙题》的作者是？",
+   "answer": "刘昚虚",
+   "options": [
+    "白居易",
+    "柳宗元",
+    "刘昚虚",
+    "姜夔"
+   ],
+   "explain": "《阙题》的作者是刘昚虚（唐）。"
+  },
+  {
+   "id": "xx_queti-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "「时有落花至，远随流水香」妙在何处？",
+   "answer": "以流水远送花香，把嗅觉写得可随水远行",
+   "options": [
+    "以流水远送花香，把嗅觉写得可随水远行",
+    "写落花太多堵塞了溪水",
+    "写流水有香味可以喝",
+    "写花被水冲走了很可惜"
+   ],
+   "explain": "花落水中，香随水去，「远」字把香气写出空间纵深。"
+  },
+  {
+   "id": "xx_queti-scene-1",
+   "type": "scene",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "「深柳读书堂」的读书堂周围种的是什么树？",
+   "answer": "柳树",
+   "options": [
+    "柳树",
+    "松树",
+    "桃树",
+    "梧桐"
+   ],
+   "explain": "「深柳读书堂」写读书堂掩映在深柳之中。"
+  },
+  {
+   "id": "xx_queti-judge-1",
+   "type": "judge",
+   "poemId": "xx_queti",
+   "difficulty": 1,
+   "prompt": "判断：「闲门向山路」是《阙题》中的句子。",
+   "claimLine": "闲门向山路",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「闲门向山路」确为《阙题》中的句子。"
+  },
+  {
+   "id": "xx_queti-judge-2",
+   "type": "judge",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《阙题》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《阙题》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_queti-order-1",
+   "type": "order",
+   "poemId": "xx_queti",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《阙题》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "道由白云尽",
+    "时有落花至",
+    "深柳读书堂",
+    "清辉照衣裳"
+   ],
+   "options": [
+    "道由白云尽",
+    "时有落花至",
+    "深柳读书堂",
+    "清辉照衣裳"
+   ],
+   "explain": "《阙题》原诗顺序为：道由白云尽 → 时有落花至 → 深柳读书堂 → 清辉照衣裳。"
+  },
+  {
+   "id": "xx_queti-trans-1",
+   "type": "trans",
+   "poemId": "xx_queti",
+   "difficulty": 3,
+   "prompt": "小路一直延伸到白云尽头才消失",
+   "answer": "道由白云尽",
+   "options": [
+    "何因不归去",
+    "道由白云尽",
+    "乡心新岁切",
+    "清辉照衣裳"
+   ],
+   "explain": "对应「道由白云尽，春与青溪长」：路入白云深处，写隐居之深。"
+  },
+  {
+   "id": "xx_jiangxiangguren-next-1",
+   "type": "next",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 1,
+   "prompt": "天秋月又满，______。",
+   "answer": "城阙夜千重",
+   "options": [
+    "鱼龙听梵声",
+    "城阙夜千重",
+    "怀君属秋夜",
+    "楚江微雨里"
+   ],
+   "explain": "出自《江乡故人偶集客舍》：「天秋月又满，城阙夜千重」，「城阙夜千重」紧承上句。"
+  },
+  {
+   "id": "xx_jiangxiangguren-next-2",
+   "type": "next",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 1,
+   "prompt": "翻疑梦里逢，______。",
+   "answer": "风枝惊暗鹊",
+   "options": [
+    "清辉照衣裳",
+    "云霞生薜帷",
+    "幽映每白日",
+    "风枝惊暗鹊"
+   ],
+   "explain": "出自《江乡故人偶集客舍》：「翻疑梦里逢，风枝惊暗鹊」，「风枝惊暗鹊」紧承上句。"
+  },
+  {
+   "id": "xx_jiangxiangguren-next-3",
+   "type": "next",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 1,
+   "prompt": "羁旅长堪醉，______。",
+   "answer": "相留畏晓钟",
+   "options": [
+    "空城澹月华",
+    "闲门向山路",
+    "相留畏晓钟",
+    "苍苍竹林寺"
+   ],
+   "explain": "出自《江乡故人偶集客舍》：「羁旅长堪醉，相留畏晓钟」，「相留畏晓钟」紧承上句。"
+  },
+  {
+   "id": "xx_jiangxiangguren-fill-1",
+   "type": "fill",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "翻□梦里逢",
+   "answer": "疑",
+   "options": [
+    "恐",
+    "怕",
+    "疑",
+    "惊",
+    "如",
+    "似"
+   ],
+   "explain": "出自《江乡故人偶集客舍》：「翻疑梦里逢」，「疑」写意外相逢如在梦中的恍惚。"
+  },
+  {
+   "id": "xx_jiangxiangguren-fill-2",
+   "type": "fill",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "相留□晓钟",
+   "answer": "畏",
+   "options": [
+    "怕",
+    "恐",
+    "怨",
+    "恨",
+    "畏",
+    "恼"
+   ],
+   "explain": "出自《江乡故人偶集客舍》末句：「相留畏晓钟」，「畏」写怕天亮分别的心理。"
+  },
+  {
+   "id": "xx_jiangxiangguren-author-1",
+   "type": "author",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 1,
+   "prompt": "《江乡故人偶集客舍》的作者是？",
+   "answer": "戴叔伦",
+   "options": [
+    "晏几道",
+    "朱庆馀",
+    "王建",
+    "戴叔伦"
+   ],
+   "explain": "《江乡故人偶集客舍》的作者是戴叔伦（唐）。"
+  },
+  {
+   "id": "xx_jiangxiangguren-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "「翻疑梦里逢」的「翻」意思是？",
+   "answer": "反而",
+   "options": [
+    "反而",
+    "翻转",
+    "翻找",
+    "飞舞"
+   ],
+   "explain": "「翻」是反而之意：他乡遇故知，反而疑心是在梦中。"
+  },
+  {
+   "id": "xx_jiangxiangguren-scene-1",
+   "type": "scene",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "诗中点明集会时令与时间的句子写的是？",
+   "answer": "秋夜月圆",
+   "options": [
+    "秋夜月圆",
+    "春日花朝",
+    "夏夜星河",
+    "冬日雪夜"
+   ],
+   "explain": "「天秋月又满」点明秋夜月圆之时的聚会。"
+  },
+  {
+   "id": "xx_jiangxiangguren-judge-1",
+   "type": "judge",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 1,
+   "prompt": "判断：「风枝惊暗鹊」是《江乡故人偶集客舍》中的句子。",
+   "claimLine": "风枝惊暗鹊",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「风枝惊暗鹊」确为《江乡故人偶集客舍》中的句子。"
+  },
+  {
+   "id": "xx_jiangxiangguren-judge-2",
+   "type": "judge",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《江乡故人偶集客舍》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《江乡故人偶集客舍》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_jiangxiangguren-order-1",
+   "type": "order",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《江乡故人偶集客舍》",
+   "answer": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "items": [
+    "还作江南会",
+    "天秋月又满",
+    "露草覆寒虫",
+    "相留畏晓钟"
+   ],
+   "options": [
+    "还作江南会",
+    "天秋月又满",
+    "露草覆寒虫",
+    "相留畏晓钟"
+   ],
+   "explain": "《江乡故人偶集客舍》原诗顺序为：天秋月又满 → 还作江南会 → 露草覆寒虫 → 相留畏晓钟。"
+  },
+  {
+   "id": "xx_jiangxiangguren-trans-1",
+   "type": "trans",
+   "poemId": "xx_jiangxiangguren",
+   "difficulty": 3,
+   "prompt": "漂泊在外的人只合借酒长醉",
+   "answer": "羁旅长堪醉",
+   "options": [
+    "清辉照衣裳",
+    "羁旅长堪醉",
+    "十年离乱后",
+    "鸣筝金粟柱"
+   ],
+   "explain": "对应「羁旅长堪醉，相留畏晓钟」：客中逢友，愿长醉不醒。"
+  },
+  {
+   "id": "xx_songliduan-next-1",
+   "type": "next",
+   "poemId": "xx_songliduan",
+   "difficulty": 1,
+   "prompt": "故关衰草遍，______。",
+   "answer": "离别自堪悲",
+   "options": [
+    "素手玉房前",
+    "离别自堪悲",
+    "空城澹月华",
+    "江柳共风烟"
+   ],
+   "explain": "出自《送李端》：「故关衰草遍，离别自堪悲」，「离别自堪悲」紧承上句。"
+  },
+  {
+   "id": "xx_songliduan-next-2",
+   "type": "next",
+   "poemId": "xx_songliduan",
+   "difficulty": 1,
+   "prompt": "人归暮雪时，______。",
+   "answer": "少孤为客早",
+   "options": [
+    "水月通禅寂",
+    "少孤为客早",
+    "风枝惊暗鹊",
+    "江柳共风烟"
+   ],
+   "explain": "出自《送李端》：「人归暮雪时，少孤为客早」，「少孤为客早」紧承上句。"
+  },
+  {
+   "id": "xx_songliduan-next-3",
+   "type": "next",
+   "poemId": "xx_songliduan",
+   "difficulty": 1,
+   "prompt": "掩泪空相向，______。",
+   "answer": "风尘何处期",
+   "options": [
+    "怀君属秋夜",
+    "风尘何处期",
+    "江柳共风烟",
+    "欲得周郎顾"
+   ],
+   "explain": "出自《送李端》：「掩泪空相向，风尘何处期」，「风尘何处期」紧承上句。"
+  },
+  {
+   "id": "xx_songliduan-fill-1",
+   "type": "fill",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "路□寒云外",
+   "answer": "出",
+   "options": [
+    "没",
+    "向",
+    "远",
+    "出",
+    "通",
+    "入"
+   ],
+   "explain": "出自《送李端》：「路出寒云外」，「出」写别路伸向寒云之外，愈行愈远。"
+  },
+  {
+   "id": "xx_songliduan-fill-2",
+   "type": "fill",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "多难识君□",
+   "answer": "迟",
+   "options": [
+    "迟",
+    "少",
+    "难",
+    "稀",
+    "晚",
+    "误"
+   ],
+   "explain": "出自《送李端》：「多难识君迟」，「迟」叹相知恨晚，又逢离别。"
+  },
+  {
+   "id": "xx_songliduan-author-1",
+   "type": "author",
+   "poemId": "xx_songliduan",
+   "difficulty": 1,
+   "prompt": "《送李端》的作者是？",
+   "answer": "卢纶",
+   "options": [
+    "秦观",
+    "卢纶",
+    "柳永",
+    "朱庆馀"
+   ],
+   "explain": "《送李端》的作者是卢纶（唐）。"
+  },
+  {
+   "id": "xx_songliduan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "「少孤为客早，多难识君迟」表达的情感是？",
+   "answer": "身世孤苦漂泊早，乱世中相知恨晚",
+   "options": [
+    "身世孤苦漂泊早，乱世中相知恨晚",
+    "小时候就认识了对方",
+    "责怪朋友来得太晚",
+    "庆幸自己成名很早"
+   ],
+   "explain": "十四字概括身世与交谊：孤苦早客，乱世识君恨晚。"
+  },
+  {
+   "id": "xx_songliduan-scene-1",
+   "type": "scene",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "送别时的天气景象是？",
+   "answer": "暮雪寒云",
+   "options": [
+    "暮雪寒云",
+    "春雨杏花",
+    "秋月梧桐",
+    "夕阳孤帆"
+   ],
+   "explain": "「路出寒云外，人归暮雪时」，寒云暮雪渲染别路凄凉。"
+  },
+  {
+   "id": "xx_songliduan-judge-1",
+   "type": "judge",
+   "poemId": "xx_songliduan",
+   "difficulty": 1,
+   "prompt": "判断：「少孤为客早」是《送李端》中的句子。",
+   "claimLine": "少孤为客早",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「少孤为客早」确为《送李端》中的句子。"
+  },
+  {
+   "id": "xx_songliduan-judge-2",
+   "type": "judge",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《送李端》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《送李端》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_songliduan-order-1",
+   "type": "order",
+   "poemId": "xx_songliduan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《送李端》",
+   "answer": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "items": [
+    "路出寒云外",
+    "多难识君迟",
+    "故关衰草遍",
+    "风尘何处期"
+   ],
+   "options": [
+    "路出寒云外",
+    "多难识君迟",
+    "故关衰草遍",
+    "风尘何处期"
+   ],
+   "explain": "《送李端》原诗顺序为：故关衰草遍 → 路出寒云外 → 多难识君迟 → 风尘何处期。"
+  },
+  {
+   "id": "xx_songliduan-trans-1",
+   "type": "trans",
+   "poemId": "xx_songliduan",
+   "difficulty": 3,
+   "prompt": "掩面流泪，徒然望着你离去的方向",
+   "answer": "掩泪空相向",
+   "options": [
+    "春与青溪长",
+    "鸣筝金粟柱",
+    "长簟迎风早",
+    "掩泪空相向"
+   ],
+   "explain": "对应「掩泪空相向，风尘何处期」：别后不知何日再见。"
+  },
+  {
+   "id": "xx_xijianwaidi-next-1",
+   "type": "next",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 1,
+   "prompt": "十年离乱后，______。",
+   "answer": "长大一相逢",
+   "options": [
+    "远随流水香",
+    "古调虽自爱",
+    "少孤为客早",
+    "长大一相逢"
+   ],
+   "explain": "出自《喜见外弟又言别》：「十年离乱后，长大一相逢」，「长大一相逢」紧承上句。"
+  },
+  {
+   "id": "xx_xijianwaidi-next-2",
+   "type": "next",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 1,
+   "prompt": "称名忆旧容，______。",
+   "answer": "别来沧海事",
+   "options": [
+    "别来沧海事",
+    "露草覆寒虫",
+    "静听松风寒",
+    "羁旅长堪醉"
+   ],
+   "explain": "出自《喜见外弟又言别》：「称名忆旧容，别来沧海事」，「别来沧海事」紧承上句。"
+  },
+  {
+   "id": "xx_xijianwaidi-next-3",
+   "type": "next",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 1,
+   "prompt": "明日巴陵道，______。",
+   "answer": "秋山又几重",
+   "options": [
+    "长簟迎风早",
+    "星河秋一雁",
+    "风尘何处期",
+    "秋山又几重"
+   ],
+   "explain": "出自《喜见外弟又言别》：「明日巴陵道，秋山又几重」，「秋山又几重」紧承上句。"
+  },
+  {
+   "id": "xx_xijianwaidi-fill-1",
+   "type": "fill",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "称□忆旧容",
+   "answer": "名",
+   "options": [
+    "其",
+    "伊",
+    "姓",
+    "名",
+    "君",
+    "字"
+   ],
+   "explain": "出自《喜见外弟又言别》：「称名忆旧容」，「称名」是说出名字，才记起旧日容貌。"
+  },
+  {
+   "id": "xx_xijianwaidi-fill-2",
+   "type": "fill",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "语罢□天钟",
+   "answer": "暮",
+   "options": [
+    "疏",
+    "暮",
+    "晚",
+    "夜",
+    "远",
+    "晓"
+   ],
+   "explain": "出自《喜见外弟又言别》：「语罢暮天钟」，「暮」点明长谈至暮，钟声催别。"
+  },
+  {
+   "id": "xx_xijianwaidi-author-1",
+   "type": "author",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 1,
+   "prompt": "《喜见外弟又言别》的作者是？",
+   "answer": "李益",
+   "options": [
+    "李白",
+    "王维",
+    "沈佺期",
+    "李益"
+   ],
+   "explain": "《喜见外弟又言别》的作者是李益（唐）。"
+  },
+  {
+   "id": "xx_xijianwaidi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "「问姓惊初见，称名忆旧容」写的是什么情景？",
+   "answer": "久别重逢，从陌生到认出彼此",
+   "options": [
+    "久别重逢，从陌生到认出彼此",
+    "初次见面互相介绍",
+    "记错了人闹笑话",
+    "回忆童年的游戏"
+   ],
+   "explain": "十年离乱后面容已改，问姓以为初见，报名才忆旧容。"
+  },
+  {
+   "id": "xx_xijianwaidi-scene-1",
+   "type": "scene",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "表弟明日将要远行的方向是？",
+   "answer": "巴陵道",
+   "options": [
+    "巴陵道",
+    "阳关道",
+    "蜀道",
+    "灞陵道"
+   ],
+   "explain": "「明日巴陵道」，巴陵即今岳阳，是表弟将往之地。"
+  },
+  {
+   "id": "xx_xijianwaidi-judge-1",
+   "type": "judge",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 1,
+   "prompt": "判断：「别来沧海事」是《喜见外弟又言别》中的句子。",
+   "claimLine": "别来沧海事",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别来沧海事」确为《喜见外弟又言别》中的句子。"
+  },
+  {
+   "id": "xx_xijianwaidi-judge-2",
+   "type": "judge",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《喜见外弟又言别》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《喜见外弟又言别》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_xijianwaidi-order-1",
+   "type": "order",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《喜见外弟又言别》",
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "items": [
+    "问姓惊初见",
+    "秋山又几重",
+    "语罢暮天钟",
+    "十年离乱后"
+   ],
+   "options": [
+    "问姓惊初见",
+    "秋山又几重",
+    "语罢暮天钟",
+    "十年离乱后"
+   ],
+   "explain": "《喜见外弟又言别》原诗顺序为：十年离乱后 → 问姓惊初见 → 语罢暮天钟 → 秋山又几重。"
+  },
+  {
+   "id": "xx_xijianwaidi-trans-1",
+   "type": "trans",
+   "poemId": "xx_xijianwaidi",
+   "difficulty": 3,
+   "prompt": "分别以来沧海桑田般的种种变故",
+   "answer": "别来沧海事",
+   "options": [
+    "昨与故人期",
+    "心期卧亦赊",
+    "别来沧海事",
+    "秋花落更迟"
+   ],
+   "explain": "对应「别来沧海事，语罢暮天钟」：十年乱离事，一夕说不完。"
+  },
+  {
+   "id": "xx_yunyangguan-next-1",
+   "type": "next",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 1,
+   "prompt": "故人江海别，______。",
+   "answer": "几度隔山川",
+   "options": [
+    "道由白云尽",
+    "几度隔山川",
+    "散步咏凉天",
+    "万里眼中明"
+   ],
+   "explain": "出自《云阳馆与韩绅宿别》：「故人江海别，几度隔山川」，「几度隔山川」紧承上句。"
+  },
+  {
+   "id": "xx_yunyangguan-next-2",
+   "type": "next",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 1,
+   "prompt": "相悲各问年，______。",
+   "answer": "孤灯寒照雨",
+   "options": [
+    "孤灯寒照雨",
+    "乡心新岁切",
+    "鱼龙听梵声",
+    "天秋月又满"
+   ],
+   "explain": "出自《云阳馆与韩绅宿别》：「相悲各问年，孤灯寒照雨」，「孤灯寒照雨」紧承上句。"
+  },
+  {
+   "id": "xx_yunyangguan-next-3",
+   "type": "next",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 1,
+   "prompt": "更有明朝恨，______。",
+   "answer": "离杯惜共传",
+   "options": [
+    "离杯惜共传",
+    "掩泪空相向",
+    "人归暮雪时",
+    "万里眼中明"
+   ],
+   "explain": "出自《云阳馆与韩绅宿别》：「更有明朝恨，离杯惜共传」，「离杯惜共传」紧承上句。"
+  },
+  {
+   "id": "xx_yunyangguan-fill-1",
+   "type": "fill",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "□见翻疑梦",
+   "answer": "乍",
+   "options": [
+    "偶",
+    "初",
+    "忽",
+    "遥",
+    "乍",
+    "猛"
+   ],
+   "explain": "出自《云阳馆与韩绅宿别》：「乍见翻疑梦」，「乍」写突然相见的恍惚感。"
+  },
+  {
+   "id": "xx_yunyangguan-fill-2",
+   "type": "fill",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "湿竹□浮烟",
+   "answer": "暗",
+   "options": [
+    "冷",
+    "半",
+    "轻",
+    "暗",
+    "静",
+    "低"
+   ],
+   "explain": "出自《云阳馆与韩绅宿别》：「湿竹暗浮烟」，「暗」写烟气在夜色中若有若无。"
+  },
+  {
+   "id": "xx_yunyangguan-author-1",
+   "type": "author",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 1,
+   "prompt": "《云阳馆与韩绅宿别》的作者是？",
+   "answer": "司空曙",
+   "options": [
+    "李商隐",
+    "王昌龄",
+    "张九龄",
+    "司空曙"
+   ],
+   "explain": "《云阳馆与韩绅宿别》的作者是司空曙（唐）。"
+  },
+  {
+   "id": "xx_yunyangguan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "「相悲各问年」的「问年」意思是？",
+   "answer": "互相询问对方的年岁近况",
+   "options": [
+    "互相询问对方的年岁近况",
+    "打听今年的收成",
+    "询问过年是否回家",
+    "讨论年龄怎么计算"
+   ],
+   "explain": "久别重逢，容貌已改，先要问清彼此年纪近况。"
+  },
+  {
+   "id": "xx_yunyangguan-scene-1",
+   "type": "scene",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "夜宿馆中、烘托离愁的两组景象是？",
+   "answer": "孤灯寒雨、湿竹浮烟",
+   "options": [
+    "孤灯寒雨、湿竹浮烟",
+    "明月清风、高楼远笛",
+    "落花飞絮、春江画船",
+    "大漠孤烟、长河落日"
+   ],
+   "explain": "「孤灯寒照雨，湿竹暗浮烟」以寒雨湿竹的夜景衬托惜别。"
+  },
+  {
+   "id": "xx_yunyangguan-judge-1",
+   "type": "judge",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 1,
+   "prompt": "判断：「孤灯寒照雨」是《云阳馆与韩绅宿别》中的句子。",
+   "claimLine": "孤灯寒照雨",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「孤灯寒照雨」确为《云阳馆与韩绅宿别》中的句子。"
+  },
+  {
+   "id": "xx_yunyangguan-judge-2",
+   "type": "judge",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "判断：「乡心新岁切」是《云阳馆与韩绅宿别》中的句子。",
+   "claimLine": "乡心新岁切",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「乡心新岁切」并非《云阳馆与韩绅宿别》中的句子，它出自《新年作》（刘长卿）。"
+  },
+  {
+   "id": "xx_yunyangguan-order-1",
+   "type": "order",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《云阳馆与韩绅宿别》",
+   "answer": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "items": [
+    "离杯惜共传",
+    "湿竹暗浮烟",
+    "故人江海别",
+    "乍见翻疑梦"
+   ],
+   "options": [
+    "离杯惜共传",
+    "湿竹暗浮烟",
+    "故人江海别",
+    "乍见翻疑梦"
+   ],
+   "explain": "《云阳馆与韩绅宿别》原诗顺序为：故人江海别 → 乍见翻疑梦 → 湿竹暗浮烟 → 离杯惜共传。"
+  },
+  {
+   "id": "xx_yunyangguan-trans-1",
+   "type": "trans",
+   "poemId": "xx_yunyangguan",
+   "difficulty": 3,
+   "prompt": "珍惜这离别的酒，互相传杯共饮",
+   "answer": "离杯惜共传",
+   "options": [
+    "离杯惜共传",
+    "去世法舟轻",
+    "浮云一别后",
+    "来途若梦行"
+   ],
+   "explain": "对应「更有明朝恨，离杯惜共传」：明朝又别，今夜且尽杯酒。"
+  }
+ ],
+ "skipped": []
+}

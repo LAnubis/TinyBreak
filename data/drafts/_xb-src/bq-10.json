@@ -1,0 +1,27 @@
+{
+  "questions": [
+    {"id": "xb_p_suojian-judge-1", "type": "judge", "poemId": "p_suojian", "difficulty": 2, "prompt": "判断：「忽然闭口立」是《所见》中的句子。", "claimLine": "忽然闭口立", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「忽然闭口立」正是《所见》末句。"},
+    {"id": "xb_p_suojian-judge-2", "type": "judge", "poemId": "p_suojian", "difficulty": 2, "prompt": "判断：「忙趁东风放纸鸢」是《所见》中的句子。", "claimLine": "忙趁东风放纸鸢", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「忙趁东风放纸鸢」出自高鼎《村居》，不是《所见》的句子。"},
+    {"id": "xb_p_suojian-order-1", "type": "order", "poemId": "p_suojian", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["意欲捕鸣蝉", "牧童骑黄牛", "忽然闭口立", "歌声振林樾"], "answer": [1, 3, 0, 2], "options": ["意欲捕鸣蝉", "牧童骑黄牛", "忽然闭口立", "歌声振林樾"], "explain": "原序：「牧童骑黄牛，歌声振林樾。意欲捕鸣蝉，忽然闭口立」。"},
+    {"id": "xb_p_suojian-trans-1", "type": "trans", "poemId": "p_suojian", "difficulty": 2, "prompt": "他想要捕捉鸣叫的知了。", "answer": "意欲捕鸣蝉", "options": ["意欲捕鸣蝉", "忽然闭口立", "歌声振林樾", "危楼高百尺"], "explain": "「意欲捕鸣蝉」写牧童忽然安静下来的缘故。"},
+    {"id": "xb_p_suojian-scene-1", "type": "scene", "poemId": "p_suojian", "difficulty": 1, "prompt": "「牧童骑黄牛，歌声振林樾」写的是什么人？", "answer": "牧童", "options": ["牧童", "渔翁", "农夫", "书生"], "explain": "骑牛唱歌的正是牧童。"},
+
+    {"id": "xb_p_cunju-judge-1", "type": "judge", "poemId": "p_cunju", "difficulty": 2, "prompt": "判断：「儿童散学归来早」是《村居》中的句子。", "claimLine": "儿童散学归来早", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「儿童散学归来早」正是《村居》第三句。"},
+    {"id": "xb_p_cunju-judge-2", "type": "judge", "poemId": "p_cunju", "difficulty": 2, "prompt": "判断：「手可摘星辰」是《村居》中的句子。", "claimLine": "手可摘星辰", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「手可摘星辰」出自李白《夜宿山寺》，不是《村居》的句子。"},
+    {"id": "xb_p_cunju-order-1", "type": "order", "poemId": "p_cunju", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["忙趁东风放纸鸢", "草长莺飞二月天", "儿童散学归来早", "拂堤杨柳醉春烟"], "answer": [1, 3, 2, 0], "options": ["忙趁东风放纸鸢", "草长莺飞二月天", "儿童散学归来早", "拂堤杨柳醉春烟"], "explain": "原序：「草长莺飞二月天，拂堤杨柳醉春烟。儿童散学归来早，忙趁东风放纸鸢」。"},
+    {"id": "xb_p_cunju-trans-1", "type": "trans", "poemId": "p_cunju", "difficulty": 2, "prompt": "杨柳拂着堤岸，像陶醉在春天的烟雾里。", "answer": "拂堤杨柳醉春烟", "options": ["拂堤杨柳醉春烟", "草长莺飞二月天", "忙趁东风放纸鸢", "不拘一格降人才"], "explain": "「拂堤杨柳醉春烟」写早春杨柳的柔美。"},
+    {"id": "xb_p_cunju-scene-1", "type": "scene", "poemId": "p_cunju", "difficulty": 1, "prompt": "「儿童散学归来早，忙趁东风放纸鸢」写的是什么活动？", "answer": "放风筝", "options": ["放风筝", "捉蟋蟀", "采莲", "钓鱼"], "explain": "「放纸鸢」即放风筝。"},
+
+    {"id": "xb_p_jihaizashi-judge-1", "type": "judge", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "判断：「万马齐喑究可哀」是《己亥杂诗》中的句子。", "claimLine": "万马齐喑究可哀", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「万马齐喑究可哀」正是该诗第二句。"},
+    {"id": "xb_p_jihaizashi-judge-2", "type": "judge", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "判断：「意欲捕鸣蝉」是《己亥杂诗》中的句子。", "claimLine": "意欲捕鸣蝉", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「意欲捕鸣蝉」出自袁枚《所见》，不是《己亥杂诗》的句子。"},
+    {"id": "xb_p_jihaizashi-order-1", "type": "order", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["不拘一格降人才", "九州生气恃风雷", "我劝天公重抖擞", "万马齐喑究可哀"], "answer": [1, 3, 2, 0], "options": ["不拘一格降人才", "九州生气恃风雷", "我劝天公重抖擞", "万马齐喑究可哀"], "explain": "原序：「九州生气恃风雷，万马齐喑究可哀。我劝天公重抖擞，不拘一格降人才」。"},
+    {"id": "xb_p_jihaizashi-trans-1", "type": "trans", "poemId": "p_jihaizashi", "difficulty": 2, "prompt": "如今天下死气沉沉的局面实在令人悲哀。", "answer": "万马齐喑究可哀", "options": ["万马齐喑究可哀", "九州生气恃风雷", "不拘一格降人才", "牧童骑黄牛"], "explain": "「万马齐喑究可哀」以万马无声比喻社会沉闷。"},
+    {"id": "xb_p_jihaizashi-scene-1", "type": "scene", "poemId": "p_jihaizashi", "difficulty": 1, "prompt": "「九州生气恃风雷」中的「九州」指什么？", "answer": "中国", "options": ["中国", "九个州城", "九州岛", "九条大河"], "explain": "「九州」是中国的别称。"},
+
+    {"id": "xb_yeshusansi-judge-1", "type": "judge", "poemId": "yeshusansi", "difficulty": 2, "prompt": "判断：「不敢高声语」是《夜宿山寺》中的句子。", "claimLine": "不敢高声语", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「不敢高声语」正是《夜宿山寺》第三句。"},
+    {"id": "xb_yeshusansi-judge-2", "type": "judge", "poemId": "yeshusansi", "difficulty": 2, "prompt": "判断：「拂堤杨柳醉春烟」是《夜宿山寺》中的句子。", "claimLine": "拂堤杨柳醉春烟", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「拂堤杨柳醉春烟」出自高鼎《村居》，不是《夜宿山寺》的句子。"},
+    {"id": "xb_yeshusansi-order-1", "type": "order", "poemId": "yeshusansi", "difficulty": 2, "prompt": "把下面四句按原诗顺序排好", "items": ["恐惊天上人", "危楼高百尺", "不敢高声语", "手可摘星辰"], "answer": [1, 3, 2, 0], "options": ["恐惊天上人", "危楼高百尺", "不敢高声语", "手可摘星辰"], "explain": "原序：「危楼高百尺，手可摘星辰。不敢高声语，恐惊天上人」。"},
+    {"id": "xb_yeshusansi-trans-1", "type": "trans", "poemId": "yeshusansi", "difficulty": 2, "prompt": "伸手仿佛就能摘下天上的星星。", "answer": "手可摘星辰", "options": ["手可摘星辰", "不敢高声语", "恐惊天上人", "九州生气恃风雷"], "explain": "「手可摘星辰」极写楼高。"},
+    {"id": "xb_yeshusansi-scene-1", "type": "scene", "poemId": "yeshusansi", "difficulty": 1, "prompt": "「危楼高百尺，手可摘星辰」写的是什么建筑？", "answer": "高山寺院的高楼", "options": ["高山寺院的高楼", "城墙", "石桥", "渔船"], "explain": "诗题《夜宿山寺》，写山寺高楼之高。"}
+  ]
+}

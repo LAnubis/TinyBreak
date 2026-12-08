@@ -1,0 +1,3743 @@
+{
+ "stage": "家长",
+ "poems": [
+  {
+   "id": "xx_qingjiangyin_yexing",
+   "title": "清江引·野兴",
+   "author": "马致远",
+   "dynasty": "元",
+   "theme": [
+    "隐逸",
+    "闲适"
+   ],
+   "lines": [
+    "林泉隐居谁到此",
+    "有客清风至",
+    "会作山中相",
+    "不管人间事",
+    "争甚么半张名利纸"
+   ],
+   "pinyinLines": [
+    "lín quán yǐn jū shuí dào cǐ",
+    "yǒu kè qīng fēng zhì",
+    "huì zuò shān zhōng xiàng",
+    "bù guǎn rén jiān shì",
+    "zhēng shén me bàn zhāng míng lì zhǐ"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "山中相",
+     "gloss": "陶弘景隐居山中，时人称「山中宰相」。"
+    },
+    {
+     "word": "清风至",
+     "gloss": "以清风为客，喻交往高洁。"
+    },
+    {
+     "word": "半张名利纸",
+     "gloss": "功名利禄的一纸文书，轻之之辞。"
+    }
+   ],
+   "translation": "林泉隐居，有谁来到这里？唯有清风这位客人到来。会做山中宰相那般的人物，不管人间的俗事，还争什么半张名利的纸。",
+   "appreciation": "「有客清风至」把清风当作唯一的客人，「争甚么半张名利纸」以「半张纸」的轻蔑量词写透名利，语淡而决绝。",
+   "sources": [
+    "识典古籍·东篱乐府·马致远《清江引》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi",
+   "title": "四块玉·闲适",
+   "author": "关汉卿",
+   "dynasty": "元",
+   "theme": [
+    "闲适",
+    "自嘲"
+   ],
+   "lines": [
+    "南亩耕",
+    "东山卧",
+    "世态人情经历多",
+    "闲将往事思量过",
+    "贤的是他",
+    "愚的是我",
+    "争甚么"
+   ],
+   "pinyinLines": [
+    "nán mǔ gēng",
+    "dōng shān wò",
+    "shì tài rén qíng jīng lì duō",
+    "xián jiāng wǎng shì sī liang guò",
+    "xián de shì tā",
+    "yú de shì wǒ",
+    "zhēng shén me"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "南亩",
+     "gloss": "泛指农田，语出《诗经》。"
+    },
+    {
+     "word": "东山卧",
+     "gloss": "谢安隐居东山的典故，指隐居不出。"
+    },
+    {
+     "word": "争甚么",
+     "gloss": "争什么。甚么，什么。"
+    }
+   ],
+   "translation": "在南边田亩上耕作，像谢安那样高卧东山。世态人情经历得多了，闲来把往事细细思量过。贤的是他，愚的是我，还争什么。",
+   "appreciation": "「贤的是他，愚的是我，争甚么」以认输的姿态了断世争——不是真愚，是看透后的退让；关汉卿以「蒸不烂煮不熟」的铜豌豆自居，闲适语里仍有棱角。",
+   "sources": [
+    "识典古籍·关汉卿散曲·《四块玉·闲适》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu",
+   "title": "寿阳曲·远浦帆归",
+   "author": "马致远",
+   "dynasty": "元",
+   "theme": [
+    "渔村",
+    "黄昏"
+   ],
+   "lines": [
+    "夕阳下",
+    "酒旆闲",
+    "两三航未曾着岸",
+    "落花水香茅舍晚",
+    "断桥头卖鱼人散"
+   ],
+   "pinyinLines": [
+    "xī yáng xià",
+    "jiǔ pèi xián",
+    "liǎng sān háng wèi zēng zhuó àn",
+    "luò huā shuǐ xiāng máo shè wǎn",
+    "duàn qiáo tóu mài yú rén sàn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "酒旆",
+     "gloss": "酒旗。"
+    },
+    {
+     "word": "航",
+     "gloss": "船。"
+    },
+    {
+     "word": "着岸",
+     "gloss": "靠岸。"
+    }
+   ],
+   "translation": "夕阳西下，酒旗悠闲地垂着，两三只船还没有靠岸。落花飘在水上，水带花香，茅舍笼罩在暮色里；断桥头卖鱼的人已经散去。",
+   "appreciation": "五句画一幅渔村晚归图：酒旆闲、帆未着岸、卖鱼人散，处处是「将歇未歇」的余韵，「落花水香茅舍晚」把嗅觉写进画面，是马致远写景小令的精品。",
+   "sources": [
+    "识典古籍·东篱乐府·马致远《寿阳曲》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan",
+   "title": "水仙子·咏江南",
+   "author": "张养浩",
+   "dynasty": "元",
+   "theme": [
+    "江南",
+    "风光"
+   ],
+   "lines": [
+    "一江烟水照晴岚",
+    "两岸人家接画檐",
+    "芰荷丛一段秋光淡",
+    "看沙鸥舞再三",
+    "卷香风十里珠帘",
+    "画船儿天边至",
+    "酒旗儿风外飐",
+    "爱杀江南"
+   ],
+   "pinyinLines": [
+    "yī jiāng yān shuǐ zhào qíng lán",
+    "liǎng àn rén jiā jiē huà yán",
+    "jì hé cóng yī duàn qiū guāng dàn",
+    "kàn shā ōu wǔ zài sān",
+    "juǎn xiāng fēng shí lǐ zhū lián",
+    "huà chuán ér tiān biān zhì",
+    "jiǔ qí ér fēng wài zhǎn",
+    "ài shā jiāng nán"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "晴岚",
+     "gloss": "晴日山间的雾气。"
+    },
+    {
+     "word": "芰荷",
+     "gloss": "菱叶与荷叶。"
+    },
+    {
+     "word": "飐",
+     "gloss": "风吹物动。"
+    }
+   ],
+   "translation": "一江烟水映照着晴日山岚，两岸人家的画檐相接。芰荷丛中一段淡淡的秋光，看沙鸥再三起舞，十里珠帘卷着香风。画船从天边驶来，酒旗在风中招展。爱杀了这江南。",
+   "appreciation": "「爱杀江南」一句直抒，是元曲特有的爽利；前七句由江而岸、由水而船、由风而帘，镜头一路推移，末句冲口而出，毫不含蓄却恰到好处。",
+   "sources": [
+    "识典古籍·云庄乐府·张养浩《水仙子》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju",
+   "title": "殿前欢·对菊自叹",
+   "author": "张养浩",
+   "dynasty": "元",
+   "theme": [
+    "叹老",
+    "菊花"
+   ],
+   "lines": [
+    "可怜秋",
+    "一帘疏雨暗西楼",
+    "黄花零落重阳后",
+    "减尽风流",
+    "对黄花人自羞",
+    "花依旧",
+    "人比黄花瘦",
+    "问花不语",
+    "花替人愁"
+   ],
+   "pinyinLines": [
+    "kě lián qiū",
+    "yī lián shū yǔ àn xī lóu",
+    "huáng huā líng luò chóng yáng hòu",
+    "jiǎn jìn fēng liú",
+    "duì huáng huā rén zì xiū",
+    "huā yī jiù",
+    "rén bǐ huáng huā shòu",
+    "wèn huā bù yǔ",
+    "huā tì rén chóu"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "黄花",
+     "gloss": "菊花。"
+    },
+    {
+     "word": "减尽风流",
+     "gloss": "风采全失。"
+    },
+    {
+     "word": "人比黄花瘦",
+     "gloss": "化用李清照《醉花阴》「人比黄花瘦」。"
+    }
+   ],
+   "translation": "可怜的秋天，一帘疏雨使西楼昏暗。重阳之后菊花零落，风采减尽。对着菊花，人自感羞惭；花还和从前一样，人却比黄花还瘦。问花，花不说话；花倒替人发愁。",
+   "appreciation": "「人比黄花瘦」借李清照成句翻出新意：李词是自怜，此曲是自叹年老；「问花不语，花替人愁」把花写成知己，自叹中见风趣。",
+   "sources": [
+    "识典古籍·云庄乐府·张养浩《殿前欢》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu",
+   "title": "折桂令·中秋",
+   "author": "张养浩",
+   "dynasty": "元",
+   "theme": [
+    "中秋",
+    "赏月"
+   ],
+   "lines": [
+    "一轮飞镜谁磨",
+    "照彻乾坤",
+    "印透山河",
+    "玉露泠泠",
+    "洗秋空银汉无波",
+    "比常夜清光更多",
+    "尽无碍桂影婆娑",
+    "老子高歌",
+    "为问嫦娥",
+    "良夜恹恹",
+    "不醉如何"
+   ],
+   "pinyinLines": [
+    "yī lún fēi jìng shuí mó",
+    "zhào chè qián kūn",
+    "yìn tòu shān hé",
+    "yù lù líng líng",
+    "xǐ qiū kōng yín hàn wú bō",
+    "bǐ cháng yè qīng guāng gèng duō",
+    "jǐn wú ài guì yǐng pó suō",
+    "lǎo zǐ gāo gē",
+    "wèi wèn cháng é",
+    "liáng yè yān yān",
+    "bù zuì rú hé"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "飞镜",
+     "gloss": "飞天的明镜，喻圆月。"
+    },
+    {
+     "word": "泠泠",
+     "gloss": "清凉的样子。"
+    },
+    {
+     "word": "恹恹",
+     "gloss": "安静、安适。"
+    }
+   ],
+   "translation": "一轮如飞镜的明月是谁磨出来的？照彻天地，印透山河。清凉的玉露洗净秋空，银河无波。今夜的清光比平常更多，全无妨碍月中桂影婆娑。老夫放声高歌，试问嫦娥：这样美好的夜晚如此静好，不醉还等什么。",
+   "appreciation": "「一轮飞镜谁磨」起得奇，「不醉如何」结得豪；中间「洗秋空银汉无波」把月夜写得纤尘不染，是元曲中秋题材中的清旷之作。",
+   "sources": [
+    "识典古籍·云庄乐府·张养浩《折桂令》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_zheguiling_shuhan",
+   "title": "折桂令·席上偶谈蜀汉事因赋短柱体",
+   "author": "虞集",
+   "dynasty": "元",
+   "theme": [
+    "咏史",
+    "蜀汉"
+   ],
+   "lines": [
+    "鸾舆三顾茅庐",
+    "汉祚难扶",
+    "日暮桑榆",
+    "深渡南泸",
+    "长驱西蜀",
+    "力拒东吴",
+    "美乎周瑜妙术",
+    "悲夫关羽云殂",
+    "天数盈虚",
+    "造物乘除",
+    "问汝何如",
+    "早赋归欤"
+   ],
+   "pinyinLines": [
+    "luán yú sān gù máo lú",
+    "hàn zuò nán fú",
+    "rì mù sāng yú",
+    "shēn dù nán lú",
+    "cháng qū xī shǔ",
+    "lì jù dōng wú",
+    "měi hū zhōu yú miào shù",
+    "bēi fū guān yǔ yún cú",
+    "tiān shù yíng xū",
+    "zào wù chéng chú",
+    "wèn rǔ hé rú",
+    "zǎo fù guī yú"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "鸾舆",
+     "gloss": "天子的车驾，指刘备。"
+    },
+    {
+     "word": "桑榆",
+     "gloss": "日暮余光所在，喻晚年。"
+    },
+    {
+     "word": "短柱体",
+     "gloss": "每句用同一韵部的短韵，押韵极密的曲体。"
+    }
+   ],
+   "translation": "刘备三顾茅庐请出诸葛亮，汉室国运终究难扶，如日暮桑榆。诸葛亮南渡泸水深入不毛，长驱西蜀，全力抗拒东吴。可赞美的是周瑜的妙计，可悲的是关羽中途殂落。天道盈虚消长，造物有乘有除。问你又能怎样？不如早早归隐吧。",
+   "appreciation": "以「短柱体」密韵写蜀汉兴亡：三顾、渡泸、拒吴、周瑜、关羽，五十年大事压缩在十二句短韵里，末以「早赋归欤」收——史事看透，不如归去。",
+   "sources": [
+    "识典古籍·全元曲·虞集《折桂令》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi",
+   "title": "醉太平·寒食",
+   "author": "王元鼎",
+   "dynasty": "元",
+   "theme": [
+    "寒食",
+    "春景"
+   ],
+   "lines": [
+    "声声啼乳鸦",
+    "生叫破韶华",
+    "夜深微雨润堤沙",
+    "香风万家",
+    "画楼洗净鸳鸯瓦",
+    "彩绳半湿秋千架",
+    "觉来红日上窗纱",
+    "听街头卖杏花"
+   ],
+   "pinyinLines": [
+    "shēng shēng tí rǔ yā",
+    "shēng jiào pò sháo huá",
+    "yè shēn wēi yǔ rùn dī shā",
+    "xiāng fēng wàn jiā",
+    "huà lóu xǐ jìng yuān yāng wǎ",
+    "cǎi shéng bàn shī qiū qiān jià",
+    "jué lái hóng rì shàng chuāng shā",
+    "tīng jiē tóu mài xìng huā"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "乳鸦",
+     "gloss": "小乌鸦。"
+    },
+    {
+     "word": "韶华",
+     "gloss": "美好春光。"
+    },
+    {
+     "word": "鸳鸯瓦",
+     "gloss": "成对嵌合的屋瓦。"
+    }
+   ],
+   "translation": "一声声小乌鸦啼叫，生生啼破了美好春光。深夜微雨润湿了堤沙，香风吹进千家万户。画楼的鸳鸯瓦被雨洗净，秋千架的彩绳还半湿着。一觉醒来红日已照上窗纱，听见街头叫卖杏花的声音。",
+   "appreciation": "「生叫破韶华」以鸦啼「破」春，起得刁钻；结句「听街头卖杏花」化陆游「小楼一夜听春雨，深巷明朝卖杏花」为市声，寒食春晓如在目前。",
+   "sources": [
+    "识典古籍·全元曲·王元鼎《醉太平》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang",
+   "title": "塞鸿秋·浔阳即景",
+   "author": "周德清",
+   "dynasty": "元",
+   "theme": [
+    "江景",
+    "秋色"
+   ],
+   "lines": [
+    "长江万里白如练",
+    "淮山数点青如淀",
+    "江帆几片疾如箭",
+    "山泉千尺飞如电",
+    "晚云都变露",
+    "新月初学扇",
+    "塞鸿一字来如线"
+   ],
+   "pinyinLines": [
+    "cháng jiāng wàn lǐ bái rú liàn",
+    "huái shān shù diǎn qīng rú diàn",
+    "jiāng fān jǐ piàn jí rú jiàn",
+    "shān quán qiān chǐ fēi rú diàn",
+    "wǎn yún dōu biàn lù",
+    "xīn yuè chū xué shàn",
+    "sài hóng yī zì lái rú xiàn"
+   ],
+   "variants": [
+    "「淮山数点青如淀」一作「淮山数点青如靛」"
+   ],
+   "notes": [
+    {
+     "word": "练",
+     "gloss": "白绢。"
+    },
+    {
+     "word": "淀",
+     "gloss": "青蓝色染料，同「靛」。"
+    },
+    {
+     "word": "塞鸿",
+     "gloss": "从塞外南来的大雁。"
+    }
+   ],
+   "translation": "万里长江白得像一条绢带，远处淮山几点青得像染料。江上几片船帆快得像箭，山泉千尺飞泻快得像闪电。傍晚的云都凝成了露水，新月刚刚学着团扇的模样。塞外飞来的大雁排成一字，像一条线。",
+   "appreciation": "连用四个「如」字比喻（练、淀、箭、电）铺开浔阳江景，后三句以露、扇、线收，全篇句句设喻而无堆砌之感，是元曲博喻小令的名作。",
+   "sources": [
+    "识典古籍·全元曲·周德清《塞鸿秋》（https://www.shidianguji.com/）",
+    "维基文库·全元曲（https://zh.wikisource.org/wiki/全元曲）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun",
+   "title": "庆东原·次马致远先辈韵",
+   "author": "张可久",
+   "dynasty": "元",
+   "theme": [
+    "叹世",
+    "豪情"
+   ],
+   "lines": [
+    "诗情放",
+    "剑气豪",
+    "英雄不把穷通较",
+    "江中斩蛟",
+    "云间射雕",
+    "席上挥毫",
+    "他得志笑闲人",
+    "他失脚闲人笑"
+   ],
+   "pinyinLines": [
+    "shī qíng fàng",
+    "jiàn qì háo",
+    "yīng xióng bù bǎ qióng tōng jiào",
+    "jiāng zhōng zhǎn jiāo",
+    "yún jiān shè diāo",
+    "xí shàng huī háo",
+    "tā dé zhì xiào xián rén",
+    "tā shī jiǎo xián rén xiào"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "次韵",
+     "gloss": "依照原唱的韵脚和次序唱和。"
+    },
+    {
+     "word": "穷通",
+     "gloss": "困厄与显达。"
+    },
+    {
+     "word": "失脚",
+     "gloss": "失意、跌跟头。"
+    }
+   ],
+   "translation": "诗情豪放，剑气纵横，英雄不把困厄与显达计较。能在江中斩蛟，能在云间射雕，能在席上挥毫赋诗。他得志时嘲笑闲人，他失脚时闲人笑他。",
+   "appreciation": "「他得志笑闲人，他失脚闲人笑」以回环句式道尽世态炎凉：笑人者终被人笑；中间「斩蛟、射雕、挥毫」鼎足对写文武全才，是次韵马致远九首中的豪放一路。",
+   "sources": [
+    "识典古籍·小山乐府·张可久《庆东原·次马致远先辈韵》（https://www.shidianguji.com/）",
+    "古诗文网·庆东原·次马致远先辈韵（https://www.gushiwen.cn/）核对"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_taoyao",
+   "title": "桃夭",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "婚嫁",
+    "诗经·周南"
+   ],
+   "lines": [
+    "桃之夭夭，灼灼其华",
+    "之子于归，宜其室家",
+    "桃之夭夭，有蕡其实",
+    "之子于归，宜其家室",
+    "桃之夭夭，其叶蓁蓁",
+    "之子于归，宜其家人"
+   ],
+   "pinyinLines": [
+    "táo zhī yāo yāo, zhuó zhuó qí huá",
+    "zhī zǐ yú guī, yí qí shì jiā",
+    "táo zhī yāo yāo, yǒu fén qí shí",
+    "zhī zǐ yú guī, yí qí jiā shì",
+    "táo zhī yāo yāo, qí yè zhēn zhēn",
+    "zhī zǐ yú guī, yí qí jiā rén"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "夭夭",
+     "gloss": "草木茂盛美丽的样子。"
+    },
+    {
+     "word": "蕡",
+     "gloss": "果实硕大繁多。读 fén。"
+    },
+    {
+     "word": "于归",
+     "gloss": "出嫁。"
+    }
+   ],
+   "translation": "桃树长得多么茂盛，花朵开得灼灼明艳。这位姑娘要出嫁了，定能使家庭和顺。桃树长得多么茂盛，果实结得又大又多。这位姑娘要出嫁了，定能使家室和美。桃树长得多么茂盛，叶子密密层层。这位姑娘要出嫁了，定能使全家和睦。",
+   "appreciation": "以桃花、桃实、桃叶三章叠咏，从花之盛写到果之繁、叶之茂，喻新妇从青春到多子到家业兴旺；「灼灼其华」是《诗经》中最早的桃花名句。",
+   "sources": [
+    "《诗经》·周南·桃夭·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_mugua",
+   "title": "木瓜",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "赠答",
+    "诗经·卫风"
+   ],
+   "lines": [
+    "投我以木瓜",
+    "报之以琼琚，匪报也，永以为好也",
+    "投我以木桃",
+    "报之以琼瑶，匪报也，永以为好也",
+    "投我以木李",
+    "报之以琼玖，匪报也，永以为好也"
+   ],
+   "pinyinLines": [
+    "tóu wǒ yǐ mù guā",
+    "bào zhī yǐ qióng jū, fěi bào yě, yǒng yǐ wéi hǎo yě",
+    "tóu wǒ yǐ mù táo",
+    "bào zhī yǐ qióng yáo, fěi bào yě, yǒng yǐ wéi hǎo yě",
+    "tóu wǒ yǐ mù lǐ",
+    "bào zhī yǐ qióng jiǔ, fěi bào yě, yǒng yǐ wéi hǎo yě"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "木瓜",
+     "gloss": "一种落叶灌木的果实，非今之番木瓜。"
+    },
+    {
+     "word": "琼琚",
+     "gloss": "美玉制成的佩饰。"
+    },
+    {
+     "word": "匪报",
+     "gloss": "不是为了报答。匪，同「非」。"
+    }
+   ],
+   "translation": "你送给我木瓜，我拿美玉琼琚回报。不是为了报答，是愿与你永远交好。你送给我木桃，我拿琼瑶回报。不是为了报答，是愿与你永远交好。你送给我木李，我拿琼玖回报。不是为了报答，是愿与你永远交好。",
+   "appreciation": "「投我以木瓜，报之以琼琚」以木果对美玉，写「滴水之恩、涌泉相报」的深情；「匪报也，永以为好也」三章叠唱，是《诗经》重章叠句的典型。",
+   "sources": [
+    "《诗经》·卫风·木瓜·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_ziji",
+   "title": "子衿",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "思念",
+    "诗经·郑风"
+   ],
+   "lines": [
+    "青青子衿",
+    "悠悠我心",
+    "纵我不往，子宁不嗣音",
+    "青青子佩",
+    "悠悠我思",
+    "纵我不往，子宁不来",
+    "挑兮达兮",
+    "在城阙兮",
+    "一日不见",
+    "如三月兮"
+   ],
+   "pinyinLines": [
+    "qīng qīng zǐ jīn",
+    "yōu yōu wǒ xīn",
+    "zòng wǒ bù wǎng, zǐ nìng bù sì yīn",
+    "qīng qīng zǐ pèi",
+    "yōu yōu wǒ sī",
+    "zòng wǒ bù wǎng, zǐ nìng bù lái",
+    "tiǎo xī dá xī",
+    "zài chéng què xī",
+    "yī rì bú jiàn",
+    "rú sān yuè xī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "子衿",
+     "gloss": "你的衣领，代指所思念的人。"
+    },
+    {
+     "word": "嗣音",
+     "gloss": "寄传音信。"
+    },
+    {
+     "word": "挑达",
+     "gloss": "独自走来走去、徘徊。"
+    }
+   ],
+   "translation": "你那青青的衣领啊，悠悠牵动我的心。纵然我不去找你，你难道就不捎个信来？你那青青的佩带啊，悠悠牵动我的情思。纵然我不去找你，你难道就不能来？独自走来走去，在城门楼上。一天不见你，就像隔了三个月。",
+   "appreciation": "「一日不见，如三月兮」是汉语思念语的总源头；「青青子衿」后被曹操《短歌行》引来求贤，儿女之情一变而为君臣之思。",
+   "sources": [
+    "《诗经》·郑风·子衿·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_jigu",
+   "title": "击鼓",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "战争",
+    "诗经·邶风"
+   ],
+   "lines": [
+    "击鼓其镗",
+    "踊跃用兵",
+    "土国城漕",
+    "我独南行",
+    "从孙子仲",
+    "平陈与宋",
+    "不我以归",
+    "忧心有忡",
+    "爰居爰处",
+    "爰丧其马",
+    "于以求之",
+    "于林之下",
+    "死生契阔",
+    "与子成说",
+    "执子之手",
+    "与子偕老",
+    "于嗟阔兮",
+    "不我活兮",
+    "于嗟洵兮",
+    "不我信兮"
+   ],
+   "pinyinLines": [
+    "jī gǔ qí táng",
+    "yǒng yuè yòng bīng",
+    "tǔ guó chéng cáo",
+    "wǒ dú nán xíng",
+    "cóng sūn zǐ zhòng",
+    "píng chén yǔ sòng",
+    "bù wǒ yǐ guī",
+    "yōu xīn yǒu chōng",
+    "yuán jū yuán chù",
+    "yuán sàng qí mǎ",
+    "yú yǐ qiú zhī",
+    "yú lín zhī xià",
+    "sǐ shēng qì kuò",
+    "yǔ zǐ chéng shuō",
+    "zhí zǐ zhī shǒu",
+    "yǔ zǐ xié lǎo",
+    "yú jiē kuò xī",
+    "bù wǒ huó xī",
+    "yú jiē xún xī",
+    "bù wǒ xìn xī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "其镗",
+     "gloss": "镗镗，击鼓之声。"
+    },
+    {
+     "word": "契阔",
+     "gloss": "聚散离合。"
+    },
+    {
+     "word": "成说",
+     "gloss": "订立誓约、说定。"
+    }
+   ],
+   "translation": "战鼓镗镗敲响，士兵踊跃练兵。别人修城挖壕，唯独我随军南行。跟着孙子仲去平定陈国与宋国，不让我回家，忧心忡忡。在哪里驻扎？在哪里丢失了战马？到哪里去找它？就在那树林之下。无论死生聚散，我与你立下誓言：握着你的手，与你偕老到白头。可叹如今远隔，不能活命相聚；可叹相隔太远，不能信守誓言。",
+   "appreciation": "「死生契阔，与子成说。执子之手，与子偕老」本是戍卒对妻子的誓词，后成为汉语中最重的婚誓；从战鼓镗镗写到林下失马，再跌入誓约难践的悲凉，是《国风》中反战诗的名篇。",
+   "sources": [
+    "《诗经》·邶风·击鼓·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_kaifeng",
+   "title": "凯风",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "孝亲",
+    "诗经·邶风"
+   ],
+   "lines": [
+    "凯风自南，吹彼棘心",
+    "棘心夭夭",
+    "母氏劬劳",
+    "凯风自南，吹彼棘薪",
+    "母氏圣善",
+    "我无令人",
+    "爰有寒泉",
+    "在浚之下",
+    "有子七人，母氏劳苦",
+    "睍睆黄鸟",
+    "载好其音",
+    "有子七人，莫慰母心"
+   ],
+   "pinyinLines": [
+    "kǎi fēng zì nán, chuī bǐ jí xīn",
+    "jí xīn yāo yāo",
+    "mǔ shì qú láo",
+    "kǎi fēng zì nán, chuī bǐ jí xīn",
+    "mǔ shì shèng shàn",
+    "wǒ wú lìng rén",
+    "yuán yǒu hán quán",
+    "zài jùn zhī xià",
+    "yǒu zǐ qī rén, mǔ shì láo kǔ",
+    "xiàn huǎn huáng niǎo",
+    "zài hǎo qí yīn",
+    "yǒu zǐ qī rén, mò wèi mǔ xīn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "凯风",
+     "gloss": "和暖的南风，喻母爱。"
+    },
+    {
+     "word": "棘心",
+     "gloss": "酸枣树的嫩芽，喻子女幼弱。"
+    },
+    {
+     "word": "劬劳",
+     "gloss": "辛勤劳苦。读 qú láo。"
+    }
+   ],
+   "translation": "和暖的南风吹来，吹拂着酸枣树的嫩芽。嫩芽生机勃勃，母亲养育我们多么辛劳。和暖的南风吹来，吹拂着酸枣树长成柴薪。母亲明理善良，是我们这些儿子不才。寒泉清冽，在浚邑城下。我们兄弟七人，母亲辛苦劳碌。黄鸟鸣声婉转，唱出好听的歌声。我们兄弟七人，却不能安慰母亲的心。",
+   "appreciation": "以「凯风」喻母、「棘心」喻子，是中国文学史上最早的母爱诗；末章「有子七人，莫慰母心」以自责作结，孝思恳切，《诗经》中罕有其比。",
+   "sources": [
+    "《诗经》·邶风·凯风·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  }
+ ],
+ "questions": [
+  {
+   "id": "xx_qingjiangyin_yexing-next-1",
+   "type": "next",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 1,
+   "prompt": "林泉隐居谁到此，______。",
+   "answer": "有客清风至",
+   "options": [
+    "有客清风至",
+    "在城阙兮",
+    "母氏圣善",
+    "之子于归，宜其家室"
+   ],
+   "explain": "出自《清江引·野兴》：「林泉隐居谁到此，有客清风至」，「有客清风至」紧承上句。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-next-2",
+   "type": "next",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 1,
+   "prompt": "有客清风至，______。",
+   "answer": "会作山中相",
+   "options": [
+    "会作山中相",
+    "不我以归",
+    "老子高歌",
+    "听街头卖杏花"
+   ],
+   "explain": "出自《清江引·野兴》：「有客清风至，会作山中相」，「会作山中相」紧承上句。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-next-3",
+   "type": "next",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 1,
+   "prompt": "会作山中相，______。",
+   "answer": "不管人间事",
+   "options": [
+    "长江万里白如练",
+    "争甚么",
+    "报之以琼玖，匪报也，永以为好也",
+    "不管人间事"
+   ],
+   "explain": "出自《清江引·野兴》：「会作山中相，不管人间事」，「不管人间事」紧承上句。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-fill-1",
+   "type": "fill",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "有客清风□",
+   "answer": "至",
+   "options": [
+    "入",
+    "至",
+    "起",
+    "到",
+    "临",
+    "来"
+   ],
+   "explain": "出自《清江引·野兴》：「有客清风至」，「至」写清风如客到来。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-fill-2",
+   "type": "fill",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "会作山中□",
+   "answer": "相",
+   "options": [
+    "宰",
+    "人",
+    "相",
+    "隐",
+    "翁",
+    "客"
+   ],
+   "explain": "出自《清江引·野兴》：「会作山中相」，「相」用陶弘景「山中宰相」的典故。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-author-1",
+   "type": "author",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 1,
+   "prompt": "《清江引·野兴》的作者是？",
+   "answer": "马致远",
+   "options": [
+    "马致远",
+    "周邦彦",
+    "韩翃",
+    "刘禹锡"
+   ],
+   "explain": "《清江引·野兴》的作者是马致远（元）。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "「争甚么半张名利纸」的语气是？",
+   "answer": "对名利的轻蔑不屑",
+   "options": [
+    "对名利的轻蔑不屑",
+    "想要得到那张纸",
+    "抱怨纸太少",
+    "准备写信"
+   ],
+   "explain": "「甚么」是「什么」，以「半张纸」的分量贬低名利，写不屑一顾。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-scene-1",
+   "type": "scene",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "「林泉隐居」的环境特点是？",
+   "answer": "山林泉石间的隐居",
+   "options": [
+    "山林泉石间的隐居",
+    "闹市高楼",
+    "海边渔村",
+    "边塞军营"
+   ],
+   "explain": "林泉指山林泉水，隐居之地的代称。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-judge-1",
+   "type": "judge",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 1,
+   "prompt": "判断：「会作山中相」是《清江引·野兴》中的句子。",
+   "claimLine": "会作山中相",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「会作山中相」确为《清江引·野兴》中的句子。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-judge-2",
+   "type": "judge",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "判断：「南亩耕」是《清江引·野兴》中的句子。",
+   "claimLine": "南亩耕",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「南亩耕」并非《清江引·野兴》中的句子，它出自《四块玉·闲适》（关汉卿）。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-order-1",
+   "type": "order",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《清江引·野兴》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "林泉隐居谁到此",
+    "有客清风至",
+    "不管人间事",
+    "争甚么半张名利纸"
+   ],
+   "options": [
+    "林泉隐居谁到此",
+    "有客清风至",
+    "不管人间事",
+    "争甚么半张名利纸"
+   ],
+   "explain": "《清江引·野兴》原诗顺序为：林泉隐居谁到此 → 有客清风至 → 不管人间事 → 争甚么半张名利纸。"
+  },
+  {
+   "id": "xx_qingjiangyin_yexing-trans-1",
+   "type": "trans",
+   "poemId": "xx_qingjiangyin_yexing",
+   "difficulty": 3,
+   "prompt": "不再理会人世间的是是非非",
+   "answer": "不管人间事",
+   "options": [
+    "桃之夭夭，有蕡其实",
+    "我独南行",
+    "两岸人家接画檐",
+    "不管人间事"
+   ],
+   "explain": "对应「会作山中相，不管人间事」：隐居避世，不问俗务。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-next-1",
+   "type": "next",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 1,
+   "prompt": "南亩耕，______。",
+   "answer": "东山卧",
+   "options": [
+    "与子偕老",
+    "在城阙兮",
+    "彩绳半湿秋千架",
+    "东山卧"
+   ],
+   "explain": "出自《四块玉·闲适》：「南亩耕，东山卧」，「东山卧」紧承上句。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-next-2",
+   "type": "next",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 1,
+   "prompt": "世态人情经历多，______。",
+   "answer": "闲将往事思量过",
+   "options": [
+    "彩绳半湿秋千架",
+    "闲将往事思量过",
+    "击鼓其镗",
+    "不我以归"
+   ],
+   "explain": "出自《四块玉·闲适》：「世态人情经历多，闲将往事思量过」，「闲将往事思量过」紧承上句。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-next-3",
+   "type": "next",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 1,
+   "prompt": "愚的是我，______。",
+   "answer": "争甚么",
+   "options": [
+    "争甚么",
+    "从孙子仲",
+    "睍睆黄鸟",
+    "问花不语"
+   ],
+   "explain": "出自《四块玉·闲适》：「愚的是我，争甚么」，「争甚么」紧承上句。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-fill-1",
+   "type": "fill",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "世态人情经□多",
+   "answer": "历",
+   "options": [
+    "尝",
+    "经",
+    "见",
+    "受",
+    "历",
+    "阅"
+   ],
+   "explain": "出自《四块玉·闲适》：「世态人情经历多」，「历」与「经」连用，写阅历之多。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-fill-2",
+   "type": "fill",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "□的是他",
+   "answer": "贤",
+   "options": [
+    "是",
+    "贤",
+    "好",
+    "愚",
+    "对",
+    "巧"
+   ],
+   "explain": "出自《四块玉·闲适》：「贤的是他，愚的是我」，「贤」与下句「愚」对照。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-author-1",
+   "type": "author",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 1,
+   "prompt": "《四块玉·闲适》的作者是？",
+   "answer": "关汉卿",
+   "options": [
+    "戴叔伦",
+    "周德清",
+    "佚名",
+    "关汉卿"
+   ],
+   "explain": "《四块玉·闲适》的作者是关汉卿（元）。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "「贤的是他，愚的是我，争甚么」表达的态度是？",
+   "answer": "以自认愚拙退让，不屑与人相争",
+   "options": [
+    "以自认愚拙退让，不屑与人相争",
+    "承认自己考试不及格",
+    "夸奖别人很聪明",
+    "打算去竞争"
+   ],
+   "explain": "甘居人下、不与世争，是闲适中的傲骨。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-scene-1",
+   "type": "scene",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "「南亩耕，东山卧」写的是怎样的生活？",
+   "answer": "耕隐田园的生活",
+   "options": [
+    "耕隐田园的生活",
+    "沙场征战",
+    "宫廷应制",
+    "经商贩运"
+   ],
+   "explain": "南亩耕是躬耕，东山卧是隐居，合写归隐之乐。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-judge-1",
+   "type": "judge",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 1,
+   "prompt": "判断：「闲将往事思量过」是《四块玉·闲适》中的句子。",
+   "claimLine": "闲将往事思量过",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「闲将往事思量过」确为《四块玉·闲适》中的句子。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-judge-2",
+   "type": "judge",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《四块玉·闲适》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《四块玉·闲适》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-order-1",
+   "type": "order",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《四块玉·闲适》",
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "items": [
+    "南亩耕",
+    "贤的是他",
+    "世态人情经历多",
+    "争甚么"
+   ],
+   "options": [
+    "南亩耕",
+    "贤的是他",
+    "世态人情经历多",
+    "争甚么"
+   ],
+   "explain": "《四块玉·闲适》原诗顺序为：南亩耕 → 世态人情经历多 → 贤的是他 → 争甚么。"
+  },
+  {
+   "id": "xx_sikuaiyu_xianshi-trans-1",
+   "type": "trans",
+   "poemId": "xx_sikuaiyu_xianshi",
+   "difficulty": 3,
+   "prompt": "闲来把往事一一思量过了",
+   "answer": "闲将往事思量过",
+   "options": [
+    "不管人间事",
+    "闲将往事思量过",
+    "悠悠我思",
+    "老子高歌"
+   ],
+   "explain": "对应「世态人情经历多，闲将往事思量过」：阅历既多，闲中回味。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-next-1",
+   "type": "next",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 1,
+   "prompt": "夕阳下，______。",
+   "answer": "酒旆闲",
+   "options": [
+    "鸾舆三顾茅庐",
+    "一日不见",
+    "酒旆闲",
+    "有客清风至"
+   ],
+   "explain": "出自《寿阳曲·远浦帆归》：「夕阳下，酒旆闲」，「酒旆闲」紧承上句。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-next-2",
+   "type": "next",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 1,
+   "prompt": "酒旆闲，______。",
+   "answer": "两三航未曾着岸",
+   "options": [
+    "两三航未曾着岸",
+    "之子于归，宜其家室",
+    "一帘疏雨暗西楼",
+    "为问嫦娥"
+   ],
+   "explain": "出自《寿阳曲·远浦帆归》：「酒旆闲，两三航未曾着岸」，「两三航未曾着岸」紧承上句。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-next-3",
+   "type": "next",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 1,
+   "prompt": "两三航未曾着岸，______。",
+   "answer": "落花水香茅舍晚",
+   "options": [
+    "席上挥毫",
+    "睍睆黄鸟",
+    "之子于归，宜其室家",
+    "落花水香茅舍晚"
+   ],
+   "explain": "出自《寿阳曲·远浦帆归》：「两三航未曾着岸，落花水香茅舍晚」，「落花水香茅舍晚」紧承上句。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-fill-1",
+   "type": "fill",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "酒□闲",
+   "answer": "旆",
+   "options": [
+    "幌",
+    "旗",
+    "旆",
+    "招",
+    "帘",
+    "帜"
+   ],
+   "explain": "出自《寿阳曲·远浦帆归》：「酒旆闲」，「旆」即酒旗，写黄昏酒旗低垂。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-fill-2",
+   "type": "fill",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "断桥头卖鱼人□",
+   "answer": "散",
+   "options": [
+    "歇",
+    "尽",
+    "散",
+    "休",
+    "归",
+    "去"
+   ],
+   "explain": "出自《寿阳曲·远浦帆归》末句：「断桥头卖鱼人散」，「散」写市散人归的黄昏。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-author-1",
+   "type": "author",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 1,
+   "prompt": "《寿阳曲·远浦帆归》的作者是？",
+   "answer": "马致远",
+   "options": [
+    "苏轼",
+    "李端",
+    "马致远",
+    "王元鼎"
+   ],
+   "explain": "《寿阳曲·远浦帆归》的作者是马致远（元）。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "「两三航未曾着岸」的「航」指什么？",
+   "answer": "船",
+   "options": [
+    "船",
+    "大雁",
+    "飞机",
+    "航线"
+   ],
+   "explain": "「航」是船，写两三只归船还未靠岸。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-scene-1",
+   "type": "scene",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "全曲描绘的是什么时间的景象？",
+   "answer": "渔村黄昏",
+   "options": [
+    "渔村黄昏",
+    "都市清晨",
+    "深山正午",
+    "雪夜江上"
+   ],
+   "explain": "「夕阳下」「茅舍晚」「卖鱼人散」皆黄昏渔村景象。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-judge-1",
+   "type": "judge",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 1,
+   "prompt": "判断：「两三航未曾着岸」是《寿阳曲·远浦帆归》中的句子。",
+   "claimLine": "两三航未曾着岸",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「两三航未曾着岸」确为《寿阳曲·远浦帆归》中的句子。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-judge-2",
+   "type": "judge",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《寿阳曲·远浦帆归》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《寿阳曲·远浦帆归》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-order-1",
+   "type": "order",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《寿阳曲·远浦帆归》",
+   "answer": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "items": [
+    "落花水香茅舍晚",
+    "断桥头卖鱼人散",
+    "夕阳下",
+    "酒旆闲"
+   ],
+   "options": [
+    "落花水香茅舍晚",
+    "断桥头卖鱼人散",
+    "夕阳下",
+    "酒旆闲"
+   ],
+   "explain": "《寿阳曲·远浦帆归》原诗顺序为：夕阳下 → 酒旆闲 → 落花水香茅舍晚 → 断桥头卖鱼人散。"
+  },
+  {
+   "id": "xx_shouyangqu_yuanpu-trans-1",
+   "type": "trans",
+   "poemId": "xx_shouyangqu_yuanpu",
+   "difficulty": 3,
+   "prompt": "落花飘水，水带花香，茅舍笼罩在暮色里",
+   "answer": "落花水香茅舍晚",
+   "options": [
+    "比常夜清光更多",
+    "一日不见",
+    "落花水香茅舍晚",
+    "不醉如何"
+   ],
+   "explain": "对应「落花水香茅舍晚」：落花、水香、茅舍、晚色四景合一。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-next-1",
+   "type": "next",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 1,
+   "prompt": "一江烟水照晴岚，______。",
+   "answer": "两岸人家接画檐",
+   "options": [
+    "两岸人家接画檐",
+    "诗情放",
+    "载好其音",
+    "鸾舆三顾茅庐"
+   ],
+   "explain": "出自《水仙子·咏江南》：「一江烟水照晴岚，两岸人家接画檐」，「两岸人家接画檐」紧承上句。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-next-2",
+   "type": "next",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 1,
+   "prompt": "看沙鸥舞再三，______。",
+   "answer": "卷香风十里珠帘",
+   "options": [
+    "一帘疏雨暗西楼",
+    "悠悠我思",
+    "看沙鸥舞再三",
+    "卷香风十里珠帘"
+   ],
+   "explain": "出自《水仙子·咏江南》：「看沙鸥舞再三，卷香风十里珠帘」，「卷香风十里珠帘」紧承上句。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-next-3",
+   "type": "next",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 1,
+   "prompt": "酒旗儿风外飐，______。",
+   "answer": "爱杀江南",
+   "options": [
+    "江中斩蛟",
+    "良夜恹恹",
+    "之子于归，宜其家人",
+    "爱杀江南"
+   ],
+   "explain": "出自《水仙子·咏江南》：「酒旗儿风外飐，爱杀江南」，「爱杀江南」紧承上句。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-fill-1",
+   "type": "fill",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "一江烟水照晴□",
+   "answer": "岚",
+   "options": [
+    "岚",
+    "色",
+    "霞",
+    "辉",
+    "空",
+    "光"
+   ],
+   "explain": "出自《水仙子·咏江南》：「一江烟水照晴岚」，「岚」是晴日山间雾气。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-fill-2",
+   "type": "fill",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "爱□江南",
+   "answer": "杀",
+   "options": [
+    "甚",
+    "杀",
+    "死",
+    "尽",
+    "煞",
+    "极"
+   ],
+   "explain": "出自《水仙子·咏江南》末句：「爱杀江南」，「杀」是程度词，即爱煞、爱极。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-author-1",
+   "type": "author",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 1,
+   "prompt": "《水仙子·咏江南》的作者是？",
+   "answer": "张养浩",
+   "options": [
+    "王勃",
+    "韩愈",
+    "张养浩",
+    "权德舆"
+   ],
+   "explain": "《水仙子·咏江南》的作者是张养浩（元）。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "「酒旗儿风外飐」的「飐」意思是？",
+   "answer": "被风吹得摇动",
+   "options": [
+    "被风吹得摇动",
+    "撕破",
+    "折叠",
+    "晾晒"
+   ],
+   "explain": "「飐」读 zhǎn，写酒旗在风中招展摇动。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-scene-1",
+   "type": "scene",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "「芰荷丛一段秋光淡」点明的时令是？",
+   "answer": "初秋",
+   "options": [
+    "初秋",
+    "盛春",
+    "仲夏",
+    "隆冬"
+   ],
+   "explain": "芰荷（菱荷）与「秋光淡」点明初秋的江南水乡。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-judge-1",
+   "type": "judge",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 1,
+   "prompt": "判断：「卷香风十里珠帘」是《水仙子·咏江南》中的句子。",
+   "claimLine": "卷香风十里珠帘",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「卷香风十里珠帘」确为《水仙子·咏江南》中的句子。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-judge-2",
+   "type": "judge",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《水仙子·咏江南》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《水仙子·咏江南》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-order-1",
+   "type": "order",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《水仙子·咏江南》",
+   "answer": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "items": [
+    "芰荷丛一段秋光淡",
+    "爱杀江南",
+    "一江烟水照晴岚",
+    "画船儿天边至"
+   ],
+   "options": [
+    "芰荷丛一段秋光淡",
+    "爱杀江南",
+    "一江烟水照晴岚",
+    "画船儿天边至"
+   ],
+   "explain": "《水仙子·咏江南》原诗顺序为：一江烟水照晴岚 → 芰荷丛一段秋光淡 → 画船儿天边至 → 爱杀江南。"
+  },
+  {
+   "id": "xx_shuixianzi_yongjiangnan-trans-1",
+   "type": "trans",
+   "poemId": "xx_shuixianzi_yongjiangnan",
+   "difficulty": 3,
+   "prompt": "香风卷过十里珠帘",
+   "answer": "卷香风十里珠帘",
+   "options": [
+    "早赋归欤",
+    "卷香风十里珠帘",
+    "报之以琼琚，匪报也，永以为好也",
+    "报之以琼玖，匪报也，永以为好也"
+   ],
+   "explain": "对应「卷香风十里珠帘」：风送香来，珠帘十里，极写江南富庶。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-next-1",
+   "type": "next",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 1,
+   "prompt": "可怜秋，______。",
+   "answer": "一帘疏雨暗西楼",
+   "options": [
+    "死生契阔",
+    "新月初学扇",
+    "一帘疏雨暗西楼",
+    "为问嫦娥"
+   ],
+   "explain": "出自《殿前欢·对菊自叹》：「可怜秋，一帘疏雨暗西楼」，「一帘疏雨暗西楼」紧承上句。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-next-2",
+   "type": "next",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 1,
+   "prompt": "减尽风流，______。",
+   "answer": "对黄花人自羞",
+   "options": [
+    "对黄花人自羞",
+    "塞鸿一字来如线",
+    "为问嫦娥",
+    "凯风自南，吹彼棘心"
+   ],
+   "explain": "出自《殿前欢·对菊自叹》：「减尽风流，对黄花人自羞」，「对黄花人自羞」紧承上句。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-next-3",
+   "type": "next",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 1,
+   "prompt": "问花不语，______。",
+   "answer": "花替人愁",
+   "options": [
+    "席上挥毫",
+    "造物乘除",
+    "对黄花人自羞",
+    "花替人愁"
+   ],
+   "explain": "出自《殿前欢·对菊自叹》：「问花不语，花替人愁」，「花替人愁」紧承上句。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-fill-1",
+   "type": "fill",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "人比黄花□",
+   "answer": "瘦",
+   "options": [
+    "憔",
+    "瘦",
+    "老",
+    "淡",
+    "孤",
+    "愁"
+   ],
+   "explain": "出自《殿前欢·对菊自叹》：「人比黄花瘦」，「瘦」写人老形销，比菊花还瘦。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-fill-2",
+   "type": "fill",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "花□人愁",
+   "answer": "替",
+   "options": [
+    "惹",
+    "为",
+    "解",
+    "伴",
+    "替",
+    "代"
+   ],
+   "explain": "出自《殿前欢·对菊自叹》末句：「花替人愁」，「替」把花写成多情的知己。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-author-1",
+   "type": "author",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 1,
+   "prompt": "《殿前欢·对菊自叹》的作者是？",
+   "answer": "张养浩",
+   "options": [
+    "贺知章",
+    "张养浩",
+    "孟郊",
+    "苏轼"
+   ],
+   "explain": "《殿前欢·对菊自叹》的作者是张养浩（元）。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "「花依旧，人比黄花瘦」的对比意味是？",
+   "answer": "花犹昔而人已老，叹年华流逝",
+   "options": [
+    "花犹昔而人已老，叹年华流逝",
+    "夸花养得好",
+    "嫌菊花太瘦",
+    "准备给花浇水"
+   ],
+   "explain": "花「依旧」而人「瘦」，以花之不改反衬人之衰颓。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-scene-1",
+   "type": "scene",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "「黄花零落重阳后」点明的时令是？",
+   "answer": "重阳节后的深秋",
+   "options": [
+    "重阳节后的深秋",
+    "清明前后",
+    "元宵佳节",
+    "端午时节"
+   ],
+   "explain": "重阳赏菊，重阳后菊渐零落，点明深秋。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-judge-1",
+   "type": "judge",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 1,
+   "prompt": "判断：「对黄花人自羞」是《殿前欢·对菊自叹》中的句子。",
+   "claimLine": "对黄花人自羞",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「对黄花人自羞」确为《殿前欢·对菊自叹》中的句子。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-judge-2",
+   "type": "judge",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《殿前欢·对菊自叹》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《殿前欢·对菊自叹》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-order-1",
+   "type": "order",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《殿前欢·对菊自叹》",
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "items": [
+    "可怜秋",
+    "花依旧",
+    "花替人愁",
+    "减尽风流"
+   ],
+   "options": [
+    "可怜秋",
+    "花依旧",
+    "花替人愁",
+    "减尽风流"
+   ],
+   "explain": "《殿前欢·对菊自叹》原诗顺序为：可怜秋 → 减尽风流 → 花依旧 → 花替人愁。"
+  },
+  {
+   "id": "xx_dianqianhuan_duiju-trans-1",
+   "type": "trans",
+   "poemId": "xx_dianqianhuan_duiju",
+   "difficulty": 3,
+   "prompt": "一帘稀疏的秋雨，把西楼都下得昏暗了",
+   "answer": "一帘疏雨暗西楼",
+   "options": [
+    "一帘疏雨暗西楼",
+    "踊跃用兵",
+    "黄花零落重阳后",
+    "桃之夭夭，有蕡其实"
+   ],
+   "explain": "对应「可怜秋，一帘疏雨暗西楼」：秋雨昏楼，为全曲定调。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-next-1",
+   "type": "next",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 1,
+   "prompt": "一轮飞镜谁磨，______。",
+   "answer": "照彻乾坤",
+   "options": [
+    "听街头卖杏花",
+    "悲夫关羽云殂",
+    "南亩耕",
+    "照彻乾坤"
+   ],
+   "explain": "出自《折桂令·中秋》：「一轮飞镜谁磨，照彻乾坤」，「照彻乾坤」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-next-2",
+   "type": "next",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 1,
+   "prompt": "洗秋空银汉无波，______。",
+   "answer": "比常夜清光更多",
+   "options": [
+    "投我以木瓜",
+    "比常夜清光更多",
+    "问汝何如",
+    "青青子佩"
+   ],
+   "explain": "出自《折桂令·中秋》：「洗秋空银汉无波，比常夜清光更多」，「比常夜清光更多」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-next-3",
+   "type": "next",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 1,
+   "prompt": "良夜恹恹，______。",
+   "answer": "不醉如何",
+   "options": [
+    "不醉如何",
+    "执子之手",
+    "问花不语",
+    "酒旆闲"
+   ],
+   "explain": "出自《折桂令·中秋》：「良夜恹恹，不醉如何」，「不醉如何」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-fill-1",
+   "type": "fill",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "一轮飞镜谁□",
+   "answer": "磨",
+   "options": [
+    "挂",
+    "悬",
+    "转",
+    "照",
+    "升",
+    "磨"
+   ],
+   "explain": "出自《折桂令·中秋》：「一轮飞镜谁磨」，「磨」把圆月想象成磨出的明镜。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-fill-2",
+   "type": "fill",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "洗秋空银□无波",
+   "answer": "汉",
+   "options": [
+    "汉",
+    "云",
+    "河",
+    "天",
+    "霄",
+    "月"
+   ],
+   "explain": "出自《折桂令·中秋》：「洗秋空银汉无波」，「银汉」即银河。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-author-1",
+   "type": "author",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 1,
+   "prompt": "《折桂令·中秋》的作者是？",
+   "answer": "张养浩",
+   "options": [
+    "张养浩",
+    "孟浩然",
+    "李端",
+    "陆游"
+   ],
+   "explain": "《折桂令·中秋》的作者是张养浩（元）。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "「一轮飞镜谁磨」用的修辞是？",
+   "answer": "以磨镜喻圆月，兼用设问",
+   "options": [
+    "以磨镜喻圆月，兼用设问",
+    "写真的在磨镜子",
+    "描写刮风",
+    "讲神话故事"
+   ],
+   "explain": "把圆月比作磨亮的飞镜，又问「谁磨」，想象新奇。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-scene-1",
+   "type": "scene",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "「玉露泠泠，洗秋空银汉无波」写的是什么夜色？",
+   "answer": "中秋月夜的清澈",
+   "options": [
+    "中秋月夜的清澈",
+    "暴风雨之夜",
+    "大雪之夜",
+    "清晨的露水"
+   ],
+   "explain": "玉露、秋空、银汉无波，皆写中秋夜空的澄澈。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-judge-1",
+   "type": "judge",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 1,
+   "prompt": "判断：「比常夜清光更多」是《折桂令·中秋》中的句子。",
+   "claimLine": "比常夜清光更多",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「比常夜清光更多」确为《折桂令·中秋》中的句子。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-judge-2",
+   "type": "judge",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《折桂令·中秋》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《折桂令·中秋》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-order-1",
+   "type": "order",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《折桂令·中秋》",
+   "answer": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "items": [
+    "一轮飞镜谁磨",
+    "老子高歌",
+    "玉露泠泠",
+    "不醉如何"
+   ],
+   "options": [
+    "一轮飞镜谁磨",
+    "老子高歌",
+    "玉露泠泠",
+    "不醉如何"
+   ],
+   "explain": "《折桂令·中秋》原诗顺序为：一轮飞镜谁磨 → 玉露泠泠 → 老子高歌 → 不醉如何。"
+  },
+  {
+   "id": "xx_zheguiling_zhongqiu-trans-1",
+   "type": "trans",
+   "poemId": "xx_zheguiling_zhongqiu",
+   "difficulty": 3,
+   "prompt": "美好的夜晚如此安适静好",
+   "answer": "良夜恹恹",
+   "options": [
+    "良夜恹恹",
+    "英雄不把穷通较",
+    "两岸人家接画檐",
+    "不管人间事"
+   ],
+   "explain": "对应「良夜恹恹，不醉如何」：良宵难得，何不一醉。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-next-1",
+   "type": "next",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 1,
+   "prompt": "鸾舆三顾茅庐，______。",
+   "answer": "汉祚难扶",
+   "options": [
+    "平陈与宋",
+    "淮山数点青如淀",
+    "与子成说",
+    "汉祚难扶"
+   ],
+   "explain": "出自《折桂令·席上偶谈蜀汉事因赋短柱体》：「鸾舆三顾茅庐，汉祚难扶」，「汉祚难扶」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-next-2",
+   "type": "next",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 1,
+   "prompt": "力拒东吴，______。",
+   "answer": "美乎周瑜妙术",
+   "options": [
+    "芰荷丛一段秋光淡",
+    "晚云都变露",
+    "美乎周瑜妙术",
+    "母氏劬劳"
+   ],
+   "explain": "出自《折桂令·席上偶谈蜀汉事因赋短柱体》：「力拒东吴，美乎周瑜妙术」，「美乎周瑜妙术」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-next-3",
+   "type": "next",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 1,
+   "prompt": "问汝何如，______。",
+   "answer": "早赋归欤",
+   "options": [
+    "可怜秋",
+    "减尽风流",
+    "挑兮达兮",
+    "早赋归欤"
+   ],
+   "explain": "出自《折桂令·席上偶谈蜀汉事因赋短柱体》：「问汝何如，早赋归欤」，「早赋归欤」紧承上句。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-fill-1",
+   "type": "fill",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "汉□难扶",
+   "answer": "祚",
+   "options": [
+    "祚",
+    "邦",
+    "室",
+    "统",
+    "业",
+    "运"
+   ],
+   "explain": "出自《折桂令·席上偶谈蜀汉事》：「汉祚难扶」，「祚」指帝位国统。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-fill-2",
+   "type": "fill",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "早赋□欤",
+   "answer": "归",
+   "options": [
+    "田",
+    "去",
+    "隐",
+    "返",
+    "休",
+    "归"
+   ],
+   "explain": "出自《折桂令·席上偶谈蜀汉事》末句：「早赋归欤」，「归」化用《论语》「归与」之叹。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-author-1",
+   "type": "author",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 1,
+   "prompt": "《折桂令·席上偶谈蜀汉事因赋短柱体》的作者是？",
+   "answer": "虞集",
+   "options": [
+    "卢纶",
+    "虞集",
+    "王勃",
+    "王维"
+   ],
+   "explain": "《折桂令·席上偶谈蜀汉事因赋短柱体》的作者是虞集（元）。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "「美乎周瑜妙术，悲夫关羽云殂」写的是哪两国的将领？",
+   "answer": "东吴周瑜与蜀汉关羽",
+   "options": [
+    "东吴周瑜与蜀汉关羽",
+    "曹操与刘备",
+    "孙权与诸葛亮",
+    "吕布与董卓"
+   ],
+   "explain": "周瑜以妙术抗曹，关羽大意失荆州而亡，一美一悲对照。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-scene-1",
+   "type": "scene",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "「鸾舆三顾茅庐」写的典故是？",
+   "answer": "刘备三顾诸葛亮于隆中",
+   "options": [
+    "刘备三顾诸葛亮于隆中",
+    "周文王访姜太公",
+    "齐桓公拜管仲",
+    "燕昭王筑黄金台"
+   ],
+   "explain": "鸾舆指刘备车驾，三顾茅庐即隆中请诸葛亮出山。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-judge-1",
+   "type": "judge",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 1,
+   "prompt": "判断：「美乎周瑜妙术」是《折桂令·席上偶谈蜀汉事因赋短柱体》中的句子。",
+   "claimLine": "美乎周瑜妙术",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「美乎周瑜妙术」确为《折桂令·席上偶谈蜀汉事因赋短柱体》中的句子。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-judge-2",
+   "type": "judge",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《折桂令·席上偶谈蜀汉事因赋短柱体》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《折桂令·席上偶谈蜀汉事因赋短柱体》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-order-1",
+   "type": "order",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《折桂令·席上偶谈蜀汉事因赋短柱体》",
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "items": [
+    "长驱西蜀",
+    "早赋归欤",
+    "悲夫关羽云殂",
+    "鸾舆三顾茅庐"
+   ],
+   "options": [
+    "长驱西蜀",
+    "早赋归欤",
+    "悲夫关羽云殂",
+    "鸾舆三顾茅庐"
+   ],
+   "explain": "《折桂令·席上偶谈蜀汉事因赋短柱体》原诗顺序为：鸾舆三顾茅庐 → 长驱西蜀 → 悲夫关羽云殂 → 早赋归欤。"
+  },
+  {
+   "id": "xx_zheguiling_shuhan-trans-1",
+   "type": "trans",
+   "poemId": "xx_zheguiling_shuhan",
+   "difficulty": 3,
+   "prompt": "天道命数有盈有虚、有消有长",
+   "answer": "天数盈虚",
+   "options": [
+    "报之以琼琚，匪报也，永以为好也",
+    "天数盈虚",
+    "与子偕老",
+    "酒旗儿风外飐"
+   ],
+   "explain": "对应「天数盈虚，造物乘除」：成败皆有天数。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-next-1",
+   "type": "next",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 1,
+   "prompt": "声声啼乳鸦，______。",
+   "answer": "生叫破韶华",
+   "options": [
+    "挑兮达兮",
+    "生叫破韶华",
+    "英雄不把穷通较",
+    "与子成说"
+   ],
+   "explain": "出自《醉太平·寒食》：「声声啼乳鸦，生叫破韶华」，「生叫破韶华」紧承上句。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-next-2",
+   "type": "next",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 1,
+   "prompt": "香风万家，______。",
+   "answer": "画楼洗净鸳鸯瓦",
+   "options": [
+    "会作山中相",
+    "画楼洗净鸳鸯瓦",
+    "爰丧其马",
+    "听街头卖杏花"
+   ],
+   "explain": "出自《醉太平·寒食》：「香风万家，画楼洗净鸳鸯瓦」，「画楼洗净鸳鸯瓦」紧承上句。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-next-3",
+   "type": "next",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 1,
+   "prompt": "觉来红日上窗纱，______。",
+   "answer": "听街头卖杏花",
+   "options": [
+    "有子七人，莫慰母心",
+    "听街头卖杏花",
+    "诗情放",
+    "凯风自南，吹彼棘心"
+   ],
+   "explain": "出自《醉太平·寒食》：「觉来红日上窗纱，听街头卖杏花」，「听街头卖杏花」紧承上句。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-fill-1",
+   "type": "fill",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "生叫破□华",
+   "answer": "韶",
+   "options": [
+    "年",
+    "芳",
+    "韶",
+    "光",
+    "岁",
+    "春"
+   ],
+   "explain": "出自《醉太平·寒食》：「生叫破韶华」，「韶华」指美好春光。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-fill-2",
+   "type": "fill",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "听街头卖□花",
+   "answer": "杏",
+   "options": [
+    "兰",
+    "杏",
+    "荷",
+    "菊",
+    "桃",
+    "梅"
+   ],
+   "explain": "出自《醉太平·寒食》末句：「听街头卖杏花」，「杏花」是寒食清明的时令之花。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-author-1",
+   "type": "author",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 1,
+   "prompt": "《醉太平·寒食》的作者是？",
+   "answer": "王元鼎",
+   "options": [
+    "范仲淹",
+    "王昌龄",
+    "王元鼎",
+    "温庭筠"
+   ],
+   "explain": "《醉太平·寒食》的作者是王元鼎（元）。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "「生叫破韶华」的「生」意思是？",
+   "answer": "生生地、硬是（加强语气）",
+   "options": [
+    "生生地、硬是（加强语气）",
+    "出生",
+    "陌生",
+    "活着"
+   ],
+   "explain": "「生」是硬生生之意，写鸦啼偏要啼破春光，无理而妙。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-scene-1",
+   "type": "scene",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "「彩绳半湿秋千架」点明的节俗是？",
+   "answer": "寒食清明荡秋千",
+   "options": [
+    "寒食清明荡秋千",
+    "元宵观灯",
+    "重阳登高",
+    "除夕守岁"
+   ],
+   "explain": "秋千是寒食清明的节俗，夜雨打湿秋千彩绳。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-judge-1",
+   "type": "judge",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 1,
+   "prompt": "判断：「画楼洗净鸳鸯瓦」是《醉太平·寒食》中的句子。",
+   "claimLine": "画楼洗净鸳鸯瓦",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「画楼洗净鸳鸯瓦」确为《醉太平·寒食》中的句子。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-judge-2",
+   "type": "judge",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《醉太平·寒食》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《醉太平·寒食》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-order-1",
+   "type": "order",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《醉太平·寒食》",
+   "answer": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "items": [
+    "声声啼乳鸦",
+    "听街头卖杏花",
+    "夜深微雨润堤沙",
+    "彩绳半湿秋千架"
+   ],
+   "options": [
+    "声声啼乳鸦",
+    "听街头卖杏花",
+    "夜深微雨润堤沙",
+    "彩绳半湿秋千架"
+   ],
+   "explain": "《醉太平·寒食》原诗顺序为：声声啼乳鸦 → 夜深微雨润堤沙 → 彩绳半湿秋千架 → 听街头卖杏花。"
+  },
+  {
+   "id": "xx_zuitaiping_hanshi-trans-1",
+   "type": "trans",
+   "poemId": "xx_zuitaiping_hanshi",
+   "difficulty": 3,
+   "prompt": "一觉醒来，红日已经照上窗纱",
+   "answer": "觉来红日上窗纱",
+   "options": [
+    "深渡南泸",
+    "觉来红日上窗纱",
+    "声声啼乳鸦",
+    "席上挥毫"
+   ],
+   "explain": "对应「觉来红日上窗纱，听街头卖杏花」：雨霁日出，晓市声起。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-next-1",
+   "type": "next",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 1,
+   "prompt": "长江万里白如练，______。",
+   "answer": "淮山数点青如淀",
+   "options": [
+    "卷香风十里珠帘",
+    "淮山数点青如淀",
+    "之子于归，宜其家室",
+    "造物乘除"
+   ],
+   "explain": "出自《塞鸿秋·浔阳即景》：「长江万里白如练，淮山数点青如淀」，「淮山数点青如淀」紧承上句。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-next-2",
+   "type": "next",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 1,
+   "prompt": "江帆几片疾如箭，______。",
+   "answer": "山泉千尺飞如电",
+   "options": [
+    "山泉千尺飞如电",
+    "林泉隐居谁到此",
+    "一日不见",
+    "忧心有忡"
+   ],
+   "explain": "出自《塞鸿秋·浔阳即景》：「江帆几片疾如箭，山泉千尺飞如电」，「山泉千尺飞如电」紧承上句。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-next-3",
+   "type": "next",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 1,
+   "prompt": "新月初学扇，______。",
+   "answer": "塞鸿一字来如线",
+   "options": [
+    "他得志笑闲人",
+    "塞鸿一字来如线",
+    "会作山中相",
+    "老子高歌"
+   ],
+   "explain": "出自《塞鸿秋·浔阳即景》：「新月初学扇，塞鸿一字来如线」，「塞鸿一字来如线」紧承上句。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-fill-1",
+   "type": "fill",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "长江万里白如□",
+   "answer": "练",
+   "options": [
+    "银",
+    "练",
+    "雪",
+    "素",
+    "霜",
+    "帛"
+   ],
+   "explain": "出自《塞鸿秋·浔阳即景》：「长江万里白如练」，「练」是白绢，喻江水如白绢。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-fill-2",
+   "type": "fill",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "塞鸿一□来如线",
+   "answer": "字",
+   "options": [
+    "阵",
+    "横",
+    "点",
+    "字",
+    "行",
+    "线"
+   ],
+   "explain": "出自《塞鸿秋·浔阳即景》末句：「塞鸿一字来如线」，「一字」写雁阵排成一字。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-author-1",
+   "type": "author",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 1,
+   "prompt": "《塞鸿秋·浔阳即景》的作者是？",
+   "answer": "周德清",
+   "options": [
+    "周德清",
+    "贺知章",
+    "张先",
+    "高适"
+   ],
+   "explain": "《塞鸿秋·浔阳即景》的作者是周德清（元）。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "「新月初学扇」的修辞手法是？",
+   "answer": "拟人，把新月写成初学团扇的新月牙",
+   "options": [
+    "拟人，把新月写成初学团扇的新月牙",
+    "比喻月亮是扇子",
+    "描写夏天用扇子",
+    "写月亮坏了"
+   ],
+   "explain": "「学」字把新月拟人，新月如团扇初成，形象生动。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-scene-1",
+   "type": "scene",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "「塞鸿一字来如线」点明的时令是？",
+   "answer": "秋天",
+   "options": [
+    "秋天",
+    "春天",
+    "夏天",
+    "冬天"
+   ],
+   "explain": "塞鸿南飞是秋日景象，与全曲秋江即景相应。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-judge-1",
+   "type": "judge",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 1,
+   "prompt": "判断：「山泉千尺飞如电」是《塞鸿秋·浔阳即景》中的句子。",
+   "claimLine": "山泉千尺飞如电",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「山泉千尺飞如电」确为《塞鸿秋·浔阳即景》中的句子。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-judge-2",
+   "type": "judge",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《塞鸿秋·浔阳即景》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《塞鸿秋·浔阳即景》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-order-1",
+   "type": "order",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《塞鸿秋·浔阳即景》",
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "items": [
+    "塞鸿一字来如线",
+    "长江万里白如练",
+    "江帆几片疾如箭",
+    "晚云都变露"
+   ],
+   "options": [
+    "塞鸿一字来如线",
+    "长江万里白如练",
+    "江帆几片疾如箭",
+    "晚云都变露"
+   ],
+   "explain": "《塞鸿秋·浔阳即景》原诗顺序为：长江万里白如练 → 江帆几片疾如箭 → 晚云都变露 → 塞鸿一字来如线。"
+  },
+  {
+   "id": "xx_saihongqiu_xunyang-trans-1",
+   "type": "trans",
+   "poemId": "xx_saihongqiu_xunyang",
+   "difficulty": 3,
+   "prompt": "江上几片船帆快得像箭一样",
+   "answer": "江帆几片疾如箭",
+   "options": [
+    "江帆几片疾如箭",
+    "减尽风流",
+    "世态人情经历多",
+    "悲夫关羽云殂"
+   ],
+   "explain": "对应「江帆几片疾如箭」：以箭喻帆疾，写江上行船。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-next-1",
+   "type": "next",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 1,
+   "prompt": "诗情放，______。",
+   "answer": "剑气豪",
+   "options": [
+    "淮山数点青如淀",
+    "他得志笑闲人",
+    "剑气豪",
+    "两岸人家接画檐"
+   ],
+   "explain": "出自《庆东原·次马致远先辈韵》：「诗情放，剑气豪」，「剑气豪」紧承上句。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-next-2",
+   "type": "next",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 1,
+   "prompt": "江中斩蛟，______。",
+   "answer": "云间射雕",
+   "options": [
+    "云间射雕",
+    "早赋归欤",
+    "悠悠我心",
+    "卷香风十里珠帘"
+   ],
+   "explain": "出自《庆东原·次马致远先辈韵》：「江中斩蛟，云间射雕」，「云间射雕」紧承上句。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-next-3",
+   "type": "next",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 1,
+   "prompt": "他得志笑闲人，______。",
+   "answer": "他失脚闲人笑",
+   "options": [
+    "他失脚闲人笑",
+    "东山卧",
+    "踊跃用兵",
+    "塞鸿一字来如线"
+   ],
+   "explain": "出自《庆东原·次马致远先辈韵》：「他得志笑闲人，他失脚闲人笑」，「他失脚闲人笑」紧承上句。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-fill-1",
+   "type": "fill",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "英雄不把穷通□",
+   "answer": "较",
+   "options": [
+    "较",
+    "争",
+    "论",
+    "计",
+    "看",
+    "问"
+   ],
+   "explain": "出自《庆东原·次马致远先辈韵》：「英雄不把穷通较」，「较」是计较。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-fill-2",
+   "type": "fill",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "剑气□",
+   "answer": "豪",
+   "options": [
+    "劲",
+    "高",
+    "壮",
+    "烈",
+    "豪",
+    "雄"
+   ],
+   "explain": "出自《庆东原·次马致远先辈韵》：「剑气豪」，「豪」写剑气豪迈。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-author-1",
+   "type": "author",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 1,
+   "prompt": "《庆东原·次马致远先辈韵》的作者是？",
+   "answer": "张可久",
+   "options": [
+    "陆游",
+    "李商隐",
+    "韩愈",
+    "张可久"
+   ],
+   "explain": "《庆东原·次马致远先辈韵》的作者是张可久（元）。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "「他得志笑闲人，他失脚闲人笑」的含义是？",
+   "answer": "得志时笑人，失意时被人笑，世态炎凉",
+   "options": [
+    "得志时笑人，失意时被人笑，世态炎凉",
+    "闲人喜欢开玩笑",
+    "讲走路要小心",
+    "劝人多交朋友"
+   ],
+   "explain": "回环句式写人情冷暖：势在则笑人，势去则被笑。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-scene-1",
+   "type": "scene",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "「江中斩蛟，云间射雕，席上挥毫」用什么句式写英雄？",
+   "answer": "鼎足对（三句排比对仗）",
+   "options": [
+    "鼎足对（三句排比对仗）",
+    "反问",
+    "设问",
+    "夸张"
+   ],
+   "explain": "三个四字句鼎足相对，分写勇力、武艺、文才。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-judge-1",
+   "type": "judge",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 1,
+   "prompt": "判断：「云间射雕」是《庆东原·次马致远先辈韵》中的句子。",
+   "claimLine": "云间射雕",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「云间射雕」确为《庆东原·次马致远先辈韵》中的句子。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-judge-2",
+   "type": "judge",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《庆东原·次马致远先辈韵》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《庆东原·次马致远先辈韵》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-order-1",
+   "type": "order",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《庆东原·次马致远先辈韵》",
+   "answer": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "items": [
+    "席上挥毫",
+    "英雄不把穷通较",
+    "他失脚闲人笑",
+    "诗情放"
+   ],
+   "options": [
+    "席上挥毫",
+    "英雄不把穷通较",
+    "他失脚闲人笑",
+    "诗情放"
+   ],
+   "explain": "《庆东原·次马致远先辈韵》原诗顺序为：诗情放 → 英雄不把穷通较 → 席上挥毫 → 他失脚闲人笑。"
+  },
+  {
+   "id": "xx_qingdongyuan_ciyun-trans-1",
+   "type": "trans",
+   "poemId": "xx_qingdongyuan_ciyun",
+   "difficulty": 3,
+   "prompt": "诗情豪放奔涌",
+   "answer": "诗情放",
+   "options": [
+    "为问嫦娥",
+    "诗情放",
+    "挑兮达兮",
+    "可怜秋"
+   ],
+   "explain": "对应「诗情放，剑气豪」：文情武气并举开篇。"
+  },
+  {
+   "id": "xx_taoyao-next-1",
+   "type": "next",
+   "poemId": "xx_taoyao",
+   "difficulty": 1,
+   "prompt": "桃之夭夭，灼灼其华，______。",
+   "answer": "之子于归，宜其室家",
+   "options": [
+    "报之以琼琚，匪报也，永以为好也",
+    "比常夜清光更多",
+    "之子于归，宜其室家",
+    "减尽风流"
+   ],
+   "explain": "出自《桃夭》：「桃之夭夭，灼灼其华，之子于归，宜其室家」，「之子于归，宜其室家」紧承上句。"
+  },
+  {
+   "id": "xx_taoyao-next-2",
+   "type": "next",
+   "poemId": "xx_taoyao",
+   "difficulty": 1,
+   "prompt": "桃之夭夭，有蕡其实，______。",
+   "answer": "之子于归，宜其家室",
+   "options": [
+    "两三航未曾着岸",
+    "生叫破韶华",
+    "之子于归，宜其家室",
+    "爰居爰处"
+   ],
+   "explain": "出自《桃夭》：「桃之夭夭，有蕡其实，之子于归，宜其家室」，「之子于归，宜其家室」紧承上句。"
+  },
+  {
+   "id": "xx_taoyao-next-3",
+   "type": "next",
+   "poemId": "xx_taoyao",
+   "difficulty": 1,
+   "prompt": "桃之夭夭，其叶蓁蓁，______。",
+   "answer": "之子于归，宜其家人",
+   "options": [
+    "早赋归欤",
+    "之子于归，宜其室家",
+    "之子于归，宜其家人",
+    "青青子佩"
+   ],
+   "explain": "出自《桃夭》：「桃之夭夭，其叶蓁蓁，之子于归，宜其家人」，「之子于归，宜其家人」紧承上句。"
+  },
+  {
+   "id": "xx_taoyao-fill-1",
+   "type": "fill",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "桃之夭夭，□灼其华",
+   "answer": "灼",
+   "options": [
+    "灿",
+    "艳",
+    "鲜",
+    "明",
+    "灼",
+    "繁"
+   ],
+   "explain": "出自《诗经·周南·桃夭》：「灼灼其华」，「灼灼」写桃花明艳照人。"
+  },
+  {
+   "id": "xx_taoyao-fill-2",
+   "type": "fill",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "之子于□，宜其室家",
+   "answer": "归",
+   "options": [
+    "行",
+    "适",
+    "嫁",
+    "往",
+    "归",
+    "还"
+   ],
+   "explain": "出自《诗经·周南·桃夭》：「之子于归」，「归」指出嫁。"
+  },
+  {
+   "id": "xx_taoyao-author-1",
+   "type": "author",
+   "poemId": "xx_taoyao",
+   "difficulty": 1,
+   "prompt": "《桃夭》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "王之涣",
+    "岑参",
+    "佚名",
+    "文天祥"
+   ],
+   "explain": "《桃夭》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_taoyao-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "「之子于归，宜其室家」的「宜」意思是？",
+   "answer": "和顺、适宜",
+   "options": [
+    "和顺、适宜",
+    "应该",
+    "便宜",
+    "容易"
+   ],
+   "explain": "「宜」是和顺之意，祝新妇使家庭和顺美满。"
+  },
+  {
+   "id": "xx_taoyao-scene-1",
+   "type": "scene",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "《桃夭》三章依次描写的桃树部位是？",
+   "answer": "花、实、叶",
+   "options": [
+    "花、实、叶",
+    "根、干、枝",
+    "叶、花、果",
+    "芽、花、叶"
+   ],
+   "explain": "「灼灼其华」「有蕡其实」「其叶蓁蓁」依次写花、果、叶。"
+  },
+  {
+   "id": "xx_taoyao-judge-1",
+   "type": "judge",
+   "poemId": "xx_taoyao",
+   "difficulty": 1,
+   "prompt": "判断：「之子于归，宜其家室」是《桃夭》中的句子。",
+   "claimLine": "之子于归，宜其家室",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「之子于归，宜其家室」确为《桃夭》中的句子。"
+  },
+  {
+   "id": "xx_taoyao-judge-2",
+   "type": "judge",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《桃夭》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《桃夭》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_taoyao-order-1",
+   "type": "order",
+   "poemId": "xx_taoyao",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《桃夭》",
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "items": [
+    "之子于归，宜其家室",
+    "之子于归，宜其家人",
+    "桃之夭夭，有蕡其实",
+    "桃之夭夭，灼灼其华"
+   ],
+   "options": [
+    "之子于归，宜其家室",
+    "之子于归，宜其家人",
+    "桃之夭夭，有蕡其实",
+    "桃之夭夭，灼灼其华"
+   ],
+   "explain": "《桃夭》原诗顺序为：桃之夭夭，灼灼其华 → 桃之夭夭，有蕡其实 → 之子于归，宜其家室 → 之子于归，宜其家人。"
+  },
+  {
+   "id": "xx_taoyao-trans-1",
+   "type": "trans",
+   "poemId": "xx_taoyao",
+   "difficulty": 3,
+   "prompt": "桃树茂盛地生长，桃花开得明艳照人",
+   "answer": "桃之夭夭，灼灼其华",
+   "options": [
+    "于以求之",
+    "桃之夭夭，灼灼其华",
+    "南亩耕",
+    "平陈与宋"
+   ],
+   "explain": "对应《桃夭》首句：以桃花起兴，贺新嫁娘。"
+  },
+  {
+   "id": "xx_mugua-next-1",
+   "type": "next",
+   "poemId": "xx_mugua",
+   "difficulty": 1,
+   "prompt": "投我以木瓜，______。",
+   "answer": "报之以琼琚，匪报也，永以为好也",
+   "options": [
+    "花替人愁",
+    "报之以琼琚，匪报也，永以为好也",
+    "比常夜清光更多",
+    "我独南行"
+   ],
+   "explain": "出自《木瓜》：「投我以木瓜，报之以琼琚，匪报也，永以为好也」，「报之以琼琚，匪报也，永以为好也」紧承上句。"
+  },
+  {
+   "id": "xx_mugua-next-2",
+   "type": "next",
+   "poemId": "xx_mugua",
+   "difficulty": 1,
+   "prompt": "投我以木桃，______。",
+   "answer": "报之以琼瑶，匪报也，永以为好也",
+   "options": [
+    "报之以琼瑶，匪报也，永以为好也",
+    "卷香风十里珠帘",
+    "之子于归，宜其家室",
+    "天数盈虚"
+   ],
+   "explain": "出自《木瓜》：「投我以木桃，报之以琼瑶，匪报也，永以为好也」，「报之以琼瑶，匪报也，永以为好也」紧承上句。"
+  },
+  {
+   "id": "xx_mugua-next-3",
+   "type": "next",
+   "poemId": "xx_mugua",
+   "difficulty": 1,
+   "prompt": "投我以木李，______。",
+   "answer": "报之以琼玖，匪报也，永以为好也",
+   "options": [
+    "落花水香茅舍晚",
+    "投我以木瓜",
+    "于林之下",
+    "报之以琼玖，匪报也，永以为好也"
+   ],
+   "explain": "出自《木瓜》：「投我以木李，报之以琼玖，匪报也，永以为好也」，「报之以琼玖，匪报也，永以为好也」紧承上句。"
+  },
+  {
+   "id": "xx_mugua-fill-1",
+   "type": "fill",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "□我以木瓜",
+   "answer": "投",
+   "options": [
+    "投",
+    "呈",
+    "赠",
+    "馈",
+    "送",
+    "遗"
+   ],
+   "explain": "出自《诗经·卫风·木瓜》：「投我以木瓜」，「投」是投赠，与下文木桃、木李相呼应。"
+  },
+  {
+   "id": "xx_mugua-fill-2",
+   "type": "fill",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "□之以琼琚，匪报也，永以为好也",
+   "answer": "报",
+   "options": [
+    "呈",
+    "回",
+    "奉",
+    "赠",
+    "报",
+    "答"
+   ],
+   "explain": "出自《诗经·卫风·木瓜》：「报之以琼琚」，「报」是回报，「匪报也」谓不只为报答。"
+  },
+  {
+   "id": "xx_mugua-author-1",
+   "type": "author",
+   "poemId": "xx_mugua",
+   "difficulty": 1,
+   "prompt": "《木瓜》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "姜夔",
+    "佚名",
+    "戴叔伦",
+    "韦应物"
+   ],
+   "explain": "《木瓜》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_mugua-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "「匪报也，永以为好也」的意思是？",
+   "answer": "不是为了报答，而是愿永远交好",
+   "options": [
+    "不是为了报答，而是愿永远交好",
+    "报答得太少了",
+    "土匪来抢东西了",
+    "永远保持安静"
+   ],
+   "explain": "「匪」同「非」：重在情谊永好，不在礼物价值相当。"
+  },
+  {
+   "id": "xx_mugua-scene-1",
+   "type": "scene",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "诗中用作回赠的礼物都是什么？",
+   "answer": "美玉（琼琚、琼瑶、琼玖）",
+   "options": [
+    "美玉（琼琚、琼瑶、琼玖）",
+    "粮食",
+    "布帛",
+    "铜钱"
+   ],
+   "explain": "三章分别以琼琚、琼瑶、琼玖回报木瓜、木桃、木李。"
+  },
+  {
+   "id": "xx_mugua-judge-1",
+   "type": "judge",
+   "poemId": "xx_mugua",
+   "difficulty": 1,
+   "prompt": "判断：「报之以琼瑶，匪报也，永以为好也」是《木瓜》中的句子。",
+   "claimLine": "报之以琼瑶，匪报也，永以为好也",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「报之以琼瑶，匪报也，永以为好也」确为《木瓜》中的句子。"
+  },
+  {
+   "id": "xx_mugua-judge-2",
+   "type": "judge",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《木瓜》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《木瓜》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_mugua-order-1",
+   "type": "order",
+   "poemId": "xx_mugua",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《木瓜》",
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "items": [
+    "投我以木桃",
+    "报之以琼玖，匪报也，永以为好也",
+    "报之以琼瑶，匪报也，永以为好也",
+    "投我以木瓜"
+   ],
+   "options": [
+    "投我以木桃",
+    "报之以琼玖，匪报也，永以为好也",
+    "报之以琼瑶，匪报也，永以为好也",
+    "投我以木瓜"
+   ],
+   "explain": "《木瓜》原诗顺序为：投我以木瓜 → 投我以木桃 → 报之以琼瑶，匪报也，永以为好也 → 报之以琼玖，匪报也，永以为好也。"
+  },
+  {
+   "id": "xx_mugua-trans-1",
+   "type": "trans",
+   "poemId": "xx_mugua",
+   "difficulty": 3,
+   "prompt": "你送给我一只木瓜",
+   "answer": "投我以木瓜",
+   "options": [
+    "从孙子仲",
+    "投我以木瓜",
+    "桃之夭夭，其叶蓁蓁",
+    "长江万里白如练"
+   ],
+   "explain": "对应《木瓜》起句：投赠木果，开启赠答之情。"
+  },
+  {
+   "id": "xx_ziji-next-1",
+   "type": "next",
+   "poemId": "xx_ziji",
+   "difficulty": 1,
+   "prompt": "青青子衿，______。",
+   "answer": "悠悠我心",
+   "options": [
+    "睍睆黄鸟",
+    "黄花零落重阳后",
+    "人比黄花瘦",
+    "悠悠我心"
+   ],
+   "explain": "出自《子衿》：「青青子衿，悠悠我心」，「悠悠我心」紧承上句。"
+  },
+  {
+   "id": "xx_ziji-next-2",
+   "type": "next",
+   "poemId": "xx_ziji",
+   "difficulty": 1,
+   "prompt": "悠悠我思，______。",
+   "answer": "纵我不往，子宁不来",
+   "options": [
+    "纵我不往，子宁不来",
+    "悠悠我思",
+    "新月初学扇",
+    "画船儿天边至"
+   ],
+   "explain": "出自《子衿》：「悠悠我思，纵我不往，子宁不来」，「纵我不往，子宁不来」紧承上句。"
+  },
+  {
+   "id": "xx_ziji-next-3",
+   "type": "next",
+   "poemId": "xx_ziji",
+   "difficulty": 1,
+   "prompt": "一日不见，______。",
+   "answer": "如三月兮",
+   "options": [
+    "如三月兮",
+    "深渡南泸",
+    "之子于归，宜其家人",
+    "闲将往事思量过"
+   ],
+   "explain": "出自《子衿》：「一日不见，如三月兮」，「如三月兮」紧承上句。"
+  },
+  {
+   "id": "xx_ziji-fill-1",
+   "type": "fill",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "□悠我心",
+   "answer": "悠",
+   "options": [
+    "萦",
+    "长",
+    "遥",
+    "绵",
+    "深",
+    "悠"
+   ],
+   "explain": "出自《诗经·郑风·子衿》：「悠悠我心」，「悠悠」写情思绵长不绝。"
+  },
+  {
+   "id": "xx_ziji-fill-2",
+   "type": "fill",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "如三□兮",
+   "answer": "月",
+   "options": [
+    "春",
+    "秋",
+    "岁",
+    "年",
+    "日",
+    "月"
+   ],
+   "explain": "出自《诗经·郑风·子衿》：「一日不见，如三月兮」，「月」字写相思难熬。"
+  },
+  {
+   "id": "xx_ziji-author-1",
+   "type": "author",
+   "poemId": "xx_ziji",
+   "difficulty": 1,
+   "prompt": "《子衿》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "佚名",
+    "刘昚虚",
+    "欧阳修",
+    "关汉卿"
+   ],
+   "explain": "《子衿》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_ziji-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "「子宁不嗣音」的「嗣音」意思是？",
+   "answer": "寄传音信",
+   "options": [
+    "寄传音信",
+    "继承音乐",
+    "继续唱歌",
+    "停止说话"
+   ],
+   "explain": "「嗣音」即续寄音信：纵我不往，你也该捎个信来。"
+  },
+  {
+   "id": "xx_ziji-scene-1",
+   "type": "scene",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "「在城阙兮」写主人公徘徊的地点是？",
+   "answer": "城门楼（城阙）",
+   "options": [
+    "城门楼（城阙）",
+    "河边",
+    "山谷",
+    "田间"
+   ],
+   "explain": "城阙是城门两边的望楼，主人公在此徘徊等人。"
+  },
+  {
+   "id": "xx_ziji-judge-1",
+   "type": "judge",
+   "poemId": "xx_ziji",
+   "difficulty": 1,
+   "prompt": "判断：「纵我不往，子宁不来」是《子衿》中的句子。",
+   "claimLine": "纵我不往，子宁不来",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「纵我不往，子宁不来」确为《子衿》中的句子。"
+  },
+  {
+   "id": "xx_ziji-judge-2",
+   "type": "judge",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《子衿》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《子衿》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_ziji-order-1",
+   "type": "order",
+   "poemId": "xx_ziji",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《子衿》",
+   "answer": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "items": [
+    "挑兮达兮",
+    "如三月兮",
+    "青青子衿",
+    "青青子佩"
+   ],
+   "options": [
+    "挑兮达兮",
+    "如三月兮",
+    "青青子衿",
+    "青青子佩"
+   ],
+   "explain": "《子衿》原诗顺序为：青青子衿 → 青青子佩 → 挑兮达兮 → 如三月兮。"
+  },
+  {
+   "id": "xx_ziji-trans-1",
+   "type": "trans",
+   "poemId": "xx_ziji",
+   "difficulty": 3,
+   "prompt": "我的心悠悠地牵挂不已",
+   "answer": "悠悠我心",
+   "options": [
+    "会作山中相",
+    "断桥头卖鱼人散",
+    "悠悠我心",
+    "桃之夭夭，灼灼其华"
+   ],
+   "explain": "对应「青青子衿，悠悠我心」：以衣领起兴，写思念之深。"
+  },
+  {
+   "id": "xx_jigu-next-1",
+   "type": "next",
+   "poemId": "xx_jigu",
+   "difficulty": 1,
+   "prompt": "击鼓其镗，______。",
+   "answer": "踊跃用兵",
+   "options": [
+    "声声啼乳鸦",
+    "悲夫关羽云殂",
+    "踊跃用兵",
+    "一帘疏雨暗西楼"
+   ],
+   "explain": "出自《击鼓》：「击鼓其镗，踊跃用兵」，「踊跃用兵」紧承上句。"
+  },
+  {
+   "id": "xx_jigu-next-2",
+   "type": "next",
+   "poemId": "xx_jigu",
+   "difficulty": 1,
+   "prompt": "爰丧其马，______。",
+   "answer": "于以求之",
+   "options": [
+    "夜深微雨润堤沙",
+    "于以求之",
+    "花替人愁",
+    "之子于归，宜其家人"
+   ],
+   "explain": "出自《击鼓》：「爰丧其马，于以求之」，「于以求之」紧承上句。"
+  },
+  {
+   "id": "xx_jigu-next-3",
+   "type": "next",
+   "poemId": "xx_jigu",
+   "difficulty": 1,
+   "prompt": "于嗟洵兮，______。",
+   "answer": "不我信兮",
+   "options": [
+    "于林之下",
+    "会作山中相",
+    "不我信兮",
+    "闲将往事思量过"
+   ],
+   "explain": "出自《击鼓》：「于嗟洵兮，不我信兮」，「不我信兮」紧承上句。"
+  },
+  {
+   "id": "xx_jigu-fill-1",
+   "type": "fill",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "死生□阔",
+   "answer": "契",
+   "options": [
+    "离",
+    "合",
+    "契",
+    "聚",
+    "结",
+    "依"
+   ],
+   "explain": "出自《诗经·邶风·击鼓》：「死生契阔」，「契阔」指聚散离合，「契」是聚合。"
+  },
+  {
+   "id": "xx_jigu-fill-2",
+   "type": "fill",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "□子之手",
+   "answer": "执",
+   "options": [
+    "挽",
+    "握",
+    "携",
+    "执",
+    "把",
+    "牵"
+   ],
+   "explain": "出自《诗经·邶风·击鼓》：「执子之手」，「执」是握着。"
+  },
+  {
+   "id": "xx_jigu-author-1",
+   "type": "author",
+   "poemId": "xx_jigu",
+   "difficulty": 1,
+   "prompt": "《击鼓》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "白朴",
+    "佚名",
+    "关汉卿",
+    "章质夫"
+   ],
+   "explain": "《击鼓》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_jigu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "「执子之手，与子偕老」在本诗中是谁对谁的誓言？",
+   "answer": "戍卒对妻子的誓言",
+   "options": [
+    "戍卒对妻子的誓言",
+    "君王对臣子",
+    "朋友之间",
+    "父母对子女"
+   ],
+   "explain": "诗写卫国戍卒久役不归，此二句是他回忆与妻子的婚誓。"
+  },
+  {
+   "id": "xx_jigu-scene-1",
+   "type": "scene",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "「爰丧其马？于以求之？于林之下」写的是什么情景？",
+   "answer": "战乱中战马走失，到林下寻找",
+   "options": [
+    "战乱中战马走失，到林下寻找",
+    "在林中打猎",
+    "买马回家",
+    "给马洗澡"
+   ],
+   "explain": "失马求于林下，写军旅生活的狼狈无序。"
+  },
+  {
+   "id": "xx_jigu-judge-1",
+   "type": "judge",
+   "poemId": "xx_jigu",
+   "difficulty": 1,
+   "prompt": "判断：「于以求之」是《击鼓》中的句子。",
+   "claimLine": "于以求之",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「于以求之」确为《击鼓》中的句子。"
+  },
+  {
+   "id": "xx_jigu-judge-2",
+   "type": "judge",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《击鼓》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《击鼓》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_jigu-order-1",
+   "type": "order",
+   "poemId": "xx_jigu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《击鼓》",
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "items": [
+    "不我信兮",
+    "不我以归",
+    "与子成说",
+    "击鼓其镗"
+   ],
+   "options": [
+    "不我信兮",
+    "不我以归",
+    "与子成说",
+    "击鼓其镗"
+   ],
+   "explain": "《击鼓》原诗顺序为：击鼓其镗 → 不我以归 → 与子成说 → 不我信兮。"
+  },
+  {
+   "id": "xx_jigu-trans-1",
+   "type": "trans",
+   "poemId": "xx_jigu",
+   "difficulty": 3,
+   "prompt": "唯独我被调往南方远行戍守",
+   "answer": "我独南行",
+   "options": [
+    "我独南行",
+    "不我信兮",
+    "母氏圣善",
+    "一日不见"
+   ],
+   "explain": "对应「土国城漕，我独南行」：别人都在本地服役，独我远戍。"
+  },
+  {
+   "id": "xx_kaifeng-next-1",
+   "type": "next",
+   "poemId": "xx_kaifeng",
+   "difficulty": 1,
+   "prompt": "凯风自南，吹彼棘心，______。",
+   "answer": "棘心夭夭",
+   "options": [
+    "席上挥毫",
+    "照彻乾坤",
+    "棘心夭夭",
+    "不管人间事"
+   ],
+   "explain": "出自《凯风》：「凯风自南，吹彼棘心，棘心夭夭」，「棘心夭夭」紧承上句。"
+  },
+  {
+   "id": "xx_kaifeng-next-2",
+   "type": "next",
+   "poemId": "xx_kaifeng",
+   "difficulty": 1,
+   "prompt": "我无令人，______。",
+   "answer": "爰有寒泉",
+   "options": [
+    "爰有寒泉",
+    "美乎周瑜妙术",
+    "玉露泠泠",
+    "英雄不把穷通较"
+   ],
+   "explain": "出自《凯风》：「我无令人，爰有寒泉」，「爰有寒泉」紧承上句。"
+  },
+  {
+   "id": "xx_kaifeng-next-3",
+   "type": "next",
+   "poemId": "xx_kaifeng",
+   "difficulty": 1,
+   "prompt": "载好其音，______。",
+   "answer": "有子七人，莫慰母心",
+   "options": [
+    "对黄花人自羞",
+    "长驱西蜀",
+    "桃之夭夭，有蕡其实",
+    "有子七人，莫慰母心"
+   ],
+   "explain": "出自《凯风》：「载好其音，有子七人，莫慰母心」，「有子七人，莫慰母心」紧承上句。"
+  },
+  {
+   "id": "xx_kaifeng-fill-1",
+   "type": "fill",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "棘心□夭",
+   "answer": "夭",
+   "options": [
+    "茂",
+    "嫩",
+    "青",
+    "夭",
+    "茁",
+    "秀"
+   ],
+   "explain": "出自《诗经·邶风·凯风》：「棘心夭夭」，「夭夭」写嫩芽生机勃勃。"
+  },
+  {
+   "id": "xx_kaifeng-fill-2",
+   "type": "fill",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "母氏□劳",
+   "answer": "劬",
+   "options": [
+    "劳",
+    "辛",
+    "苦",
+    "艰",
+    "勤",
+    "劬"
+   ],
+   "explain": "出自《诗经·邶风·凯风》：「母氏劬劳」，「劬」是辛勤劳苦之意。"
+  },
+  {
+   "id": "xx_kaifeng-author-1",
+   "type": "author",
+   "poemId": "xx_kaifeng",
+   "difficulty": 1,
+   "prompt": "《凯风》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "辛弃疾",
+    "佚名",
+    "权德舆",
+    "白朴"
+   ],
+   "explain": "《凯风》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_kaifeng-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "「凯风自南，吹彼棘心」以什么比喻什么？",
+   "answer": "以南风喻母爱，以棘心喻幼弱的子女",
+   "options": [
+    "以南风喻母爱，以棘心喻幼弱的子女",
+    "描写夏天的风",
+    "写枣树长得快",
+    "提醒出门带伞"
+   ],
+   "explain": "凯风（南风）化育万物喻母养七子，棘心稚弱喻子女幼小。"
+  },
+  {
+   "id": "xx_kaifeng-scene-1",
+   "type": "scene",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "「睍睆黄鸟，载好其音」在诗中的作用是？",
+   "answer": "以鸟鸣悦耳反衬儿子不能慰母的自责",
+   "options": [
+    "以鸟鸣悦耳反衬儿子不能慰母的自责",
+    "描写养鸟的乐趣",
+    "表示春天来了",
+    "说明黄鸟会唱歌"
+   ],
+   "explain": "黄鸟尚能以好音悦人，七子反不能慰母心，反衬自责。"
+  },
+  {
+   "id": "xx_kaifeng-judge-1",
+   "type": "judge",
+   "poemId": "xx_kaifeng",
+   "difficulty": 1,
+   "prompt": "判断：「爰有寒泉」是《凯风》中的句子。",
+   "claimLine": "爰有寒泉",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「爰有寒泉」确为《凯风》中的句子。"
+  },
+  {
+   "id": "xx_kaifeng-judge-2",
+   "type": "judge",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "判断：「林泉隐居谁到此」是《凯风》中的句子。",
+   "claimLine": "林泉隐居谁到此",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「林泉隐居谁到此」并非《凯风》中的句子，它出自《清江引·野兴》（马致远）。"
+  },
+  {
+   "id": "xx_kaifeng-order-1",
+   "type": "order",
+   "poemId": "xx_kaifeng",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《凯风》",
+   "answer": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "items": [
+    "有子七人，莫慰母心",
+    "在浚之下",
+    "凯风自南，吹彼棘心",
+    "母氏圣善"
+   ],
+   "options": [
+    "有子七人，莫慰母心",
+    "在浚之下",
+    "凯风自南，吹彼棘心",
+    "母氏圣善"
+   ],
+   "explain": "《凯风》原诗顺序为：凯风自南，吹彼棘心 → 母氏圣善 → 在浚之下 → 有子七人，莫慰母心。"
+  },
+  {
+   "id": "xx_kaifeng-trans-1",
+   "type": "trans",
+   "poemId": "xx_kaifeng",
+   "difficulty": 3,
+   "prompt": "母亲养育我们多么辛勤劳苦",
+   "answer": "母氏劬劳",
+   "options": [
+    "减尽风流",
+    "酒旗儿风外飐",
+    "一帘疏雨暗西楼",
+    "母氏劬劳"
+   ],
+   "explain": "对应「棘心夭夭，母氏劬劳」：棘心赖凯风长养，子女赖母亲劬劳。"
+  }
+ ],
+ "skipped": []
+}

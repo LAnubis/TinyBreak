@@ -1,0 +1,28 @@
+{
+  "stage": "高中",
+  "poems": [],
+  "questions": [
+    {
+      "id": "xs3a_shuxiang", "type": "author", "poemId": "g_sx", "poemTitle": "蜀相", "poemAuthor": "杜甫", "difficulty": 1,
+      "prompt": "「出师未捷身先死」出自哪位诗人？",
+      "answer": "杜甫",
+      "options": ["杜甫", "李白", "李商隐", "杜牧"],
+      "explain": "「出师未捷身先死」出自唐代诗人杜甫的《蜀相》。"
+    },
+    {
+      "id": "xs3a_denggao", "type": "author", "poemId": "g_dg", "poemTitle": "登高", "poemAuthor": "杜甫", "difficulty": 1,
+      "prompt": "「无边落木萧萧下」出自哪位诗人？",
+      "answer": "杜甫",
+      "options": ["杜甫", "白居易", "王维", "刘禹锡"],
+      "explain": "「无边落木萧萧下」出自唐代诗人杜甫的《登高》。"
+    },
+    {
+      "id": "xs3a_njcbhg", "type": "author", "poemId": "g_nnjcbhg", "poemTitle": "念奴娇·赤壁怀古", "poemAuthor": "苏轼", "difficulty": 1,
+      "prompt": "「大江东去，浪淘尽」出自哪位词人？",
+      "answer": "苏轼",
+      "options": ["苏轼", "辛弃疾", "柳永", "李清照"],
+      "explain": "「大江东去，浪淘尽」出自宋代词人苏轼的《念奴娇·赤壁怀古》。"
+    }
+  ],
+  "skipped": []
+}

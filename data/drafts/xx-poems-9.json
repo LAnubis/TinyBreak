@@ -1,0 +1,2547 @@
+{
+ "stage": "家长",
+ "poems": [
+  {
+   "id": "xx_luming",
+   "title": "鹿鸣",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "宴饮",
+    "诗经·小雅"
+   ],
+   "lines": [
+    "呦呦鹿鸣，食野之苹",
+    "我有嘉宾，鼓瑟吹笙",
+    "吹笙鼓簧",
+    "承筐是将",
+    "人之好我",
+    "示我周行",
+    "呦呦鹿鸣，食野之蒿",
+    "我有嘉宾，德音孔昭",
+    "视民不恌",
+    "君子是则是效",
+    "我有旨酒，嘉宾式燕以敖",
+    "呦呦鹿鸣，食野之芩",
+    "我有嘉宾，鼓瑟鼓琴",
+    "和乐且湛",
+    "我有旨酒，以燕乐嘉宾之心"
+   ],
+   "pinyinLines": [
+    "yōu yōu lù míng, shí yě zhī píng",
+    "wǒ yǒu jiā bīn, gǔ sè chuī shēng",
+    "chuī shēng gǔ huáng",
+    "chéng kuāng shì jiāng",
+    "rén zhī hǎo wǒ",
+    "shì wǒ zhōu háng",
+    "yōu yōu lù míng, shí yě zhī hāo",
+    "wǒ yǒu jiā bīn, dé yīn kǒng zhāo",
+    "shì mín bù tiāo",
+    "jūn zǐ shì zé shì xiào",
+    "wǒ yǒu zhǐ jiǔ, jiā bīn shì yàn yǐ áo",
+    "yōu yōu lù míng, shí yě zhī qín",
+    "wǒ yǒu jiā bīn, gǔ sè gǔ qín",
+    "hé lè qiè dān",
+    "wǒ yǒu zhǐ jiǔ, yǐ yàn lè jiā bīn zhī xīn"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "呦呦",
+     "gloss": "鹿叫声。"
+    },
+    {
+     "word": "周行",
+     "gloss": "大道，喻治国的正道。"
+    },
+    {
+     "word": "簧",
+     "gloss": "笙中的发声薄片，代指笙。"
+    }
+   ],
+   "translation": "鹿儿呦呦鸣叫，在野外吃着青苹。我有尊贵的宾客，为他鼓瑟吹笙。吹起笙来鼓动笙簧，捧上筐中的礼物送上。宾客们喜爱我，指示我治国的正道。鹿儿呦呦鸣叫，在野外吃着青蒿。我有尊贵的宾客，德行声誉十分昭著。示民不轻薄，君子以他为准则效法。我有美酒，宾客宴饮且乐。鹿儿呦呦鸣叫，在野外吃着青芩。我有尊贵的宾客，为他鼓瑟弹琴。和乐而又尽兴。我有美酒，用来宴乐宾客的心。",
+   "appreciation": "「呦呦鹿鸣，食野之苹」起兴宴宾，曹操《短歌行》直接引来求贤；全诗瑟笙筐酒层层铺排，是周代宴飨群臣嘉宾的乐歌，「示我周行」把宴饮提到求道的高度。",
+   "sources": [
+    "《诗经》·小雅·鹿鸣·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_caiwei",
+   "title": "采薇（诗经·小雅·节选）",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "戍役",
+    "思乡",
+    "诗经·小雅"
+   ],
+   "lines": [
+    "昔我往矣",
+    "杨柳依依",
+    "今我来思",
+    "雨雪霏霏",
+    "行道迟迟",
+    "载渴载饥",
+    "我心伤悲",
+    "莫知我哀"
+   ],
+   "pinyinLines": [
+    "xī wǒ wǎng yǐ",
+    "yáng liǔ yī yī",
+    "jīn wǒ lái sī",
+    "yǔ xuě fēi fēi",
+    "xíng dào chí chí",
+    "zài kě zài jī",
+    "wǒ xīn shāng bēi",
+    "mò zhī wǒ āi"
+   ],
+   "variants": [
+    "节选自《小雅·采薇》末章（昔我往矣至莫知我哀）"
+   ],
+   "notes": [
+    {
+     "word": "往矣",
+     "gloss": "当初出征时。"
+    },
+    {
+     "word": "来思",
+     "gloss": "如今归来时。思，语气词。"
+    },
+    {
+     "word": "霏霏",
+     "gloss": "雪花纷飞的样子。"
+    }
+   ],
+   "translation": "回想当初我出征的时候，杨柳轻轻飘拂。如今我归来的时候，大雪纷纷扬扬。一路走来迟迟缓缓，又渴又饥。我的心中多么伤悲，没有人知道我的哀痛。",
+   "appreciation": "「昔我往矣，杨柳依依；今我来思，雨雪霏霏」以乐景写哀、以哀景写乐，被王夫之推为《诗经》中最得「以乐景写哀」之法的四句；节选的末章是全诗情感的最高点。",
+   "sources": [
+    "《诗经》·小雅·采薇·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shuoshu",
+   "title": "硕鼠",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "讽喻",
+    "诗经·魏风"
+   ],
+   "lines": [
+    "硕鼠硕鼠，无食我黍",
+    "三岁贯女，莫我肯顾",
+    "逝将去女，适彼乐土",
+    "乐土乐土，爰得我所",
+    "硕鼠硕鼠，无食我麦",
+    "三岁贯女，莫我肯德",
+    "逝将去女，适彼乐国",
+    "乐国乐国，爰得我直",
+    "硕鼠硕鼠，无食我苗",
+    "三岁贯女，莫我肯劳",
+    "逝将去女，适彼乐郊",
+    "乐郊乐郊，谁之永号"
+   ],
+   "pinyinLines": [
+    "shuò shǔ shuò shǔ, wú shí wǒ shǔ",
+    "sān suì guàn nǚ, mò wǒ kěn gù",
+    "shì jiāng qù nǚ, shì bǐ lè tǔ",
+    "lè tǔ lè tǔ, yuán dé wǒ suǒ",
+    "shuò shǔ shuò shǔ, wú shí wǒ mài",
+    "sān suì guàn nǚ, mò wǒ kěn dé",
+    "shì jiāng qù nǚ, shì bǐ lè guó",
+    "lè guó lè guó, yuán dé wǒ zhí",
+    "shuò shǔ shuò shǔ, wú shí wǒ miáo",
+    "sān suì guàn nǚ, mò wǒ kěn láo",
+    "shì jiāng qù nǚ, shì bǐ lè jiāo",
+    "lè jiāo lè jiāo, shuí zhī yǒng hào"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "硕鼠",
+     "gloss": "大老鼠，比喻贪敛的统治者。"
+    },
+    {
+     "word": "贯女",
+     "gloss": "侍奉你。女，同「汝」。"
+    },
+    {
+     "word": "爰",
+     "gloss": "于是、才。"
+    }
+   ],
+   "translation": "大老鼠啊大老鼠，不要吃我的黄黍。多年侍奉你，却不肯顾念我。我发誓要离开你，到那乐土去。乐土啊乐土，那才是我安身之处。大老鼠啊大老鼠，不要吃我的麦子。多年侍奉你，却不肯感念我的恩德。我发誓要离开你，到那乐国去。乐国啊乐国，那才是我所得的处所。大老鼠啊大老鼠，不要吃我的禾苗。多年侍奉你，却不肯慰劳我。我发誓要离开你，到那乐郊去。乐郊啊乐郊，谁还会在那里长号。",
+   "appreciation": "把剥削者直斥为「硕鼠」，三章叠唱「适彼乐土」，是中国最早的反抗剥削之歌；「乐土乐土，爰得我所」的反复咏叹里有朴素的乌托邦想象。",
+   "sources": [
+    "《诗经》·魏风·硕鼠·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_fatan",
+   "title": "伐檀",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "讽喻",
+    "诗经·魏风"
+   ],
+   "lines": [
+    "坎坎伐檀兮",
+    "置之河之干兮",
+    "河水清且涟猗",
+    "不稼不穑，胡取禾三百廛兮",
+    "不狩不猎，胡瞻尔庭有县貆兮",
+    "彼君子兮，不素餐兮",
+    "坎坎伐辐兮",
+    "置之河之侧兮",
+    "河水清且直猗",
+    "不稼不穑，胡取禾三百亿兮",
+    "不狩不猎，胡瞻尔庭有县特兮",
+    "彼君子兮，不素食兮",
+    "坎坎伐轮兮",
+    "置之河之漘兮",
+    "河水清且沦猗",
+    "不稼不穑，胡取禾三百囷兮",
+    "不狩不猎，胡瞻尔庭有县鹑兮",
+    "彼君子兮，不素飧兮"
+   ],
+   "pinyinLines": [
+    "kǎn kǎn fá tán xī",
+    "zhì zhī hé zhī gān xī",
+    "hé shuǐ qīng qiě lián yī",
+    "bù jià bù sè, hú qǔ hé sān bǎi chán xī",
+    "bù shòu bù liè, hú zhān ěr tíng yǒu xiàn huán xī",
+    "bǐ jūn zǐ xī, bù sù cān xī",
+    "kǎn kǎn fá fú xī",
+    "zhì zhī hé zhī cè xī",
+    "hé shuǐ qīng qiě zhí yī",
+    "bù jià bù sè, hú qǔ hé sān bǎi yì xī",
+    "bù shòu bù liè, hú zhān ěr tíng yǒu xiàn tè xī",
+    "bǐ jūn zǐ xī, bù sù shí xī",
+    "kǎn kǎn fá lún xī",
+    "zhì zhī hé zhī chún xī",
+    "hé shuǐ qīng qiě lún yī",
+    "bù jià bù sè, hú qǔ hé sān bǎi qūn xī",
+    "bù shòu bù liè, hú zhān ěr tíng yǒu xiàn chún xī",
+    "bǐ jūn zǐ xī, bù sù sūn xī"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "坎坎",
+     "gloss": "伐木声。"
+    },
+    {
+     "word": "县貆",
+     "gloss": "悬挂着的貉。县，同「悬」；貆，读 huán。"
+    },
+    {
+     "word": "素餐",
+     "gloss": "白吃饭，不劳而食。"
+    }
+   ],
+   "translation": "坎坎地砍伐檀树啊，把它放在河岸上。河水清清起涟漪。不种不收，凭什么拿走三百捆禾？不打猎，为什么看见你庭院里挂着貆？那些大人先生啊，可不是白吃饭的！坎坎地砍伐辐条啊，放在河边上。河水清清直流淌。不种不收，凭什么拿走三百亿禾？不打猎，为什么看见你庭院里挂着小兽？那些大人先生啊，可不是白吃饭的！坎坎地砍伐车轮啊，放在河沿上。河水清清起波纹。不种不收，凭什么拿走三百囷禾？不打猎，为什么看见你庭院里挂着鹌鹑？那些大人先生啊，可不是白吃饭的！",
+   "appreciation": "三章以「不稼不穑，胡取禾三百廛兮」连发反问，直指不劳而获；「彼君子兮，不素餐兮」正话反说，讽刺入骨，是《国风》中阶级控诉的代表作。",
+   "sources": [
+    "《诗经》·魏风·伐檀·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shuli",
+   "title": "黍离（诗经·王风·节选）",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "亡国之痛",
+    "诗经·王风"
+   ],
+   "lines": [
+    "彼黍离离",
+    "彼稷之苗",
+    "行迈靡靡",
+    "中心摇摇",
+    "知我者谓我心忧",
+    "不知我者谓我何求",
+    "悠悠苍天",
+    "此何人哉"
+   ],
+   "pinyinLines": [
+    "bǐ shǔ lí lí",
+    "bǐ jì zhī miáo",
+    "xíng mài mǐ mǐ",
+    "zhōng xīn yáo yáo",
+    "zhī wǒ zhě wèi wǒ xīn yōu",
+    "bù zhī wǒ zhě wèi wǒ hé qiú",
+    "yōu yōu cāng tiān",
+    "cǐ hé rén zāi"
+   ],
+   "variants": [
+    "节选自《王风·黍离》首章（原诗三章叠咏）"
+   ],
+   "notes": [
+    {
+     "word": "黍离",
+     "gloss": "黍子长得行列整齐，旧说周大夫过故都见宗庙禾黍而作。"
+    },
+    {
+     "word": "靡靡",
+     "gloss": "步履迟缓的样子。"
+    },
+    {
+     "word": "摇摇",
+     "gloss": "心神恍惚不安。"
+    }
+   ],
+   "translation": "那黍子长得行列分明，那稷苗一片青青。我步履沉重地走着，心神恍惚不定。了解我的人说我心中忧愁，不了解我的人说我有什么追求。悠悠的苍天啊，这究竟是谁造成的啊。",
+   "appreciation": "「知我者谓我心忧，不知我者谓我何求」是千古孤独之语；「行迈靡靡，中心摇摇」以迟步写沉痛，后世「黍离之悲」即由此诗而来，为亡国之痛的代名词。",
+   "sources": [
+    "《诗经》·王风·黍离·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_junziyuyi",
+   "title": "君子于役",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "思妇",
+    "诗经·王风"
+   ],
+   "lines": [
+    "君子于役，不知其期",
+    "曷至哉",
+    "鸡栖于埘",
+    "日之夕矣，羊牛下来",
+    "君子于役，如之何勿思",
+    "君子于役，不日不月",
+    "曷其有佸",
+    "鸡栖于桀",
+    "日之夕矣，羊牛下括",
+    "君子于役，苟无饥渴"
+   ],
+   "pinyinLines": [
+    "jūn zǐ yú yì, bù zhī qí qī",
+    "hé zhì zāi",
+    "jī qī yú shí",
+    "rì zhī xī yǐ, yáng niú xià lái",
+    "jūn zǐ yú yì, rú zhī hé wù sī",
+    "jūn zǐ yú yì, bù rì bù yuè",
+    "hé qí yǒu huó",
+    "jī qī yú jié",
+    "rì zhī xī yǐ, yáng niú xià kuò",
+    "jūn zǐ yú yì, gǒu wú jī kě"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "于役",
+     "gloss": "在外服役。"
+    },
+    {
+     "word": "埘",
+     "gloss": "在墙上挖洞做成的鸡窝。"
+    },
+    {
+     "word": "桀",
+     "gloss": "鸡栖的木桩。"
+    }
+   ],
+   "translation": "丈夫在外服役，不知道他的归期。什么时候才回来呢？鸡儿进了窝，太阳落山了，牛羊都从山上下来。丈夫在外服役，叫我怎能不想他。丈夫在外服役，没日没月，什么时候才能相聚？鸡儿栖在木桩上，太阳落山了，牛羊都下山回圈。丈夫在外服役，但愿他不要受饥挨渴。",
+   "appreciation": "「日之夕矣，羊牛下来」是《诗经》中最温暖的黄昏：牛羊尚知归家，人却不能归；末句「苟无饥渴」不敢盼归期，只盼别挨饿，思妇的深情写到极处反而极淡。",
+   "sources": [
+    "《诗经》·王风·君子于役·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_boxi",
+   "title": "伯兮",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "思妇",
+    "诗经·卫风"
+   ],
+   "lines": [
+    "伯兮朅兮",
+    "邦之桀兮",
+    "伯也执殳",
+    "为王前驱",
+    "自伯之东",
+    "首如飞蓬",
+    "岂无膏沐",
+    "谁适为容",
+    "其雨其雨",
+    "杲杲出日",
+    "愿言思伯，甘心首疾",
+    "焉得谖草",
+    "言树之背",
+    "愿言思伯，使我心痗"
+   ],
+   "pinyinLines": [
+    "bó xī qiè xī",
+    "bāng zhī jié xī",
+    "bó yě zhí shū",
+    "wèi wáng qián qū",
+    "zì bó zhī dōng",
+    "shǒu rú fēi péng",
+    "qǐ wú gāo mù",
+    "shuí shì wéi róng",
+    "qí yǔ qí yǔ",
+    "gǎo gǎo chū rì",
+    "yuàn yán sī bó, gān xīn shǒu jí",
+    "yān dé xuān cǎo",
+    "yán shù zhī bèi",
+    "yuàn yán sī bó, shǐ wǒ xīn mèi"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "伯",
+     "gloss": "女子称自己的丈夫。"
+    },
+    {
+     "word": "殳",
+     "gloss": "古代兵器，杖类。读 shū。"
+    },
+    {
+     "word": "膏沐",
+     "gloss": "润发的油脂，指梳妆打扮。"
+    }
+   ],
+   "translation": "我的丈夫多么英武啊，是一国中的俊杰。他手执长殳，做君王的先锋。自从他东征之后，我的头发乱如飞蓬。难道没有膏油梳洗？可打扮了给谁看呢。盼下雨啊盼下雨，偏偏烈日当空。一心想着丈夫，甘愿想得头痛。哪里能找到忘忧草？把它种在北堂下。一心想着丈夫，想得我心痛。",
+   "appreciation": "「自伯之东，首如飞蓬。岂无膏沐，谁适为容」是「女为悦己者容」的经典表达：不是无妆可梳，是无人可容；末章以「甘心首疾」写思到心甘情愿，痴情入骨。",
+   "sources": [
+    "《诗经》·卫风·伯兮·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_yanyan",
+   "title": "燕燕（诗经·邶风·节选）",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "送别",
+    "诗经·邶风"
+   ],
+   "lines": [
+    "燕燕于飞",
+    "差池其羽",
+    "之子于归",
+    "远送于野",
+    "瞻望弗及",
+    "泣涕如雨"
+   ],
+   "pinyinLines": [
+    "yàn yàn yú fēi",
+    "chā chí qí yǔ",
+    "zhī zǐ yú guī",
+    "yuǎn sòng yú yě",
+    "zhān wàng fú jí",
+    "qì tì rú yǔ"
+   ],
+   "variants": [
+    "节选自《邶风·燕燕》首章（原诗四章）"
+   ],
+   "notes": [
+    {
+     "word": "差池",
+     "gloss": "参差不齐，写燕子张翼舒尾之状。读 cā chī。"
+    },
+    {
+     "word": "于归",
+     "gloss": "出嫁。"
+    },
+    {
+     "word": "弗及",
+     "gloss": "望不到（远去的人）。"
+    }
+   ],
+   "translation": "燕子双双飞翔，翅膀参差舒张。这位姑娘要出嫁了，我远送到郊野之上。望啊望，望不见她的身影，眼泪簌簌像雨一样落下。",
+   "appreciation": "「燕燕于飞，差池其羽」以双燕齐飞反衬离别，「瞻望弗及，泣涕如雨」写目送到人影消失——此诗被王士禛推为「万古送别之祖」。",
+   "sources": [
+    "《诗经》·邶风·燕燕·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_jingnv",
+   "title": "静女",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "爱情",
+    "诗经·邶风"
+   ],
+   "lines": [
+    "静女其姝",
+    "俟我于城隅",
+    "爱而不见",
+    "搔首踟蹰",
+    "静女其娈",
+    "贻我彤管",
+    "彤管有炜",
+    "说怿女美",
+    "自牧归荑",
+    "洵美且异",
+    "匪女之为美",
+    "美人之贻"
+   ],
+   "pinyinLines": [
+    "jìng nǚ qí shū",
+    "sì wǒ yú chéng yú",
+    "ài ér bú jiàn",
+    "sāo shǒu chí chú",
+    "jìng nǚ qí luán",
+    "yí wǒ tóng guǎn",
+    "tóng guǎn yǒu wěi",
+    "yuè yì nǚ měi",
+    "zì mù guī tí",
+    "xún měi qiě yì",
+    "fěi nǚ zhī wéi měi",
+    "měi rén zhī yí"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "静女",
+     "gloss": "文静美好的姑娘。"
+    },
+    {
+     "word": "爱而不见",
+     "gloss": "故意躲藏起来不露面。爱，同「薆」，隐蔽。"
+    },
+    {
+     "word": "彤管",
+     "gloss": "红色管状物，或谓红管草，是恋人赠物。"
+    }
+   ],
+   "translation": "文静的姑娘多么美丽，在城角等我。她故意躲藏不露面，急得我抓耳挠腮徘徊不已。文静的姑娘多么美好，送我一支红管。红管红得发亮，我喜爱你的美丽。她从牧场回来送我嫩茅，确实美得出奇。不是这嫩茅本身美，是因为美人所赠送。",
+   "appreciation": "「爱而不见，搔首踟蹰」两个小动作写活了热恋中的憨态；「匪女之为美，美人之贻」翻出「爱屋及乌」的情理，是《国风》中最生动的情诗之一。",
+   "sources": [
+    "《诗经》·邶风·静女·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  },
+  {
+   "id": "xx_shuoren",
+   "title": "硕人（诗经·卫风·节选）",
+   "author": "佚名",
+   "dynasty": "先秦",
+   "theme": [
+    "美人",
+    "诗经·卫风"
+   ],
+   "lines": [
+    "手如柔荑",
+    "肤如凝脂",
+    "领如蝤蛴",
+    "齿如瓠犀",
+    "螓首蛾眉",
+    "巧笑倩兮",
+    "美目盼兮"
+   ],
+   "pinyinLines": [
+    "shǒu rú róu tí",
+    "fū rú níng zhī",
+    "lǐng rú qiú qí",
+    "chǐ rú hù xī",
+    "qín shǒu é méi",
+    "qiǎo xiào qiàn xī",
+    "měi mǔ pàn xī"
+   ],
+   "variants": [
+    "节选自《卫风·硕人》第二章（原诗四章）"
+   ],
+   "notes": [
+    {
+     "word": "柔荑",
+     "gloss": "白茅的嫩芽，喻手之白嫩。读 róu tí。"
+    },
+    {
+     "word": "蝤蛴",
+     "gloss": "天牛的幼虫，白而长，喻颈项之美。读 qiú qí。"
+    },
+    {
+     "word": "瓠犀",
+     "gloss": "葫芦的籽，白而整齐，喻牙齿之美。读 hù xī。"
+    }
+   ],
+   "translation": "手指像白茅的嫩芽，皮肤像凝冻的脂膏。脖颈像蝤蛴又白又长，牙齿像瓠籽整齐洁白。额头方正，眉毛弯弯。轻巧的笑涡多么动人，美丽的眼睛顾盼流光。",
+   "appreciation": "连用五个比喻写卫庄姜之美，由手、肤、颈、齿写到眉目，最后「巧笑倩兮，美目盼兮」一转，从静态描摹写到顾盼神采——中国美人描写的源头在此。",
+   "sources": [
+    "《诗经》·卫风·硕人·识典古籍（https://www.shidianguji.com/）",
+    "中国哲学书电子化计划·诗经（https://ctext.org/）比对核校"
+   ],
+   "stage": "家长"
+  }
+ ],
+ "questions": [
+  {
+   "id": "xx_luming-next-1",
+   "type": "next",
+   "poemId": "xx_luming",
+   "difficulty": 1,
+   "prompt": "呦呦鹿鸣，食野之苹，______。",
+   "answer": "我有嘉宾，鼓瑟吹笙",
+   "options": [
+    "杨柳依依",
+    "其雨其雨",
+    "我有嘉宾，鼓瑟吹笙",
+    "雨雪霏霏"
+   ],
+   "explain": "出自《鹿鸣》：「呦呦鹿鸣，食野之苹，我有嘉宾，鼓瑟吹笙」，「我有嘉宾，鼓瑟吹笙」紧承上句。"
+  },
+  {
+   "id": "xx_luming-next-2",
+   "type": "next",
+   "poemId": "xx_luming",
+   "difficulty": 1,
+   "prompt": "呦呦鹿鸣，食野之蒿，______。",
+   "answer": "我有嘉宾，德音孔昭",
+   "options": [
+    "我有嘉宾，德音孔昭",
+    "君子于役，不日不月",
+    "美目盼兮",
+    "三岁贯女，莫我肯劳"
+   ],
+   "explain": "出自《鹿鸣》：「呦呦鹿鸣，食野之蒿，我有嘉宾，德音孔昭」，「我有嘉宾，德音孔昭」紧承上句。"
+  },
+  {
+   "id": "xx_luming-next-3",
+   "type": "next",
+   "poemId": "xx_luming",
+   "difficulty": 1,
+   "prompt": "和乐且湛，______。",
+   "answer": "我有旨酒，以燕乐嘉宾之心",
+   "options": [
+    "我有旨酒，以燕乐嘉宾之心",
+    "不狩不猎，胡瞻尔庭有县特兮",
+    "鸡栖于桀",
+    "肤如凝脂"
+   ],
+   "explain": "出自《鹿鸣》：「和乐且湛，我有旨酒，以燕乐嘉宾之心」，「我有旨酒，以燕乐嘉宾之心」紧承上句。"
+  },
+  {
+   "id": "xx_luming-fill-1",
+   "type": "fill",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "呦呦鹿□，食野之苹",
+   "answer": "鸣",
+   "options": [
+    "和",
+    "呦",
+    "唱",
+    "啼",
+    "鸣",
+    "呼"
+   ],
+   "explain": "出自《诗经·小雅·鹿鸣》：「呦呦鹿鸣」，「鸣」写鹿儿呦呦和鸣。"
+  },
+  {
+   "id": "xx_luming-fill-2",
+   "type": "fill",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "我有嘉宾，鼓瑟吹□",
+   "answer": "笙",
+   "options": [
+    "箫",
+    "钟",
+    "笙",
+    "琴",
+    "簧",
+    "鼓"
+   ],
+   "explain": "出自《诗经·小雅·鹿鸣》：「鼓瑟吹笙」，「笙」是宴宾所吹的乐器。"
+  },
+  {
+   "id": "xx_luming-author-1",
+   "type": "author",
+   "poemId": "xx_luming",
+   "difficulty": 1,
+   "prompt": "《鹿鸣》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "卢纶",
+    "朱庆馀",
+    "佚名",
+    "沈佺期"
+   ],
+   "explain": "《鹿鸣》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_luming-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "「人之好我，示我周行」的「周行」指什么？",
+   "answer": "大道，喻治国做人的正道",
+   "options": [
+    "大道，喻治国做人的正道",
+    "周围的道路",
+    "一种交通工具",
+    "周朝的法律"
+   ],
+   "explain": "「周行」是大路，喻嘉宾指点的治国正道。"
+  },
+  {
+   "id": "xx_luming-scene-1",
+   "type": "scene",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "《鹿鸣》描写的是什么场合？",
+   "answer": "宴饮群臣嘉宾",
+   "options": [
+    "宴饮群臣嘉宾",
+    "狩猎出征",
+    "婚嫁迎亲",
+    "祭祀天地"
+   ],
+   "explain": "鼓瑟吹笙、旨酒燕宾，是周代宴飨嘉宾的乐歌。"
+  },
+  {
+   "id": "xx_luming-judge-1",
+   "type": "judge",
+   "poemId": "xx_luming",
+   "difficulty": 1,
+   "prompt": "判断：「我有嘉宾，德音孔昭」是《鹿鸣》中的句子。",
+   "claimLine": "我有嘉宾，德音孔昭",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「我有嘉宾，德音孔昭」确为《鹿鸣》中的句子。"
+  },
+  {
+   "id": "xx_luming-judge-2",
+   "type": "judge",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "判断：「昔我往矣」是《鹿鸣》中的句子。",
+   "claimLine": "昔我往矣",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「昔我往矣」并非《鹿鸣》中的句子，它出自《采薇（诗经·小雅·节选）》（佚名）。"
+  },
+  {
+   "id": "xx_luming-order-1",
+   "type": "order",
+   "poemId": "xx_luming",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《鹿鸣》",
+   "answer": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "items": [
+    "示我周行",
+    "呦呦鹿鸣，食野之苹",
+    "君子是则是效",
+    "我有旨酒，以燕乐嘉宾之心"
+   ],
+   "options": [
+    "示我周行",
+    "呦呦鹿鸣，食野之苹",
+    "君子是则是效",
+    "我有旨酒，以燕乐嘉宾之心"
+   ],
+   "explain": "《鹿鸣》原诗顺序为：呦呦鹿鸣，食野之苹 → 示我周行 → 君子是则是效 → 我有旨酒，以燕乐嘉宾之心。"
+  },
+  {
+   "id": "xx_luming-trans-1",
+   "type": "trans",
+   "poemId": "xx_luming",
+   "difficulty": 3,
+   "prompt": "捧着筐中的礼物进献给宾客",
+   "answer": "承筐是将",
+   "options": [
+    "不稼不穑，胡取禾三百囷兮",
+    "承筐是将",
+    "为王前驱",
+    "人之好我"
+   ],
+   "explain": "对应「吹笙鼓簧，承筐是将」：奏乐并献上礼物以待嘉宾。"
+  },
+  {
+   "id": "xx_caiwei-next-1",
+   "type": "next",
+   "poemId": "xx_caiwei",
+   "difficulty": 1,
+   "prompt": "昔我往矣，______。",
+   "answer": "杨柳依依",
+   "options": [
+    "差池其羽",
+    "杨柳依依",
+    "首如飞蓬",
+    "三岁贯女，莫我肯德"
+   ],
+   "explain": "出自《采薇（诗经·小雅·节选）》：「昔我往矣，杨柳依依」，「杨柳依依」紧承上句。"
+  },
+  {
+   "id": "xx_caiwei-next-2",
+   "type": "next",
+   "poemId": "xx_caiwei",
+   "difficulty": 1,
+   "prompt": "雨雪霏霏，______。",
+   "answer": "行道迟迟",
+   "options": [
+    "吹笙鼓簧",
+    "行道迟迟",
+    "首如飞蓬",
+    "自牧归荑"
+   ],
+   "explain": "出自《采薇（诗经·小雅·节选）》：「雨雪霏霏，行道迟迟」，「行道迟迟」紧承上句。"
+  },
+  {
+   "id": "xx_caiwei-next-3",
+   "type": "next",
+   "poemId": "xx_caiwei",
+   "difficulty": 1,
+   "prompt": "我心伤悲，______。",
+   "answer": "莫知我哀",
+   "options": [
+    "莫知我哀",
+    "肤如凝脂",
+    "三岁贯女，莫我肯德",
+    "河水清且直猗"
+   ],
+   "explain": "出自《采薇（诗经·小雅·节选）》：「我心伤悲，莫知我哀」，「莫知我哀」紧承上句。"
+  },
+  {
+   "id": "xx_caiwei-fill-1",
+   "type": "fill",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "昔我□矣",
+   "answer": "往",
+   "options": [
+    "出",
+    "往",
+    "去",
+    "归",
+    "返",
+    "行"
+   ],
+   "explain": "出自《诗经·小雅·采薇》：「昔我往矣」，「往」指出征前往，与下句「来思」相对。"
+  },
+  {
+   "id": "xx_caiwei-fill-2",
+   "type": "fill",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "雨雪□霏",
+   "answer": "霏",
+   "options": [
+    "霈",
+    "霏",
+    "蒙",
+    "纷",
+    "茫",
+    "霭"
+   ],
+   "explain": "出自《诗经·小雅·采薇》：「雨雪霏霏」，「霏霏」写雪花纷飞之密。"
+  },
+  {
+   "id": "xx_caiwei-author-1",
+   "type": "author",
+   "poemId": "xx_caiwei",
+   "difficulty": 1,
+   "prompt": "《采薇（诗经·小雅·节选）》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "李白",
+    "佚名",
+    "岑参",
+    "李商隐"
+   ],
+   "explain": "《采薇（诗经·小雅·节选）》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_caiwei-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "「昔我往矣，杨柳依依；今我来思，雨雪霏霏」的表现手法是？",
+   "answer": "以乐景写哀、以哀景写乐，情景反衬",
+   "options": [
+    "以乐景写哀、以哀景写乐，情景反衬",
+    "单纯的景物描写",
+    "比喻和夸张",
+    "对话描写"
+   ],
+   "explain": "往时柳绿是乐景衬离哀，来时雪纷是哀景衬归悲，情景相反而相成。"
+  },
+  {
+   "id": "xx_caiwei-scene-1",
+   "type": "scene",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "「行道迟迟，载渴载饥」写的是什么情景？",
+   "answer": "戍卒归途的饥渴疲惫",
+   "options": [
+    "戍卒归途的饥渴疲惫",
+    "旅人春游",
+    "农夫耕作",
+    "商人赶集"
+   ],
+   "explain": "归途迟迟、又渴又饥，写久戍归来的艰难。"
+  },
+  {
+   "id": "xx_caiwei-judge-1",
+   "type": "judge",
+   "poemId": "xx_caiwei",
+   "difficulty": 1,
+   "prompt": "判断：「行道迟迟」是《采薇（诗经·小雅·节选）》中的句子。",
+   "claimLine": "行道迟迟",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「行道迟迟」确为《采薇（诗经·小雅·节选）》中的句子。"
+  },
+  {
+   "id": "xx_caiwei-judge-2",
+   "type": "judge",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《采薇（诗经·小雅·节选）》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《采薇（诗经·小雅·节选）》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_caiwei-order-1",
+   "type": "order",
+   "poemId": "xx_caiwei",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《采薇（诗经·小雅·节选）》",
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "items": [
+    "莫知我哀",
+    "今我来思",
+    "载渴载饥",
+    "昔我往矣"
+   ],
+   "options": [
+    "莫知我哀",
+    "今我来思",
+    "载渴载饥",
+    "昔我往矣"
+   ],
+   "explain": "《采薇（诗经·小雅·节选）》原诗顺序为：昔我往矣 → 今我来思 → 载渴载饥 → 莫知我哀。"
+  },
+  {
+   "id": "xx_caiwei-trans-1",
+   "type": "trans",
+   "poemId": "xx_caiwei",
+   "difficulty": 3,
+   "prompt": "没有人知道我内心的悲哀",
+   "answer": "莫知我哀",
+   "options": [
+    "杨柳依依",
+    "静女其姝",
+    "硕鼠硕鼠，无食我黍",
+    "莫知我哀"
+   ],
+   "explain": "对应「我心伤悲，莫知我哀」：久戍归来，哀痛无人理解。"
+  },
+  {
+   "id": "xx_shuoshu-next-1",
+   "type": "next",
+   "poemId": "xx_shuoshu",
+   "difficulty": 1,
+   "prompt": "硕鼠硕鼠，无食我黍，______。",
+   "answer": "三岁贯女，莫我肯顾",
+   "options": [
+    "三岁贯女，莫我肯顾",
+    "泣涕如雨",
+    "不稼不穑，胡取禾三百亿兮",
+    "视民不恌"
+   ],
+   "explain": "出自《硕鼠》：「硕鼠硕鼠，无食我黍，三岁贯女，莫我肯顾」，「三岁贯女，莫我肯顾」紧承上句。"
+  },
+  {
+   "id": "xx_shuoshu-next-2",
+   "type": "next",
+   "poemId": "xx_shuoshu",
+   "difficulty": 1,
+   "prompt": "三岁贯女，莫我肯德，______。",
+   "answer": "逝将去女，适彼乐国",
+   "options": [
+    "逝将去女，适彼乐国",
+    "吹笙鼓簧",
+    "手如柔荑",
+    "我有嘉宾，鼓瑟鼓琴"
+   ],
+   "explain": "出自《硕鼠》：「三岁贯女，莫我肯德，逝将去女，适彼乐国」，「逝将去女，适彼乐国」紧承上句。"
+  },
+  {
+   "id": "xx_shuoshu-next-3",
+   "type": "next",
+   "poemId": "xx_shuoshu",
+   "difficulty": 1,
+   "prompt": "逝将去女，适彼乐郊，______。",
+   "answer": "乐郊乐郊，谁之永号",
+   "options": [
+    "彤管有炜",
+    "乐国乐国，爰得我直",
+    "乐郊乐郊，谁之永号",
+    "三岁贯女，莫我肯劳"
+   ],
+   "explain": "出自《硕鼠》：「逝将去女，适彼乐郊，乐郊乐郊，谁之永号」，「乐郊乐郊，谁之永号」紧承上句。"
+  },
+  {
+   "id": "xx_shuoshu-fill-1",
+   "type": "fill",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "逝将去女，□彼乐土",
+   "answer": "适",
+   "options": [
+    "赴",
+    "往",
+    "适",
+    "之",
+    "到",
+    "去"
+   ],
+   "explain": "出自《诗经·魏风·硕鼠》：「逝将去女，适彼乐土」，「适」是往、到，写农人决意迁往乐土。"
+  },
+  {
+   "id": "xx_shuoshu-fill-2",
+   "type": "fill",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "三岁□女，莫我肯顾",
+   "answer": "贯",
+   "options": [
+    "事",
+    "供",
+    "贯",
+    "奉",
+    "侍",
+    "养"
+   ],
+   "explain": "出自《诗经·魏风·硕鼠》：「三岁贯女」，「贯」是侍奉、供养之意。"
+  },
+  {
+   "id": "xx_shuoshu-author-1",
+   "type": "author",
+   "poemId": "xx_shuoshu",
+   "difficulty": 1,
+   "prompt": "《硕鼠》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "张若虚",
+    "佚名",
+    "晏殊",
+    "张养浩"
+   ],
+   "explain": "《硕鼠》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_shuoshu-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "「硕鼠」在诗中比喻什么？",
+   "answer": "贪敛重敛的剥削者",
+   "options": [
+    "贪敛重敛的剥削者",
+    "真的大老鼠",
+    "偷粮食的小偷",
+    "农田的害虫"
+   ],
+   "explain": "以大老鼠比喻横征暴敛的统治者，是《诗经》中著名的比体。"
+  },
+  {
+   "id": "xx_shuoshu-scene-1",
+   "type": "scene",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "「适彼乐土」反映农人怎样的愿望？",
+   "answer": "逃离剥削，寻找可以安居的地方",
+   "options": [
+    "逃离剥削，寻找可以安居的地方",
+    "出门旅游",
+    "搬到城里做生意",
+    "去乐土买粮食"
+   ],
+   "explain": "「乐土」「乐国」「乐郊」三章递进，写对没有剥削之地的向往。"
+  },
+  {
+   "id": "xx_shuoshu-judge-1",
+   "type": "judge",
+   "poemId": "xx_shuoshu",
+   "difficulty": 1,
+   "prompt": "判断：「逝将去女，适彼乐国」是《硕鼠》中的句子。",
+   "claimLine": "逝将去女，适彼乐国",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「逝将去女，适彼乐国」确为《硕鼠》中的句子。"
+  },
+  {
+   "id": "xx_shuoshu-judge-2",
+   "type": "judge",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《硕鼠》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《硕鼠》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_shuoshu-order-1",
+   "type": "order",
+   "poemId": "xx_shuoshu",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《硕鼠》",
+   "answer": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "items": [
+    "硕鼠硕鼠，无食我麦",
+    "乐国乐国，爰得我直",
+    "乐郊乐郊，谁之永号",
+    "硕鼠硕鼠，无食我黍"
+   ],
+   "options": [
+    "硕鼠硕鼠，无食我麦",
+    "乐国乐国，爰得我直",
+    "乐郊乐郊，谁之永号",
+    "硕鼠硕鼠，无食我黍"
+   ],
+   "explain": "《硕鼠》原诗顺序为：硕鼠硕鼠，无食我黍 → 硕鼠硕鼠，无食我麦 → 乐国乐国，爰得我直 → 乐郊乐郊，谁之永号。"
+  },
+  {
+   "id": "xx_shuoshu-trans-1",
+   "type": "trans",
+   "poemId": "xx_shuoshu",
+   "difficulty": 3,
+   "prompt": "多年来供养着你，你却不肯顾念我",
+   "answer": "三岁贯女，莫我肯顾",
+   "options": [
+    "不稼不穑，胡取禾三百囷兮",
+    "硕鼠硕鼠，无食我麦",
+    "领如蝤蛴",
+    "三岁贯女，莫我肯顾"
+   ],
+   "explain": "对应《硕鼠》：控诉剥削者只知索取、不念农人。"
+  },
+  {
+   "id": "xx_fatan-next-1",
+   "type": "next",
+   "poemId": "xx_fatan",
+   "difficulty": 1,
+   "prompt": "坎坎伐檀兮，______。",
+   "answer": "置之河之干兮",
+   "options": [
+    "谁适为容",
+    "泣涕如雨",
+    "置之河之干兮",
+    "置之河之侧兮"
+   ],
+   "explain": "出自《伐檀》：「坎坎伐檀兮，置之河之干兮」，「置之河之干兮」紧承上句。"
+  },
+  {
+   "id": "xx_fatan-next-2",
+   "type": "next",
+   "poemId": "xx_fatan",
+   "difficulty": 1,
+   "prompt": "河水清且直猗，______。",
+   "answer": "不稼不穑，胡取禾三百亿兮",
+   "options": [
+    "谁适为容",
+    "伯兮朅兮",
+    "呦呦鹿鸣，食野之芩",
+    "不稼不穑，胡取禾三百亿兮"
+   ],
+   "explain": "出自《伐檀》：「河水清且直猗，不稼不穑，胡取禾三百亿兮」，「不稼不穑，胡取禾三百亿兮」紧承上句。"
+  },
+  {
+   "id": "xx_fatan-next-3",
+   "type": "next",
+   "poemId": "xx_fatan",
+   "difficulty": 1,
+   "prompt": "不狩不猎，胡瞻尔庭有县鹑兮，______。",
+   "answer": "彼君子兮，不素飧兮",
+   "options": [
+    "彼君子兮，不素飧兮",
+    "载渴载饥",
+    "日之夕矣，羊牛下括",
+    "鸡栖于桀"
+   ],
+   "explain": "出自《伐檀》：「不狩不猎，胡瞻尔庭有县鹑兮，彼君子兮，不素飧兮」，「彼君子兮，不素飧兮」紧承上句。"
+  },
+  {
+   "id": "xx_fatan-fill-1",
+   "type": "fill",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "河水□且涟猗",
+   "answer": "清",
+   "options": [
+    "澈",
+    "绿",
+    "寒",
+    "碧",
+    "澄",
+    "清"
+   ],
+   "explain": "出自《诗经·魏风·伐檀》：「河水清且涟猗」，「清」写河水清澈，才见涟漪。"
+  },
+  {
+   "id": "xx_fatan-fill-2",
+   "type": "fill",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "彼君子兮，不□餐兮",
+   "answer": "素",
+   "options": [
+    "虚",
+    "闲",
+    "空",
+    "素",
+    "徒",
+    "白"
+   ],
+   "explain": "出自《诗经·魏风·伐檀》：「不素餐兮」，「素餐」即白吃饭、不劳而食。"
+  },
+  {
+   "id": "xx_fatan-author-1",
+   "type": "author",
+   "poemId": "xx_fatan",
+   "difficulty": 1,
+   "prompt": "《伐檀》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "辛弃疾",
+    "章质夫",
+    "李益",
+    "佚名"
+   ],
+   "explain": "《伐檀》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_fatan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "「不稼不穑，胡取禾三百廛兮」的语气是？",
+   "answer": "愤慨的反问，斥责不劳而获",
+   "options": [
+    "愤慨的反问，斥责不劳而获",
+    "疑问请教",
+    "夸奖收成好",
+    "商量借粮食"
+   ],
+   "explain": "「胡」是为什么，农人反问剥削者不劳而获，语气愤激。"
+  },
+  {
+   "id": "xx_fatan-scene-1",
+   "type": "scene",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "诗中劳动者从事的工作是？",
+   "answer": "伐木（伐檀、伐辐、伐轮）",
+   "options": [
+    "伐木（伐檀、伐辐、伐轮）",
+    "种田",
+    "捕鱼",
+    "纺织"
+   ],
+   "explain": "三章以伐檀、伐辐、伐轮起兴，写伐木造车的劳作。"
+  },
+  {
+   "id": "xx_fatan-judge-1",
+   "type": "judge",
+   "poemId": "xx_fatan",
+   "difficulty": 1,
+   "prompt": "判断：「不稼不穑，胡取禾三百亿兮」是《伐檀》中的句子。",
+   "claimLine": "不稼不穑，胡取禾三百亿兮",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「不稼不穑，胡取禾三百亿兮」确为《伐檀》中的句子。"
+  },
+  {
+   "id": "xx_fatan-judge-2",
+   "type": "judge",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《伐檀》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《伐檀》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_fatan-order-1",
+   "type": "order",
+   "poemId": "xx_fatan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《伐檀》",
+   "answer": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "items": [
+    "坎坎伐檀兮",
+    "彼君子兮，不素食兮",
+    "彼君子兮，不素飧兮",
+    "坎坎伐辐兮"
+   ],
+   "options": [
+    "坎坎伐檀兮",
+    "彼君子兮，不素食兮",
+    "彼君子兮，不素飧兮",
+    "坎坎伐辐兮"
+   ],
+   "explain": "《伐檀》原诗顺序为：坎坎伐檀兮 → 坎坎伐辐兮 → 彼君子兮，不素食兮 → 彼君子兮，不素飧兮。"
+  },
+  {
+   "id": "xx_fatan-trans-1",
+   "type": "trans",
+   "poemId": "xx_fatan",
+   "difficulty": 3,
+   "prompt": "河水清清，泛起层层涟漪",
+   "answer": "河水清且涟猗",
+   "options": [
+    "不狩不猎，胡瞻尔庭有县特兮",
+    "自牧归荑",
+    "不狩不猎，胡瞻尔庭有县貆兮",
+    "河水清且涟猗"
+   ],
+   "explain": "对应「置之河之干兮，河水清且涟猗」：写河岸劳作之景。"
+  },
+  {
+   "id": "xx_shuli-next-1",
+   "type": "next",
+   "poemId": "xx_shuli",
+   "difficulty": 1,
+   "prompt": "彼黍离离，______。",
+   "answer": "彼稷之苗",
+   "options": [
+    "彼稷之苗",
+    "河水清且涟猗",
+    "不狩不猎，胡瞻尔庭有县貆兮",
+    "自牧归荑"
+   ],
+   "explain": "出自《黍离（诗经·王风·节选）》：「彼黍离离，彼稷之苗」，「彼稷之苗」紧承上句。"
+  },
+  {
+   "id": "xx_shuli-next-2",
+   "type": "next",
+   "poemId": "xx_shuli",
+   "difficulty": 1,
+   "prompt": "中心摇摇，______。",
+   "answer": "知我者谓我心忧",
+   "options": [
+    "置之河之干兮",
+    "岂无膏沐",
+    "知我者谓我心忧",
+    "手如柔荑"
+   ],
+   "explain": "出自《黍离（诗经·王风·节选）》：「中心摇摇，知我者谓我心忧」，「知我者谓我心忧」紧承上句。"
+  },
+  {
+   "id": "xx_shuli-next-3",
+   "type": "next",
+   "poemId": "xx_shuli",
+   "difficulty": 1,
+   "prompt": "悠悠苍天，______。",
+   "answer": "此何人哉",
+   "options": [
+    "三岁贯女，莫我肯德",
+    "此何人哉",
+    "匪女之为美",
+    "逝将去女，适彼乐国"
+   ],
+   "explain": "出自《黍离（诗经·王风·节选）》：「悠悠苍天，此何人哉」，「此何人哉」紧承上句。"
+  },
+  {
+   "id": "xx_shuli-fill-1",
+   "type": "fill",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "行迈□靡",
+   "answer": "靡",
+   "options": [
+    "缓",
+    "徐",
+    "漫",
+    "沉",
+    "靡",
+    "迟"
+   ],
+   "explain": "出自《诗经·王风·黍离》：「行迈靡靡」，「靡靡」写步履迟缓沉重。"
+  },
+  {
+   "id": "xx_shuli-fill-2",
+   "type": "fill",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "知□者谓我心忧",
+   "answer": "我",
+   "options": [
+    "君",
+    "其",
+    "尔",
+    "人",
+    "谁",
+    "我"
+   ],
+   "explain": "出自《诗经·王风·黍离》：「知我者谓我心忧」，「我」是抒情主人公自称。"
+  },
+  {
+   "id": "xx_shuli-author-1",
+   "type": "author",
+   "poemId": "xx_shuli",
+   "difficulty": 1,
+   "prompt": "《黍离（诗经·王风·节选）》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "文天祥",
+    "佚名",
+    "周邦彦",
+    "卢照邻"
+   ],
+   "explain": "《黍离（诗经·王风·节选）》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_shuli-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "「不知我者谓我何求」表达的是什么？",
+   "answer": "不被理解的孤独——忧心无人识，反被疑有所求",
+   "options": [
+    "不被理解的孤独——忧心无人识，反被疑有所求",
+    "真的在向人要东西",
+    "在市场买东西",
+    "向苍天祈求"
+   ],
+   "explain": "心忧不被理解，反被视为有所求，孤独感更深一层。"
+  },
+  {
+   "id": "xx_shuli-scene-1",
+   "type": "scene",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "「彼黍离离，彼稷之苗」的景象引发的情感是？",
+   "answer": "故国宗庙变为禾黍的亡国之痛",
+   "options": [
+    "故国宗庙变为禾黍的亡国之痛",
+    "丰收的喜悦",
+    "对庄稼的喜爱",
+    "旅行的愉快"
+   ],
+   "explain": "旧说周大夫行役过镐京，见宗庙宫室尽为禾黍，悲而作此诗。"
+  },
+  {
+   "id": "xx_shuli-judge-1",
+   "type": "judge",
+   "poemId": "xx_shuli",
+   "difficulty": 1,
+   "prompt": "判断：「知我者谓我心忧」是《黍离（诗经·王风·节选）》中的句子。",
+   "claimLine": "知我者谓我心忧",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「知我者谓我心忧」确为《黍离（诗经·王风·节选）》中的句子。"
+  },
+  {
+   "id": "xx_shuli-judge-2",
+   "type": "judge",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《黍离（诗经·王风·节选）》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《黍离（诗经·王风·节选）》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_shuli-order-1",
+   "type": "order",
+   "poemId": "xx_shuli",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《黍离（诗经·王风·节选）》",
+   "answer": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "items": [
+    "不知我者谓我何求",
+    "此何人哉",
+    "行迈靡靡",
+    "彼黍离离"
+   ],
+   "options": [
+    "不知我者谓我何求",
+    "此何人哉",
+    "行迈靡靡",
+    "彼黍离离"
+   ],
+   "explain": "《黍离（诗经·王风·节选）》原诗顺序为：彼黍离离 → 行迈靡靡 → 不知我者谓我何求 → 此何人哉。"
+  },
+  {
+   "id": "xx_shuli-trans-1",
+   "type": "trans",
+   "poemId": "xx_shuli",
+   "difficulty": 3,
+   "prompt": "心神恍惚，摇摇无主",
+   "answer": "中心摇摇",
+   "options": [
+    "愿言思伯，甘心首疾",
+    "巧笑倩兮",
+    "中心摇摇",
+    "曷至哉"
+   ],
+   "explain": "对应「行迈靡靡，中心摇摇」：步履沉重，心神不安。"
+  },
+  {
+   "id": "xx_junziyuyi-next-1",
+   "type": "next",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 1,
+   "prompt": "君子于役，不知其期，______。",
+   "answer": "曷至哉",
+   "options": [
+    "曷至哉",
+    "巧笑倩兮",
+    "齿如瓠犀",
+    "美目盼兮"
+   ],
+   "explain": "出自《君子于役》：「君子于役，不知其期，曷至哉」，「曷至哉」紧承上句。"
+  },
+  {
+   "id": "xx_junziyuyi-next-2",
+   "type": "next",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 1,
+   "prompt": "君子于役，如之何勿思，______。",
+   "answer": "君子于役，不日不月",
+   "options": [
+    "君子于役，不日不月",
+    "视民不恌",
+    "我有嘉宾，鼓瑟吹笙",
+    "行迈靡靡"
+   ],
+   "explain": "出自《君子于役》：「君子于役，如之何勿思，君子于役，不日不月」，「君子于役，不日不月」紧承上句。"
+  },
+  {
+   "id": "xx_junziyuyi-next-3",
+   "type": "next",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 1,
+   "prompt": "日之夕矣，羊牛下括，______。",
+   "answer": "君子于役，苟无饥渴",
+   "options": [
+    "匪女之为美",
+    "我有嘉宾，鼓瑟鼓琴",
+    "不稼不穑，胡取禾三百囷兮",
+    "君子于役，苟无饥渴"
+   ],
+   "explain": "出自《君子于役》：「日之夕矣，羊牛下括，君子于役，苟无饥渴」，「君子于役，苟无饥渴」紧承上句。"
+  },
+  {
+   "id": "xx_junziyuyi-fill-1",
+   "type": "fill",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "鸡□于埘",
+   "answer": "栖",
+   "options": [
+    "鸣",
+    "栖",
+    "宿",
+    "立",
+    "卧",
+    "归"
+   ],
+   "explain": "出自《诗经·王风·君子于役》：「鸡栖于埘」，「栖」是禽鸟归宿。"
+  },
+  {
+   "id": "xx_junziyuyi-fill-2",
+   "type": "fill",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "君子于役，苟无□渴",
+   "answer": "饥",
+   "options": [
+    "忧",
+    "苦",
+    "病",
+    "寒",
+    "劳",
+    "饥"
+   ],
+   "explain": "出自《诗经·王风·君子于役》：「苟无饥渴」，「饥渴」写思妇对丈夫最基本的心愿。"
+  },
+  {
+   "id": "xx_junziyuyi-author-1",
+   "type": "author",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 1,
+   "prompt": "《君子于役》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "卢纶",
+    "辛弃疾",
+    "张九龄",
+    "佚名"
+   ],
+   "explain": "《君子于役》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_junziyuyi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "「日之夕矣，羊牛下来」在诗中的作用是？",
+   "answer": "以牛羊归家反衬丈夫不归",
+   "options": [
+    "以牛羊归家反衬丈夫不归",
+    "描写农家丰收",
+    "说明天黑了该睡觉",
+    "写放牧的快乐"
+   ],
+   "explain": "黄昏牛羊尚知归来，服役的丈夫却不能归，反衬思妇之悲。"
+  },
+  {
+   "id": "xx_junziyuyi-scene-1",
+   "type": "scene",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "「鸡栖于埘」「鸡栖于桀」写的是什么时间？",
+   "answer": "黄昏（日之夕矣）",
+   "options": [
+    "黄昏（日之夕矣）",
+    "正午",
+    "清晨",
+    "深夜"
+   ],
+   "explain": "鸡归窝、牛羊下山都是黄昏景象。"
+  },
+  {
+   "id": "xx_junziyuyi-judge-1",
+   "type": "judge",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 1,
+   "prompt": "判断：「君子于役，不日不月」是《君子于役》中的句子。",
+   "claimLine": "君子于役，不日不月",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「君子于役，不日不月」确为《君子于役》中的句子。"
+  },
+  {
+   "id": "xx_junziyuyi-judge-2",
+   "type": "judge",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《君子于役》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《君子于役》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_junziyuyi-order-1",
+   "type": "order",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《君子于役》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "君子于役，不知其期",
+    "日之夕矣，羊牛下来",
+    "曷其有佸",
+    "君子于役，苟无饥渴"
+   ],
+   "options": [
+    "君子于役，不知其期",
+    "日之夕矣，羊牛下来",
+    "曷其有佸",
+    "君子于役，苟无饥渴"
+   ],
+   "explain": "《君子于役》原诗顺序为：君子于役，不知其期 → 日之夕矣，羊牛下来 → 曷其有佸 → 君子于役，苟无饥渴。"
+  },
+  {
+   "id": "xx_junziyuyi-trans-1",
+   "type": "trans",
+   "poemId": "xx_junziyuyi",
+   "difficulty": 3,
+   "prompt": "丈夫在外服役，不知道他的归期",
+   "answer": "君子于役，不知其期",
+   "options": [
+    "君子于役，不知其期",
+    "静女其姝",
+    "彼君子兮，不素食兮",
+    "载渴载饥"
+   ],
+   "explain": "对应「君子于役，不知其期」：归期无凭，是全诗之忧的根源。"
+  },
+  {
+   "id": "xx_boxi-next-1",
+   "type": "next",
+   "poemId": "xx_boxi",
+   "difficulty": 1,
+   "prompt": "伯兮朅兮，______。",
+   "answer": "邦之桀兮",
+   "options": [
+    "和乐且湛",
+    "远送于野",
+    "邦之桀兮",
+    "行迈靡靡"
+   ],
+   "explain": "出自《伯兮》：「伯兮朅兮，邦之桀兮」，「邦之桀兮」紧承上句。"
+  },
+  {
+   "id": "xx_boxi-next-2",
+   "type": "next",
+   "poemId": "xx_boxi",
+   "difficulty": 1,
+   "prompt": "岂无膏沐，______。",
+   "answer": "谁适为容",
+   "options": [
+    "谁适为容",
+    "坎坎伐轮兮",
+    "俟我于城隅",
+    "今我来思"
+   ],
+   "explain": "出自《伯兮》：「岂无膏沐，谁适为容」，「谁适为容」紧承上句。"
+  },
+  {
+   "id": "xx_boxi-next-3",
+   "type": "next",
+   "poemId": "xx_boxi",
+   "difficulty": 1,
+   "prompt": "言树之背，______。",
+   "answer": "愿言思伯，使我心痗",
+   "options": [
+    "邦之桀兮",
+    "燕燕于飞",
+    "鸡栖于桀",
+    "愿言思伯，使我心痗"
+   ],
+   "explain": "出自《伯兮》：「言树之背，愿言思伯，使我心痗」，「愿言思伯，使我心痗」紧承上句。"
+  },
+  {
+   "id": "xx_boxi-fill-1",
+   "type": "fill",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "首□飞蓬",
+   "answer": "如",
+   "options": [
+    "似",
+    "乱",
+    "如",
+    "比",
+    "类",
+    "犹"
+   ],
+   "explain": "出自《诗经·卫风·伯兮》：「首如飞蓬」，「如」是比喻词，写头发乱如飞蓬。"
+  },
+  {
+   "id": "xx_boxi-fill-2",
+   "type": "fill",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "愿言思伯，□心首疾",
+   "answer": "甘",
+   "options": [
+    "苦",
+    "忘",
+    "忍",
+    "宁",
+    "甘",
+    "暗"
+   ],
+   "explain": "出自《诗经·卫风·伯兮》：「甘心首疾」，「甘」写思夫思到心甘情愿。"
+  },
+  {
+   "id": "xx_boxi-author-1",
+   "type": "author",
+   "poemId": "xx_boxi",
+   "difficulty": 1,
+   "prompt": "《伯兮》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "佚名",
+    "欧阳修",
+    "沈佺期",
+    "王之涣"
+   ],
+   "explain": "《伯兮》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_boxi-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "「岂无膏沐，谁适为容」的意思是？",
+   "answer": "不是没有梳妆之物，而是为谁打扮呢",
+   "options": [
+    "不是没有梳妆之物，而是为谁打扮呢",
+    "没有买得起的化妆品",
+    "头发太乱洗不干净",
+    "丈夫不让梳妆"
+   ],
+   "explain": "「适」是往、取悦之意：丈夫远征，梳妆无人欣赏，故懒于打扮。"
+  },
+  {
+   "id": "xx_boxi-scene-1",
+   "type": "scene",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "「其雨其雨，杲杲出日」用的修辞手法是？",
+   "answer": "比兴（盼雨偏晴，喻盼夫不归）",
+   "options": [
+    "比兴（盼雨偏晴，喻盼夫不归）",
+    "夸张",
+    "排比",
+    "设问"
+   ],
+   "explain": "盼下雨偏偏出太阳，喻盼夫归来而不得，兼有起兴之用。"
+  },
+  {
+   "id": "xx_boxi-judge-1",
+   "type": "judge",
+   "poemId": "xx_boxi",
+   "difficulty": 1,
+   "prompt": "判断：「谁适为容」是《伯兮》中的句子。",
+   "claimLine": "谁适为容",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「谁适为容」确为《伯兮》中的句子。"
+  },
+  {
+   "id": "xx_boxi-judge-2",
+   "type": "judge",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《伯兮》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《伯兮》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_boxi-order-1",
+   "type": "order",
+   "poemId": "xx_boxi",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《伯兮》",
+   "answer": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "items": [
+    "自伯之东",
+    "愿言思伯，使我心痗",
+    "杲杲出日",
+    "伯兮朅兮"
+   ],
+   "options": [
+    "自伯之东",
+    "愿言思伯，使我心痗",
+    "杲杲出日",
+    "伯兮朅兮"
+   ],
+   "explain": "《伯兮》原诗顺序为：伯兮朅兮 → 自伯之东 → 杲杲出日 → 愿言思伯，使我心痗。"
+  },
+  {
+   "id": "xx_boxi-trans-1",
+   "type": "trans",
+   "poemId": "xx_boxi",
+   "difficulty": 3,
+   "prompt": "丈夫手执长殳（兵器）",
+   "answer": "伯也执殳",
+   "options": [
+    "伯也执殳",
+    "其雨其雨",
+    "雨雪霏霏",
+    "焉得谖草"
+   ],
+   "explain": "对应「伯也执殳，为王前驱」：丈夫为王出征做先锋。"
+  },
+  {
+   "id": "xx_yanyan-next-1",
+   "type": "next",
+   "poemId": "xx_yanyan",
+   "difficulty": 1,
+   "prompt": "燕燕于飞，______。",
+   "answer": "差池其羽",
+   "options": [
+    "差池其羽",
+    "我有嘉宾，德音孔昭",
+    "静女其娈",
+    "我有旨酒，以燕乐嘉宾之心"
+   ],
+   "explain": "出自《燕燕（诗经·邶风·节选）》：「燕燕于飞，差池其羽」，「差池其羽」紧承上句。"
+  },
+  {
+   "id": "xx_yanyan-next-2",
+   "type": "next",
+   "poemId": "xx_yanyan",
+   "difficulty": 1,
+   "prompt": "之子于归，______。",
+   "answer": "远送于野",
+   "options": [
+    "远送于野",
+    "逝将去女，适彼乐国",
+    "我有嘉宾，鼓瑟鼓琴",
+    "美目盼兮"
+   ],
+   "explain": "出自《燕燕（诗经·邶风·节选）》：「之子于归，远送于野」，「远送于野」紧承上句。"
+  },
+  {
+   "id": "xx_yanyan-next-3",
+   "type": "next",
+   "poemId": "xx_yanyan",
+   "difficulty": 1,
+   "prompt": "瞻望弗及，______。",
+   "answer": "泣涕如雨",
+   "options": [
+    "三岁贯女，莫我肯顾",
+    "泣涕如雨",
+    "坎坎伐檀兮",
+    "三岁贯女，莫我肯德"
+   ],
+   "explain": "出自《燕燕（诗经·邶风·节选）》：「瞻望弗及，泣涕如雨」，「泣涕如雨」紧承上句。"
+  },
+  {
+   "id": "xx_yanyan-fill-1",
+   "type": "fill",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "□池其羽",
+   "answer": "差",
+   "options": [
+    "翻",
+    "舒",
+    "差",
+    "张",
+    "展",
+    "参"
+   ],
+   "explain": "出自《诗经·邶风·燕燕》：「差池其羽」，「差池」写燕羽参差舒张之态。"
+  },
+  {
+   "id": "xx_yanyan-fill-2",
+   "type": "fill",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "泣□如雨",
+   "answer": "涕",
+   "options": [
+    "泣",
+    "涕",
+    "泪",
+    "哭",
+    "露",
+    "雨"
+   ],
+   "explain": "出自《诗经·邶风·燕燕》末句：「泣涕如雨」，「涕」即眼泪。"
+  },
+  {
+   "id": "xx_yanyan-author-1",
+   "type": "author",
+   "poemId": "xx_yanyan",
+   "difficulty": 1,
+   "prompt": "《燕燕（诗经·邶风·节选）》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "李贺",
+    "钱起",
+    "欧阳修",
+    "佚名"
+   ],
+   "explain": "《燕燕（诗经·邶风·节选）》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_yanyan-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "「瞻望弗及，泣涕如雨」写的是什么情景？",
+   "answer": "目送远行人直到看不见，泪落如雨",
+   "options": [
+    "目送远行人直到看不见，泪落如雨",
+    "看风景遇上下雨",
+    "眼睛进了沙子",
+    "在等人吃饭"
+   ],
+   "explain": "「弗及」是望不见了，送别之情在此达到顶点。"
+  },
+  {
+   "id": "xx_yanyan-scene-1",
+   "type": "scene",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "「燕燕于飞，差池其羽」的双燕在诗中的作用是？",
+   "answer": "以双燕齐飞反衬离别的孤单",
+   "options": [
+    "以双燕齐飞反衬离别的孤单",
+    "描写春天的景色",
+    "说明燕子筑巢",
+    "提醒天气变化"
+   ],
+   "explain": "燕子成双，人却离散，以乐景衬哀情。"
+  },
+  {
+   "id": "xx_yanyan-judge-1",
+   "type": "judge",
+   "poemId": "xx_yanyan",
+   "difficulty": 1,
+   "prompt": "判断：「远送于野」是《燕燕（诗经·邶风·节选）》中的句子。",
+   "claimLine": "远送于野",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「远送于野」确为《燕燕（诗经·邶风·节选）》中的句子。"
+  },
+  {
+   "id": "xx_yanyan-judge-2",
+   "type": "judge",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《燕燕（诗经·邶风·节选）》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《燕燕（诗经·邶风·节选）》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_yanyan-order-1",
+   "type": "order",
+   "poemId": "xx_yanyan",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《燕燕（诗经·邶风·节选）》",
+   "answer": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "items": [
+    "之子于归",
+    "远送于野",
+    "燕燕于飞",
+    "泣涕如雨"
+   ],
+   "options": [
+    "之子于归",
+    "远送于野",
+    "燕燕于飞",
+    "泣涕如雨"
+   ],
+   "explain": "《燕燕（诗经·邶风·节选）》原诗顺序为：燕燕于飞 → 之子于归 → 远送于野 → 泣涕如雨。"
+  },
+  {
+   "id": "xx_yanyan-trans-1",
+   "type": "trans",
+   "poemId": "xx_yanyan",
+   "difficulty": 3,
+   "prompt": "一直送到郊野之外",
+   "answer": "远送于野",
+   "options": [
+    "置之河之侧兮",
+    "远送于野",
+    "河水清且沦猗",
+    "说怿女美"
+   ],
+   "explain": "对应「之子于归，远送于野」：送嫁送到郊野，情意难舍。"
+  },
+  {
+   "id": "xx_jingnv-next-1",
+   "type": "next",
+   "poemId": "xx_jingnv",
+   "difficulty": 1,
+   "prompt": "静女其姝，______。",
+   "answer": "俟我于城隅",
+   "options": [
+    "俟我于城隅",
+    "呦呦鹿鸣，食野之芩",
+    "此何人哉",
+    "乐土乐土，爰得我所"
+   ],
+   "explain": "出自《静女》：「静女其姝，俟我于城隅」，「俟我于城隅」紧承上句。"
+  },
+  {
+   "id": "xx_jingnv-next-2",
+   "type": "next",
+   "poemId": "xx_jingnv",
+   "difficulty": 1,
+   "prompt": "贻我彤管，______。",
+   "answer": "彤管有炜",
+   "options": [
+    "彤管有炜",
+    "坎坎伐辐兮",
+    "杨柳依依",
+    "自伯之东"
+   ],
+   "explain": "出自《静女》：「贻我彤管，彤管有炜」，「彤管有炜」紧承上句。"
+  },
+  {
+   "id": "xx_jingnv-next-3",
+   "type": "next",
+   "poemId": "xx_jingnv",
+   "difficulty": 1,
+   "prompt": "匪女之为美，______。",
+   "answer": "美人之贻",
+   "options": [
+    "为王前驱",
+    "美人之贻",
+    "鸡栖于桀",
+    "不稼不穑，胡取禾三百廛兮"
+   ],
+   "explain": "出自《静女》：「匪女之为美，美人之贻」，「美人之贻」紧承上句。"
+  },
+  {
+   "id": "xx_jingnv-fill-1",
+   "type": "fill",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "□首踟蹰",
+   "answer": "搔",
+   "options": [
+    "摇",
+    "低",
+    "挠",
+    "搔",
+    "扶",
+    "抓"
+   ],
+   "explain": "出自《诗经·邶风·静女》：「搔首踟蹰」，「搔」写抓耳挠腮的焦急情态。"
+  },
+  {
+   "id": "xx_jingnv-fill-2",
+   "type": "fill",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "美人之□",
+   "answer": "贻",
+   "options": [
+    "贻",
+    "予",
+    "赠",
+    "遗",
+    "送",
+    "馈"
+   ],
+   "explain": "出自《诗经·邶风·静女》末句：「美人之贻」，「贻」是赠送。"
+  },
+  {
+   "id": "xx_jingnv-author-1",
+   "type": "author",
+   "poemId": "xx_jingnv",
+   "difficulty": 1,
+   "prompt": "《静女》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "孟浩然",
+    "张继",
+    "佚名",
+    "贺知章"
+   ],
+   "explain": "《静女》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_jingnv-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "「匪女之为美，美人之贻」的意思是？",
+   "answer": "不是茅草本身美，而是因为美人所赠",
+   "options": [
+    "不是茅草本身美，而是因为美人所赠",
+    "美人长得比茅草美",
+    "茅草可以治病",
+    "牧场的草很茂盛"
+   ],
+   "explain": "物以人美：因是心上人所赠，寻常茅草也变得美好。"
+  },
+  {
+   "id": "xx_jingnv-scene-1",
+   "type": "scene",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "「俟我于城隅」的约会地点是？",
+   "answer": "城角（城隅）",
+   "options": [
+    "城角（城隅）",
+    "河边",
+    "牧场",
+    "宫中"
+   ],
+   "explain": "「城隅」即城之角落，是两人相约之处。"
+  },
+  {
+   "id": "xx_jingnv-judge-1",
+   "type": "judge",
+   "poemId": "xx_jingnv",
+   "difficulty": 1,
+   "prompt": "判断：「彤管有炜」是《静女》中的句子。",
+   "claimLine": "彤管有炜",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「彤管有炜」确为《静女》中的句子。"
+  },
+  {
+   "id": "xx_jingnv-judge-2",
+   "type": "judge",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《静女》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《静女》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_jingnv-order-1",
+   "type": "order",
+   "poemId": "xx_jingnv",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《静女》",
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "items": [
+    "静女其姝",
+    "静女其娈",
+    "说怿女美",
+    "美人之贻"
+   ],
+   "options": [
+    "静女其姝",
+    "静女其娈",
+    "说怿女美",
+    "美人之贻"
+   ],
+   "explain": "《静女》原诗顺序为：静女其姝 → 静女其娈 → 说怿女美 → 美人之贻。"
+  },
+  {
+   "id": "xx_jingnv-trans-1",
+   "type": "trans",
+   "poemId": "xx_jingnv",
+   "difficulty": 3,
+   "prompt": "她故意躲藏起来不让我看见",
+   "answer": "爱而不见",
+   "options": [
+    "日之夕矣，羊牛下括",
+    "不稼不穑，胡取禾三百廛兮",
+    "河水清且涟猗",
+    "爱而不见"
+   ],
+   "explain": "对应「爱而不见，搔首踟蹰」：女子躲藏，男子焦急徘徊。"
+  },
+  {
+   "id": "xx_shuoren-next-1",
+   "type": "next",
+   "poemId": "xx_shuoren",
+   "difficulty": 1,
+   "prompt": "手如柔荑，______。",
+   "answer": "肤如凝脂",
+   "options": [
+    "肤如凝脂",
+    "我有嘉宾，鼓瑟鼓琴",
+    "河水清且直猗",
+    "我有旨酒，嘉宾式燕以敖"
+   ],
+   "explain": "出自《硕人（诗经·卫风·节选）》：「手如柔荑，肤如凝脂」，「肤如凝脂」紧承上句。"
+  },
+  {
+   "id": "xx_shuoren-next-2",
+   "type": "next",
+   "poemId": "xx_shuoren",
+   "difficulty": 1,
+   "prompt": "领如蝤蛴，______。",
+   "answer": "齿如瓠犀",
+   "options": [
+    "谁适为容",
+    "说怿女美",
+    "置之河之侧兮",
+    "齿如瓠犀"
+   ],
+   "explain": "出自《硕人（诗经·卫风·节选）》：「领如蝤蛴，齿如瓠犀」，「齿如瓠犀」紧承上句。"
+  },
+  {
+   "id": "xx_shuoren-next-3",
+   "type": "next",
+   "poemId": "xx_shuoren",
+   "difficulty": 1,
+   "prompt": "巧笑倩兮，______。",
+   "answer": "美目盼兮",
+   "options": [
+    "美目盼兮",
+    "河水清且沦猗",
+    "中心摇摇",
+    "今我来思"
+   ],
+   "explain": "出自《硕人（诗经·卫风·节选）》：「巧笑倩兮，美目盼兮」，「美目盼兮」紧承上句。"
+  },
+  {
+   "id": "xx_shuoren-fill-1",
+   "type": "fill",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "肤如□脂",
+   "answer": "凝",
+   "options": [
+    "雪",
+    "冰",
+    "冻",
+    "膏",
+    "玉",
+    "凝"
+   ],
+   "explain": "出自《诗经·卫风·硕人》：「肤如凝脂」，「凝脂」写皮肤白润如凝冻的脂膏。"
+  },
+  {
+   "id": "xx_shuoren-fill-2",
+   "type": "fill",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "巧笑□兮",
+   "answer": "倩",
+   "options": [
+    "嫣",
+    "甜",
+    "倩",
+    "粲",
+    "美",
+    "媚"
+   ],
+   "explain": "出自《诗经·卫风·硕人》：「巧笑倩兮」，「倩」写笑靥美好动人。"
+  },
+  {
+   "id": "xx_shuoren-author-1",
+   "type": "author",
+   "poemId": "xx_shuoren",
+   "difficulty": 1,
+   "prompt": "《硕人（诗经·卫风·节选）》的作者是？",
+   "answer": "佚名",
+   "options": [
+    "李益",
+    "张可久",
+    "杜牧",
+    "佚名"
+   ],
+   "explain": "《硕人（诗经·卫风·节选）》的作者是佚名（先秦）。"
+  },
+  {
+   "id": "xx_shuoren-meaning-1",
+   "type": "meaning",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "「螓首蛾眉」写的是什么？",
+   "answer": "额头方正、眉毛弯细",
+   "options": [
+    "额头方正、眉毛弯细",
+    "螞蚁和蛾子",
+    "头饰和眉笔",
+    "发型的名称"
+   ],
+   "explain": "螓（蝉的一种）首方正喻额，蛾眉细长喻眉。"
+  },
+  {
+   "id": "xx_shuoren-scene-1",
+   "type": "scene",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "节选部分描写的是哪位人物的美貌？",
+   "answer": "卫庄姜（新嫁的庄姜夫人）",
+   "options": [
+    "卫庄姜（新嫁的庄姜夫人）",
+    "西施",
+    "王昭君",
+    "杨贵妃"
+   ],
+   "explain": "《硕人》写卫庄公夫人庄姜出嫁的美貌与排场。"
+  },
+  {
+   "id": "xx_shuoren-judge-1",
+   "type": "judge",
+   "poemId": "xx_shuoren",
+   "difficulty": 1,
+   "prompt": "判断：「齿如瓠犀」是《硕人（诗经·卫风·节选）》中的句子。",
+   "claimLine": "齿如瓠犀",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「齿如瓠犀」确为《硕人（诗经·卫风·节选）》中的句子。"
+  },
+  {
+   "id": "xx_shuoren-judge-2",
+   "type": "judge",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "判断：「呦呦鹿鸣，食野之苹」是《硕人（诗经·卫风·节选）》中的句子。",
+   "claimLine": "呦呦鹿鸣，食野之苹",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「呦呦鹿鸣，食野之苹」并非《硕人（诗经·卫风·节选）》中的句子，它出自《鹿鸣》（佚名）。"
+  },
+  {
+   "id": "xx_shuoren-order-1",
+   "type": "order",
+   "poemId": "xx_shuoren",
+   "difficulty": 2,
+   "prompt": "把下面四句按原诗顺序排好：《硕人（诗经·卫风·节选）》",
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "items": [
+    "美目盼兮",
+    "螓首蛾眉",
+    "领如蝤蛴",
+    "手如柔荑"
+   ],
+   "options": [
+    "美目盼兮",
+    "螓首蛾眉",
+    "领如蝤蛴",
+    "手如柔荑"
+   ],
+   "explain": "《硕人（诗经·卫风·节选）》原诗顺序为：手如柔荑 → 领如蝤蛴 → 螓首蛾眉 → 美目盼兮。"
+  },
+  {
+   "id": "xx_shuoren-trans-1",
+   "type": "trans",
+   "poemId": "xx_shuoren",
+   "difficulty": 3,
+   "prompt": "美丽的眼睛顾盼生辉",
+   "answer": "美目盼兮",
+   "options": [
+    "首如飞蓬",
+    "肤如凝脂",
+    "君子是则是效",
+    "美目盼兮"
+   ],
+   "explain": "对应「巧笑倩兮，美目盼兮」：由静态摹写转为动态神采。"
+  }
+ ],
+ "skipped": []
+}

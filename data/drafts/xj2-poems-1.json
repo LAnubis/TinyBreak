@@ -1,0 +1,1267 @@
+{
+ "stage": "初中",
+ "poems": [
+  {
+   "id": "xj2_yyjds",
+   "title": "月夜忆舍弟",
+   "author": "杜甫",
+   "dynasty": "唐",
+   "stage": "初中",
+   "theme": [
+    "思乡",
+    "战乱",
+    "月"
+   ],
+   "lines": [
+    "戍鼓断人行",
+    "边秋一雁声",
+    "露从今夜白",
+    "月是故乡明",
+    "有弟皆分散",
+    "无家问死生",
+    "寄书长不达",
+    "况乃未休兵"
+   ],
+   "pinyinLines": [
+    "shù gǔ duàn rén xíng",
+    "biān qiū yí yàn shēng",
+    "lù cóng jīn yè bái",
+    "yuè shì gù xiāng míng",
+    "yǒu dì jiē fēn sàn",
+    "wú jiā wèn sǐ shēng",
+    "jì shū cháng bù dá",
+    "kuàng nǎi wèi xiū bīng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "戍鼓",
+     "gloss": "戍楼上的更鼓，鼓响后道路禁止通行。"
+    },
+    {
+     "word": "露从今夜白",
+     "gloss": "意为今夜恰逢白露节气，露水因节气而白。"
+    },
+    {
+     "word": "长不达",
+     "gloss": "总是送不到。长，总是、一直。"
+    }
+   ],
+   "translation": "戍楼上的更鼓响起，路上断了行人；边地秋夜，只听得一只孤雁的哀鸣。今夜恰逢白露，露水因节气而白，月亮却还是故乡的最明亮。兄弟们都已离散，家园残破，彼此不知死生。寄出的家书总是送不到，何况战事还没有停歇。",
+   "appreciation": "「月是故乡明」明明是同一轮月，偏说故乡的更亮，把思念说得不讲理又极真切；前四句写一夜之景，后四句推向乱世离散的五处乡心。",
+   "sources": [
+    "维基文库·全唐诗·杜甫（https://zh.wikisource.org/wiki/全唐诗）",
+    "识典古籍·月夜忆舍弟（https://www.shidianguji.com/）"
+   ]
+  },
+  {
+   "id": "xj2_csgjz",
+   "title": "长沙过贾谊宅",
+   "author": "刘长卿",
+   "dynasty": "唐",
+   "stage": "初中",
+   "theme": [
+    "怀古",
+    "贬谪"
+   ],
+   "lines": [
+    "三年谪宦此栖迟",
+    "万古惟留楚客悲",
+    "秋草独寻人去后",
+    "寒林空见日斜时",
+    "汉文有道恩犹薄",
+    "湘水无情吊岂知",
+    "寂寂江山摇落处",
+    "怜君何事到天涯"
+   ],
+   "pinyinLines": [
+    "sān nián zhé huàn cǐ qī chí",
+    "wàn gǔ wéi liú chǔ kè bēi",
+    "qiū cǎo dú xún rén qù hòu",
+    "hán lín kōng jiàn rì xié shí",
+    "hàn wén yǒu dào ēn yóu bó",
+    "xiāng shuǐ wú qíng diào qǐ zhī",
+    "jì jì jiāng shān yáo luò chù",
+    "lián jūn hé shì dào tiān yá"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "谪宦",
+     "gloss": "被贬官外放。"
+    },
+    {
+     "word": "栖迟",
+     "gloss": "居留、停留，这里指贬居长沙的落寞处境。"
+    },
+    {
+     "word": "楚客",
+     "gloss": "客居楚地的人，指贾谊，也暗含诗人自己。"
+    }
+   ],
+   "translation": "贾谊被贬长沙居留三年，万古以来只留下楚客的悲哀。我在秋草中独自寻访他离去后的旧宅，只见寒林中夕阳空自西斜。汉文帝是有道明君，对贾谊的恩情尚且淡薄；湘水无情，怎能理解当年凭吊屈原的心意。江山寂寥、草木摇落之处，可叹你为何被贬到这天涯之地。",
+   "appreciation": "句句写贾谊，也句句是自况：「恩犹薄」把怨意压在「有道」二字上，秋草寒林的空景里，两个贬谪之人隔着百年互相对望。",
+   "sources": [
+    "维基文库·全唐诗·刘长卿（https://zh.wikisource.org/wiki/全唐诗）",
+    "识典古籍·长沙过贾谊宅（https://www.shidianguji.com/）"
+   ]
+  },
+  {
+   "id": "xj2_xycd",
+   "title": "咸阳城东楼",
+   "author": "许浑",
+   "dynasty": "唐",
+   "stage": "初中",
+   "theme": [
+    "怀古",
+    "羁旅"
+   ],
+   "lines": [
+    "一上高城万里愁",
+    "蒹葭杨柳似汀洲",
+    "溪云初起日沉阁",
+    "山雨欲来风满楼",
+    "鸟下绿芜秦苑夕",
+    "蝉鸣黄叶汉宫秋",
+    "行人莫问当年事",
+    "故国东来渭水流"
+   ],
+   "pinyinLines": [
+    "yī shàng gāo chéng wàn lǐ chóu",
+    "jiān jiā yáng liǔ sì tīng zhōu",
+    "xī yún chū qǐ rì chén gé",
+    "shān yǔ yù lái fēng mǎn lóu",
+    "niǎo xià lǜ wú qín yuàn xī",
+    "chán míng huáng yè hàn gōng qiū",
+    "xíng rén mò wèn dāng nián shì",
+    "gù guó dōng lái wèi shuǐ liú"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "蒹葭",
+     "gloss": "芦苇。"
+    },
+    {
+     "word": "绿芜",
+     "gloss": "杂草丛生的绿地。"
+    },
+    {
+     "word": "故国",
+     "gloss": "指秦汉以来的旧都咸阳一带。"
+    }
+   ],
+   "translation": "一登上高高的城楼，万里乡愁涌上心头；眼前的蒹葭杨柳，仿佛故乡的汀洲。溪边云层初起，夕阳沉入楼阁之后；山雨将要来临，满楼都是萧瑟的风声。鸟儿飞下绿芜丛生的秦宫旧苑，黄叶间蝉声鸣响着汉宫的秋意。行人啊莫要再问当年旧事，秦汉的旧都早已不在，只有渭水依旧向东流去。",
+   "appreciation": "「山雨欲来风满楼」既写眼前天气骤变，也成了天下将乱的预感；由秦苑汉宫的夕照秋声收束到一江东流水，愁绪有了历史的纵深。",
+   "sources": [
+    "维基文库·全唐诗·许浑（https://zh.wikisource.org/wiki/全唐诗）",
+    "统编教材·九年级上册课外古诗词诵读·咸阳城东楼（https://book.cppinfo.cn/）"
+   ]
+  },
+  {
+   "id": "xj2_xxz",
+   "title": "行香子（树绕村庄）",
+   "author": "秦观",
+   "dynasty": "宋",
+   "stage": "初中",
+   "theme": [
+    "田园",
+    "春景"
+   ],
+   "lines": [
+    "树绕村庄",
+    "水满陂塘",
+    "倚东风、豪兴徜徉",
+    "小园几许",
+    "收尽春光",
+    "有桃花红",
+    "李花白",
+    "菜花黄",
+    "远远围墙",
+    "隐隐茅堂",
+    "飏青旗、流水桥旁",
+    "偶然乘兴、步过东冈",
+    "正莺儿啼",
+    "燕儿舞",
+    "蝶儿忙"
+   ],
+   "pinyinLines": [
+    "shù rào cūn zhuāng",
+    "shuǐ mǎn bēi táng",
+    "yǐ dōng fēng、háo xìng cháng yáng",
+    "xiǎo yuán jǐ xǔ",
+    "shōu jìn chūn guāng",
+    "yǒu táo huā hóng",
+    "lǐ huā bái",
+    "cài huā huáng",
+    "yuǎn yuǎn wéi qiáng",
+    "yǐn yǐn máo táng",
+    "yáng qīng qí、liú shuǐ qiáo páng",
+    "ǒu rán chéng xìng、bù guò dōng gāng",
+    "zhèng yīng ér tí",
+    "yàn ér wǔ",
+    "dié ér máng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "陂塘",
+     "gloss": "池塘。陂，bēi，池塘。"
+    },
+    {
+     "word": "徜徉",
+     "gloss": "自由自在地来回走动。"
+    },
+    {
+     "word": "飏青旗",
+     "gloss": "飘扬着青色的酒旗。飏，飞扬、飘扬。"
+    }
+   ],
+   "translation": "绿树环绕着村庄，池塘里春水涨满。迎着东风，我兴致正浓地四处漫游。小小的园子能有多大，却收尽了满园春光：有红艳的桃花，雪白的李花，金黄的菜花。远远一带围墙，隐隐几间茅堂，青色的酒旗在流水小桥旁飘扬。偶然乘着兴致，缓步走过东边的山冈，正是黄莺啼叫、燕子飞舞、蝴蝶忙碌的时节。",
+   "appreciation": "全用白描铺排颜色：桃花红、李花白、菜花黄，再以莺啼、燕舞、蝶忙收尾，动词一路轻快，把春游的兴致写得看得见。",
+   "sources": [
+    "维基文库·全宋词·秦观（https://zh.wikisource.org/wiki/全宋词）",
+    "学习强国·每日鉴赏《行香子·树绕村庄》（https://article.xuexi.cn/）"
+   ]
+  },
+  {
+   "id": "xj2_ljyz",
+   "title": "临江仙·滚滚长江东逝水",
+   "author": "杨慎",
+   "dynasty": "明",
+   "stage": "初中",
+   "theme": [
+    "怀古",
+    "咏史"
+   ],
+   "lines": [
+    "滚滚长江东逝水",
+    "浪花淘尽英雄",
+    "是非成败转头空",
+    "青山依旧在",
+    "几度夕阳红",
+    "白发渔樵江渚上",
+    "惯看秋月春风",
+    "一壶浊酒喜相逢",
+    "古今多少事",
+    "都付笑谈中"
+   ],
+   "pinyinLines": [
+    "gǔn gǔn cháng jiāng dōng shì shuǐ",
+    "làng huā táo jìn yīng xióng",
+    "shì fēi chéng bài zhuǎn tóu kōng",
+    "qīng shān yī jiù zài",
+    "jǐ dù xī yáng hóng",
+    "bái fà yú qiáo jiāng zhǔ shàng",
+    "guàn kàn qiū yuè chūn fēng",
+    "yī hú zhuó jiǔ xǐ xiāng féng",
+    "gǔ jīn duō shǎo shì",
+    "dōu fù xiào tán zhōng"
+   ],
+   "variants": [],
+   "notes": [
+    {
+     "word": "淘尽",
+     "gloss": "冲洗干净、洗尽。"
+    },
+    {
+     "word": "渔樵",
+     "gloss": "渔夫和樵夫，指隐居不问世事的普通人。"
+    },
+    {
+     "word": "浊酒",
+     "gloss": "未经过滤的米酒。"
+    }
+   ],
+   "translation": "滚滚长江向东流去，多少英雄像浪花一样被冲洗干净。是与非、成与败，转头看去都是空。只有青山依旧存在，夕阳一次次染红天际。白发的渔夫樵夫在江边小洲上，早已看惯了秋月春风。难得老友相逢，一壶浊酒足以欢畅。古往今来多少兴亡事，都交付给渔樵的笑谈之中。",
+   "appreciation": "上片把英雄业绩放进江水、夕阳的永恒背景里，下片由渔樵笑谈收束；此词原为杨慎《廿一史弹词》开场词，后被用作《三国演义》开篇。",
+   "sources": [
+    "维基文库·廿一史弹词·杨慎（https://zh.wikisource.org/wiki/廿一史彈詞）",
+    "识典古籍·临江仙·滚滚长江东逝水（https://www.shidianguji.com/）"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "xj2_yyjds-next-1",
+   "type": "next",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "戍鼓断人行，______。",
+   "answer": "边秋一雁声",
+   "options": [
+    "边秋一雁声",
+    "露从今夜白",
+    "遥怜故园菊",
+    "平沙万里绝人烟"
+   ],
+   "explain": "出自《月夜忆舍弟》第二句：「边秋一雁声」，写边地秋夜只闻孤雁哀鸣。"
+  },
+  {
+   "id": "xj2_yyjds-next-2",
+   "type": "next",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "露从今夜白，______。",
+   "answer": "月是故乡明",
+   "options": [
+    "月是故乡明",
+    "朱雀桥边野草花",
+    "长沟流月去无声",
+    "边秋一雁声"
+   ],
+   "explain": "出自《月夜忆舍弟》第四句：「月是故乡明」，写望月思乡。"
+  },
+  {
+   "id": "xj2_yyjds-next-3",
+   "type": "next",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "有弟皆分散，______。",
+   "answer": "无家问死生",
+   "options": [
+    "无家问死生",
+    "寄书长不达",
+    "山河千古在",
+    "泪落沾我衣"
+   ],
+   "explain": "出自《月夜忆舍弟》第六句：「无家问死生」，写战乱中兄弟离散、音讯断绝。"
+  },
+  {
+   "id": "xj2_yyjds-fill-1",
+   "type": "fill",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "月是故乡□",
+   "answer": "明",
+   "options": [
+    "明",
+    "亮",
+    "圆",
+    "清",
+    "白",
+    "光"
+   ],
+   "explain": "「月是故乡明」的「明」字写月色，偏说故乡月更亮，思乡之情因此更真切。"
+  },
+  {
+   "id": "xj2_yyjds-fill-2",
+   "type": "fill",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "露从今夜□",
+   "answer": "白",
+   "options": [
+    "白",
+    "清",
+    "冷",
+    "浓",
+    "重",
+    "明"
+   ],
+   "explain": "「露从今夜白」的「白」字点明白露节气，露白而月明，秋意更深。"
+  },
+  {
+   "id": "xj2_yyjds-author-1",
+   "type": "author",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "《月夜忆舍弟》的作者是？",
+   "answer": "杜甫",
+   "options": [
+    "杜甫",
+    "刘长卿",
+    "许浑",
+    "岑参"
+   ],
+   "explain": "《月夜忆舍弟》是杜甫安史乱中流寓秦州时所作。"
+  },
+  {
+   "id": "xj2_yyjds-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "「寄书长不达」的「长」是？",
+   "answer": "总是、一直",
+   "options": [
+    "总是、一直",
+    "长久地",
+    "路途很长",
+    "常常写信"
+   ],
+   "explain": "「长不达」意为家书总是寄不到，「长」是「总是、一直」。"
+  },
+  {
+   "id": "xj2_yyjds-judge-1",
+   "type": "judge",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "判断：「露从今夜白」是《月夜忆舍弟》中的句子。",
+   "claimLine": "露从今夜白",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《月夜忆舍弟》第三句，点明白露节气。"
+  },
+  {
+   "id": "xj2_yyjds-judge-2",
+   "type": "judge",
+   "poemId": "xj2_yyjds",
+   "difficulty": 1,
+   "prompt": "判断：「平沙万里绝人烟」是《月夜忆舍弟》中的句子。",
+   "claimLine": "平沙万里绝人烟",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「平沙万里绝人烟」出自岑参《碛中作》，不在《月夜忆舍弟》中。"
+  },
+  {
+   "id": "xj2_yyjds-order-1",
+   "type": "order",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "把《月夜忆舍弟》的下面四句按原诗顺序排好",
+   "items": [
+    "月是故乡明",
+    "戍鼓断人行",
+    "无家问死生",
+    "边秋一雁声"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "月是故乡明",
+    "戍鼓断人行",
+    "无家问死生",
+    "边秋一雁声"
+   ],
+   "explain": "原诗顺序：戍鼓断人行—边秋一雁声—月是故乡明—无家问死生。"
+  },
+  {
+   "id": "xj2_yyjds-trans-1",
+   "type": "trans",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "天上的月亮，还是故乡的那一轮最明亮。",
+   "answer": "月是故乡明",
+   "options": [
+    "月是故乡明",
+    "露从今夜白",
+    "边秋一雁声",
+    "此物最相思"
+   ],
+   "explain": "「月是故乡明」意为望月时总觉得故乡的月亮最亮，是思乡之情的移情写法。"
+  },
+  {
+   "id": "xj2_yyjds-scene-1",
+   "type": "scene",
+   "poemId": "xj2_yyjds",
+   "difficulty": 2,
+   "prompt": "「边秋一雁声」以一只孤雁的哀鸣写边地秋夜，烘托的是？",
+   "answer": "兄弟离散的孤寂",
+   "options": [
+    "兄弟离散的孤寂",
+    "边塞狩猎的热闹",
+    "雁阵南归的壮阔",
+    "节日团聚的欢乐"
+   ],
+   "explain": "出自《月夜忆舍弟》第二句，孤雁失群正像乱中离散的兄弟。"
+  },
+  {
+   "id": "xj2_csgjz-next-1",
+   "type": "next",
+   "poemId": "xj2_csgjz",
+   "difficulty": 1,
+   "prompt": "三年谪宦此栖迟，______。",
+   "answer": "万古惟留楚客悲",
+   "options": [
+    "万古惟留楚客悲",
+    "秋草独寻人去后",
+    "故国东来渭水流",
+    "倚东风、豪兴徜徉"
+   ],
+   "explain": "出自《长沙过贾谊宅》第二句：「万古惟留楚客悲」，写贾谊贬居长沙的千古悲哀。"
+  },
+  {
+   "id": "xj2_csgjz-next-2",
+   "type": "next",
+   "poemId": "xj2_csgjz",
+   "difficulty": 1,
+   "prompt": "秋草独寻人去后，______。",
+   "answer": "寒林空见日斜时",
+   "options": [
+    "寒林空见日斜时",
+    "怜君何事到天涯",
+    "汉文有道恩犹薄",
+    "月明直见嵩山雪"
+   ],
+   "explain": "出自《长沙过贾谊宅》第四句，写寻访旧宅只见秋林斜日的空寂。"
+  },
+  {
+   "id": "xj2_csgjz-next-3",
+   "type": "next",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "寂寂江山摇落处，______。",
+   "answer": "怜君何事到天涯",
+   "options": [
+    "怜君何事到天涯",
+    "湘水无情吊岂知",
+    "寒林空见日斜时",
+    "白云千载空悠悠"
+   ],
+   "explain": "出自《长沙过贾谊宅》末句，以问句收束，怜贾谊亦自怜。"
+  },
+  {
+   "id": "xj2_csgjz-fill-1",
+   "type": "fill",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "秋草独寻人去□",
+   "answer": "后",
+   "options": [
+    "后",
+    "处",
+    "尽",
+    "远",
+    "晚",
+    "罢"
+   ],
+   "explain": "「秋草独寻人去后」的「后」字点明贾谊已去，只剩旧宅可寻。"
+  },
+  {
+   "id": "xj2_csgjz-fill-2",
+   "type": "fill",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "寒林空见日□时",
+   "answer": "斜",
+   "options": [
+    "斜",
+    "落",
+    "沉",
+    "低",
+    "暮",
+    "西"
+   ],
+   "explain": "「寒林空见日斜时」的「斜」字写夕阳西斜，衬出旧宅的空寂。"
+  },
+  {
+   "id": "xj2_csgjz-author-1",
+   "type": "author",
+   "poemId": "xj2_csgjz",
+   "difficulty": 1,
+   "prompt": "《长沙过贾谊宅》的作者是？",
+   "answer": "刘长卿",
+   "options": [
+    "刘长卿",
+    "杜甫",
+    "贾岛",
+    "李益"
+   ],
+   "explain": "《长沙过贾谊宅》是唐代诗人刘长卿贬谪途中过贾谊旧宅所作。"
+  },
+  {
+   "id": "xj2_csgjz-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "「万古惟留楚客悲」的「楚客」在诗中指？",
+   "answer": "客居楚地的贾谊",
+   "options": [
+    "客居楚地的贾谊",
+    "楚地的游客",
+    "楚国的侠客",
+    "送别的客人"
+   ],
+   "explain": "「楚客」指被贬客居长沙的贾谊，也暗含诗人自况。"
+  },
+  {
+   "id": "xj2_csgjz-judge-1",
+   "type": "judge",
+   "poemId": "xj2_csgjz",
+   "difficulty": 1,
+   "prompt": "判断：「三年谪宦此栖迟」是《长沙过贾谊宅》中的句子。",
+   "claimLine": "三年谪宦此栖迟",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《长沙过贾谊宅》首句，写贾谊被贬长沙三年。"
+  },
+  {
+   "id": "xj2_csgjz-judge-2",
+   "type": "judge",
+   "poemId": "xj2_csgjz",
+   "difficulty": 1,
+   "prompt": "判断：「古道西风瘦马」是《长沙过贾谊宅》中的句子。",
+   "claimLine": "古道西风瘦马",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「古道西风瘦马」出自马致远《天净沙·秋思》，不在《长沙过贾谊宅》中。"
+  },
+  {
+   "id": "xj2_csgjz-order-1",
+   "type": "order",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "把《长沙过贾谊宅》的下面四句按原诗顺序排好",
+   "items": [
+    "寒林空见日斜时",
+    "怜君何事到天涯",
+    "三年谪宦此栖迟",
+    "秋草独寻人去后"
+   ],
+   "answer": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "options": [
+    "寒林空见日斜时",
+    "怜君何事到天涯",
+    "三年谪宦此栖迟",
+    "秋草独寻人去后"
+   ],
+   "explain": "原诗顺序：三年谪宦此栖迟—秋草独寻人去后—寒林空见日斜时—怜君何事到天涯。"
+  },
+  {
+   "id": "xj2_csgjz-trans-1",
+   "type": "trans",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "只见寒林之中，夕阳空自西斜，旧宅已无故人。",
+   "answer": "寒林空见日斜时",
+   "options": [
+    "寒林空见日斜时",
+    "秋草独寻人去后",
+    "长沟流月去无声",
+    "月明直见嵩山雪"
+   ],
+   "explain": "「寒林空见日斜时」意为只见寒林斜日，人去宅空。"
+  },
+  {
+   "id": "xj2_csgjz-scene-1",
+   "type": "scene",
+   "poemId": "xj2_csgjz",
+   "difficulty": 2,
+   "prompt": "「秋草独寻人去后，寒林空见日斜时」营造的氛围是？",
+   "answer": "萧条冷落的秋暮",
+   "options": [
+    "萧条冷落的秋暮",
+    "热闹繁华的街市",
+    "生机勃勃的春野",
+    "宁静祥和的田园"
+   ],
+   "explain": "两句以秋草、寒林、斜日构成冷落空寂的图景，衬人去宅空。"
+  },
+  {
+   "id": "xj2_xycd-next-1",
+   "type": "next",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "一上高城万里愁，______。",
+   "answer": "蒹葭杨柳似汀洲",
+   "options": [
+    "蒹葭杨柳似汀洲",
+    "溪云初起日沉阁",
+    "水满陂塘",
+    "月明直见嵩山雪"
+   ],
+   "explain": "出自《咸阳城东楼》第二句：「蒹葭杨柳似汀洲」，写登楼远望勾起乡愁。"
+  },
+  {
+   "id": "xj2_xycd-next-2",
+   "type": "next",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "溪云初起日沉阁，______。",
+   "answer": "山雨欲来风满楼",
+   "options": [
+    "山雨欲来风满楼",
+    "鸟下绿芜秦苑夕",
+    "故国东来渭水流",
+    "蝉鸣黄叶汉宫秋"
+   ],
+   "explain": "出自《咸阳城东楼》第四句，写云起日沉、风雨将至的满楼风声。"
+  },
+  {
+   "id": "xj2_xycd-next-3",
+   "type": "next",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "鸟下绿芜秦苑夕，______。",
+   "answer": "蝉鸣黄叶汉宫秋",
+   "options": [
+    "蝉鸣黄叶汉宫秋",
+    "行人莫问当年事",
+    "溪云初起日沉阁",
+    "长烟落日孤城闭"
+   ],
+   "explain": "出自《咸阳城东楼》第六句，以秦苑汉宫的夕照秋声写古都衰败。"
+  },
+  {
+   "id": "xj2_xycd-fill-1",
+   "type": "fill",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "山雨欲来风满□",
+   "answer": "楼",
+   "options": [
+    "楼",
+    "城",
+    "窗",
+    "堂",
+    "阁",
+    "台"
+   ],
+   "explain": "「山雨欲来风满楼」的「楼」字收住全句，风雨欲来先有满楼风声。"
+  },
+  {
+   "id": "xj2_xycd-fill-2",
+   "type": "fill",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "溪云初起日沉□",
+   "answer": "阁",
+   "options": [
+    "阁",
+    "楼",
+    "山",
+    "落",
+    "西",
+    "城"
+   ],
+   "explain": "「溪云初起日沉阁」的「阁」字写夕阳沉入楼阁之后，天色骤变。"
+  },
+  {
+   "id": "xj2_xycd-author-1",
+   "type": "author",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "《咸阳城东楼》的作者是？",
+   "answer": "许浑",
+   "options": [
+    "许浑",
+    "杜牧",
+    "李商隐",
+    "温庭筠"
+   ],
+   "explain": "《咸阳城东楼》是晚唐诗人许浑登咸阳城楼所作的七律。"
+  },
+  {
+   "id": "xj2_xycd-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "「山雨欲来风满楼」的「欲」是？",
+   "answer": "将要",
+   "options": [
+    "将要",
+    "想要",
+    "好像",
+    "正在"
+   ],
+   "explain": "「欲」是「将要」，写山雨未到而风先满楼。"
+  },
+  {
+   "id": "xj2_xycd-judge-1",
+   "type": "judge",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "判断：「山雨欲来风满楼」是《咸阳城东楼》中的句子。",
+   "claimLine": "山雨欲来风满楼",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《咸阳城东楼》第四句，是脍炙人口的名句。"
+  },
+  {
+   "id": "xj2_xycd-judge-2",
+   "type": "judge",
+   "poemId": "xj2_xycd",
+   "difficulty": 1,
+   "prompt": "判断：「千树万树梨花开」是《咸阳城东楼》中的句子。",
+   "claimLine": "千树万树梨花开",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「千树万树梨花开」出自岑参《白雪歌送武判官归京》，不在《咸阳城东楼》中。"
+  },
+  {
+   "id": "xj2_xycd-order-1",
+   "type": "order",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "把《咸阳城东楼》的下面四句按原诗顺序排好",
+   "items": [
+    "山雨欲来风满楼",
+    "一上高城万里愁",
+    "蝉鸣黄叶汉宫秋",
+    "溪云初起日沉阁"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "山雨欲来风满楼",
+    "一上高城万里愁",
+    "蝉鸣黄叶汉宫秋",
+    "溪云初起日沉阁"
+   ],
+   "explain": "原诗顺序：一上高城万里愁—溪云初起日沉阁—山雨欲来风满楼—蝉鸣黄叶汉宫秋。"
+  },
+  {
+   "id": "xj2_xycd-trans-1",
+   "type": "trans",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "溪边的云刚刚涌起，夕阳已经沉落在楼阁之后。",
+   "answer": "溪云初起日沉阁",
+   "options": [
+    "溪云初起日沉阁",
+    "山雨欲来风满楼",
+    "故国东来渭水流",
+    "隐隐飞桥隔野烟"
+   ],
+   "explain": "「溪云初起日沉阁」意为云起日沉，写暮色骤然变暗。"
+  },
+  {
+   "id": "xj2_xycd-scene-1",
+   "type": "scene",
+   "poemId": "xj2_xycd",
+   "difficulty": 2,
+   "prompt": "「鸟下绿芜秦苑夕，蝉鸣黄叶汉宫秋」写的是哪一带古都的衰败景象？",
+   "answer": "秦汉旧都咸阳一带",
+   "options": [
+    "秦汉旧都咸阳一带",
+    "六朝金粉的金陵",
+    "东汉都城洛阳",
+    "南宋都城临安"
+   ],
+   "explain": "秦苑、汉宫都指咸阳旧都的遗迹，与诗题「咸阳城东楼」相扣。"
+  },
+  {
+   "id": "xj2_xxz-next-1",
+   "type": "next",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "树绕村庄，______。",
+   "answer": "水满陂塘",
+   "options": [
+    "水满陂塘",
+    "小园几许",
+    "收尽春光",
+    "隐隐茅堂"
+   ],
+   "explain": "出自《行香子（树绕村庄）》第二句：「水满陂塘」，写村庄春水涨满。"
+  },
+  {
+   "id": "xj2_xxz-next-2",
+   "type": "next",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "小园几许，______。",
+   "answer": "收尽春光",
+   "options": [
+    "收尽春光",
+    "有桃花红",
+    "远远围墙",
+    "正莺儿啼"
+   ],
+   "explain": "出自《行香子（树绕村庄）》第五句：「收尽春光」，写小园春色满溢。"
+  },
+  {
+   "id": "xj2_xxz-next-3",
+   "type": "next",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "有桃花红，______。",
+   "answer": "李花白",
+   "options": [
+    "李花白",
+    "菜花黄",
+    "蝶儿忙",
+    "燕儿舞"
+   ],
+   "explain": "出自《行香子（树绕村庄）》第七句：「李花白」，与桃花、菜花共成三色。"
+  },
+  {
+   "id": "xj2_xxz-fill-1",
+   "type": "fill",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "水满陂□",
+   "answer": "塘",
+   "options": [
+    "塘",
+    "池",
+    "湖",
+    "泽",
+    "溪",
+    "渠"
+   ],
+   "explain": "「水满陂塘」的「塘」字写池塘春水盈满，点出春到水乡。"
+  },
+  {
+   "id": "xj2_xxz-fill-2",
+   "type": "fill",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "收尽春□",
+   "answer": "光",
+   "options": [
+    "光",
+    "色",
+    "意",
+    "景",
+    "风",
+    "华"
+   ],
+   "explain": "「收尽春光」的「光」字总写小园春色之盛。"
+  },
+  {
+   "id": "xj2_xxz-author-1",
+   "type": "author",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "《行香子（树绕村庄）》的作者是？",
+   "answer": "秦观",
+   "options": [
+    "秦观",
+    "苏轼",
+    "欧阳修",
+    "晏殊"
+   ],
+   "explain": "《行香子·树绕村庄》是北宋词人秦观的田园词。"
+  },
+  {
+   "id": "xj2_xxz-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "「倚东风、豪兴徜徉」的「徜徉」是？",
+   "answer": "自由自在地来回走动",
+   "options": [
+    "自由自在地来回走动",
+    "忧愁地徘徊不前",
+    "快步奔跑",
+    "停下休息"
+   ],
+   "explain": "「徜徉」意为自由自在地来回走动，写春游兴致之浓。"
+  },
+  {
+   "id": "xj2_xxz-judge-1",
+   "type": "judge",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "判断：「飏青旗、流水桥旁」是《行香子（树绕村庄）》中的句子。",
+   "claimLine": "飏青旗、流水桥旁",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《行香子（树绕村庄）》下片，写小桥流水旁飘着青色酒旗。"
+  },
+  {
+   "id": "xj2_xxz-judge-2",
+   "type": "judge",
+   "poemId": "xj2_xxz",
+   "difficulty": 1,
+   "prompt": "判断：「两个黄鹂鸣翠柳」是《行香子（树绕村庄）》中的句子。",
+   "claimLine": "两个黄鹂鸣翠柳",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「两个黄鹂鸣翠柳」出自杜甫《绝句》，不在《行香子（树绕村庄）》中。"
+  },
+  {
+   "id": "xj2_xxz-order-1",
+   "type": "order",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "把《行香子（树绕村庄）》的下面四句按原诗顺序排好",
+   "items": [
+    "收尽春光",
+    "树绕村庄",
+    "李花白",
+    "水满陂塘"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "收尽春光",
+    "树绕村庄",
+    "李花白",
+    "水满陂塘"
+   ],
+   "explain": "原词顺序：树绕村庄—水满陂塘—收尽春光—李花白。"
+  },
+  {
+   "id": "xj2_xxz-trans-1",
+   "type": "trans",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "小小的园子没有多大，却仿佛把全部春光都收进了园中。",
+   "answer": "收尽春光",
+   "options": [
+    "收尽春光",
+    "小园几许",
+    "蝶儿忙",
+    "遥怜故园菊"
+   ],
+   "explain": "「收尽春光」意为小园虽小却收尽满园春色。"
+  },
+  {
+   "id": "xj2_xxz-scene-1",
+   "type": "scene",
+   "poemId": "xj2_xxz",
+   "difficulty": 2,
+   "prompt": "「有桃花红，李花白，菜花黄」描绘的是什么时节的田园？",
+   "answer": "繁花竞放的春日",
+   "options": [
+    "繁花竞放的春日",
+    "落叶飘零的深秋",
+    "荷叶田田的盛夏",
+    "白雪皑皑的寒冬"
+   ],
+   "explain": "桃花、李花、菜花次第开放，正是春日田园的三色。"
+  },
+  {
+   "id": "xj2_ljyz-next-1",
+   "type": "next",
+   "poemId": "xj2_ljyz",
+   "difficulty": 1,
+   "prompt": "滚滚长江东逝水，______。",
+   "answer": "浪花淘尽英雄",
+   "options": [
+    "浪花淘尽英雄",
+    "是非成败转头空",
+    "青山依旧在",
+    "古今多少事"
+   ],
+   "explain": "出自《临江仙·滚滚长江东逝水》第二句：「浪花淘尽英雄」，以浪花喻英雄淘尽。"
+  },
+  {
+   "id": "xj2_ljyz-next-2",
+   "type": "next",
+   "poemId": "xj2_ljyz",
+   "difficulty": 1,
+   "prompt": "青山依旧在，______。",
+   "answer": "几度夕阳红",
+   "options": [
+    "几度夕阳红",
+    "惯看秋月春风",
+    "浪花淘尽英雄",
+    "都付笑谈中"
+   ],
+   "explain": "出自《临江仙·滚滚长江东逝水》第五句：「几度夕阳红」，青山夕阳对照人事皆空。"
+  },
+  {
+   "id": "xj2_ljyz-next-3",
+   "type": "next",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "一壶浊酒喜相逢，______。",
+   "answer": "古今多少事",
+   "options": [
+    "古今多少事",
+    "都付笑谈中",
+    "几度夕阳红",
+    "白发渔樵江渚上"
+   ],
+   "explain": "出自《临江仙·滚滚长江东逝水》第九句：「古今多少事」，转入笑谈收束。"
+  },
+  {
+   "id": "xj2_ljyz-fill-1",
+   "type": "fill",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "浪花淘尽英□",
+   "answer": "雄",
+   "options": [
+    "雄",
+    "豪",
+    "杰",
+    "才",
+    "俊",
+    "彦"
+   ],
+   "explain": "「浪花淘尽英雄」的「雄」字指英雄，被江浪淘尽。"
+  },
+  {
+   "id": "xj2_ljyz-fill-2",
+   "type": "fill",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "几度夕阳□",
+   "answer": "红",
+   "options": [
+    "红",
+    "明",
+    "落",
+    "残",
+    "圆",
+    "斜"
+   ],
+   "explain": "「几度夕阳红」的「红」字写夕阳染红天际，江山依旧。"
+  },
+  {
+   "id": "xj2_ljyz-author-1",
+   "type": "author",
+   "poemId": "xj2_ljyz",
+   "difficulty": 1,
+   "prompt": "《临江仙·滚滚长江东逝水》的作者是？",
+   "answer": "杨慎",
+   "options": [
+    "杨慎",
+    "陈与义",
+    "李煜",
+    "晏几道"
+   ],
+   "explain": "《临江仙·滚滚长江东逝水》是明代杨慎《廿一史弹词》的开场词。"
+  },
+  {
+   "id": "xj2_ljyz-meaning-1",
+   "type": "meaning",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "「惯看秋月春风」的「惯看」是？",
+   "answer": "看惯、看惯了",
+   "options": [
+    "看惯、看惯了",
+    "习惯性地看一眼",
+    "懒得去看",
+    "偷偷地看"
+   ],
+   "explain": "「惯看」即看惯了，写渔樵见惯春秋代序、世事变迁。"
+  },
+  {
+   "id": "xj2_ljyz-judge-1",
+   "type": "judge",
+   "poemId": "xj2_ljyz",
+   "difficulty": 1,
+   "prompt": "判断：「都付笑谈中」是《临江仙·滚滚长江东逝水》中的句子。",
+   "claimLine": "都付笑谈中",
+   "claimOk": true,
+   "answer": "对",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "出自《临江仙·滚滚长江东逝水》末句，古今事都付笑谈。"
+  },
+  {
+   "id": "xj2_ljyz-judge-2",
+   "type": "judge",
+   "poemId": "xj2_ljyz",
+   "difficulty": 1,
+   "prompt": "判断：「别时容易见时难」是《临江仙·滚滚长江东逝水》中的句子。",
+   "claimLine": "别时容易见时难",
+   "claimOk": false,
+   "answer": "错",
+   "options": [
+    "对",
+    "错"
+   ],
+   "explain": "「别时容易见时难」出自李煜《浪淘沙令（帘外雨潺潺）》，不在本词中。"
+  },
+  {
+   "id": "xj2_ljyz-order-1",
+   "type": "order",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "把《临江仙·滚滚长江东逝水》的下面四句按原诗顺序排好",
+   "items": [
+    "几度夕阳红",
+    "滚滚长江东逝水",
+    "古今多少事",
+    "浪花淘尽英雄"
+   ],
+   "answer": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "options": [
+    "几度夕阳红",
+    "滚滚长江东逝水",
+    "古今多少事",
+    "浪花淘尽英雄"
+   ],
+   "explain": "原词顺序：滚滚长江东逝水—浪花淘尽英雄—几度夕阳红—古今多少事。"
+  },
+  {
+   "id": "xj2_ljyz-trans-1",
+   "type": "trans",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "是与非、成与败，转头看去都是一场空。",
+   "answer": "是非成败转头空",
+   "options": [
+    "是非成败转头空",
+    "青山依旧在",
+    "浪花淘尽英雄",
+    "都付笑谈中"
+   ],
+   "explain": "「是非成败转头空」意为是非成败转眼成空。"
+  },
+  {
+   "id": "xj2_ljyz-scene-1",
+   "type": "scene",
+   "poemId": "xj2_ljyz",
+   "difficulty": 2,
+   "prompt": "「青山依旧在，几度夕阳红」以青山夕阳对照人事，抒发的是？",
+   "answer": "历史兴亡的空幻之感",
+   "options": [
+    "历史兴亡的空幻之感",
+    "对自然美景的喜爱",
+    "归隐田园的闲适",
+    "送别友人的不舍"
+   ],
+   "explain": "青山夕阳永恒而英雄淘尽，抒发的是历史兴亡的空幻之感。"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "定风波（莫听穿林打叶声）",
+   "reason": "本批开写后被并发批次 xs2-poems-2.json（高中）先行收录，按「只补未收录的」红线撤下避免跨批重复（统编九下课外诵读篇目，归属可由主会话裁定）"
+  }
+ ]
+}

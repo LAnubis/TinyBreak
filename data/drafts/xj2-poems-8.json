@@ -1,0 +1,152 @@
+{
+  "stage": "初中",
+  "poems": [
+    {
+      "id": "xj2_gyt", "title": "归园田居（其三）", "author": "陶渊明", "dynasty": "东晋", "stage": "初中",
+      "theme": ["田园", "劳作"],
+      "lines": ["种豆南山下", "草盛豆苗稀", "晨兴理荒秽", "带月荷锄归", "道狭草木长", "夕露沾我衣", "衣沾不足惜", "但使愿无违"],
+      "pinyinLines": ["zhòng dòu nán shān xià", "cǎo shèng dòu miáo xī", "chén xīng lǐ huāng huì", "dài yuè hé chú guī", "dào xiá cǎo mù zhǎng", "xī lù zhān wǒ yī", "yī zhān bù zú xī", "dàn shǐ yuàn wú wéi"],
+      "variants": ["「带月」一作「戴月」"],
+      "notes": [
+        { "word": "晨兴", "gloss": "早起。" },
+        { "word": "荒秽", "gloss": "田中杂草。" },
+        { "word": "荷锄", "gloss": "扛着锄头。荷，hè，扛。" }
+      ],
+      "translation": "在南山下种豆，杂草茂盛而豆苗稀疏。早起去锄掉田里的杂草，月光下扛着锄头归来。道路狭窄草木丛生，傍晚的露水沾湿了我的衣裳。衣裳沾湿不值得可惜，只要不违背归耕的心愿就好。",
+      "appreciation": "「带月荷锄归」把一天的劳作收进一幅月归图；末句「但使愿无违」点明：辛苦不算什么，违背本心才是可惜。",
+      "sources": ["维基文库·陶渊明集·陶渊明（https://zh.wikisource.org/wiki/陶淵明集）", "识典古籍·归园田居（其三）（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_tc", "title": "台城", "author": "韦庄", "dynasty": "唐", "stage": "初中",
+      "theme": ["怀古", "讽世"],
+      "lines": ["江雨霏霏江草齐", "六朝如梦鸟空啼", "无情最是台城柳", "依旧烟笼十里堤"],
+      "pinyinLines": ["jiāng yǔ fēi fēi jiāng cǎo qí", "liù cháo rú mèng niǎo kōng tí", "wú qíng zuì shì tái chéng liǔ", "yī jiù yān lóng shí lǐ dī"],
+      "variants": [],
+      "notes": [
+        { "word": "台城", "gloss": "六朝时的宫城，在今南京鸡鸣山南。" },
+        { "word": "霏霏", "gloss": "雨细密的样子。" },
+        { "word": "烟笼", "gloss": "烟雾笼罩。" }
+      ],
+      "translation": "江上细雨霏霏，江边野草齐长；六朝繁华如梦，只有鸟儿空自啼叫。最无情的是台城的杨柳，依旧像烟一样笼罩着十里长堤。",
+      "appreciation": "与刘禹锡《乌衣巷》同一笔法：不议论，只说柳「无情」依旧笼堤，六朝兴废便在烟雨中自现。",
+      "sources": ["维基文库·全唐诗·韦庄（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·台城（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_thx", "title": "桃花溪", "author": "张旭", "dynasty": "唐", "stage": "初中",
+      "theme": ["山水", "桃花源"],
+      "lines": ["隐隐飞桥隔野烟", "石矶西畔问渔船", "桃花尽日随流水", "洞在清溪何处边"],
+      "pinyinLines": ["yǐn yǐn fēi qiáo gé yě yān", "shí jī xī pàn wèn yú chuán", "táo huā jìn rì suí liú shuǐ", "dòng zài qīng xī hé chù biān"],
+      "variants": [],
+      "notes": [
+        { "word": "飞桥", "gloss": "高架的桥。" },
+        { "word": "石矶", "gloss": "水边突出的岩石。" },
+        { "word": "尽日", "gloss": "整日、终日。" }
+      ],
+      "translation": "隐隐的高桥隔着野外的烟霭，我在石矶西边询问渔船上的渔人：桃花整日随着流水漂去，那桃花源的洞口，究竟在清溪的哪一边？",
+      "appreciation": "由实景引入《桃花源记》的想象：问渔人而不答，「洞在清溪何处边」一问，把寻不到的桃源留在烟水之间。",
+      "sources": ["维基文库·全唐诗·张旭（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·桃花溪（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_lq", "title": "洛桥晚望", "author": "孟郊", "dynasty": "唐", "stage": "初中",
+      "theme": ["冬景", "静观"],
+      "lines": ["天津桥下冰初结", "洛阳陌上人行绝", "榆柳萧疏楼阁闲", "月明直见嵩山雪"],
+      "pinyinLines": ["tiān jīn qiáo xià bīng chū jié", "luò yáng mò shàng rén xíng jué", "yú liǔ xiāo shū lóu gé xián", "yuè míng zhí jiàn sōng shān xuě"],
+      "variants": [],
+      "notes": [
+        { "word": "洛桥", "gloss": "天津桥，在洛阳洛水上。" },
+        { "word": "陌", "gloss": "道路。" },
+        { "word": "萧疏", "gloss": "稀疏、萧条。" }
+      ],
+      "translation": "天津桥下的河水刚刚结冰，洛阳的道路上行人已经断绝。榆树柳树稀稀落落，楼阁一片清闲；月光下，一眼望见嵩山上的积雪。",
+      "appreciation": "前三句层层写空：冰结、人绝、萧疏，末句「月明直见嵩山雪」忽然放出一片雪光，冷到极处反见清旷。",
+      "sources": ["维基文库·全唐诗·孟郊（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·洛桥晚望（https://www.shidianguji.com/）"]
+    },
+    {
+      "id": "xj2_qzz", "title": "碛中作", "author": "岑参", "dynasty": "唐", "stage": "初中",
+      "theme": ["边塞", "行旅"],
+      "lines": ["走马西来欲到天", "辞家见月两回圆", "今夜不知何处宿", "平沙万里绝人烟"],
+      "pinyinLines": ["zǒu mǎ xī lái yù dào tiān", "cí jiā jiàn yuè liǎng huí yuán", "jīn yè bù zhī hé chù sù", "píng shā wàn lǐ jué rén yān"],
+      "variants": ["「平沙万里」一作「平沙莽莽」"],
+      "notes": [
+        { "word": "碛", "gloss": "沙漠、沙石地。" },
+        { "word": "走马", "gloss": "骑马疾行。" },
+        { "word": "见月两回圆", "gloss": "已见月亮圆了两次，指离家已两个月。" }
+      ],
+      "translation": "骑马向西疾行，仿佛要走到天边；离家以来已见月亮圆了两回。今夜不知在何处投宿，万里的平沙上不见一点人烟。",
+      "appreciation": "不写一句思乡，只写「见月两回圆」的行程与「何处宿」的茫然；末句以万里无人烟的浩瀚，衬出征人的孤胆。",
+      "sources": ["维基文库·全唐诗·岑参（https://zh.wikisource.org/wiki/全唐诗）", "识典古籍·碛中作（https://www.shidianguji.com/）"]
+    }
+  ],
+  "questions": [
+    {"id":"xj2_gyt-next-1","type":"next","poemId":"xj2_gyt","difficulty":1,"prompt":"种豆南山下，______。","answer":"草盛豆苗稀","options":["草盛豆苗稀","带月荷锄归","衣沾不足惜","平沙万里绝人烟"],"explain":"出自《归园田居（其三）》第二句：「草盛豆苗稀」，写锄草前的田况。"},
+    {"id":"xj2_gyt-next-2","type":"next","poemId":"xj2_gyt","difficulty":1,"prompt":"晨兴理荒秽，______。","answer":"带月荷锄归","options":["带月荷锄归","道狭草木长","但使愿无违","种豆南山下"],"explain":"出自《归园田居（其三）》第四句：「带月荷锄归」，写月夜荷锄而归。"},
+    {"id":"xj2_gyt-next-3","type":"next","poemId":"xj2_gyt","difficulty":2,"prompt":"道狭草木长，______。","answer":"夕露沾我衣","options":["夕露沾我衣","衣沾不足惜","晨兴理荒秽","带月荷锄归"],"explain":"出自《归园田居（其三）》第六句：「夕露沾我衣」，写夜归露湿衣衫。"},
+    {"id":"xj2_gyt-fill-1","type":"fill","poemId":"xj2_gyt","difficulty":2,"prompt":"草盛豆苗□","answer":"稀","options":["稀","疏","少","弱","短","枯"],"explain":"「草盛豆苗稀」的「稀」字与「盛」对照，写田间草盛苗弱。"},
+    {"id":"xj2_gyt-fill-2","type":"fill","poemId":"xj2_gyt","difficulty":2,"prompt":"带月荷锄□","answer":"归","options":["归","回","行","返","去","来"],"explain":"「带月荷锄归」的「归」字收住一天的劳作，画面安详。"},
+    {"id":"xj2_gyt-author-1","type":"author","poemId":"xj2_gyt","difficulty":1,"prompt":"《归园田居（其三）》的作者是？","answer":"陶渊明","options":["陶渊明","谢灵运","孟浩然","王维"],"explain":"《归园田居》组诗是陶渊明辞官归隐后的田园名作。"},
+    {"id":"xj2_gyt-meaning-1","type":"meaning","poemId":"xj2_gyt","difficulty":2,"prompt":"「晨兴理荒秽」的「荒秽」是？","answer":"田中杂草","options":["田中杂草","荒废的房屋","杂乱的头发","污秽的水"],"explain":"「荒秽」指田里的杂草，「理」是锄理、清除。"},
+    {"id":"xj2_gyt-judge-1","type":"judge","poemId":"xj2_gyt","difficulty":1,"prompt":"判断：「带月荷锄归」是《归园田居（其三）》中的句子。","claimLine":"带月荷锄归","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《归园田居（其三）》第四句，写月夜荷锄归来。"},
+    {"id":"xj2_gyt-judge-2","type":"judge","poemId":"xj2_gyt","difficulty":1,"prompt":"判断：「悠然见南山」是《归园田居（其三）》中的句子。","claimLine":"悠然见南山","claimOk":false,"answer":"错","options":["对","错"],"explain":"「悠然见南山」出自陶渊明《饮酒（其五）》，不在《归园田居（其三）》中。"},
+    {"id":"xj2_gyt-order-1","type":"order","poemId":"xj2_gyt","difficulty":2,"prompt":"把《归园田居（其三）》的下面四句按原诗顺序排好","items":["带月荷锄归","种豆南山下","衣沾不足惜","草盛豆苗稀"],"answer":[1,3,0,2],"options":["带月荷锄归","种豆南山下","衣沾不足惜","草盛豆苗稀"],"explain":"原诗顺序：种豆南山下—草盛豆苗稀—带月荷锄归—衣沾不足惜。"},
+    {"id":"xj2_gyt-trans-1","type":"trans","poemId":"xj2_gyt","difficulty":2,"prompt":"早起去锄掉田里的杂草。","answer":"晨兴理荒秽","options":["晨兴理荒秽","带月荷锄归","种豆南山下","但使愿无违"],"explain":"「晨兴理荒秽」意为清早起身下田锄草。"},
+    {"id":"xj2_gyt-scene-1","type":"scene","poemId":"xj2_gyt","difficulty":2,"prompt":"「带月荷锄归」描绘的画面是？","answer":"月夜扛锄而归的农人","options":["月夜扛锄而归的农人","清晨锄地的农人","正午收割的农人","雪夜赶路的旅人"],"explain":"月上东山、荷锄而归，是全诗最著名的画面。"},
+
+    {"id":"xj2_tc-next-1","type":"next","poemId":"xj2_tc","difficulty":1,"prompt":"江雨霏霏江草齐，______。","answer":"六朝如梦鸟空啼","options":["六朝如梦鸟空啼","无情最是台城柳","依旧烟笼十里堤","洞在清溪何处边"],"explain":"出自《台城》第二句：「六朝如梦鸟空啼」，写六朝繁华如梦。"},
+    {"id":"xj2_tc-next-2","type":"next","poemId":"xj2_tc","difficulty":1,"prompt":"六朝如梦鸟空啼，______。","answer":"无情最是台城柳","options":["无情最是台城柳","依旧烟笼十里堤","江雨霏霏江草齐","月明直见嵩山雪"],"explain":"出自《台城》第三句，转写台城杨柳不管兴亡。"},
+    {"id":"xj2_tc-next-3","type":"next","poemId":"xj2_tc","difficulty":1,"prompt":"无情最是台城柳，______。","answer":"依旧烟笼十里堤","options":["依旧烟笼十里堤","六朝如梦鸟空啼","江雨霏霏江草齐","洞在清溪何处边"],"explain":"出自《台城》末句：「依旧烟笼十里堤」，杨柳依旧而六朝已去。"},
+    {"id":"xj2_tc-fill-1","type":"fill","poemId":"xj2_tc","difficulty":2,"prompt":"六朝如梦鸟空□","answer":"啼","options":["啼","鸣","叫","唱","语","噪"],"explain":"「六朝如梦鸟空啼」的「啼」字写鸟鸣空自，繁华已逝。"},
+    {"id":"xj2_tc-fill-2","type":"fill","poemId":"xj2_tc","difficulty":2,"prompt":"依旧烟笼十里□","answer":"堤","options":["堤","岸","桥","路","洲","柳"],"explain":"「依旧烟笼十里堤」的「堤」字写柳色烟笼长堤，景物依旧。"},
+    {"id":"xj2_tc-author-1","type":"author","poemId":"xj2_tc","difficulty":1,"prompt":"《台城》的作者是？","answer":"韦庄","options":["韦庄","刘禹锡","杜牧","许浑"],"explain":"《台城》是晚唐韦庄凭吊六朝遗迹的七绝。"},
+    {"id":"xj2_tc-meaning-1","type":"meaning","poemId":"xj2_tc","difficulty":2,"prompt":"「六朝如梦鸟空啼」的「空」是？","answer":"白白地、徒然","options":["白白地、徒然","天空","空旷","空闲"],"explain":"「空啼」的「空」是白白地、徒然，鸟啼不解兴亡。"},
+    {"id":"xj2_tc-judge-1","type":"judge","poemId":"xj2_tc","difficulty":1,"prompt":"判断：「无情最是台城柳」是《台城》中的句子。","claimLine":"无情最是台城柳","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《台城》第三句，责柳无情实叹兴亡。"},
+    {"id":"xj2_tc-judge-2","type":"judge","poemId":"xj2_tc","difficulty":1,"prompt":"判断：「晴川历历汉阳树」是《台城》中的句子。","claimLine":"晴川历历汉阳树","claimOk":false,"answer":"错","options":["对","错"],"explain":"「晴川历历汉阳树」出自崔颢《黄鹤楼》，不在《台城》中。"},
+    {"id":"xj2_tc-order-1","type":"order","poemId":"xj2_tc","difficulty":2,"prompt":"把《台城》的下面四句按原诗顺序排好","items":["依旧烟笼十里堤","江雨霏霏江草齐","无情最是台城柳","六朝如梦鸟空啼"],"answer":[1,3,2,0],"options":["依旧烟笼十里堤","江雨霏霏江草齐","无情最是台城柳","六朝如梦鸟空啼"],"explain":"原诗顺序：江雨霏霏江草齐—六朝如梦鸟空啼—无情最是台城柳—依旧烟笼十里堤。"},
+    {"id":"xj2_tc-trans-1","type":"trans","poemId":"xj2_tc","difficulty":2,"prompt":"依旧像烟雾一样笼罩着十里长堤。","answer":"依旧烟笼十里堤","options":["依旧烟笼十里堤","无情最是台城柳","六朝如梦鸟空啼","江雨霏霏江草齐"],"explain":"「依旧烟笼十里堤」意为柳色如烟依旧笼罩长堤。"},
+    {"id":"xj2_tc-scene-1","type":"scene","poemId":"xj2_tc","difficulty":2,"prompt":"「无情最是台城柳」的「无情」指？","answer":"杨柳不管兴亡依旧如故","options":["杨柳不管兴亡依旧如故","柳树没有感情器官","台城的柳树已经枯死","柳丝伤人"],"explain":"柳自青青不管人世兴亡，故说它「无情」。"},
+
+    {"id":"xj2_thx-next-1","type":"next","poemId":"xj2_thx","difficulty":1,"prompt":"隐隐飞桥隔野烟，______。","answer":"石矶西畔问渔船","options":["石矶西畔问渔船","桃花尽日随流水","洞在清溪何处边","月明直见嵩山雪"],"explain":"出自《桃花溪》第二句：「石矶西畔问渔船」，向渔人打听桃源。"},
+    {"id":"xj2_thx-next-2","type":"next","poemId":"xj2_thx","difficulty":1,"prompt":"石矶西畔问渔船，______。","answer":"桃花尽日随流水","options":["桃花尽日随流水","洞在清溪何处边","隐隐飞桥隔野烟","江雨霏霏江草齐"],"explain":"出自《桃花溪》第三句，写落花随水、暗通桃源。"},
+    {"id":"xj2_thx-next-3","type":"next","poemId":"xj2_thx","difficulty":1,"prompt":"桃花尽日随流水，______。","answer":"洞在清溪何处边","options":["洞在清溪何处边","石矶西畔问渔船","隐隐飞桥隔野烟","依旧烟笼十里堤"],"explain":"出自《桃花溪》末句：「洞在清溪何处边」，问而不答，余味不尽。"},
+    {"id":"xj2_thx-fill-1","type":"fill","poemId":"xj2_thx","difficulty":2,"prompt":"石矶西畔问渔□","answer":"船","options":["船","人","翁","舟","艇","家"],"explain":"「石矶西畔问渔船」的「船」字写向渔船上的渔人问路。"},
+    {"id":"xj2_thx-fill-2","type":"fill","poemId":"xj2_thx","difficulty":2,"prompt":"洞在清溪何处□","answer":"边","options":["边","畔","湾","头","源","间"],"explain":"「洞在清溪何处边」的「边」字以问句收束，桃源渺茫。"},
+    {"id":"xj2_thx-author-1","type":"author","poemId":"xj2_thx","difficulty":1,"prompt":"《桃花溪》的作者是？","answer":"张旭","options":["张旭","张继","王维","孟浩然"],"explain":"《桃花溪》是唐代草圣张旭的写景七绝。"},
+    {"id":"xj2_thx-meaning-1","type":"meaning","poemId":"xj2_thx","difficulty":1,"prompt":"「桃花尽日随流水」的「尽日」是？","answer":"整日","options":["整日","尽头","尽量","完结"],"explain":"「尽日」即整日，写落花终日随水流去。"},
+    {"id":"xj2_thx-judge-1","type":"judge","poemId":"xj2_thx","difficulty":1,"prompt":"判断：「洞在清溪何处边」是《桃花溪》中的句子。","claimLine":"洞在清溪何处边","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《桃花溪》末句，向渔人打听桃源洞口。"},
+    {"id":"xj2_thx-judge-2","type":"judge","poemId":"xj2_thx","difficulty":1,"prompt":"判断：「只在此山中」是《桃花溪》中的句子。","claimLine":"只在此山中","claimOk":false,"answer":"错","options":["对","错"],"explain":"「只在此山中」出自贾岛《寻隐者不遇》，不在《桃花溪》中。"},
+    {"id":"xj2_thx-order-1","type":"order","poemId":"xj2_thx","difficulty":2,"prompt":"把《桃花溪》的下面四句按原诗顺序排好","items":["洞在清溪何处边","隐隐飞桥隔野烟","桃花尽日随流水","石矶西畔问渔船"],"answer":[1,3,2,0],"options":["洞在清溪何处边","隐隐飞桥隔野烟","桃花尽日随流水","石矶西畔问渔船"],"explain":"原诗顺序：隐隐飞桥隔野烟—石矶西畔问渔船—桃花尽日随流水—洞在清溪何处边。"},
+    {"id":"xj2_thx-trans-1","type":"trans","poemId":"xj2_thx","difficulty":2,"prompt":"在水边的岩石西面，向渔船上的渔人打听。","answer":"石矶西畔问渔船","options":["石矶西畔问渔船","隐隐飞桥隔野烟","桃花尽日随流水","洞在清溪何处边"],"explain":"「石矶西畔问渔船」意为在石矶西边向渔人问路。"},
+    {"id":"xj2_thx-scene-1","type":"scene","poemId":"xj2_thx","difficulty":2,"prompt":"《桃花溪》暗用了哪篇作品的典故？","answer":"陶渊明《桃花源记》","options":["陶渊明《桃花源记》","刘禹锡《陋室铭》","周敦颐《爱莲说》","柳宗元《小石潭记》"],"explain":"桃花、流水、渔人、洞口，都暗用《桃花源记》的典故。"},
+
+    {"id":"xj2_lq-next-1","type":"next","poemId":"xj2_lq","difficulty":1,"prompt":"天津桥下冰初结，______。","answer":"洛阳陌上人行绝","options":["洛阳陌上人行绝","榆柳萧疏楼阁闲","月明直见嵩山雪","平沙万里绝人烟"],"explain":"出自《洛桥晚望》第二句：「洛阳陌上人行绝」，写路上行人断绝。"},
+    {"id":"xj2_lq-next-2","type":"next","poemId":"xj2_lq","difficulty":1,"prompt":"洛阳陌上人行绝，______。","answer":"榆柳萧疏楼阁闲","options":["榆柳萧疏楼阁闲","月明直见嵩山雪","天津桥下冰初结","洞在清溪何处边"],"explain":"出自《洛桥晚望》第三句，写冬夜街市的萧疏。"},
+    {"id":"xj2_lq-next-3","type":"next","poemId":"xj2_lq","difficulty":2,"prompt":"榆柳萧疏楼阁闲，______。","answer":"月明直见嵩山雪","options":["月明直见嵩山雪","天津桥下冰初结","洛阳陌上人行绝","依旧烟笼十里堤"],"explain":"出自《洛桥晚望》末句：「月明直见嵩山雪」，雪月交辉收束全诗。"},
+    {"id":"xj2_lq-fill-1","type":"fill","poemId":"xj2_lq","difficulty":2,"prompt":"天津桥下冰初□","answer":"结","options":["结","封","合","凝","冻","成"],"explain":"「天津桥下冰初结」的「结」字点明初冬河水始冰。"},
+    {"id":"xj2_lq-fill-2","type":"fill","poemId":"xj2_lq","difficulty":2,"prompt":"月明直见嵩山□","answer":"雪","options":["雪","峰","月","色","影","云"],"explain":"「月明直见嵩山雪」的「雪」字放亮全篇，雪月相映。"},
+    {"id":"xj2_lq-author-1","type":"author","poemId":"xj2_lq","difficulty":1,"prompt":"《洛桥晚望》的作者是？","answer":"孟郊","options":["孟郊","贾岛","韩愈","白居易"],"explain":"《洛桥晚望》是唐代诗人孟郊的冬夜写景名作。"},
+    {"id":"xj2_lq-meaning-1","type":"meaning","poemId":"xj2_lq","difficulty":2,"prompt":"「洛阳陌上人行绝」的「绝」是？","answer":"断绝、没有","options":["断绝、没有","极远","绝妙","消失"],"explain":"「人行绝」的「绝」是断绝，写路上行人全无。"},
+    {"id":"xj2_lq-judge-1","type":"judge","poemId":"xj2_lq","difficulty":1,"prompt":"判断：「月明直见嵩山雪」是《洛桥晚望》中的句子。","claimLine":"月明直见嵩山雪","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《洛桥晚望》末句，月色中望见嵩山积雪。"},
+    {"id":"xj2_lq-judge-2","type":"judge","poemId":"xj2_lq","difficulty":1,"prompt":"判断：「独钓寒江雪」是《洛桥晚望》中的句子。","claimLine":"独钓寒江雪","claimOk":false,"answer":"错","options":["对","错"],"explain":"「独钓寒江雪」出自柳宗元《江雪》，不在《洛桥晚望》中。"},
+    {"id":"xj2_lq-order-1","type":"order","poemId":"xj2_lq","difficulty":2,"prompt":"把《洛桥晚望》的下面四句按原诗顺序排好","items":["月明直见嵩山雪","天津桥下冰初结","榆柳萧疏楼阁闲","洛阳陌上人行绝"],"answer":[1,3,2,0],"options":["月明直见嵩山雪","天津桥下冰初结","榆柳萧疏楼阁闲","洛阳陌上人行绝"],"explain":"原诗顺序：天津桥下冰初结—洛阳陌上人行绝—榆柳萧疏楼阁闲—月明直见嵩山雪。"},
+    {"id":"xj2_lq-trans-1","type":"trans","poemId":"xj2_lq","difficulty":2,"prompt":"月光下，一眼望见嵩山上的皑皑积雪。","answer":"月明直见嵩山雪","options":["月明直见嵩山雪","天津桥下冰初结","榆柳萧疏楼阁闲","独钓寒江雪"],"explain":"「月明直见嵩山雪」意为月色中直接望见嵩山雪峰。"},
+    {"id":"xj2_lq-scene-1","type":"scene","poemId":"xj2_lq","difficulty":2,"prompt":"「月明直见嵩山雪」描绘的是什么时节的景象？","answer":"雪后月明的冬夜","options":["雪后月明的冬夜","春江花月的春夜","秋雨绵绵的黄昏","夏日纳凉的傍晚"],"explain":"冰初结、人行绝、嵩山雪，写的正是雪后月明的冬夜。"},
+
+    {"id":"xj2_qzz-next-1","type":"next","poemId":"xj2_qzz","difficulty":1,"prompt":"走马西来欲到天，______。","answer":"辞家见月两回圆","options":["辞家见月两回圆","今夜不知何处宿","平沙万里绝人烟","月明直见嵩山雪"],"explain":"出自《碛中作》第二句：「辞家见月两回圆」，写离家已经两个月。"},
+    {"id":"xj2_qzz-next-2","type":"next","poemId":"xj2_qzz","difficulty":1,"prompt":"辞家见月两回圆，______。","answer":"今夜不知何处宿","options":["今夜不知何处宿","平沙万里绝人烟","走马西来欲到天","洛阳陌上人行绝"],"explain":"出自《碛中作》第三句，写大漠行旅无处投宿。"},
+    {"id":"xj2_qzz-next-3","type":"next","poemId":"xj2_qzz","difficulty":1,"prompt":"今夜不知何处宿，______。","answer":"平沙万里绝人烟","options":["平沙万里绝人烟","辞家见月两回圆","走马西来欲到天","榆柳萧疏楼阁闲"],"explain":"出自《碛中作》末句：「平沙万里绝人烟」，写大漠的浩瀚无人。"},
+    {"id":"xj2_qzz-fill-1","type":"fill","poemId":"xj2_qzz","difficulty":2,"prompt":"辞家见月两回□","answer":"圆","options":["圆","轮","满","明","缺","次"],"explain":"「辞家见月两回圆」的「圆」字以月圆计时，暗含思乡。"},
+    {"id":"xj2_qzz-fill-2","type":"fill","poemId":"xj2_qzz","difficulty":2,"prompt":"平沙万里绝人□","answer":"烟","options":["烟","家","迹","声","影","踪"],"explain":"「平沙万里绝人烟」的「烟」指炊烟、人烟，写大漠无人。"},
+    {"id":"xj2_qzz-author-1","type":"author","poemId":"xj2_qzz","difficulty":1,"prompt":"《碛中作》的作者是？","answer":"岑参","options":["岑参","高适","王昌龄","李益"],"explain":"《碛中作》是岑参首次出塞途经沙漠时所作的边塞七绝。"},
+    {"id":"xj2_qzz-meaning-1","type":"meaning","poemId":"xj2_qzz","difficulty":2,"prompt":"「辞家见月两回圆」的「两回圆」是？","answer":"两个月","options":["两个月","两次团圆","两轮明月","两次月食"],"explain":"月圆一次为一月，「两回圆」即离家已两个月。"},
+    {"id":"xj2_qzz-judge-1","type":"judge","poemId":"xj2_qzz","difficulty":1,"prompt":"判断：「今夜不知何处宿」是《碛中作》中的句子。","claimLine":"今夜不知何处宿","claimOk":true,"answer":"对","options":["对","错"],"explain":"出自《碛中作》第三句，写沙漠行旅无处投宿。"},
+    {"id":"xj2_qzz-judge-2","type":"judge","poemId":"xj2_qzz","difficulty":1,"prompt":"判断：「大漠孤烟直」是《碛中作》中的句子。","claimLine":"大漠孤烟直","claimOk":false,"answer":"错","options":["对","错"],"explain":"「大漠孤烟直」出自王维《使至塞上》，不在《碛中作》中。"},
+    {"id":"xj2_qzz-order-1","type":"order","poemId":"xj2_qzz","difficulty":2,"prompt":"把《碛中作》的下面四句按原诗顺序排好","items":["今夜不知何处宿","走马西来欲到天","平沙万里绝人烟","辞家见月两回圆"],"answer":[1,3,0,2],"options":["今夜不知何处宿","走马西来欲到天","平沙万里绝人烟","辞家见月两回圆"],"explain":"原诗顺序：走马西来欲到天—辞家见月两回圆—今夜不知何处宿—平沙万里绝人烟。"},
+    {"id":"xj2_qzz-trans-1","type":"trans","poemId":"xj2_qzz","difficulty":2,"prompt":"离家以来，已经看见月亮圆了两回。","answer":"辞家见月两回圆","options":["辞家见月两回圆","走马西来欲到天","今夜不知何处宿","平沙万里绝人烟"],"explain":"「辞家见月两回圆」意为离家已经两个月。"},
+    {"id":"xj2_qzz-scene-1","type":"scene","poemId":"xj2_qzz","difficulty":2,"prompt":"「平沙万里绝人烟」描绘的是怎样的景象？","answer":"浩瀚无人的大漠","options":["浩瀚无人的大漠","繁华的边城集市","春意盎然的绿洲","月下的江南水乡"],"explain":"平沙万里、绝无人烟，写的是浩瀚荒凉的大漠。"}
+  ],
+  "skipped": [
+    {"title": "式微", "reason": "诗经重章叠句，两章仅换四字，句逐字重复，无法满足全库句不重复与排序题要求，沿前批结论宁缺毋错跳过"},
+    {"title": "满江红（小住京华）", "reason": "作者秋瑾属近代，版权未过期，按「不选近现代作者」红线跳过"},
+    {"title": "沁园春·雪", "reason": "作者毛泽东，近现代作者，按红线跳过"},
+    {"title": "潼关", "reason": "作者谭嗣同（1865—1898）属近代，按「不选近现代作者」红线跳过"}
+  ]
+}
