@@ -256,7 +256,7 @@
   const GAME_DEFS = [
     { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
     { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
-    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '诗书闯关', desc: '飞花令 · 课标诗词', tag: '新游' },
+    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
     { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
     { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
@@ -293,7 +293,7 @@
     case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局 · 残局 ${((g.puzzleDone || []).length)} / 10` : '五连取胜得金币';
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
-      case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} / 20 关 · 诗卡 ${g.cards | 0}` : '接句 · 飞花令 · 收诗卡';
+      case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 关 · 诗卡 ${g.cards | 0}` : '五模式 · 飞花令 · 收诗卡';
       default: return '';
     }
   }

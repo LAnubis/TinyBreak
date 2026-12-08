@@ -35,7 +35,8 @@ export function checkPack(pack) {
     if (!p.translation) warn(`${p.id}：缺译文`);
     if (!p.appreciation) warn(`${p.id}：缺赏析`);
     if (!Array.isArray(p.notes) || !p.notes.length) warn(`${p.id}：缺注释`);
-    if (Array.isArray(p.lines) && new Set(p.lines).size !== p.lines.length) err(`${p.id}：lines 有重复句`);
+    // 文言散文的重章/反复是原文本身（如「归去来兮」三见），放行；诗词仍禁重复句
+    if (Array.isArray(p.lines) && p.genre !== 'wenyan' && new Set(p.lines).size !== p.lines.length) err(`${p.id}：lines 有重复句`);
     if (Array.isArray(p.pinyinLines) && p.pinyinLines.length !== (p.lines || []).length) err(`${p.id}：pinyinLines 与 lines 行数不符`);
   }
 

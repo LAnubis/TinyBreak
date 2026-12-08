@@ -48,7 +48,10 @@ const core = JSON.parse(readFileSync(PACK_PATH, 'utf8'));
 
 /* ── 合并：诗按「作者+首句」去重（优先核心包），题目按「诗+题型+题干」内容去重 ── */
 const normLine = (l) => String(l).replace(/[，。、！？；：""''（）《》\s]/g, '');
-const poemKey = (p) => `${String(p.author).trim()}|${normLine((p.lines || [])[0] || '')}`;
+/* 诗词按「作者+首句」去重（绝句两首互不吞）；文言按「作者+篇名+学段」（篇目制，两版《论语》十二章并存） */
+const poemKey = (p) => p.genre === 'wenyan'
+  ? `${String(p.author).trim()}|${String(p.title).trim()}|${p.stage || ''}`
+  : `${String(p.author).trim()}|${normLine((p.lines || [])[0] || '')}`;
 const qKey = (pid, q) => {
   if (q.type === 'order') return `order|${(q.items || []).map(normLine).join('‖')}`;
   if (q.type === 'judge') return `judge|${normLine(q.claimLine || '')}#${q.claimOk ? 1 : 0}|${pid}`;   // judge 题面含篇名，跨诗不重复
@@ -143,7 +146,9 @@ const droppedQ = [];
 for (const [pid, qs] of qByPoem.entries()) {
   for (const q of qs) {
     const { errors } = checkPack({ poems, questions: [q] });
-    if (errors.length) droppedQ.push({ id: q.id, errors: errors.slice(0, 1) });
+    // 只看归属本题的错误（诗体级错误留给下面的整首隔离流程，不许连坐题目）
+    const mine = errors.filter((e) => e.includes(`题 ${q.id}`) || e.includes(`题目 ${q.id}`));
+    if (mine.length) droppedQ.push({ id: q.id, errors: mine.slice(0, 1) });
     else keptQuestions.push(q);
   }
 }
@@ -209,7 +214,8 @@ const KEYWORDS = ['月', '花', '风', '春', '山', '水', '云', '雨', '雪',
 const tracksOut = {};
 const feihuaOut = {};
 for (const tr of TRACKS) {
-  const poolPoems = finalPoems.filter((p) => !tr.stages || tr.stages.includes(p.stage || '小学'));
+  // 诗词轨道池只取诗词（genre==='wenyan' 的文言篇目留待文言卷轨道，不进飞花令句池）
+  const poolPoems = finalPoems.filter((p) => p.genre !== 'wenyan' && (!tr.stages || tr.stages.includes(p.stage || '小学')));
   const poolIds = new Set(poolPoems.map((p) => p.id));
   const poolQ = finalQuestions.filter((q) => poolIds.has(q.poemId));
   const rng = mulberry32(tr.id.split('').reduce((n, c) => n + c.charCodeAt(0), 7) * 7919);

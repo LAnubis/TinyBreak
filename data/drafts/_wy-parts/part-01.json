@@ -1,0 +1,373 @@
+{
+  "poems": [
+    {
+      "id": "wyj_yongxue",
+      "genre": "wenyan",
+      "title": "咏雪",
+      "author": "刘义庆",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": ["文言散文", "聪慧"],
+      "lines": [
+        "谢太傅寒雪日内集",
+        "与儿女讲论文义",
+        "俄而雪骤",
+        "公欣然曰",
+        "白雪纷纷何所似",
+        "兄子胡儿曰",
+        "撒盐空中差可拟",
+        "兄女曰",
+        "未若柳絮因风起",
+        "公大笑乐",
+        "即公大兄无奕女",
+        "左将军王凝之妻也"
+      ],
+      "pinyinLines": [
+        "xiè tài fù hán xuě rì nèi jí",
+        "yǔ ér nǚ jiǎng lùn wén yì",
+        "é ér xuě zhòu",
+        "gōng xīn rán yuē",
+        "bái xuě fēn fēn hé suǒ sì",
+        "xiōng zǐ hú ér yuē",
+        "sǎ yán kōng zhōng chā kě nǐ",
+        "xiōng nǚ yuē",
+        "wèi ruò liǔ xù yīn fēng qǐ",
+        "gōng dà xiào lè",
+        "jí gōng dà xiōng wú yì nǚ",
+        "zuǒ jiāng jūn wáng níng zhī qī yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "儿女", "gloss": "古今异义：古义指子女、侄辈等小辈，不是今天说的「儿子和女儿」。" },
+        { "word": "因", "gloss": "乘、趁。「未若柳絮因风起」即不如比作柳絮乘着风漫天飞起。" },
+        { "word": "差可拟", "gloss": "大体可以相比。差（chā），大体；拟，相比。" }
+      ],
+      "translation": "谢安在寒冷的雪天把家里人聚在一起，跟子侄辈讲解谈论文章的义理。不久雪下得紧了，他高兴地说：「纷纷扬扬的白雪像什么呢？」他哥哥的儿子胡儿说：「大体可以比作把盐撒在空中。」哥哥的女儿说：「不如比作柳絮乘风而起。」谢安大笑起来。她就是谢安长兄谢无奕的女儿、左将军王凝之的妻子。",
+      "appreciation": "「撒盐空中」只取色白，「柳絮因风」兼得轻盈与神韵，谢道韫的比喻遂成千古咏雪典故；篇末补点女子身份，是《世说新语》记人的冷笔。",
+      "sources": [
+        "识典古籍·世说新语笺疏·言语（https://www.shidianguji.com/）",
+        "维基文库·世说新语（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chenqi",
+      "genre": "wenyan",
+      "title": "陈太丘与友期行",
+      "author": "刘义庆",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": ["文言散文", "诚信"],
+      "lines": [
+        "陈太丘与友期行",
+        "期日中",
+        "过中不至",
+        "太丘舍去",
+        "去后乃至",
+        "元方时年七岁",
+        "门外戏",
+        "客问元方",
+        "尊君在不",
+        "答曰",
+        "待君久不至，已去",
+        "友人便怒曰",
+        "非人哉",
+        "与人期行，相委而去",
+        "元方曰",
+        "君与家君期日中",
+        "日中不至，则是无信",
+        "对子骂父，则是无礼",
+        "友人惭",
+        "下车引之",
+        "元方入门不顾"
+      ],
+      "pinyinLines": [
+        "chén tài qiū yǔ yǒu qī xíng",
+        "qī rì zhōng",
+        "guò zhōng bù zhì",
+        "tài qiū shě qù",
+        "qù hòu nǎi zhì",
+        "yuán fāng shí nián qī suì",
+        "mén wài xì",
+        "kè wèn yuán fāng",
+        "zūn jūn zài fǒu",
+        "dá yuē",
+        "dài jūn jiǔ bù zhì, yǐ qù",
+        "yǒu rén biàn nù yuē",
+        "fēi rén zāi",
+        "yǔ rén qī xíng, xiāng wěi ér qù",
+        "yuán fāng yuē",
+        "jūn yǔ jiā jūn qī rì zhōng",
+        "rì zhōng bù zhì, zé shì wú xìn",
+        "duì zǐ mà fù, zé shì wú lǐ",
+        "yǒu rén cán",
+        "xià chē yǐn zhī",
+        "yuán fāng rù mén bù gù"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "期", "gloss": "古今异义：古义为约定。「期日中」即约定的时间是正午。" },
+        { "word": "委", "gloss": "舍弃。「相委而去」即丢下我走了。" },
+        { "word": "引", "gloss": "拉、牵。「下车引之」写友人惭愧后伸手来拉元方。" }
+      ],
+      "translation": "陈太丘和朋友相约同行，约定的时间是正午。过了正午朋友还没到，陈太丘不再等候就离开了，他走后朋友才到。元方当时七岁，在门外玩耍。客人问元方：「令尊在不在？」元方答道：「等您好久不来，他已经走了。」友人便生气地说：「真不是人啊！和别人相约同行，却丢下人家走了。」元方说：「您与我父亲约定正午。正午不到，就是不讲信用；对着儿子骂父亲，就是没有礼貌。」友人感到惭愧，下车来拉元方。元方头也不回地走进门去。",
+      "appreciation": "全凭对话推进：友人的怒、元方据理反驳、友人惭而引之，三笔立起「信」「礼」二字；七岁小儿驳得成人哑口，结尾「入门不顾」留不尽余味。",
+      "sources": [
+        "识典古籍·世说新语笺疏·方正（https://www.shidianguji.com/）",
+        "维基文库·世说新语（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yongxue-next-1",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "谢太傅寒雪日内集，______。",
+      "answer": "与儿女讲论文义",
+      "options": ["与儿女讲论文义", "俄而雪骤", "公大笑乐", "白雪纷纷何所似"],
+      "explain": "出自《咏雪》第二句：「谢太傅寒雪日内集，与儿女讲论文义」，寒雪天聚家讲论文章义理。"
+    },
+    {
+      "id": "wyj_yongxue-next-2",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "俄而雪骤，______。",
+      "answer": "公欣然曰",
+      "options": ["公欣然曰", "兄子胡儿曰", "兄女曰", "即公大兄无奕女"],
+      "explain": "出自《咏雪》第四句：「俄而雪骤，公欣然曰」，雪忽然下紧，谢安高兴地发问。"
+    },
+    {
+      "id": "wyj_yongxue-next-3",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "兄子胡儿曰，______。",
+      "answer": "撒盐空中差可拟",
+      "options": ["撒盐空中差可拟", "未若柳絮因风起", "左将军王凝之妻也", "与儿女讲论文义"],
+      "explain": "出自《咏雪》第七句：「兄子胡儿曰：撒盐空中差可拟」，胡儿以撒盐比飞雪。"
+    },
+    {
+      "id": "wyj_yongxue-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "左将军王凝之妻□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「左将军王凝之妻也」是判断句，句末「也」表判断语气。"
+    },
+    {
+      "id": "wyj_yongxue-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "未若柳絮□风起",
+      "answer": "因",
+      "options": ["因", "随", "乘", "从", "借", "御"],
+      "explain": "「未若柳絮因风起」的「因」是「乘、趁」，不是「因为」。"
+    },
+    {
+      "id": "wyj_yongxue-author-1",
+      "type": "author",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "《咏雪》的作者是？",
+      "answer": "刘义庆",
+      "options": ["刘义庆", "刘向", "陶渊明", "柳宗元"],
+      "explain": "《咏雪》出自《世说新语·言语》，南朝宋刘义庆组织编写。"
+    },
+    {
+      "id": "wyj_yongxue-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "「与儿女讲论文义」中的「儿女」意思是？",
+      "answer": "子女、侄辈等小辈（古义）",
+      "options": ["子女、侄辈等小辈（古义）", "儿子和女儿（今义）", "少男少女", "家中仆婢"],
+      "explain": "「儿女」古义指子侄辈小辈；句意：谢安跟小辈们讲解谈论文章的义理。"
+    },
+    {
+      "id": "wyj_yongxue-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "判断：「撒盐空中差可拟」是《咏雪》中的句子。",
+      "claimLine": "撒盐空中差可拟",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《咏雪》：「撒盐空中差可拟」，「差」古义为大体、大致，谓大体可与撒盐相比。"
+    },
+    {
+      "id": "wyj_yongxue-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "判断：「与儿子讲论文义」是《咏雪》中的句子。",
+      "claimLine": "与儿子讲论文义",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "《咏雪》原句作「与儿女讲论文义」；「儿女」古义指子侄辈小辈，题句按今义改作「儿子」，并非原文。"
+    },
+    {
+      "id": "wyj_yongxue-order-1",
+      "type": "order",
+      "poemId": "wyj_yongxue",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["兄女曰", "撒盐空中差可拟", "未若柳絮因风起", "兄子胡儿曰"],
+      "answer": [3, 1, 0, 2],
+      "options": ["兄女曰", "撒盐空中差可拟", "未若柳絮因风起", "兄子胡儿曰"],
+      "explain": "出自《咏雪》：先「兄子胡儿曰」对「撒盐空中差可拟」，再「兄女曰」接「未若柳絮因风起」。"
+    },
+    {
+      "id": "wyj_yongxue-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "大体可以比作把盐撒在空中。",
+      "answer": "撒盐空中差可拟",
+      "options": ["撒盐空中差可拟", "未若柳絮因风起", "白雪纷纷何所似", "俄而雪骤"],
+      "explain": "对应《咏雪》「撒盐空中差可拟」：胡儿把飞雪比作撒盐。"
+    },
+    {
+      "id": "wyj_yongxue-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "「撒盐空中差可拟」与「未若柳絮因风起」分别出自谁之口？",
+      "answer": "兄子胡儿与兄女（谢道韫）",
+      "options": ["兄子胡儿与兄女（谢道韫）", "谢安与兄子胡儿", "兄女与谢安", "王凝之与谢无奕"],
+      "explain": "出自《咏雪》：先「兄子胡儿曰」，后「兄女曰」，即谢道韫的柳絮之喻。"
+    },
+    {
+      "id": "wyj_chenqi-next-1",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "陈太丘与友期行，______。",
+      "answer": "期日中",
+      "options": ["期日中", "过中不至", "太丘舍去", "门外戏"],
+      "explain": "出自《陈太丘与友期行》第二句：「陈太丘与友期行，期日中」，约定正午同行。"
+    },
+    {
+      "id": "wyj_chenqi-next-2",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "太丘舍去，______。",
+      "answer": "去后乃至",
+      "options": ["去后乃至", "元方时年七岁", "友人惭", "下车引之"],
+      "explain": "出自《陈太丘与友期行》第五句：「太丘舍去，去后乃至」，友人迟到扑空。"
+    },
+    {
+      "id": "wyj_chenqi-next-3",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "日中不至，则是无信，______。",
+      "answer": "对子骂父，则是无礼",
+      "options": ["对子骂父，则是无礼", "君与家君期日中", "尊君在不", "与人期行，相委而去"],
+      "explain": "出自《陈太丘与友期行》第十八句：「日中不至，则是无信；对子骂父，则是无礼」。"
+    },
+    {
+      "id": "wyj_chenqi-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "尊君在□",
+      "answer": "不",
+      "options": ["不", "否", "无", "未", "弗", "非"],
+      "explain": "「尊君在不」的「不」同「否」，读 fǒu，句末表疑问。"
+    },
+    {
+      "id": "wyj_chenqi-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "下车引□",
+      "answer": "之",
+      "options": ["之", "其", "而", "以", "者", "焉"],
+      "explain": "「下车引之」的「之」代元方，「引」是拉、牵。"
+    },
+    {
+      "id": "wyj_chenqi-author-1",
+      "type": "author",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "《陈太丘与友期行》是哪个时期的作品？",
+      "answer": "南北朝",
+      "options": ["南北朝", "先秦", "唐", "宋"],
+      "explain": "《陈太丘与友期行》出自《世说新语》，南朝宋刘义庆组织编写，属南北朝。"
+    },
+    {
+      "id": "wyj_chenqi-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "「太丘舍去」中的「去」意思是？",
+      "answer": "离开（古义）",
+      "options": ["离开（古义）", "前往（今义）", "过去", "除去"],
+      "explain": "「去」古义为离开、今义为前往；「太丘舍去」即陈太丘丢下友人离开了。"
+    },
+    {
+      "id": "wyj_chenqi-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "判断：「与人期行，相委而去」是《陈太丘与友期行》中的句子。",
+      "claimLine": "与人期行，相委而去",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《陈太丘与友期行》：「与人期行，相委而去」，「期」古义为约定，「委」古义为舍弃。"
+    },
+    {
+      "id": "wyj_chenqi-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "判断：「下车迎之」是《陈太丘与友期行》中的句子。",
+      "claimLine": "下车迎之",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "《陈太丘与友期行》原句作「下车引之」；「引」古义为拉、牵，写友人惭愧伸手拉元方，「迎」并非原文。"
+    },
+    {
+      "id": "wyj_chenqi-order-1",
+      "type": "order",
+      "poemId": "wyj_chenqi",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["客问元方", "元方时年七岁", "尊君在不", "门外戏"],
+      "answer": [1, 3, 0, 2],
+      "options": ["客问元方", "元方时年七岁", "尊君在不", "门外戏"],
+      "explain": "出自《陈太丘与友期行》：「元方时年七岁，门外戏。客问元方：尊君在不？」"
+    },
+    {
+      "id": "wyj_chenqi-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "等您好久不见人来，他已经走了。",
+      "answer": "待君久不至，已去",
+      "options": ["待君久不至，已去", "过中不至", "君与家君期日中", "非人哉"],
+      "explain": "对应《陈太丘与友期行》「待君久不至，已去」：元方答客问。"
+    },
+    {
+      "id": "wyj_chenqi-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "元方反驳友人时指出的两个缺失是什么？",
+      "answer": "无信与无礼",
+      "options": ["无信与无礼", "无信与无勇", "无礼与无仁", "无孝与无信"],
+      "explain": "出自《陈太丘与友期行》：「日中不至，则是无信；对子骂父，则是无礼」。"
+    }
+  ],
+  "skipped": []
+}

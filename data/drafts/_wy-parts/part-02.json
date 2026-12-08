@@ -1,0 +1,381 @@
+{
+  "poems": [
+    {
+      "id": "wyj_lunyu12",
+      "genre": "wenyan",
+      "title": "论语十二章（节选）",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "治学"],
+      "lines": [
+        "学而时习之",
+        "不亦说乎",
+        "有朋自远方来",
+        "不亦乐乎",
+        "人不知而不愠",
+        "不亦君子乎",
+        "吾日三省吾身",
+        "为人谋而不忠乎",
+        "与朋友交而不信乎",
+        "传不习乎",
+        "温故而知新",
+        "可以为师矣",
+        "学而不思则罔",
+        "思而不学则殆",
+        "知之者不如好之者",
+        "好之者不如乐之者",
+        "三人行",
+        "必有我师焉",
+        "择其善者而从之",
+        "其不善者而改之"
+      ],
+      "pinyinLines": [
+        "xué ér shí xí zhī",
+        "bù yì yuè hū",
+        "yǒu péng zì yuǎn fāng lái",
+        "bù yì lè hū",
+        "rén bù zhī ér bù yùn",
+        "bù yì jūn zǐ hū",
+        "wú rì sān xǐng wú shēn",
+        "wèi rén móu ér bù zhōng hū",
+        "yǔ péng yǒu jiāo ér bù xìn hū",
+        "chuán bù xí hū",
+        "wēn gù ér zhī xīn",
+        "kě yǐ wéi shī yǐ",
+        "xué ér bù sī zé wǎng",
+        "sī ér bù xué zé dài",
+        "zhī zhī zhě bù rú hào zhī zhě",
+        "hào zhī zhě bù rú lè zhī zhě",
+        "sān rén xíng",
+        "bì yǒu wǒ shī yān",
+        "zé qí shàn zhě ér cóng zhī",
+        "qí bù shàn zhě ér gǎi zhī"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "说", "gloss": "通「悦」，愉快。「不亦说乎」即不也很愉快吗。" },
+        { "word": "日", "gloss": "每天，名词作状语。「吾日三省吾身」即我每天多次反省自己。" },
+        { "word": "可以", "gloss": "古今异义：古义「可以凭借」；「可以为师矣」即可以凭借这一点做老师了。" }
+      ],
+      "translation": "学了知识又按时温习它，不也很愉快吗？有志同道合的人从远方来，不也很快乐吗？别人不了解自己却不恼怒，不也是有才德的人吗？我每天多次反省自己：替别人办事是不是尽心竭力呢？跟朋友交往是不是诚实可信呢？老师传授的知识是不是复习过呢？温习学过的知识获得新的理解和体会，就可以凭借这一点做老师了。只读书却不思考就会迷惑，只空想却不读书就会疑惑。懂得学问的人不如爱好学问的人，爱好学问的人不如以学问为乐的人。几个人同行，其中必定有可以做我老师的人；选取他们的优点来学习，看到他们的缺点就对照改正自己。",
+      "appreciation": "语录体句句是金石：从学习方法（学而时习、温故知新、学思结合）到学习态度（三人行必有我师），再到修身做人（人不知而不愠），反问与排比把道理说得斩截温润。",
+      "sources": [
+        "识典古籍·论语注疏·学而篇（https://www.shidianguji.com/）",
+        "维基文库·论语（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_jiezishu",
+      "genre": "wenyan",
+      "title": "诫子书",
+      "author": "诸葛亮",
+      "dynasty": "三国",
+      "stage": "初中",
+      "theme": ["文言散文", "修身"],
+      "lines": [
+        "夫君子之行",
+        "静以修身",
+        "俭以养德",
+        "非淡泊无以明志",
+        "非宁静无以致远",
+        "夫学须静也",
+        "才须学也",
+        "非学无以广才",
+        "非志无以成学",
+        "淫慢则不能励精",
+        "险躁则不能治性",
+        "年与时驰",
+        "意与日去",
+        "遂成枯落",
+        "多不接世",
+        "悲守穷庐",
+        "将复何及"
+      ],
+      "pinyinLines": [
+        "fū jūn zǐ zhī xíng",
+        "jìng yǐ xiū shēn",
+        "jiǎn yǐ yǎng dé",
+        "fēi dàn bó wú yǐ míng zhì",
+        "fēi níng jìng wú yǐ zhì yuǎn",
+        "fū xué xū jìng yě",
+        "cái xū xué yě",
+        "fēi xué wú yǐ guǎng cái",
+        "fēi zhì wú yǐ chéng xué",
+        "yín màn zé bù néng lì jīng",
+        "xiǎn zào zé bù néng zhì xìng",
+        "nián yǔ shí chí",
+        "yì yǔ rì qù",
+        "suì chéng kū luò",
+        "duō bù jiē shì",
+        "bēi shǒu qióng lú",
+        "jiāng fù hé jí"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "夫", "gloss": "发语词，读 fú，引出议论，不必译出。「夫君子之行」即君子的品行。" },
+        { "word": "无以", "gloss": "没有什么可以拿来。「非淡泊无以明志」即不恬淡寡欲就无法明确志向。" },
+        { "word": "慢", "gloss": "古今异义：古义为怠慢、懈怠，不是缓慢。「淫慢则不能励精」即放纵懈怠就不能振奋精神。" }
+      ],
+      "translation": "君子的品行，靠宁静来修养身心，靠节俭来培养品德。不恬淡寡欲就无法明确志向，不宁静专一就无法达到远大目标。学习必须静心专一，才干来自学习；不学习就无法增长才干，没有志向就无法使学习有所成就。放纵懈怠就不能振奋精神，轻薄浮躁就不能修养性情。年纪随同时光飞驰而去，意志随同岁月一天天消逝，最终像枯枝落叶般凋零，大多对社会没有什么作为，只能悲哀地守着陋室老去，到那时悔恨又怎么来得及！",
+      "appreciation": "一个「静」字领起全篇：静以修身、学须静也；「非……无以……」双重否定一气贯下，把志、学、才的因果链敲得斩钉截铁，末以「将复何及」反问收束，警策动人。",
+      "sources": [
+        "识典古籍·诸葛武侯集·诫子书（https://www.shidianguji.com/）",
+        "维基文库·诸葛亮集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_lunyu12-next-1",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "学而时习之，______。",
+      "answer": "不亦说乎",
+      "options": ["不亦说乎", "不亦乐乎", "不亦君子乎", "传不习乎"],
+      "explain": "出自《论语·学而》第一章：「学而时习之，不亦说乎」，「说」通「悦」。"
+    },
+    {
+      "id": "wyj_lunyu12-next-2",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "温故而知新，______。",
+      "answer": "可以为师矣",
+      "options": ["可以为师矣", "学而不思则罔", "必有我师焉", "择其善者而从之"],
+      "explain": "出自《论语·为政》：「温故而知新，可以为师矣」，温习旧知得新悟即可为师。"
+    },
+    {
+      "id": "wyj_lunyu12-next-3",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "学而不思则罔，______。",
+      "answer": "思而不学则殆",
+      "options": ["思而不学则殆", "温故而知新", "传不习乎", "其不善者而改之"],
+      "explain": "出自《论语·为政》：「学而不思则罔，思而不学则殆」，学思不可偏废。"
+    },
+    {
+      "id": "wyj_lunyu12-fill-1",
+      "type": "fill",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "不亦说□",
+      "answer": "乎",
+      "options": ["乎", "也", "者", "焉", "哉", "耳"],
+      "explain": "「不亦说乎」用「乎」表反问语气，与「不亦乐乎」「不亦君子乎」同构。"
+    },
+    {
+      "id": "wyj_lunyu12-fill-2",
+      "type": "fill",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "择其善者而从□",
+      "answer": "之",
+      "options": ["之", "其", "者", "以", "而", "焉"],
+      "explain": "「择其善者而从之」的「之」代指「善者」（他们的优点）。"
+    },
+    {
+      "id": "wyj_lunyu12-author-1",
+      "type": "author",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "《论语十二章（节选）》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": ["先秦", "汉", "唐", "宋"],
+      "explain": "《论语》是先秦儒家经典，由孔子弟子及再传弟子编纂，本篇节选其中六章。"
+    },
+    {
+      "id": "wyj_lunyu12-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "「传不习乎」中的「传」意思是？",
+      "answer": "老师传授的知识（动词作名词）",
+      "options": ["老师传授的知识（动词作名词）", "传播", "传递", "解释经书的著作"],
+      "explain": "「传」读 chuán，动词作名词，指老师传授的知识；句意：老师传授的知识是不是复习过呢？"
+    },
+    {
+      "id": "wyj_lunyu12-judge-1",
+      "type": "judge",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "判断：「温故而知新」是《论语十二章（节选）》中的句子。",
+      "claimLine": "温故而知新",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《论语·为政》：「温故而知新」，「故」古义指学过的旧知识。"
+    },
+    {
+      "id": "wyj_lunyu12-judge-2",
+      "type": "judge",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "判断：「有朋友自远方来」是《论语十二章（节选）》中的句子。",
+      "claimLine": "有朋友自远方来",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「有朋自远方来」；「朋」古义指同门志同道合的人，题句按今义加字作「朋友」，并非原文。"
+    },
+    {
+      "id": "wyj_lunyu12-order-1",
+      "type": "order",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["有朋自远方来", "不亦说乎", "学而时习之", "不亦乐乎"],
+      "answer": [2, 1, 0, 3],
+      "options": ["有朋自远方来", "不亦说乎", "学而时习之", "不亦乐乎"],
+      "explain": "出自《论语·学而》：「学而时习之，不亦说乎？有朋自远方来，不亦乐乎？」"
+    },
+    {
+      "id": "wyj_lunyu12-trans-1",
+      "type": "trans",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "只读书却不认真思考，就会迷茫而没有收获。",
+      "answer": "学而不思则罔",
+      "options": ["学而不思则罔", "思而不学则殆", "温故而知新", "传不习乎"],
+      "explain": "对应《论语·为政》「学而不思则罔」：「罔」即迷惑、迷茫无所得。"
+    },
+    {
+      "id": "wyj_lunyu12-scene-1",
+      "type": "scene",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "哪两句论述了「学习」与「思考」的辩证关系？",
+      "answer": "学而不思则罔，思而不学则殆",
+      "options": ["学而不思则罔，思而不学则殆", "温故而知新，可以为师矣", "知之者不如好之者，好之者不如乐之者", "三人行，必有我师焉"],
+      "explain": "出自《论语·为政》：学思结合，「罔」「殆」分别是只学不思、只思不学的弊病。"
+    },
+    {
+      "id": "wyj_jiezishu-next-1",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "夫君子之行，______。",
+      "answer": "静以修身",
+      "options": ["静以修身", "俭以养德", "夫学须静也", "年与时驰"],
+      "explain": "出自《诫子书》第二句：「夫君子之行，静以修身」，以「静」字开篇立论。"
+    },
+    {
+      "id": "wyj_jiezishu-next-2",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "静以修身，______。",
+      "answer": "俭以养德",
+      "options": ["俭以养德", "非淡泊无以明志", "才须学也", "遂成枯落"],
+      "explain": "出自《诫子书》第三句：「静以修身，俭以养德」，静、俭并举养德修身。"
+    },
+    {
+      "id": "wyj_jiezishu-next-3",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "非学无以广才，______。",
+      "answer": "非志无以成学",
+      "options": ["非志无以成学", "非淡泊无以明志", "非宁静无以致远", "险躁则不能治性"],
+      "explain": "出自《诫子书》第九句：「非学无以广才，非志无以成学」，志是成学的前提。"
+    },
+    {
+      "id": "wyj_jiezishu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "静□修身",
+      "answer": "以",
+      "options": ["以", "而", "之", "于", "则", "其"],
+      "explain": "「静以修身」的「以」是连词，相当于「来」：靠宁静来修养身心。"
+    },
+    {
+      "id": "wyj_jiezishu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "夫学须静□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「夫学须静也，才须学也」两个「也」字收尾，表判断肯定语气。"
+    },
+    {
+      "id": "wyj_jiezishu-author-1",
+      "type": "author",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "《诫子书》的作者是？",
+      "answer": "诸葛亮",
+      "options": ["诸葛亮", "司马迁", "曹操", "杜甫"],
+      "explain": "《诫子书》是三国蜀汉诸葛亮写给儿子诸葛瞻的一封家书。"
+    },
+    {
+      "id": "wyj_jiezishu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "「非宁静无以致远」中的「致」意思是？",
+      "answer": "达到（古义）",
+      "options": ["达到（古义）", "招致", "给予", "以致"],
+      "explain": "「致」古义为达到；句意：不宁静专一就无法达到远大目标。"
+    },
+    {
+      "id": "wyj_jiezishu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "判断：「淫慢则不能励精」是《诫子书》中的句子。",
+      "claimLine": "淫慢则不能励精",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《诫子书》：「淫慢则不能励精」，「慢」古义为怠慢、懈怠，不是缓慢。"
+    },
+    {
+      "id": "wyj_jiezishu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "判断：「淫缓则不能励精」是《诫子书》中的句子。",
+      "claimLine": "淫缓则不能励精",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「淫慢则不能励精」；「慢」古义是怠慢懈怠而非缓慢，题句按今义改作「缓」，并非原文。"
+    },
+    {
+      "id": "wyj_jiezishu-order-1",
+      "type": "order",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["才须学也", "静以修身", "夫学须静也", "俭以养德"],
+      "answer": [1, 3, 2, 0],
+      "options": ["才须学也", "静以修身", "夫学须静也", "俭以养德"],
+      "explain": "出自《诫子书》：「静以修身，俭以养德……夫学须静也，才须学也」。"
+    },
+    {
+      "id": "wyj_jiezishu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "年纪随同时光一天天飞逝而去。",
+      "answer": "年与时驰",
+      "options": ["年与时驰", "意与日去", "遂成枯落", "多不接世"],
+      "explain": "对应《诫子书》「年与时驰」：「驰」即疾行，喻时光飞逝。"
+    },
+    {
+      "id": "wyj_jiezishu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "哪句直接点明「志」对「学」的决定作用？",
+      "answer": "非志无以成学",
+      "options": ["非志无以成学", "静以修身", "俭以养德", "年与时驰"],
+      "explain": "出自《诫子书》：「非志无以成学」，没有志向就无法使学习有所成就。"
+    }
+  ],
+  "skipped": []
+}

@@ -121,7 +121,7 @@
     { id: 'af-20lv', name: '二十关全通', desc: '通过蓝天大战全部 20 关', coins: 12, game: 'airfight', done: (s) => (s.airfight?.bestLevel ?? 0) >= 20 },
     { id: 'af-1m', name: '百万总分', desc: '蓝天大战累计得分 1,000,000', coins: 10, game: 'airfight', done: (s) => (s.airfight?.totalScore ?? 0) >= 1000000, progress: (s) => ({ cur: Math.min(((s.airfight?.totalScore ?? 0) / 100000) | 0, 10), total: 10 }) },
     /* 诗书闯关（第 113 轮 P0：2 章 20 关 / 25 诗卡） */
-    { id: 'poem-first', name: '初入诗门', desc: '通关诗书闯关第 1 关', coins: 2, game: 'poem', done: (s) => (s.poem?.clears ?? 0) >= 1 },
+    { id: 'poem-first', name: '初入诗门', desc: '通关文言诗词大冒险第 1 关', coins: 2, game: 'poem', done: (s) => (s.poem?.clears ?? 0) >= 1 },
     { id: 'poem-chapter', name: '一章通关', desc: '通关任意一章（10 关）', coins: 4, game: 'poem', done: (s) => (s.poem?.chapters ?? 0) >= 1 },
     { id: 'poem-star3', name: '三星小诗人', desc: '累计 10 个三星关', coins: 10, game: 'poem', done: (s) => (s.poem?.star3Count ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.poem?.star3Count ?? 0, 10), total: 10 }) },
     { id: 'poem-feihua', name: '飞花令全中', desc: '飞花令 BOSS 3 轮全对', coins: 6, game: 'poem', done: (s) => (s.poem?.bossPerfect ?? 0) >= 1 },
@@ -246,7 +246,7 @@
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';
     if (r === 'puzzle-clear') return '🧩 技能残局';
-    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块', poem: '📜 诗书闯关' };
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行', daily: '每日一诗', boss: '首领首通', cards: '集齐诗卡' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
     const m = r.match(/^([a-z0-9]+)-(.+)$/);
