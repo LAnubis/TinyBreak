@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-08T14:20:05.706Z",
+  "generatedAt": "2026-12-08T14:38:05.445Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.21.0",
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.003600000023841858,
+          "avgMsPerMove": 0.003399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,17 +694,17 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796739628856
+                "at": 1796740705165
               },
               {
                 "ms": 30000,
-                "at": 1796739628856
+                "at": 1796740705165
               }
             ],
             "clears": 1,
             "cleared4": 1,
             "best4Steps": 10,
-            "best4Time": 1025,
+            "best4Time": 1026,
             "noUndoClears": 1
           },
           "note": "结算 = 保底 30 + 纪录 100 + 成就 80/100/150"
@@ -789,7 +789,7 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796739628856
+                "at": 1796740705165
               }
             ],
             "clears": 1,
@@ -929,7 +929,7 @@
           "ok": true,
           "overlay": true,
           "timeOk": true,
-          "elapsedMs": 443
+          "elapsedMs": 442
         },
         "promptAfterProgress": {
           "ok": true
@@ -976,13 +976,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "L",
+            "type": "Z",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "L",
+            "type": "Z",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1117,16 +1117,16 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3201,
+          "closedMs": 3204,
           "rows": 10,
           "stats": {
             "count": 1,
-            "totalMs": 3201,
-            "lastMs": 3201,
+            "totalMs": 3204,
+            "lastMs": 3204,
             "log": [
               {
-                "ms": 3201,
-                "at": 1796739665138
+                "ms": 3204,
+                "at": 1796740741490
               }
             ]
           },
@@ -1315,7 +1315,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1343,13 +1343,13 @@
         "gold": {
           "ok": true,
           "wallet": 6006,
-          "shield": 3000,
+          "shield": 2983.3333333333335,
           "kills": 1,
           "enemies": [
             {
               "type": "e1",
-              "x": 180,
-              "y": 300,
+              "x": 180.1859707229305,
+              "y": 300.9625,
               "hp": -9,
               "dead": true
             }
@@ -1440,7 +1440,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1491,19 +1491,19 @@
           "text": "混合小学初中高中家长 混合篇 · 第 1 关 已通 0 / 50 关 · 星级 ★ 0 开始第 1 关 每关 20 题 "
         },
         "types": [
-          "meaning",
-          "scene",
-          "order",
+          "fill",
           "author",
           "next",
-          "fill",
-          "judge",
-          "trans"
+          "trans",
+          "order",
+          "scene",
+          "meaning",
+          "judge"
         ],
         "trace": [
           {
             "k": 0,
-            "t": "meaning",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1514,7 +1514,7 @@
           },
           {
             "k": 1,
-            "t": "scene",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1525,7 +1525,7 @@
           },
           {
             "k": 2,
-            "t": "order",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1536,7 +1536,7 @@
           },
           {
             "k": 3,
-            "t": "author",
+            "t": "trans",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1558,7 +1558,7 @@
           },
           {
             "k": 5,
-            "t": "next",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1569,7 +1569,7 @@
           },
           {
             "k": 6,
-            "t": "fill",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1580,7 +1580,7 @@
           },
           {
             "k": 7,
-            "t": "author",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1591,7 +1591,7 @@
           },
           {
             "k": 8,
-            "t": "next",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1602,7 +1602,7 @@
           },
           {
             "k": 9,
-            "t": "judge",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1624,7 +1624,7 @@
           },
           {
             "k": 11,
-            "t": "trans",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1635,7 +1635,7 @@
           },
           {
             "k": 12,
-            "t": "scene",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1646,7 +1646,7 @@
           },
           {
             "k": 13,
-            "t": "fill",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1657,7 +1657,7 @@
           },
           {
             "k": 14,
-            "t": "order",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1668,7 +1668,7 @@
           },
           {
             "k": 15,
-            "t": "fill",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1679,7 +1679,7 @@
           },
           {
             "k": 16,
-            "t": "judge",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1690,7 +1690,7 @@
           },
           {
             "k": 17,
-            "t": "meaning",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1701,7 +1701,7 @@
           },
           {
             "k": 18,
-            "t": "next",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1780,26 +1780,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xj2_naj-meaning-1",
-                  "xx_shuli-scene-1",
-                  "xx_songlingche-order-1",
-                  "xb_huaying-author-1",
-                  "xa_zysj-next-1",
-                  "xx_songlingche-next-2",
-                  "xa_cwx-fill-2",
-                  "c_jianjia-author-1",
-                  "p_xiangcunsiyue-next-2",
-                  "xs_shangshan-judge-2",
-                  "xb_hanshi-trans-1",
-                  "xx_songsengguiriben-trans-1",
-                  "sup_p_chunyexiyu_scene",
-                  "xj2_byj-fill-2",
-                  "sup_c_pozhenzi_order",
-                  "xs_jiyangzhou-fill-1",
-                  "sup_p_yonge_judge1",
-                  "xx_qingdongyuan_ciyun-meaning-1",
-                  "p_chuzhouxijian-next-2",
-                  "xa_frjs-judge-1"
+                  "minnong-fill-1",
+                  "xx_mantingfang_qinguan-author-1",
+                  "xa_zysj-next-2",
+                  "xs_taxing2-trans-1",
+                  "xj2_ctz-next-1",
+                  "xx_qianqiusui_zhangxian-order-1",
+                  "xb_p_youziyin-scene-1",
+                  "p_zaochun-meaning-1",
+                  "sup_c_yanmen_scene",
+                  "chishang-next-2",
+                  "xs_supp_g_ssm-trans-1",
+                  "xx_chenzuifeng_yufu-judge-1",
+                  "xj2_hxs4-fill-1",
+                  "xb_shancun-next-1",
+                  "c_wangjiangnan-meaning-1",
+                  "xx_xihe-order-1",
+                  "xx_zhongnanyebie-author-1",
+                  "xj_qci-fill-1",
+                  "sup_c_xiangjianhuan_judge2",
+                  "xb_p_chilege-judge-2"
                 ]
               }
             }
@@ -1882,24 +1882,24 @@
                 }
               },
               "cards": [
-                "xj2_naj",
-                "xx_shuli",
-                "xj_slc",
-                "xb_huaying",
+                "minnong",
+                "xx_mantingfang_qinguan",
                 "xa_zysj",
-                "xa_cwx",
-                "c_jianjia",
-                "p_xiangcunsiyue",
-                "xs_shangshan",
-                "xa_hs",
-                "xx_songsengguiriben",
-                "xj2_byj",
-                "c_pozhenzi",
-                "xs_jiyangzhou",
-                "yonge",
-                "xx_qingdongyuan_ciyun",
-                "p_chuzhouxijian",
-                "xa_frjs"
+                "xs_taxing2",
+                "xj2_ctz",
+                "youziyin",
+                "p_zaochun",
+                "c_yanmen",
+                "chishang",
+                "g_ssm",
+                "xx_chenzuifeng_yufu",
+                "xb_shancun",
+                "c_wangjiangnan",
+                "xx_xihe",
+                "xx_zhongnanyebie",
+                "xj_qci",
+                "c_xiangjianhuan",
+                "chilege"
               ],
               "chapterClear": {},
               "cardBonus": {},
@@ -1913,26 +1913,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xj2_naj-meaning-1",
-                  "xx_shuli-scene-1",
-                  "xx_songlingche-order-1",
-                  "xb_huaying-author-1",
-                  "xa_zysj-next-1",
-                  "xx_songlingche-next-2",
-                  "xa_cwx-fill-2",
-                  "c_jianjia-author-1",
-                  "p_xiangcunsiyue-next-2",
-                  "xs_shangshan-judge-2",
-                  "xb_hanshi-trans-1",
-                  "xx_songsengguiriben-trans-1",
-                  "sup_p_chunyexiyu_scene",
-                  "xj2_byj-fill-2",
-                  "sup_c_pozhenzi_order",
-                  "xs_jiyangzhou-fill-1",
-                  "sup_p_yonge_judge1",
-                  "xx_qingdongyuan_ciyun-meaning-1",
-                  "p_chuzhouxijian-next-2",
-                  "xa_frjs-judge-1"
+                  "minnong-fill-1",
+                  "xx_mantingfang_qinguan-author-1",
+                  "xa_zysj-next-2",
+                  "xs_taxing2-trans-1",
+                  "xj2_ctz-next-1",
+                  "xx_qianqiusui_zhangxian-order-1",
+                  "xb_p_youziyin-scene-1",
+                  "p_zaochun-meaning-1",
+                  "sup_c_yanmen_scene",
+                  "chishang-next-2",
+                  "xs_supp_g_ssm-trans-1",
+                  "xx_chenzuifeng_yufu-judge-1",
+                  "xj2_hxs4-fill-1",
+                  "xb_shancun-next-1",
+                  "c_wangjiangnan-meaning-1",
+                  "xx_xihe-order-1",
+                  "xx_zhongnanyebie-author-1",
+                  "xj_qci-fill-1",
+                  "sup_c_xiangjianhuan_judge2",
+                  "xb_p_chilege-judge-2"
                 ]
               }
             }
@@ -1940,8 +1940,8 @@
         },
         "replayVariation": {
           "ok": true,
-          "q1": "xj2_naj-meaning-1,xx_shuli-scene-1,xx_songlingche-order-1,xb_huaying-author-1,xa",
-          "q2": "xx_tashaxing_qinguan-trans-1,xx_zhuyingtaijin-scene-1,xj_yjm-fill-1,xx_shuli-mea"
+          "q1": "minnong-fill-1,xx_mantingfang_qinguan-author-1,xa_zysj-next-2,xs_taxing2-trans-1",
+          "q2": "xx_subaomiao-scene-1,xs_manjianghong-fill-1,xa_tz-judge-2,xb_chunyouhu-author-1,"
         },
         "persist": {
           "ok": true,
@@ -1969,8 +1969,8 @@
         "wenyan": {
           "ok": true,
           "total": 20,
-          "qType": "trans",
-          "title": "五石之瓠"
+          "qType": "fill",
+          "title": "赤壁赋"
         },
         "detail": {
           "ok": true,
