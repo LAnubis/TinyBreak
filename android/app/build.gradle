@@ -20,8 +20,8 @@ android {
     defaultConfig {
         applicationId "com.tinybreak.games"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 8
-        versionName "1.33"
+        versionCode 9
+        versionName "1.34"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

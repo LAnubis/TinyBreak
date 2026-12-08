@@ -2,11 +2,13 @@
  * ═══════════════════════════════════════════════════════════════
  *  单词秘境（word）—— 竖版战斗闯关背单词（首页「英语」分类）
  * ═══════════════════════════════════════════════════════════════
- *  核心循环：选档（小学/初中/高中/混合）→ 30 层 → 房间（预习密室/战斗/宝箱/BOSS）
- *            → 答词驱动战斗（答对出伤、答错挨打）→ 层尾冥想复习 → 下一层
- *  学习闭环（修「背单词是噱头」坑）：错词进错词本强制重现、掌握度 0~3、间隔回炉
- *  装备（方案 A 极简）：武器/护符/靴子 3 槽 + 固定词条池，只改战斗手感不影响学习收益
- *  失败轻惩罚（修卡关坑）：战败只回本层，装备金币全保留
+ *  核心循环（2026-12-08 修订：每层 20 题 / 5 次答错判负）：
+ *    选档（小学/初中/高中/混合）→ 30 层 → 预习密室（3 词卡）
+ *    → 20 题战斗流（战斗 5 → 战斗 5 → 宝箱拼写 1 → 终战 9；BOSS 层终战=龙骷）
+ *    → 层尾冥想复习 → 下一层
+ *  学习闭环：错词进错词本强制重现、掌握度 0~3、间隔回炉、先学后测
+ *  装备（方案 A 极简）：武器/护符/靴子 3 槽 + 固定词条；生命词条每 20 点 +1 命上限
+ *  失败轻惩罚：战败只回本层，装备金币全保留
  *  存档：TBStorage 'tinybreak.word'；金币统计走 Coins.gameStats('word')
  */
 (() => {
@@ -20,15 +22,15 @@
   const CONFIG = {
     storageKey: 'tinybreak.word',
     floors: 30,
-    heroMaxHp: 100,               // 基础生命（+装备 hp）
-    mobHpBattle: (f) => 50 + f * 6,   // 战斗怪血量
-    mobHpBoss: (f) => 160 + f * 10,   // BOSS 血量
+    floorQuestions: 20,           // 每层 20 题
+    failWrongs: 5,                // 5 次答错判负 = 5 条命
+    waveQuotas: [5, 5, 1, 9],     // 遭遇题量：战斗/战斗/宝箱拼写/终战（BOSS 层终战=龙骷）
+    waveMobHpPerQ: 26,            // 怪血 = 遭遇题量 × 此值（≈每题一击）
+    reviveHearts: 3,              // 复活回 3 命
     heroDmgBase: 18,              // 答对伤害 = base + 词长×2 + 攻击词条
     heroDmgPerLen: 2,
     bossSpellBonus: 1.5,          // BOSS 战拼写题伤害倍率（词长=伤害爽点）
-    mobDmgBase: 10,               // 答错受伤 = base + 层×0.4（BOSS +4）
-    mobDmgPerFloor: 0.4,
-    floorWords: 10,               // 每层词池
+    floorWords: 16,               // 每层词池
     preyWords: 3,                 // 预习密室新词数
     wrongWeight: 3,               // 错词出题权重
     recentAvoid: 6,               // 近 N 题避让
@@ -50,9 +52,9 @@
         { name: '风语细剑', atk: 2, crit: 8, power: 12 },
       ],
       amulet: [
-        { name: '荆棘护符', counter: 5, hp: 15, power: 12 },
-        { name: '静心护符', hp: 30, power: 12 },
-        { name: '雾隐护符', dodge: 4, hp: 15, power: 12 },
+        { name: '荆棘护符', counter: 5, hp: 20, power: 12 },
+        { name: '静心护符', hp: 40, power: 12 },
+        { name: '雾隐护符', dodge: 4, hp: 20, power: 12 },
       ],
       boots: [
         { name: '疾风之靴', dodge: 4, atk: 2, power: 12 },
@@ -119,11 +121,8 @@
   /* ── 词池 ── */
   const byTier = { primary: [], junior: [], senior: [] };
   WORDS.forEach((w, i) => byTier[w.t].push(i));
-  function poolFor(tier) {
-    return tier === 'mixed' ? null : byTier[tier];   // null = 全池
-  }
   const allIdx = WORDS.map((_, i) => i);
-  function tierPool(tier) { return poolFor(tier) || allIdx; }
+  function tierPool(tier) { return tier === 'mixed' ? allIdx : (byTier[tier] || allIdx); }
 
   /* ── 掌握度 / 错词本 ── */
   function mget(idx) {
@@ -155,7 +154,6 @@
     return a;
   }
   function pickWords(tier, n, opts = {}) {
-    // 优先：错词权重×3 / 间隔到期 / 未掌握；近 N 题避让
     const pool = tierPool(tier).filter((i) => !opts.exclude || !opts.exclude.has(i));
     const due = pool.filter((i) => (S.mastery[i] ? S.mastery[i].next <= Date.now() : true));
     const src = due.length >= n ? due : pool;
@@ -174,7 +172,6 @@
     }
     return out;
   }
-
   function distractorMeanings(idx, tier) {
     const pool = tierPool(tier).filter((i) => i !== idx && WORDS[i].m !== WORDS[idx].m);
     const out = [];
@@ -188,7 +185,6 @@
     }
     return out;
   }
-
   function makeQuestion(idx, type, tier) {
     const wd = WORDS[idx];
     if (type === 'meaning' || type === 'quick') {
@@ -227,6 +223,14 @@
     }
     return st;
   }
+  function equipPower() {
+    let p = 1000;
+    for (const it of Object.values(S.equip)) {
+      if (!it) continue;
+      p += (it.power || 0) * 10 + (it.atk || 0) * 20 + (it.crit || 0) * 15 + (it.counter || 0) * 18 + (it.dodge || 0) * 25 + (it.hp || 0) * 3;
+    }
+    return p;
+  }
   function equipItem(item) {
     const old = S.equip[item.slot];
     S.equip[item.slot] = item;
@@ -236,64 +240,83 @@
     save();
   }
 
-  /* ── 战斗/房间状态 ── */
-  let F = null;   // 当前层会话
+  /* ── 战斗/遭遇状态 ──
+     每层 = 预习(0 题) + 4 遭遇（题量 5/5/1/9，合计 20）；每答一题记账一次 */
+  let F = null;
+  function curWave() { return F && F.waves[F.waveIdx]; }
+
   function startFloor(tier, floor) {
     syncDaily();
     const isBoss = floor % 10 === 0;
-    const rooms = isBoss ? ['prey', 'battle', 'boss'] : shuffle(['prey', 'battle', 'battle', 'chest']);
-    if (!isBoss && floor % 5 === 0) {          // 宝箱层（地图 🧰 标记与实际一致）
-      const i = rooms.indexOf('chest');
-      if (i > 0) { const t = rooms[0]; rooms[0] = rooms[i]; rooms[i] = t; }
-    }
+    const [q1, q2, q3, q4] = CONFIG.waveQuotas;
+    const waves = [
+      { room: 'prey', quota: 0 },
+      { room: 'battle', quota: q1 },
+      { room: 'battle', quota: q2 },
+      { room: 'chest', quota: q3 },
+      { room: isBoss ? 'boss' : 'battle', quota: q4 },
+    ];
     const pool = pickWords(tier, CONFIG.floorWords);
     const es = equipStats();
+    const hearts = CONFIG.failWrongs + Math.floor(es.hp / 20);   // 生命词条每 20 点 +1 命
     F = {
-      tier, floor, isBoss, rooms, roomIdx: 0, mode: 'rooms',
-      pool, recent: [], qIdx: 0,
-      heroMax: CONFIG.heroMaxHp + es.hp, heroHp: CONFIG.heroMaxHp + es.hp,
-      mob: null, q: null, chestDone: false, preyWords: pool.slice(0, CONFIG.preyWords),
+      tier, floor, isBoss, waves, waveIdx: 0, waveQ: 0, totalQ: 0, mode: 'rooms',
+      pool, recent: [],
+      maxHearts: hearts, hearts,
+      mob: null, q: null, preyWords: pool.slice(0, CONFIG.preyWords),
       reviveUsed: false, correctCount: 0,
     };
     openRoom();
   }
 
-  function openRoom() {
-    const room = F.rooms[F.roomIdx];
-    if (room === 'prey') return renderPrey();
-    if (room === 'chest') return renderChest();
-    const isBoss = room === 'boss';
-    const es = equipStats();
+  function spawnMob() {
+    const wave = curWave();
     const mobs = [
       { name: '暗影幽魂', img: 'img/word/word-mob-wraith.png' },
       { name: '裂石像鬼', img: 'img/word/word-mob-gargoyle.png' },
       { name: '暗影雾兽', img: 'img/word/word-mob-shade.png' },
     ];
-    const mob = isBoss
-      ? { name: '龙骷领主', img: 'img/word/word-boss-skull.png', hp: CONFIG.mobHpBoss(F.floor), boss: true }
-      : Object.assign({}, mobs[rnd(mobs.length)], { hp: CONFIG.mobHpBattle(F.floor) });
-    mob.max = mob.hp;
+    const mob = wave.room === 'boss'
+      ? { name: '龙骷领主', img: 'img/word/word-boss-skull.png', boss: true }
+      : Object.assign({}, mobs[rnd(mobs.length)]);
+    mob.max = wave.quota * CONFIG.waveMobHpPerQ;
+    mob.hp = mob.max;
     F.mob = mob;
+  }
+
+  function openRoom() {
+    const wave = curWave();
+    if (!wave) return renderMeditation();
+    if (wave.room === 'prey') return renderPrey();
+    if (wave.room === 'chest') {
+      F.mode = 'chest';
+      const idx = pickWords(F.tier, 1)[0];
+      F.q = makeQuestion(idx, 'spell', F.tier);
+      renderStage();
+      return;
+    }
+    F.mode = 'rooms';
+    spawnMob();
     F.q = nextQuestion();
     renderStage();
   }
 
   function nextQuestion() {
-    // 房间题型：战斗=meaning/fill 交替；BOSS=spell 为主（词长=伤害）；复习=quick
     const pickFrom = F.pool.filter((i) => !F.recent.slice(-CONFIG.recentAvoid).includes(i));
     const idx = (pickFrom.length ? pickFrom : F.pool)[rnd(pickFrom.length || F.pool.length)];
     F.recent.push(idx);
     const r = Math.random();
     let type;
     if (F.mode === 'review') type = 'quick';
-    else if (F.mob && F.mob.boss) type = r < 0.7 ? 'spell' : 'meaning';
+    else if (curWave() && curWave().room === 'boss') type = r < 0.7 ? 'spell' : 'meaning';   // BOSS：拼写为刃
     else type = r < 0.45 ? 'meaning' : (r < 0.8 ? 'fill' : 'spell');
     return makeQuestion(idx, type, F.tier);
   }
 
-  /* ── 答题主流程 ── */
+  /* ── 答题主流程 ──
+     返回 next: 'question' 续题 | 'wave' 波次结算已排 | 'fail' 战败已排 */
   function answerCurrent(val) {
-    if (!F || !F.q) return { ok: false, reason: 'no-question' };
+    if (!F || !F.q) return { ok: false, next: 'none' };
     const q = F.q;
     let ok;
     if (q.type === 'spell') ok = String(val).toUpperCase() === q.answer;
@@ -309,60 +332,80 @@
       if (ok) { st.correct++; masteryUp(q.idx); S.wrong = S.wrong.filter((i) => i !== q.idx); }
       else masteryDown(q.idx);
       save();
-      return { ok, review: true };
+      return { ok, review: true, next: 'question' };
     }
+
+    // 题量记账（每答一题都算，20 题打满即波/层推进）
+    F.totalQ++;
+    F.waveQ++;
+    const waveDone = F.waveQ >= curWave().quota;
 
     if (ok) {
       st.correct++;
       if (q.type === 'spell') st.spells++;
       masteryUp(q.idx);
       S.wrong = S.wrong.filter((i) => i !== q.idx);
+      F.correctCount++;
+      if (F.mode === 'chest') {
+        renderStage({ heroHits: true, dmg: 0 });
+        save();
+        setTimeout(() => chestOpen(), 500);
+        return { ok, next: 'wave' };
+      }
       let dmg = CONFIG.heroDmgBase + wd.w.length * CONFIG.heroDmgPerLen + es.atk;
       if (F.mob && F.mob.boss && q.type === 'spell') dmg = Math.round(dmg * CONFIG.bossSpellBonus);
       const crit = Math.random() * 100 < es.crit;
       if (crit) dmg *= 2;
       if (F.mob) F.mob.hp = Math.max(0, F.mob.hp - dmg);
-      F.correctCount++;
       const killed = F.mob && F.mob.hp <= 0;
       renderStage({ heroHits: true, dmg, crit });
-      if (F.mode === 'chest') { setTimeout(() => chestOpen(), 500); }
-      else if (killed) setTimeout(() => roomWon(), 650);
-    } else {
-      masteryDown(q.idx);
-      let dmg = F.mode === 'chest' ? 0 : Math.round(CONFIG.mobDmgBase + F.floor * CONFIG.mobDmgPerFloor) + (F.mob && F.mob.boss ? 4 : 0);
-      const dodged = Math.random() * 100 < es.dodge;
-      if (dodged) dmg = 0;
-      F.heroHp = Math.max(0, F.heroHp - dmg);
-      if (F.mob && es.counter) F.mob.hp = Math.max(0, F.mob.hp - es.counter);
-      renderStage({ mobHits: true, dmg, dodged });
-      if (F.heroHp <= 0 && F.mode !== 'chest') setTimeout(() => renderFail(), 650);
-    }
-    save();
-    const killed = F.mob && F.mob.hp <= 0;
-    return { ok, dmg: 0, killed, heroHp: F.heroHp, mobHp: F.mob ? F.mob.hp : null };
-  }
-
-  /* ── 房间结算 ── */
-  function roomWon() {
-    if (window.TBAudio) window.TBAudio.play('win');
-    const coins = [];
-    if (F.mob.boss) {
-      S.stats.bosses++;
-      coins.push(coins_earn(5, 'word-boss'));
-      const it = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
-      S.bag.unshift(it); if (S.bag.length > 12) S.bag.length = 12;
-      F.drop = { coins: coins[0], equip: it };
-    } else {
-      if (Math.random() < CONFIG.chestEquipRate) {
-        const it = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
-        S.bag.unshift(it); if (S.bag.length > 12) S.bag.length = 12;
-        F.drop = { equip: it };
+      if (killed && (waveDone || F.mob.boss)) {
+        save();
+        setTimeout(() => roomWon(), 650);
+        return { ok, dmg, killed, next: 'wave' };
       }
+      if (killed) {
+        // 波内击杀：补位怪继续填满本遭遇题量
+        save();
+        setTimeout(() => { spawnMob(); renderStage(); showToast('⚔ 击退！下一波来袭'); }, 550);
+        return { ok, dmg, killed, next: 'question' };
+      }
+      if (waveDone) {
+        save();
+        setTimeout(() => roomWon(), 650);   // 题量打满怪没死 → 也算击退
+        return { ok, dmg, killed: false, next: 'wave' };
+      }
+      save();
+      return { ok, dmg, killed: false, next: 'question' };
+    }
+
+    // 答错：扣 1 命（闪避词条可免）；错词进本
+    masteryDown(q.idx);
+    const dodged = Math.random() * 100 < es.dodge;
+    if (!dodged) F.hearts = Math.max(0, F.hearts - 1);
+    if (F.mob && es.counter) F.mob.hp = Math.max(0, F.mob.hp - es.counter);
+    renderStage({ mobHits: true, dmg: dodged ? 0 : 1, dodged });
+    if (F.hearts <= 0) {
+      save();
+      setTimeout(() => renderFail(), 650);
+      return { ok, hearts: 0, next: 'fail' };
+    }
+    if (waveDone) {
+      // 宝箱一题定成败：答错没奖励，直接过波
+      save();
+      if (F.mode === 'chest') {
+        showToast('💔 宝箱没能打开');
+        setTimeout(() => nextRoom(), 800);
+        return { ok, next: 'wave' };
+      }
+      setTimeout(() => roomWon(), 650);
+      return { ok, next: 'wave' };
     }
     save();
-    renderRoomClear();
+    return { ok, hearts: F.hearts, next: 'question' };
   }
 
+  /* ── 波次/房间结算 ── */
   function coins_earn(n, reason) {
     if (window.Coins && window.Coins.earn) window.Coins.earn(n, reason);
     return n;
@@ -372,21 +415,43 @@
     return { ok: true };
   }
 
+  function roomWon() {
+    if (window.TBAudio) window.TBAudio.play('win');
+    const wave = curWave();
+    let drop = null;
+    let bonus = 0;
+    if (wave.room === 'boss') {
+      S.stats.bosses++;
+      bonus = coins_earn(5, 'word-boss');
+      drop = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
+      S.bag.unshift(drop); if (S.bag.length > 12) S.bag.length = 12;
+    } else if (Math.random() < CONFIG.chestEquipRate) {
+      drop = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
+      S.bag.unshift(drop); if (S.bag.length > 12) S.bag.length = 12;
+    }
+    save();
+    F.drop = { equip: drop, bonus };
+    renderRoomClear();
+  }
+
   function nextRoom() {
-    F.roomIdx++;
-    if (F.roomIdx >= F.rooms.length) return renderMeditation();
+    F.waveIdx++;
+    F.waveQ = 0;
+    if (F.waveIdx >= F.waves.length) return renderMeditation();
     openRoom();
   }
 
   /* ── 冥想复习（层尾，每日发币封顶防刷） ── */
   function renderMeditation() {
     F.mode = 'review';
+    F.mob = null;
     F.reviewTotal = 3;
     F.reviewDone = 0;
     F.reviewCorrect = 0;
     const src = [...S.wrong, ...F.pool].filter((v, i, a) => a.indexOf(v) === i).slice(0, 20);
     F.pool = src.length ? src : F.pool;
     F.q = nextQuestion();
+    renderStage();
     renderQuiz('冥想复习 · 快问快答');
   }
 
@@ -432,7 +497,7 @@
     ov.classList.remove('hidden');
     ov.innerHTML = `
       <div class="big">🏆 第 ${F.floor} 层通关</div>
-      <div class="sub">首通 +${first}${bossBonus ? ` · BOSS +${bossBonus}` : ''}${dailyBonus ? ` · 今日首通 +${dailyBonus}` : ''}${meditateBonus ? ` · 冥想 +${meditateBonus}` : ''}<br>本层答对 ${F.correctCount} 题 · 累计掌握 ${masteredCount()} 词</div>
+      <div class="sub">首通 +${first}${bossBonus ? ` · BOSS +${bossBonus}` : ''}${dailyBonus ? ` · 今日首通 +${dailyBonus}` : ''}${meditateBonus ? ` · 冥想 +${meditateBonus}` : ''}<br>20 题答对 ${F.correctCount} 题 · 累计掌握 ${masteredCount()} 词</div>
       <div class="row">
         ${F.floor < CONFIG.floors ? '<button class="primary" id="wdg-next-floor">下一层</button>' : '<button class="primary" id="wdg-next-floor">🎉 全部通关</button>'}
         <button id="wdg-to-map">回地图</button>
@@ -452,7 +517,7 @@
     const canRevive = !F.reviveUsed;
     ov.innerHTML = `
       <div class="big">💫 战败了</div>
-      <div class="sub">装备和金币都还在，重来不亏。<br>掌握度记入错词本，下次它们会再来找你。</div>
+      <div class="sub">5 次答错即败退，装备和金币都还在。<br>错词已进错词本，下次它们会再来找你。</div>
       <div class="row">
         ${canRevive ? `<button class="primary" id="wdg-revive">复活继续 · ${CONFIG.revivePrice} 金币</button>` : ''}
         <button id="wdg-retry">本层重来</button>
@@ -463,9 +528,11 @@
       const r = coins_spend(CONFIG.revivePrice, 'word-revive');
       if (!r.ok) { showToast('金币不足'); return; }
       F.reviveUsed = true;
-      F.heroHp = Math.ceil(F.heroMax * 0.6);
+      F.hearts = Math.min(CONFIG.reviveHearts, F.maxHearts);
       ov.classList.add('hidden');
-      renderQuiz();
+      F.q = nextQuestion();
+      F.hintUsed = false;
+      renderStage();
     });
     $('#wdg-retry').addEventListener('click', () => startFloor(F.tier, F.floor));
     $('#wdg-to-map').addEventListener('click', exitToMap);
@@ -498,7 +565,7 @@
         render();
       });
     }
-    // 30 层节点（第 134 轮：塔楼蜿蜒路径，对齐 UI v2 效果图）
+    // 30 层节点（塔楼蜿蜒路径，对齐 UI v2 效果图）
     const cleared = S.progress[curTier] || 0;
     map.innerHTML = '';
     const ZIG = [26, 50, 74, 50];            // 蜿蜒 x 位置（%）
@@ -509,7 +576,6 @@
     for (let f = 1; f <= CONFIG.floors; f++) {
       pts.push([ZIG[(f - 1) % 4], (CONFIG.floors - f) * GAP + 60]);
     }
-    // 蜿蜒路径（SVG 折线，non-scaling-stroke 防拉伸变形）
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'wd-path');
     svg.setAttribute('viewBox', `0 0 100 ${H}`);
@@ -539,7 +605,7 @@
         map.appendChild(mark);
       }
     }
-    // 打开地图自动定位到当前层（否则默认停在 30F 顶端看不到进度）
+    // 打开地图自动定位到当前层
     const curNode = map.querySelector('.wd-node.cur') || map.querySelector('.wd-node.done');
     if (curNode) requestAnimationFrame(() => curNode.scrollIntoView({ block: 'center' }));
   }
@@ -566,8 +632,11 @@
       $('#wdg-mob-name').textContent = '';
     }
     stage.classList.toggle('chest', F.mode === 'chest');
-    $('#wdg-hero-hp').style.width = (100 * F.heroHp / F.heroMax) + '%';
-    $('#wdg-hero-hp-text').textContent = `${F.heroHp}/${F.heroMax}`;
+    // 命 + 题量 HUD（5 次答错判负 / 每层 20 题）
+    const hh = $('#wdg-hearts');
+    if (hh) hh.textContent = '❤'.repeat(F.hearts) + '🖤'.repeat(Math.max(0, F.maxHearts - F.hearts));
+    const hq = $('#wdg-hero-hp-text');
+    if (hq) hq.textContent = F.floor === 0 ? '错词复习' : `第 ${Math.min(F.totalQ + 1, CONFIG.floorQuestions)}/${CONFIG.floorQuestions} 题`;
     if (fx) playFx(fx);
     renderQuiz();
   }
@@ -590,7 +659,8 @@
     box.appendChild(img);
     setTimeout(() => img.remove(), 600);
     if (fx.dodged) showToast('🌫 闪避！');
-    else if (fx.dmg) showToast(fx.heroHits ? (fx.crit ? `⚡ 暴击 ${fx.dmg}` : `-${fx.dmg}`) : `受到 ${fx.dmg} 伤害`);
+    else if (fx.mobHits) showToast(`❤ -1（剩 ${F.hearts}）`);
+    else if (fx.dmg) showToast(fx.crit ? `⚡ 暴击 ${fx.dmg}` : `-${fx.dmg}`);
   }
 
   function showToast(msg) {
@@ -607,13 +677,13 @@
     if (!box || !F || !F.q) return;
     spellBuf = [];
     const q = F.q;
-    const wd = WORDS[q.idx];
-    const roomTag = title || (F.mob && F.mob.boss ? '⚔ BOSS 战 · 拼写为刃' : '⚔ 战斗 · 答对即攻击');
+    const roomTag = title || (F.mode === 'chest' ? '🧰 宝箱房 · 拼写开门'
+      : (F.mob && F.mob.boss ? '⚔ BOSS 战 · 拼写为刃' : '⚔ 战斗 · 答对即攻击'));
     $('#wdg-room-tag').textContent = roomTag;
     let inner = '';
     if (q.type === 'spell') {
       inner = `
-        <div class="wd-q-type">拼写开门</div>
+        <div class="wd-q-type">${F.mode === 'chest' ? '拼写开门' : '拼写攻击'}</div>
         <div class="wd-q-prompt">${q.prompt}</div>
         <div class="wd-q-sub">${q.sub}</div>
         <div class="wd-slots" id="wdg-slots">${Array.from({ length: q.len }, () => '<span class="wd-slot">_</span>').join('')}</div>
@@ -689,8 +759,7 @@
     if (F.mode === 'review') { meditateAnswer(val); return; }
     const r = answerCurrent(val);
     setTimeout(() => {
-      if (r.killed) return;               // roomWon 走房间结算
-      if (F.heroHp <= 0) return;          // renderFail 已排
+      if (r.next !== 'question') return;      // 波次结算/战败已排期
       F.q = nextQuestion();
       F.hintUsed = false;
       renderQuiz();
@@ -699,18 +768,14 @@
 
   function useHint() {
     if (!F || !F.q || F.hintUsed) return;
-    let used = false;
-    if (S.hints.free > 0) { S.hints.free--; used = true; }
+    if (S.hints.free > 0) S.hints.free--;
     else {
       const r = coins_spend(CONFIG.hintPrice, 'word-hint');
       if (!r.ok) { showToast('金币不足'); return; }
-      used = true;
     }
-    if (!used) return;
     F.hintUsed = true;
     const q = F.q;
     if (q.type === 'meaning' || q.type === 'quick') {
-      // 去掉两个错误项
       const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.answer);
       shuffle(wrongs).slice(0, 2).forEach((i) => {
         const el = $(`#wdg-quiz .wd-opt[data-i="${i}"]`);
@@ -719,7 +784,6 @@
     } else if (q.type === 'fill') {
       showToast(`缺少的字母是「${q.letter}」`);
     } else if (q.type === 'spell') {
-      // 放入第一个正确字母
       const need = q.answer[spellBuf.length];
       const tile = [...document.querySelectorAll('#wdg-quiz .wd-tile')].find((t) => !t.disabled && t.textContent === need);
       if (tile) tile.click();
@@ -729,20 +793,13 @@
   }
 
   /* ── 宝箱房 ── */
-  function renderChest() {
-    F.mode = 'chest';
-    const idx = pickWords(F.tier, 1, { exclude: new Set() })[0];
-    F.q = makeQuestion(idx, 'spell', F.tier);
-    renderStage();
-    $('#wdg-room-tag').textContent = '🧰 宝箱房 · 拼写开门';
-  }
-
   function chestOpen() {
     S.stats.chests++;
     const c = CONFIG.chestCoins[0] + rnd(CONFIG.chestCoins[1] - CONFIG.chestCoins[0] + 1);
     coins_earn(c, 'word-chest');
     let drop = null;
-    if (Math.random() < CONFIG.chestEquipRate) {
+    const rate = F.floor % 5 === 0 ? 1 : CONFIG.chestEquipRate;   // 宝箱层（5/15/25F）必掉装备
+    if (Math.random() < rate) {
       drop = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
       S.bag.unshift(drop); if (S.bag.length > 12) S.bag.length = 12;
     }
@@ -775,7 +832,7 @@
     ov.classList.remove('hidden');
     ov.innerHTML = `
       <div class="big">📖 预习密室</div>
-      <div class="sub">先认认这 ${F.preyWords.length} 个词，它们马上会考</div>
+      <div class="sub">先认认这 ${F.preyWords.length} 个词，本层 20 题里它们马上会考</div>
       <div class="wd-cards">${cards}</div>
       <div class="row">
         <button class="primary" id="wdg-prey-ok">记住啦</button>
@@ -789,16 +846,18 @@
     $('#wdg-ov-map').addEventListener('click', exitToMap);
   }
 
-  /* ── 房间结算卡 ── */
+  /* ── 波次结算卡 ── */
   function renderRoomClear() {
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
-    const d = F.drop;
+    const d = F.drop || {};
+    const wave = curWave();
+    const isLast = F.waveIdx >= F.waves.length - 1;
     ov.innerHTML = `
-      <div class="big">⚔ 战斗胜利</div>
-      <div class="sub">${d && d.equip ? `掉落装备：${d.equip.name}<br>` : ''}继续前进</div>
+      <div class="big">${wave.room === 'boss' ? '👑 BOSS 讨伐' : isLast ? '⚔ 战斗胜利' : '⚔ 击退成功'}</div>
+      <div class="sub">${d.bonus ? `BOSS 奖励 +${d.bonus} 金币<br>` : ''}${d.equip ? `掉落装备：${d.equip.name}<br>` : ''}${isLast ? '本层题目打完，去冥想复习' : `第 ${F.totalQ}/${CONFIG.floorQuestions} 题`}</div>
       <div class="row">
-        <button class="primary" id="wdg-ov-ok">下一个房间</button>
+        <button class="primary" id="wdg-ov-ok">${isLast ? '冥想复习' : '下一个遭遇'}</button>
         <button id="wdg-ov-map">回地图</button>
       </div>`;
     $('#wdg-ov-ok').addEventListener('click', () => {
@@ -837,11 +896,10 @@
 
   function startReview() {
     syncDaily();
-    const es = equipStats();
     F = {
-      tier: curTier, floor: 0, mode: 'review', rooms: [], roomIdx: 0,
+      tier: curTier, floor: 0, mode: 'review', waves: [], waveIdx: 0, waveQ: 0, totalQ: 0,
       pool: S.wrong.slice(0, 20), recent: [],
-      heroMax: CONFIG.heroMaxHp + es.hp, heroHp: CONFIG.heroMaxHp + es.hp,
+      maxHearts: 0, hearts: 0,
       mob: null, q: null, reviewTotal: 5, reviewDone: 0, reviewCorrect: 0,
     };
     F.q = nextQuestion();
@@ -851,19 +909,10 @@
     $('#wdg-mob-name').textContent = '错词复习';
     renderStage();
     renderQuiz('错词复习 · 快问快答');
-    // 复习完回地图
     F.onReviewEnd = () => { $('#wdg-stage').classList.remove('review'); exitToMap(); };
   }
 
   /* ── 装备面板（二期：立绘 + 总战力 + 图标槽位 + 词条，对齐 UI v2-04） ── */
-  function equipPower() {
-    let p = 1000;
-    for (const it of Object.values(S.equip)) {
-      if (!it) continue;
-      p += (it.power || 0) * 10 + (it.atk || 0) * 20 + (it.crit || 0) * 15 + (it.counter || 0) * 18 + (it.dodge || 0) * 25 + (it.hp || 0) * 3;
-    }
-    return p;
-  }
   function renderEquip() {
     const ov = $('#wd-ov');
     ov.classList.remove('hidden');
@@ -885,7 +934,7 @@
       <div class="big">🛡 装备</div>
       <div class="wd-eq-hero-row">
         <img class="wd-eq-hero" src="img/word/word-hero-idle.png" alt="">
-        <div class="wd-eq-power"><small>总战力</small><b>${equipPower().toLocaleString('en-US')}</b><span>词条只改战斗手感 · 不影响学习收益</span></div>
+        <div class="wd-eq-power"><small>总战力</small><b>${equipPower().toLocaleString('en-US')}</b><span>词条只改战斗手感 · 不影响学习收益<br>生命词条每 20 点 +1 命上限</span></div>
       </div>
       <div class="wd-cards">
         ${slotCard('weapon', '⚔ 武器')}${slotCard('amulet', '📿 护符')}${slotCard('boots', '👢 靴子')}
@@ -934,14 +983,28 @@
     render,
     startFloor: enterFloor,
     get state() { return S; },
+    get config() { return CONFIG; },
   };
+  // 同步版答题（verify 用；不走 setTimeout 排队）
+  function doAnswerSync(val) {
+    if (!F || !F.q) return null;
+    if (F.mode === 'review') return meditateAnswer(val);
+    const r = answerCurrent(val);
+    if (r.next === 'question') {
+      F.q = nextQuestion();
+      F.hintUsed = false;
+      renderQuiz();
+    }
+    return r;
+  }
   window.__word = {
     start(tier, floor) { enterFloor(tier || curTier, floor || 1); },
-    /** verify 用：直接进入一场战斗房（跳过房间随机） */
+    /** verify 用：直接进入一场战斗遭遇（跳过房间随机） */
     battle(tier, floor) {
       enterFloor(tier || 'primary', floor || 1);
       if (F) {
-        F.rooms = ['battle']; F.roomIdx = 0; F.mode = 'rooms';
+        F.waves = [{ room: 'battle', quota: CONFIG.waveQuotas[0] }];
+        F.waveIdx = 0; F.waveQ = 0; F.mode = 'rooms';
         const ov = $('#wdg-ov'); if (ov) ov.classList.add('hidden');
         openRoom(); renderStage();
       }
@@ -967,7 +1030,7 @@
     answerCorrect() {
       const q = F && F.q;
       if (!q) return null;
-      return doAnswerSync(q.type === 'spell' ? q.answer : q.answer);
+      return doAnswerSync(q.answer);
     },
     answerWrong() {
       const q = F && F.q;
@@ -984,23 +1047,15 @@
         stats: JSON.parse(JSON.stringify(S.stats)),
         floor: F ? F.floor : null,
         mode: F ? F.mode : null,
-        heroHp: F ? F.heroHp : null,
+        hearts: F ? F.hearts : null,
+        maxHearts: F ? F.maxHearts : null,
+        totalQ: F ? F.totalQ : null,
+        floorQuestions: CONFIG.floorQuestions,
+        failWrongs: CONFIG.failWrongs,
         mobHp: F && F.mob ? F.mob.hp : null,
-        roomIdx: F ? F.roomIdx : null,
+        waveIdx: F ? F.waveIdx : null,
         equip: JSON.parse(JSON.stringify(S.equip)),
       };
     },
   };
-  // 同步版答题（verify 用；不走 setTimeout 排队）
-  function doAnswerSync(val) {
-    if (!F || !F.q) return null;
-    if (F.mode === 'review') return meditateAnswer(val);
-    const r = answerCurrent(val);
-    if (!r.killed && F.heroHp > 0) {
-      F.q = nextQuestion();
-      F.hintUsed = false;
-      renderQuiz();
-    }
-    return r;
-  }
 })();

@@ -86,8 +86,8 @@
 .wd-name { font-size: 11.5px; font-weight: 700; color: #f0d9a0; text-shadow: 0 1px 4px #000; margin-bottom: 4px; }
 .wd-hp { height: 9px; border-radius: 999px; background: rgba(0, 0, 0, .5); overflow: hidden; }
 .wd-hp i { display: block; height: 100%; background: linear-gradient(90deg, #f0605e, #f0905e); transition: width .35s; }
-.wd-hero-wrap .wd-hp i { background: linear-gradient(90deg, #2dd4bf, #7ff0e2); }
-.wd-hero-wrap .wd-hp-text, .wd-hp-text { font-size: 10px; color: #cdd6ea; margin-top: 3px; text-shadow: 0 1px 3px #000; }
+.wd-hearts { font-size: 15px; letter-spacing: 2px; text-shadow: 0 1px 4px #000; line-height: 1; }
+.wd-hero-wrap .wd-hp-text, .wd-hp-text { font-size: 10px; color: #cdd6ea; margin-top: 4px; text-shadow: 0 1px 3px #000; }
 
 .wd-mob {
   position: absolute; top: 34px; left: 50%; transform: translateX(-50%);

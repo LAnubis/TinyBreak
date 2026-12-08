@@ -2397,13 +2397,15 @@ try {
     const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
       && wdRealClick.view && (wdRealClick.quizText || wdRealClick.ovVisible)
       && wdBattle.q0 && wdBattle.before.mobHp != null
+      && wdBattle.before.floorQuestions === 20 && wdBattle.before.failWrongs === 5
       && wdBattle.after1.mobHp < wdBattle.before.mobHp
-      && wdBattle.after2.heroHp < wdBattle.after1.heroHp
+      && wdBattle.after2.hearts < wdBattle.after1.hearts
+      && wdBattle.after2.totalQ === wdBattle.before.totalQ + 2
       && wdBattle.after2.wrongCount >= 1
       && wdBattle.after2.stats.answered === wdBattle.before.stats.answered + 2
       && wdTypes && wdTypes.every((t) => t.ok)
       && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
-    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/竖版战斗答对出伤答错掉血入错词本/掌握度/三题型结构', wdOk ? 'PASS' : 'FAIL',
+    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗答对出伤答错扣命入错词本/三题型结构', wdOk ? 'PASS' : 'FAIL',
       { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes });
   } catch (e) {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
