@@ -541,6 +541,11 @@ html, body {
   margin-left: auto; background: rgba(255, 255, 255, .22); color: inherit;
   font-size: 12px; font-weight: 800; padding: 8px 16px; border-radius: 999px;
 }
+/* 空分类占位（英语暂无游戏） */
+.game-card.gc-empty {
+  grid-column: span 2; text-align: center; opacity: .75; cursor: default;
+}
+.game-card.gc-empty:active { transform: none; }
 
 /* ── 五子棋 ── */
 #view-gomokugame .board-wrap { width: calc(100% - 24px); max-width: none; margin: 0 12px; }

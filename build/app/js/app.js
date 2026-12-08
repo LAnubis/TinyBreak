@@ -93,10 +93,10 @@
   /* ── 成就（按游戏分标签，标签由成就表动态生成） ── */
   /* ── 成就页（第 54 轮改版）：全局置顶 → 分类 → 游戏 → 详情；金币手动领取 ── */
   const ACH_CATS = [
-    { cat: 'zhi', name: '益智数字' },
-    { cat: 'qi', name: '棋类对弈' },
-    { cat: 'xian', name: '休闲娱乐' },
-    { cat: 'wen', name: '文化修身' },
+    { cat: 'yu', name: '语文' },
+    { cat: 'shu', name: '数学' },
+    { cat: 'ying', name: '英语' },
+    { cat: 'you', name: '游戏' },
   ];
   let achDetail = null;
 
@@ -252,18 +252,18 @@
   $('#lvlp-cancel').addEventListener('click', () => settleLvlp('cancel'));
   window.UILevelPrompt = levelPrompt;
 
-  /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩 ── */
+  /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩（分类改版：语文/数学/英语/游戏） ── */
   const GAME_DEFS = [
-    { id: '2048', go: 'modes', cat: 'zhi', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
-    { id: 'suika', go: 'suika', cat: 'xian', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
-    { id: 'poem', go: 'poem', cat: 'wen', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
-    { id: 'wsort', go: 'wsort', cat: 'zhi', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
-    { id: 'gomoku', go: 'gomoku', cat: 'qi', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
-    { id: 'airfight', go: 'airfight', cat: 'xian', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
-    { id: 'sudoku', go: 'sudoku', cat: 'zhi', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
-    { id: 'huarong', go: 'huarong', cat: 'zhi', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
-    { id: 'llk', go: 'llk', cat: 'xian', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
-    { id: 'tetris', go: 'tetris', cat: 'xian', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+    { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
+    { id: 'suika', go: 'suika', cat: 'you', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
+    { id: 'poem', go: 'poem', cat: 'yu', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
+    { id: 'wsort', go: 'wsort', cat: 'you', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
+    { id: 'gomoku', go: 'gomoku', cat: 'you', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
+    { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
+    { id: 'sudoku', go: 'sudoku', cat: 'shu', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
+    { id: 'huarong', go: 'huarong', cat: 'shu', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
+    { id: 'llk', go: 'llk', cat: 'you', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
+    { id: 'tetris', go: 'tetris', cat: 'you', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
 
@@ -320,6 +320,13 @@
       el.setAttribute('role', 'button');
       el.innerHTML = `<div class="em">${d.em}</div><div class="nm">${d.name}${d.tag ? `<span class="tag">${d.tag}</span>` : ''}</div><div class="ds">${d.desc}</div><div class="best">${gameBadge(d.id)}</div>`;
       grid.appendChild(el);
+    }
+    // 空分类占位（英语暂无游戏）：显示敬请期待，不出 data-game
+    if (currentCat !== 'all' && !grid.querySelector('[data-game]')) {
+      const ph = document.createElement('div');
+      ph.className = 'game-card gc-empty';
+      ph.innerHTML = `<div class="em">🔤</div><div class="nm">敬请期待</div><div class="ds">单词游戏开发中，下一款就来</div>`;
+      grid.appendChild(ph);
     }
   }
 
