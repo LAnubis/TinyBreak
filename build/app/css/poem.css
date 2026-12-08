@@ -44,6 +44,8 @@
 .pp-start { font-size: 16px; padding: 14px 30px; }
 .pp-hint { font-size: 11px; color: #6B6257; margin-top: 14px; line-height: 1.9; }
 .pp-tracks { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 0 10px; }
+.pp-cats { display: flex; gap: 8px; margin: 2px 0 8px; }
+.pp-cats .pm-chip.cat { font-size: 14px; padding: 9px 20px; letter-spacing: 1px; }
 /* 排序/判断题 */
 .pm-options.order .order-opt { position: relative; text-align: left; padding-left: 44px; }
 .pm-options.order .order-opt .ord-n {

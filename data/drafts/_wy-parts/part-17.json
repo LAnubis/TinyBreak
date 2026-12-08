@@ -1,0 +1,369 @@
+{
+  "poems": [
+    {
+      "id": "wyj_yuwo",
+      "genre": "wenyan",
+      "title": "鱼我所欲也（节选）",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "道义"],
+      "lines": [
+        "鱼，我所欲也",
+        "熊掌，亦我所欲也",
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "生，亦我所欲也",
+        "义，亦我所欲也",
+        "二者不可得兼，舍生而取义者也",
+        "生亦我所欲，所欲有甚于生者",
+        "故不为苟得也",
+        "死亦我所恶，所恶有甚于死者",
+        "故患有所不辟也",
+        "如使人之所欲莫甚于生",
+        "则凡可以得生者何不用也",
+        "使人之所恶莫甚于死者",
+        "则凡可以辟患者何不为也",
+        "由是则生而有不用也",
+        "由是则可以辟患而有不为也",
+        "是故所欲有甚于生者，所恶有甚于死者",
+        "非独贤者有是心也",
+        "人皆有之",
+        "贤者能勿丧耳"
+      ],
+      "pinyinLines": [
+        "yú, wǒ suǒ yù yě",
+        "xióng zhǎng, yì wǒ suǒ yù yě",
+        "èr zhě bù kě dé jiān, shě yú ér qǔ xióng zhǎng zhě yě",
+        "shēng, yì wǒ suǒ yù yě",
+        "yì, yì wǒ suǒ yù yě",
+        "èr zhě bù kě dé jiān, shě shēng ér qǔ yì zhě yě",
+        "shēng yì wǒ suǒ yù, suǒ yù yǒu shèn yú shēng zhě",
+        "gù bù wéi gǒu dé yě",
+        "sǐ yì wǒ suǒ wù, suǒ wù yǒu shèn yú sǐ zhě",
+        "gù huàn yǒu suǒ bù bì yě",
+        "rú shǐ rén zhī suǒ yù mò shèn yú shēng",
+        "zé fán kě yǐ dé shēng zhě hé bù yòng yě",
+        "shǐ rén zhī suǒ wù mò shèn yú sǐ zhě",
+        "zé fán kě yǐ bì huàn zhě hé bù wéi yě",
+        "yóu shì zé shēng ér yǒu bù yòng yě",
+        "yóu shì zé kě yǐ bì huàn ér yǒu bù wéi yě",
+        "shì gù suǒ yù yǒu shèn yú shēng zhě, suǒ wù yǒu shèn yú sǐ zhě",
+        "fēi dú xián zhě yǒu shì xīn yě",
+        "rén jiē yǒu zhī",
+        "xián zhě néng wù sàng ěr"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "得", "gloss": "取得，这里指苟且取得。「故不为苟得也」即所以我不做苟且偷生的事。" },
+        { "word": "辟", "gloss": "通「避」，读 bì，躲避。「故患有所不辟也」即所以有的祸患我不躲避。" },
+        { "word": "可以", "gloss": "古今异义：古义为能够用来；「则凡可以得生者何不用也」即一切能够用来求生的手段哪有不用的呢？" }
+      ],
+      "translation": "鱼是我所喜爱的，熊掌也是我所喜爱的，如果这两种东西不能同时得到，就舍弃鱼而选取熊掌。生命是我所喜爱的，道义也是我所喜爱的，如果这两种东西不能同时得到，就舍弃生命而选取道义。生命是我所喜爱的，但我所喜爱的还有比生命更重要的，所以我不做苟且偷生的事；死亡是我所厌恶的，但我所厌恶的还有比死亡更严重的，所以有的祸患我不躲避。假如人们所喜爱的没有比生命更重要的，那么一切能够用来求生的手段哪有不用的呢？假如人们所厌恶的没有比死亡更严重的，那么一切能够用来躲避祸患的事哪有不做的呢？由此可见，他们所喜爱的有比生命更重要的，所厌恶的有比死亡更严重的。不仅贤能的人有这种本心，人人都有，只不过贤能的人能够不丧失它罢了。",
+      "appreciation": "以「鱼与熊掌」的日常取舍类比「生与义」的生死抉择，比喻贴切、气势充沛；「所欲有甚于生者」反复申说，把「舍生取义」立为做人的最高准则。（本文为节选，录开篇说理名段。）",
+      "sources": [
+        "识典古籍·孟子注疏·告子上（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_boya",
+      "genre": "wenyan",
+      "title": "伯牙鼓琴",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "知音"],
+      "lines": [
+        "伯牙鼓琴，锺子期听之",
+        "方鼓琴而志在太山",
+        "锺子期曰",
+        "善哉乎鼓琴，巍巍乎若太山",
+        "少选之间而志在流水",
+        "锺子期又曰",
+        "善哉乎鼓琴，汤汤乎若流水",
+        "锺子期死",
+        "伯牙破琴绝弦",
+        "终身不复鼓琴",
+        "以为世无足复为鼓琴者"
+      ],
+      "pinyinLines": [
+        "bó yá gǔ qín, zhōng zǐ qī tīng zhī",
+        "fāng gǔ qín ér zhì zài tài shān",
+        "zhōng zǐ qī yuē",
+        "shàn zāi hū gǔ qín, wēi wēi hū ruò tài shān",
+        "shǎo xuǎn zhī jiān ér zhì zài liú shuǐ",
+        "zhōng zǐ qī yòu yuē",
+        "shàn zāi hū gǔ qín, shāng shāng hū ruò liú shuǐ",
+        "zhōng zǐ qī sǐ",
+        "bó yá pò qín jué xián",
+        "zhōng shēn bù fù gǔ qín",
+        "yǐ wéi shì wú zú fù wéi gǔ qín zhě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "志", "gloss": "心志，这里指心里想着。「志在太山」即心里想着高山。" },
+        { "word": "少选", "gloss": "一会儿，形容时间极短。「少选之间而志在流水」即一会儿又想着流水。" },
+        { "word": "足", "gloss": "古今异义：古义为值得；「以为世无足复为鼓琴者」即认为世上没有值得再为之弹琴的人。" }
+      ],
+      "translation": "伯牙弹琴，锺子期听他弹奏。伯牙弹琴时心里想着高山，锺子期说：「弹得好啊，就像那高峻巍峨的泰山。」不一会儿伯牙又想着流水，锺子期又说：「弹得好啊，就像那浩荡奔流的流水。」锺子期死后，伯牙摔破琴、扯断琴弦，终身不再弹琴，认为世上没有值得再为之弹琴的人了。",
+      "appreciation": "知音故事的源头：「志在太山」「志在流水」两番心曲，锺子期听声会意；末以「破琴绝弦」写知音之死不可复得，「高山流水」遂成知音的代名词。",
+      "sources": [
+        "识典古籍·吕氏春秋·本味（https://www.shidianguji.com/）",
+        "维基文库·吕氏春秋（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yuwo-next-1",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "鱼，我所欲也，______。",
+      "answer": "熊掌，亦我所欲也",
+      "options": ["熊掌，亦我所欲也", "二者不可得兼，舍鱼而取熊掌者也", "生，亦我所欲也", "贤者能勿丧耳"],
+      "explain": "出自《鱼我所欲也》第二句：「鱼，我所欲也；熊掌，亦我所欲也」，以比喻起兴。"
+    },
+    {
+      "id": "wyj_yuwo-next-2",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "生，亦我所欲也，______。",
+      "answer": "义，亦我所欲也",
+      "options": ["义，亦我所欲也", "故不为苟得也", "人皆有之", "二者不可得兼，舍生而取义者也"],
+      "explain": "出自《鱼我所欲也》第四、五句：「生，亦我所欲也；义，亦我所欲也」。"
+    },
+    {
+      "id": "wyj_yuwo-next-3",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "非独贤者有是心也，______。",
+      "answer": "人皆有之",
+      "options": ["人皆有之", "贤者能勿丧耳", "故患有所不辟也", "由是则生而有不用也"],
+      "explain": "出自《鱼我所欲也》第十八、十九句：「非独贤者有是心也，人皆有之」。"
+    },
+    {
+      "id": "wyj_yuwo-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "二者不可得兼，舍鱼□取熊掌者也",
+      "answer": "而",
+      "options": ["而", "则", "以", "之", "其", "乃"],
+      "explain": "「舍鱼而取熊掌者也」的「而」表顺承：舍弃鱼而选取熊掌。"
+    },
+    {
+      "id": "wyj_yuwo-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "贤者能勿丧□",
+      "answer": "耳",
+      "options": ["耳", "也", "矣", "乎", "焉", "者"],
+      "explain": "「贤者能勿丧耳」的「耳」相当于「罢了」，语气收束。"
+    },
+    {
+      "id": "wyj_yuwo-author-1",
+      "type": "author",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "《鱼我所欲也》的作者是？",
+      "answer": "孟子",
+      "options": ["孟子", "庄子", "荀子", "墨子"],
+      "explain": "《鱼我所欲也》选自《孟子·告子上》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_yuwo-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "「故患有所不辟也」中的「辟」意思是？",
+      "answer": "通「避」，躲避（bì）",
+      "options": ["通「避」，躲避（bì）", "开辟（pì）", "偏僻", "驳斥"],
+      "explain": "「辟」通「避」，读 bì，躲避；句意：所以有的祸患我不躲避。"
+    },
+    {
+      "id": "wyj_yuwo-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "判断：「则凡可以得生者何不用也」是《鱼我所欲也（节选）》中的句子。",
+      "claimLine": "则凡可以得生者何不用也",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《鱼我所欲也》：「可以」古义为能够用来，不是「能够」或「许可」。"
+    },
+    {
+      "id": "wyj_yuwo-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "判断：「二者不可得兼，舍义而取生者也」是《鱼我所欲也（节选）》中的句子。",
+      "claimLine": "二者不可得兼，舍义而取生者也",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「二者不可得兼，舍生而取义者也」，题句把「生」「义」颠倒，并非原文。"
+    },
+    {
+      "id": "wyj_yuwo-order-1",
+      "type": "order",
+      "poemId": "wyj_yuwo",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["二者不可得兼，舍鱼而取熊掌者也", "生，亦我所欲也", "鱼，我所欲也", "熊掌，亦我所欲也"],
+      "answer": [2, 3, 0, 1],
+      "options": ["二者不可得兼，舍鱼而取熊掌者也", "生，亦我所欲也", "鱼，我所欲也", "熊掌，亦我所欲也"],
+      "explain": "出自《鱼我所欲也》：「鱼，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍鱼而取熊掌者也。生，亦我所欲也」。"
+    },
+    {
+      "id": "wyj_yuwo-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "如果这两种东西不能同时得到，就舍弃生命而选取道义。",
+      "answer": "二者不可得兼，舍生而取义者也",
+      "options": ["二者不可得兼，舍生而取义者也", "二者不可得兼，舍鱼而取熊掌者也", "故不为苟得也", "贤者能勿丧耳"],
+      "explain": "对应《鱼我所欲也》「二者不可得兼，舍生而取义者也」，即「舍生取义」的由来。"
+    },
+    {
+      "id": "wyj_yuwo-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "「舍生而取义」中的「义」指什么？",
+      "answer": "道义、正义",
+      "options": ["道义、正义", "私人义气", "利益", "义务"],
+      "explain": "出自《鱼我所欲也》：「义」即道义、正义，是比生命更可贵的做人准则。"
+    },
+    {
+      "id": "wyj_boya-next-1",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "伯牙鼓琴，锺子期听之，______。",
+      "answer": "方鼓琴而志在太山",
+      "options": ["方鼓琴而志在太山", "善哉乎鼓琴，巍巍乎若太山", "锺子期死", "以为世无足复为鼓琴者"],
+      "explain": "出自《伯牙鼓琴》第二句：「伯牙鼓琴，锺子期听之，方鼓琴而志在太山」。"
+    },
+    {
+      "id": "wyj_boya-next-2",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "锺子期曰，______。",
+      "answer": "善哉乎鼓琴，巍巍乎若太山",
+      "options": ["善哉乎鼓琴，巍巍乎若太山", "善哉乎鼓琴，汤汤乎若流水", "少选之间而志在流水", "终身不复鼓琴"],
+      "explain": "出自《伯牙鼓琴》第三、四句：「锺子期曰：善哉乎鼓琴，巍巍乎若太山」。"
+    },
+    {
+      "id": "wyj_boya-next-3",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "伯牙破琴绝弦，______。",
+      "answer": "终身不复鼓琴",
+      "options": ["终身不复鼓琴", "以为世无足复为鼓琴者", "锺子期死", "方鼓琴而志在太山"],
+      "explain": "出自《伯牙鼓琴》第九、十句：「伯牙破琴绝弦，终身不复鼓琴」。"
+    },
+    {
+      "id": "wyj_boya-fill-1",
+      "type": "fill",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "少选之间□志在流水",
+      "answer": "而",
+      "options": ["而", "则", "以", "之", "其", "乃"],
+      "explain": "「少选之间而志在流水」的「而」表顺承：一会儿又想着流水。"
+    },
+    {
+      "id": "wyj_boya-fill-2",
+      "type": "fill",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "以为世无足复为鼓琴□",
+      "answer": "者",
+      "options": ["者", "也", "矣", "乎", "焉", "耳"],
+      "explain": "「以为世无足复为鼓琴者」的「者」指「……的人」；「足」即值得。"
+    },
+    {
+      "id": "wyj_boya-author-1",
+      "type": "author",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "《伯牙鼓琴》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": ["先秦", "汉", "唐", "明"],
+      "explain": "《伯牙鼓琴》选自先秦杂家著作《吕氏春秋·本味》。"
+    },
+    {
+      "id": "wyj_boya-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "「以为世无足复为鼓琴者」中的「足」意思是？",
+      "answer": "值得（古义）",
+      "options": ["值得（古义）", "脚（今义）", "足够", "足以"],
+      "explain": "「足」古义为值得；句意：认为世上没有值得再为之弹琴的人了。"
+    },
+    {
+      "id": "wyj_boya-judge-1",
+      "type": "judge",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "判断：「以为世无足复为鼓琴者」是《伯牙鼓琴》中的句子。",
+      "claimLine": "以为世无足复为鼓琴者",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《伯牙鼓琴》：「以为世无足复为鼓琴者」，「足」古义为值得，不是「脚」或「足够」。"
+    },
+    {
+      "id": "wyj_boya-judge-2",
+      "type": "judge",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "判断：「善哉乎鼓琴，巍巍乎若流水」是《伯牙鼓琴》中的句子。",
+      "claimLine": "善哉乎鼓琴，巍巍乎若流水",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「善哉乎鼓琴，巍巍乎若太山」，以山喻琴声；「流水」见于下句「汤汤乎若流水」，题句混淆，并非原文。"
+    },
+    {
+      "id": "wyj_boya-order-1",
+      "type": "order",
+      "poemId": "wyj_boya",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["善哉乎鼓琴，巍巍乎若太山", "少选之间而志在流水", "方鼓琴而志在太山", "锺子期曰"],
+      "answer": [2, 3, 0, 1],
+      "options": ["善哉乎鼓琴，巍巍乎若太山", "少选之间而志在流水", "方鼓琴而志在太山", "锺子期曰"],
+      "explain": "出自《伯牙鼓琴》：「方鼓琴而志在太山，锺子期曰：善哉乎鼓琴，巍巍乎若太山。少选之间而志在流水」。"
+    },
+    {
+      "id": "wyj_boya-trans-1",
+      "type": "trans",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "不一会儿，伯牙又想着流水。",
+      "answer": "少选之间而志在流水",
+      "options": ["少选之间而志在流水", "方鼓琴而志在太山", "终身不复鼓琴", "锺子期死"],
+      "explain": "对应《伯牙鼓琴》「少选之间而志在流水」：「少选」即一会儿。"
+    },
+    {
+      "id": "wyj_boya-scene-1",
+      "type": "scene",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "「高山流水」的佳话讲的是什么？",
+      "answer": "伯牙与锺子期的知音之交",
+      "options": ["伯牙与锺子期的知音之交", "琴曲的两种风格", "山水画的两种技法", "登山涉水的旅行"],
+      "explain": "出自《伯牙鼓琴》：锺子期能从琴声听出「太山」「流水」之志，是为知音。"
+    }
+  ],
+  "skipped": []
+}

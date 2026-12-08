@@ -15,12 +15,17 @@ const DRAFTS_DIR = path.join(ROOT, 'data', 'drafts');
 const OUT_PATH = path.join(ROOT, 'build', 'app', 'js', 'poem-data.js');
 const DEV = process.argv.includes('--dev');
 const STAGES = ['小学', '初中', '高中', '家长'];
+/* 第 117 轮：两大分类（诗词 cat:'shi' / 文言文 cat:'wen'）；文言轨道按篇目学段分层 */
 const TRACKS = [
-  { id: 'mixed', name: '混合', stages: null },
-  { id: 'primary', name: '小学', stages: ['小学'] },
-  { id: 'junior', name: '初中', stages: ['初中'] },
-  { id: 'senior', name: '高中', stages: ['高中'] },
-  { id: 'parent', name: '家长', stages: ['家长'] },
+  { id: 'mixed', name: '混合', cat: 'shi', genre: 'shi', stages: null, maxLevels: 50 },
+  { id: 'primary', name: '小学', cat: 'shi', genre: 'shi', stages: ['小学'], maxLevels: 50 },
+  { id: 'junior', name: '初中', cat: 'shi', genre: 'shi', stages: ['初中'], maxLevels: 50 },
+  { id: 'senior', name: '高中', cat: 'shi', genre: 'shi', stages: ['高中'], maxLevels: 50 },
+  { id: 'parent', name: '家长', cat: 'shi', genre: 'shi', stages: ['家长'], maxLevels: 50 },
+  { id: 'wen-mixed', name: '混合', cat: 'wen', genre: 'wenyan', stages: null, maxLevels: 50 },
+  { id: 'wen-primary', name: '小学', cat: 'wen', genre: 'wenyan', stages: ['小学'], maxLevels: 50 },
+  { id: 'wen-junior', name: '初中', cat: 'wen', genre: 'wenyan', stages: ['初中'], maxLevels: 50 },
+  { id: 'wen-senior', name: '高中', cat: 'wen', genre: 'wenyan', stages: ['高中'], maxLevels: 50 },
 ];
 const LEVELS_PER_TRACK = 50;
 const MIX = [['next', 4], ['fill', 3], ['author', 2], ['meaning', 2], ['judge', 3], ['order', 2], ['trans', 2], ['scene', 2]];
@@ -209,15 +214,29 @@ function buildFeihuaRound(kw, bankLines) {
   return { keyword: kw, options: shuffled([...yes, ...no], rngFeihua) };
 }
 const KEYWORDS = ['月', '花', '风', '春', '山', '水', '云', '雨', '雪', '夜', '天', '人', '来', '日', '白', '红', '绿', '声', '江', '千', '心', '梦'];
+const WEN_KEYWORDS = ['之', '而', '以', '者', '于', '不', '曰', '人', '年', '天', '一', '大', '子', '为'];
 
 /* ── 五模式排关 ── */
 const tracksOut = {};
 const feihuaOut = {};
 for (const tr of TRACKS) {
-  // 诗词轨道池只取诗词（genre==='wenyan' 的文言篇目留待文言卷轨道，不进飞花令句池）
-  const poolPoems = finalPoems.filter((p) => p.genre !== 'wenyan' && (!tr.stages || tr.stages.includes(p.stage || '小学')));
+  // 轨道池按大类过滤：shi 轨道只取诗词、wen 轨道只取文言篇目（genre 字段区分）
+  const isWen = tr.genre === 'wenyan';
+  const poolPoems = finalPoems.filter((p) => ((p.genre === 'wenyan') === isWen) && (!tr.stages || tr.stages.includes(p.stage || '小学')));
   const poolIds = new Set(poolPoems.map((p) => p.id));
   const poolQ = finalQuestions.filter((q) => poolIds.has(q.poemId));
+  const wantLevels = (() => {
+    if (!isWen) return tr.maxLevels || 50;   // 诗词池大：五模式固定 50 关（不达标直接报错）
+    // 文言池按篇目配：关数由最紧题型决定（扣掉每 10 关的 BOSS），留 10% 消耗余量
+    const typeCount = {};
+    for (const q of poolQ) typeCount[q.type] = (typeCount[q.type] | 0) + 1;
+    let capN = Infinity;
+    for (const [t, n] of MIX) capN = Math.min(capN, Math.floor((typeCount[t] | 0) / n));
+    capN = Math.max(1, Math.floor(capN * 0.9));
+    let L = capN;
+    while (L - Math.floor(L / 10) > capN) L--;
+    return Math.min(tr.maxLevels || 50, L);
+  })();
   const rng = mulberry32(tr.id.split('').reduce((n, c) => n + c.charCodeAt(0), 7) * 7919);
   const usedQ = new Set();
   const levels = [];
@@ -255,7 +274,7 @@ for (const tr of TRACKS) {
     return null;
   }
   let cursorPoems = shuffled(poolPoems.map((p) => p.id), rng);
-  for (let j = 0; j < LEVELS_PER_TRACK; j++) {
+  for (let j = 0; j < wantLevels; j++) {
     const index = j;
     const boss = index % 10 === 9;
     if (boss) {
@@ -293,20 +312,29 @@ for (const tr of TRACKS) {
         console.warn(`[dev] ${tr.id} 第 ${index + 1} 关只排到 ${qids.length} 题`);
         if (qids.length < 10) break;
       } else {
-        console.error(`${tr.name}模式题目不足：第 ${index + 1} 关只排到 ${qids.length} 题（需 ≥1000 题/模式）`);
+        const avail = {};
+        for (const [k, arr] of bucket) {
+          const t = k.slice(k.lastIndexOf('|') + 1);
+          avail[t] = (avail[t] | 0) + arr.filter((q) => !usedQ.has(q.id)).length;
+        }
+        console.error(`${tr.name}模式题目不足：第 ${index + 1} 关只排到 ${qids.length} 题（池 ${poolQ.length} / 已用 ${usedQ.size} / 各型余量 ${JSON.stringify(avail)}）`);
         process.exit(1);
       }
     }
     levels.push({ index, track: tr.id, stage: tr.name, boss: false, title: `第 ${index + 1} 关`, questionIds: qids });
   }
-  // 飞花令轮次
+  // 飞花令轮次（诗词用物象词表；文言用虚词/常用字词表，句长 ≤16 字保 UI 可读）
   const bank = [];
-  for (const p of poolPoems) for (const line of p.lines) bank.push({ line, poemId: p.id });
+  for (const p of poolPoems) for (const line of p.lines) {
+    if (isWen && line.length > 16) continue;
+    bank.push({ line, poemId: p.id });
+  }
+  const kws = isWen ? WEN_KEYWORDS : KEYWORDS;
   for (const lv of levels.filter((l) => l.boss)) {
     const key = `${tr.id}:${lv.index}`;
     if (feihuaOut[key]) continue;
     const rounds = [];
-    for (const kw of KEYWORDS) {
+    for (const kw of kws) {
       const rd = buildFeihuaRound(kw, bank);
       if (rd) { rounds.push(rd); if (rounds.length === 3) break; }
     }
@@ -345,7 +373,7 @@ const allLevels = Object.values(tracksOut).flat();
 const outPack = {
   version: 3,
   generatedAt: new Date().toISOString(),
-  trackInfo: TRACKS.map((t) => ({ id: t.id, name: t.name })),
+  trackInfo: TRACKS.map((t) => ({ id: t.id, name: t.name, cat: t.cat })),
   poems: finalPoems,
   questions: finalQuestions,
   levels: allLevels,

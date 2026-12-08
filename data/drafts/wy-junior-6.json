@@ -1,0 +1,1623 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_caogui",
+      "genre": "wenyan",
+      "title": "曹刿论战（节选）",
+      "author": "左丘明",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "论战"
+      ],
+      "lines": [
+        "十年春，齐师伐我",
+        "公将战，曹刿请见",
+        "其乡人曰：肉食者谋之，又何间焉",
+        "刿曰：肉食者鄙，未能远谋",
+        "乃入见",
+        "问：何以战",
+        "公曰：衣食所安，弗敢专也",
+        "必以分人",
+        "对曰：小惠未遍，民弗从也",
+        "公曰：牺牲玉帛，弗敢加也",
+        "必以信",
+        "对曰：小信未孚，神弗福也",
+        "公曰：小大之狱，虽不能察",
+        "必以情",
+        "对曰：忠之属也，可以一战",
+        "战则请从"
+      ],
+      "pinyinLines": [
+        "shí nián chūn, qí shī fá wǒ",
+        "gōng jiāng zhàn, cáo guì qǐng jiàn",
+        "qí xiāng rén yuē: ròu shí zhě móu zhī, yòu hé jiān yān",
+        "guì yuē: ròu shí zhě bǐ, wèi néng yuǎn móu",
+        "nǎi rù jiàn",
+        "wèn: hé yǐ zhàn",
+        "gōng yuē: yī shí suǒ ān, fú gǎn zhuān yě",
+        "bì yǐ fēn rén",
+        "duì yuē: xiǎo huì wèi biàn, mín fú cóng yě",
+        "gōng yuē: xī shēng yù bó, fú gǎn jiā yě",
+        "bì yǐ xìn",
+        "duì yuē: xiǎo xìn wèi fú, shén fú fú yě",
+        "gōng yuē: xiǎo dà zhī yù, suī bù néng chá",
+        "bì yǐ qíng",
+        "duì yuē: zhōng zhī shǔ yě, kě yǐ yī zhàn",
+        "zhàn zé qǐng cóng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "狱",
+          "gloss": "古今异义：古义指诉讼事件、案件；「小大之狱」不是监狱。"
+        },
+        {
+          "word": "牺牲",
+          "gloss": "古今异义：古义指祭祀用的纯色全体牲畜；「牺牲玉帛」不是为正义献身。"
+        },
+        {
+          "word": "可以",
+          "gloss": "古今异义：古义为可以凭借；「可以一战」即可以凭借这个条件打一仗。"
+        }
+      ],
+      "translation": "鲁庄公十年的春天，齐国军队攻打我们鲁国。鲁庄公将要迎战，曹刿请求拜见。他的同乡说：「当权者会谋划这件事的，你又何必参与呢？」曹刿说：「当权者目光短浅，不能深谋远虑。」于是入朝去见庄公。曹刿问：「您凭借什么作战？」庄公说：「衣食这类用来安身的东西，我不敢独自享有，一定把它分给别人。」曹刿回答说：「这种小恩小惠不能遍及百姓，老百姓是不会跟从您的。」庄公说：「祭祀用的牲畜和玉帛，我从来不敢虚报数目，一定以实情相告。」曹刿回答说：「这只是小信用，未能让神灵信服，神是不会保佑您的。」庄公说：「大大小小的案件，即使不能一一明察，也一定以实情判断。」曹刿回答说：「这是尽了职分一类的事情。可以凭借这个条件打一仗。如果作战，请允许我跟从。」",
+      "appreciation": "「肉食者鄙，未能远谋」定下论断，三问三答层层逼出「取信于民」是作战之本；「可以一战」落得斩截，全篇对话见曹刿的政治远见。（本文为节选，录战前问战一段。）",
+      "sources": [
+        "识典古籍·春秋左传正义·庄公十年（https://www.shidianguji.com/）",
+        "维基文库·左传（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_zouji",
+      "genre": "wenyan",
+      "title": "邹忌讽齐王纳谏（节选）",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "讽谏"
+      ],
+      "lines": [
+        "于是入朝见威王，曰",
+        "臣诚知不如徐公美",
+        "臣之妻私臣",
+        "臣之妾畏臣",
+        "臣之客欲有求于臣",
+        "皆以美于徐公",
+        "今齐地方千里，百二十城",
+        "宫妇左右莫不私王",
+        "朝廷之臣莫不畏王",
+        "四境之内莫不有求于王",
+        "由此观之，王之蔽甚矣",
+        "王曰：善",
+        "乃下令",
+        "群臣吏民能面刺寡人之过者，受上赏",
+        "上书谏寡人者，受中赏",
+        "能谤讥于市朝，闻寡人之耳者，受下赏",
+        "令初下，群臣进谏，门庭若市",
+        "数月之后，时时而间进",
+        "期年之后，虽欲言，无可进者",
+        "燕、赵、韩、魏闻之，皆朝于齐",
+        "此所谓战胜于朝廷"
+      ],
+      "pinyinLines": [
+        "yú shì rù cháo jiàn wēi wáng, yuē",
+        "chén chéng zhī bù rú xú gōng měi",
+        "chén zhī qī sī chén",
+        "chén zhī qiè wèi chén",
+        "chén zhī kè yù yǒu qiú yú chén",
+        "jiē yǐ měi yú xú gōng",
+        "jīn qí dì fāng qiān lǐ, bǎi èr shí chéng",
+        "gōng fù zuǒ yòu mò bù sī wáng",
+        "cháo tíng zhī chén mò bù wèi wáng",
+        "sì jìng zhī nèi mò bù yǒu qiú yú wáng",
+        "yóu cǐ guān zhī, wáng zhī bì shèn yǐ",
+        "wáng yuē: shàn",
+        "nǎi xià lìng",
+        "qún chén lì mín néng miàn cì guǎ rén zhī guò zhě, shòu shàng shǎng",
+        "shàng shū jiàn guǎ rén zhě, shòu zhōng shǎng",
+        "néng bàng jī yú shì cháo, wén guǎ rén zhī ěr zhě, shòu xià shǎng",
+        "lìng chū xià, qún chén jìn jiàn, mén tíng ruò shì",
+        "shù yuè zhī hòu, shí shí ér jiàn jìn",
+        "jī nián zhī hòu, suī yù yán, wú kě jìn zhě",
+        "yàn, zhào, hán, wèi wén zhī, jiē cháo yú qí",
+        "cǐ suǒ wèi zhàn shèng yú cháo tíng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "地方",
+          "gloss": "古今异义：古义是土地方圆；「今齐地方千里」即如今齐国土地方圆千里。"
+        },
+        {
+          "word": "刺",
+          "gloss": "指责、批评。「能面刺寡人之过者」即能当面指责我的过错的人。"
+        },
+        {
+          "word": "间进",
+          "gloss": "偶尔有人进谏。间（jiàn），间或、偶尔；「时时而间进」即不时有人偶然进谏。"
+        }
+      ],
+      "translation": "于是邹忌上朝拜见齐威王，说：「我确实知道自己不如徐公美。我的妻子偏爱我，我的妾害怕我，我的客人有求于我，都认为我比徐公美。如今齐国土地方圆千里，有一百二十座城池，宫中的嫔妃和近臣没有不偏爱您的，朝中的大臣没有不害怕您的，全国的老百姓没有不有求于您的：由此看来，大王您受蒙蔽很深了！」齐威王说：「好。」于是下命令：「所有大臣、官吏和百姓，能够当面指责我的过错的，得到上等奖赏；上书劝谏我的，得到中等奖赏；能够在公共场所批评议论我的过失并传到我耳朵里的，得到下等奖赏。」命令刚下达，许多大臣都来进谏，门前和庭院像集市一样；几个月之后，不时有人偶然进谏；满一年之后，即使想要进谏，也没有什么可说的了。燕、赵、韩、魏等国听到这件事，都到齐国来朝见。这就是所说的在朝廷上战胜别国。",
+      "appreciation": "以家事喻国事，「私、畏、求」三字把「王之蔽甚矣」推得无可辩驳；「令初下—数月后—期年」三层递进写纳谏之效，末以「战胜于朝廷」点明广开言路的威力。（本文为节选，录入谏与纳谏一段。）",
+      "sources": [
+        "识典古籍·战国策·齐策一（https://www.shidianguji.com/）",
+        "维基文库·战国策（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_songdongyang",
+      "genre": "wenyan",
+      "title": "送东阳马生序（节选）",
+      "author": "宋濂",
+      "dynasty": "明",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "求学"
+      ],
+      "lines": [
+        "余幼时即嗜学",
+        "家贫，无从致书以观",
+        "每假借于藏书之家",
+        "手自笔录",
+        "计日以还",
+        "天大寒，砚冰坚",
+        "手指不可屈伸，弗之怠",
+        "录毕，走送之",
+        "不敢稍逾约",
+        "以是人多以书假余",
+        "余因得遍观群书",
+        "既加冠，益慕圣贤之道",
+        "又患无硕师、名人与游",
+        "尝趋百里外，从乡之先达执经叩问",
+        "先达德隆望尊，门人弟子填其室",
+        "未尝稍降辞色",
+        "余立侍左右",
+        "援疑质理，俯身倾耳以请",
+        "或遇其叱咄，色愈恭，礼愈至",
+        "不敢出一言以复",
+        "俟其欣悦，则又请焉",
+        "故余虽愚，卒获有所闻"
+      ],
+      "pinyinLines": [
+        "yú yòu shí jí shì xué",
+        "jiā pín, wú cóng zhì shū yǐ guān",
+        "měi jiǎ jiè yú cáng shū zhī jiā",
+        "shǒu zì bǐ lù",
+        "jì rì yǐ huán",
+        "tiān dà hán, yàn bīng jiān",
+        "shǒu zhǐ bù kě qū shēn, fú zhī dài",
+        "lù bì, zǒu sòng zhī",
+        "bù gǎn shāo yú yuē",
+        "yǐ shì rén duō yǐ shū jiǎ yú",
+        "yú yīn dé biàn guān qún shū",
+        "jì jiā guàn, yì mù shèng xián zhī dào",
+        "yòu huàn wú shuò shī, míng rén yǔ yóu",
+        "cháng qū bǎi lǐ wài, cóng xiāng zhī xiān dá zhí jīng kòu wèn",
+        "xiān dá dé lóng wàng zūn, mén rén dì zǐ tián qí shì",
+        "wèi cháng shāo jiàng cí sè",
+        "yú lì shì zuǒ yòu",
+        "yuán yí zhì lǐ, fǔ shēn qīng ěr yǐ qǐng",
+        "huò yù qí chì duō, sè yù gōng, lǐ yù zhì",
+        "bù gǎn chū yī yán yǐ fù",
+        "sì qí xīn yuè, zé yòu qǐng yān",
+        "gù yú suī yú, zú huò yǒu suǒ wén"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "假借",
+          "gloss": "古今异义：古义为借；「每假借于藏书之家」即经常向有藏书的人家借书。"
+        },
+        {
+          "word": "走",
+          "gloss": "古今异义：古义为跑；「录毕，走送之」即抄写完毕，跑着把书送还。"
+        },
+        {
+          "word": "卒",
+          "gloss": "终于。「故余虽愚，卒获有所闻」即所以我虽然愚笨，终于有所收获。"
+        }
+      ],
+      "translation": "我年幼时就爱好学习。家里穷，没有办法得到书来看，经常向有藏书的人家借，亲手抄写，计算着约定的日子按期归还。天气特别寒冷的时候，砚池里的墨水结成坚冰，手指冻得不能弯曲伸直，也不放松抄书。抄写完毕，跑着把书送还，不敢稍微超过约定的期限。因此人家多愿意把书借给我，我也因此能够广泛地阅读各种书籍。成年以后，更加仰慕古代圣贤的学说，又担心没有学问渊博的老师和名人交往，曾经跑到百里以外，拿着经书向同乡有道德学问的前辈请教。前辈德高望重，学生挤满了他的屋子，他从不曾把言辞放委婉些、把脸色放温和些。我站在旁边侍候着，提出疑难、询问道理，弯着身子、侧着耳朵来请教；有时遇到他训斥呵责，我的态度更加恭顺，礼节更加周到，不敢说一句话来辩解；等到他高兴了，就又去请教。所以我虽然愚笨，终于有所收获。",
+      "appreciation": "「嗜学」二字领起，借书抄录、趋百里问学两事写尽寒士求学之艰；「色愈恭，礼愈至」写尊师之诚，末「卒获有所闻」以愚自谦而见勤学之效。（本文为节选，录早年嗜学一段。）",
+      "sources": [
+        "识典古籍·宋学士文集·送东阳马生序（https://www.shidianguji.com/）",
+        "维基文库·宋学士全集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chushibiao",
+      "genre": "wenyan",
+      "title": "出师表（节选）",
+      "author": "诸葛亮",
+      "dynasty": "三国",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "忠诚"
+      ],
+      "lines": [
+        "先帝创业未半而中道崩殂",
+        "今天下三分",
+        "益州疲弊",
+        "此诚危急存亡之秋也",
+        "然侍卫之臣不懈于内",
+        "忠志之士忘身于外者",
+        "盖追先帝之殊遇",
+        "欲报之于陛下也",
+        "诚宜开张圣听",
+        "以光先帝遗德",
+        "恢弘志士之气",
+        "不宜妄自菲薄",
+        "引喻失义",
+        "以塞忠谏之路也"
+      ],
+      "pinyinLines": [
+        "xiān dì chuàng yè wèi bàn ér zhōng dào bēng cú",
+        "jīn tiān xià sān fēn",
+        "yì zhōu pí bì",
+        "cǐ chéng wēi jí cún wáng zhī qiū yě",
+        "rán shì wèi zhī chén bù xiè yú nèi",
+        "zhōng zhì zhī shì wàng shēn yú wài zhě",
+        "gài zhuī xiān dì zhī shū yù",
+        "yù bào zhī yú bì xià yě",
+        "chéng yí kāi zhāng shèng tīng",
+        "yǐ guāng xiān dì yí dé",
+        "huī hóng zhì shì zhī qì",
+        "bù yí wàng zì fěi bó",
+        "yǐn yù shī yì",
+        "yǐ sāi zhōng jiàn zhī lù yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "秋",
+          "gloss": "古今异义：古义指时刻、时候；「此诚危急存亡之秋也」即这实在是危急存亡的时刻。"
+        },
+        {
+          "word": "开张",
+          "gloss": "古今异义：古义指扩大；「诚宜开张圣听」即实在应该广泛听取意见，不是店铺开张。"
+        },
+        {
+          "word": "遗德",
+          "gloss": "遗留下来的美德。「以光先帝遗德」即来发扬先帝遗留的美德；「遗」读 yí。"
+        }
+      ],
+      "translation": "先帝开创大业还没有完成一半，就中途去世了，现在天下分成三国，益州地区人力疲惫、民生凋敝，这实在是危急存亡的时刻啊。然而在宫廷里侍奉守卫的臣子毫不懈怠，在外面忠心耿耿的将士舍生忘死，原来是追念先帝特殊的厚遇，想要在陛下身上来报答。陛下实在应该广泛听取意见，来发扬先帝遗留的美德，振奋志士的勇气，不应当随便看轻自己，说出不恰当的话，以致堵塞了人们忠言劝谏的道路。",
+      "appreciation": "表文开篇以「危急存亡」警策，「不懈于内」「忘身于外」两面对举托出忠臣之心；「宜」「不宜」正反立论，情理兼至，是奏表的典范笔法。（本文为节选，录开篇名段。）",
+      "sources": [
+        "识典古籍·诸葛武侯集·出师表（https://www.shidianguji.com/）",
+        "维基文库·诸葛亮集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_tongqu",
+      "genre": "wenyan",
+      "title": "童区寄传（节选）",
+      "author": "柳宗元",
+      "dynasty": "唐",
+      "stage": "初中",
+      "theme": [
+        "文言小说",
+        "智慧"
+      ],
+      "lines": [
+        "童寄者，郴州荛牧儿也",
+        "行牧且荛",
+        "二豪贼劫持，反接",
+        "布囊其口",
+        "去逾四十里之虚所卖之",
+        "寄伪儿啼",
+        "恐栗为儿恒状",
+        "贼易之，对饮酒醉",
+        "一人去为市",
+        "一人卧，植刃道上",
+        "童微伺其睡",
+        "以缚背刃，力下上，得绝",
+        "因取刃杀之",
+        "逃未及远，市者还，得僮，大骇，将杀童",
+        "遽曰",
+        "为两郎僮，孰若为一郎僮耶",
+        "彼不我恩也",
+        "郎诚见完与恩，无所不可"
+      ],
+      "pinyinLines": [
+        "tóng jì zhě, chēn zōu ráo mù ér yě",
+        "xíng mù qiě ráo",
+        "èr háo zéi jié chí, fǎn jiē",
+        "bù náng qí kǒu",
+        "qù yú sì shí lǐ zhī xū suǒ mài zhī",
+        "jì wěi ér tí",
+        "kǒng lì wéi ér héng zhuàng",
+        "zéi yì zhī, duì yǐn jiǔ zuì",
+        "yī rén qù wéi shì",
+        "yī rén wò, zhí rèn dào shàng",
+        "tóng wēi sì qí shuì",
+        "yǐ fù bèi rèn, lì shàng xià, dé jué",
+        "yīn qǔ rèn shā zhī",
+        "táo wèi jí yuǎn, shì zhě huán, dé tóng, dà hài, jiāng shā tóng",
+        "jù yuē",
+        "wéi liǎng láng tóng, shú ruò wéi yī láng tóng yé",
+        "bǐ bù wǒ ēn yě",
+        "láng chéng jiàn wán yǔ ēn, wú suǒ bù kě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "易",
+          "gloss": "古今异义：古义为轻视；「贼易之」即强盗轻视他、不把他放在心上。"
+        },
+        {
+          "word": "囊",
+          "gloss": "口袋，名词作动词，用口袋蒙住。「布囊其口」即用布蒙住他的嘴。"
+        },
+        {
+          "word": "微伺",
+          "gloss": "暗暗窥伺、观察。「童微伺其睡」即区寄暗暗窥伺强盗睡着。"
+        }
+      ],
+      "translation": "儿童区寄，是郴州打柴放牛的孩子。他一边放牛一边打柴，两个强盗把他绑架了，反绑着双手，用布蒙住他的嘴，带到四十里外的集市上去卖。区寄假装像小孩一样啼哭，害怕发抖，做出小孩常有的样子。强盗轻视他，相对喝酒喝醉了。一个强盗离开去谈生意，一个躺下，把刀插在路上。区寄暗暗窥伺他睡着了，把绑手的绳子靠在刀刃上，用力上下摩擦，割断了绳子，就拿起刀杀死了那个强盗。区寄逃出不远，谈生意的强盗回来了，抓住他，非常惊慌，要杀他。区寄急忙说：「做两个主人的奴仆，哪里比得上做一个人的奴仆呢？他待我不好啊。你果真能保全我、好好待我，我没有什么不可以的。」",
+      "appreciation": "十一岁童子斗二豪贼：「伪儿啼」「微伺其睡」写智，「以缚背刃」写勇，「为两郎僮孰若为一郎僮」写机变；全用白描，惊险处不着一句议论。（本文为节选，录智杀第一贼一段。）",
+      "sources": [
+        "识典古籍·柳河东集注·童区寄传（https://www.shidianguji.com/）",
+        "维基文库·柳河东集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_manjing",
+      "genre": "wenyan",
+      "title": "满井游记（节选）",
+      "author": "袁宏道",
+      "dynasty": "明",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "春游"
+      ],
+      "lines": [
+        "燕地寒，花朝节后，余寒犹厉",
+        "冻风时作，作则飞沙走砾",
+        "局促一室之内，欲出不得",
+        "每冒风驰行，未百步辄返",
+        "廿二日天稍和，偕数友出东直，至满井",
+        "高柳夹堤，土膏微润",
+        "一望空阔，若脱笼之鹄",
+        "于时冰皮始解，波色乍明",
+        "鳞浪层层，清澈见底",
+        "晶晶然如镜之新开而冷光之乍出于匣也",
+        "山峦为晴雪所洗，娟然如拭",
+        "鲜妍明媚，如倩女之靧面而髻鬟之始掠也",
+        "柳条将舒未舒，柔梢披风",
+        "麦田浅鬣寸许",
+        "游人虽未盛，泉而茗者，罍而歌者，红装而蹇者，亦时时有",
+        "风力虽尚劲，然徒步则汗出浃背",
+        "凡曝沙之鸟，呷浪之鳞，悠然自得",
+        "毛羽鳞鬣之间，皆有喜气",
+        "始知郊田之外，未始无春",
+        "而城居者未之知也"
+      ],
+      "pinyinLines": [
+        "yān dì hán, huā zhāo jié hòu, yú hán yóu lì",
+        "dòng fēng shí zuò, zuò zé fēi shā zǒu lì",
+        "jú cù yī shì zhī nèi, yù chū bù dé",
+        "měi mào fēng chí xíng, wèi bǎi bù zhé fǎn",
+        "niàn èr rì tiān shāo hé, xié shù yǒu chū dōng zhí, zhì mǎn jǐng",
+        "gāo liǔ jiā dī, tǔ gāo wēi rùn",
+        "yī wàng kōng kuò, ruò tuō lóng zhī hú",
+        "yú shí bīng pí shǐ jiě, bō sè zhà míng",
+        "lín làng céng céng, qīng chè jiàn dǐ",
+        "jīng jīng rán rú jìng zhī xīn kāi ér lěng guāng zhī zhà chū yú xiá yě",
+        "shān luán wéi qíng xuě suǒ xǐ, juān rán rú shì",
+        "xiān yán míng mèi, rú qiàn nǚ zhī huì miàn ér jì huán zhī shǐ lüě yě",
+        "liǔ tiáo jiāng shū wèi shū, róu shāo pī fēng",
+        "mài tián qiǎn liè cùn xǔ",
+        "yóu rén suī wèi shèng, quán ér míng zhě, léi ér gē zhě, hóng zhuāng ér jiǎn zhě, yì shí shí yǒu",
+        "fēng lì suī shàng jìn, rán tú bù zé hàn chū jiā bèi",
+        "fán pù shā zhī niǎo, xiā làng zhī lín, yōu rán zì dé",
+        "máo yǔ lín liè zhī jiān, jiē yǒu xǐ qì",
+        "shǐ zhī jiāo tián zhī wài, wèi shǐ wú chūn",
+        "ér chéng jū zhě wèi zhī zhī yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "局促",
+          "gloss": "古今异义：古义指拘束、被困；「局促一室之内」即被拘束在一间屋子里。"
+        },
+        {
+          "word": "靧面",
+          "gloss": "洗脸。靧（huì），洗脸。「如倩女之靧面」即像美丽的少女刚洗过脸。"
+        },
+        {
+          "word": "未始",
+          "gloss": "未尝、不是。「未始无春」即未尝没有春天（双重否定）。"
+        }
+      ],
+      "translation": "北京一带气候寒冷，花朝节过后，余留的寒气还很厉害。冷风时常刮起来，一刮起来就飞沙走石。我被拘束在一间屋子里，想出去却不能。每次顶着风快步走出去，不到百步就只好返回。二十二日天气略微暖和，我和几个朋友出东直门，到了满井。高大的柳树夹立在堤岸两边，肥沃的土地微微湿润，一眼望去空旷开阔，自己好像从笼子里飞出去的天鹅。在这时河上的冰层开始融化，水波开始发出亮光，鱼鳞似的波纹一层又一层，清澈见底，亮晶晶的就像明镜刚打开、清冷的光芒突然从镜匣中射出来一样。山峦被晴天的雪水洗过，美好得像被擦拭过一样，鲜艳明媚，像美丽的少女刚洗过脸、髻鬟刚梳好一样。柳条将要舒展却还没有舒展，柔嫩的柳梢在风中散开。麦田里的苗高约一寸左右。游人虽然还不多，但用泉水煮茶的、举杯唱歌的、穿着红装骑驴的，也时时可见。风力虽然还很强，但走起路来就汗流浃背。凡在沙滩上晒太阳的鸟、浮到水面吸水的鱼，都悠闲自在，羽毛鳞鳍之间都透着喜气。我这才知道郊野之外未尝没有春天，只是住在城里的人不知道啊。",
+      "appreciation": "北国早春的生花妙笔：「若脱笼之鹄」写脱身之快，「如镜之新开」「如倩女之靧面」两喻写水光山色，「曝沙之鸟，呷浪之鳞」皆着喜气；末句「城居者未之知也」轻轻一点，余味不尽。（本文为节选，录游观一段。）",
+      "sources": [
+        "维基文库·满井游记（https://zh.wikisource.org/）",
+        "识典古籍·瓶花斋集·满井游记（https://www.shidianguji.com/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_caogui-next-1",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "十年春，齐师伐我，______。",
+      "answer": "公将战，曹刿请见",
+      "options": [
+        "公将战，曹刿请见",
+        "乃入见",
+        "战则请从",
+        "必以情"
+      ],
+      "explain": "出自《曹刿论战》第二句：「十年春，齐师伐我。公将战，曹刿请见」。"
+    },
+    {
+      "id": "wyj_caogui-next-2",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "刿曰：肉食者鄙，未能远谋，______。",
+      "answer": "乃入见",
+      "options": [
+        "乃入见",
+        "问：何以战",
+        "战则请从",
+        "必以分人"
+      ],
+      "explain": "出自《曹刿论战》第五句：「刿曰：肉食者鄙，未能远谋。乃入见」。"
+    },
+    {
+      "id": "wyj_caogui-next-3",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "对曰：忠之属也，可以一战，______。",
+      "answer": "战则请从",
+      "options": [
+        "战则请从",
+        "必以情",
+        "对曰：小信未孚，神弗福也",
+        "必以信"
+      ],
+      "explain": "出自《曹刿论战》末句：「对曰：忠之属也，可以一战。战则请从」。"
+    },
+    {
+      "id": "wyj_caogui-fill-1",
+      "type": "fill",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "必□情",
+      "answer": "以",
+      "options": [
+        "以",
+        "按",
+        "据",
+        "因",
+        "由",
+        "依"
+      ],
+      "explain": "「必以情」的「以」是介词，按、根据——一定按照实情来处理（「情」即实情）。"
+    },
+    {
+      "id": "wyj_caogui-fill-2",
+      "type": "fill",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "其乡人曰：肉食者谋之，又何间□",
+      "answer": "焉",
+      "options": [
+        "焉",
+        "也",
+        "乎",
+        "者",
+        "矣",
+        "耳"
+      ],
+      "explain": "「又何间焉」的「焉」是句末语气词；「间」读 jiàn，参与。"
+    },
+    {
+      "id": "wyj_caogui-author-1",
+      "type": "author",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "《曹刿论战》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "宋"
+      ],
+      "explain": "《曹刿论战》选自《左传·庄公十年》，相传为春秋时期鲁国史官左丘明所写。"
+    },
+    {
+      "id": "wyj_caogui-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "「小大之狱」中的「狱」意思是？",
+      "answer": "诉讼事件、案件（古义）",
+      "options": [
+        "诉讼事件、案件（古义）",
+        "监狱（今义）",
+        "罪犯",
+        "刑罚"
+      ],
+      "explain": "「狱」古义指诉讼事件、案件；句意：大大小小的案件。"
+    },
+    {
+      "id": "wyj_caogui-judge-1",
+      "type": "judge",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "判断：「公曰：牺牲玉帛，弗敢加也」是《曹刿论战（节选）》中的句子。",
+      "claimLine": "公曰：牺牲玉帛，弗敢加也",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《曹刿论战》：「牺牲」古义指祭祀用的纯色全体牲畜，不是为正义献身。"
+    },
+    {
+      "id": "wyj_caogui-judge-2",
+      "type": "judge",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "判断：「对曰：忠之属也，能够一战」是《曹刿论战（节选）》中的句子。",
+      "claimLine": "对曰：忠之属也，能够一战",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「可以一战」；「可以」古义为可以凭借（这个条件），题句按今义改作「能够」，并非原文。"
+    },
+    {
+      "id": "wyj_caogui-order-1",
+      "type": "order",
+      "poemId": "wyj_caogui",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "对曰：小惠未遍，民弗从也",
+        "公曰：牺牲玉帛，弗敢加也",
+        "公曰：衣食所安，弗敢专也",
+        "必以分人"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "对曰：小惠未遍，民弗从也",
+        "公曰：牺牲玉帛，弗敢加也",
+        "公曰：衣食所安，弗敢专也",
+        "必以分人"
+      ],
+      "explain": "出自《曹刿论战》：「公曰：衣食所安，弗敢专也，必以分人。对曰：小惠未遍……公曰：牺牲玉帛」。"
+    },
+    {
+      "id": "wyj_caogui-trans-1",
+      "type": "trans",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "也一定根据实情来处理。",
+      "answer": "必以情",
+      "options": [
+        "必以情",
+        "必以分人",
+        "必以信",
+        "战则请从"
+      ],
+      "explain": "对应《曹刿论战》「必以情」：「情」即实情，是曹刿认可的取信于民之举。"
+    },
+    {
+      "id": "wyj_caogui-scene-1",
+      "type": "scene",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "曹刿认为可以作战（取信于民）的根本是什么？",
+      "answer": "小大之狱，虽不能察，必以情",
+      "options": [
+        "小大之狱，虽不能察，必以情",
+        "衣食所安，必以分人",
+        "牺牲玉帛，必以信",
+        "肉食者谋之"
+      ],
+      "explain": "出自《曹刿论战》：「忠之属也，可以一战」——公正断案、取信于民才是作战之本。"
+    },
+    {
+      "id": "wyj_zouji-next-1",
+      "type": "next",
+      "poemId": "wyj_zouji",
+      "difficulty": 1,
+      "prompt": "于是入朝见威王，曰，______。",
+      "answer": "臣诚知不如徐公美",
+      "options": [
+        "臣诚知不如徐公美",
+        "臣之妻私臣",
+        "王曰：善",
+        "此所谓战胜于朝廷"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》第二句：「臣诚知不如徐公美」，以自谦切入讽谏。"
+    },
+    {
+      "id": "wyj_zouji-next-2",
+      "type": "next",
+      "poemId": "wyj_zouji",
+      "difficulty": 1,
+      "prompt": "由此观之，王之蔽甚矣，______。",
+      "answer": "王曰：善",
+      "options": [
+        "王曰：善",
+        "乃下令",
+        "皆以美于徐公",
+        "令初下，群臣进谏，门庭若市"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》第十一、十二句：「由此观之，王之蔽甚矣。王曰：善」。"
+    },
+    {
+      "id": "wyj_zouji-next-3",
+      "type": "next",
+      "poemId": "wyj_zouji",
+      "difficulty": 1,
+      "prompt": "令初下，群臣进谏，门庭若市，______。",
+      "answer": "数月之后，时时而间进",
+      "options": [
+        "数月之后，时时而间进",
+        "期年之后，虽欲言，无可进者",
+        "此所谓战胜于朝廷",
+        "能谤讥于市朝，闻寡人之耳者，受下赏"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》第十七、十八句：「令初下……数月之后，时时而间进」。"
+    },
+    {
+      "id": "wyj_zouji-fill-1",
+      "type": "fill",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "皆以美□徐公",
+      "answer": "于",
+      "options": [
+        "于",
+        "乎",
+        "以",
+        "之",
+        "其",
+        "与"
+      ],
+      "explain": "「皆以美于徐公」的「于」引出比较对象：都认为我比徐公美。"
+    },
+    {
+      "id": "wyj_zouji-fill-2",
+      "type": "fill",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "群臣吏民能面刺寡人□过者，受上赏",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "以",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「能面刺寡人之过者」的「之」是「的」；「刺」即指责、批评。"
+    },
+    {
+      "id": "wyj_zouji-author-1",
+      "type": "author",
+      "poemId": "wyj_zouji",
+      "difficulty": 1,
+      "prompt": "《邹忌讽齐王纳谏》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "明"
+      ],
+      "explain": "《邹忌讽齐王纳谏》选自《战国策·齐策一》，西汉刘向编订的先秦史料。"
+    },
+    {
+      "id": "wyj_zouji-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "「今齐地方千里」中的「地方」意思是？",
+      "answer": "土地方圆（古义）",
+      "options": [
+        "土地方圆（古义）",
+        "某一区域（今义）",
+        "地点",
+        "方向"
+      ],
+      "explain": "「地方」古义是土地方圆（「地」地方圆，「方」见方）；句意：如今齐国土地方圆千里。"
+    },
+    {
+      "id": "wyj_zouji-judge-1",
+      "type": "judge",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "判断：「群臣吏民能面刺寡人之过者，受上赏」是《邹忌讽齐王纳谏（节选）》中的句子。",
+      "claimLine": "群臣吏民能面刺寡人之过者，受上赏",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》：「刺」古义为指责、批评，不是刺杀。"
+    },
+    {
+      "id": "wyj_zouji-judge-2",
+      "type": "judge",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "判断：「今齐地区千里，百二十城」是《邹忌讽齐王纳谏（节选）》中的句子。",
+      "claimLine": "今齐地区千里，百二十城",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「今齐地方千里」；「地方」古义为土地方圆，题句按今义改作「地区」，并非原文。"
+    },
+    {
+      "id": "wyj_zouji-order-1",
+      "type": "order",
+      "poemId": "wyj_zouji",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "皆以美于徐公",
+        "臣之客欲有求于臣",
+        "臣之妻私臣",
+        "臣之妾畏臣"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "皆以美于徐公",
+        "臣之客欲有求于臣",
+        "臣之妻私臣",
+        "臣之妾畏臣"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》：「臣之妻私臣，臣之妾畏臣，臣之客欲有求于臣，皆以美于徐公」。"
+    },
+    {
+      "id": "wyj_zouji-trans-1",
+      "type": "trans",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "能够在公共场所批评议论我的过失并传到我耳朵里的，得到下等奖赏。",
+      "answer": "能谤讥于市朝，闻寡人之耳者，受下赏",
+      "options": [
+        "能谤讥于市朝，闻寡人之耳者，受下赏",
+        "上书谏寡人者，受中赏",
+        "令初下，群臣进谏，门庭若市",
+        "此所谓战胜于朝廷"
+      ],
+      "explain": "对应《邹忌讽齐王纳谏》「能谤讥于市朝，闻寡人之耳者，受下赏」，写赏谏的三个等次。"
+    },
+    {
+      "id": "wyj_zouji-scene-1",
+      "type": "scene",
+      "poemId": "wyj_zouji",
+      "difficulty": 2,
+      "prompt": "「令初下—数月之后—期年之后」三层变化说明了什么？",
+      "answer": "纳谏效果层层显现，齐国因而大治",
+      "options": [
+        "纳谏效果层层显现，齐国因而大治",
+        "命令难以执行，群臣敷衍",
+        "群臣惧怕齐王不敢说话",
+        "只是时间流逝而已"
+      ],
+      "explain": "出自《邹忌讽齐王纳谏》：「门庭若市」「时时而间进」「无可进者」，写言路渐开、弊病渐除。"
+    },
+    {
+      "id": "wyj_songdongyang-next-1",
+      "type": "next",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 1,
+      "prompt": "余幼时即嗜学，______。",
+      "answer": "家贫，无从致书以观",
+      "options": [
+        "家贫，无从致书以观",
+        "手自笔录",
+        "余立侍左右",
+        "故余虽愚，卒获有所闻"
+      ],
+      "explain": "出自《送东阳马生序》第二句：「余幼时即嗜学。家贫，无从致书以观」。"
+    },
+    {
+      "id": "wyj_songdongyang-next-2",
+      "type": "next",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 1,
+      "prompt": "天大寒，砚冰坚，______。",
+      "answer": "手指不可屈伸，弗之怠",
+      "options": [
+        "手指不可屈伸，弗之怠",
+        "录毕，走送之",
+        "不敢稍逾约",
+        "每假借于藏书之家"
+      ],
+      "explain": "出自《送东阳马生序》第六、七句：「天大寒，砚冰坚，手指不可屈伸，弗之怠」。"
+    },
+    {
+      "id": "wyj_songdongyang-next-3",
+      "type": "next",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 1,
+      "prompt": "录毕，走送之，______。",
+      "answer": "不敢稍逾约",
+      "options": [
+        "不敢稍逾约",
+        "以是人多以书假余",
+        "俟其欣悦，则又请焉",
+        "余因得遍观群书"
+      ],
+      "explain": "出自《送东阳马生序》第八、九句：「录毕，走送之，不敢稍逾约」，「走」即跑。"
+    },
+    {
+      "id": "wyj_songdongyang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "援疑质理，俯身倾耳□请",
+      "answer": "以",
+      "options": [
+        "以",
+        "而",
+        "之",
+        "于",
+        "者",
+        "其"
+      ],
+      "explain": "「俯身倾耳以请」的「以」是连词，相当于「来」，连接状语与动词。"
+    },
+    {
+      "id": "wyj_songdongyang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "每假借□藏书之家",
+      "answer": "于",
+      "options": [
+        "于",
+        "乎",
+        "以",
+        "之",
+        "其",
+        "与"
+      ],
+      "explain": "「每假借于藏书之家」的「于」引出对象：向有藏书的人家借。"
+    },
+    {
+      "id": "wyj_songdongyang-author-1",
+      "type": "author",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 1,
+      "prompt": "《送东阳马生序》的作者是？",
+      "answer": "宋濂",
+      "options": [
+        "宋濂",
+        "宋祁",
+        "刘基",
+        "张岱"
+      ],
+      "explain": "《送东阳马生序》是明初文学家宋濂写给同乡晚辈马君则的赠序。"
+    },
+    {
+      "id": "wyj_songdongyang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "「录毕，走送之」中的「走」意思是？",
+      "answer": "跑（古义）",
+      "options": [
+        "跑（古义）",
+        "行走（今义）",
+        "离开",
+        "移动"
+      ],
+      "explain": "「走」古义为跑；句意：抄写完毕，跑着把书送还。"
+    },
+    {
+      "id": "wyj_songdongyang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "判断：「以是人多以书假余」是《送东阳马生序（节选）》中的句子。",
+      "claimLine": "以是人多以书假余",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《送东阳马生序》：「假」古义为借，「假余」即借给我。"
+    },
+    {
+      "id": "wyj_songdongyang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "判断：「录毕，行送之」是《送东阳马生序（节选）》中的句子。",
+      "claimLine": "录毕，行送之",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「录毕，走送之」；「走」古义为跑，题句按今义改作「行」，并非原文。"
+    },
+    {
+      "id": "wyj_songdongyang-order-1",
+      "type": "order",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "录毕，走送之",
+        "不敢稍逾约",
+        "天大寒，砚冰坚",
+        "手指不可屈伸，弗之怠"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "录毕，走送之",
+        "不敢稍逾约",
+        "天大寒，砚冰坚",
+        "手指不可屈伸，弗之怠"
+      ],
+      "explain": "出自《送东阳马生序》：「天大寒，砚冰坚，手指不可屈伸，弗之怠。录毕，走送之，不敢稍逾约」。"
+    },
+    {
+      "id": "wyj_songdongyang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "提出疑难、询问道理，弯着身子、侧着耳朵来请教。",
+      "answer": "援疑质理，俯身倾耳以请",
+      "options": [
+        "援疑质理，俯身倾耳以请",
+        "不敢出一言以复",
+        "俟其欣悦，则又请焉",
+        "余立侍左右"
+      ],
+      "explain": "对应《送东阳马生序》「援疑质理，俯身倾耳以请」，写求教时的恭谨之态。"
+    },
+    {
+      "id": "wyj_songdongyang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_songdongyang",
+      "difficulty": 2,
+      "prompt": "「先达德隆望尊，门人弟子填其室，未尝稍降辞色」写先达怎样的形象？",
+      "answer": "德高望重而严肃",
+      "options": [
+        "德高望重而严肃",
+        "和蔼可亲",
+        "学识浅薄",
+        "傲慢无礼"
+      ],
+      "explain": "出自《送东阳马生序》：「德隆望尊」写其名望，「未尝稍降辞色」写其严肃。"
+    },
+    {
+      "id": "wyj_chushibiao-next-1",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "先帝创业未半而中道崩殂，______。",
+      "answer": "今天下三分",
+      "options": [
+        "今天下三分",
+        "益州疲弊",
+        "诚宜开张圣听",
+        "以塞忠谏之路也"
+      ],
+      "explain": "出自《出师表》第二句：「先帝创业未半而中道崩殂，今天下三分」，开篇点危急之势。"
+    },
+    {
+      "id": "wyj_chushibiao-next-2",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "此诚危急存亡之秋也，______。",
+      "answer": "然侍卫之臣不懈于内",
+      "options": [
+        "然侍卫之臣不懈于内",
+        "忠志之士忘身于外者",
+        "恢弘志士之气",
+        "引喻失义"
+      ],
+      "explain": "出自《出师表》第四、五句：「此诚危急存亡之秋也。然侍卫之臣不懈于内」。"
+    },
+    {
+      "id": "wyj_chushibiao-next-3",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "诚宜开张圣听，______。",
+      "answer": "以光先帝遗德",
+      "options": [
+        "以光先帝遗德",
+        "恢弘志士之气",
+        "不宜妄自菲薄",
+        "以塞忠谏之路也"
+      ],
+      "explain": "出自《出师表》第九、十句：「诚宜开张圣听，以光先帝遗德」。"
+    },
+    {
+      "id": "wyj_chushibiao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "欲报之□陛下也",
+      "answer": "于",
+      "options": [
+        "于",
+        "乎",
+        "以",
+        "之",
+        "其",
+        "与"
+      ],
+      "explain": "「欲报之于陛下也」的「于」引出对象：想要在陛下身上报答。"
+    },
+    {
+      "id": "wyj_chushibiao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "以□忠谏之路也",
+      "answer": "塞",
+      "options": [
+        "塞",
+        "堵",
+        "闭",
+        "绝",
+        "断",
+        "封"
+      ],
+      "explain": "「以塞忠谏之路也」的「塞」是堵塞：以致堵塞了忠言劝谏的道路。"
+    },
+    {
+      "id": "wyj_chushibiao-author-1",
+      "type": "author",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "《出师表》的作者是？",
+      "answer": "诸葛亮",
+      "options": [
+        "诸葛亮",
+        "司马迁",
+        "曹操",
+        "杜甫"
+      ],
+      "explain": "《出师表》是三国蜀汉诸葛亮北伐前上给后主刘禅的奏表。"
+    },
+    {
+      "id": "wyj_chushibiao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "「此诚危急存亡之秋也」中的「秋」意思是？",
+      "answer": "时刻、时候（古义）",
+      "options": [
+        "时刻、时候（古义）",
+        "秋季（今义）",
+        "年头",
+        "收获的季节"
+      ],
+      "explain": "「秋」古义指时刻、时候；句意：这实在是危急存亡的时刻。"
+    },
+    {
+      "id": "wyj_chushibiao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "判断：「诚宜开张圣听」是《出师表（节选）》中的句子。",
+      "claimLine": "诚宜开张圣听",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《出师表》：「开张」古义为扩大，「开张圣听」即广泛听取意见。"
+    },
+    {
+      "id": "wyj_chushibiao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "判断：「宜妄自菲薄，引喻失义」是《出师表（节选）》中的句子。",
+      "claimLine": "宜妄自菲薄，引喻失义",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「不宜妄自菲薄，引喻失义」，题句脱去「不」字，意思完全相反，并非原文。"
+    },
+    {
+      "id": "wyj_chushibiao-order-1",
+      "type": "order",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "欲报之于陛下也",
+        "盖追先帝之殊遇",
+        "然侍卫之臣不懈于内",
+        "忠志之士忘身于外者"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "欲报之于陛下也",
+        "盖追先帝之殊遇",
+        "然侍卫之臣不懈于内",
+        "忠志之士忘身于外者"
+      ],
+      "explain": "出自《出师表》：「然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也」。"
+    },
+    {
+      "id": "wyj_chushibiao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "这实在是危急存亡的时刻啊。",
+      "answer": "此诚危急存亡之秋也",
+      "options": [
+        "此诚危急存亡之秋也",
+        "益州疲弊",
+        "今天下三分",
+        "恢弘志士之气"
+      ],
+      "explain": "对应《出师表》「此诚危急存亡之秋也」：「秋」即时刻。"
+    },
+    {
+      "id": "wyj_chushibiao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "诸葛亮劝后主「开张圣听」的目的是什么？",
+      "answer": "发扬先帝遗德、振奋志士之气",
+      "options": [
+        "发扬先帝遗德、振奋志士之气",
+        "扩充蜀汉国土",
+        "增加国家税收",
+        "广招天下兵马"
+      ],
+      "explain": "出自《出师表》：「诚宜开张圣听，以光先帝遗德，恢弘志士之气」。"
+    },
+    {
+      "id": "wyj_tongqu-next-1",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 1,
+      "prompt": "童寄者，郴州荛牧儿也，______。",
+      "answer": "行牧且荛",
+      "options": [
+        "行牧且荛",
+        "布囊其口",
+        "寄伪儿啼",
+        "因取刃杀之"
+      ],
+      "explain": "出自《童区寄传》第二句：「童寄者，郴州荛牧儿也。行牧且荛」，交代人物身份。"
+    },
+    {
+      "id": "wyj_tongqu-next-2",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "一人卧，植刃道上，______。",
+      "answer": "童微伺其睡",
+      "options": [
+        "童微伺其睡",
+        "以缚背刃，力下上，得绝",
+        "因取刃杀之",
+        "贼易之，对饮酒醉"
+      ],
+      "explain": "出自《童区寄传》第十、十一句：「一人卧，植刃道上。童微伺其睡」。"
+    },
+    {
+      "id": "wyj_tongqu-next-3",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "遽曰，______。",
+      "answer": "为两郎僮，孰若为一郎僮耶",
+      "options": [
+        "为两郎僮，孰若为一郎僮耶",
+        "彼不我恩也",
+        "郎诚见完与恩，无所不可",
+        "一人去为市"
+      ],
+      "explain": "出自《童区寄传》第十五、十六句：「遽曰：为两郎僮，孰若为一郎僮耶」，以利害说强盗。"
+    },
+    {
+      "id": "wyj_tongqu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "二豪贼劫持，反□",
+      "answer": "接",
+      "options": [
+        "接",
+        "绑",
+        "缚",
+        "系",
+        "结",
+        "捆"
+      ],
+      "explain": "「反接」即反绑双手；「接」在这里指把双手反绑在背后。"
+    },
+    {
+      "id": "wyj_tongqu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "为两郎僮，孰若□一郎僮耶",
+      "answer": "为",
+      "options": [
+        "为",
+        "做",
+        "成",
+        "称",
+        "作",
+        "当"
+      ],
+      "explain": "「为两郎僮，孰若为一郎僮耶」两个「为」都是「做、当」的意思，「孰若」即哪里比得上。"
+    },
+    {
+      "id": "wyj_tongqu-author-1",
+      "type": "author",
+      "poemId": "wyj_tongqu",
+      "difficulty": 1,
+      "prompt": "《童区寄传》的作者是？",
+      "answer": "柳宗元",
+      "options": [
+        "柳宗元",
+        "韩愈",
+        "欧阳修",
+        "蒲松龄"
+      ],
+      "explain": "《童区寄传》是唐代柳宗元所作的人物传记，选自《柳河东集》。"
+    },
+    {
+      "id": "wyj_tongqu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "「贼易之」中的「易」意思是？",
+      "answer": "轻视（古义）",
+      "options": [
+        "轻视（古义）",
+        "容易（今义）",
+        "交换",
+        "改变"
+      ],
+      "explain": "「易」古义为轻视；句意：强盗轻视他，不把他放在心上。"
+    },
+    {
+      "id": "wyj_tongqu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "判断：「贼易之，对饮酒醉」是《童区寄传（节选）》中的句子。",
+      "claimLine": "贼易之，对饮酒醉",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《童区寄传》：「易」古义为轻视，写强盗对区寄掉以轻心。"
+    },
+    {
+      "id": "wyj_tongqu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "判断：「布覆其口」是《童区寄传（节选）》中的句子。",
+      "claimLine": "布覆其口",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「布囊其口」；「囊」名词作动词，用口袋（布）蒙住，题句改作「覆」，并非原文。"
+    },
+    {
+      "id": "wyj_tongqu-order-1",
+      "type": "order",
+      "poemId": "wyj_tongqu",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "因取刃杀之",
+        "逃未及远，市者还，得僮，大骇，将杀童",
+        "童微伺其睡",
+        "以缚背刃，力下上，得绝"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "因取刃杀之",
+        "逃未及远，市者还，得僮，大骇，将杀童",
+        "童微伺其睡",
+        "以缚背刃，力下上，得绝"
+      ],
+      "explain": "出自《童区寄传》：「童微伺其睡，以缚背刃，力下上，得绝，因取刃杀之。逃未及远……」。"
+    },
+    {
+      "id": "wyj_tongqu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "用布蒙住他的嘴。",
+      "answer": "布囊其口",
+      "options": [
+        "布囊其口",
+        "寄伪儿啼",
+        "恐栗为儿恒状",
+        "一人去为市"
+      ],
+      "explain": "对应《童区寄传》「布囊其口」：「囊」名词作动词，用布蒙住。"
+    },
+    {
+      "id": "wyj_tongqu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "区寄「伪儿啼，恐栗为儿恒状」的目的是什么？",
+      "answer": "麻痹强盗，使其放松警惕",
+      "options": [
+        "麻痹强盗，使其放松警惕",
+        "真的害怕而哭泣",
+        "大声呼救",
+        "拖延时间等乡人来救"
+      ],
+      "explain": "出自《童区寄传》：「贼易之」——假装害怕使强盗轻视他，伺机自救。"
+    },
+    {
+      "id": "wyj_manjing-next-1",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "燕地寒，花朝节后，余寒犹厉，______。",
+      "answer": "冻风时作，作则飞沙走砾",
+      "options": [
+        "冻风时作，作则飞沙走砾",
+        "局促一室之内，欲出不得",
+        "麦田浅鬣寸许",
+        "而城居者未之知也"
+      ],
+      "explain": "出自《满井游记》第二句：「冻风时作，作则飞沙走砾」，写北国早春的寒冽。"
+    },
+    {
+      "id": "wyj_manjing-next-2",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "高柳夹堤，土膏微润，______。",
+      "answer": "一望空阔，若脱笼之鹄",
+      "options": [
+        "一望空阔，若脱笼之鹄",
+        "于时冰皮始解，波色乍明",
+        "柳条将舒未舒，柔梢披风",
+        "始知郊田之外，未始无春"
+      ],
+      "explain": "出自《满井游记》第六、七句：「高柳夹堤，土膏微润。一望空阔，若脱笼之鹄」。"
+    },
+    {
+      "id": "wyj_manjing-next-3",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "始知郊田之外，未始无春，______。",
+      "answer": "而城居者未之知也",
+      "options": [
+        "而城居者未之知也",
+        "凡曝沙之鸟，呷浪之鳞，悠然自得",
+        "麦田浅鬣寸许",
+        "鳞浪层层，清澈见底"
+      ],
+      "explain": "出自《满井游记》末句：「始知郊田之外，未始无春，而城居者未之知也」。"
+    },
+    {
+      "id": "wyj_manjing-fill-1",
+      "type": "fill",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "局□一室之内，欲出不得",
+      "answer": "促",
+      "options": [
+        "促",
+        "居",
+        "困",
+        "束",
+        "守",
+        "处"
+      ],
+      "explain": "「局促一室之内」的「局促」古义是拘束、被困，不是「不自然」。"
+    },
+    {
+      "id": "wyj_manjing-fill-2",
+      "type": "fill",
+      "poemId": "wyj_manjing",
+      "difficulty": 3,
+      "prompt": "晶晶然如镜之新开□冷光之乍出于匣也",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "其",
+        "之",
+        "且"
+      ],
+      "explain": "「如镜之新开而冷光之乍出于匣也」的「而」表并列，两个比喻连用。"
+    },
+    {
+      "id": "wyj_manjing-author-1",
+      "type": "author",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "《满井游记》的作者是？",
+      "answer": "袁宏道",
+      "options": [
+        "袁宏道",
+        "袁枚",
+        "柳宗元",
+        "张岱"
+      ],
+      "explain": "《满井游记》是明代文学家袁宏道（公安派）所作的山水游记。"
+    },
+    {
+      "id": "wyj_manjing-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "「局促一室之内」中的「局促」意思是？",
+      "answer": "拘束、被困（古义）",
+      "options": [
+        "拘束、被困（古义）",
+        "不自然、拘谨（今义）",
+        "狭窄",
+        "催促"
+      ],
+      "explain": "「局促」古义为拘束、被困；句意：被拘束在一间屋子里。"
+    },
+    {
+      "id": "wyj_manjing-judge-1",
+      "type": "judge",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "判断：「局促一室之内，欲出不得」是《满井游记（节选）》中的句子。",
+      "claimLine": "局促一室之内，欲出不得",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《满井游记》：「局促」古义为拘束、被困，写春寒困守室中。"
+    },
+    {
+      "id": "wyj_manjing-judge-2",
+      "type": "judge",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "判断：「始知郊田之外，未尝有春」是《满井游记（节选）》中的句子。",
+      "claimLine": "始知郊田之外，未尝有春",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「未始无春」，双重否定即「未尝没有春天」；题句作「未尝有春」，意思相反，并非原文。"
+    },
+    {
+      "id": "wyj_manjing-order-1",
+      "type": "order",
+      "poemId": "wyj_manjing",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "麦田浅鬣寸许",
+        "鲜妍明媚，如倩女之靧面而髻鬟之始掠也",
+        "山峦为晴雪所洗，娟然如拭",
+        "柳条将舒未舒，柔梢披风"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "options": [
+        "麦田浅鬣寸许",
+        "鲜妍明媚，如倩女之靧面而髻鬟之始掠也",
+        "山峦为晴雪所洗，娟然如拭",
+        "柳条将舒未舒，柔梢披风"
+      ],
+      "explain": "出自《满井游记》：「山峦为晴雪所洗，娟然如拭。鲜妍明媚，如倩女之靧面……柳条将舒未舒……麦田浅鬣寸许」。"
+    },
+    {
+      "id": "wyj_manjing-trans-1",
+      "type": "trans",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "一眼望去空旷开阔，自己好像从笼子里飞出去的天鹅。",
+      "answer": "一望空阔，若脱笼之鹄",
+      "options": [
+        "一望空阔，若脱笼之鹄",
+        "麦田浅鬣寸许",
+        "而城居者未之知也",
+        "鳞浪层层，清澈见底"
+      ],
+      "explain": "对应《满井游记》「若脱笼之鹄」：「鹄」即天鹅，写离城出游的畅快。"
+    },
+    {
+      "id": "wyj_manjing-scene-1",
+      "type": "scene",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "「若脱笼之鹄」表达了作者怎样的心情？",
+      "answer": "出城游玩的畅快与自由",
+      "options": [
+        "出城游玩的畅快与自由",
+        "对天鹅的喜爱",
+        "对牢笼的恐惧",
+        "旅途劳顿的疲惫"
+      ],
+      "explain": "出自《满井游记》：以「脱笼之鹄」自比，写久困城中一朝得游的欢畅。"
+    }
+  ],
+  "skipped": []
+}

@@ -2255,6 +2255,16 @@ try {
       return { has: /每日一诗/.test(boxText), wallet: window.Coins.state.wallet };
     })()`);
     const pmDailyOk = pmDaily.has && pmDaily.wallet === w7 + 5;
+    // 9.5) 文言卷（第 117 轮）：文言轨道冒烟（题目确为文言篇目、20 题制）
+    const pmWen = await evalExpr(cdp, `(() => {
+      const lv = window.PoemPack.levels.filter((l) => l.track === 'wen-mixed');
+      if (!lv.length) return { ok: false, why: 'no wen-mixed levels' };
+      const started = window.__poem.startLevel('wen-mixed', 0);
+      const q = window.__poem.question();
+      const poem = q ? window.PoemPack.poems.find((p) => p.id === q.poemId) : null;
+      const total = window.__poem.snapshot().total;
+      return { ok: started && !!poem && poem.genre === 'wenyan' && total === 20, total, qType: q && q.type, title: poem && poem.title };
+    })()`);
     // 7.5) 诗卡详情：竖排原文 + 拼音开关（曾是空操作——数据有拼音但没渲染）
     const pmDetail = await evalExpr(cdp, `(() => {
       window.GamePoem.showDetail('jingyesi');
@@ -2308,7 +2318,7 @@ try {
     const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.linear
       && pmStart.game && pmStart.snap.lives === 5
       && pmTypes.size >= 8
-      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmDetailOk && pmBossOk;
+      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmWen.ok && pmDetailOk && pmBossOk;
     record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
       {
         data: pmData,
@@ -2323,6 +2333,7 @@ try {
         hint: { ok: pmHintOk, free3: w3 - w2, paid4: w4 - w2 },
         revive: { ok: pmReviveOk, reviveCost: w6 - w5, fail2: pmFail2 },
         daily: { ok: pmDailyOk, walletDelta: pmDaily.wallet - w7 },
+        wenyan: pmWen,
         detail: { ok: pmDetailOk, ...pmDetail },
         boss: { ok: pmBossOk, remain: pmBossStart.snap.boss?.remain, wins: pmBossEnd.snap.boss?.roundWins, walletDelta: w9 - w8, text: pmBossEnd.text },
       }, { screenshots: pmShots });

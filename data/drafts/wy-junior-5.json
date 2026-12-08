@@ -1,0 +1,1915 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_yueyang",
+      "genre": "wenyan",
+      "title": "岳阳楼记（节选）",
+      "author": "范仲淹",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "抱负"
+      ],
+      "lines": [
+        "予观夫巴陵胜状",
+        "在洞庭一湖",
+        "衔远山，吞长江",
+        "浩浩汤汤，横无际涯",
+        "朝晖夕阴，气象万千",
+        "此则岳阳楼之大观也",
+        "前人之述备矣",
+        "嗟夫",
+        "予尝求古仁人之心",
+        "或异二者之为",
+        "何哉",
+        "不以物喜，不以己悲",
+        "居庙堂之高则忧其民",
+        "处江湖之远则忧其君",
+        "是进亦忧，退亦忧",
+        "然则何时而乐耶",
+        "其必曰",
+        "先天下之忧而忧，后天下之乐而乐",
+        "噫",
+        "微斯人，吾谁与归"
+      ],
+      "pinyinLines": [
+        "yǔ guān fū bā líng shèng zhuàng",
+        "zài dòng tíng yī hú",
+        "xián yuǎn shān, tūn cháng jiāng",
+        "hào hào shāng shāng, héng wú jì yá",
+        "zhāo huī xī yīn, qì xiàng wàn qiān",
+        "cǐ zé yuè yáng lóu zhī dà guān yě",
+        "qián rén zhī shù bèi yǐ",
+        "jiē fū",
+        "yǔ cháng qiú gǔ rén rén zhī xīn",
+        "huò yì èr zhě zhī wéi",
+        "hé zāi",
+        "bù yǐ wù xǐ, bù yǐ jǐ bēi",
+        "jū miào táng zhī gāo zé yōu qí mín",
+        "chǔ jiāng hú zhī yuǎn zé yōu qí jūn",
+        "shì jìn yì yōu, tuì yì yōu",
+        "rán zé hé shí ér lè yé",
+        "qí bì yuē",
+        "xiān tiān xià zhī yōu ér yōu, hòu tiān xià zhī lè ér lè",
+        "yī",
+        "wēi sī rén, wú shuí yǔ guī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "备",
+          "gloss": "详尽。「前人之述备矣」即前人的记述很详尽了。"
+        },
+        {
+          "word": "微",
+          "gloss": "古今异义：古义为如果没有；「微斯人，吾谁与归」即如果没有这种人，我同谁一道呢？"
+        },
+        {
+          "word": "吾谁与归",
+          "gloss": "宾语前置句式，即「吾与谁归」：我同谁一道呢？「与」是和、同。"
+        }
+      ],
+      "translation": "我看那巴陵郡的美好景色，全集中在洞庭湖上。它连接着远山，吞吐着长江，水势浩大，宽阔无边，早晚阴晴变化，景象千变万化，这就是岳阳楼的壮丽景象，前人的记述很详尽了。唉！我曾经探求古代品德高尚的人的思想感情，或许不同于以上两种表现，为什么呢？（是因为他们）不因外物和自己处境的变化而喜悲；在朝廷做官就为百姓担忧，被贬到边远地区就为君主担忧。这样在朝也担忧，在野也担忧。那么什么时候才快乐呢？他们一定会说「在天下人忧愁之前先忧愁，在天下人快乐之后才快乐」吧！唉！如果没有这种人，我同谁一道呢？",
+      "appreciation": "先以洞庭全景「衔远山，吞长江」造势，末段以「不以物喜，不以己悲」翻出古仁人之心，「先天下之忧而忧，后天下之乐而乐」十字成为士人千古箴言。（本文为节选，录首段写景与末段议论名段，中间两段写景略去。）",
+      "sources": [
+        "识典古籍·范文正公集·岳阳楼记（https://www.shidianguji.com/）",
+        "维基文库·范文正公集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_zuiweng",
+      "genre": "wenyan",
+      "title": "醉翁亭记（节选）",
+      "author": "欧阳修",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "环滁皆山也",
+        "其西南诸峰，林壑尤美",
+        "望之蔚然而深秀者",
+        "琅琊也",
+        "山行六七里",
+        "渐闻水声潺潺",
+        "而泻出于两峰之间者",
+        "酿泉也",
+        "峰回路转",
+        "有亭翼然临于泉上者",
+        "醉翁亭也",
+        "醉翁之意不在酒",
+        "在乎山水之间也",
+        "山水之乐",
+        "得之心而寓之酒也"
+      ],
+      "pinyinLines": [
+        "huán chú jiē shān yě",
+        "qí xī nán zhū fēng, lín hè yóu měi",
+        "wàng zhī wèi rán ér shēn xiù zhě",
+        "láng yá yě",
+        "shān xíng qī lǐ",
+        "jiàn wén shuǐ shēng chán chán",
+        "ér xiè chū yú liǎng fēng zhī jiān zhě",
+        "niàng quán yě",
+        "fēng huí lù zhuǎn",
+        "yǒu tíng yì rán lín yú quán shàng zhě",
+        "zuì wēng tíng yě",
+        "zuì wēng zhī yì bù zài jiǔ",
+        "zài hū shān shuǐ zhī jiān yě",
+        "shān shuǐ zhī lè",
+        "dé zhī xīn ér yù zhī jiǔ yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "翼然",
+          "gloss": "像鸟张开翅膀一样。「有亭翼然临于泉上者」写亭角翘起如鸟展翅。"
+        },
+        {
+          "word": "寓",
+          "gloss": "寄托。「得之心而寓之酒也」即领会在心里，寄托在喝酒上。"
+        },
+        {
+          "word": "意",
+          "gloss": "古今异义：古义指情趣；「醉翁之意不在酒」即醉翁的情趣不在酒上。"
+        }
+      ],
+      "translation": "环绕着滁州城的都是山。它西南方向的各个山峰，树林和山谷尤其优美，远望那树木茂盛、山色幽深秀丽的，就是琅琊山。沿着山路走六七里，渐渐听到水声潺潺，从两座山峰之间倾泻出来的，就是酿泉。山势回环，路也转弯，有一座亭子（亭角翘起）像鸟张开翅膀一样高踞在泉水上的，就是醉翁亭。醉翁的情趣不在喝酒上，而在山光水色之中啊。欣赏山水的乐趣，领会在心里，寄托在喝酒上。",
+      "appreciation": "「也」字贯穿全篇，句句作判断而气韵流动；由山而峰、由泉而亭，一路「望之」「渐闻」移步换景；「醉翁之意不在酒」成千古名言。（本文为节选，录开篇造亭与名句两段。）",
+      "sources": [
+        "识典古籍·欧阳文忠公文集·醉翁亭记（https://www.shidianguji.com/）",
+        "维基文库·欧阳修全集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_huxinting",
+      "genre": "wenyan",
+      "title": "湖心亭看雪",
+      "author": "张岱",
+      "dynasty": "明",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "崇祯五年十二月，余住西湖",
+        "大雪三日，湖中人鸟声俱绝",
+        "是日更定矣",
+        "余拏一小船",
+        "拥毳衣炉火",
+        "独往湖心亭看雪",
+        "雾凇沆砀",
+        "天与云与山与水，上下一白",
+        "湖上影子",
+        "惟长堤一痕",
+        "湖心亭一点",
+        "与余舟一芥",
+        "舟中人两三粒而已",
+        "到亭上",
+        "有两人铺毡对坐",
+        "一童子烧酒炉正沸",
+        "见余大喜曰",
+        "湖中焉得更有此人",
+        "拉余同饮",
+        "余强饮三大白而别",
+        "问其姓氏",
+        "是金陵人，客此",
+        "及下船",
+        "舟子喃喃曰",
+        "莫说相公痴",
+        "更有痴似相公者"
+      ],
+      "pinyinLines": [
+        "chóng zhēn wǔ nián shí èr yuè, yú zhù xī hú",
+        "dà xuě sān rì, hú zhōng rén niǎo shēng jù jué",
+        "shì rì gēng dìng yǐ",
+        "yú ná yī xiǎo chuán",
+        "yōng cuì yī lú huǒ",
+        "dú wǎng hú xīn tíng kàn xuě",
+        "wù sōng hàng dàng",
+        "tiān yǔ yún yǔ shān yǔ shuǐ, shàng xià yī bái",
+        "hú shàng yǐng zǐ",
+        "wéi cháng dī yī hén",
+        "hú xīn tíng yī diǎn",
+        "yǔ yú zhōu yī jiè",
+        "zhōu zhōng rén liǎng sān lì ér yǐ",
+        "dào tíng shàng",
+        "yǒu liǎng rén pū zhān duì zuò",
+        "yī tóng zǐ shāo jiǔ lú zhèng fèi",
+        "jiàn yú dà xǐ yuē",
+        "hú zhōng yān dé gèng yǒu cǐ rén",
+        "lā yú tóng yǐn",
+        "yú qiǎng yǐn sān dà bái ér bié",
+        "wèn qí xìng shì",
+        "shì jīn líng rén, kè cǐ",
+        "jí xià chuán",
+        "zhōu zǐ nán nán yuē",
+        "mò shuō xiàng gōng chī",
+        "gèng yǒu chī sì xiàng gōng zhě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "绝",
+          "gloss": "消失。「湖中人鸟声俱绝」即湖中行人、飞鸟的声音都消失了。"
+        },
+        {
+          "word": "白",
+          "gloss": "白色，指白茫茫一片。「上下一白」即上下全白。"
+        },
+        {
+          "word": "强",
+          "gloss": "尽力、痛快（qiǎng）。「余强饮三大白而别」即我痛饮三大杯后告别。"
+        }
+      ],
+      "translation": "崇祯五年十二月，我住在西湖。接连下了三天大雪，湖中行人、飞鸟的声音都消失了。这一天晚上初更以后，我撑着一叶小舟，裹着细毛皮衣、带着火炉，独自前往湖心亭看雪。冰花周围弥漫着白汽，天与云与山与水，上下全白。湖上的影子，只有一道长堤的痕迹、一点湖心亭的轮廓、和我的一叶小舟、舟中的两三粒人影罢了。到了亭上，看见有两个人铺着毡子相对而坐，一个童子正把酒炉里的酒烧得滚沸。他们看见我非常高兴，说：「湖中哪能还有这样的人呢！」拉着我一同饮酒。我痛饮三大杯后告别。问他们的姓氏，得知是金陵人，客居此地。等到下船时，船夫喃喃地说：「不要说相公您痴，还有像您一样痴的人呢。」",
+      "appreciation": "以极简笔墨画西湖雪夜：「天与云与山与水，上下一白」浑然一白，「一痕、一点、一芥、两三粒」由大而小，人的渺小与天地的空阔尽出；末借舟子之口点「痴」字，情致孤高。",
+      "sources": [
+        "识典古籍·陶庵梦忆·湖心亭看雪（https://www.shidianguji.com/）",
+        "维基文库·陶庵梦忆（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_heshong",
+      "genre": "wenyan",
+      "title": "河中石兽",
+      "author": "纪昀",
+      "dynasty": "清",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "哲理"
+      ],
+      "lines": [
+        "沧州南一寺临河干",
+        "山门圮于河，二石兽并沉焉",
+        "阅十余岁，僧募金重修",
+        "求二石兽于水中，竟不可得",
+        "以为顺流下矣",
+        "棹数小舟，曳铁钯",
+        "寻十余里无迹",
+        "一讲学家设帐寺中，闻之笑曰",
+        "尔辈不能究物理",
+        "是非木杮，岂能为暴涨携之去",
+        "乃石性坚重，沙性松浮",
+        "湮于沙上，渐沉渐深耳",
+        "沿河求之，不亦颠乎",
+        "众服为确论",
+        "一老河兵闻之，又笑曰",
+        "凡河中失石，当求之于上流",
+        "水不能冲石，其反激之力",
+        "必于石下迎水处啮沙为坎穴",
+        "渐激渐深，至石之半",
+        "石必倒掷坎穴中",
+        "如是再啮，石又再转，转转不已",
+        "遂反溯流逆上矣",
+        "求之下流，固颠",
+        "求之地中，不更颠乎",
+        "如其言，果得于数里外",
+        "然则天下之事",
+        "但知其一，不知其二者多矣",
+        "可据理臆断欤"
+      ],
+      "pinyinLines": [
+        "cāng zhōu nán yī sì lín hé gān",
+        "shān mén pǐ yú hé, èr shí shòu bìng chén yān",
+        "yuè shí yú suì, sēng mù jīn chóng xiū",
+        "qiú èr shí shòu yú shuǐ zhōng, jìng bù kě dé",
+        "yǐ wéi shùn liú xià yǐ",
+        "zhào shù xiǎo zhōu, yè tiě pá",
+        "xún shí yú lǐ wú jì",
+        "yī jiǎng xué jiā shè zhàng sì zhōng, wén zhī xiào yuē",
+        "ěr bèi bù néng jiū wù lǐ",
+        "shì fēi mù fèi, qǐ néng wéi bào zhàng xié zhī qù",
+        "nǎi shí xìng jiān zhòng, shā xìng sōng fú",
+        "yān yú shā shàng, jiàn chén jiàn shēn ěr",
+        "yán hé qiú zhī, bù yì diān hū",
+        "zhòng fú wéi què lùn",
+        "yī lǎo hé bīng wén zhī, yòu xiào yuē",
+        "fán hé zhōng shī shí, dāng qiú zhī yú shàng liú",
+        "shuǐ bù néng chōng shí, qí fǎn jī zhī lì",
+        "bì yú shí xià yíng shuǐ chù niè shā wéi kǎn xué",
+        "jiàn jī jiàn shēn, zhì shí zhī bàn",
+        "shí bì dǎo zhì kǎn xué zhōng",
+        "rú shì zài niè, shí yòu zhuǎn, zhuǎn zhuǎn bù yǐ",
+        "suì fǎn sù liú nì shàng yǐ",
+        "qiú zhī xià liú, gù diān",
+        "qiú zhī dì zhōng, bù gèng diān hū",
+        "rú qí yán, guǒ dé yú shù lǐ wài",
+        "rán zé tiān xià zhī shì",
+        "dàn zhī qí yī, bù zhī qí èr zhě duō yǐ",
+        "kě jù lǐ yì duàn yú"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "物理",
+          "gloss": "古今异义：古义指事物的道理、规律；「尔辈不能究物理」不是物理学。"
+        },
+        {
+          "word": "颠",
+          "gloss": "颠倒、错乱，一说同「癫」，荒唐。「不亦颠乎」即不是荒唐吗？"
+        },
+        {
+          "word": "啮",
+          "gloss": "咬，这里指水流冲刷。「啮沙为坎穴」即冲刷沙子形成坑洞。"
+        }
+      ],
+      "translation": "沧州南面一座寺庙靠近河岸，寺庙的大门倒塌在河里，门前两只石兽一起沉入水中。过了十多年，僧人募捐金钱重修寺庙，在河里寻找两只石兽，最后没有找到。人们认为石兽顺流而下了，就划着几只小船，拖着铁钯，找了十多里也没有踪迹。一位讲学家在寺中设馆讲学，听了笑着说：「你们这些人不能探究事物的道理。这不是木片，怎么能被暴涨的洪水带走呢？石头的性质坚硬沉重，沙子的性质松软浮动，石兽埋没在沙子上，会越沉越深罢了。沿着河寻找它，不是荒唐吗？」大家信服地认为这是正确的言论。一位老河兵听了，也笑着说：「凡是落入河中的石头，应当到上游去寻找。因为石头坚硬沉重，沙子松软浮动，水不能冲走石头，它的反冲的力量，一定在石头下面迎水的地方冲刷沙子形成坑洞，越冲越深，等到超过石头的一半，石头一定倾倒在坑洞里。像这样再冲刷，石头又会再次翻转，翻转不停，于是反而逆流而上了。到下游找固然荒唐，在原地找不是更荒唐吗？」人们依照他的话去做，果然在几里外找到了石兽。那么天下的事情，只知其一、不知其二的人很多，难道可以根据某个道理就主观判断吗？",
+      "appreciation": "以「求石兽」三说层层设疑：僧人顺流、讲学家求之地中、老河兵溯流而上，实践出真知；末句「可据理臆断欤」冷然一问，从故事翻出思辨，是笔记小说中的理趣小品。",
+      "sources": [
+        "识典古籍·阅微草堂笔记·姑妄听之（https://www.shidianguji.com/）",
+        "维基文库·阅微草堂笔记（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_yuwo",
+      "genre": "wenyan",
+      "title": "鱼我所欲也（节选）",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "道义"
+      ],
+      "lines": [
+        "鱼，我所欲也",
+        "熊掌，亦我所欲也",
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "生，亦我所欲也",
+        "义，亦我所欲也",
+        "二者不可得兼，舍生而取义者也",
+        "生亦我所欲，所欲有甚于生者",
+        "故不为苟得也",
+        "死亦我所恶，所恶有甚于死者",
+        "故患有所不辟也",
+        "如使人之所欲莫甚于生",
+        "则凡可以得生者何不用也",
+        "使人之所恶莫甚于死者",
+        "则凡可以辟患者何不为也",
+        "由是则生而有不用也",
+        "由是则可以辟患而有不为也",
+        "是故所欲有甚于生者，所恶有甚于死者",
+        "非独贤者有是心也",
+        "人皆有之",
+        "贤者能勿丧耳"
+      ],
+      "pinyinLines": [
+        "yú, wǒ suǒ yù yě",
+        "xióng zhǎng, yì wǒ suǒ yù yě",
+        "èr zhě bù kě dé jiān, shě yú ér qǔ xióng zhǎng zhě yě",
+        "shēng, yì wǒ suǒ yù yě",
+        "yì, yì wǒ suǒ yù yě",
+        "èr zhě bù kě dé jiān, shě shēng ér qǔ yì zhě yě",
+        "shēng yì wǒ suǒ yù, suǒ yù yǒu shèn yú shēng zhě",
+        "gù bù wéi gǒu dé yě",
+        "sǐ yì wǒ suǒ wù, suǒ wù yǒu shèn yú sǐ zhě",
+        "gù huàn yǒu suǒ bù bì yě",
+        "rú shǐ rén zhī suǒ yù mò shèn yú shēng",
+        "zé fán kě yǐ dé shēng zhě hé bù yòng yě",
+        "shǐ rén zhī suǒ wù mò shèn yú sǐ zhě",
+        "zé fán kě yǐ bì huàn zhě hé bù wéi yě",
+        "yóu shì zé shēng ér yǒu bù yòng yě",
+        "yóu shì zé kě yǐ bì huàn ér yǒu bù wéi yě",
+        "shì gù suǒ yù yǒu shèn yú shēng zhě, suǒ wù yǒu shèn yú sǐ zhě",
+        "fēi dú xián zhě yǒu shì xīn yě",
+        "rén jiē yǒu zhī",
+        "xián zhě néng wù sàng ěr"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "得",
+          "gloss": "取得，这里指苟且取得。「故不为苟得也」即所以我不做苟且偷生的事。"
+        },
+        {
+          "word": "辟",
+          "gloss": "通「避」，读 bì，躲避。「故患有所不辟也」即所以有的祸患我不躲避。"
+        },
+        {
+          "word": "可以",
+          "gloss": "古今异义：古义为能够用来；「则凡可以得生者何不用也」即一切能够用来求生的手段哪有不用的呢？"
+        }
+      ],
+      "translation": "鱼是我所喜爱的，熊掌也是我所喜爱的，如果这两种东西不能同时得到，就舍弃鱼而选取熊掌。生命是我所喜爱的，道义也是我所喜爱的，如果这两种东西不能同时得到，就舍弃生命而选取道义。生命是我所喜爱的，但我所喜爱的还有比生命更重要的，所以我不做苟且偷生的事；死亡是我所厌恶的，但我所厌恶的还有比死亡更严重的，所以有的祸患我不躲避。假如人们所喜爱的没有比生命更重要的，那么一切能够用来求生的手段哪有不用的呢？假如人们所厌恶的没有比死亡更严重的，那么一切能够用来躲避祸患的事哪有不做的呢？由此可见，他们所喜爱的有比生命更重要的，所厌恶的有比死亡更严重的。不仅贤能的人有这种本心，人人都有，只不过贤能的人能够不丧失它罢了。",
+      "appreciation": "以「鱼与熊掌」的日常取舍类比「生与义」的生死抉择，比喻贴切、气势充沛；「所欲有甚于生者」反复申说，把「舍生取义」立为做人的最高准则。（本文为节选，录开篇说理名段。）",
+      "sources": [
+        "识典古籍·孟子注疏·告子上（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_boya",
+      "genre": "wenyan",
+      "title": "伯牙鼓琴",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "知音"
+      ],
+      "lines": [
+        "伯牙鼓琴，锺子期听之",
+        "方鼓琴而志在太山",
+        "锺子期曰",
+        "善哉乎鼓琴，巍巍乎若太山",
+        "少选之间而志在流水",
+        "锺子期又曰",
+        "善哉乎鼓琴，汤汤乎若流水",
+        "锺子期死",
+        "伯牙破琴绝弦",
+        "终身不复鼓琴",
+        "以为世无足复为鼓琴者"
+      ],
+      "pinyinLines": [
+        "bó yá gǔ qín, zhōng zǐ qī tīng zhī",
+        "fāng gǔ qín ér zhì zài tài shān",
+        "zhōng zǐ qī yuē",
+        "shàn zāi hū gǔ qín, wēi wēi hū ruò tài shān",
+        "shǎo xuǎn zhī jiān ér zhì zài liú shuǐ",
+        "zhōng zǐ qī yòu yuē",
+        "shàn zāi hū gǔ qín, shāng shāng hū ruò liú shuǐ",
+        "zhōng zǐ qī sǐ",
+        "bó yá pò qín jué xián",
+        "zhōng shēn bù fù gǔ qín",
+        "yǐ wéi shì wú zú fù wéi gǔ qín zhě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "志",
+          "gloss": "心志，这里指心里想着。「志在太山」即心里想着高山。"
+        },
+        {
+          "word": "少选",
+          "gloss": "一会儿，形容时间极短。「少选之间而志在流水」即一会儿又想着流水。"
+        },
+        {
+          "word": "足",
+          "gloss": "古今异义：古义为值得；「以为世无足复为鼓琴者」即认为世上没有值得再为之弹琴的人。"
+        }
+      ],
+      "translation": "伯牙弹琴，锺子期听他弹奏。伯牙弹琴时心里想着高山，锺子期说：「弹得好啊，就像那高峻巍峨的泰山。」不一会儿伯牙又想着流水，锺子期又说：「弹得好啊，就像那浩荡奔流的流水。」锺子期死后，伯牙摔破琴、扯断琴弦，终身不再弹琴，认为世上没有值得再为之弹琴的人了。",
+      "appreciation": "知音故事的源头：「志在太山」「志在流水」两番心曲，锺子期听声会意；末以「破琴绝弦」写知音之死不可复得，「高山流水」遂成知音的代名词。",
+      "sources": [
+        "识典古籍·吕氏春秋·本味（https://www.shidianguji.com/）",
+        "维基文库·吕氏春秋（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_tangju",
+      "genre": "wenyan",
+      "title": "唐雎不辱使命（节选）",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "胆识"
+      ],
+      "lines": [
+        "秦王怫然怒",
+        "谓唐雎曰：公亦尝闻天子之怒乎",
+        "唐雎对曰：臣未尝闻也",
+        "秦王曰：天子之怒，伏尸百万，流血千里",
+        "唐雎曰：大王尝闻布衣之怒乎",
+        "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+        "唐雎曰：此庸夫之怒也，非士之怒也",
+        "夫专诸之刺王僚也，彗星袭月",
+        "聂政之刺韩傀也，白虹贯日",
+        "要离之刺庆忌也，仓鹰击于殿上",
+        "此三子者，皆布衣之士也",
+        "怀怒未发，休祲降于天",
+        "与臣而将四矣",
+        "若士必怒，伏尸二人，流血五步",
+        "天下缟素，今日是也",
+        "挺剑而起",
+        "秦王色挠，长跪而谢之曰",
+        "先生坐，何至于此",
+        "寡人谕矣",
+        "夫韩、魏灭亡，而安陵以五十里之地存者",
+        "徒以有先生也"
+      ],
+      "pinyinLines": [
+        "qín wáng fú rán nù",
+        "wèi táng jū yuē: gōng yì cháng wén tiān zǐ zhī nù hū",
+        "táng jū duì yuē: chén wèi cháng wén yě",
+        "qín wáng yuē: tiān zǐ zhī nù, fú shī bǎi wàn, liú xuè qiān lǐ",
+        "táng jū yuē: dà wáng cháng wén bù yī zhī nù hū",
+        "qín wáng yuē: bù yī zhī nù, yì miǎn guān tú xiǎn, yǐ tóu qiāng dì ěr",
+        "táng jū yuē: cǐ yōng fū zhī nù yě, fēi shì zhī nù yě",
+        "fū zhuān zhū zhī cì wáng liáo yě, huì xīng xí yuè",
+        "niè zhèng zhī cì hán guī yě, bái hóng guàn rì",
+        "yào lí zhī cì qìng jì yě, cāng yīng jī yú diàn shàng",
+        "cǐ sān zǐ zhě, jiē bù yī zhī shì yě",
+        "huái nù wèi fā, xiū jìn jiàng yú tiān",
+        "yǔ chén ér jiāng sì yǐ",
+        "ruò shì bì nù, fú shī èr rén, liú xuè wǔ bù",
+        "tiān xià gǎo sù, jīn rì shì yě",
+        "tǐng jiàn ér qǐ",
+        "qín wáng sè náo, cháng guì ér xiè zhī yuē",
+        "xiān shēng zuò, hé zhì yú cǐ",
+        "guǎ rén yù yǐ",
+        "fū hán, wèi miè wáng, ér ān líng yǐ wǔ shí lǐ zhī dì cún zhě",
+        "tú yǐ yǒu xiān shēng yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "抢",
+          "gloss": "碰、撞（qiāng）。「以头抢地耳」即把头往地上撞罢了。"
+        },
+        {
+          "word": "谢",
+          "gloss": "古今异义：古义为道歉；「长跪而谢之」即直身跪着向唐雎道歉，不是感谢。"
+        },
+        {
+          "word": "缟素",
+          "gloss": "白色丧服，名词作动词，穿丧服。「天下缟素」指秦王被杀、举国服丧。"
+        }
+      ],
+      "translation": "秦王勃然大怒，对唐雎说：「您曾听说过天子发怒吗？」唐雎回答说：「我未曾听说过。」秦王说：「天子发怒，横尸百万，流血千里。」唐雎说：「大王曾听说过平民发怒吗？」秦王说：「平民发怒，也不过是摘掉帽子、光着脚，把头往地上撞罢了。」唐雎说：「这是平庸无能的人发怒，不是有胆识的士人发怒。专诸刺杀吴王僚时，彗星的尾巴扫过月亮；聂政刺杀韩傀时，白色长虹穿日而过；要离刺杀庆忌时，苍鹰扑到宫殿上。这三个人，都是平民中有胆识的士人，心里的愤怒还没发作出来，上天就降示了征兆，加上我，将成为四个人了。如果有胆识的士人一定要发怒，倒下的尸体只有两具，流血不过五步，天下人都要穿起丧服，就是今天了。」说着拔剑站起来。秦王变了脸色，直身跪着向唐雎道歉说：「先生请坐！哪里至于这样呢！我明白了：韩国、魏国灭亡，而安陵国却凭借五十里的土地幸存下来，只是因为有先生您啊。」",
+      "appreciation": "以「天子之怒」与「布衣之怒」针锋相对，三刺客的排比铺陈把气势推向顶点，「挺剑而起」一触即发，秦王「色挠」而谢，唐雎的胆识与不屈立于纸上。（本文为节选，录廷争高潮一段。）",
+      "sources": [
+        "识典古籍·战国策·魏策四（https://www.shidianguji.com/）",
+        "维基文库·战国策（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yueyang-next-1",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "予观夫巴陵胜状，______。",
+      "answer": "在洞庭一湖",
+      "options": [
+        "在洞庭一湖",
+        "浩浩汤汤，横无际涯",
+        "前人之述备矣",
+        "微斯人，吾谁与归"
+      ],
+      "explain": "出自《岳阳楼记》第二句：「予观夫巴陵胜状，在洞庭一湖」，总写洞庭全景。"
+    },
+    {
+      "id": "wyj_yueyang-next-2",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "衔远山，吞长江，______。",
+      "answer": "浩浩汤汤，横无际涯",
+      "options": [
+        "浩浩汤汤，横无际涯",
+        "朝晖夕阴，气象万千",
+        "此则岳阳楼之大观也",
+        "在洞庭一湖"
+      ],
+      "explain": "出自《岳阳楼记》第三、四句：「衔远山，吞长江，浩浩汤汤，横无际涯」。"
+    },
+    {
+      "id": "wyj_yueyang-next-3",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "不以物喜，不以己悲，______。",
+      "answer": "居庙堂之高则忧其民",
+      "options": [
+        "居庙堂之高则忧其民",
+        "处江湖之远则忧其君",
+        "是进亦忧，退亦忧",
+        "何哉"
+      ],
+      "explain": "出自《岳阳楼记》第十二、十三句：「不以物喜，不以己悲。居庙堂之高则忧其民」。"
+    },
+    {
+      "id": "wyj_yueyang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "前人之述备□",
+      "answer": "矣",
+      "options": [
+        "矣",
+        "也",
+        "乎",
+        "焉",
+        "者",
+        "耳"
+      ],
+      "explain": "「前人之述备矣」的「矣」表已然：前人的记述已经很详尽了。"
+    },
+    {
+      "id": "wyj_yueyang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yueyang",
+      "difficulty": 3,
+      "prompt": "微斯人，吾谁□归",
+      "answer": "与",
+      "options": [
+        "与",
+        "同",
+        "偕",
+        "和",
+        "于",
+        "以"
+      ],
+      "explain": "「吾谁与归」是宾语前置，即「吾与谁归」；「与」是和、同的意思。"
+    },
+    {
+      "id": "wyj_yueyang-author-1",
+      "type": "author",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "《岳阳楼记》的作者是？",
+      "answer": "范仲淹",
+      "options": [
+        "范仲淹",
+        "欧阳修",
+        "王安石",
+        "苏轼"
+      ],
+      "explain": "《岳阳楼记》是北宋范仲淹应好友滕子京之请而作的名篇。"
+    },
+    {
+      "id": "wyj_yueyang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "「微斯人，吾谁与归」中的「微」意思是？",
+      "answer": "如果没有（古义）",
+      "options": [
+        "如果没有（古义）",
+        "微小（今义）",
+        "稍微",
+        "卑微"
+      ],
+      "explain": "「微」古义为如果没有；句意：如果没有这种人，我同谁一道呢？"
+    },
+    {
+      "id": "wyj_yueyang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "判断：「不以物喜，不以己悲」是《岳阳楼记（节选）》中的句子。",
+      "claimLine": "不以物喜，不以己悲",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《岳阳楼记》：「以」即因为；不因外物好坏、自己得失而或喜或悲。"
+    },
+    {
+      "id": "wyj_yueyang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "判断：「先天下之乐而乐，后天下之忧而忧」是《岳阳楼记（节选）》中的句子。",
+      "claimLine": "先天下之乐而乐，后天下之忧而忧",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「先天下之忧而忧，后天下之乐而乐」，题句把「忧」「乐」次序颠倒，并非原文。"
+    },
+    {
+      "id": "wyj_yueyang-order-1",
+      "type": "order",
+      "poemId": "wyj_yueyang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "朝晖夕阴，气象万千",
+        "此则岳阳楼之大观也",
+        "衔远山，吞长江",
+        "浩浩汤汤，横无际涯"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "朝晖夕阴，气象万千",
+        "此则岳阳楼之大观也",
+        "衔远山，吞长江",
+        "浩浩汤汤，横无际涯"
+      ],
+      "explain": "出自《岳阳楼记》：「衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千，此则岳阳楼之大观也」。"
+    },
+    {
+      "id": "wyj_yueyang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "不因外物和自己处境的变化而或喜或悲。",
+      "answer": "不以物喜，不以己悲",
+      "options": [
+        "不以物喜，不以己悲",
+        "是进亦忧，退亦忧",
+        "然则何时而乐耶",
+        "或异二者之为"
+      ],
+      "explain": "对应《岳阳楼记》「不以物喜，不以己悲」，写古仁人之心的旷达。"
+    },
+    {
+      "id": "wyj_yueyang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "「衔远山，吞长江，浩浩汤汤，横无际涯」写的是哪一景？",
+      "answer": "洞庭湖的壮阔全景",
+      "options": [
+        "洞庭湖的壮阔全景",
+        "岳阳楼的建筑结构",
+        "长江上的航船",
+        "巴陵的山林景色"
+      ],
+      "explain": "出自《岳阳楼记》：「衔」「吞」二字写尽洞庭湖吞吐山河的气势。"
+    },
+    {
+      "id": "wyj_zuiweng-next-1",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "环滁皆山也，______。",
+      "answer": "其西南诸峰，林壑尤美",
+      "options": [
+        "其西南诸峰，林壑尤美",
+        "山行六七里",
+        "峰回路转",
+        "醉翁之意不在酒"
+      ],
+      "explain": "出自《醉翁亭记》第二句：「环滁皆山也。其西南诸峰，林壑尤美」，由大到小写山。"
+    },
+    {
+      "id": "wyj_zuiweng-next-2",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "峰回路转，______。",
+      "answer": "有亭翼然临于泉上者",
+      "options": [
+        "有亭翼然临于泉上者",
+        "醉翁亭也",
+        "渐闻水声潺潺",
+        "山水之乐"
+      ],
+      "explain": "出自《醉翁亭记》第九、十句：「峰回路转，有亭翼然临于泉上者」，点出醉翁亭。"
+    },
+    {
+      "id": "wyj_zuiweng-next-3",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "醉翁之意不在酒，______。",
+      "answer": "在乎山水之间也",
+      "options": [
+        "在乎山水之间也",
+        "山水之乐",
+        "得之心而寓之酒也",
+        "酿泉也"
+      ],
+      "explain": "出自《醉翁亭记》第十二、十三句：「醉翁之意不在酒，在乎山水之间也」。"
+    },
+    {
+      "id": "wyj_zuiweng-fill-1",
+      "type": "fill",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "望之蔚然□深秀者",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "且"
+      ],
+      "explain": "「望之蔚然而深秀者」的「而」表并列：树木茂盛、山色幽深秀丽。"
+    },
+    {
+      "id": "wyj_zuiweng-fill-2",
+      "type": "fill",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "得之心而寓之酒□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「得之心而寓之酒也」句末「也」表判断，是全文「也」字句的收束。"
+    },
+    {
+      "id": "wyj_zuiweng-author-1",
+      "type": "author",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "《醉翁亭记》的作者是？",
+      "answer": "欧阳修",
+      "options": [
+        "欧阳修",
+        "范仲淹",
+        "苏轼",
+        "柳宗元"
+      ],
+      "explain": "《醉翁亭记》是北宋欧阳修贬知滁州时所作。"
+    },
+    {
+      "id": "wyj_zuiweng-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "「醉翁之意不在酒」中的「意」意思是？",
+      "answer": "情趣（古义）",
+      "options": [
+        "情趣（古义）",
+        "意思（今义）",
+        "心意",
+        "意图"
+      ],
+      "explain": "「意」古义指情趣；句意：醉翁的情趣不在喝酒上。"
+    },
+    {
+      "id": "wyj_zuiweng-judge-1",
+      "type": "judge",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "判断：「醉翁之意不在酒」是《醉翁亭记（节选）》中的句子。",
+      "claimLine": "醉翁之意不在酒",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《醉翁亭记》：「醉翁之意不在酒」，「意」古义为情趣。"
+    },
+    {
+      "id": "wyj_zuiweng-judge-2",
+      "type": "judge",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "判断：「醉翁之意不在山水」是《醉翁亭记（节选）》中的句子。",
+      "claimLine": "醉翁之意不在山水",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「醉翁之意不在酒，在乎山水之间也」，题句把「酒」「山水」弄反，并非原文。"
+    },
+    {
+      "id": "wyj_zuiweng-order-1",
+      "type": "order",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "琅琊也",
+        "其西南诸峰，林壑尤美",
+        "环滁皆山也",
+        "望之蔚然而深秀者"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "options": [
+        "琅琊也",
+        "其西南诸峰，林壑尤美",
+        "环滁皆山也",
+        "望之蔚然而深秀者"
+      ],
+      "explain": "出自《醉翁亭记》：「环滁皆山也。其西南诸峰，林壑尤美。望之蔚然而深秀者，琅琊也」。"
+    },
+    {
+      "id": "wyj_zuiweng-trans-1",
+      "type": "trans",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "欣赏山水的乐趣，领会在心里，寄托在喝酒上。",
+      "answer": "得之心而寓之酒也",
+      "options": [
+        "得之心而寓之酒也",
+        "在乎山水之间也",
+        "山水之乐",
+        "醉翁亭也"
+      ],
+      "explain": "对应《醉翁亭记》「得之心而寓之酒也」：「寓」即寄托。"
+    },
+    {
+      "id": "wyj_zuiweng-scene-1",
+      "type": "scene",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "「有亭翼然临于泉上者」用什么手法写亭？",
+      "answer": "比喻，写亭角像鸟张开翅膀",
+      "options": [
+        "比喻，写亭角像鸟张开翅膀",
+        "拟人，写亭子像人一样站立",
+        "夸张，写亭子高入云霄",
+        "对偶，写亭与泉相对"
+      ],
+      "explain": "出自《醉翁亭记》：「翼然」即像鸟张开翅膀一样，比喻亭角翘起之状。"
+    },
+    {
+      "id": "wyj_huxinting-next-1",
+      "type": "next",
+      "poemId": "wyj_huxinting",
+      "difficulty": 1,
+      "prompt": "崇祯五年十二月，余住西湖，______。",
+      "answer": "大雪三日，湖中人鸟声俱绝",
+      "options": [
+        "大雪三日，湖中人鸟声俱绝",
+        "雾凇沆砀",
+        "莫说相公痴",
+        "及下船"
+      ],
+      "explain": "出自《湖心亭看雪》第二句：「大雪三日，湖中人鸟声俱绝」，写雪后之静。"
+    },
+    {
+      "id": "wyj_huxinting-next-2",
+      "type": "next",
+      "poemId": "wyj_huxinting",
+      "difficulty": 1,
+      "prompt": "雾凇沆砀，______。",
+      "answer": "天与云与山与水，上下一白",
+      "options": [
+        "天与云与山与水，上下一白",
+        "惟长堤一痕",
+        "舟中人两三粒而已",
+        "拉余同饮"
+      ],
+      "explain": "出自《湖心亭看雪》第七、八句：「雾凇沆砀，天与云与山与水，上下一白」。"
+    },
+    {
+      "id": "wyj_huxinting-next-3",
+      "type": "next",
+      "poemId": "wyj_huxinting",
+      "difficulty": 1,
+      "prompt": "莫说相公痴，______。",
+      "answer": "更有痴似相公者",
+      "options": [
+        "更有痴似相公者",
+        "舟子喃喃曰",
+        "是金陵人，客此",
+        "余强饮三大白而别"
+      ],
+      "explain": "出自《湖心亭看雪》末句：「莫说相公痴，更有痴似相公者」，以舟子语点「痴」。"
+    },
+    {
+      "id": "wyj_huxinting-fill-1",
+      "type": "fill",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "大雪三日，湖中人鸟声俱□",
+      "answer": "绝",
+      "options": [
+        "绝",
+        "灭",
+        "静",
+        "止",
+        "尽",
+        "无"
+      ],
+      "explain": "「湖中人鸟声俱绝」的「绝」古义是消失，不是「断绝」或「绝妙」。"
+    },
+    {
+      "id": "wyj_huxinting-fill-2",
+      "type": "fill",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "余强饮三大白□别",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「余强饮三大白而别」的「而」表顺承：痛饮三大杯后告别。"
+    },
+    {
+      "id": "wyj_huxinting-author-1",
+      "type": "author",
+      "poemId": "wyj_huxinting",
+      "difficulty": 1,
+      "prompt": "《湖心亭看雪》的作者是？",
+      "answer": "张岱",
+      "options": [
+        "张岱",
+        "袁宏道",
+        "柳宗元",
+        "魏学洢"
+      ],
+      "explain": "《湖心亭看雪》选自明末清初张岱的《陶庵梦忆》。"
+    },
+    {
+      "id": "wyj_huxinting-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "「是日更定矣」中的「更定」意思是？",
+      "answer": "初更以后，晚上八时左右（古义）",
+      "options": [
+        "初更以后，晚上八时左右（古义）",
+        "日期确定（今义）",
+        "重新决定",
+        "更加安定"
+      ],
+      "explain": "「更定」古义指初更以后（约晚上八时）；古代夜间以打更计时。"
+    },
+    {
+      "id": "wyj_huxinting-judge-1",
+      "type": "judge",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "判断：「大雪三日，湖中人鸟声俱绝」是《湖心亭看雪》中的句子。",
+      "claimLine": "大雪三日，湖中人鸟声俱绝",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《湖心亭看雪》：「绝」古义为消失，写大雪后万籁俱寂。"
+    },
+    {
+      "id": "wyj_huxinting-judge-2",
+      "type": "judge",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "判断：「大雪三日，湖中人鸟声俱灭」是《湖心亭看雪》中的句子。",
+      "claimLine": "大雪三日，湖中人鸟声俱灭",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「湖中人鸟声俱绝」；「绝」古义为消失，题句改作「灭」，并非原文。"
+    },
+    {
+      "id": "wyj_huxinting-order-1",
+      "type": "order",
+      "poemId": "wyj_huxinting",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "与余舟一芥",
+        "舟中人两三粒而已",
+        "惟长堤一痕",
+        "湖心亭一点"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "与余舟一芥",
+        "舟中人两三粒而已",
+        "惟长堤一痕",
+        "湖心亭一点"
+      ],
+      "explain": "出自《湖心亭看雪》：「惟长堤一痕，湖心亭一点，与余舟一芥，舟中人两三粒而已」。"
+    },
+    {
+      "id": "wyj_huxinting-trans-1",
+      "type": "trans",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "天空、云层、山峦、湖水，上下全是白茫茫一片。",
+      "answer": "天与云与山与水，上下一白",
+      "options": [
+        "天与云与山与水，上下一白",
+        "雾凇沆砀",
+        "惟长堤一痕",
+        "舟中人两三粒而已"
+      ],
+      "explain": "对应《湖心亭看雪》「天与云与山与水，上下一白」，三个「与」字连用，意境浑然。"
+    },
+    {
+      "id": "wyj_huxinting-scene-1",
+      "type": "scene",
+      "poemId": "wyj_huxinting",
+      "difficulty": 2,
+      "prompt": "舟子说作者「痴」，「痴」的内涵是什么？",
+      "answer": "痴迷山水雪景的闲雅情致",
+      "options": [
+        "痴迷山水雪景的闲雅情致",
+        "愚笨无知",
+        "贪杯好酒",
+        "迷路不知归"
+      ],
+      "explain": "出自《湖心亭看雪》：「更有痴似相公者」，「痴」是痴迷于天人合一的山水之趣。"
+    },
+    {
+      "id": "wyj_heshong-next-1",
+      "type": "next",
+      "poemId": "wyj_heshong",
+      "difficulty": 1,
+      "prompt": "沧州南一寺临河干，______。",
+      "answer": "山门圮于河，二石兽并沉焉",
+      "options": [
+        "山门圮于河，二石兽并沉焉",
+        "阅十余岁，僧募金重修",
+        "众服为确论",
+        "可据理臆断欤"
+      ],
+      "explain": "出自《河中石兽》第二句：「山门圮于河，二石兽并沉焉」，交代石兽落水之由。"
+    },
+    {
+      "id": "wyj_heshong-next-2",
+      "type": "next",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "尔辈不能究物理，______。",
+      "answer": "是非木杮，岂能为暴涨携之去",
+      "options": [
+        "是非木杮，岂能为暴涨携之去",
+        "湮于沙上，渐沉渐深耳",
+        "沿河求之，不亦颠乎",
+        "求之地中，不更颠乎"
+      ],
+      "explain": "出自《河中石兽》第九、十句：「尔辈不能究物理，是非木杮，岂能为暴涨携之去」。"
+    },
+    {
+      "id": "wyj_heshong-next-3",
+      "type": "next",
+      "poemId": "wyj_heshong",
+      "difficulty": 1,
+      "prompt": "求之下流，固颠，______。",
+      "answer": "求之地中，不更颠乎",
+      "options": [
+        "求之地中，不更颠乎",
+        "如其言，果得于数里外",
+        "遂反溯流逆上矣",
+        "然则天下之事"
+      ],
+      "explain": "出自《河中石兽》第二十三、十四句：「求之下流，固颠；求之地中，不更颠乎」。"
+    },
+    {
+      "id": "wyj_heshong-fill-1",
+      "type": "fill",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "沿河求之，不亦颠□",
+      "answer": "乎",
+      "options": [
+        "乎",
+        "也",
+        "者",
+        "矣",
+        "焉",
+        "哉"
+      ],
+      "explain": "「不亦颠乎」用「乎」表反问，「颠」即荒唐、错乱。"
+    },
+    {
+      "id": "wyj_heshong-fill-2",
+      "type": "fill",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "如是再啮，石又再转，转转不□",
+      "answer": "已",
+      "options": [
+        "已",
+        "止",
+        "停",
+        "休",
+        "尽",
+        "绝"
+      ],
+      "explain": "「转转不已」的「已」是停止：翻转不停，于是石兽反而逆流而上。"
+    },
+    {
+      "id": "wyj_heshong-author-1",
+      "type": "author",
+      "poemId": "wyj_heshong",
+      "difficulty": 1,
+      "prompt": "《河中石兽》的作者是？",
+      "answer": "纪昀",
+      "options": [
+        "纪昀",
+        "蒲松龄",
+        "袁宏道",
+        "柳宗元"
+      ],
+      "explain": "《河中石兽》选自清代纪昀的笔记小说《阅微草堂笔记》。"
+    },
+    {
+      "id": "wyj_heshong-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "「尔辈不能究物理」中的「物理」意思是？",
+      "answer": "事物的道理、规律（古义）",
+      "options": [
+        "事物的道理、规律（古义）",
+        "物理学（今义）",
+        "物质原理",
+        "万物之理"
+      ],
+      "explain": "「物理」古义指事物的道理、规律；句意：你们这些人不能探究事物的道理。"
+    },
+    {
+      "id": "wyj_heshong-judge-1",
+      "type": "judge",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "判断：「尔辈不能究物理」是《河中石兽》中的句子。",
+      "claimLine": "尔辈不能究物理",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《河中石兽》：「物理」古义指事物的道理、规律，不是物理学。"
+    },
+    {
+      "id": "wyj_heshong-judge-2",
+      "type": "judge",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "判断：「是非木片，岂能为暴涨携之去」是《河中石兽》中的句子。",
+      "claimLine": "是非木片，岂能为暴涨携之去",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「是非木杮」；「杮」读 fèi，指削下的木片，题句按今义直改作「木片」，并非原文。"
+    },
+    {
+      "id": "wyj_heshong-order-1",
+      "type": "order",
+      "poemId": "wyj_heshong",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "乃石性坚重，沙性松浮",
+        "是非木杮，岂能为暴涨携之去",
+        "一讲学家设帐寺中，闻之笑曰",
+        "尔辈不能究物理"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "乃石性坚重，沙性松浮",
+        "是非木杮，岂能为暴涨携之去",
+        "一讲学家设帐寺中，闻之笑曰",
+        "尔辈不能究物理"
+      ],
+      "explain": "出自《河中石兽》：「一讲学家设帐寺中，闻之笑曰：尔辈不能究物理，是非木杮……乃石性坚重」。"
+    },
+    {
+      "id": "wyj_heshong-trans-1",
+      "type": "trans",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "你们这些人不能探究事物的道理。",
+      "answer": "尔辈不能究物理",
+      "options": [
+        "尔辈不能究物理",
+        "沿河求之，不亦颠乎",
+        "众服为确论",
+        "可据理臆断欤"
+      ],
+      "explain": "对应《河中石兽》「尔辈不能究物理」：「物理」即事物的道理、规律。"
+    },
+    {
+      "id": "wyj_heshong-scene-1",
+      "type": "scene",
+      "poemId": "wyj_heshong",
+      "difficulty": 2,
+      "prompt": "老河兵判断石兽在上游的理由是什么？",
+      "answer": "水冲石下迎水处成坑穴，石反复翻转逆流而上",
+      "options": [
+        "水冲石下迎水处成坑穴，石反复翻转逆流而上",
+        "石头会顺水漂流",
+        "泥沙把石兽搬到了上游",
+        "讲学家推算出来的"
+      ],
+      "explain": "出自《河中石兽》：「啮沙为坎穴……石必倒掷坎穴中……遂反溯流逆上矣」。"
+    },
+    {
+      "id": "wyj_yuwo-next-1",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "鱼，我所欲也，______。",
+      "answer": "熊掌，亦我所欲也",
+      "options": [
+        "熊掌，亦我所欲也",
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "生，亦我所欲也",
+        "贤者能勿丧耳"
+      ],
+      "explain": "出自《鱼我所欲也》第二句：「鱼，我所欲也；熊掌，亦我所欲也」，以比喻起兴。"
+    },
+    {
+      "id": "wyj_yuwo-next-2",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "生，亦我所欲也，______。",
+      "answer": "义，亦我所欲也",
+      "options": [
+        "义，亦我所欲也",
+        "故不为苟得也",
+        "人皆有之",
+        "二者不可得兼，舍生而取义者也"
+      ],
+      "explain": "出自《鱼我所欲也》第四、五句：「生，亦我所欲也；义，亦我所欲也」。"
+    },
+    {
+      "id": "wyj_yuwo-next-3",
+      "type": "next",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "非独贤者有是心也，______。",
+      "answer": "人皆有之",
+      "options": [
+        "人皆有之",
+        "贤者能勿丧耳",
+        "故患有所不辟也",
+        "由是则生而有不用也"
+      ],
+      "explain": "出自《鱼我所欲也》第十八、十九句：「非独贤者有是心也，人皆有之」。"
+    },
+    {
+      "id": "wyj_yuwo-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "二者不可得兼，舍鱼□取熊掌者也",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「舍鱼而取熊掌者也」的「而」表顺承：舍弃鱼而选取熊掌。"
+    },
+    {
+      "id": "wyj_yuwo-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "贤者能勿丧□",
+      "answer": "耳",
+      "options": [
+        "耳",
+        "也",
+        "矣",
+        "乎",
+        "焉",
+        "者"
+      ],
+      "explain": "「贤者能勿丧耳」的「耳」相当于「罢了」，语气收束。"
+    },
+    {
+      "id": "wyj_yuwo-author-1",
+      "type": "author",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "《鱼我所欲也》的作者是？",
+      "answer": "孟子",
+      "options": [
+        "孟子",
+        "庄子",
+        "荀子",
+        "墨子"
+      ],
+      "explain": "《鱼我所欲也》选自《孟子·告子上》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_yuwo-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "「故患有所不辟也」中的「辟」意思是？",
+      "answer": "通「避」，躲避（bì）",
+      "options": [
+        "通「避」，躲避（bì）",
+        "开辟（pì）",
+        "偏僻",
+        "驳斥"
+      ],
+      "explain": "「辟」通「避」，读 bì，躲避；句意：所以有的祸患我不躲避。"
+    },
+    {
+      "id": "wyj_yuwo-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "判断：「则凡可以得生者何不用也」是《鱼我所欲也（节选）》中的句子。",
+      "claimLine": "则凡可以得生者何不用也",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《鱼我所欲也》：「可以」古义为能够用来，不是「能够」或「许可」。"
+    },
+    {
+      "id": "wyj_yuwo-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "判断：「二者不可得兼，舍义而取生者也」是《鱼我所欲也（节选）》中的句子。",
+      "claimLine": "二者不可得兼，舍义而取生者也",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「二者不可得兼，舍生而取义者也」，题句把「生」「义」颠倒，并非原文。"
+    },
+    {
+      "id": "wyj_yuwo-order-1",
+      "type": "order",
+      "poemId": "wyj_yuwo",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "生，亦我所欲也",
+        "鱼，我所欲也",
+        "熊掌，亦我所欲也"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "生，亦我所欲也",
+        "鱼，我所欲也",
+        "熊掌，亦我所欲也"
+      ],
+      "explain": "出自《鱼我所欲也》：「鱼，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍鱼而取熊掌者也。生，亦我所欲也」。"
+    },
+    {
+      "id": "wyj_yuwo-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yuwo",
+      "difficulty": 2,
+      "prompt": "如果这两种东西不能同时得到，就舍弃生命而选取道义。",
+      "answer": "二者不可得兼，舍生而取义者也",
+      "options": [
+        "二者不可得兼，舍生而取义者也",
+        "二者不可得兼，舍鱼而取熊掌者也",
+        "故不为苟得也",
+        "贤者能勿丧耳"
+      ],
+      "explain": "对应《鱼我所欲也》「二者不可得兼，舍生而取义者也」，即「舍生取义」的由来。"
+    },
+    {
+      "id": "wyj_yuwo-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yuwo",
+      "difficulty": 1,
+      "prompt": "「舍生而取义」中的「义」指什么？",
+      "answer": "道义、正义",
+      "options": [
+        "道义、正义",
+        "私人义气",
+        "利益",
+        "义务"
+      ],
+      "explain": "出自《鱼我所欲也》：「义」即道义、正义，是比生命更可贵的做人准则。"
+    },
+    {
+      "id": "wyj_boya-next-1",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "伯牙鼓琴，锺子期听之，______。",
+      "answer": "方鼓琴而志在太山",
+      "options": [
+        "方鼓琴而志在太山",
+        "善哉乎鼓琴，巍巍乎若太山",
+        "锺子期死",
+        "以为世无足复为鼓琴者"
+      ],
+      "explain": "出自《伯牙鼓琴》第二句：「伯牙鼓琴，锺子期听之，方鼓琴而志在太山」。"
+    },
+    {
+      "id": "wyj_boya-next-2",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "锺子期曰，______。",
+      "answer": "善哉乎鼓琴，巍巍乎若太山",
+      "options": [
+        "善哉乎鼓琴，巍巍乎若太山",
+        "善哉乎鼓琴，汤汤乎若流水",
+        "少选之间而志在流水",
+        "终身不复鼓琴"
+      ],
+      "explain": "出自《伯牙鼓琴》第三、四句：「锺子期曰：善哉乎鼓琴，巍巍乎若太山」。"
+    },
+    {
+      "id": "wyj_boya-next-3",
+      "type": "next",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "伯牙破琴绝弦，______。",
+      "answer": "终身不复鼓琴",
+      "options": [
+        "终身不复鼓琴",
+        "以为世无足复为鼓琴者",
+        "锺子期死",
+        "方鼓琴而志在太山"
+      ],
+      "explain": "出自《伯牙鼓琴》第九、十句：「伯牙破琴绝弦，终身不复鼓琴」。"
+    },
+    {
+      "id": "wyj_boya-fill-1",
+      "type": "fill",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "少选之间□志在流水",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「少选之间而志在流水」的「而」表顺承：一会儿又想着流水。"
+    },
+    {
+      "id": "wyj_boya-fill-2",
+      "type": "fill",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "以为世无足复为鼓琴□",
+      "answer": "者",
+      "options": [
+        "者",
+        "也",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「以为世无足复为鼓琴者」的「者」指「……的人」；「足」即值得。"
+    },
+    {
+      "id": "wyj_boya-author-1",
+      "type": "author",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "《伯牙鼓琴》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "明"
+      ],
+      "explain": "《伯牙鼓琴》选自先秦杂家著作《吕氏春秋·本味》。"
+    },
+    {
+      "id": "wyj_boya-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "「以为世无足复为鼓琴者」中的「足」意思是？",
+      "answer": "值得（古义）",
+      "options": [
+        "值得（古义）",
+        "脚（今义）",
+        "足够",
+        "足以"
+      ],
+      "explain": "「足」古义为值得；句意：认为世上没有值得再为之弹琴的人了。"
+    },
+    {
+      "id": "wyj_boya-judge-1",
+      "type": "judge",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "判断：「以为世无足复为鼓琴者」是《伯牙鼓琴》中的句子。",
+      "claimLine": "以为世无足复为鼓琴者",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《伯牙鼓琴》：「以为世无足复为鼓琴者」，「足」古义为值得，不是「脚」或「足够」。"
+    },
+    {
+      "id": "wyj_boya-judge-2",
+      "type": "judge",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "判断：「善哉乎鼓琴，巍巍乎若流水」是《伯牙鼓琴》中的句子。",
+      "claimLine": "善哉乎鼓琴，巍巍乎若流水",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「善哉乎鼓琴，巍巍乎若太山」，以山喻琴声；「流水」见于下句「汤汤乎若流水」，题句混淆，并非原文。"
+    },
+    {
+      "id": "wyj_boya-order-1",
+      "type": "order",
+      "poemId": "wyj_boya",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "善哉乎鼓琴，巍巍乎若太山",
+        "少选之间而志在流水",
+        "方鼓琴而志在太山",
+        "锺子期曰"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "善哉乎鼓琴，巍巍乎若太山",
+        "少选之间而志在流水",
+        "方鼓琴而志在太山",
+        "锺子期曰"
+      ],
+      "explain": "出自《伯牙鼓琴》：「方鼓琴而志在太山，锺子期曰：善哉乎鼓琴，巍巍乎若太山。少选之间而志在流水」。"
+    },
+    {
+      "id": "wyj_boya-trans-1",
+      "type": "trans",
+      "poemId": "wyj_boya",
+      "difficulty": 2,
+      "prompt": "不一会儿，伯牙又想着流水。",
+      "answer": "少选之间而志在流水",
+      "options": [
+        "少选之间而志在流水",
+        "方鼓琴而志在太山",
+        "终身不复鼓琴",
+        "锺子期死"
+      ],
+      "explain": "对应《伯牙鼓琴》「少选之间而志在流水」：「少选」即一会儿。"
+    },
+    {
+      "id": "wyj_boya-scene-1",
+      "type": "scene",
+      "poemId": "wyj_boya",
+      "difficulty": 1,
+      "prompt": "「高山流水」的佳话讲的是什么？",
+      "answer": "伯牙与锺子期的知音之交",
+      "options": [
+        "伯牙与锺子期的知音之交",
+        "琴曲的两种风格",
+        "山水画的两种技法",
+        "登山涉水的旅行"
+      ],
+      "explain": "出自《伯牙鼓琴》：锺子期能从琴声听出「太山」「流水」之志，是为知音。"
+    },
+    {
+      "id": "wyj_tangju-next-1",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "秦王怫然怒，______。",
+      "answer": "谓唐雎曰：公亦尝闻天子之怒乎",
+      "options": [
+        "谓唐雎曰：公亦尝闻天子之怒乎",
+        "挺剑而起",
+        "寡人谕矣",
+        "徒以有先生也"
+      ],
+      "explain": "出自《唐雎不辱使命》第二句：「秦王怫然怒，谓唐雎曰：公亦尝闻天子之怒乎」。"
+    },
+    {
+      "id": "wyj_tangju-next-2",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "唐雎曰：此庸夫之怒也，非士之怒也，______。",
+      "answer": "夫专诸之刺王僚也，彗星袭月",
+      "options": [
+        "夫专诸之刺王僚也，彗星袭月",
+        "聂政之刺韩傀也，白虹贯日",
+        "要离之刺庆忌也，仓鹰击于殿上",
+        "天下缟素，今日是也"
+      ],
+      "explain": "出自《唐雎不辱使命》第八句：「夫专诸之刺王僚也，彗星袭月」，以布衣之士的壮举作铺陈。"
+    },
+    {
+      "id": "wyj_tangju-next-3",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "若士必怒，伏尸二人，流血五步，______。",
+      "answer": "天下缟素，今日是也",
+      "options": [
+        "天下缟素，今日是也",
+        "挺剑而起",
+        "与臣而将四矣",
+        "怀怒未发，休祲降于天"
+      ],
+      "explain": "出自《唐雎不辱使命》第十四、十五句：「若士必怒……天下缟素，今日是也」。"
+    },
+    {
+      "id": "wyj_tangju-fill-1",
+      "type": "fill",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地□",
+      "answer": "耳",
+      "options": [
+        "耳",
+        "也",
+        "矣",
+        "乎",
+        "焉",
+        "者"
+      ],
+      "explain": "「以头抢地耳」的「耳」相当于「罢了」，是秦王轻蔑的语气。"
+    },
+    {
+      "id": "wyj_tangju-fill-2",
+      "type": "fill",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "徒□有先生也",
+      "answer": "以",
+      "options": [
+        "以",
+        "因",
+        "由",
+        "为",
+        "于",
+        "之"
+      ],
+      "explain": "「徒以有先生也」的「以」是因为、凭借：只是因为有先生您啊。"
+    },
+    {
+      "id": "wyj_tangju-author-1",
+      "type": "author",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "《唐雎不辱使命》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "宋"
+      ],
+      "explain": "《唐雎不辱使命》选自《战国策·魏策四》，西汉刘向编订的先秦史料。"
+    },
+    {
+      "id": "wyj_tangju-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "「长跪而谢之」中的「谢」意思是？",
+      "answer": "道歉（古义）",
+      "options": [
+        "道歉（古义）",
+        "感谢（今义）",
+        "谢绝",
+        "凋谢"
+      ],
+      "explain": "「谢」古义为道歉；句意：秦王直身跪着向唐雎道歉。"
+    },
+    {
+      "id": "wyj_tangju-judge-1",
+      "type": "judge",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "判断：「秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳」是《唐雎不辱使命（节选）》中的句子。",
+      "claimLine": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《唐雎不辱使命》：「抢」古义为碰、撞（qiāng），不是抢夺。"
+    },
+    {
+      "id": "wyj_tangju-judge-2",
+      "type": "judge",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "判断：「夫专诸之刺王僚也，白虹贯日」是《唐雎不辱使命（节选）》中的句子。",
+      "claimLine": "夫专诸之刺王僚也，白虹贯日",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「夫专诸之刺王僚也，彗星袭月」「聂政之刺韩傀也，白虹贯日」，题句张冠李戴，并非原文。"
+    },
+    {
+      "id": "wyj_tangju-order-1",
+      "type": "order",
+      "poemId": "wyj_tangju",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "要离之刺庆忌也，仓鹰击于殿上",
+        "此三子者，皆布衣之士也",
+        "夫专诸之刺王僚也，彗星袭月",
+        "聂政之刺韩傀也，白虹贯日"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "要离之刺庆忌也，仓鹰击于殿上",
+        "此三子者，皆布衣之士也",
+        "夫专诸之刺王僚也，彗星袭月",
+        "聂政之刺韩傀也，白虹贯日"
+      ],
+      "explain": "出自《唐雎不辱使命》：「夫专诸之刺王僚也……聂政之刺韩傀也……要离之刺庆忌也……此三子者，皆布衣之士也」。"
+    },
+    {
+      "id": "wyj_tangju-trans-1",
+      "type": "trans",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "平民发怒，也不过是摘掉帽子、光着脚，用头撞地罢了。",
+      "answer": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+      "options": [
+        "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+        "唐雎曰：此庸夫之怒也，非士之怒也",
+        "天下缟素，今日是也",
+        "秦王怫然怒"
+      ],
+      "explain": "对应《唐雎不辱使命》「布衣之怒，亦免冠徒跣，以头抢地耳」：「抢」即撞。"
+    },
+    {
+      "id": "wyj_tangju-scene-1",
+      "type": "scene",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "唐雎列举专诸、聂政、要离三个刺客的用意是什么？",
+      "answer": "证明布衣之怒可以震慑甚至刺杀君王",
+      "options": [
+        "证明布衣之怒可以震慑甚至刺杀君王",
+        "讲述历史故事凑篇幅",
+        "夸耀自己结交的朋友",
+        "劝秦王学习刺客"
+      ],
+      "explain": "出自《唐雎不辱使命》：「此三子者，皆布衣之士也……与臣而将四矣」，以壮士之威反压秦王。"
+    }
+  ],
+  "skipped": []
+}

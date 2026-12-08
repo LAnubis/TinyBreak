@@ -1,0 +1,371 @@
+{
+  "poems": [
+    {
+      "id": "wyj_chushibiao",
+      "genre": "wenyan",
+      "title": "出师表（节选）",
+      "author": "诸葛亮",
+      "dynasty": "三国",
+      "stage": "初中",
+      "theme": ["文言散文", "忠诚"],
+      "lines": [
+        "先帝创业未半而中道崩殂",
+        "今天下三分",
+        "益州疲弊",
+        "此诚危急存亡之秋也",
+        "然侍卫之臣不懈于内",
+        "忠志之士忘身于外者",
+        "盖追先帝之殊遇",
+        "欲报之于陛下也",
+        "诚宜开张圣听",
+        "以光先帝遗德",
+        "恢弘志士之气",
+        "不宜妄自菲薄",
+        "引喻失义",
+        "以塞忠谏之路也"
+      ],
+      "pinyinLines": [
+        "xiān dì chuàng yè wèi bàn ér zhōng dào bēng cú",
+        "jīn tiān xià sān fēn",
+        "yì zhōu pí bì",
+        "cǐ chéng wēi jí cún wáng zhī qiū yě",
+        "rán shì wèi zhī chén bù xiè yú nèi",
+        "zhōng zhì zhī shì wàng shēn yú wài zhě",
+        "gài zhuī xiān dì zhī shū yù",
+        "yù bào zhī yú bì xià yě",
+        "chéng yí kāi zhāng shèng tīng",
+        "yǐ guāng xiān dì yí dé",
+        "huī hóng zhì shì zhī qì",
+        "bù yí wàng zì fěi bó",
+        "yǐn yù shī yì",
+        "yǐ sāi zhōng jiàn zhī lù yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "秋", "gloss": "古今异义：古义指时刻、时候；「此诚危急存亡之秋也」即这实在是危急存亡的时刻。" },
+        { "word": "开张", "gloss": "古今异义：古义指扩大；「诚宜开张圣听」即实在应该广泛听取意见，不是店铺开张。" },
+        { "word": "遗德", "gloss": "遗留下来的美德。「以光先帝遗德」即来发扬先帝遗留的美德；「遗」读 yí。" }
+      ],
+      "translation": "先帝开创大业还没有完成一半，就中途去世了，现在天下分成三国，益州地区人力疲惫、民生凋敝，这实在是危急存亡的时刻啊。然而在宫廷里侍奉守卫的臣子毫不懈怠，在外面忠心耿耿的将士舍生忘死，原来是追念先帝特殊的厚遇，想要在陛下身上来报答。陛下实在应该广泛听取意见，来发扬先帝遗留的美德，振奋志士的勇气，不应当随便看轻自己，说出不恰当的话，以致堵塞了人们忠言劝谏的道路。",
+      "appreciation": "表文开篇以「危急存亡」警策，「不懈于内」「忘身于外」两面对举托出忠臣之心；「宜」「不宜」正反立论，情理兼至，是奏表的典范笔法。（本文为节选，录开篇名段。）",
+      "sources": [
+        "识典古籍·诸葛武侯集·出师表（https://www.shidianguji.com/）",
+        "维基文库·诸葛亮集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_tongqu",
+      "genre": "wenyan",
+      "title": "童区寄传（节选）",
+      "author": "柳宗元",
+      "dynasty": "唐",
+      "stage": "初中",
+      "theme": ["文言小说", "智慧"],
+      "lines": [
+        "童寄者，郴州荛牧儿也",
+        "行牧且荛",
+        "二豪贼劫持，反接",
+        "布囊其口",
+        "去逾四十里之虚所卖之",
+        "寄伪儿啼",
+        "恐栗为儿恒状",
+        "贼易之，对饮酒醉",
+        "一人去为市",
+        "一人卧，植刃道上",
+        "童微伺其睡",
+        "以缚背刃，力下上，得绝",
+        "因取刃杀之",
+        "逃未及远，市者还，得僮，大骇，将杀童",
+        "遽曰",
+        "为两郎僮，孰若为一郎僮耶",
+        "彼不我恩也",
+        "郎诚见完与恩，无所不可"
+      ],
+      "pinyinLines": [
+        "tóng jì zhě, chēn zōu ráo mù ér yě",
+        "xíng mù qiě ráo",
+        "èr háo zéi jié chí, fǎn jiē",
+        "bù náng qí kǒu",
+        "qù yú sì shí lǐ zhī xū suǒ mài zhī",
+        "jì wěi ér tí",
+        "kǒng lì wéi ér héng zhuàng",
+        "zéi yì zhī, duì yǐn jiǔ zuì",
+        "yī rén qù wéi shì",
+        "yī rén wò, zhí rèn dào shàng",
+        "tóng wēi sì qí shuì",
+        "yǐ fù bèi rèn, lì shàng xià, dé jué",
+        "yīn qǔ rèn shā zhī",
+        "táo wèi jí yuǎn, shì zhě huán, dé tóng, dà hài, jiāng shā tóng",
+        "jù yuē",
+        "wéi liǎng láng tóng, shú ruò wéi yī láng tóng yé",
+        "bǐ bù wǒ ēn yě",
+        "láng chéng jiàn wán yǔ ēn, wú suǒ bù kě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "易", "gloss": "古今异义：古义为轻视；「贼易之」即强盗轻视他、不把他放在心上。" },
+        { "word": "囊", "gloss": "口袋，名词作动词，用口袋蒙住。「布囊其口」即用布蒙住他的嘴。" },
+        { "word": "微伺", "gloss": "暗暗窥伺、观察。「童微伺其睡」即区寄暗暗窥伺强盗睡着。" }
+      ],
+      "translation": "儿童区寄，是郴州打柴放牛的孩子。他一边放牛一边打柴，两个强盗把他绑架了，反绑着双手，用布蒙住他的嘴，带到四十里外的集市上去卖。区寄假装像小孩一样啼哭，害怕发抖，做出小孩常有的样子。强盗轻视他，相对喝酒喝醉了。一个强盗离开去谈生意，一个躺下，把刀插在路上。区寄暗暗窥伺他睡着了，把绑手的绳子靠在刀刃上，用力上下摩擦，割断了绳子，就拿起刀杀死了那个强盗。区寄逃出不远，谈生意的强盗回来了，抓住他，非常惊慌，要杀他。区寄急忙说：「做两个主人的奴仆，哪里比得上做一个人的奴仆呢？他待我不好啊。你果真能保全我、好好待我，我没有什么不可以的。」",
+      "appreciation": "十一岁童子斗二豪贼：「伪儿啼」「微伺其睡」写智，「以缚背刃」写勇，「为两郎僮孰若为一郎僮」写机变；全用白描，惊险处不着一句议论。（本文为节选，录智杀第一贼一段。）",
+      "sources": [
+        "识典古籍·柳河东集注·童区寄传（https://www.shidianguji.com/）",
+        "维基文库·柳河东集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_chushibiao-next-1",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "先帝创业未半而中道崩殂，______。",
+      "answer": "今天下三分",
+      "options": ["今天下三分", "益州疲弊", "诚宜开张圣听", "以塞忠谏之路也"],
+      "explain": "出自《出师表》第二句：「先帝创业未半而中道崩殂，今天下三分」，开篇点危急之势。"
+    },
+    {
+      "id": "wyj_chushibiao-next-2",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "此诚危急存亡之秋也，______。",
+      "answer": "然侍卫之臣不懈于内",
+      "options": ["然侍卫之臣不懈于内", "忠志之士忘身于外者", "恢弘志士之气", "引喻失义"],
+      "explain": "出自《出师表》第四、五句：「此诚危急存亡之秋也。然侍卫之臣不懈于内」。"
+    },
+    {
+      "id": "wyj_chushibiao-next-3",
+      "type": "next",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "诚宜开张圣听，______。",
+      "answer": "以光先帝遗德",
+      "options": ["以光先帝遗德", "恢弘志士之气", "不宜妄自菲薄", "以塞忠谏之路也"],
+      "explain": "出自《出师表》第九、十句：「诚宜开张圣听，以光先帝遗德」。"
+    },
+    {
+      "id": "wyj_chushibiao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "欲报之□陛下也",
+      "answer": "于",
+      "options": ["于", "乎", "以", "之", "其", "与"],
+      "explain": "「欲报之于陛下也」的「于」引出对象：想要在陛下身上报答。"
+    },
+    {
+      "id": "wyj_chushibiao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "以□忠谏之路也",
+      "answer": "塞",
+      "options": ["塞", "堵", "闭", "绝", "断", "封"],
+      "explain": "「以塞忠谏之路也」的「塞」是堵塞：以致堵塞了忠言劝谏的道路。"
+    },
+    {
+      "id": "wyj_chushibiao-author-1",
+      "type": "author",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 1,
+      "prompt": "《出师表》的作者是？",
+      "answer": "诸葛亮",
+      "options": ["诸葛亮", "司马迁", "曹操", "杜甫"],
+      "explain": "《出师表》是三国蜀汉诸葛亮北伐前上给后主刘禅的奏表。"
+    },
+    {
+      "id": "wyj_chushibiao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "「此诚危急存亡之秋也」中的「秋」意思是？",
+      "answer": "时刻、时候（古义）",
+      "options": ["时刻、时候（古义）", "秋季（今义）", "年头", "收获的季节"],
+      "explain": "「秋」古义指时刻、时候；句意：这实在是危急存亡的时刻。"
+    },
+    {
+      "id": "wyj_chushibiao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "判断：「诚宜开张圣听」是《出师表（节选）》中的句子。",
+      "claimLine": "诚宜开张圣听",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《出师表》：「开张」古义为扩大，「开张圣听」即广泛听取意见。"
+    },
+    {
+      "id": "wyj_chushibiao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "判断：「宜妄自菲薄，引喻失义」是《出师表（节选）》中的句子。",
+      "claimLine": "宜妄自菲薄，引喻失义",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「不宜妄自菲薄，引喻失义」，题句脱去「不」字，意思完全相反，并非原文。"
+    },
+    {
+      "id": "wyj_chushibiao-order-1",
+      "type": "order",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["欲报之于陛下也", "盖追先帝之殊遇", "然侍卫之臣不懈于内", "忠志之士忘身于外者"],
+      "answer": [2, 3, 1, 0],
+      "options": ["欲报之于陛下也", "盖追先帝之殊遇", "然侍卫之臣不懈于内", "忠志之士忘身于外者"],
+      "explain": "出自《出师表》：「然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也」。"
+    },
+    {
+      "id": "wyj_chushibiao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "这实在是危急存亡的时刻啊。",
+      "answer": "此诚危急存亡之秋也",
+      "options": ["此诚危急存亡之秋也", "益州疲弊", "今天下三分", "恢弘志士之气"],
+      "explain": "对应《出师表》「此诚危急存亡之秋也」：「秋」即时刻。"
+    },
+    {
+      "id": "wyj_chushibiao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chushibiao",
+      "difficulty": 2,
+      "prompt": "诸葛亮劝后主「开张圣听」的目的是什么？",
+      "answer": "发扬先帝遗德、振奋志士之气",
+      "options": ["发扬先帝遗德、振奋志士之气", "扩充蜀汉国土", "增加国家税收", "广招天下兵马"],
+      "explain": "出自《出师表》：「诚宜开张圣听，以光先帝遗德，恢弘志士之气」。"
+    },
+    {
+      "id": "wyj_tongqu-next-1",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 1,
+      "prompt": "童寄者，郴州荛牧儿也，______。",
+      "answer": "行牧且荛",
+      "options": ["行牧且荛", "布囊其口", "寄伪儿啼", "因取刃杀之"],
+      "explain": "出自《童区寄传》第二句：「童寄者，郴州荛牧儿也。行牧且荛」，交代人物身份。"
+    },
+    {
+      "id": "wyj_tongqu-next-2",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "一人卧，植刃道上，______。",
+      "answer": "童微伺其睡",
+      "options": ["童微伺其睡", "以缚背刃，力下上，得绝", "因取刃杀之", "贼易之，对饮酒醉"],
+      "explain": "出自《童区寄传》第十、十一句：「一人卧，植刃道上。童微伺其睡」。"
+    },
+    {
+      "id": "wyj_tongqu-next-3",
+      "type": "next",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "遽曰，______。",
+      "answer": "为两郎僮，孰若为一郎僮耶",
+      "options": ["为两郎僮，孰若为一郎僮耶", "彼不我恩也", "郎诚见完与恩，无所不可", "一人去为市"],
+      "explain": "出自《童区寄传》第十五、十六句：「遽曰：为两郎僮，孰若为一郎僮耶」，以利害说强盗。"
+    },
+    {
+      "id": "wyj_tongqu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "二豪贼劫持，反□",
+      "answer": "接",
+      "options": ["接", "绑", "缚", "系", "结", "捆"],
+      "explain": "「反接」即反绑双手；「接」在这里指把双手反绑在背后。"
+    },
+    {
+      "id": "wyj_tongqu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "为两郎僮，孰若□一郎僮耶",
+      "answer": "为",
+      "options": ["为", "做", "成", "称", "作", "当"],
+      "explain": "「为两郎僮，孰若为一郎僮耶」两个「为」都是「做、当」的意思，「孰若」即哪里比得上。"
+    },
+    {
+      "id": "wyj_tongqu-author-1",
+      "type": "author",
+      "poemId": "wyj_tongqu",
+      "difficulty": 1,
+      "prompt": "《童区寄传》的作者是？",
+      "answer": "柳宗元",
+      "options": ["柳宗元", "韩愈", "欧阳修", "蒲松龄"],
+      "explain": "《童区寄传》是唐代柳宗元所作的人物传记，选自《柳河东集》。"
+    },
+    {
+      "id": "wyj_tongqu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "「贼易之」中的「易」意思是？",
+      "answer": "轻视（古义）",
+      "options": ["轻视（古义）", "容易（今义）", "交换", "改变"],
+      "explain": "「易」古义为轻视；句意：强盗轻视他，不把他放在心上。"
+    },
+    {
+      "id": "wyj_tongqu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "判断：「贼易之，对饮酒醉」是《童区寄传（节选）》中的句子。",
+      "claimLine": "贼易之，对饮酒醉",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《童区寄传》：「易」古义为轻视，写强盗对区寄掉以轻心。"
+    },
+    {
+      "id": "wyj_tongqu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "判断：「布覆其口」是《童区寄传（节选）》中的句子。",
+      "claimLine": "布覆其口",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「布囊其口」；「囊」名词作动词，用口袋（布）蒙住，题句改作「覆」，并非原文。"
+    },
+    {
+      "id": "wyj_tongqu-order-1",
+      "type": "order",
+      "poemId": "wyj_tongqu",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["因取刃杀之", "逃未及远，市者还，得僮，大骇，将杀童", "童微伺其睡", "以缚背刃，力下上，得绝"],
+      "answer": [2, 3, 0, 1],
+      "options": ["因取刃杀之", "逃未及远，市者还，得僮，大骇，将杀童", "童微伺其睡", "以缚背刃，力下上，得绝"],
+      "explain": "出自《童区寄传》：「童微伺其睡，以缚背刃，力下上，得绝，因取刃杀之。逃未及远……」。"
+    },
+    {
+      "id": "wyj_tongqu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "用布蒙住他的嘴。",
+      "answer": "布囊其口",
+      "options": ["布囊其口", "寄伪儿啼", "恐栗为儿恒状", "一人去为市"],
+      "explain": "对应《童区寄传》「布囊其口」：「囊」名词作动词，用布蒙住。"
+    },
+    {
+      "id": "wyj_tongqu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_tongqu",
+      "difficulty": 2,
+      "prompt": "区寄「伪儿啼，恐栗为儿恒状」的目的是什么？",
+      "answer": "麻痹强盗，使其放松警惕",
+      "options": ["麻痹强盗，使其放松警惕", "真的害怕而哭泣", "大声呼救", "拖延时间等乡人来救"],
+      "explain": "出自《童区寄传》：「贼易之」——假装害怕使强盗轻视他，伺机自救。"
+    }
+  ],
+  "skipped": []
+}

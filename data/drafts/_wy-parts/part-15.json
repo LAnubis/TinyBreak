@@ -1,0 +1,377 @@
+{
+  "poems": [
+    {
+      "id": "wyj_yueyang",
+      "genre": "wenyan",
+      "title": "岳阳楼记（节选）",
+      "author": "范仲淹",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": ["文言散文", "抱负"],
+      "lines": [
+        "予观夫巴陵胜状",
+        "在洞庭一湖",
+        "衔远山，吞长江",
+        "浩浩汤汤，横无际涯",
+        "朝晖夕阴，气象万千",
+        "此则岳阳楼之大观也",
+        "前人之述备矣",
+        "嗟夫",
+        "予尝求古仁人之心",
+        "或异二者之为",
+        "何哉",
+        "不以物喜，不以己悲",
+        "居庙堂之高则忧其民",
+        "处江湖之远则忧其君",
+        "是进亦忧，退亦忧",
+        "然则何时而乐耶",
+        "其必曰",
+        "先天下之忧而忧，后天下之乐而乐",
+        "噫",
+        "微斯人，吾谁与归"
+      ],
+      "pinyinLines": [
+        "yǔ guān fū bā líng shèng zhuàng",
+        "zài dòng tíng yī hú",
+        "xián yuǎn shān, tūn cháng jiāng",
+        "hào hào shāng shāng, héng wú jì yá",
+        "zhāo huī xī yīn, qì xiàng wàn qiān",
+        "cǐ zé yuè yáng lóu zhī dà guān yě",
+        "qián rén zhī shù bèi yǐ",
+        "jiē fū",
+        "yǔ cháng qiú gǔ rén rén zhī xīn",
+        "huò yì èr zhě zhī wéi",
+        "hé zāi",
+        "bù yǐ wù xǐ, bù yǐ jǐ bēi",
+        "jū miào táng zhī gāo zé yōu qí mín",
+        "chǔ jiāng hú zhī yuǎn zé yōu qí jūn",
+        "shì jìn yì yōu, tuì yì yōu",
+        "rán zé hé shí ér lè yé",
+        "qí bì yuē",
+        "xiān tiān xià zhī yōu ér yōu, hòu tiān xià zhī lè ér lè",
+        "yī",
+        "wēi sī rén, wú shuí yǔ guī"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "备", "gloss": "详尽。「前人之述备矣」即前人的记述很详尽了。" },
+        { "word": "微", "gloss": "古今异义：古义为如果没有；「微斯人，吾谁与归」即如果没有这种人，我同谁一道呢？" },
+        { "word": "吾谁与归", "gloss": "宾语前置句式，即「吾与谁归」：我同谁一道呢？「与」是和、同。" }
+      ],
+      "translation": "我看那巴陵郡的美好景色，全集中在洞庭湖上。它连接着远山，吞吐着长江，水势浩大，宽阔无边，早晚阴晴变化，景象千变万化，这就是岳阳楼的壮丽景象，前人的记述很详尽了。唉！我曾经探求古代品德高尚的人的思想感情，或许不同于以上两种表现，为什么呢？（是因为他们）不因外物和自己处境的变化而喜悲；在朝廷做官就为百姓担忧，被贬到边远地区就为君主担忧。这样在朝也担忧，在野也担忧。那么什么时候才快乐呢？他们一定会说「在天下人忧愁之前先忧愁，在天下人快乐之后才快乐」吧！唉！如果没有这种人，我同谁一道呢？",
+      "appreciation": "先以洞庭全景「衔远山，吞长江」造势，末段以「不以物喜，不以己悲」翻出古仁人之心，「先天下之忧而忧，后天下之乐而乐」十字成为士人千古箴言。（本文为节选，录首段写景与末段议论名段，中间两段写景略去。）",
+      "sources": [
+        "识典古籍·范文正公集·岳阳楼记（https://www.shidianguji.com/）",
+        "维基文库·范文正公集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_zuiweng",
+      "genre": "wenyan",
+      "title": "醉翁亭记（节选）",
+      "author": "欧阳修",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": ["文言散文", "山水"],
+      "lines": [
+        "环滁皆山也",
+        "其西南诸峰，林壑尤美",
+        "望之蔚然而深秀者",
+        "琅琊也",
+        "山行六七里",
+        "渐闻水声潺潺",
+        "而泻出于两峰之间者",
+        "酿泉也",
+        "峰回路转",
+        "有亭翼然临于泉上者",
+        "醉翁亭也",
+        "醉翁之意不在酒",
+        "在乎山水之间也",
+        "山水之乐",
+        "得之心而寓之酒也"
+      ],
+      "pinyinLines": [
+        "huán chú jiē shān yě",
+        "qí xī nán zhū fēng, lín hè yóu měi",
+        "wàng zhī wèi rán ér shēn xiù zhě",
+        "láng yá yě",
+        "shān xíng qī lǐ",
+        "jiàn wén shuǐ shēng chán chán",
+        "ér xiè chū yú liǎng fēng zhī jiān zhě",
+        "niàng quán yě",
+        "fēng huí lù zhuǎn",
+        "yǒu tíng yì rán lín yú quán shàng zhě",
+        "zuì wēng tíng yě",
+        "zuì wēng zhī yì bù zài jiǔ",
+        "zài hū shān shuǐ zhī jiān yě",
+        "shān shuǐ zhī lè",
+        "dé zhī xīn ér yù zhī jiǔ yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "翼然", "gloss": "像鸟张开翅膀一样。「有亭翼然临于泉上者」写亭角翘起如鸟展翅。" },
+        { "word": "寓", "gloss": "寄托。「得之心而寓之酒也」即领会在心里，寄托在喝酒上。" },
+        { "word": "意", "gloss": "古今异义：古义指情趣；「醉翁之意不在酒」即醉翁的情趣不在酒上。" }
+      ],
+      "translation": "环绕着滁州城的都是山。它西南方向的各个山峰，树林和山谷尤其优美，远望那树木茂盛、山色幽深秀丽的，就是琅琊山。沿着山路走六七里，渐渐听到水声潺潺，从两座山峰之间倾泻出来的，就是酿泉。山势回环，路也转弯，有一座亭子（亭角翘起）像鸟张开翅膀一样高踞在泉水上的，就是醉翁亭。醉翁的情趣不在喝酒上，而在山光水色之中啊。欣赏山水的乐趣，领会在心里，寄托在喝酒上。",
+      "appreciation": "「也」字贯穿全篇，句句作判断而气韵流动；由山而峰、由泉而亭，一路「望之」「渐闻」移步换景；「醉翁之意不在酒」成千古名言。（本文为节选，录开篇造亭与名句两段。）",
+      "sources": [
+        "识典古籍·欧阳文忠公文集·醉翁亭记（https://www.shidianguji.com/）",
+        "维基文库·欧阳修全集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yueyang-next-1",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "予观夫巴陵胜状，______。",
+      "answer": "在洞庭一湖",
+      "options": ["在洞庭一湖", "浩浩汤汤，横无际涯", "前人之述备矣", "微斯人，吾谁与归"],
+      "explain": "出自《岳阳楼记》第二句：「予观夫巴陵胜状，在洞庭一湖」，总写洞庭全景。"
+    },
+    {
+      "id": "wyj_yueyang-next-2",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "衔远山，吞长江，______。",
+      "answer": "浩浩汤汤，横无际涯",
+      "options": ["浩浩汤汤，横无际涯", "朝晖夕阴，气象万千", "此则岳阳楼之大观也", "在洞庭一湖"],
+      "explain": "出自《岳阳楼记》第三、四句：「衔远山，吞长江，浩浩汤汤，横无际涯」。"
+    },
+    {
+      "id": "wyj_yueyang-next-3",
+      "type": "next",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "不以物喜，不以己悲，______。",
+      "answer": "居庙堂之高则忧其民",
+      "options": ["居庙堂之高则忧其民", "处江湖之远则忧其君", "是进亦忧，退亦忧", "何哉"],
+      "explain": "出自《岳阳楼记》第十二、十三句：「不以物喜，不以己悲。居庙堂之高则忧其民」。"
+    },
+    {
+      "id": "wyj_yueyang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "前人之述备□",
+      "answer": "矣",
+      "options": ["矣", "也", "乎", "焉", "者", "耳"],
+      "explain": "「前人之述备矣」的「矣」表已然：前人的记述已经很详尽了。"
+    },
+    {
+      "id": "wyj_yueyang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yueyang",
+      "difficulty": 3,
+      "prompt": "微斯人，吾谁□归",
+      "answer": "与",
+      "options": ["与", "同", "偕", "和", "于", "以"],
+      "explain": "「吾谁与归」是宾语前置，即「吾与谁归」；「与」是和、同的意思。"
+    },
+    {
+      "id": "wyj_yueyang-author-1",
+      "type": "author",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "《岳阳楼记》的作者是？",
+      "answer": "范仲淹",
+      "options": ["范仲淹", "欧阳修", "王安石", "苏轼"],
+      "explain": "《岳阳楼记》是北宋范仲淹应好友滕子京之请而作的名篇。"
+    },
+    {
+      "id": "wyj_yueyang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "「微斯人，吾谁与归」中的「微」意思是？",
+      "answer": "如果没有（古义）",
+      "options": ["如果没有（古义）", "微小（今义）", "稍微", "卑微"],
+      "explain": "「微」古义为如果没有；句意：如果没有这种人，我同谁一道呢？"
+    },
+    {
+      "id": "wyj_yueyang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "判断：「不以物喜，不以己悲」是《岳阳楼记（节选）》中的句子。",
+      "claimLine": "不以物喜，不以己悲",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《岳阳楼记》：「以」即因为；不因外物好坏、自己得失而或喜或悲。"
+    },
+    {
+      "id": "wyj_yueyang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "判断：「先天下之乐而乐，后天下之忧而忧」是《岳阳楼记（节选）》中的句子。",
+      "claimLine": "先天下之乐而乐，后天下之忧而忧",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「先天下之忧而忧，后天下之乐而乐」，题句把「忧」「乐」次序颠倒，并非原文。"
+    },
+    {
+      "id": "wyj_yueyang-order-1",
+      "type": "order",
+      "poemId": "wyj_yueyang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["朝晖夕阴，气象万千", "此则岳阳楼之大观也", "衔远山，吞长江", "浩浩汤汤，横无际涯"],
+      "answer": [2, 3, 0, 1],
+      "options": ["朝晖夕阴，气象万千", "此则岳阳楼之大观也", "衔远山，吞长江", "浩浩汤汤，横无际涯"],
+      "explain": "出自《岳阳楼记》：「衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千，此则岳阳楼之大观也」。"
+    },
+    {
+      "id": "wyj_yueyang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yueyang",
+      "difficulty": 2,
+      "prompt": "不因外物和自己处境的变化而或喜或悲。",
+      "answer": "不以物喜，不以己悲",
+      "options": ["不以物喜，不以己悲", "是进亦忧，退亦忧", "然则何时而乐耶", "或异二者之为"],
+      "explain": "对应《岳阳楼记》「不以物喜，不以己悲」，写古仁人之心的旷达。"
+    },
+    {
+      "id": "wyj_yueyang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yueyang",
+      "difficulty": 1,
+      "prompt": "「衔远山，吞长江，浩浩汤汤，横无际涯」写的是哪一景？",
+      "answer": "洞庭湖的壮阔全景",
+      "options": ["洞庭湖的壮阔全景", "岳阳楼的建筑结构", "长江上的航船", "巴陵的山林景色"],
+      "explain": "出自《岳阳楼记》：「衔」「吞」二字写尽洞庭湖吞吐山河的气势。"
+    },
+    {
+      "id": "wyj_zuiweng-next-1",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "环滁皆山也，______。",
+      "answer": "其西南诸峰，林壑尤美",
+      "options": ["其西南诸峰，林壑尤美", "山行六七里", "峰回路转", "醉翁之意不在酒"],
+      "explain": "出自《醉翁亭记》第二句：「环滁皆山也。其西南诸峰，林壑尤美」，由大到小写山。"
+    },
+    {
+      "id": "wyj_zuiweng-next-2",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "峰回路转，______。",
+      "answer": "有亭翼然临于泉上者",
+      "options": ["有亭翼然临于泉上者", "醉翁亭也", "渐闻水声潺潺", "山水之乐"],
+      "explain": "出自《醉翁亭记》第九、十句：「峰回路转，有亭翼然临于泉上者」，点出醉翁亭。"
+    },
+    {
+      "id": "wyj_zuiweng-next-3",
+      "type": "next",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "醉翁之意不在酒，______。",
+      "answer": "在乎山水之间也",
+      "options": ["在乎山水之间也", "山水之乐", "得之心而寓之酒也", "酿泉也"],
+      "explain": "出自《醉翁亭记》第十二、十三句：「醉翁之意不在酒，在乎山水之间也」。"
+    },
+    {
+      "id": "wyj_zuiweng-fill-1",
+      "type": "fill",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "望之蔚然□深秀者",
+      "answer": "而",
+      "options": ["而", "则", "以", "之", "其", "且"],
+      "explain": "「望之蔚然而深秀者」的「而」表并列：树木茂盛、山色幽深秀丽。"
+    },
+    {
+      "id": "wyj_zuiweng-fill-2",
+      "type": "fill",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "得之心而寓之酒□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「得之心而寓之酒也」句末「也」表判断，是全文「也」字句的收束。"
+    },
+    {
+      "id": "wyj_zuiweng-author-1",
+      "type": "author",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 1,
+      "prompt": "《醉翁亭记》的作者是？",
+      "answer": "欧阳修",
+      "options": ["欧阳修", "范仲淹", "苏轼", "柳宗元"],
+      "explain": "《醉翁亭记》是北宋欧阳修贬知滁州时所作。"
+    },
+    {
+      "id": "wyj_zuiweng-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "「醉翁之意不在酒」中的「意」意思是？",
+      "answer": "情趣（古义）",
+      "options": ["情趣（古义）", "意思（今义）", "心意", "意图"],
+      "explain": "「意」古义指情趣；句意：醉翁的情趣不在喝酒上。"
+    },
+    {
+      "id": "wyj_zuiweng-judge-1",
+      "type": "judge",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "判断：「醉翁之意不在酒」是《醉翁亭记（节选）》中的句子。",
+      "claimLine": "醉翁之意不在酒",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《醉翁亭记》：「醉翁之意不在酒」，「意」古义为情趣。"
+    },
+    {
+      "id": "wyj_zuiweng-judge-2",
+      "type": "judge",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "判断：「醉翁之意不在山水」是《醉翁亭记（节选）》中的句子。",
+      "claimLine": "醉翁之意不在山水",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「醉翁之意不在酒，在乎山水之间也」，题句把「酒」「山水」弄反，并非原文。"
+    },
+    {
+      "id": "wyj_zuiweng-order-1",
+      "type": "order",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["琅琊也", "其西南诸峰，林壑尤美", "环滁皆山也", "望之蔚然而深秀者"],
+      "answer": [2, 1, 3, 0],
+      "options": ["琅琊也", "其西南诸峰，林壑尤美", "环滁皆山也", "望之蔚然而深秀者"],
+      "explain": "出自《醉翁亭记》：「环滁皆山也。其西南诸峰，林壑尤美。望之蔚然而深秀者，琅琊也」。"
+    },
+    {
+      "id": "wyj_zuiweng-trans-1",
+      "type": "trans",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "欣赏山水的乐趣，领会在心里，寄托在喝酒上。",
+      "answer": "得之心而寓之酒也",
+      "options": ["得之心而寓之酒也", "在乎山水之间也", "山水之乐", "醉翁亭也"],
+      "explain": "对应《醉翁亭记》「得之心而寓之酒也」：「寓」即寄托。"
+    },
+    {
+      "id": "wyj_zuiweng-scene-1",
+      "type": "scene",
+      "poemId": "wyj_zuiweng",
+      "difficulty": 2,
+      "prompt": "「有亭翼然临于泉上者」用什么手法写亭？",
+      "answer": "比喻，写亭角像鸟张开翅膀",
+      "options": ["比喻，写亭角像鸟张开翅膀", "拟人，写亭子像人一样站立", "夸张，写亭子高入云霄", "对偶，写亭与泉相对"],
+      "explain": "出自《醉翁亭记》：「翼然」即像鸟张开翅膀一样，比喻亭角翘起之状。"
+    }
+  ],
+  "skipped": []
+}

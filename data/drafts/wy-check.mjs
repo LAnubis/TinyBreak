@@ -1,14 +1,14 @@
-/* 初中·文言卷（wy-junior）草稿校验（新建文件，不动任何现有文件）
+/* 小学文言卷草稿校验（data/drafts 自检脚本，不改动任何现有文件）
  * 用法：node data/drafts/wy-check.mjs
- * 复用 scripts/check-poems.mjs 的 checkPack（构建期规则），并叠加本批纪律：
- *   1. wy-junior-*.json 逐文件过 checkPack（接句/译文干扰项须在本文件诗库内）
- *   2. 全部 wy 文件合并后仍过 checkPack
- *   3. 诗/题 id 与 data/ 现有全部 JSON（poem-pack + 其余草稿）不撞车；题干全库零重复
- *   4. 诗字段：genre=wenyan / stage=初中 / notes 恰 3 条 / sources 恰 2 条 /
- *      pinyinLines 等长 / lines 无重复 / theme 非空 / 作者朝代非空
- *   5. 每篇题型配比恰为 next×3 fill×2 author×1 meaning×1 judge×2 order×1 trans×1 scene×1
- *   6. judge 结构化字段齐全；order options=items 浅拷贝；fill 6 项单字
- *   7. 每文件 ≤8 篇；skipped 条目含 title/reason
+ * 复用 scripts/check-poems.mjs 的 checkPack（构建期规则），并对本批叠加：
+ *   - 两文件各自过 checkPack（接句/译文干扰项须在本文件诗库内），合并再过一次
+ *   - 诗/题 id 与 data/poem-pack.json 及 data/drafts 现有草稿全局不撞车
+ *   - 全批题干（prompt）零重复
+ *   - 每首 genre=wenyan / stage=小学 / notes 恰 3 条 / sources 恰 2 条 / pinyinLines 等长
+ *   - 每首恰 12 题且配比为 next×3 fill×2 author×1 meaning×1 judge×2 order×1 trans×1 scene×1
+ *   - judge：claimOk ⇔ 原句；假判断 claimLine 须是诗库其他句（本批/基准包/现有草稿）
+ *   - 异文（两文件合并收集）不得出现在任何选项中
+ *   - 补字 answer/干扰项均单字
  * 退出码：0 = 通过；1 = 有错误。 */
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -19,133 +19,127 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
+const base = read(path.join(ROOT, 'data', 'poem-pack.json'));
+const f1 = read(path.join(HERE, 'wy-primary-1.json'));
+const f2 = read(path.join(HERE, 'wy-primary-2.json'));
+
 const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
-/* ── 现有数据全集（poem-pack + data/ 下其余草稿，排除本批与缓存件） ── */
-const basePoems = [];
-const baseQuestions = [];
-const scan = (dir) => {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (!e.name.startsWith('_wy')) scan(p); continue; }
-    if (!e.name.endsWith('.json')) continue;
-    if (/^wy-junior-/.test(e.name)) continue;
-    if (e.name.startsWith('_')) continue;
-    try {
-      const j = read(p);
-      if (Array.isArray(j.poems)) basePoems.push(...j.poems);
-      if (Array.isArray(j.questions)) baseQuestions.push(...j.questions);
-    } catch { /* 非内容 JSON 跳过 */ }
-  }
-};
-scan(path.join(ROOT, 'data'));
-const baseIds = new Set([...basePoems.map((p) => p.id), ...baseQuestions.map((q) => q.id)]);
-const basePrompts = new Map(baseQuestions.map((q) => [q.prompt, q.id]));
-const baseLines = new Set(basePoems.flatMap((p) => p.lines || []));
-
-/* ── 本批文件 ── */
-const names = readdirSync(HERE).filter((f) => /^wy-junior-\d+\.json$/.test(f)).sort((a, b) => {
-  const na = +/(\d+)/.exec(a)[1]; const nb = +/(\d+)/.exec(b)[1]; return na - nb;
-});
-if (!names.length) err('未找到任何 wy-junior-*.json');
-if (names.length && names[0] !== 'wy-junior-1.json') err('成品文件应从 wy-junior-1.json 起编号');
-
-const packs = names.map((n) => [n, read(path.join(HERE, n))]);
 const MIX = { next: 3, fill: 2, author: 1, meaning: 1, judge: 2, order: 1, trans: 1, scene: 1 };
 
-const allQPrompts = new Map();
-const allQIds = new Set();
-const allPoemIds = new Set();
-const mergedPoems = [];
-const mergedQuestions = [];
-
-for (const [name, pack] of packs) {
-  if (pack.stage !== '初中') err(`${name}：顶层 stage 应为「初中」`);
+/* ── 0. 顶层与字段纪律 ── */
+for (const [name, pack] of [['wy-primary-1.json', f1], ['wy-primary-2.json', f2]]) {
+  if (pack.stage !== '小学') err(`${name}：stage 应为「小学」`);
   if (pack.genre !== 'wenyan') err(`${name}：顶层 genre 应为「wenyan」`);
-  if (!Array.isArray(pack.skipped)) err(`${name}：顶层缺 skipped 数组`);
-  if ((pack.poems || []).length > 8) err(`${name}：${pack.poems.length} 篇 > 8`);
+  if (!Array.isArray(pack.skipped)) err(`${name}：缺 skipped 数组`);
   for (const s of pack.skipped || []) if (!s.title || !s.reason) err(`${name}：skipped 条目缺 title/reason`);
-
-  /* checkPack（本文件独立成立） */
-  for (const e of checkPack(pack).errors) err(`${name}：${e}`);
-  for (const w of checkPack(pack).warnings) warn(`${name}：${w}`);
-
-  mergedPoems.push(...(pack.poems || []));
-  mergedQuestions.push(...(pack.questions || []));
-
   for (const p of pack.poems || []) {
-    if (allPoemIds.has(p.id)) err(`${name}：诗 id 批内重复 ${p.id}`);
-    allPoemIds.add(p.id);
-    if (baseIds.has(p.id)) err(`${name}：诗 id 与现有数据撞车 ${p.id}`);
-    if (p.genre !== 'wenyan') err(`${p.id}：genre 应为「wenyan」`);
-    if (p.stage !== '初中') err(`${p.id}：stage 应为「初中」`);
-    if (!p.author || !p.dynasty || !p.title) err(`${p.id}：缺 author/dynasty/title`);
-    if (!Array.isArray(p.theme) || !p.theme.length) err(`${p.id}：theme 缺失`);
-    if ((p.notes || []).length !== 3) err(`${p.id}：notes 应恰 3 条（实 ${(p.notes || []).length}）`);
-    for (const n of p.notes || []) if (!n.word || !n.gloss) err(`${p.id}：notes 缺 word/gloss`);
-    if ((p.sources || []).length !== 2) err(`${p.id}：sources 应恰 2 条`);
+    if ((p.notes || []).length !== 3) err(`${p.id}：notes 应恰好 3 条（实 ${(p.notes || []).length}）`);
+    if ((p.sources || []).length !== 2) err(`${p.id}：sources 应恰好 2 条（实 ${(p.sources || []).length}）`);
     if ((p.pinyinLines || []).length !== (p.lines || []).length) err(`${p.id}：pinyinLines 行数不符`);
-    if (new Set(p.lines || []).size !== (p.lines || []).length) err(`${p.id}：lines 有重复句`);
-    if (!p.translation) warn(`${p.id}：缺译文`);
-    if (!p.appreciation) warn(`${p.id}：缺赏析`);
-  }
-
-  /* 每篇题型配比 */
-  const byPoem = new Map();
-  for (const q of pack.questions || []) {
-    if (allQIds.has(q.id)) err(`${name}：题 id 批内重复 ${q.id}`);
-    allQIds.add(q.id);
-    if (baseIds.has(q.id)) err(`${name}：题 id 与现有数据撞车 ${q.id}`);
-    if (allQPrompts.has(q.prompt)) err(`${name}：题干批内重复「${q.prompt}」`);
-    allQPrompts.set(q.prompt, q.id);
-    if (basePrompts.has(q.prompt)) err(`${name}：题干与现有数据重复「${q.prompt}」（${basePrompts.get(q.prompt)}）`);
-    if (!q.explain) err(`${q.id}：缺 explain`);
-    if (!(q.difficulty >= 1 && q.difficulty <= 3)) warn(`${q.id}：difficulty 越界`);
-    if (!byPoem.has(q.poemId)) byPoem.set(q.poemId, {});
-    byPoem.get(q.poemId)[q.type] = (byPoem.get(q.poemId)[q.type] | 0) + 1;
-    if (q.type === 'judge') {
-      if (typeof q.claimOk !== 'boolean' || !q.claimLine) err(`${q.id}：judge 缺 claimLine/claimOk`);
-    }
-    if (q.type === 'order') {
-      if (!Array.isArray(q.items) || q.items.length !== 4) err(`${q.id}：order 缺 items[4]`);
-      if (JSON.stringify(q.options) !== JSON.stringify(q.items)) err(`${q.id}：order options 应为 items 浅拷贝`);
-    }
-    if (q.type === 'fill' && ([...q.answer] || []).length !== 1) err(`${q.id}：fill answer 应为单字`);
-  }
-  for (const p of pack.poems || []) {
-    const mix = byPoem.get(p.id) || {};
-    for (const [t, n] of Object.entries(MIX)) {
-      if ((mix[t] | 0) !== n) err(`${p.id}：${t} 应 ${n} 题（实 ${mix[t] | 0}）`);
-    }
-    const totalQ = Object.values(mix).reduce((a, b) => a + b, 0);
-    if (totalQ !== 12) err(`${p.id}：题量 ${totalQ} ≠ 12`);
-    if (!byPoem.has(p.id)) err(`${p.id}：无题目`);
+    if (p.stage !== '小学') err(`${p.id}：stage 应为「小学」`);
+    if (p.genre !== 'wenyan') err(`${p.id}：缺 genre=wenyan`);
+    if (!p.id.startsWith('wyp_')) err(`${p.id}：id 前缀应为 wyp_`);
+    for (const n of p.notes || []) if (!n.word || !n.gloss) err(`${p.id}：notes 字段缺失 word/gloss`);
   }
 }
 
-/* 合并包再过一次（跨文件干扰项/重复） */
-for (const e of checkPack({ poems: mergedPoems, questions: mergedQuestions }).errors) err(`合并包：${e}`);
+/* ── 1. 各文件单独过 checkPack（干扰项须在本文件诗库内） ── */
+for (const [name, pack] of [['wy-primary-1.json', f1], ['wy-primary-2.json', f2]]) {
+  const r = checkPack(pack);
+  for (const e of r.errors) err(`${name}：${e}`);
+  for (const w of r.warnings) warnings.push(`${name}：${w}`);
+}
 
-/* 异文不进选项（本批 variants 统一为空，这里再兜一层） */
+/* ── 2. 合并再过一次 ── */
+const merged = { poems: [...f1.poems, ...f2.poems], questions: [...f1.questions, ...f2.questions] };
+for (const e of checkPack(merged).errors) err(`合并包：${e}`);
+
+/* ── 3. 与现有诗库/草稿不撞 id ── */
+const otherIds = new Set([...(base.poems || []).map((p) => p.id), ...(base.questions || []).map((q) => q.id)]);
+for (const f of readdirSync(ROOT + '/data/drafts')) {
+  if (!f.endsWith('.json') || f.startsWith('wy-')) continue;
+  try {
+    const p = read(path.join(HERE, f));
+    for (const x of p.poems || []) otherIds.add(x.id);
+    for (const x of p.questions || []) otherIds.add(x.id);
+  } catch { /* 跳过无法解析的辅助文件 */ }
+}
+for (const p of merged.poems) if (otherIds.has(p.id)) err(`诗 id 与现有库撞车：${p.id}`);
+for (const q of merged.questions) if (otherIds.has(q.id)) err(`题 id 与现有库撞车：${q.id}`);
+
+/* ── 4. 全批题干零重复；题目 id 零重复 ── */
+const prompts = new Map();
+const qids = new Set();
+for (const q of merged.questions) {
+  if (qids.has(q.id)) err(`题 id 重复：${q.id}`);
+  qids.add(q.id);
+  if (prompts.has(q.prompt)) err(`题干重复：「${q.prompt}」（${prompts.get(q.prompt)} / ${q.id}）`);
+  prompts.set(q.prompt, q.id);
+}
+
+/* ── 5. 每首 12 题且题型配比达标 ── */
+const byPoem = new Map();
+for (const q of merged.questions) (byPoem.get(q.poemId) || byPoem.set(q.poemId, []).get(q.poemId)).push(q);
+for (const p of merged.poems) {
+  const qs = byPoem.get(p.id) || [];
+  const mix = {};
+  for (const q of qs) mix[q.type] = (mix[q.type] | 0) + 1;
+  const total = Object.values(MIX).reduce((a, b) => a + b, 0);
+  if (qs.length !== total) err(`${p.id}：题量 ${qs.length} ≠ ${total}`);
+  for (const [t, n] of Object.entries(MIX)) {
+    if ((mix[t] | 0) !== n) err(`${p.id}：${t} 应 ${n} 题（实 ${mix[t] | 0}）`);
+  }
+}
+
+/* ── 6. 异文（两文件合并）不得进选项；假判断须有出处 ── */
 const variantTexts = new Set();
-for (const p of mergedPoems) for (const v of p.variants || []) {
-  const ms = [...v.matchAll(/「(.+?)」/g)];
-  if (ms.length) variantTexts.add(ms[ms.length - 1][1]);
+for (const p of merged.poems) {
+  for (const v of p.variants || []) {
+    const ms = [...v.matchAll(/「(.+?)」/g)];
+    if (ms.length) variantTexts.add(ms[ms.length - 1][1]);
+  }
 }
-for (const q of mergedQuestions) for (const o of q.options || []) {
-  if (variantTexts.has(o)) err(`${q.id}：选项「${o}」是异文`);
+const pool = new Set(merged.poems.flatMap((p) => p.lines));
+const basePool = new Set((base.poems || []).flatMap((p) => p.lines));
+for (const f of readdirSync(ROOT + '/data/drafts')) {
+  if (!f.endsWith('.json') || f.startsWith('wy-')) continue;
+  try {
+    const p = read(path.join(HERE, f));
+    for (const x of p.poems || []) for (const l of x.lines || []) basePool.add(l);
+  } catch { /* ignore */ }
+}
+for (const q of merged.questions) {
+  for (const o of q.options || []) if (variantTexts.has(o)) err(`${q.id}：选项「${o}」是异文（异文只注不考）`);
+  if (q.type === 'judge') {
+    const poem = merged.poems.find((p) => p.id === q.poemId);
+    const real = poem.lines.includes(q.claimLine);
+    if (real !== q.claimOk) err(`${q.id}：claimOk 与原句不符`);
+    if (!q.claimOk && !pool.has(q.claimLine) && !basePool.has(q.claimLine)) {
+      err(`${q.id}：假判断 claimLine「${q.claimLine}」既非诗库其他句也非本诗篡改句`);
+    }
+    if (q.prompt !== `判断：「${q.claimLine}」是《${poem.title}》中的句子。`) {
+      warn(`${q.id}：judge prompt 与自动组装格式不一致`);
+    }
+  }
+  if (q.type === 'fill') {
+    if ([...q.answer].length !== 1) err(`${q.id}：补字 answer 应为单字`);
+    for (const o of q.options || []) if ([...o].length !== 1) err(`${q.id}：补字干扰项「${o}」非单字`);
+  }
 }
 
 const stats = {
-  files: packs.length, poems: mergedPoems.length, questions: mergedQuestions.length,
-  skipped: packs.reduce((a, [, p]) => a + (p.skipped || []).length, 0),
-  errors: errors.length, warnings: warnings.length,
+  poems: merged.poems.length,
+  questions: merged.questions.length,
+  skipped: (f1.skipped || []).length + (f2.skipped || []).length,
+  errors: errors.length,
+  warnings: warnings.length,
 };
-console.log(`初中文言卷校验 · ${stats.files} 文件 / ${stats.poems} 篇 / ${stats.questions} 题 / skipped ${stats.skipped} 条`);
+console.log(`小学文言卷草稿校验 · 诗 ${stats.poems} 篇 / 题 ${stats.questions} 道 / skipped ${stats.skipped} 条`);
 for (const w of warnings) console.log('  [警告]', w);
 for (const e of errors) console.log('  [错误]', e);
 if (errors.length) process.exit(1);
-console.log('文言卷校验通过 ✓（含 scripts/check-poems.mjs 全部规则）');
+console.log('草稿校验通过 ✓（含 scripts/check-poems.mjs 全部规则）');

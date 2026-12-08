@@ -1,0 +1,197 @@
+{
+  "poems": [
+    {
+      "id": "wyj_manjing",
+      "genre": "wenyan",
+      "title": "满井游记（节选）",
+      "author": "袁宏道",
+      "dynasty": "明",
+      "stage": "初中",
+      "theme": ["文言散文", "春游"],
+      "lines": [
+        "燕地寒，花朝节后，余寒犹厉",
+        "冻风时作，作则飞沙走砾",
+        "局促一室之内，欲出不得",
+        "每冒风驰行，未百步辄返",
+        "廿二日天稍和，偕数友出东直，至满井",
+        "高柳夹堤，土膏微润",
+        "一望空阔，若脱笼之鹄",
+        "于时冰皮始解，波色乍明",
+        "鳞浪层层，清澈见底",
+        "晶晶然如镜之新开而冷光之乍出于匣也",
+        "山峦为晴雪所洗，娟然如拭",
+        "鲜妍明媚，如倩女之靧面而髻鬟之始掠也",
+        "柳条将舒未舒，柔梢披风",
+        "麦田浅鬣寸许",
+        "游人虽未盛，泉而茗者，罍而歌者，红装而蹇者，亦时时有",
+        "风力虽尚劲，然徒步则汗出浃背",
+        "凡曝沙之鸟，呷浪之鳞，悠然自得",
+        "毛羽鳞鬣之间，皆有喜气",
+        "始知郊田之外，未始无春",
+        "而城居者未之知也"
+      ],
+      "pinyinLines": [
+        "yān dì hán, huā zhāo jié hòu, yú hán yóu lì",
+        "dòng fēng shí zuò, zuò zé fēi shā zǒu lì",
+        "jú cù yī shì zhī nèi, yù chū bù dé",
+        "měi mào fēng chí xíng, wèi bǎi bù zhé fǎn",
+        "niàn èr rì tiān shāo hé, xié shù yǒu chū dōng zhí, zhì mǎn jǐng",
+        "gāo liǔ jiā dī, tǔ gāo wēi rùn",
+        "yī wàng kōng kuò, ruò tuō lóng zhī hú",
+        "yú shí bīng pí shǐ jiě, bō sè zhà míng",
+        "lín làng céng céng, qīng chè jiàn dǐ",
+        "jīng jīng rán rú jìng zhī xīn kāi ér lěng guāng zhī zhà chū yú xiá yě",
+        "shān luán wéi qíng xuě suǒ xǐ, juān rán rú shì",
+        "xiān yán míng mèi, rú qiàn nǚ zhī huì miàn ér jì huán zhī shǐ lüě yě",
+        "liǔ tiáo jiāng shū wèi shū, róu shāo pī fēng",
+        "mài tián qiǎn liè cùn xǔ",
+        "yóu rén suī wèi shèng, quán ér míng zhě, léi ér gē zhě, hóng zhuāng ér jiǎn zhě, yì shí shí yǒu",
+        "fēng lì suī shàng jìn, rán tú bù zé hàn chū jiā bèi",
+        "fán pù shā zhī niǎo, xiā làng zhī lín, yōu rán zì dé",
+        "máo yǔ lín liè zhī jiān, jiē yǒu xǐ qì",
+        "shǐ zhī jiāo tián zhī wài, wèi shǐ wú chūn",
+        "ér chéng jū zhě wèi zhī zhī yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "局促", "gloss": "古今异义：古义指拘束、被困；「局促一室之内」即被拘束在一间屋子里。" },
+        { "word": "靧面", "gloss": "洗脸。靧（huì），洗脸。「如倩女之靧面」即像美丽的少女刚洗过脸。" },
+        { "word": "未始", "gloss": "未尝、不是。「未始无春」即未尝没有春天（双重否定）。" }
+      ],
+      "translation": "北京一带气候寒冷，花朝节过后，余留的寒气还很厉害。冷风时常刮起来，一刮起来就飞沙走石。我被拘束在一间屋子里，想出去却不能。每次顶着风快步走出去，不到百步就只好返回。二十二日天气略微暖和，我和几个朋友出东直门，到了满井。高大的柳树夹立在堤岸两边，肥沃的土地微微湿润，一眼望去空旷开阔，自己好像从笼子里飞出去的天鹅。在这时河上的冰层开始融化，水波开始发出亮光，鱼鳞似的波纹一层又一层，清澈见底，亮晶晶的就像明镜刚打开、清冷的光芒突然从镜匣中射出来一样。山峦被晴天的雪水洗过，美好得像被擦拭过一样，鲜艳明媚，像美丽的少女刚洗过脸、髻鬟刚梳好一样。柳条将要舒展却还没有舒展，柔嫩的柳梢在风中散开。麦田里的苗高约一寸左右。游人虽然还不多，但用泉水煮茶的、举杯唱歌的、穿着红装骑驴的，也时时可见。风力虽然还很强，但走起路来就汗流浃背。凡在沙滩上晒太阳的鸟、浮到水面吸水的鱼，都悠闲自在，羽毛鳞鳍之间都透着喜气。我这才知道郊野之外未尝没有春天，只是住在城里的人不知道啊。",
+      "appreciation": "北国早春的生花妙笔：「若脱笼之鹄」写脱身之快，「如镜之新开」「如倩女之靧面」两喻写水光山色，「曝沙之鸟，呷浪之鳞」皆着喜气；末句「城居者未之知也」轻轻一点，余味不尽。（本文为节选，录游观一段。）",
+      "sources": [
+        "维基文库·满井游记（https://zh.wikisource.org/）",
+        "识典古籍·瓶花斋集·满井游记（https://www.shidianguji.com/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_manjing-next-1",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "燕地寒，花朝节后，余寒犹厉，______。",
+      "answer": "冻风时作，作则飞沙走砾",
+      "options": ["冻风时作，作则飞沙走砾", "局促一室之内，欲出不得", "麦田浅鬣寸许", "而城居者未之知也"],
+      "explain": "出自《满井游记》第二句：「冻风时作，作则飞沙走砾」，写北国早春的寒冽。"
+    },
+    {
+      "id": "wyj_manjing-next-2",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "高柳夹堤，土膏微润，______。",
+      "answer": "一望空阔，若脱笼之鹄",
+      "options": ["一望空阔，若脱笼之鹄", "于时冰皮始解，波色乍明", "柳条将舒未舒，柔梢披风", "始知郊田之外，未始无春"],
+      "explain": "出自《满井游记》第六、七句：「高柳夹堤，土膏微润。一望空阔，若脱笼之鹄」。"
+    },
+    {
+      "id": "wyj_manjing-next-3",
+      "type": "next",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "始知郊田之外，未始无春，______。",
+      "answer": "而城居者未之知也",
+      "options": ["而城居者未之知也", "凡曝沙之鸟，呷浪之鳞，悠然自得", "麦田浅鬣寸许", "鳞浪层层，清澈见底"],
+      "explain": "出自《满井游记》末句：「始知郊田之外，未始无春，而城居者未之知也」。"
+    },
+    {
+      "id": "wyj_manjing-fill-1",
+      "type": "fill",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "局□一室之内，欲出不得",
+      "answer": "促",
+      "options": ["促", "居", "困", "束", "守", "处"],
+      "explain": "「局促一室之内」的「局促」古义是拘束、被困，不是「不自然」。"
+    },
+    {
+      "id": "wyj_manjing-fill-2",
+      "type": "fill",
+      "poemId": "wyj_manjing",
+      "difficulty": 3,
+      "prompt": "晶晶然如镜之新开□冷光之乍出于匣也",
+      "answer": "而",
+      "options": ["而", "则", "以", "其", "之", "且"],
+      "explain": "「如镜之新开而冷光之乍出于匣也」的「而」表并列，两个比喻连用。"
+    },
+    {
+      "id": "wyj_manjing-author-1",
+      "type": "author",
+      "poemId": "wyj_manjing",
+      "difficulty": 1,
+      "prompt": "《满井游记》的作者是？",
+      "answer": "袁宏道",
+      "options": ["袁宏道", "袁枚", "柳宗元", "张岱"],
+      "explain": "《满井游记》是明代文学家袁宏道（公安派）所作的山水游记。"
+    },
+    {
+      "id": "wyj_manjing-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "「局促一室之内」中的「局促」意思是？",
+      "answer": "拘束、被困（古义）",
+      "options": ["拘束、被困（古义）", "不自然、拘谨（今义）", "狭窄", "催促"],
+      "explain": "「局促」古义为拘束、被困；句意：被拘束在一间屋子里。"
+    },
+    {
+      "id": "wyj_manjing-judge-1",
+      "type": "judge",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "判断：「局促一室之内，欲出不得」是《满井游记（节选）》中的句子。",
+      "claimLine": "局促一室之内，欲出不得",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《满井游记》：「局促」古义为拘束、被困，写春寒困守室中。"
+    },
+    {
+      "id": "wyj_manjing-judge-2",
+      "type": "judge",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "判断：「始知郊田之外，未尝有春」是《满井游记（节选）》中的句子。",
+      "claimLine": "始知郊田之外，未尝有春",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「未始无春」，双重否定即「未尝没有春天」；题句作「未尝有春」，意思相反，并非原文。"
+    },
+    {
+      "id": "wyj_manjing-order-1",
+      "type": "order",
+      "poemId": "wyj_manjing",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["麦田浅鬣寸许", "鲜妍明媚，如倩女之靧面而髻鬟之始掠也", "山峦为晴雪所洗，娟然如拭", "柳条将舒未舒，柔梢披风"],
+      "answer": [2, 1, 3, 0],
+      "options": ["麦田浅鬣寸许", "鲜妍明媚，如倩女之靧面而髻鬟之始掠也", "山峦为晴雪所洗，娟然如拭", "柳条将舒未舒，柔梢披风"],
+      "explain": "出自《满井游记》：「山峦为晴雪所洗，娟然如拭。鲜妍明媚，如倩女之靧面……柳条将舒未舒……麦田浅鬣寸许」。"
+    },
+    {
+      "id": "wyj_manjing-trans-1",
+      "type": "trans",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "一眼望去空旷开阔，自己好像从笼子里飞出去的天鹅。",
+      "answer": "一望空阔，若脱笼之鹄",
+      "options": ["一望空阔，若脱笼之鹄", "麦田浅鬣寸许", "而城居者未之知也", "鳞浪层层，清澈见底"],
+      "explain": "对应《满井游记》「若脱笼之鹄」：「鹄」即天鹅，写离城出游的畅快。"
+    },
+    {
+      "id": "wyj_manjing-scene-1",
+      "type": "scene",
+      "poemId": "wyj_manjing",
+      "difficulty": 2,
+      "prompt": "「若脱笼之鹄」表达了作者怎样的心情？",
+      "answer": "出城游玩的畅快与自由",
+      "options": ["出城游玩的畅快与自由", "对天鹅的喜爱", "对牢笼的恐惧", "旅途劳顿的疲惫"],
+      "explain": "出自《满井游记》：以「脱笼之鹄」自比，写久困城中一朝得游的欢畅。"
+    }
+  ],
+  "skipped": []
+}

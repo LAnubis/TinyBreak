@@ -1,0 +1,371 @@
+{
+  "poems": [
+    {
+      "id": "wyj_haoliang",
+      "genre": "wenyan",
+      "title": "庄子与惠子游于濠梁之上",
+      "author": "庄子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "论辩"],
+      "lines": [
+        "庄子与惠子游于濠梁之上",
+        "庄子曰：鯈鱼出游从容",
+        "是鱼之乐也",
+        "惠子曰：子非鱼",
+        "安知鱼之乐",
+        "庄子曰：子非我",
+        "安知我不知鱼之乐",
+        "惠子曰：我非子",
+        "固不知子矣",
+        "子固非鱼也",
+        "子之不知鱼之乐全矣",
+        "庄子曰：请循其本",
+        "子曰汝安知鱼乐云者",
+        "既已知吾知之而问我",
+        "我知之濠上也"
+      ],
+      "pinyinLines": [
+        "zhuāng zǐ yǔ huì zǐ yóu yú háo liáng zhī shàng",
+        "zhuāng zǐ yuē: tiáo yú chū yóu cóng róng",
+        "shì yú zhī lè yě",
+        "huì zǐ yuē: zǐ fēi yú",
+        "ān zhī yú zhī lè",
+        "zhuāng zǐ yuē: zǐ fēi wǒ",
+        "ān zhī wǒ bù zhī yú zhī lè",
+        "huì zǐ yuē: wǒ fēi zǐ",
+        "gù bù zhī zǐ yǐ",
+        "zǐ gù fēi yú yě",
+        "zǐ zhī bù zhī yú zhī lè quán yǐ",
+        "zhuāng zǐ yuē: qǐng xún qí běn",
+        "zǐ yuē rǔ ān zhī yú lè yún zhě",
+        "jì yǐ zhī wú zhī zhī ér wèn wǒ",
+        "wǒ zhī zhī háo shàng yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "安", "gloss": "怎么、哪里。「安知鱼之乐」即你怎么知道鱼的快乐？" },
+        { "word": "固", "gloss": "固然、本来。「我非子，固不知子矣」即我不是你，固然不知道你。" },
+        { "word": "全", "gloss": "完全、完备。「子之不知鱼之乐全矣」即你不知道鱼的快乐是肯定的了。" }
+      ],
+      "translation": "庄子和惠子在濠水的桥上游玩。庄子说：「鯈鱼游得悠闲自在，这是鱼的快乐啊。」惠子说：「你不是鱼，怎么知道鱼的快乐？」庄子说：「你不是我，怎么知道我不知道鱼的快乐？」惠子说：「我不是你，固然不知道你；你本来就不是鱼，你不知道鱼的快乐是肯定的了！」庄子说：「请回到我们最初的话题。你说‘你怎么知道鱼快乐’这样的话，说明你已经知道我知道鱼的快乐而问我，我是在濠水的桥上知道的啊。」",
+      "appreciation": "一场桥上的千古之辩：惠子重逻辑（异类不可知），庄子重体验（物我相通）；「安知」二字反复设难，末句「我知之濠上也」以审美直觉收束，理趣盎然。",
+      "sources": [
+        "识典古籍·庄子·秋水（https://www.shidianguji.com/）",
+        "维基文库·庄子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_jiayao",
+      "genre": "wenyan",
+      "title": "虽有嘉肴",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "治学"],
+      "lines": [
+        "虽有嘉肴",
+        "弗食",
+        "不知其旨也",
+        "虽有至道",
+        "弗学",
+        "不知其善也",
+        "是故学然后知不足",
+        "教然后知困",
+        "知不足",
+        "然后能自反也",
+        "知困",
+        "然后能自强也",
+        "故曰",
+        "教学相长也",
+        "兑命曰",
+        "学学半",
+        "其此之谓乎"
+      ],
+      "pinyinLines": [
+        "suī yǒu jiā yáo",
+        "fú shí",
+        "bù zhī qí zhǐ yě",
+        "suī yǒu zhì dào",
+        "fú xué",
+        "bù zhī qí shàn yě",
+        "shì gù xué rán hòu zhī bù zú",
+        "jiào rán hòu zhī kùn",
+        "zhī bù zú",
+        "rán hòu néng zì fǎn yě",
+        "zhī kùn",
+        "rán hòu néng zì qiáng yě",
+        "gù yuē",
+        "jiào xué xiāng zhǎng yě",
+        "yuè mìng yuē",
+        "xiào xué bàn",
+        "qí cǐ zhī wèi hū"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "旨", "gloss": "味美。「不知其旨也」即不知道它的味美。" },
+        { "word": "困", "gloss": "古今异义：古义为困惑、不通；「教然后知困」即教了之后才知道自己困惑不通。" },
+        { "word": "教学相长", "gloss": "教与学互相推动、互相促进。「长」读 zhǎng，促进。" }
+      ],
+      "translation": "即使有美味的菜肴，不去吃，就不知道它味美；即使有最好的道理，不去学，就不知道它的好处。因此，学了之后才知道自己的不足，教了之后才知道自己困惑不通的地方。知道不足，然后才能自我反思；知道困惑，然后才能自我勉励。所以说：教与学是互相促进的。《兑命》说：「教别人，占自己学习的一半。」说的就是这个道理吧。",
+      "appreciation": "以嘉肴喻至道，类比说理；「学然后知不足，教然后知困」对举，推出「教学相长」的结论，末引《兑命》佐证，短章而逻辑完整。",
+      "sources": [
+        "识典古籍·礼记·学记（https://www.shidianguji.com/）",
+        "维基文库·礼记（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_haoliang-next-1",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "庄子与惠子游于濠梁之上，______。",
+      "answer": "庄子曰：鯈鱼出游从容",
+      "options": ["庄子曰：鯈鱼出游从容", "是鱼之乐也", "庄子曰：请循其本", "我知之濠上也"],
+      "explain": "出自《庄子与惠子游于濠梁之上》第二句：「庄子曰：鯈鱼出游从容」，由鱼乐引出辩论。"
+    },
+    {
+      "id": "wyj_haoliang-next-2",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "惠子曰：子非鱼，______。",
+      "answer": "安知鱼之乐",
+      "options": ["安知鱼之乐", "安知我不知鱼之乐", "固不知子矣", "子固非鱼也"],
+      "explain": "出自《庄子与惠子游于濠梁之上》第五句：「惠子曰：子非鱼，安知鱼之乐？」"
+    },
+    {
+      "id": "wyj_haoliang-next-3",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "子固非鱼也，______。",
+      "answer": "子之不知鱼之乐全矣",
+      "options": ["子之不知鱼之乐全矣", "庄子曰：请循其本", "既已知吾知之而问我", "是鱼之乐也"],
+      "explain": "出自《庄子与惠子游于濠梁之上》第十、十一句：「子固非鱼也，子之不知鱼之乐全矣」。"
+    },
+    {
+      "id": "wyj_haoliang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "我知之濠上□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「我知之濠上也」句末「也」表判断肯定：我是在濠水桥上知道的。"
+    },
+    {
+      "id": "wyj_haoliang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "子之不知鱼之乐全□",
+      "answer": "矣",
+      "options": ["矣", "也", "乎", "焉", "者", "耳"],
+      "explain": "「子之不知鱼之乐全矣」的「矣」表感叹：你不知道鱼的快乐是肯定的了。"
+    },
+    {
+      "id": "wyj_haoliang-author-1",
+      "type": "author",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "《庄子与惠子游于濠梁之上》的作者是？",
+      "answer": "庄子",
+      "options": ["庄子", "惠子", "列御寇", "孟子"],
+      "explain": "《庄子与惠子游于濠梁之上》节选自《庄子·秋水》，战国庄周及其后学著。"
+    },
+    {
+      "id": "wyj_haoliang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "「子固非鱼也」中的「固」意思是？",
+      "answer": "本来、固然（古义）",
+      "options": ["本来、固然（古义）", "牢固（今义）", "一定", "坚决"],
+      "explain": "「固」古义为本来、固然；句意：你本来就不是鱼。"
+    },
+    {
+      "id": "wyj_haoliang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "判断：「安知鱼之乐」是《庄子与惠子游于濠梁之上》中的句子。",
+      "claimLine": "安知鱼之乐",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「安知鱼之乐」，「安」古义为怎么、哪里。"
+    },
+    {
+      "id": "wyj_haoliang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "判断：「我知之桥上也」是《庄子与惠子游于濠梁之上》中的句子。",
+      "claimLine": "我知之桥上也",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「我知之濠上也」；「濠」是濠水，「濠上」即濠水的桥上，题句改作「桥上」，并非原文。"
+    },
+    {
+      "id": "wyj_haoliang-order-1",
+      "type": "order",
+      "poemId": "wyj_haoliang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["安知我不知鱼之乐", "庄子曰：子非我", "惠子曰：子非鱼", "安知鱼之乐"],
+      "answer": [2, 3, 1, 0],
+      "options": ["安知我不知鱼之乐", "庄子曰：子非我", "惠子曰：子非鱼", "安知鱼之乐"],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「惠子曰：子非鱼，安知鱼之乐？庄子曰：子非我，安知我不知鱼之乐？」"
+    },
+    {
+      "id": "wyj_haoliang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "请回到我们最初的话题。",
+      "answer": "庄子曰：请循其本",
+      "options": ["庄子曰：请循其本", "我知之濠上也", "固不知子矣", "是鱼之乐也"],
+      "explain": "对应《庄子与惠子游于濠梁之上》「庄子曰：请循其本」：「循」即追溯。"
+    },
+    {
+      "id": "wyj_haoliang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "庄子最后是如何回应惠子的诘问的？",
+      "answer": "抓住「安知」的问法反客为主，说自己在濠上感受到鱼之乐",
+      "options": ["抓住「安知」的问法反客为主，说自己在濠上感受到鱼之乐", "承认自己判断错了", "说鱼会开口说话", "请惠子亲自去问鱼"],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「子曰汝安知鱼乐云者……我知之濠上也」。"
+    },
+    {
+      "id": "wyj_jiayao-next-1",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "虽有嘉肴，______。",
+      "answer": "弗食",
+      "options": ["弗食", "不知其旨也", "虽有至道", "教学相长也"],
+      "explain": "出自《虽有嘉肴》第二句：「虽有嘉肴，弗食」，以嘉肴作比引出至道。"
+    },
+    {
+      "id": "wyj_jiayao-next-2",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "是故学然后知不足，______。",
+      "answer": "教然后知困",
+      "options": ["教然后知困", "然后能自反也", "学学半", "其此之谓乎"],
+      "explain": "出自《虽有嘉肴》第七、八句：「是故学然后知不足，教然后知困」。"
+    },
+    {
+      "id": "wyj_jiayao-next-3",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "知不足，______。",
+      "answer": "然后能自反也",
+      "options": ["然后能自反也", "然后能自强也", "教然后知困", "其此之谓乎"],
+      "explain": "出自《虽有嘉肴》第九、十句：「知不足，然后能自反也」。"
+    },
+    {
+      "id": "wyj_jiayao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "不知其旨□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「不知其旨也」句末「也」表陈述语气；「旨」即味美。"
+    },
+    {
+      "id": "wyj_jiayao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_jiayao",
+      "difficulty": 3,
+      "prompt": "教学相□也",
+      "answer": "长",
+      "options": ["长", "生", "进", "成", "益", "发"],
+      "explain": "「教学相长」的「长」读 zhǎng，意思是促进：教与学互相促进。"
+    },
+    {
+      "id": "wyj_jiayao-author-1",
+      "type": "author",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "《虽有嘉肴》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": ["先秦", "汉", "唐", "宋"],
+      "explain": "《虽有嘉肴》节选自《礼记·学记》，先秦至秦汉间儒家论著的汇编。"
+    },
+    {
+      "id": "wyj_jiayao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "「教然后知困」中的「困」意思是？",
+      "answer": "困惑、不通（古义）",
+      "options": ["困惑、不通（古义）", "贫困（今义）", "疲倦", "围困"],
+      "explain": "「困」古义为困惑、不通；句意：教了之后才知道自己困惑不通的地方。"
+    },
+    {
+      "id": "wyj_jiayao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "判断：「教然后知困」是《虽有嘉肴》中的句子。",
+      "claimLine": "教然后知困",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《虽有嘉肴》：「教然后知困」，「困」古义为困惑、不通，不是贫困。"
+    },
+    {
+      "id": "wyj_jiayao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "判断：「教然后知难」是《虽有嘉肴》中的句子。",
+      "claimLine": "教然后知难",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「教然后知困」；「困」古义为困惑不通，题句按今义改作「难」，并非原文。"
+    },
+    {
+      "id": "wyj_jiayao-order-1",
+      "type": "order",
+      "poemId": "wyj_jiayao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["知不足", "然后能自反也", "是故学然后知不足", "教然后知困"],
+      "answer": [2, 3, 0, 1],
+      "options": ["知不足", "然后能自反也", "是故学然后知不足", "教然后知困"],
+      "explain": "出自《虽有嘉肴》：「是故学然后知不足，教然后知困。知不足，然后能自反也」。"
+    },
+    {
+      "id": "wyj_jiayao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "教与学是互相促进的。",
+      "answer": "教学相长也",
+      "options": ["教学相长也", "不知其旨也", "然后能自强也", "其此之谓乎"],
+      "explain": "对应《虽有嘉肴》「教学相长也」：「长」读 zhǎng，促进。"
+    },
+    {
+      "id": "wyj_jiayao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "「虽有嘉肴，弗食，不知其旨也」在文中起什么作用？",
+      "answer": "类比引出「虽有至道，弗学，不知其善」",
+      "options": ["类比引出「虽有至道，弗学，不知其善」", "说明菜肴的美味", "证明吃饭的重要", "与论证无关的闲笔"],
+      "explain": "出自《虽有嘉肴》：以嘉肴与至道类比，由生活经验引出学习道理。"
+    }
+  ],
+  "skipped": []
+}

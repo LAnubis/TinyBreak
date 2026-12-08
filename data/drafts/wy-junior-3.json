@@ -1,0 +1,1919 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_yzss",
+      "genre": "wenyan",
+      "title": "与朱元思书",
+      "author": "吴均",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "风烟俱净，天山共色",
+        "从流飘荡，任意东西",
+        "自富阳至桐庐一百许里",
+        "奇山异水，天下独绝",
+        "水皆缥碧，千丈见底",
+        "游鱼细石，直视无碍",
+        "急湍甚箭，猛浪若奔",
+        "夹岸高山，皆生寒树",
+        "负势竞上，互相轩邈",
+        "争高直指，千百成峰",
+        "泉水激石，泠泠作响",
+        "好鸟相鸣，嘤嘤成韵",
+        "蝉则千转不穷",
+        "猿则百叫无绝",
+        "鸢飞戾天者，望峰息心",
+        "经纶世务者，窥谷忘反",
+        "横柯上蔽，在昼犹昏",
+        "疏条交映，有时见日"
+      ],
+      "pinyinLines": [
+        "fēng yān jù jìng, tiān shān gòng sè",
+        "cóng liú piāo dàng, rèn yì dōng xī",
+        "zì fù yáng zhì tóng lú yī bǎi xǔ lǐ",
+        "qí shān yì shuǐ, tiān xià dú jué",
+        "shuǐ jiē piǎo bì, qiān zhàng jiàn dǐ",
+        "yóu yú xì shí, zhí shì wú ài",
+        "jí tuān shèn jiàn, měng làng ruò bēn",
+        "jiā àn gāo shān, jiē shēng hán shù",
+        "fù shì jìng shàng, hù xiāng xuān miǎo",
+        "zhēng gāo zhí zhǐ, qiān bǎi chéng fēng",
+        "quán shuǐ jī shí, líng líng zuò xiǎng",
+        "hǎo niǎo xiāng míng, yīng yīng chéng yùn",
+        "chán zé qiān zhuàn bù qióng",
+        "yuán zé bǎi jiào wú jué",
+        "yuān fēi lì tiān zhě, wàng fēng xī xīn",
+        "jīng lún shì wù zhě, kuī gǔ wàng fǎn",
+        "héng kē shàng bì, zài zhòu yóu hūn",
+        "shū tiáo jiāo yìng, yǒu shí jiàn rì"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "许",
+          "gloss": "左右，表示约数。「一百许里」即一百里左右。"
+        },
+        {
+          "word": "戾",
+          "gloss": "古今异义：古义为至、到达；「鸢飞戾天者」比喻极力攀高的人。"
+        },
+        {
+          "word": "反",
+          "gloss": "通「返」，返回。「窥谷忘反」即看到这些山谷就流连忘返。"
+        }
+      ],
+      "translation": "风停了，烟雾都消散净尽，天空和远山呈现出同样的颜色。（我乘着船）随着江流飘荡，时而向东、时而向西。从富阳到桐庐一百来里的水路上，奇山异水，天下独一无二。江水都呈青白色，千丈深也能见底；游动的鱼、细小的石子，直看下去毫无障碍。湍急的浪比飞箭还快，凶猛的浪像飞奔的马。两岸的高山上都生长着使人有寒意的树；山峦凭依地势争相向上，仿佛互比高远，争着笔直地指向天空，形成千百座山峰。泉水冲击石头，泠泠作响；美丽的鸟儿相互鸣叫，嘤嘤和谐动听。蝉长久不断地鸣叫，猿猴不停地啼叫。那些像鸢鸟一样极力攀高的人，看到这些山峰就会平息名利之心；忙于经营俗务的人，看到这些山谷就会流连忘返。横斜的树枝在上面遮蔽着，即使在白天也像黄昏那样昏暗；稀疏的枝条交相掩映，有时还能见到阳光。",
+      "appreciation": "骈散结合的山水名篇：「奇山异水，天下独绝」总领，水异在清、急，山奇在高、秀、生机盎然；「鸢飞戾天」一转由景入理，含鄙弃名利之志。",
+      "sources": [
+        "识典古籍·吴朝请集·与朱元思书（https://www.shidianguji.com/）",
+        "维基文库·艺文类聚（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_fugui",
+      "genre": "wenyan",
+      "title": "富贵不能淫",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "论辩"
+      ],
+      "lines": [
+        "景春曰",
+        "公孙衍、张仪岂不诚大丈夫哉",
+        "一怒而诸侯惧，安居而天下熄",
+        "孟子曰",
+        "是焉得为大丈夫乎",
+        "子未学礼乎",
+        "丈夫之冠也，父命之",
+        "女子之嫁也，母命之",
+        "往送之门，戒之曰",
+        "往之女家，必敬必戒，无违夫子",
+        "以顺为正者，妾妇之道也",
+        "居天下之广居，立天下之正位，行天下之大道",
+        "得志，与民由之",
+        "不得志，独行其道",
+        "富贵不能淫，贫贱不能移，威武不能屈",
+        "此之谓大丈夫"
+      ],
+      "pinyinLines": [
+        "jǐng chūn yuē",
+        "gōng sūn yǎn, zhāng yí qǐ bù chéng dà zhàng fū zāi",
+        "yī nù ér zhū hóu jù, ān jū ér tiān xià xī",
+        "mèng zǐ yuē",
+        "shì yān dé wéi dà zhàng fū hū",
+        "zǐ wèi xué lǐ hū",
+        "zhàng fū zhī guàn yě, fù mìng zhī",
+        "nǚ zǐ zhī jià yě, mǔ mìng zhī",
+        "wǎng sòng zhī mén, jiè zhī yuē",
+        "wǎng zhī rǔ jiā, bì jìng bì jiè, wú wéi fū zǐ",
+        "yǐ shùn wéi zhèng zhě, qiè fù zhī dào yě",
+        "jū tiān xià zhī guǎng jū, lì tiān xià zhī zhèng wèi, xíng tiān xià zhī dà dào",
+        "dé zhì, yǔ mín yóu zhī",
+        "bù dé zhì, dú xíng qí dào",
+        "fù guì bù néng yín, pín jiàn bù néng yí, wēi wǔ bù néng qū",
+        "cǐ zhī wèi dà zhàng fū"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "命",
+          "gloss": "古今异义：古义为教导、训诲；「父命之」即父亲在冠礼上训导他。"
+        },
+        {
+          "word": "淫、移、屈",
+          "gloss": "使动用法：使……惑乱、使……动摇、使……屈服。"
+        },
+        {
+          "word": "女家",
+          "gloss": "「女」同「汝」，读 rǔ；「往之女家」即回到你的夫家。"
+        }
+      ],
+      "translation": "景春说：「公孙衍、张仪难道不是真正的大丈夫吗？他们一发怒诸侯就都害怕，安静下来天下就太平无事。」孟子说：「这哪里算得上大丈夫呢？你没有学过礼吗？男子行冠礼时，父亲训导他；女子出嫁时，母亲训导她，送她到门口，告诫她说：‘到了你的夫家，一定要恭敬、一定要谨慎，不要违背你的丈夫！’以顺从为原则的，是妇女之道。（大丈夫应该）住进天下最宽广的住宅——仁，站在天下最正确的位置——礼，走着天下最宽广的大道——义；得志的时候与百姓一同循道而行，不得志的时候就独自坚守自己的原则；富贵不能使他惑乱，贫贱不能使他动摇，威武不能使他屈服。这样的人才叫做大丈夫。」",
+      "appreciation": "孟子驳论先破后立：以妾妇之道作比戳破张仪之流的「顺」，再用三个「不能」的排比立起大丈夫的人格标准，句短气盛，掷地有声。",
+      "sources": [
+        "识典古籍·孟子注疏·滕文公下（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_shengyu",
+      "genre": "wenyan",
+      "title": "生于忧患，死于安乐",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "治国"
+      ],
+      "lines": [
+        "舜发于畎亩之中",
+        "傅说举于版筑之间",
+        "胶鬲举于鱼盐之中，管夷吾举于士",
+        "孙叔敖举于海，百里奚举于市",
+        "故天将降大任于是人也",
+        "必先苦其心志",
+        "劳其筋骨，饿其体肤",
+        "空乏其身，行拂乱其所为",
+        "所以动心忍性，曾益其所不能",
+        "人恒过，然后能改",
+        "困于心，衡于虑，而后作",
+        "征于色，发于声，而后喻",
+        "入则无法家拂士",
+        "出则无敌国外患者",
+        "国恒亡",
+        "然后知生于忧患而死于安乐也"
+      ],
+      "pinyinLines": [
+        "shùn fā yú quǎn mǔ zhī zhōng",
+        "fù yuè jǔ yú bǎn zhù zhī jiān",
+        "jiāo gé jǔ yú yán yán zhī zhōng, guǎn yí wú jǔ yú shì",
+        "sūn shū áo jǔ yú hǎi, bǎi lǐ xī jǔ yú shì",
+        "gù tiān jiāng jiàng dà rèn yú shì rén yě",
+        "bì xiān kǔ qí xīn zhì",
+        "láo qí jīn gǔ, è qí tǐ fū",
+        "kōng fá qí shēn, xíng fú luàn qí suǒ wéi",
+        "suǒ yǐ dòng xīn rěn xìng, zēng yì qí suǒ bù néng",
+        "rén héng guò, rán hòu néng gǎi",
+        "kùn yú xīn, héng yú lǜ, ér hòu zuò",
+        "zhēng yú sè, fā yú shēng, ér hòu yù",
+        "rù zé wú fǎ jiā bì shì",
+        "chū zé wú dí guó wài huàn zhě",
+        "guó héng wáng",
+        "rán hòu zhī shēng yú yōu huàn ér sǐ yú ān lè yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "发",
+          "gloss": "古今异义：古义为兴起、被任用；「舜发于畎亩之中」即舜从田野中被起用。"
+        },
+        {
+          "word": "衡",
+          "gloss": "通「横」，梗塞、不顺。「困于心，衡于虑」即内心忧困、思虑堵塞。"
+        },
+        {
+          "word": "过",
+          "gloss": "古今异义：古义为犯错误；「人恒过，然后能改」即人常常犯错，然后才能改正。"
+        }
+      ],
+      "translation": "舜从田野中被起用，傅说从筑墙的劳役中被选拔，胶鬲从鱼盐贩子中被举用，管夷吾从狱官手中获释被录用，孙叔敖从隐居的海边被任用，百里奚从市井之间被赎回录用。所以，上天将要下达重大使命给这样的人，一定要先使他的内心痛苦，使他的筋骨劳累，使他经受饥饿之苦，使他身处贫困之中，使他做事不顺，用这些来使他的心受到震撼、性格坚忍起来，增加他所不具备的能力。一个人常常犯错误，然后才能改正；内心忧困、思虑堵塞，然后才能有所作为；（想法）表现在脸色上、流露在言谈中，才能被人了解。（一个国家）在国内没有守法度的大臣和辅佐的贤士，在国外没有势力相当的国家和外来的祸患，这个国家常常会灭亡。这样以后就会明白：常处忧愁祸患之中可以使人生存，常处安逸快乐之中可以使人死亡。",
+      "appreciation": "先以六位贤人起例，再推「生于忧患，死于安乐」之理：个人成才与国家存亡两面论证，排比层递，气势充沛，是《孟子》论辩的典范。",
+      "sources": [
+        "识典古籍·孟子注疏·告子下（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_dedao",
+      "genre": "wenyan",
+      "title": "得道多助，失道寡助",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "治国"
+      ],
+      "lines": [
+        "天时不如地利，地利不如人和",
+        "三里之城，七里之郭",
+        "环而攻之而不胜",
+        "夫环而攻之，必有得天时者矣",
+        "然而不胜者，是天时不如地利也",
+        "城非不高也，池非不深也",
+        "兵革非不坚利也，米粟非不多也",
+        "委而去之，是地利不如人和也",
+        "故曰",
+        "域民不以封疆之界",
+        "固国不以山溪之险",
+        "威天下不以兵革之利",
+        "得道者多助，失道者寡助",
+        "寡助之至，亲戚畔之",
+        "多助之至，天下顺之",
+        "以天下之所顺，攻亲戚之所畔",
+        "故君子有不战，战必胜矣"
+      ],
+      "pinyinLines": [
+        "tiān shí bù rú dì lì, dì lì bù rú rén hé",
+        "sān lǐ zhī chéng, qī lǐ zhī guō",
+        "huán ér gōng zhī ér bù shèng",
+        "fū huán ér gōng zhī, bì yǒu dé tiān shí zhě yǐ",
+        "rán ér bù shèng zhě, shì tiān shí bù rú dì lì yě",
+        "chéng fēi bù gāo yě, chí fēi bù shēn yě",
+        "bīng gé fēi bù jiān lì yě, mǐ sù fēi bù duō yě",
+        "wěi ér qù zhī, shì dì lì bù rú rén hé yě",
+        "gù yuē",
+        "yù mín bù yǐ fēng jiāng zhī jiè",
+        "gù guó bù yǐ shān xī zhī xiǎn",
+        "wēi tiān xià bù yǐ bīng gé zhī lì",
+        "dé dào zhě duō zhù, shī dào zhě guǎ zhù",
+        "guǎ zhù zhī zhì, qīn qī pàn zhī",
+        "duō zhù zhī zhì, tiān xià shùn zhī",
+        "yǐ tiān xià zhī suǒ shùn, gōng qīn qī zhī suǒ pàn",
+        "gù jūn zǐ yǒu bù zhàn, zhàn bì shèng yǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "池",
+          "gloss": "古今异义：古义指护城河；「池非不深也」不是池塘。"
+        },
+        {
+          "word": "亲戚",
+          "gloss": "古今异义：古义指内外亲属，包括父母兄弟等；今义专指有婚姻关系的家庭。"
+        },
+        {
+          "word": "畔",
+          "gloss": "通「叛」，背叛。「亲戚畔之」即内外亲属都背叛他。"
+        }
+      ],
+      "translation": "有利于作战的天气时令比不上有利于作战的地理形势，有利于作战的地理形势比不上人心所向、内部团结。（比如一座）内城三里、外城七里的小城，包围起来攻打却不能取胜。包围起来攻打它，一定有得到有利天气的时候；可是不能取胜，这是因为天气时令比不上地理形势啊。（再比如）城墙不是不高，护城河不是不深，武器装备不是不精良，粮食供给不是不多，（守城一方）却弃城逃跑，这是因为地理形势比不上人心所向啊。所以说：使人民定居下来不能靠划定边疆的界限，巩固国防不能靠山河的险要，威慑天下不能靠武器的锐利。能行仁政的君主，帮助他的人就多；不行仁政的君主，帮助他的人就少。帮助他的人少到极点，内外亲属都会背叛他；帮助他的人多到极点，天下人都会归顺他。凭着天下归顺的条件去攻打那连亲属都背叛的君主，所以能行仁政的君子要么不战，战就一定能胜利。",
+      "appreciation": "开篇「天时不如地利，地利不如人和」即中心论点，攻守两层例证层层推进，末以「得道多助」把胜负归结为人心向背，气势雄浑而逻辑严密。",
+      "sources": [
+        "识典古籍·孟子注疏·公孙丑下（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_yugong",
+      "genre": "wenyan",
+      "title": "愚公移山（节选）",
+      "author": "列御寇",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "寓言"
+      ],
+      "lines": [
+        "北山愚公者，年且九十",
+        "面山而居",
+        "惩山北之塞，出入之迂也",
+        "聚室而谋曰",
+        "吾与汝毕力平险",
+        "指通豫南，达于汉阴",
+        "可乎",
+        "杂然相许",
+        "其妻献疑曰",
+        "以君之力，曾不能损魁父之丘",
+        "如太行、王屋何，且焉置土石",
+        "杂曰",
+        "投诸渤海之尾，隐土之北",
+        "箕畚运于渤海之尾",
+        "寒暑易节，始一反焉",
+        "河曲智叟笑而止之曰",
+        "甚矣，汝之不惠",
+        "以残年余力，曾不能毁山之一毛",
+        "其如土石何",
+        "北山愚公长息曰",
+        "汝心之固，固不可彻",
+        "子子孙孙无穷匮也",
+        "而山不加增，何苦而不平"
+      ],
+      "pinyinLines": [
+        "běi shān yú gōng zhě, nián qiě jiǔ shí",
+        "miàn shān ér jū",
+        "chéng shān běi zhī sè, chū rù zhī yū yě",
+        "jù shì ér móu yuē",
+        "wú yǔ rǔ bì lì píng xiǎn",
+        "zhǐ tōng yù nán, dá yú hàn yīn",
+        "kě hū",
+        "zá rán xiāng xǔ",
+        "qí qī xiàn yí yuē",
+        "yǐ jūn zhī lì, zēng bù néng sǔn kuí fù zhī qiū",
+        "rú tài xíng, wáng wū hé, qiě yān zhì tǔ shí",
+        "zá yuē",
+        "tóu zhū bó hǎi zhī wěi, yǐn tǔ zhī běi",
+        "jī běn yùn yú bó hǎi zhī wěi",
+        "hán shǔ yì jié, shǐ yī fǎn yān",
+        "hé qū zhì sǒu xiào ér zhǐ zhī yuē",
+        "shèn yǐ, rǔ zhī bù huì",
+        "yǐ cán nián yú lì, zēng bù néng huǐ shān zhī yī máo",
+        "qí rú tǔ shí hé",
+        "běi shān yú gōng cháng xī yuē",
+        "rǔ xīn zhī gù, gù bù kě chè",
+        "zǐ zǐ sūn sūn wú qióng kuì yě",
+        "ér shān bù jiā zēng, hé kǔ ér bù píng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "惩",
+          "gloss": "古今异义：古义为苦于；「惩山北之塞」即苦于山北面道路的阻塞。"
+        },
+        {
+          "word": "惠",
+          "gloss": "通「慧」，聪明。「甚矣，汝之不惠」即你太不聪明了，是主谓倒装句。"
+        },
+        {
+          "word": "毛",
+          "gloss": "古今异义：古义指草木；「曾不能毁山之一毛」即连山上的一棵草木都毁不掉。"
+        }
+      ],
+      "translation": "北山下面有个叫愚公的人，年纪将近九十岁，面对着大山居住。（他）苦于山北面道路的阻塞，出来进去都要绕道，就集合全家来商量说：「我跟你们尽全力铲平险峻的大山，（使道路）一直通向豫州南部，到达汉水南岸，好吗？」大家纷纷表示赞同。他的妻子提出疑问说：「凭你的力气，连魁父这样的小山丘都削减不了，又能把太行山、王屋山怎么样呢？况且往哪里放置土石呢？」众人说：「把它扔到渤海的边上、隐土的北面去。」于是用箕畚把土石运到渤海的边上。冬夏换季，才能往返一次。河湾上的智叟笑着阻止愚公说：「你太不聪明了！凭你残余的岁月和力气，连山上的一棵草木都毁不掉，又能把土石怎么样呢？」北山愚公长叹一声说：「你思想顽固，顽固到了不可改变的地步。子子孙孙没有穷尽，可是山不会再增高，还怕挖不平吗？」",
+      "appreciation": "寓言以「移」字贯穿：愚公之「诚」与智叟之「笑」对照，「子子孙孙无穷匮也，而山不加增」以发展眼光破眼前困难，末借天帝移山的神话收束，浪漫而有力。（本文为节选，略去京城氏孀妻跳往助之一节及天帝结尾。）",
+      "sources": [
+        "识典古籍·列子·汤问（https://www.shidianguji.com/）",
+        "维基文库·列子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_zhouyafu",
+      "genre": "wenyan",
+      "title": "周亚夫军细柳（节选）",
+      "author": "司马迁",
+      "dynasty": "汉",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "治军"
+      ],
+      "lines": [
+        "上自劳军",
+        "至霸上及棘门军，直驰入",
+        "将以下骑送迎",
+        "已而之细柳军",
+        "军士吏被甲，锐兵刃",
+        "彀弓弩，持满",
+        "天子先驱至，不得入",
+        "军门都尉曰",
+        "军中闻将军令，不闻天子之诏",
+        "居无何，上至，又不得入",
+        "于是上乃使使持节诏将军",
+        "吾欲入劳军",
+        "亚夫乃传言开壁门",
+        "壁门士吏谓从属车骑曰",
+        "将军约，军中不得驱驰",
+        "于是天子乃按辔徐行",
+        "至营",
+        "将军亚夫持兵揖曰",
+        "介胄之士不拜，请以军礼见",
+        "天子为动，改容式车",
+        "使人称谢",
+        "皇帝敬劳将军",
+        "成礼而去",
+        "既出军门，群臣皆惊",
+        "文帝曰",
+        "此真将军矣",
+        "曩者霸上、棘门军，若儿戏耳",
+        "其将固可袭而虏也",
+        "至于亚夫，可得而犯邪",
+        "称善者久之"
+      ],
+      "pinyinLines": [
+        "shàng zì láo jūn",
+        "zhì bà shàng jí jí mén jūn, zhí chí rù",
+        "jiàng yǐ xià qí sòng yíng",
+        "yǐ ér zhī xì liǔ jūn",
+        "jūn shì lì pī jiǎ, ruì bīng rèn",
+        "gòu gōng nǔ, chí mǎn",
+        "tiān zǐ xiān qū zhì, bù dé rù",
+        "jūn mén dū wèi yuē",
+        "jūn zhōng wén jiāng jūn lìng, bù wén tiān zǐ zhī zhào",
+        "jū wú hé, shàng zhì, yòu bù dé rù",
+        "yú shì shàng nǎi shǐ shǐ chí jié zhào jiāng jūn",
+        "wú yù rù láo jūn",
+        "yà fū nǎi chuán yán kāi bì mén",
+        "bì mén shì lì wèi cóng shǔ chē qí yuē",
+        "jiāng jūn yuē, jūn zhōng bù dé qū chí",
+        "yú shì tiān zǐ nǎi àn pèi xíng",
+        "zhì yíng",
+        "jiāng jūn yà fū chí bīng yī yuē",
+        "jiè zhòu zhī shì bù bài, qǐng yǐ jūn lǐ jiàn",
+        "tiān zǐ wéi dòng, gǎi róng shì chē",
+        "shǐ rén chēng xiè",
+        "huáng dì jìng láo jiāng jūn",
+        "chéng lǐ ér qù",
+        "jì chū jūn mén, qún chén jiē jīng",
+        "wén dì yuē",
+        "cǐ zhēn jiāng jūn yǐ",
+        "nǎng zhě bà shàng, jí mén jūn, ruò xì ěr",
+        "qí jiāng gù kě xí ér lǔ yě",
+        "zhì yú yà fū, kě dé ér fàn yé",
+        "chēng shàn zhě jiǔ zhī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "军",
+          "gloss": "名词作动词，驻军、驻扎。「周亚夫军细柳」即周亚夫驻军在细柳。"
+        },
+        {
+          "word": "被",
+          "gloss": "通「披」，读 pī，穿着。「军士吏被甲」即官兵都穿着铠甲。"
+        },
+        {
+          "word": "式",
+          "gloss": "同「轼」，车前横木，名词作动词，指扶轼俯身行礼。「改容式车」写文帝肃然改礼。"
+        }
+      ],
+      "translation": "皇帝亲自去慰劳军队。到了霸上和棘门的军营，（车马）径直驰入，将军及其属下都骑马迎送。不久到了细柳军营，官兵都穿着铠甲、刀出鞘，张开弓弩、拉满弓弦。天子的先行卫队到了，不能进入军营。守卫军营的将官说：「将军有令：军中只听从将军的命令，不听从皇帝的命令。」不久，皇帝到了，也不能进入。于是皇帝派使者手持符节下诏给将军：「我要入营慰劳军队。」周亚夫这才传令打开营门。守营门的官兵对随从的车马人员说：「将军规定，军营中不准纵马奔驰。」于是天子就控制住车马缓缓前行。到了大营，将军周亚夫手持兵器拱手行礼说：「穿戴着盔甲的将士不行跪拜礼，请允许我以军礼参见。」天子被感动了，表情严肃起来，扶着车前横木俯身答礼，派人致意说：「皇帝敬重地慰劳将军。」劳军礼仪完毕后离去。出了细柳军营的大门，群臣都感到惊讶。文帝说：「这才是真正的将军啊！先前霸上、棘门的军营，简直像儿戏一样，他们的将军是一定可以被偷袭并俘虏的。至于周亚夫，谁能侵犯他呢！」称赞了他很久。",
+      "appreciation": "对比手法写「真将军」：霸上棘门的直驰与细柳的持满不入对照，文帝按辔徐行、改容式车，两笔写出天子对军纪的敬意；末句「此真将军矣」一锤定音。（本文为节选，节选自《史记·绛侯周勃世家》劳军一节。）",
+      "sources": [
+        "识典古籍·史记·绛侯周勃世家（https://www.shidianguji.com/）",
+        "维基文库·史记（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_taohuayuan",
+      "genre": "wenyan",
+      "title": "桃花源记（节选）",
+      "author": "陶渊明",
+      "dynasty": "东晋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "理想社会"
+      ],
+      "lines": [
+        "晋太元中",
+        "武陵人捕鱼为业",
+        "缘溪行",
+        "忘路之远近",
+        "忽逢桃花林",
+        "夹岸数百步",
+        "中无杂树",
+        "芳草鲜美",
+        "落英缤纷",
+        "渔人甚异之",
+        "复前行，欲穷其林",
+        "林尽水源",
+        "便得一山",
+        "山有小口，仿佛若有光",
+        "便舍船，从口入",
+        "初极狭，才通人",
+        "复行数十步，豁然开朗",
+        "土地平旷，屋舍俨然",
+        "有良田、美池、桑竹之属",
+        "阡陌交通，鸡犬相闻",
+        "其中往来种作",
+        "男女衣着，悉如外人",
+        "黄发垂髫，并怡然自乐"
+      ],
+      "pinyinLines": [
+        "jìn tài yuán zhōng",
+        "wǔ líng rén bǔ yú wéi yè",
+        "yuán xī xíng",
+        "wàng lù zhī yuǎn jìn",
+        "hū féng táo huā lín",
+        "jiā àn shù bǎi bù",
+        "zhōng wú zá shù",
+        "fāng cǎo xiān měi",
+        "luò yīng bīn fēn",
+        "yú rén shèn yì zhī",
+        "fù qián xíng, yù qióng qí lín",
+        "lín jìn shuǐ yuán",
+        "biàn dé yī shān",
+        "shān yǒu xiǎo kǒu, fǎng fú ruò yǒu guāng",
+        "biàn shě chuán, cóng kǒu rù",
+        "chū jí xiá, cái tōng rén",
+        "fù xíng shù shí bù, huò rán kāi lǎng",
+        "tǔ dì píng kuàng, wū shè yǎn rán",
+        "yǒu liáng tián, měi chí, sāng zhú zhī shǔ",
+        "qiān mò jiāo tōng, jī quǎn xiāng wén",
+        "qí zhōng wǎng lái zhòng zuò",
+        "nǚ yán yī zhuó, xī rú wài rén",
+        "huáng fà chuí tiáo, bìng yí rán zì lè"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "鲜美",
+          "gloss": "古今异义：古义指鲜艳美丽；「芳草鲜美」不是味道鲜美。"
+        },
+        {
+          "word": "交通",
+          "gloss": "古今异义：古义指交错相通；「阡陌交通」不是运输往来。"
+        },
+        {
+          "word": "俨然",
+          "gloss": "整齐的样子。「屋舍俨然」即房屋整整齐齐。"
+        }
+      ],
+      "translation": "东晋太元年间，武陵郡有个人以打鱼为生。（有一天他）沿着溪水划船，忘了路程的远近。忽然遇到一片桃花林，生长在溪水两岸几百步之内，中间没有别的树，花草鲜艳美丽，落花繁多缤纷。渔人对此非常诧异，又往前走，想走到那片林子的尽头。桃林在溪水发源的地方就到头了，便出现一座山，山上有个小洞口，洞里隐隐约约好像有光亮。渔人就离开船，从洞口进去。起初洞口很狭窄，仅容一人通过。又走了几十步，突然开阔明亮起来。（里面）土地平坦开阔，房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树竹林之类。田间小路交错相通，村落间鸡鸣狗叫之声处处可以听到。人们在田野里来来往往耕种劳作，男女的穿戴，都跟桃花源外面的人一样。老人和小孩，都安适愉快、自得其乐。",
+      "appreciation": "以渔人行踪为线，「忽逢」「豁然开朗」两个转折把人间引入桃源；「芳草鲜美，落英缤纷」造境，「黄发垂髫，并怡然自乐」写尽理想社会的安详。（本文为节选，录原文前半篇。）",
+      "sources": [
+        "识典古籍·陶渊明集·桃花源记（https://www.shidianguji.com/）",
+        "维基文库·陶渊明集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yzss-next-1",
+      "type": "next",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "风烟俱净，天山共色，______。",
+      "answer": "从流飘荡，任意东西",
+      "options": [
+        "从流飘荡，任意东西",
+        "奇山异水，天下独绝",
+        "急湍甚箭，猛浪若奔",
+        "疏条交映，有时见日"
+      ],
+      "explain": "出自《与朱元思书》第二句：「风烟俱净，天山共色，从流飘荡，任意东西」。"
+    },
+    {
+      "id": "wyj_yzss-next-2",
+      "type": "next",
+      "poemId": "wyj_yzss",
+      "difficulty": 1,
+      "prompt": "水皆缥碧，千丈见底，______。",
+      "answer": "游鱼细石，直视无碍",
+      "options": [
+        "游鱼细石，直视无碍",
+        "急湍甚箭，猛浪若奔",
+        "夹岸高山，皆生寒树",
+        "蝉则千转不穷"
+      ],
+      "explain": "出自《与朱元思书》第五、六句：「水皆缥碧，千丈见底，游鱼细石，直视无碍」，写水之清。"
+    },
+    {
+      "id": "wyj_yzss-next-3",
+      "type": "next",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "鸢飞戾天者，望峰息心，______。",
+      "answer": "经纶世务者，窥谷忘反",
+      "options": [
+        "经纶世务者，窥谷忘反",
+        "横柯上蔽，在昼犹昏",
+        "泉水激石，泠泠作响",
+        "争高直指，千百成峰"
+      ],
+      "explain": "出自《与朱元思书》第十五、十六句：「鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反」。"
+    },
+    {
+      "id": "wyj_yzss-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "鸢飞戾天□，望峰息心",
+      "answer": "者",
+      "options": [
+        "者",
+        "也",
+        "之",
+        "乎",
+        "焉",
+        "所"
+      ],
+      "explain": "「鸢飞戾天者」的「者」指「……的人」，与下句「经纶世务者」相对。"
+    },
+    {
+      "id": "wyj_yzss-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "蝉□千转不穷",
+      "answer": "则",
+      "options": [
+        "则",
+        "而",
+        "即",
+        "乃",
+        "以",
+        "其"
+      ],
+      "explain": "「蝉则千转不穷，猿则百叫无绝」两个「则」相对成文，起舒缓语气的作用。"
+    },
+    {
+      "id": "wyj_yzss-author-1",
+      "type": "author",
+      "poemId": "wyj_yzss",
+      "difficulty": 1,
+      "prompt": "《与朱元思书》的作者是？",
+      "answer": "吴均",
+      "options": [
+        "吴均",
+        "陶弘景",
+        "柳宗元",
+        "郦道元"
+      ],
+      "explain": "《与朱元思书》是南朝梁吴均写给友人朱元思的山水书札。"
+    },
+    {
+      "id": "wyj_yzss-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "「鸢飞戾天者」中的「戾」意思是？",
+      "answer": "至、到达（古义）",
+      "options": [
+        "至、到达（古义）",
+        "罪恶、凶暴（今义）",
+        "乖张",
+        "猛烈"
+      ],
+      "explain": "「戾」古义为至、到达；句意：像鸢鸟一样飞到天上的人（比喻极力攀高的人）。"
+    },
+    {
+      "id": "wyj_yzss-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "判断：「鸢飞戾天者，望峰息心」是《与朱元思书》中的句子。",
+      "claimLine": "鸢飞戾天者，望峰息心",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《与朱元思书》：「鸢飞戾天者，望峰息心」，「戾」古义为至、到达。"
+    },
+    {
+      "id": "wyj_yzss-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "判断：「鸢飞至天者，望峰息心」是《与朱元思书》中的句子。",
+      "claimLine": "鸢飞至天者，望峰息心",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「鸢飞戾天者」；「戾」古义为至、到达，题句按今义直改作「至」，并非原文。"
+    },
+    {
+      "id": "wyj_yzss-order-1",
+      "type": "order",
+      "poemId": "wyj_yzss",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "负势竞上，互相轩邈",
+        "争高直指，千百成峰",
+        "夹岸高山，皆生寒树",
+        "泉水激石，泠泠作响"
+      ],
+      "answer": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "options": [
+        "负势竞上，互相轩邈",
+        "争高直指，千百成峰",
+        "夹岸高山，皆生寒树",
+        "泉水激石，泠泠作响"
+      ],
+      "explain": "出自《与朱元思书》：「夹岸高山……负势竞上……争高直指……泉水激石，泠泠作响」。"
+    },
+    {
+      "id": "wyj_yzss-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "湍急的浪比飞箭还快，凶猛的浪像飞奔的马。",
+      "answer": "急湍甚箭，猛浪若奔",
+      "options": [
+        "急湍甚箭，猛浪若奔",
+        "水皆缥碧，千丈见底",
+        "游鱼细石，直视无碍",
+        "奇山异水，天下独绝"
+      ],
+      "explain": "对应《与朱元思书》「急湍甚箭，猛浪若奔」：「奔」指飞奔的马。"
+    },
+    {
+      "id": "wyj_yzss-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yzss",
+      "difficulty": 2,
+      "prompt": "「鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反」表达了作者怎样的志趣？",
+      "answer": "鄙弃功名利禄、向往归隐林泉",
+      "options": [
+        "鄙弃功名利禄、向往归隐林泉",
+        "热爱远游探险",
+        "赞美舟船航运",
+        "感叹行路艰难"
+      ],
+      "explain": "出自《与朱元思书》：见奇山异水而息心忘反，含厌弃尘俗、寄情山水之志。"
+    },
+    {
+      "id": "wyj_fugui-next-1",
+      "type": "next",
+      "poemId": "wyj_fugui",
+      "difficulty": 1,
+      "prompt": "景春曰，______。",
+      "answer": "公孙衍、张仪岂不诚大丈夫哉",
+      "options": [
+        "公孙衍、张仪岂不诚大丈夫哉",
+        "是焉得为大丈夫乎",
+        "此之谓大丈夫",
+        "孟子曰"
+      ],
+      "explain": "出自《富贵不能淫》第二句：景春以公孙衍、张仪为「大丈夫」发端。"
+    },
+    {
+      "id": "wyj_fugui-next-2",
+      "type": "next",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "富贵不能淫，贫贱不能移，威武不能屈，______。",
+      "answer": "此之谓大丈夫",
+      "options": [
+        "此之谓大丈夫",
+        "以顺为正者，妾妇之道也",
+        "得志，与民由之",
+        "子未学礼乎"
+      ],
+      "explain": "出自《富贵不能淫》末句：「此之谓大丈夫」，收束全文论断。"
+    },
+    {
+      "id": "wyj_fugui-next-3",
+      "type": "next",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "居天下之广居，立天下之正位，行天下之大道，______。",
+      "answer": "得志，与民由之",
+      "options": [
+        "得志，与民由之",
+        "不得志，独行其道",
+        "一怒而诸侯惧，安居而天下熄",
+        "丈夫之冠也，父命之"
+      ],
+      "explain": "出自《富贵不能淫》第十二、十三句：「居天下之广居……得志，与民由之」。"
+    },
+    {
+      "id": "wyj_fugui-fill-1",
+      "type": "fill",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "以顺为正□，妾妇之道也",
+      "answer": "者",
+      "options": [
+        "者",
+        "也",
+        "之",
+        "乎",
+        "焉",
+        "所"
+      ],
+      "explain": "「以顺为正者，妾妇之道也」用「者……也」表判断：把顺从当原则的，是妾妇之道。"
+    },
+    {
+      "id": "wyj_fugui-fill-2",
+      "type": "fill",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "是焉得为大丈夫□",
+      "answer": "乎",
+      "options": [
+        "乎",
+        "也",
+        "者",
+        "矣",
+        "焉",
+        "哉"
+      ],
+      "explain": "「是焉得为大丈夫乎」的「乎」表反问，「焉」是哪里、怎么。"
+    },
+    {
+      "id": "wyj_fugui-author-1",
+      "type": "author",
+      "poemId": "wyj_fugui",
+      "difficulty": 1,
+      "prompt": "《富贵不能淫》的作者是？",
+      "answer": "孟子",
+      "options": [
+        "孟子",
+        "孔子",
+        "荀子",
+        "庄子"
+      ],
+      "explain": "《富贵不能淫》选自《孟子·滕文公下》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_fugui-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "「父命之」中的「命」意思是？",
+      "answer": "教导、训诲（古义）",
+      "options": [
+        "教导、训诲（古义）",
+        "命令（今义）",
+        "生命",
+        "命运"
+      ],
+      "explain": "「命」古义为教导、训诲；句意：男子行冠礼时，父亲训导他。"
+    },
+    {
+      "id": "wyj_fugui-judge-1",
+      "type": "judge",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "判断：「富贵不能淫，贫贱不能移，威武不能屈」是《富贵不能淫》中的句子。",
+      "claimLine": "富贵不能淫，贫贱不能移，威武不能屈",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《富贵不能淫》：「淫」古义为使……惑乱，与「移」「屈」同为使动用法。"
+    },
+    {
+      "id": "wyj_fugui-judge-2",
+      "type": "judge",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "判断：「丈夫之冠也，父令之」是《富贵不能淫》中的句子。",
+      "claimLine": "丈夫之冠也，父令之",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「丈夫之冠也，父命之」；「命」古义为教导、训诲，不是命令，题句改作「令」，并非原文。"
+    },
+    {
+      "id": "wyj_fugui-order-1",
+      "type": "order",
+      "poemId": "wyj_fugui",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "此之谓大丈夫",
+        "居天下之广居，立天下之正位，行天下之大道",
+        "不得志，独行其道",
+        "得志，与民由之"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "此之谓大丈夫",
+        "居天下之广居，立天下之正位，行天下之大道",
+        "不得志，独行其道",
+        "得志，与民由之"
+      ],
+      "explain": "出自《富贵不能淫》：「居天下之广居……得志，与民由之；不得志，独行其道……此之谓大丈夫」。"
+    },
+    {
+      "id": "wyj_fugui-trans-1",
+      "type": "trans",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "富贵不能使他惑乱，贫贱不能使他动摇，威武不能使他屈服。",
+      "answer": "富贵不能淫，贫贱不能移，威武不能屈",
+      "options": [
+        "富贵不能淫，贫贱不能移，威武不能屈",
+        "以顺为正者，妾妇之道也",
+        "得志，与民由之",
+        "此之谓大丈夫"
+      ],
+      "explain": "对应《富贵不能淫》「富贵不能淫，贫贱不能移，威武不能屈」，三句使动排比。"
+    },
+    {
+      "id": "wyj_fugui-scene-1",
+      "type": "scene",
+      "poemId": "wyj_fugui",
+      "difficulty": 2,
+      "prompt": "景春心目中「大丈夫」的标准是哪句？",
+      "answer": "一怒而诸侯惧，安居而天下熄",
+      "options": [
+        "一怒而诸侯惧，安居而天下熄",
+        "富贵不能淫，贫贱不能移，威武不能屈",
+        "居天下之广居，立天下之正位",
+        "以顺为正者，妾妇之道也"
+      ],
+      "explain": "出自《富贵不能淫》开篇：景春以诸侯惧、天下熄的威势为「大丈夫」，随即被孟子驳倒。"
+    },
+    {
+      "id": "wyj_shengyu-next-1",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "舜发于畎亩之中，______。",
+      "answer": "傅说举于版筑之间",
+      "options": [
+        "傅说举于版筑之间",
+        "故天将降大任于是人也",
+        "国恒亡",
+        "人恒过，然后能改"
+      ],
+      "explain": "出自《生于忧患，死于安乐》第二句：「舜发于畎亩之中，傅说举于版筑之间」，排比起例。"
+    },
+    {
+      "id": "wyj_shengyu-next-2",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "故天将降大任于是人也，______。",
+      "answer": "必先苦其心志",
+      "options": [
+        "必先苦其心志",
+        "劳其筋骨，饿其体肤",
+        "所以动心忍性，曾益其所不能",
+        "征于色，发于声，而后喻"
+      ],
+      "explain": "出自《生于忧患，死于安乐》第六句：「故天将降大任于是人也，必先苦其心志」。"
+    },
+    {
+      "id": "wyj_shengyu-next-3",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "入则无法家拂士，______。",
+      "answer": "出则无敌国外患者",
+      "options": [
+        "出则无敌国外患者",
+        "国恒亡",
+        "然后知生于忧患而死于安乐也",
+        "困于心，衡于虑，而后作"
+      ],
+      "explain": "出自《生于忧患，死于安乐》第十三、十四句：「入则无法家拂士，出则无敌国外患者」。"
+    },
+    {
+      "id": "wyj_shengyu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "困□心，衡于虑，而后作",
+      "answer": "于",
+      "options": [
+        "于",
+        "以",
+        "而",
+        "其",
+        "者",
+        "之"
+      ],
+      "explain": "「困于心，衡于虑」的「于」是介词，引出对象：在内心忧困。"
+    },
+    {
+      "id": "wyj_shengyu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "必先苦□心志",
+      "answer": "其",
+      "options": [
+        "其",
+        "之",
+        "以",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「必先苦其心志」的「其」代「是人」；「苦」是使动用法，使……痛苦。"
+    },
+    {
+      "id": "wyj_shengyu-author-1",
+      "type": "author",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "《生于忧患，死于安乐》的作者是？",
+      "answer": "孟子",
+      "options": [
+        "孟子",
+        "孔子",
+        "荀子",
+        "墨子"
+      ],
+      "explain": "《生于忧患，死于安乐》选自《孟子·告子下》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_shengyu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "「人恒过」中的「过」意思是？",
+      "answer": "犯错误（古义）",
+      "options": [
+        "犯错误（古义）",
+        "经过（今义）",
+        "过分",
+        "拜访"
+      ],
+      "explain": "「过」古义为犯错误；句意：一个人常常犯错误，然后才能改正。"
+    },
+    {
+      "id": "wyj_shengyu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "判断：「人恒过，然后能改」是《生于忧患，死于安乐》中的句子。",
+      "claimLine": "人恒过，然后能改",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《生于忧患，死于安乐》：「人恒过，然后能改」，「过」古义为犯错误。"
+    },
+    {
+      "id": "wyj_shengyu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "判断：「人恒错，然后能改」是《生于忧患，死于安乐》中的句子。",
+      "claimLine": "人恒错，然后能改",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「人恒过，然后能改」；「过」古义为犯错误，题句按今义改作「错」，并非原文。"
+    },
+    {
+      "id": "wyj_shengyu-order-1",
+      "type": "order",
+      "poemId": "wyj_shengyu",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "困于心，衡于虑，而后作",
+        "征于色，发于声，而后喻",
+        "人恒过，然后能改",
+        "国恒亡"
+      ],
+      "answer": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "options": [
+        "困于心，衡于虑，而后作",
+        "征于色，发于声，而后喻",
+        "人恒过，然后能改",
+        "国恒亡"
+      ],
+      "explain": "出自《生于忧患，死于安乐》：「人恒过，然后能改；困于心……而后作；征于色……而后喻……国恒亡」。"
+    },
+    {
+      "id": "wyj_shengyu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "用这些来使他内心震撼、性格坚忍，增加他所不具备的能力。",
+      "answer": "所以动心忍性，曾益其所不能",
+      "options": [
+        "所以动心忍性，曾益其所不能",
+        "必先苦其心志",
+        "空乏其身，行拂乱其所为",
+        "人恒过，然后能改"
+      ],
+      "explain": "对应《生于忧患，死于安乐》「所以动心忍性，曾益其所不能」：「曾」同「增」。"
+    },
+    {
+      "id": "wyj_shengyu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "文章列举舜、傅说等六人的共同经历是什么？",
+      "answer": "都曾在困苦中被起用",
+      "options": [
+        "都曾在困苦中被起用",
+        "都出身诸侯王侯之家",
+        "都以战功封侯拜相",
+        "都隐居山林不出"
+      ],
+      "explain": "出自《生于忧患，死于安乐》开篇排比：六人皆「发」「举」于卑微困苦之中。"
+    },
+    {
+      "id": "wyj_dedao-next-1",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "天时不如地利，地利不如人和，______。",
+      "answer": "三里之城，七里之郭",
+      "options": [
+        "三里之城，七里之郭",
+        "环而攻之而不胜",
+        "故曰",
+        "故君子有不战，战必胜矣"
+      ],
+      "explain": "出自《得道多助，失道寡助》第二句：「三里之城，七里之郭」，转入例证。"
+    },
+    {
+      "id": "wyj_dedao-next-2",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "域民不以封疆之界，______。",
+      "answer": "固国不以山溪之险",
+      "options": [
+        "固国不以山溪之险",
+        "威天下不以兵革之利",
+        "得道者多助，失道者寡助",
+        "天时不如地利，地利不如人和"
+      ],
+      "explain": "出自《得道多助，失道寡助》第十、十一句：「域民不以封疆之界，固国不以山溪之险」。"
+    },
+    {
+      "id": "wyj_dedao-next-3",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "得道者多助，失道者寡助，______。",
+      "answer": "寡助之至，亲戚畔之",
+      "options": [
+        "寡助之至，亲戚畔之",
+        "多助之至，天下顺之",
+        "以天下之所顺，攻亲戚之所畔",
+        "委而去之，是地利不如人和也"
+      ],
+      "explain": "出自《得道多助，失道寡助》第十三、十四句：「得道者多助，失道者寡助。寡助之至，亲戚畔之」。"
+    },
+    {
+      "id": "wyj_dedao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "固国不□山溪之险",
+      "answer": "以",
+      "options": [
+        "以",
+        "于",
+        "因",
+        "据",
+        "凭",
+        "恃"
+      ],
+      "explain": "「域民不以封疆之界」三句排比，「以」都是「凭借、靠」的意思。"
+    },
+    {
+      "id": "wyj_dedao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "环而攻之□不胜",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "其",
+        "以",
+        "之",
+        "者"
+      ],
+      "explain": "「环而攻之而不胜」连用两个「而」：前一个表修饰，后一个表转折。"
+    },
+    {
+      "id": "wyj_dedao-author-1",
+      "type": "author",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "《得道多助，失道寡助》的作者是？",
+      "answer": "孟子",
+      "options": [
+        "孟子",
+        "老子",
+        "韩非子",
+        "庄子"
+      ],
+      "explain": "《得道多助，失道寡助》选自《孟子·公孙丑下》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_dedao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "「池非不深也」中的「池」意思是？",
+      "answer": "护城河（古义）",
+      "options": [
+        "护城河（古义）",
+        "池塘（今义）",
+        "水池",
+        "湖泊"
+      ],
+      "explain": "「池」古义指护城河；句意：城墙不是不高，护城河不是不深。"
+    },
+    {
+      "id": "wyj_dedao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "判断：「寡助之至，亲戚畔之」是《得道多助，失道寡助》中的句子。",
+      "claimLine": "寡助之至，亲戚畔之",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《得道多助，失道寡助》：「亲戚」古义指内外亲属，「畔」通「叛」。"
+    },
+    {
+      "id": "wyj_dedao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "判断：「城非不高也，塘非不深也」是《得道多助，失道寡助》中的句子。",
+      "claimLine": "城非不高也，塘非不深也",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「城非不高也，池非不深也」；「池」古义指护城河，题句按今义改作「塘」，并非原文。"
+    },
+    {
+      "id": "wyj_dedao-order-1",
+      "type": "order",
+      "poemId": "wyj_dedao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "威天下不以兵革之利",
+        "得道者多助，失道者寡助",
+        "域民不以封疆之界",
+        "固国不以山溪之险"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "威天下不以兵革之利",
+        "得道者多助，失道者寡助",
+        "域民不以封疆之界",
+        "固国不以山溪之险"
+      ],
+      "explain": "出自《得道多助，失道寡助》：「域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利」。"
+    },
+    {
+      "id": "wyj_dedao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "使人民定居下来，不能靠划定边疆的界限。",
+      "answer": "域民不以封疆之界",
+      "options": [
+        "域民不以封疆之界",
+        "固国不以山溪之险",
+        "威天下不以兵革之利",
+        "故曰"
+      ],
+      "explain": "对应《得道多助，失道寡助》「域民不以封疆之界」：「域」名词作动词，限制。"
+    },
+    {
+      "id": "wyj_dedao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "「三里之城，七里之郭，环而攻之而不胜」证明了什么观点？",
+      "answer": "天时不如地利",
+      "options": [
+        "天时不如地利",
+        "地利不如人和",
+        "得道者多助",
+        "君子战必胜"
+      ],
+      "explain": "出自《得道多助，失道寡助》：小城环攻不胜，是「天时不如地利」的例证。"
+    },
+    {
+      "id": "wyj_yugong-next-1",
+      "type": "next",
+      "poemId": "wyj_yugong",
+      "difficulty": 1,
+      "prompt": "北山愚公者，年且九十，______。",
+      "answer": "面山而居",
+      "options": [
+        "面山而居",
+        "惩山北之塞，出入之迂也",
+        "杂然相许",
+        "寒暑易节，始一反焉"
+      ],
+      "explain": "出自《愚公移山》第二句：「北山愚公者，年且九十，面山而居」，交代移山之由。"
+    },
+    {
+      "id": "wyj_yugong-next-2",
+      "type": "next",
+      "poemId": "wyj_yugong",
+      "difficulty": 1,
+      "prompt": "聚室而谋曰，______。",
+      "answer": "吾与汝毕力平险",
+      "options": [
+        "吾与汝毕力平险",
+        "指通豫南，达于汉阴",
+        "其妻献疑曰",
+        "杂曰"
+      ],
+      "explain": "出自《愚公移山》第五句：「聚室而谋曰：吾与汝毕力平险」，写愚公动员全家。"
+    },
+    {
+      "id": "wyj_yugong-next-3",
+      "type": "next",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "子子孙孙无穷匮也，______。",
+      "answer": "而山不加增，何苦而不平",
+      "options": [
+        "而山不加增，何苦而不平",
+        "汝心之固，固不可彻",
+        "其如土石何",
+        "寒暑易节，始一反焉"
+      ],
+      "explain": "出自《愚公移山》末句：「子子孙孙无穷匮也，而山不加增，何苦而不平」。"
+    },
+    {
+      "id": "wyj_yugong-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "面山□居",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「面山而居」的「而」表修饰：面对着山居住。"
+    },
+    {
+      "id": "wyj_yugong-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "寒暑易节，始一反□",
+      "answer": "焉",
+      "options": [
+        "焉",
+        "也",
+        "之",
+        "乎",
+        "者",
+        "矣"
+      ],
+      "explain": "「寒暑易节，始一反焉」的「焉」是句末语气词；「反」同「返」。"
+    },
+    {
+      "id": "wyj_yugong-author-1",
+      "type": "author",
+      "poemId": "wyj_yugong",
+      "difficulty": 1,
+      "prompt": "《愚公移山》的作者是？",
+      "answer": "列御寇",
+      "options": [
+        "列御寇",
+        "庄子",
+        "孟子",
+        "韩非子"
+      ],
+      "explain": "《愚公移山》选自《列子·汤问》，旧题战国列御寇著。"
+    },
+    {
+      "id": "wyj_yugong-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "「惩山北之塞」中的「惩」意思是？",
+      "answer": "苦于（古义）",
+      "options": [
+        "苦于（古义）",
+        "惩罚（今义）",
+        "警戒",
+        "戒除"
+      ],
+      "explain": "「惩」古义为苦于；句意：苦于山北面道路的阻塞。"
+    },
+    {
+      "id": "wyj_yugong-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "判断：「惩山北之塞，出入之迂也」是《愚公移山（节选）》中的句子。",
+      "claimLine": "惩山北之塞，出入之迂也",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《愚公移山》：「惩山北之塞，出入之迂也」，「惩」古义为苦于。"
+    },
+    {
+      "id": "wyj_yugong-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "判断：「以残年余力，曾不能毁山之一草」是《愚公移山（节选）》中的句子。",
+      "claimLine": "以残年余力，曾不能毁山之一草",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「曾不能毁山之一毛」；「毛」古义指草木，题句按今义直改作「草」，并非原文。"
+    },
+    {
+      "id": "wyj_yugong-order-1",
+      "type": "order",
+      "poemId": "wyj_yugong",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "其妻献疑曰",
+        "指通豫南，达于汉阴",
+        "聚室而谋曰",
+        "吾与汝毕力平险"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "其妻献疑曰",
+        "指通豫南，达于汉阴",
+        "聚室而谋曰",
+        "吾与汝毕力平险"
+      ],
+      "explain": "出自《愚公移山》：「聚室而谋曰：吾与汝毕力平险，指通豫南，达于汉阴……其妻献疑曰」。"
+    },
+    {
+      "id": "wyj_yugong-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "你思想顽固，顽固到了不可改变的地步。",
+      "answer": "汝心之固，固不可彻",
+      "options": [
+        "汝心之固，固不可彻",
+        "甚矣，汝之不惠",
+        "以残年余力，曾不能毁山之一毛",
+        "子子孙孙无穷匮也"
+      ],
+      "explain": "对应《愚公移山》「汝心之固，固不可彻」：「彻」即通达、改变。"
+    },
+    {
+      "id": "wyj_yugong-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yugong",
+      "difficulty": 2,
+      "prompt": "愚公的妻子献疑提出了哪两个难题？",
+      "answer": "力气不够、土石无处放",
+      "options": [
+        "力气不够、土石无处放",
+        "人手不足、路途太远",
+        "天气恶劣、工具缺乏",
+        "家人反对、资金不足"
+      ],
+      "explain": "出自《愚公移山》：「以君之力，曾不能损魁父之丘……且焉置土石？」"
+    },
+    {
+      "id": "wyj_zhouyafu-next-1",
+      "type": "next",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 1,
+      "prompt": "上自劳军，______。",
+      "answer": "至霸上及棘门军，直驰入",
+      "options": [
+        "至霸上及棘门军，直驰入",
+        "已而之细柳军",
+        "称善者久之",
+        "吾欲入劳军"
+      ],
+      "explain": "出自《周亚夫军细柳》第二句：「上自劳军，至霸上及棘门军，直驰入」，先写两营之松。"
+    },
+    {
+      "id": "wyj_zhouyafu-next-2",
+      "type": "next",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "将军约，军中不得驱驰，______。",
+      "answer": "于是天子乃按辔徐行",
+      "options": [
+        "于是天子乃按辔徐行",
+        "至营",
+        "成礼而去",
+        "天子为动，改容式车"
+      ],
+      "explain": "出自《周亚夫军细柳》第十五、十六句：「将军约，军中不得驱驰。于是天子乃按辔徐行」。"
+    },
+    {
+      "id": "wyj_zhouyafu-next-3",
+      "type": "next",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "介胄之士不拜，请以军礼见，______。",
+      "answer": "天子为动，改容式车",
+      "options": [
+        "天子为动，改容式车",
+        "使人称谢",
+        "皇帝敬劳将军",
+        "既出军门，群臣皆惊"
+      ],
+      "explain": "出自《周亚夫军细柳》第十九、二十句：「介胄之士不拜，请以军礼见。天子为动，改容式车」。"
+    },
+    {
+      "id": "wyj_zhouyafu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "军中闻将军令，不闻天子□诏",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "于",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「不闻天子之诏」的「之」是结构助词「的」；「诏」指皇帝的命令。"
+    },
+    {
+      "id": "wyj_zhouyafu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 3,
+      "prompt": "天子□动，改容式车",
+      "answer": "为",
+      "options": [
+        "为",
+        "而",
+        "所",
+        "以",
+        "于",
+        "其"
+      ],
+      "explain": "「天子为动」的「为」表被动：天子被感动了。"
+    },
+    {
+      "id": "wyj_zhouyafu-author-1",
+      "type": "author",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 1,
+      "prompt": "《周亚夫军细柳》的作者是？",
+      "answer": "司马迁",
+      "options": [
+        "司马迁",
+        "司马光",
+        "班固",
+        "左丘明"
+      ],
+      "explain": "《周亚夫军细柳》节选自《史记·绛侯周勃世家》，西汉司马迁著。"
+    },
+    {
+      "id": "wyj_zhouyafu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "「军士吏被甲」中的「被」意思是？",
+      "answer": "通「披」，穿着（pī）",
+      "options": [
+        "通「披」，穿着（pī）",
+        "被子（bèi）",
+        "遭受",
+        "覆盖"
+      ],
+      "explain": "「被」通「披」，读 pī，穿着；句意：官兵都穿着铠甲、刀出鞘。"
+    },
+    {
+      "id": "wyj_zhouyafu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "判断：「军中闻将军令，不闻天子之诏」是《周亚夫军细柳（节选）》中的句子。",
+      "claimLine": "军中闻将军令，不闻天子之诏",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《周亚夫军细柳》：「诏」古义指皇帝发布的命令，写细柳军令之严。"
+    },
+    {
+      "id": "wyj_zhouyafu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "判断：「军士吏穿甲，锐兵刃」是《周亚夫军细柳（节选）》中的句子。",
+      "claimLine": "军士吏穿甲，锐兵刃",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「军士吏被甲，锐兵刃」；「被」通「披」读 pī，意为穿着，题句按今义改作「穿」，并非原文。"
+    },
+    {
+      "id": "wyj_zhouyafu-order-1",
+      "type": "order",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "于是天子乃按辔徐行",
+        "将军约，军中不得驱驰",
+        "亚夫乃传言开壁门",
+        "壁门士吏谓从属车骑曰"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "于是天子乃按辔徐行",
+        "将军约，军中不得驱驰",
+        "亚夫乃传言开壁门",
+        "壁门士吏谓从属车骑曰"
+      ],
+      "explain": "出自《周亚夫军细柳》：「亚夫乃传言开壁门。壁门士吏谓从属车骑曰：将军约……于是天子乃按辔徐行」。"
+    },
+    {
+      "id": "wyj_zhouyafu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "穿戴着盔甲的将士不行跪拜礼，请允许我用军礼参见。",
+      "answer": "介胄之士不拜，请以军礼见",
+      "options": [
+        "介胄之士不拜，请以军礼见",
+        "将军约，军中不得驱驰",
+        "天子为动，改容式车",
+        "此真将军矣"
+      ],
+      "explain": "对应《周亚夫军细柳》「介胄之士不拜，请以军礼见」，写周亚夫恪守军礼。"
+    },
+    {
+      "id": "wyj_zhouyafu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_zhouyafu",
+      "difficulty": 2,
+      "prompt": "汉文帝为什么称周亚夫为「真将军」？",
+      "answer": "治军严明、恪守军礼",
+      "options": [
+        "治军严明、恪守军礼",
+        "作战勇猛、屡立战功",
+        "出身名门、深得民心",
+        "善于辞令、机智过人"
+      ],
+      "explain": "出自《周亚夫军细柳》：细柳军令严整、亚夫以军礼见，文帝叹「此真将军矣」。"
+    },
+    {
+      "id": "wyj_taohuayuan-next-1",
+      "type": "next",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 1,
+      "prompt": "晋太元中，______。",
+      "answer": "武陵人捕鱼为业",
+      "options": [
+        "武陵人捕鱼为业",
+        "缘溪行",
+        "忽逢桃花林",
+        "林尽水源"
+      ],
+      "explain": "出自《桃花源记》第二句：「晋太元中，武陵人捕鱼为业」，交代时间人物。"
+    },
+    {
+      "id": "wyj_taohuayuan-next-2",
+      "type": "next",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 1,
+      "prompt": "缘溪行，______。",
+      "answer": "忘路之远近",
+      "options": [
+        "忘路之远近",
+        "忽逢桃花林",
+        "便得一山",
+        "初极狭，才通人"
+      ],
+      "explain": "出自《桃花源记》第三、四句：「缘溪行，忘路之远近」，为误入桃源埋下伏笔。"
+    },
+    {
+      "id": "wyj_taohuayuan-next-3",
+      "type": "next",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 1,
+      "prompt": "忽逢桃花林，______。",
+      "answer": "夹岸数百步",
+      "options": [
+        "夹岸数百步",
+        "中无杂树",
+        "落英缤纷",
+        "渔人甚异之"
+      ],
+      "explain": "出自《桃花源记》第六句：「忽逢桃花林，夹岸数百步」，引出桃林奇景。"
+    },
+    {
+      "id": "wyj_taohuayuan-fill-1",
+      "type": "fill",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "渔人甚异□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "所"
+      ],
+      "explain": "「渔人甚异之」的「之」代桃花林；「异」是意动用法，对……感到诧异。"
+    },
+    {
+      "id": "wyj_taohuayuan-fill-2",
+      "type": "fill",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "阡陌交□，鸡犬相闻",
+      "answer": "通",
+      "options": [
+        "通",
+        "错",
+        "往",
+        "连",
+        "接",
+        "达"
+      ],
+      "explain": "「阡陌交通」的「交通」古义为交错相通，不是今天的运输往来。"
+    },
+    {
+      "id": "wyj_taohuayuan-author-1",
+      "type": "author",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 1,
+      "prompt": "《桃花源记》的作者是？",
+      "answer": "陶渊明",
+      "options": [
+        "陶渊明",
+        "陶弘景",
+        "谢灵运",
+        "郦道元"
+      ],
+      "explain": "《桃花源记》是东晋陶渊明所作的散文名篇。"
+    },
+    {
+      "id": "wyj_taohuayuan-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "「芳草鲜美」中的「鲜美」意思是？",
+      "answer": "鲜艳美丽（古义）",
+      "options": [
+        "鲜艳美丽（古义）",
+        "味道鲜美（今义）",
+        "新鲜美好",
+        "清淡可口"
+      ],
+      "explain": "「鲜美」古义指鲜艳美丽；句意：花草鲜艳美丽，落花繁多缤纷。"
+    },
+    {
+      "id": "wyj_taohuayuan-judge-1",
+      "type": "judge",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "判断：「阡陌交通，鸡犬相闻」是《桃花源记（节选）》中的句子。",
+      "claimLine": "阡陌交通，鸡犬相闻",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《桃花源记》：「阡陌交通」，「交通」古义指交错相通，不是运输往来。"
+    },
+    {
+      "id": "wyj_taohuayuan-judge-2",
+      "type": "judge",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "判断：「阡陌相通，鸡犬相闻」是《桃花源记（节选）》中的句子。",
+      "claimLine": "阡陌相通，鸡犬相闻",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「阡陌交通」；「交通」古义为交错相通，题句按今义改作「相通」，并非原文。"
+    },
+    {
+      "id": "wyj_taohuayuan-order-1",
+      "type": "order",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "中无杂树",
+        "芳草鲜美",
+        "忽逢桃花林",
+        "夹岸数百步"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "中无杂树",
+        "芳草鲜美",
+        "忽逢桃花林",
+        "夹岸数百步"
+      ],
+      "explain": "出自《桃花源记》：「忽逢桃花林，夹岸数百步，中无杂树，芳草鲜美」。"
+    },
+    {
+      "id": "wyj_taohuayuan-trans-1",
+      "type": "trans",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 2,
+      "prompt": "花草开得鲜艳美丽。",
+      "answer": "芳草鲜美",
+      "options": [
+        "芳草鲜美",
+        "落英缤纷",
+        "土地平旷，屋舍俨然",
+        "阡陌交通，鸡犬相闻"
+      ],
+      "explain": "对应《桃花源记》「芳草鲜美」：「鲜美」古义为鲜艳美丽。"
+    },
+    {
+      "id": "wyj_taohuayuan-scene-1",
+      "type": "scene",
+      "poemId": "wyj_taohuayuan",
+      "difficulty": 1,
+      "prompt": "「黄发垂髫，并怡然自乐」写的是什么人？",
+      "answer": "老人和小孩",
+      "options": [
+        "老人和小孩",
+        "男女青年",
+        "渔人与村中来客",
+        "守关的官吏"
+      ],
+      "explain": "出自《桃花源记》：「黄发」指老人，「垂髫」指小孩，借代手法。"
+    }
+  ],
+  "skipped": []
+}

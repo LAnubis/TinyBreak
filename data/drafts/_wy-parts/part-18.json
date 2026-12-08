@@ -1,0 +1,381 @@
+{
+  "poems": [
+    {
+      "id": "wyj_tangju",
+      "genre": "wenyan",
+      "title": "唐雎不辱使命（节选）",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "胆识"],
+      "lines": [
+        "秦王怫然怒",
+        "谓唐雎曰：公亦尝闻天子之怒乎",
+        "唐雎对曰：臣未尝闻也",
+        "秦王曰：天子之怒，伏尸百万，流血千里",
+        "唐雎曰：大王尝闻布衣之怒乎",
+        "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+        "唐雎曰：此庸夫之怒也，非士之怒也",
+        "夫专诸之刺王僚也，彗星袭月",
+        "聂政之刺韩傀也，白虹贯日",
+        "要离之刺庆忌也，仓鹰击于殿上",
+        "此三子者，皆布衣之士也",
+        "怀怒未发，休祲降于天",
+        "与臣而将四矣",
+        "若士必怒，伏尸二人，流血五步",
+        "天下缟素，今日是也",
+        "挺剑而起",
+        "秦王色挠，长跪而谢之曰",
+        "先生坐，何至于此",
+        "寡人谕矣",
+        "夫韩、魏灭亡，而安陵以五十里之地存者",
+        "徒以有先生也"
+      ],
+      "pinyinLines": [
+        "qín wáng fú rán nù",
+        "wèi táng jū yuē: gōng yì cháng wén tiān zǐ zhī nù hū",
+        "táng jū duì yuē: chén wèi cháng wén yě",
+        "qín wáng yuē: tiān zǐ zhī nù, fú shī bǎi wàn, liú xuè qiān lǐ",
+        "táng jū yuē: dà wáng cháng wén bù yī zhī nù hū",
+        "qín wáng yuē: bù yī zhī nù, yì miǎn guān tú xiǎn, yǐ tóu qiāng dì ěr",
+        "táng jū yuē: cǐ yōng fū zhī nù yě, fēi shì zhī nù yě",
+        "fū zhuān zhū zhī cì wáng liáo yě, huì xīng xí yuè",
+        "niè zhèng zhī cì hán guī yě, bái hóng guàn rì",
+        "yào lí zhī cì qìng jì yě, cāng yīng jī yú diàn shàng",
+        "cǐ sān zǐ zhě, jiē bù yī zhī shì yě",
+        "huái nù wèi fā, xiū jìn jiàng yú tiān",
+        "yǔ chén ér jiāng sì yǐ",
+        "ruò shì bì nù, fú shī èr rén, liú xuè wǔ bù",
+        "tiān xià gǎo sù, jīn rì shì yě",
+        "tǐng jiàn ér qǐ",
+        "qín wáng sè náo, cháng guì ér xiè zhī yuē",
+        "xiān shēng zuò, hé zhì yú cǐ",
+        "guǎ rén yù yǐ",
+        "fū hán, wèi miè wáng, ér ān líng yǐ wǔ shí lǐ zhī dì cún zhě",
+        "tú yǐ yǒu xiān shēng yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "抢", "gloss": "碰、撞（qiāng）。「以头抢地耳」即把头往地上撞罢了。" },
+        { "word": "谢", "gloss": "古今异义：古义为道歉；「长跪而谢之」即直身跪着向唐雎道歉，不是感谢。" },
+        { "word": "缟素", "gloss": "白色丧服，名词作动词，穿丧服。「天下缟素」指秦王被杀、举国服丧。" }
+      ],
+      "translation": "秦王勃然大怒，对唐雎说：「您曾听说过天子发怒吗？」唐雎回答说：「我未曾听说过。」秦王说：「天子发怒，横尸百万，流血千里。」唐雎说：「大王曾听说过平民发怒吗？」秦王说：「平民发怒，也不过是摘掉帽子、光着脚，把头往地上撞罢了。」唐雎说：「这是平庸无能的人发怒，不是有胆识的士人发怒。专诸刺杀吴王僚时，彗星的尾巴扫过月亮；聂政刺杀韩傀时，白色长虹穿日而过；要离刺杀庆忌时，苍鹰扑到宫殿上。这三个人，都是平民中有胆识的士人，心里的愤怒还没发作出来，上天就降示了征兆，加上我，将成为四个人了。如果有胆识的士人一定要发怒，倒下的尸体只有两具，流血不过五步，天下人都要穿起丧服，就是今天了。」说着拔剑站起来。秦王变了脸色，直身跪着向唐雎道歉说：「先生请坐！哪里至于这样呢！我明白了：韩国、魏国灭亡，而安陵国却凭借五十里的土地幸存下来，只是因为有先生您啊。」",
+      "appreciation": "以「天子之怒」与「布衣之怒」针锋相对，三刺客的排比铺陈把气势推向顶点，「挺剑而起」一触即发，秦王「色挠」而谢，唐雎的胆识与不屈立于纸上。（本文为节选，录廷争高潮一段。）",
+      "sources": [
+        "识典古籍·战国策·魏策四（https://www.shidianguji.com/）",
+        "维基文库·战国策（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_caogui",
+      "genre": "wenyan",
+      "title": "曹刿论战（节选）",
+      "author": "左丘明",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "论战"],
+      "lines": [
+        "十年春，齐师伐我",
+        "公将战，曹刿请见",
+        "其乡人曰：肉食者谋之，又何间焉",
+        "刿曰：肉食者鄙，未能远谋",
+        "乃入见",
+        "问：何以战",
+        "公曰：衣食所安，弗敢专也",
+        "必以分人",
+        "对曰：小惠未遍，民弗从也",
+        "公曰：牺牲玉帛，弗敢加也",
+        "必以信",
+        "对曰：小信未孚，神弗福也",
+        "公曰：小大之狱，虽不能察",
+        "必以情",
+        "对曰：忠之属也，可以一战",
+        "战则请从"
+      ],
+      "pinyinLines": [
+        "shí nián chūn, qí shī fá wǒ",
+        "gōng jiāng zhàn, cáo guì qǐng jiàn",
+        "qí xiāng rén yuē: ròu shí zhě móu zhī, yòu hé jiān yān",
+        "guì yuē: ròu shí zhě bǐ, wèi néng yuǎn móu",
+        "nǎi rù jiàn",
+        "wèn: hé yǐ zhàn",
+        "gōng yuē: yī shí suǒ ān, fú gǎn zhuān yě",
+        "bì yǐ fēn rén",
+        "duì yuē: xiǎo huì wèi biàn, mín fú cóng yě",
+        "gōng yuē: xī shēng yù bó, fú gǎn jiā yě",
+        "bì yǐ xìn",
+        "duì yuē: xiǎo xìn wèi fú, shén fú fú yě",
+        "gōng yuē: xiǎo dà zhī yù, suī bù néng chá",
+        "bì yǐ qíng",
+        "duì yuē: zhōng zhī shǔ yě, kě yǐ yī zhàn",
+        "zhàn zé qǐng cóng"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "狱", "gloss": "古今异义：古义指诉讼事件、案件；「小大之狱」不是监狱。" },
+        { "word": "牺牲", "gloss": "古今异义：古义指祭祀用的纯色全体牲畜；「牺牲玉帛」不是为正义献身。" },
+        { "word": "可以", "gloss": "古今异义：古义为可以凭借；「可以一战」即可以凭借这个条件打一仗。" }
+      ],
+      "translation": "鲁庄公十年的春天，齐国军队攻打我们鲁国。鲁庄公将要迎战，曹刿请求拜见。他的同乡说：「当权者会谋划这件事的，你又何必参与呢？」曹刿说：「当权者目光短浅，不能深谋远虑。」于是入朝去见庄公。曹刿问：「您凭借什么作战？」庄公说：「衣食这类用来安身的东西，我不敢独自享有，一定把它分给别人。」曹刿回答说：「这种小恩小惠不能遍及百姓，老百姓是不会跟从您的。」庄公说：「祭祀用的牲畜和玉帛，我从来不敢虚报数目，一定以实情相告。」曹刿回答说：「这只是小信用，未能让神灵信服，神是不会保佑您的。」庄公说：「大大小小的案件，即使不能一一明察，也一定以实情判断。」曹刿回答说：「这是尽了职分一类的事情。可以凭借这个条件打一仗。如果作战，请允许我跟从。」",
+      "appreciation": "「肉食者鄙，未能远谋」定下论断，三问三答层层逼出「取信于民」是作战之本；「可以一战」落得斩截，全篇对话见曹刿的政治远见。（本文为节选，录战前问战一段。）",
+      "sources": [
+        "识典古籍·春秋左传正义·庄公十年（https://www.shidianguji.com/）",
+        "维基文库·左传（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_tangju-next-1",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "秦王怫然怒，______。",
+      "answer": "谓唐雎曰：公亦尝闻天子之怒乎",
+      "options": ["谓唐雎曰：公亦尝闻天子之怒乎", "挺剑而起", "寡人谕矣", "徒以有先生也"],
+      "explain": "出自《唐雎不辱使命》第二句：「秦王怫然怒，谓唐雎曰：公亦尝闻天子之怒乎」。"
+    },
+    {
+      "id": "wyj_tangju-next-2",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "唐雎曰：此庸夫之怒也，非士之怒也，______。",
+      "answer": "夫专诸之刺王僚也，彗星袭月",
+      "options": ["夫专诸之刺王僚也，彗星袭月", "聂政之刺韩傀也，白虹贯日", "要离之刺庆忌也，仓鹰击于殿上", "天下缟素，今日是也"],
+      "explain": "出自《唐雎不辱使命》第八句：「夫专诸之刺王僚也，彗星袭月」，以布衣之士的壮举作铺陈。"
+    },
+    {
+      "id": "wyj_tangju-next-3",
+      "type": "next",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "若士必怒，伏尸二人，流血五步，______。",
+      "answer": "天下缟素，今日是也",
+      "options": ["天下缟素，今日是也", "挺剑而起", "与臣而将四矣", "怀怒未发，休祲降于天"],
+      "explain": "出自《唐雎不辱使命》第十四、十五句：「若士必怒……天下缟素，今日是也」。"
+    },
+    {
+      "id": "wyj_tangju-fill-1",
+      "type": "fill",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地□",
+      "answer": "耳",
+      "options": ["耳", "也", "矣", "乎", "焉", "者"],
+      "explain": "「以头抢地耳」的「耳」相当于「罢了」，是秦王轻蔑的语气。"
+    },
+    {
+      "id": "wyj_tangju-fill-2",
+      "type": "fill",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "徒□有先生也",
+      "answer": "以",
+      "options": ["以", "因", "由", "为", "于", "之"],
+      "explain": "「徒以有先生也」的「以」是因为、凭借：只是因为有先生您啊。"
+    },
+    {
+      "id": "wyj_tangju-author-1",
+      "type": "author",
+      "poemId": "wyj_tangju",
+      "difficulty": 1,
+      "prompt": "《唐雎不辱使命》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": ["先秦", "汉", "唐", "宋"],
+      "explain": "《唐雎不辱使命》选自《战国策·魏策四》，西汉刘向编订的先秦史料。"
+    },
+    {
+      "id": "wyj_tangju-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "「长跪而谢之」中的「谢」意思是？",
+      "answer": "道歉（古义）",
+      "options": ["道歉（古义）", "感谢（今义）", "谢绝", "凋谢"],
+      "explain": "「谢」古义为道歉；句意：秦王直身跪着向唐雎道歉。"
+    },
+    {
+      "id": "wyj_tangju-judge-1",
+      "type": "judge",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "判断：「秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳」是《唐雎不辱使命（节选）》中的句子。",
+      "claimLine": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《唐雎不辱使命》：「抢」古义为碰、撞（qiāng），不是抢夺。"
+    },
+    {
+      "id": "wyj_tangju-judge-2",
+      "type": "judge",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "判断：「夫专诸之刺王僚也，白虹贯日」是《唐雎不辱使命（节选）》中的句子。",
+      "claimLine": "夫专诸之刺王僚也，白虹贯日",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「夫专诸之刺王僚也，彗星袭月」「聂政之刺韩傀也，白虹贯日」，题句张冠李戴，并非原文。"
+    },
+    {
+      "id": "wyj_tangju-order-1",
+      "type": "order",
+      "poemId": "wyj_tangju",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["要离之刺庆忌也，仓鹰击于殿上", "此三子者，皆布衣之士也", "夫专诸之刺王僚也，彗星袭月", "聂政之刺韩傀也，白虹贯日"],
+      "answer": [2, 3, 0, 1],
+      "options": ["要离之刺庆忌也，仓鹰击于殿上", "此三子者，皆布衣之士也", "夫专诸之刺王僚也，彗星袭月", "聂政之刺韩傀也，白虹贯日"],
+      "explain": "出自《唐雎不辱使命》：「夫专诸之刺王僚也……聂政之刺韩傀也……要离之刺庆忌也……此三子者，皆布衣之士也」。"
+    },
+    {
+      "id": "wyj_tangju-trans-1",
+      "type": "trans",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "平民发怒，也不过是摘掉帽子、光着脚，用头撞地罢了。",
+      "answer": "秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳",
+      "options": ["秦王曰：布衣之怒，亦免冠徒跣，以头抢地耳", "唐雎曰：此庸夫之怒也，非士之怒也", "天下缟素，今日是也", "秦王怫然怒"],
+      "explain": "对应《唐雎不辱使命》「布衣之怒，亦免冠徒跣，以头抢地耳」：「抢」即撞。"
+    },
+    {
+      "id": "wyj_tangju-scene-1",
+      "type": "scene",
+      "poemId": "wyj_tangju",
+      "difficulty": 2,
+      "prompt": "唐雎列举专诸、聂政、要离三个刺客的用意是什么？",
+      "answer": "证明布衣之怒可以震慑甚至刺杀君王",
+      "options": ["证明布衣之怒可以震慑甚至刺杀君王", "讲述历史故事凑篇幅", "夸耀自己结交的朋友", "劝秦王学习刺客"],
+      "explain": "出自《唐雎不辱使命》：「此三子者，皆布衣之士也……与臣而将四矣」，以壮士之威反压秦王。"
+    },
+    {
+      "id": "wyj_caogui-next-1",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "十年春，齐师伐我，______。",
+      "answer": "公将战，曹刿请见",
+      "options": ["公将战，曹刿请见", "乃入见", "战则请从", "必以情"],
+      "explain": "出自《曹刿论战》第二句：「十年春，齐师伐我。公将战，曹刿请见」。"
+    },
+    {
+      "id": "wyj_caogui-next-2",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "刿曰：肉食者鄙，未能远谋，______。",
+      "answer": "乃入见",
+      "options": ["乃入见", "问：何以战", "战则请从", "必以分人"],
+      "explain": "出自《曹刿论战》第五句：「刿曰：肉食者鄙，未能远谋。乃入见」。"
+    },
+    {
+      "id": "wyj_caogui-next-3",
+      "type": "next",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "对曰：忠之属也，可以一战，______。",
+      "answer": "战则请从",
+      "options": ["战则请从", "必以情", "对曰：小信未孚，神弗福也", "必以信"],
+      "explain": "出自《曹刿论战》末句：「对曰：忠之属也，可以一战。战则请从」。"
+    },
+    {
+      "id": "wyj_caogui-fill-1",
+      "type": "fill",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "必□情",
+      "answer": "以",
+      "options": ["以", "按", "据", "因", "由", "依"],
+      "explain": "「必以情」的「以」是介词，按、根据——一定按照实情来处理（「情」即实情）。"
+    },
+    {
+      "id": "wyj_caogui-fill-2",
+      "type": "fill",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "其乡人曰：肉食者谋之，又何间□",
+      "answer": "焉",
+      "options": ["焉", "也", "乎", "者", "矣", "耳"],
+      "explain": "「又何间焉」的「焉」是句末语气词；「间」读 jiàn，参与。"
+    },
+    {
+      "id": "wyj_caogui-author-1",
+      "type": "author",
+      "poemId": "wyj_caogui",
+      "difficulty": 1,
+      "prompt": "《曹刿论战》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": ["先秦", "汉", "唐", "宋"],
+      "explain": "《曹刿论战》选自《左传·庄公十年》，相传为春秋时期鲁国史官左丘明所写。"
+    },
+    {
+      "id": "wyj_caogui-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "「小大之狱」中的「狱」意思是？",
+      "answer": "诉讼事件、案件（古义）",
+      "options": ["诉讼事件、案件（古义）", "监狱（今义）", "罪犯", "刑罚"],
+      "explain": "「狱」古义指诉讼事件、案件；句意：大大小小的案件。"
+    },
+    {
+      "id": "wyj_caogui-judge-1",
+      "type": "judge",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "判断：「公曰：牺牲玉帛，弗敢加也」是《曹刿论战（节选）》中的句子。",
+      "claimLine": "公曰：牺牲玉帛，弗敢加也",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《曹刿论战》：「牺牲」古义指祭祀用的纯色全体牲畜，不是为正义献身。"
+    },
+    {
+      "id": "wyj_caogui-judge-2",
+      "type": "judge",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "判断：「对曰：忠之属也，能够一战」是《曹刿论战（节选）》中的句子。",
+      "claimLine": "对曰：忠之属也，能够一战",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「可以一战」；「可以」古义为可以凭借（这个条件），题句按今义改作「能够」，并非原文。"
+    },
+    {
+      "id": "wyj_caogui-order-1",
+      "type": "order",
+      "poemId": "wyj_caogui",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["对曰：小惠未遍，民弗从也", "公曰：牺牲玉帛，弗敢加也", "公曰：衣食所安，弗敢专也", "必以分人"],
+      "answer": [2, 3, 0, 1],
+      "options": ["对曰：小惠未遍，民弗从也", "公曰：牺牲玉帛，弗敢加也", "公曰：衣食所安，弗敢专也", "必以分人"],
+      "explain": "出自《曹刿论战》：「公曰：衣食所安，弗敢专也，必以分人。对曰：小惠未遍……公曰：牺牲玉帛」。"
+    },
+    {
+      "id": "wyj_caogui-trans-1",
+      "type": "trans",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "也一定根据实情来处理。",
+      "answer": "必以情",
+      "options": ["必以情", "必以分人", "必以信", "战则请从"],
+      "explain": "对应《曹刿论战》「必以情」：「情」即实情，是曹刿认可的取信于民之举。"
+    },
+    {
+      "id": "wyj_caogui-scene-1",
+      "type": "scene",
+      "poemId": "wyj_caogui",
+      "difficulty": 2,
+      "prompt": "曹刿认为可以作战（取信于民）的根本是什么？",
+      "answer": "小大之狱，虽不能察，必以情",
+      "options": ["小大之狱，虽不能察，必以情", "衣食所安，必以分人", "牺牲玉帛，必以信", "肉食者谋之"],
+      "explain": "出自《曹刿论战》：「忠之属也，可以一战」——公正断案、取信于民才是作战之本。"
+    }
+  ],
+  "skipped": []
+}

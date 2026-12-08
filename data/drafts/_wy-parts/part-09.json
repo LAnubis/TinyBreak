@@ -1,0 +1,373 @@
+{
+  "poems": [
+    {
+      "id": "wyj_shengyu",
+      "genre": "wenyan",
+      "title": "生于忧患，死于安乐",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "治国"],
+      "lines": [
+        "舜发于畎亩之中",
+        "傅说举于版筑之间",
+        "胶鬲举于鱼盐之中，管夷吾举于士",
+        "孙叔敖举于海，百里奚举于市",
+        "故天将降大任于是人也",
+        "必先苦其心志",
+        "劳其筋骨，饿其体肤",
+        "空乏其身，行拂乱其所为",
+        "所以动心忍性，曾益其所不能",
+        "人恒过，然后能改",
+        "困于心，衡于虑，而后作",
+        "征于色，发于声，而后喻",
+        "入则无法家拂士",
+        "出则无敌国外患者",
+        "国恒亡",
+        "然后知生于忧患而死于安乐也"
+      ],
+      "pinyinLines": [
+        "shùn fā yú quǎn mǔ zhī zhōng",
+        "fù yuè jǔ yú bǎn zhù zhī jiān",
+        "jiāo gé jǔ yú yán yán zhī zhōng, guǎn yí wú jǔ yú shì",
+        "sūn shū áo jǔ yú hǎi, bǎi lǐ xī jǔ yú shì",
+        "gù tiān jiāng jiàng dà rèn yú shì rén yě",
+        "bì xiān kǔ qí xīn zhì",
+        "láo qí jīn gǔ, è qí tǐ fū",
+        "kōng fá qí shēn, xíng fú luàn qí suǒ wéi",
+        "suǒ yǐ dòng xīn rěn xìng, zēng yì qí suǒ bù néng",
+        "rén héng guò, rán hòu néng gǎi",
+        "kùn yú xīn, héng yú lǜ, ér hòu zuò",
+        "zhēng yú sè, fā yú shēng, ér hòu yù",
+        "rù zé wú fǎ jiā bì shì",
+        "chū zé wú dí guó wài huàn zhě",
+        "guó héng wáng",
+        "rán hòu zhī shēng yú yōu huàn ér sǐ yú ān lè yě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "发", "gloss": "古今异义：古义为兴起、被任用；「舜发于畎亩之中」即舜从田野中被起用。" },
+        { "word": "衡", "gloss": "通「横」，梗塞、不顺。「困于心，衡于虑」即内心忧困、思虑堵塞。" },
+        { "word": "过", "gloss": "古今异义：古义为犯错误；「人恒过，然后能改」即人常常犯错，然后才能改正。" }
+      ],
+      "translation": "舜从田野中被起用，傅说从筑墙的劳役中被选拔，胶鬲从鱼盐贩子中被举用，管夷吾从狱官手中获释被录用，孙叔敖从隐居的海边被任用，百里奚从市井之间被赎回录用。所以，上天将要下达重大使命给这样的人，一定要先使他的内心痛苦，使他的筋骨劳累，使他经受饥饿之苦，使他身处贫困之中，使他做事不顺，用这些来使他的心受到震撼、性格坚忍起来，增加他所不具备的能力。一个人常常犯错误，然后才能改正；内心忧困、思虑堵塞，然后才能有所作为；（想法）表现在脸色上、流露在言谈中，才能被人了解。（一个国家）在国内没有守法度的大臣和辅佐的贤士，在国外没有势力相当的国家和外来的祸患，这个国家常常会灭亡。这样以后就会明白：常处忧愁祸患之中可以使人生存，常处安逸快乐之中可以使人死亡。",
+      "appreciation": "先以六位贤人起例，再推「生于忧患，死于安乐」之理：个人成才与国家存亡两面论证，排比层递，气势充沛，是《孟子》论辩的典范。",
+      "sources": [
+        "识典古籍·孟子注疏·告子下（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_dedao",
+      "genre": "wenyan",
+      "title": "得道多助，失道寡助",
+      "author": "孟子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": ["文言散文", "治国"],
+      "lines": [
+        "天时不如地利，地利不如人和",
+        "三里之城，七里之郭",
+        "环而攻之而不胜",
+        "夫环而攻之，必有得天时者矣",
+        "然而不胜者，是天时不如地利也",
+        "城非不高也，池非不深也",
+        "兵革非不坚利也，米粟非不多也",
+        "委而去之，是地利不如人和也",
+        "故曰",
+        "域民不以封疆之界",
+        "固国不以山溪之险",
+        "威天下不以兵革之利",
+        "得道者多助，失道者寡助",
+        "寡助之至，亲戚畔之",
+        "多助之至，天下顺之",
+        "以天下之所顺，攻亲戚之所畔",
+        "故君子有不战，战必胜矣"
+      ],
+      "pinyinLines": [
+        "tiān shí bù rú dì lì, dì lì bù rú rén hé",
+        "sān lǐ zhī chéng, qī lǐ zhī guō",
+        "huán ér gōng zhī ér bù shèng",
+        "fū huán ér gōng zhī, bì yǒu dé tiān shí zhě yǐ",
+        "rán ér bù shèng zhě, shì tiān shí bù rú dì lì yě",
+        "chéng fēi bù gāo yě, chí fēi bù shēn yě",
+        "bīng gé fēi bù jiān lì yě, mǐ sù fēi bù duō yě",
+        "wěi ér qù zhī, shì dì lì bù rú rén hé yě",
+        "gù yuē",
+        "yù mín bù yǐ fēng jiāng zhī jiè",
+        "gù guó bù yǐ shān xī zhī xiǎn",
+        "wēi tiān xià bù yǐ bīng gé zhī lì",
+        "dé dào zhě duō zhù, shī dào zhě guǎ zhù",
+        "guǎ zhù zhī zhì, qīn qī pàn zhī",
+        "duō zhù zhī zhì, tiān xià shùn zhī",
+        "yǐ tiān xià zhī suǒ shùn, gōng qīn qī zhī suǒ pàn",
+        "gù jūn zǐ yǒu bù zhàn, zhàn bì shèng yǐ"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "池", "gloss": "古今异义：古义指护城河；「池非不深也」不是池塘。" },
+        { "word": "亲戚", "gloss": "古今异义：古义指内外亲属，包括父母兄弟等；今义专指有婚姻关系的家庭。" },
+        { "word": "畔", "gloss": "通「叛」，背叛。「亲戚畔之」即内外亲属都背叛他。" }
+      ],
+      "translation": "有利于作战的天气时令比不上有利于作战的地理形势，有利于作战的地理形势比不上人心所向、内部团结。（比如一座）内城三里、外城七里的小城，包围起来攻打却不能取胜。包围起来攻打它，一定有得到有利天气的时候；可是不能取胜，这是因为天气时令比不上地理形势啊。（再比如）城墙不是不高，护城河不是不深，武器装备不是不精良，粮食供给不是不多，（守城一方）却弃城逃跑，这是因为地理形势比不上人心所向啊。所以说：使人民定居下来不能靠划定边疆的界限，巩固国防不能靠山河的险要，威慑天下不能靠武器的锐利。能行仁政的君主，帮助他的人就多；不行仁政的君主，帮助他的人就少。帮助他的人少到极点，内外亲属都会背叛他；帮助他的人多到极点，天下人都会归顺他。凭着天下归顺的条件去攻打那连亲属都背叛的君主，所以能行仁政的君子要么不战，战就一定能胜利。",
+      "appreciation": "开篇「天时不如地利，地利不如人和」即中心论点，攻守两层例证层层推进，末以「得道多助」把胜负归结为人心向背，气势雄浑而逻辑严密。",
+      "sources": [
+        "识典古籍·孟子注疏·公孙丑下（https://www.shidianguji.com/）",
+        "维基文库·孟子（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_shengyu-next-1",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "舜发于畎亩之中，______。",
+      "answer": "傅说举于版筑之间",
+      "options": ["傅说举于版筑之间", "故天将降大任于是人也", "国恒亡", "人恒过，然后能改"],
+      "explain": "出自《生于忧患，死于安乐》第二句：「舜发于畎亩之中，傅说举于版筑之间」，排比起例。"
+    },
+    {
+      "id": "wyj_shengyu-next-2",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "故天将降大任于是人也，______。",
+      "answer": "必先苦其心志",
+      "options": ["必先苦其心志", "劳其筋骨，饿其体肤", "所以动心忍性，曾益其所不能", "征于色，发于声，而后喻"],
+      "explain": "出自《生于忧患，死于安乐》第六句：「故天将降大任于是人也，必先苦其心志」。"
+    },
+    {
+      "id": "wyj_shengyu-next-3",
+      "type": "next",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "入则无法家拂士，______。",
+      "answer": "出则无敌国外患者",
+      "options": ["出则无敌国外患者", "国恒亡", "然后知生于忧患而死于安乐也", "困于心，衡于虑，而后作"],
+      "explain": "出自《生于忧患，死于安乐》第十三、十四句：「入则无法家拂士，出则无敌国外患者」。"
+    },
+    {
+      "id": "wyj_shengyu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "困□心，衡于虑，而后作",
+      "answer": "于",
+      "options": ["于", "以", "而", "其", "者", "之"],
+      "explain": "「困于心，衡于虑」的「于」是介词，引出对象：在内心忧困。"
+    },
+    {
+      "id": "wyj_shengyu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "必先苦□心志",
+      "answer": "其",
+      "options": ["其", "之", "以", "而", "者", "所"],
+      "explain": "「必先苦其心志」的「其」代「是人」；「苦」是使动用法，使……痛苦。"
+    },
+    {
+      "id": "wyj_shengyu-author-1",
+      "type": "author",
+      "poemId": "wyj_shengyu",
+      "difficulty": 1,
+      "prompt": "《生于忧患，死于安乐》的作者是？",
+      "answer": "孟子",
+      "options": ["孟子", "孔子", "荀子", "墨子"],
+      "explain": "《生于忧患，死于安乐》选自《孟子·告子下》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_shengyu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "「人恒过」中的「过」意思是？",
+      "answer": "犯错误（古义）",
+      "options": ["犯错误（古义）", "经过（今义）", "过分", "拜访"],
+      "explain": "「过」古义为犯错误；句意：一个人常常犯错误，然后才能改正。"
+    },
+    {
+      "id": "wyj_shengyu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "判断：「人恒过，然后能改」是《生于忧患，死于安乐》中的句子。",
+      "claimLine": "人恒过，然后能改",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《生于忧患，死于安乐》：「人恒过，然后能改」，「过」古义为犯错误。"
+    },
+    {
+      "id": "wyj_shengyu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "判断：「人恒错，然后能改」是《生于忧患，死于安乐》中的句子。",
+      "claimLine": "人恒错，然后能改",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「人恒过，然后能改」；「过」古义为犯错误，题句按今义改作「错」，并非原文。"
+    },
+    {
+      "id": "wyj_shengyu-order-1",
+      "type": "order",
+      "poemId": "wyj_shengyu",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["困于心，衡于虑，而后作", "征于色，发于声，而后喻", "人恒过，然后能改", "国恒亡"],
+      "answer": [2, 0, 1, 3],
+      "options": ["困于心，衡于虑，而后作", "征于色，发于声，而后喻", "人恒过，然后能改", "国恒亡"],
+      "explain": "出自《生于忧患，死于安乐》：「人恒过，然后能改；困于心……而后作；征于色……而后喻……国恒亡」。"
+    },
+    {
+      "id": "wyj_shengyu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "用这些来使他内心震撼、性格坚忍，增加他所不具备的能力。",
+      "answer": "所以动心忍性，曾益其所不能",
+      "options": ["所以动心忍性，曾益其所不能", "必先苦其心志", "空乏其身，行拂乱其所为", "人恒过，然后能改"],
+      "explain": "对应《生于忧患，死于安乐》「所以动心忍性，曾益其所不能」：「曾」同「增」。"
+    },
+    {
+      "id": "wyj_shengyu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_shengyu",
+      "difficulty": 2,
+      "prompt": "文章列举舜、傅说等六人的共同经历是什么？",
+      "answer": "都曾在困苦中被起用",
+      "options": ["都曾在困苦中被起用", "都出身诸侯王侯之家", "都以战功封侯拜相", "都隐居山林不出"],
+      "explain": "出自《生于忧患，死于安乐》开篇排比：六人皆「发」「举」于卑微困苦之中。"
+    },
+    {
+      "id": "wyj_dedao-next-1",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "天时不如地利，地利不如人和，______。",
+      "answer": "三里之城，七里之郭",
+      "options": ["三里之城，七里之郭", "环而攻之而不胜", "故曰", "故君子有不战，战必胜矣"],
+      "explain": "出自《得道多助，失道寡助》第二句：「三里之城，七里之郭」，转入例证。"
+    },
+    {
+      "id": "wyj_dedao-next-2",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "域民不以封疆之界，______。",
+      "answer": "固国不以山溪之险",
+      "options": ["固国不以山溪之险", "威天下不以兵革之利", "得道者多助，失道者寡助", "天时不如地利，地利不如人和"],
+      "explain": "出自《得道多助，失道寡助》第十、十一句：「域民不以封疆之界，固国不以山溪之险」。"
+    },
+    {
+      "id": "wyj_dedao-next-3",
+      "type": "next",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "得道者多助，失道者寡助，______。",
+      "answer": "寡助之至，亲戚畔之",
+      "options": ["寡助之至，亲戚畔之", "多助之至，天下顺之", "以天下之所顺，攻亲戚之所畔", "委而去之，是地利不如人和也"],
+      "explain": "出自《得道多助，失道寡助》第十三、十四句：「得道者多助，失道者寡助。寡助之至，亲戚畔之」。"
+    },
+    {
+      "id": "wyj_dedao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "固国不□山溪之险",
+      "answer": "以",
+      "options": ["以", "于", "因", "据", "凭", "恃"],
+      "explain": "「域民不以封疆之界」三句排比，「以」都是「凭借、靠」的意思。"
+    },
+    {
+      "id": "wyj_dedao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "环而攻之□不胜",
+      "answer": "而",
+      "options": ["而", "则", "其", "以", "之", "者"],
+      "explain": "「环而攻之而不胜」连用两个「而」：前一个表修饰，后一个表转折。"
+    },
+    {
+      "id": "wyj_dedao-author-1",
+      "type": "author",
+      "poemId": "wyj_dedao",
+      "difficulty": 1,
+      "prompt": "《得道多助，失道寡助》的作者是？",
+      "answer": "孟子",
+      "options": ["孟子", "老子", "韩非子", "庄子"],
+      "explain": "《得道多助，失道寡助》选自《孟子·公孙丑下》，战国孟子及其弟子著。"
+    },
+    {
+      "id": "wyj_dedao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "「池非不深也」中的「池」意思是？",
+      "answer": "护城河（古义）",
+      "options": ["护城河（古义）", "池塘（今义）", "水池", "湖泊"],
+      "explain": "「池」古义指护城河；句意：城墙不是不高，护城河不是不深。"
+    },
+    {
+      "id": "wyj_dedao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "判断：「寡助之至，亲戚畔之」是《得道多助，失道寡助》中的句子。",
+      "claimLine": "寡助之至，亲戚畔之",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《得道多助，失道寡助》：「亲戚」古义指内外亲属，「畔」通「叛」。"
+    },
+    {
+      "id": "wyj_dedao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "判断：「城非不高也，塘非不深也」是《得道多助，失道寡助》中的句子。",
+      "claimLine": "城非不高也，塘非不深也",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「城非不高也，池非不深也」；「池」古义指护城河，题句按今义改作「塘」，并非原文。"
+    },
+    {
+      "id": "wyj_dedao-order-1",
+      "type": "order",
+      "poemId": "wyj_dedao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["威天下不以兵革之利", "得道者多助，失道者寡助", "域民不以封疆之界", "固国不以山溪之险"],
+      "answer": [2, 3, 0, 1],
+      "options": ["威天下不以兵革之利", "得道者多助，失道者寡助", "域民不以封疆之界", "固国不以山溪之险"],
+      "explain": "出自《得道多助，失道寡助》：「域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利」。"
+    },
+    {
+      "id": "wyj_dedao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "使人民定居下来，不能靠划定边疆的界限。",
+      "answer": "域民不以封疆之界",
+      "options": ["域民不以封疆之界", "固国不以山溪之险", "威天下不以兵革之利", "故曰"],
+      "explain": "对应《得道多助，失道寡助》「域民不以封疆之界」：「域」名词作动词，限制。"
+    },
+    {
+      "id": "wyj_dedao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_dedao",
+      "difficulty": 2,
+      "prompt": "「三里之城，七里之郭，环而攻之而不胜」证明了什么观点？",
+      "answer": "天时不如地利",
+      "options": ["天时不如地利", "地利不如人和", "得道者多助", "君子战必胜"],
+      "explain": "出自《得道多助，失道寡助》：小城环攻不胜，是「天时不如地利」的例证。"
+    }
+  ],
+  "skipped": []
+}

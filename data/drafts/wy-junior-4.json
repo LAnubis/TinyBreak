@@ -1,0 +1,1911 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_xiaoshitan",
+      "genre": "wenyan",
+      "title": "小石潭记（节选）",
+      "author": "柳宗元",
+      "dynasty": "唐",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "从小丘西行百二十步",
+        "隔篁竹，闻水声",
+        "如鸣珮环",
+        "心乐之",
+        "伐竹取道，下见小潭",
+        "水尤清冽",
+        "全石以为底",
+        "近岸，卷石底以出",
+        "青树翠蔓，蒙络摇缀，参差披拂",
+        "潭中鱼可百许头",
+        "皆若空游无所依",
+        "日光下澈，影布石上",
+        "佁然不动",
+        "俶尔远逝",
+        "往来翕忽，似与游者相乐",
+        "潭西南而望",
+        "斗折蛇行，明灭可见",
+        "其岸势犬牙差互，不可知其源",
+        "坐潭上，四面竹树环合",
+        "寂寥无人，凄神寒骨",
+        "悄怆幽邃",
+        "以其境过清，不可久居，乃记之而去"
+      ],
+      "pinyinLines": [
+        "cóng xiǎo qiū xī xíng bǎi èr shí bù",
+        "gé huáng zhú, wén shuǐ shēng",
+        "rú míng pèi huán",
+        "xīn lè zhī",
+        "fá zhú qǔ dào, xià jiàn xiǎo tán",
+        "shuǐ yóu qīng liè",
+        "quán shí yǐ wéi dǐ",
+        "jìn àn, juǎn shí dǐ yǐ chū",
+        "qīng shù cuì màn, méng luò yáo zhuì, cēn cī pī fú",
+        "tán zhōng yú kě bǎi xǔ tóu",
+        "jiē ruò kōng yóu wú suǒ yī",
+        "rì guāng xià chè, yǐng bù shí shàng",
+        "yǐ rán bù dòng",
+        "chù ěr yuǎn shì",
+        "wǎng lái xī hū, sì yǔ yóu zhě xiāng lè",
+        "tán xī nán ér wàng",
+        "dǒu zhé shé xíng, míng miè kě jiàn",
+        "qí àn shì quǎn yá cī hù, bù kě zhī qí yuán",
+        "zuò tán shàng, sì miàn zhú shù huán hé",
+        "jì liáo wú rén, qī shén hán gǔ",
+        "qiāo chuàng yōu suì",
+        "yǐ qí jìng guò qīng, bù kě jiǔ jū, nǎi jì zhī ér qù"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "乐",
+          "gloss": "意动用法，以……为乐。「心乐之」即心里为之高兴。"
+        },
+        {
+          "word": "可、许",
+          "gloss": "「可」大约，「许」表示约数。「潭中鱼可百许头」即大约有一百来头。"
+        },
+        {
+          "word": "清",
+          "gloss": "古今异义：古义为凄清、冷清；「以其境过清」即因为环境过于凄清。"
+        }
+      ],
+      "translation": "从小丘向西走一百二十步，隔着竹林，听到水声，好像玉佩玉环碰撞的声音，心里为之高兴。砍倒竹子开辟出道路，往下看见一个小潭，水格外清凉。潭以整块石头为底，靠近岸边，石底周边翻卷出来。青葱的树木、翠绿的藤蔓，覆盖缠绕、摇动下垂，参差不齐随风飘拂。潭中的鱼大约有一百来头，都好像在空中游动没有什么依托，阳光照到水底，鱼的影子映在石头上。鱼静止不动，忽然又向远处游去，来来往往轻快敏捷，好像在跟游人逗乐。向潭的西南方向望去，溪水像北斗星那样曲折、像蛇那样蜿蜒前行，时隐时现。溪岸的形状像狗的牙齿那样交错不齐，不能知道它的源头。坐在潭边，四面被竹子树木环绕着，寂静空旷没有别人，使人感到心神凄凉、寒气透骨，幽静深远。因为这里环境过于凄清，不可以久留，就记下这番景致离开了。",
+      "appreciation": "移步换景：闻水声而乐，见游鱼而乐，末段竹树环合、悄怆幽邃一转，「乐」尽「忧」来；「皆若空游无所依」写水之清，全篇以「清」字为骨。（本文为节选，略去「为坻，为屿，为嵁，为岩」一节。）",
+      "sources": [
+        "识典古籍·柳河东集·小石潭记（https://www.shidianguji.com/）",
+        "维基文库·柳河东集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_hezhouji",
+      "genre": "wenyan",
+      "title": "核舟记（节选）",
+      "author": "魏学洢",
+      "dynasty": "明",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "技艺"
+      ],
+      "lines": [
+        "明有奇巧人曰王叔远",
+        "能以径寸之木",
+        "为宫室、器皿、人物",
+        "以至鸟兽、木石",
+        "罔不因势象形，各具情态",
+        "尝贻余核舟一",
+        "盖大苏泛赤壁云",
+        "舟首尾长约八分有奇，高可二黍许",
+        "中轩敞者为舱，箬篷覆之",
+        "旁开小窗，左右各四",
+        "启窗而观，雕栏相望焉",
+        "船头坐三人",
+        "中峨冠而多髯者为东坡",
+        "佛印居右，鲁直居左",
+        "苏黄共阅一手卷",
+        "东坡右手执卷端，左手抚鲁直背",
+        "鲁直左手执卷末，右手指卷，如有所语",
+        "其两膝相比者，各隐卷底衣褶中",
+        "佛印绝类弥勒，袒胸露乳，矫首昂视",
+        "神情与苏黄不属",
+        "而计其长，曾不盈寸"
+      ],
+      "pinyinLines": [
+        "míng yǒu qí qiǎo rén yuē wáng shū yuǎn",
+        "néng yǐ jìng cùn zhī mù",
+        "wéi gōng shì, qì mǐn, rén wù",
+        "yǐ zhì niǎo shòu, mù shí",
+        "wǎng bù yīn shì xiàng xíng, gè jù qíng tài",
+        "cháng yí yú hé zhōu yī",
+        "gài dà sū fàn chì bì yún",
+        "zhōu shǒu wěi cháng yuē bā fēn yǒu jī, gāo kě èr shǔ xǔ",
+        "zhōng xuān chǎng zhě wéi cāng, ruò péng fù zhī",
+        "páng kāi xiǎo chuāng, zuǒ yòu gè sì",
+        "qǐ chuāng ér guān, diāo lán xiāng wàng yān",
+        "chuán tóu zuò sān rén",
+        "zhōng é guān ér duō rán zhě wéi dōng pō",
+        "fó yìn jū yòu, lǔ zhí jū zuǒ",
+        "sū huáng gòng yuè yī shǒu juàn",
+        "dōng pō yòu shǒu zhí juǎn duān, zuǒ shǒu fǔ lǔ zhí bèi",
+        "lǔ zhí zuǒ shǒu zhí juǎn mò, yòu shǒu zhǐ juàn, rú yǒu suǒ yǔ",
+        "qí liǎng xī xiāng bǐ zhě, gè yǐn juǎn dǐ yī zhě zhōng",
+        "fó yìn jué lèi mí lù, tǎn xiōng lù rǔ, jiǎo shǒu áng shì",
+        "shén qíng yǔ sū huáng bù shǔ",
+        "ér jì qí cháng, zēng bù yíng cùn"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "贻",
+          "gloss": "赠。「尝贻余核舟一」即（他）曾经赠给我一只核舟。"
+        },
+        {
+          "word": "比",
+          "gloss": "古今异义：古义为靠近；「其两膝相比者」即他们互相靠近的两膝。"
+        },
+        {
+          "word": "曾不盈寸",
+          "gloss": "竟然不满一寸。曾（zēng），竟然；盈，满。极写核舟之小。"
+        }
+      ],
+      "translation": "明朝有个手艺奇妙精巧的人叫王叔远，能用直径一寸的木头，雕刻出宫殿、器具、人物，以至飞鸟走兽、树木石头，没有一件不是就着木头原来的样子雕刻成各种形状的，各有各的神情姿态。他曾经赠给我一只核舟，刻的是苏东坡泛舟游赤壁的情景。核舟从头到尾长约八分多，高约两粒黍子。中间高起而宽敞的部分是船舱，用箬竹叶做的船篷盖着它。旁边开着小窗，左右各四扇。打开窗子来看，雕刻着花纹的栏杆左右相对。船头坐着三个人，中间戴着高高的帽子、胡须浓密的是苏东坡，佛印在右边，黄鲁直在左边。苏、黄二人同看一幅手卷。东坡右手拿着手卷的右端，左手抚着鲁直的背；鲁直左手拿着手卷的左端，右手指着手卷，好像在说着什么。他们互相靠近的两膝，各自隐藏在手卷下面的衣褶里。佛印极像弥勒佛，敞开胸膛露出乳肚，抬头仰望，神情和苏、黄不相类似。可是计算它的长度，竟然还不满一寸。",
+      "appreciation": "以寸木写千秋：总写王叔远「因势象形」之巧，再以船舱、窗联、船头三人一一摹刻，苏黄共阅、佛印昂视，各具情态；「曾不盈寸」与人物须眉毕现形成惊叹张力。（本文为节选，略去船尾舟子与船背题名。）",
+      "sources": [
+        "维基文库·核舟记（https://zh.wikisource.org/）",
+        "识典古籍·魏子敬遗集·核舟记（https://www.shidianguji.com/）"
+      ]
+    },
+    {
+      "id": "wyj_beiming",
+      "genre": "wenyan",
+      "title": "北冥有鱼",
+      "author": "庄子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "想象"
+      ],
+      "lines": [
+        "北冥有鱼",
+        "其名为鲲",
+        "鲲之大，不知其几千里也",
+        "化而为鸟",
+        "其名为鹏",
+        "鹏之背，不知其几千里也",
+        "怒而飞",
+        "其翼若垂天之云",
+        "是鸟也，海运则将徙于南冥",
+        "南冥者，天池也",
+        "鹏之徙于南冥也",
+        "水击三千里",
+        "抟扶摇而上者九万里",
+        "去以六月息者也",
+        "野马也，尘埃也",
+        "生物之以息相吹也",
+        "天之苍苍",
+        "其正色邪",
+        "其远而无所至极邪",
+        "其视下也",
+        "亦若是则已矣"
+      ],
+      "pinyinLines": [
+        "běi míng yǒu yú",
+        "qí míng wéi kūn",
+        "kūn zhī dà, bù zhī qí jǐ qiān lǐ yě",
+        "huà ér wéi niǎo",
+        "qí míng wéi péng",
+        "péng zhī bèi, bù zhī qí jǐ qiān lǐ yě",
+        "nù ér fēi",
+        "qí yì ruò chuí tiān zhī yún",
+        "shì niǎo yě, hǎi yùn zé jiāng xǐ yú nán míng",
+        "nán míng zhě, tiān chí yě",
+        "péng zhī xǐ yú nán míng yě",
+        "shuǐ jī sān qiān lǐ",
+        "tuán fú yáo ér shàng zhě jiǔ wàn lǐ",
+        "qù yǐ liù yuè xī zhě yě",
+        "yě mǎ yě, chén āi yě",
+        "shēng wù zhī yǐ xī xiāng chuī yě",
+        "tiān zhī cāng cāng",
+        "qí zhèng sè yé",
+        "qí yuǎn ér wú suǒ zhì jí yé",
+        "qí shì xià yě",
+        "yì ruò shì zé yǐ yǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "冥",
+          "gloss": "通「溟」，大海。「北冥有鱼」即北海里有一条鱼。"
+        },
+        {
+          "word": "怒",
+          "gloss": "古今异义：古义为振奋，这里指用力鼓动翅膀；「怒而飞」不是发怒。"
+        },
+        {
+          "word": "抟",
+          "gloss": "盘旋飞翔。「抟扶摇而上者九万里」即乘着旋风盘旋飞上九万里的高空。"
+        }
+      ],
+      "translation": "北海里有一条鱼，它的名字叫鲲。鲲的体积巨大，不知道有几千里；变化成为鸟，它的名字叫鹏。鹏的脊背，不知道有几千里；当它用力鼓动翅膀而飞起的时候，那展开的双翅就像悬挂在天空的云。这只鸟啊，海动风起时就将迁往南海。南海，是天然形成的大池。大鹏迁往南海的时候，翅膀击打水面激起三千里的浪涛，乘着旋风盘旋飞上九万里的高空，凭借着六月的大风离开。山野中的雾气，空气中的尘埃，都是生物用气息吹拂的结果。天色深蓝，是它真正的颜色吗？还是因为天空高远而看不到尽头呢？大鹏从高空往下看，也不过像这样罢了。",
+      "appreciation": "《逍遥游》开篇以极度夸张的鲲鹏立象：几千里之体、九万里之程，气势磅礴；「野马也，尘埃也」由大入小，末以「天之苍苍」的追问收束，想象与哲思并举。（本文为节选，略去齐谐志怪一节。）",
+      "sources": [
+        "识典古籍·庄子·逍遥游（https://www.shidianguji.com/）",
+        "维基文库·庄子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_haoliang",
+      "genre": "wenyan",
+      "title": "庄子与惠子游于濠梁之上",
+      "author": "庄子",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "论辩"
+      ],
+      "lines": [
+        "庄子与惠子游于濠梁之上",
+        "庄子曰：鯈鱼出游从容",
+        "是鱼之乐也",
+        "惠子曰：子非鱼",
+        "安知鱼之乐",
+        "庄子曰：子非我",
+        "安知我不知鱼之乐",
+        "惠子曰：我非子",
+        "固不知子矣",
+        "子固非鱼也",
+        "子之不知鱼之乐全矣",
+        "庄子曰：请循其本",
+        "子曰汝安知鱼乐云者",
+        "既已知吾知之而问我",
+        "我知之濠上也"
+      ],
+      "pinyinLines": [
+        "zhuāng zǐ yǔ huì zǐ yóu yú háo liáng zhī shàng",
+        "zhuāng zǐ yuē: tiáo yú chū yóu cóng róng",
+        "shì yú zhī lè yě",
+        "huì zǐ yuē: zǐ fēi yú",
+        "ān zhī yú zhī lè",
+        "zhuāng zǐ yuē: zǐ fēi wǒ",
+        "ān zhī wǒ bù zhī yú zhī lè",
+        "huì zǐ yuē: wǒ fēi zǐ",
+        "gù bù zhī zǐ yǐ",
+        "zǐ gù fēi yú yě",
+        "zǐ zhī bù zhī yú zhī lè quán yǐ",
+        "zhuāng zǐ yuē: qǐng xún qí běn",
+        "zǐ yuē rǔ ān zhī yú lè yún zhě",
+        "jì yǐ zhī wú zhī zhī ér wèn wǒ",
+        "wǒ zhī zhī háo shàng yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "安",
+          "gloss": "怎么、哪里。「安知鱼之乐」即你怎么知道鱼的快乐？"
+        },
+        {
+          "word": "固",
+          "gloss": "固然、本来。「我非子，固不知子矣」即我不是你，固然不知道你。"
+        },
+        {
+          "word": "全",
+          "gloss": "完全、完备。「子之不知鱼之乐全矣」即你不知道鱼的快乐是肯定的了。"
+        }
+      ],
+      "translation": "庄子和惠子在濠水的桥上游玩。庄子说：「鯈鱼游得悠闲自在，这是鱼的快乐啊。」惠子说：「你不是鱼，怎么知道鱼的快乐？」庄子说：「你不是我，怎么知道我不知道鱼的快乐？」惠子说：「我不是你，固然不知道你；你本来就不是鱼，你不知道鱼的快乐是肯定的了！」庄子说：「请回到我们最初的话题。你说‘你怎么知道鱼快乐’这样的话，说明你已经知道我知道鱼的快乐而问我，我是在濠水的桥上知道的啊。」",
+      "appreciation": "一场桥上的千古之辩：惠子重逻辑（异类不可知），庄子重体验（物我相通）；「安知」二字反复设难，末句「我知之濠上也」以审美直觉收束，理趣盎然。",
+      "sources": [
+        "识典古籍·庄子·秋水（https://www.shidianguji.com/）",
+        "维基文库·庄子（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_jiayao",
+      "genre": "wenyan",
+      "title": "虽有嘉肴",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "治学"
+      ],
+      "lines": [
+        "虽有嘉肴",
+        "弗食",
+        "不知其旨也",
+        "虽有至道",
+        "弗学",
+        "不知其善也",
+        "是故学然后知不足",
+        "教然后知困",
+        "知不足",
+        "然后能自反也",
+        "知困",
+        "然后能自强也",
+        "故曰",
+        "教学相长也",
+        "兑命曰",
+        "学学半",
+        "其此之谓乎"
+      ],
+      "pinyinLines": [
+        "suī yǒu jiā yáo",
+        "fú shí",
+        "bù zhī qí zhǐ yě",
+        "suī yǒu zhì dào",
+        "fú xué",
+        "bù zhī qí shàn yě",
+        "shì gù xué rán hòu zhī bù zú",
+        "jiào rán hòu zhī kùn",
+        "zhī bù zú",
+        "rán hòu néng zì fǎn yě",
+        "zhī kùn",
+        "rán hòu néng zì qiáng yě",
+        "gù yuē",
+        "jiào xué xiāng zhǎng yě",
+        "yuè mìng yuē",
+        "xiào xué bàn",
+        "qí cǐ zhī wèi hū"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "旨",
+          "gloss": "味美。「不知其旨也」即不知道它的味美。"
+        },
+        {
+          "word": "困",
+          "gloss": "古今异义：古义为困惑、不通；「教然后知困」即教了之后才知道自己困惑不通。"
+        },
+        {
+          "word": "教学相长",
+          "gloss": "教与学互相推动、互相促进。「长」读 zhǎng，促进。"
+        }
+      ],
+      "translation": "即使有美味的菜肴，不去吃，就不知道它味美；即使有最好的道理，不去学，就不知道它的好处。因此，学了之后才知道自己的不足，教了之后才知道自己困惑不通的地方。知道不足，然后才能自我反思；知道困惑，然后才能自我勉励。所以说：教与学是互相促进的。《兑命》说：「教别人，占自己学习的一半。」说的就是这个道理吧。",
+      "appreciation": "以嘉肴喻至道，类比说理；「学然后知不足，教然后知困」对举，推出「教学相长」的结论，末引《兑命》佐证，短章而逻辑完整。",
+      "sources": [
+        "识典古籍·礼记·学记（https://www.shidianguji.com/）",
+        "维基文库·礼记（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_dadao",
+      "genre": "wenyan",
+      "title": "大道之行也",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "理想社会"
+      ],
+      "lines": [
+        "大道之行也",
+        "天下为公",
+        "选贤与能",
+        "讲信修睦",
+        "故人不独亲其亲",
+        "不独子其子",
+        "使老有所终",
+        "壮有所用",
+        "幼有所长",
+        "矜、寡、孤、独、废疾者皆有所养",
+        "男有分",
+        "女有归",
+        "货恶其弃于地也",
+        "不必藏于己",
+        "力恶其不出于身也",
+        "不必为己",
+        "是故谋闭而不兴",
+        "盗窃乱贼而不作",
+        "故外户而不闭",
+        "是谓大同"
+      ],
+      "pinyinLines": [
+        "dà dào zhī xíng yě",
+        "tiān xià wéi gōng",
+        "xuǎn xián jǔ néng",
+        "jiǎng xìn xiū mù",
+        "gù rén bù dú qīn qí qīn",
+        "bù dú zǐ qí zǐ",
+        "shǐ lǎo yǒu suǒ zhōng",
+        "zhuàng yǒu suǒ yòng",
+        "yòu yǒu suǒ zhǎng",
+        "guān, guǎ, gū, dú, fèi jí zhě jiē yǒu suǒ yǎng",
+        "nán yǒu fèn",
+        "nǚ yǒu guī",
+        "huò wù qí qì yú dì yě",
+        "bù bì cáng yú jǐ",
+        "lì wù qí bù chū yú shēn yě",
+        "bù bì wéi jǐ",
+        "shì gù móu bì ér bù xīng",
+        "dào qiè luàn zéi ér bù zuò",
+        "gù wài hù ér bù bì",
+        "shì wèi dà tóng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "与",
+          "gloss": "同「举」，读 jǔ，推举。「选贤与能」即选拔推举品德高尚、有才干的人。"
+        },
+        {
+          "word": "归",
+          "gloss": "古今异义：古义指女子出嫁；「女有归」即女子有归宿。"
+        },
+        {
+          "word": "矜",
+          "gloss": "同「鳏」，读 guān，老而无妻的人；与「寡、孤、独、废疾者」泛指弱势群体。"
+        }
+      ],
+      "translation": "在大道施行的时候，天下是公共的。选拔推举品德高尚、有才干的人，讲求诚信、培养和睦气氛。因此人们不只是敬爱自己的父母，不只是疼爱自己的子女：要使老年人有终老的保障，壮年人能够发挥自己的才能，幼年人能顺利成长，使老而无妻、老而无夫、幼而无父、老而无子、有残疾而不能做事的人都能得到供养。男子有职分，女子有归宿。财物，厌恶它被扔在地上（的行为），但不一定据为己有；力气，厌恶它不出于自己（的行为），但不一定为了自己。因此奸诈之心闭塞而不会兴起，盗窃、作乱害人的事情不会发生，所以家家户户的门都从外面带上而不关闭。这就是所说的大同社会。",
+      "appreciation": "「天下为公」四字开篇立骨，「老有所终……幼有所长」铺排大同图景，「谋闭而不兴」以否定句收束，两千年来「大同」成为中国人的社会理想范本。",
+      "sources": [
+        "识典古籍·礼记·礼运（https://www.shidianguji.com/）",
+        "维基文库·礼记（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_mashuo",
+      "genre": "wenyan",
+      "title": "马说",
+      "author": "韩愈",
+      "dynasty": "唐",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "人才"
+      ],
+      "lines": [
+        "世有伯乐，然后有千里马",
+        "千里马常有，而伯乐不常有",
+        "故虽有名马",
+        "祗辱于奴隶人之手",
+        "骈死于槽枥之间",
+        "不以千里称也",
+        "马之千里者",
+        "一食或尽粟一石",
+        "食马者不知其能千里而食也",
+        "是马也，虽有千里之能",
+        "食不饱，力不足",
+        "才美不外见",
+        "且欲与常马等不可得",
+        "安求其能千里也",
+        "策之不以其道",
+        "食之不能尽其材",
+        "鸣之而不能通其意",
+        "执策而临之",
+        "曰",
+        "天下无马",
+        "呜呼",
+        "其真无马邪",
+        "其真不知马也"
+      ],
+      "pinyinLines": [
+        "shì yǒu bó lè, rán hòu yǒu qiān lǐ mǎ",
+        "qiān lǐ mǎ cháng yǒu, ér bó lè bù cháng yǒu",
+        "gù suī yǒu míng mǎ",
+        "zhī rǔ yú nú lì rén zhī shǒu",
+        "pián sǐ yú cáo lì zhī jiān",
+        "bù yǐ qiān lǐ chēng yě",
+        "mǎ zhī qiān lǐ zhě",
+        "yī shí huò jìn sù yī dàn",
+        "sì mǎ zhě bù zhī qí néng qiān lǐ ér sì yě",
+        "shì mǎ yě, suī yǒu qiān lǐ zhī néng",
+        "shí bù bǎo, lì bù zú",
+        "cái měi bù wài xiàn",
+        "qiě yù yǔ cháng mǎ děng bù kě dé",
+        "ān qiú qí néng qiān lǐ yě",
+        "cè zhī bù yǐ qí dào",
+        "sì zhī bù néng jìn qí cái",
+        "míng zhī ér bù néng tōng qí yì",
+        "zhí cè ér lín zhī",
+        "yuē",
+        "tiān xià wú mǎ",
+        "wū hū",
+        "qí zhēn wú mǎ yé",
+        "qí zhēn bù zhī mǎ yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "食",
+          "gloss": "通「饲」，读 sì，喂养。「食马者不知其能千里而食也」即喂马的人不懂按千里马的需求喂养它。"
+        },
+        {
+          "word": "策",
+          "gloss": "名词作动词，用马鞭驱赶。「策之不以其道」即不按正确的方法驱使它。"
+        },
+        {
+          "word": "见",
+          "gloss": "同「现」，读 xiàn，表现、显露。「才美不外见」即才能和美好的素质表现不出来。"
+        }
+      ],
+      "translation": "世上有了伯乐，然后才会有千里马。千里马经常有，可是伯乐不经常有。所以即使有很名贵的马，也只是在奴仆手中受辱，和普通马一同死在马槽之间，不以千里马著称。日行千里的马，吃一顿有时能吃下一石粮食。喂马的人不懂它能日行千里而按千里马的需求喂养它。这样的马，虽然有日行千里的能力，却吃不饱，力气不足，才能和美好的素质表现不出来，想要和普通的马一样尚且办不到，又怎么能要求它日行千里呢？不按正确的方法驱使它，喂养它又不能使它竭尽才能，它鸣叫却不能通晓它的意思，反而拿着马鞭面对它说：「天下没有千里马！」唉！难道真的没有千里马吗？其实是他们真不识得千里马啊。",
+      "appreciation": "通篇说马，句句说人：「世有伯乐，然后有千里马」立论，三段层层写千里马被辱、被饿、被埋没，末以「其真不知马也」点醒——托物寓意，为人才遭屈而鸣。",
+      "sources": [
+        "识典古籍·韩昌黎集·杂说四（https://www.shidianguji.com/）",
+        "维基文库·韩昌黎文集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_xiaoshitan-next-1",
+      "type": "next",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 1,
+      "prompt": "从小丘西行百二十步，______。",
+      "answer": "隔篁竹，闻水声",
+      "options": [
+        "隔篁竹，闻水声",
+        "水尤清冽",
+        "心乐之",
+        "潭西南而望"
+      ],
+      "explain": "出自《小石潭记》第二句：「从小丘西行百二十步，隔篁竹，闻水声」。"
+    },
+    {
+      "id": "wyj_xiaoshitan-next-2",
+      "type": "next",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 1,
+      "prompt": "潭中鱼可百许头，______。",
+      "answer": "皆若空游无所依",
+      "options": [
+        "皆若空游无所依",
+        "佁然不动",
+        "俶尔远逝",
+        "斗折蛇行，明灭可见"
+      ],
+      "explain": "出自《小石潭记》第十、十一句：「潭中鱼可百许头，皆若空游无所依」，侧面写水清。"
+    },
+    {
+      "id": "wyj_xiaoshitan-next-3",
+      "type": "next",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "坐潭上，四面竹树环合，______。",
+      "answer": "寂寥无人，凄神寒骨",
+      "options": [
+        "寂寥无人，凄神寒骨",
+        "悄怆幽邃",
+        "潭西南而望",
+        "水尤清冽"
+      ],
+      "explain": "出自《小石潭记》第十九、二十句：「坐潭上，四面竹树环合，寂寥无人，凄神寒骨」。"
+    },
+    {
+      "id": "wyj_xiaoshitan-fill-1",
+      "type": "fill",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "心乐□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "所"
+      ],
+      "explain": "「心乐之」的「之」代水声；「乐」是意动用法，以……为乐。"
+    },
+    {
+      "id": "wyj_xiaoshitan-fill-2",
+      "type": "fill",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "潭西南□望",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「潭西南而望」的「而」表修饰，连接状语和动词。"
+    },
+    {
+      "id": "wyj_xiaoshitan-author-1",
+      "type": "author",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 1,
+      "prompt": "《小石潭记》的作者是？",
+      "answer": "柳宗元",
+      "options": [
+        "柳宗元",
+        "欧阳修",
+        "韩愈",
+        "苏轼"
+      ],
+      "explain": "《小石潭记》是唐代柳宗元「永州八记」之一。"
+    },
+    {
+      "id": "wyj_xiaoshitan-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "「潭中鱼可百许头」中「可」「许」的意思是？",
+      "answer": "大约；表示约数",
+      "options": [
+        "大约；表示约数",
+        "可以；允许",
+        "许可；赞许",
+        "能够；或者"
+      ],
+      "explain": "「可」大约，「许」表示约数；句意：潭中的鱼大约有一百来头。"
+    },
+    {
+      "id": "wyj_xiaoshitan-judge-1",
+      "type": "judge",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "判断：「以其境过清，不可久居，乃记之而去」是《小石潭记（节选）》中的句子。",
+      "claimLine": "以其境过清，不可久居，乃记之而去",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《小石潭记》末句：「清」古义为凄清，「去」古义为离开。"
+    },
+    {
+      "id": "wyj_xiaoshitan-judge-2",
+      "type": "judge",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "判断：「潭中鱼约百许头」是《小石潭记（节选）》中的句子。",
+      "claimLine": "潭中鱼约百许头",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「潭中鱼可百许头」；「可」古义为大约，题句按今义改作「约」，并非原文。"
+    },
+    {
+      "id": "wyj_xiaoshitan-order-1",
+      "type": "order",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "佁然不动",
+        "日光下澈，影布石上",
+        "潭中鱼可百许头",
+        "皆若空游无所依"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "佁然不动",
+        "日光下澈，影布石上",
+        "潭中鱼可百许头",
+        "皆若空游无所依"
+      ],
+      "explain": "出自《小石潭记》：「潭中鱼可百许头，皆若空游无所依。日光下澈，影布石上。佁然不动」。"
+    },
+    {
+      "id": "wyj_xiaoshitan-trans-1",
+      "type": "trans",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "阳光照到水底，鱼的影子映在石头上。",
+      "answer": "日光下澈，影布石上",
+      "options": [
+        "日光下澈，影布石上",
+        "佁然不动",
+        "俶尔远逝",
+        "皆若空游无所依"
+      ],
+      "explain": "对应《小石潭记》「日光下澈，影布石上」：「澈」即穿透。"
+    },
+    {
+      "id": "wyj_xiaoshitan-scene-1",
+      "type": "scene",
+      "poemId": "wyj_xiaoshitan",
+      "difficulty": 2,
+      "prompt": "作者游小石潭的心情前后发生了怎样的变化？",
+      "answer": "由乐转忧",
+      "options": [
+        "由乐转忧",
+        "由忧转乐",
+        "始终欢快",
+        "始终凄凉"
+      ],
+      "explain": "出自《小石潭记》：先「心乐之」「似与游者相乐」，后「凄神寒骨，悄怆幽邃」。"
+    },
+    {
+      "id": "wyj_hezhouji-next-1",
+      "type": "next",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 1,
+      "prompt": "明有奇巧人曰王叔远，______。",
+      "answer": "能以径寸之木",
+      "options": [
+        "能以径寸之木",
+        "尝贻余核舟一",
+        "船头坐三人",
+        "而计其长，曾不盈寸"
+      ],
+      "explain": "出自《核舟记》第二句：「明有奇巧人曰王叔远，能以径寸之木」，总写其技艺之奇。"
+    },
+    {
+      "id": "wyj_hezhouji-next-2",
+      "type": "next",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "舟首尾长约八分有奇，高可二黍许，______。",
+      "answer": "中轩敞者为舱，箬篷覆之",
+      "options": [
+        "中轩敞者为舱，箬篷覆之",
+        "旁开小窗，左右各四",
+        "佛印绝类弥勒，袒胸露乳，矫首昂视",
+        "盖大苏泛赤壁云"
+      ],
+      "explain": "出自《核舟记》第八、九句：「舟首尾长约八分有奇……中轩敞者为舱，箬篷覆之」。"
+    },
+    {
+      "id": "wyj_hezhouji-next-3",
+      "type": "next",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 1,
+      "prompt": "船头坐三人，______。",
+      "answer": "中峨冠而多髯者为东坡",
+      "options": [
+        "中峨冠而多髯者为东坡",
+        "佛印居右，鲁直居左",
+        "神情与苏黄不属",
+        "苏黄共阅一手卷"
+      ],
+      "explain": "出自《核舟记》第十二、十三句：「船头坐三人，中峨冠而多髯者为东坡」。"
+    },
+    {
+      "id": "wyj_hezhouji-fill-1",
+      "type": "fill",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "启窗而观，雕栏相望□",
+      "answer": "焉",
+      "options": [
+        "焉",
+        "也",
+        "乎",
+        "者",
+        "矣",
+        "耳"
+      ],
+      "explain": "「雕栏相望焉」的「焉」是句末语气词，兼有「于此」的意味。"
+    },
+    {
+      "id": "wyj_hezhouji-fill-2",
+      "type": "fill",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "神情与苏黄不□",
+      "answer": "属",
+      "options": [
+        "属",
+        "似",
+        "类",
+        "同",
+        "合",
+        "并"
+      ],
+      "explain": "「神情与苏黄不属」的「属」读 shǔ，古义为类似、相类似。"
+    },
+    {
+      "id": "wyj_hezhouji-author-1",
+      "type": "author",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 1,
+      "prompt": "《核舟记》的作者是？",
+      "answer": "魏学洢",
+      "options": [
+        "魏学洢",
+        "魏源",
+        "张岱",
+        "宋濂"
+      ],
+      "explain": "《核舟记》是明代魏学洢所作的说明文，选自《虞初新志》。"
+    },
+    {
+      "id": "wyj_hezhouji-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "「其两膝相比者」中的「比」意思是？",
+      "answer": "靠近（古义）",
+      "options": [
+        "靠近（古义）",
+        "比较（今义）",
+        "并列",
+        "等到"
+      ],
+      "explain": "「比」古义为靠近；句意：他们互相靠近的两膝，都隐藏在手卷下面的衣褶里。"
+    },
+    {
+      "id": "wyj_hezhouji-judge-1",
+      "type": "judge",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "判断：「其两膝相比者，各隐卷底衣褶中」是《核舟记（节选）》中的句子。",
+      "claimLine": "其两膝相比者，各隐卷底衣褶中",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《核舟记》：「比」古义为靠近，写苏黄二人姿态相依。"
+    },
+    {
+      "id": "wyj_hezhouji-judge-2",
+      "type": "judge",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "判断：「神情与苏黄不同」是《核舟记（节选）》中的句子。",
+      "claimLine": "神情与苏黄不同",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「神情与苏黄不属」；「属」古义为类似（shǔ），题句按今义改作「同」，并非原文。"
+    },
+    {
+      "id": "wyj_hezhouji-order-1",
+      "type": "order",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "鲁直左手执卷末，右手指卷，如有所语",
+        "其两膝相比者，各隐卷底衣褶中",
+        "苏黄共阅一手卷",
+        "东坡右手执卷端，左手抚鲁直背"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "鲁直左手执卷末，右手指卷，如有所语",
+        "其两膝相比者，各隐卷底衣褶中",
+        "苏黄共阅一手卷",
+        "东坡右手执卷端，左手抚鲁直背"
+      ],
+      "explain": "出自《核舟记》：「苏黄共阅一手卷。东坡右手执卷端……鲁直左手执卷末……其两膝相比者」。"
+    },
+    {
+      "id": "wyj_hezhouji-trans-1",
+      "type": "trans",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 2,
+      "prompt": "中间戴着高高的帽子、胡须浓密的人是苏东坡。",
+      "answer": "中峨冠而多髯者为东坡",
+      "options": [
+        "中峨冠而多髯者为东坡",
+        "佛印居右，鲁直居左",
+        "佛印绝类弥勒，袒胸露乳，矫首昂视",
+        "神情与苏黄不属"
+      ],
+      "explain": "对应《核舟记》「中峨冠而多髯者为东坡」：「峨冠」即高高的帽子。"
+    },
+    {
+      "id": "wyj_hezhouji-scene-1",
+      "type": "scene",
+      "poemId": "wyj_hezhouji",
+      "difficulty": 1,
+      "prompt": "核舟上雕刻的主题是什么？",
+      "answer": "大苏泛赤壁",
+      "options": [
+        "大苏泛赤壁",
+        "桃园三结义",
+        "八仙过海",
+        "伯牙鼓琴"
+      ],
+      "explain": "出自《核舟记》：「尝贻余核舟一，盖大苏泛赤壁云」，「大苏」即苏东坡。"
+    },
+    {
+      "id": "wyj_beiming-next-1",
+      "type": "next",
+      "poemId": "wyj_beiming",
+      "difficulty": 1,
+      "prompt": "北冥有鱼，______。",
+      "answer": "其名为鲲",
+      "options": [
+        "其名为鲲",
+        "化而为鸟",
+        "怒而飞",
+        "天之苍苍"
+      ],
+      "explain": "出自《北冥有鱼》第二句：「北冥有鱼，其名为鲲」，开篇点出鲲。"
+    },
+    {
+      "id": "wyj_beiming-next-2",
+      "type": "next",
+      "poemId": "wyj_beiming",
+      "difficulty": 1,
+      "prompt": "怒而飞，______。",
+      "answer": "其翼若垂天之云",
+      "options": [
+        "其翼若垂天之云",
+        "是鸟也，海运则将徙于南冥",
+        "水击三千里",
+        "亦若是则已矣"
+      ],
+      "explain": "出自《北冥有鱼》第七、八句：「怒而飞，其翼若垂天之云」，极写鹏翼之大。"
+    },
+    {
+      "id": "wyj_beiming-next-3",
+      "type": "next",
+      "poemId": "wyj_beiming",
+      "difficulty": 1,
+      "prompt": "水击三千里，______。",
+      "answer": "抟扶摇而上者九万里",
+      "options": [
+        "抟扶摇而上者九万里",
+        "去以六月息者也",
+        "野马也，尘埃也",
+        "其视下也"
+      ],
+      "explain": "出自《北冥有鱼》第十二、十三句：「水击三千里，抟扶摇而上者九万里」。"
+    },
+    {
+      "id": "wyj_beiming-fill-1",
+      "type": "fill",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "鹏之徙□南冥也",
+      "answer": "于",
+      "options": [
+        "于",
+        "以",
+        "之",
+        "在",
+        "乎",
+        "其"
+      ],
+      "explain": "「鹏之徙于南冥也」的「于」是介词，引出动作的处所：到南海。"
+    },
+    {
+      "id": "wyj_beiming-fill-2",
+      "type": "fill",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "怒□飞",
+      "answer": "而",
+      "options": [
+        "而",
+        "则",
+        "以",
+        "之",
+        "其",
+        "乃"
+      ],
+      "explain": "「怒而飞」的「而」表修饰；「怒」古义为振奋、用力鼓动翅膀。"
+    },
+    {
+      "id": "wyj_beiming-author-1",
+      "type": "author",
+      "poemId": "wyj_beiming",
+      "difficulty": 1,
+      "prompt": "《北冥有鱼》的作者是？",
+      "answer": "庄子",
+      "options": [
+        "庄子",
+        "孟子",
+        "列御寇",
+        "老子"
+      ],
+      "explain": "《北冥有鱼》节选自《庄子·逍遥游》，战国庄周及其后学著。"
+    },
+    {
+      "id": "wyj_beiming-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "「怒而飞」中的「怒」意思是？",
+      "answer": "振奋，用力鼓动翅膀（古义）",
+      "options": [
+        "振奋，用力鼓动翅膀（古义）",
+        "发怒（今义）",
+        "生气",
+        "猛烈"
+      ],
+      "explain": "「怒」古义为振奋，这里指用力鼓动翅膀；不是发怒。"
+    },
+    {
+      "id": "wyj_beiming-judge-1",
+      "type": "judge",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "判断：「怒而飞」是《北冥有鱼》中的句子。",
+      "claimLine": "怒而飞",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《北冥有鱼》：「怒而飞」，「怒」古义为振奋、鼓动翅膀，不是发怒。"
+    },
+    {
+      "id": "wyj_beiming-judge-2",
+      "type": "judge",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "判断：「是鸟也，海动则将徙于南冥」是《北冥有鱼》中的句子。",
+      "claimLine": "是鸟也，海动则将徙于南冥",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「海运则将徙于南冥」；「海运」古义指海水运动、海动风起，不是海上运输，题句改字，并非原文。"
+    },
+    {
+      "id": "wyj_beiming-order-1",
+      "type": "order",
+      "poemId": "wyj_beiming",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "去以六月息者也",
+        "抟扶摇而上者九万里",
+        "鹏之徙于南冥也",
+        "水击三千里"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "去以六月息者也",
+        "抟扶摇而上者九万里",
+        "鹏之徙于南冥也",
+        "水击三千里"
+      ],
+      "explain": "出自《北冥有鱼》：「鹏之徙于南冥也，水击三千里，抟扶摇而上者九万里，去以六月息者也」。"
+    },
+    {
+      "id": "wyj_beiming-trans-1",
+      "type": "trans",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "乘着旋风盘旋飞上九万里的高空。",
+      "answer": "抟扶摇而上者九万里",
+      "options": [
+        "抟扶摇而上者九万里",
+        "水击三千里",
+        "去以六月息者也",
+        "其翼若垂天之云"
+      ],
+      "explain": "对应《北冥有鱼》「抟扶摇而上者九万里」：「抟」即盘旋飞翔。"
+    },
+    {
+      "id": "wyj_beiming-scene-1",
+      "type": "scene",
+      "poemId": "wyj_beiming",
+      "difficulty": 2,
+      "prompt": "「野马也，尘埃也」中的「野马」指什么？",
+      "answer": "山野中的雾气",
+      "options": [
+        "山野中的雾气",
+        "野生的马群",
+        "奔腾的野马",
+        "飘动的云气"
+      ],
+      "explain": "出自《北冥有鱼》：「野马」指山野中的雾气，如奔马般游动，非真马。"
+    },
+    {
+      "id": "wyj_haoliang-next-1",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "庄子与惠子游于濠梁之上，______。",
+      "answer": "庄子曰：鯈鱼出游从容",
+      "options": [
+        "庄子曰：鯈鱼出游从容",
+        "是鱼之乐也",
+        "庄子曰：请循其本",
+        "我知之濠上也"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》第二句：「庄子曰：鯈鱼出游从容」，由鱼乐引出辩论。"
+    },
+    {
+      "id": "wyj_haoliang-next-2",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "惠子曰：子非鱼，______。",
+      "answer": "安知鱼之乐",
+      "options": [
+        "安知鱼之乐",
+        "安知我不知鱼之乐",
+        "固不知子矣",
+        "子固非鱼也"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》第五句：「惠子曰：子非鱼，安知鱼之乐？」"
+    },
+    {
+      "id": "wyj_haoliang-next-3",
+      "type": "next",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "子固非鱼也，______。",
+      "answer": "子之不知鱼之乐全矣",
+      "options": [
+        "子之不知鱼之乐全矣",
+        "庄子曰：请循其本",
+        "既已知吾知之而问我",
+        "是鱼之乐也"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》第十、十一句：「子固非鱼也，子之不知鱼之乐全矣」。"
+    },
+    {
+      "id": "wyj_haoliang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "我知之濠上□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「我知之濠上也」句末「也」表判断肯定：我是在濠水桥上知道的。"
+    },
+    {
+      "id": "wyj_haoliang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "子之不知鱼之乐全□",
+      "answer": "矣",
+      "options": [
+        "矣",
+        "也",
+        "乎",
+        "焉",
+        "者",
+        "耳"
+      ],
+      "explain": "「子之不知鱼之乐全矣」的「矣」表感叹：你不知道鱼的快乐是肯定的了。"
+    },
+    {
+      "id": "wyj_haoliang-author-1",
+      "type": "author",
+      "poemId": "wyj_haoliang",
+      "difficulty": 1,
+      "prompt": "《庄子与惠子游于濠梁之上》的作者是？",
+      "answer": "庄子",
+      "options": [
+        "庄子",
+        "惠子",
+        "列御寇",
+        "孟子"
+      ],
+      "explain": "《庄子与惠子游于濠梁之上》节选自《庄子·秋水》，战国庄周及其后学著。"
+    },
+    {
+      "id": "wyj_haoliang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "「子固非鱼也」中的「固」意思是？",
+      "answer": "本来、固然（古义）",
+      "options": [
+        "本来、固然（古义）",
+        "牢固（今义）",
+        "一定",
+        "坚决"
+      ],
+      "explain": "「固」古义为本来、固然；句意：你本来就不是鱼。"
+    },
+    {
+      "id": "wyj_haoliang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "判断：「安知鱼之乐」是《庄子与惠子游于濠梁之上》中的句子。",
+      "claimLine": "安知鱼之乐",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「安知鱼之乐」，「安」古义为怎么、哪里。"
+    },
+    {
+      "id": "wyj_haoliang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "判断：「我知之桥上也」是《庄子与惠子游于濠梁之上》中的句子。",
+      "claimLine": "我知之桥上也",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「我知之濠上也」；「濠」是濠水，「濠上」即濠水的桥上，题句改作「桥上」，并非原文。"
+    },
+    {
+      "id": "wyj_haoliang-order-1",
+      "type": "order",
+      "poemId": "wyj_haoliang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "安知我不知鱼之乐",
+        "庄子曰：子非我",
+        "惠子曰：子非鱼",
+        "安知鱼之乐"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "options": [
+        "安知我不知鱼之乐",
+        "庄子曰：子非我",
+        "惠子曰：子非鱼",
+        "安知鱼之乐"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「惠子曰：子非鱼，安知鱼之乐？庄子曰：子非我，安知我不知鱼之乐？」"
+    },
+    {
+      "id": "wyj_haoliang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "请回到我们最初的话题。",
+      "answer": "庄子曰：请循其本",
+      "options": [
+        "庄子曰：请循其本",
+        "我知之濠上也",
+        "固不知子矣",
+        "是鱼之乐也"
+      ],
+      "explain": "对应《庄子与惠子游于濠梁之上》「庄子曰：请循其本」：「循」即追溯。"
+    },
+    {
+      "id": "wyj_haoliang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_haoliang",
+      "difficulty": 2,
+      "prompt": "庄子最后是如何回应惠子的诘问的？",
+      "answer": "抓住「安知」的问法反客为主，说自己在濠上感受到鱼之乐",
+      "options": [
+        "抓住「安知」的问法反客为主，说自己在濠上感受到鱼之乐",
+        "承认自己判断错了",
+        "说鱼会开口说话",
+        "请惠子亲自去问鱼"
+      ],
+      "explain": "出自《庄子与惠子游于濠梁之上》：「子曰汝安知鱼乐云者……我知之濠上也」。"
+    },
+    {
+      "id": "wyj_jiayao-next-1",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "虽有嘉肴，______。",
+      "answer": "弗食",
+      "options": [
+        "弗食",
+        "不知其旨也",
+        "虽有至道",
+        "教学相长也"
+      ],
+      "explain": "出自《虽有嘉肴》第二句：「虽有嘉肴，弗食」，以嘉肴作比引出至道。"
+    },
+    {
+      "id": "wyj_jiayao-next-2",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "是故学然后知不足，______。",
+      "answer": "教然后知困",
+      "options": [
+        "教然后知困",
+        "然后能自反也",
+        "学学半",
+        "其此之谓乎"
+      ],
+      "explain": "出自《虽有嘉肴》第七、八句：「是故学然后知不足，教然后知困」。"
+    },
+    {
+      "id": "wyj_jiayao-next-3",
+      "type": "next",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "知不足，______。",
+      "answer": "然后能自反也",
+      "options": [
+        "然后能自反也",
+        "然后能自强也",
+        "教然后知困",
+        "其此之谓乎"
+      ],
+      "explain": "出自《虽有嘉肴》第九、十句：「知不足，然后能自反也」。"
+    },
+    {
+      "id": "wyj_jiayao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "不知其旨□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「不知其旨也」句末「也」表陈述语气；「旨」即味美。"
+    },
+    {
+      "id": "wyj_jiayao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_jiayao",
+      "difficulty": 3,
+      "prompt": "教学相□也",
+      "answer": "长",
+      "options": [
+        "长",
+        "生",
+        "进",
+        "成",
+        "益",
+        "发"
+      ],
+      "explain": "「教学相长」的「长」读 zhǎng，意思是促进：教与学互相促进。"
+    },
+    {
+      "id": "wyj_jiayao-author-1",
+      "type": "author",
+      "poemId": "wyj_jiayao",
+      "difficulty": 1,
+      "prompt": "《虽有嘉肴》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "宋"
+      ],
+      "explain": "《虽有嘉肴》节选自《礼记·学记》，先秦至秦汉间儒家论著的汇编。"
+    },
+    {
+      "id": "wyj_jiayao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "「教然后知困」中的「困」意思是？",
+      "answer": "困惑、不通（古义）",
+      "options": [
+        "困惑、不通（古义）",
+        "贫困（今义）",
+        "疲倦",
+        "围困"
+      ],
+      "explain": "「困」古义为困惑、不通；句意：教了之后才知道自己困惑不通的地方。"
+    },
+    {
+      "id": "wyj_jiayao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "判断：「教然后知困」是《虽有嘉肴》中的句子。",
+      "claimLine": "教然后知困",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《虽有嘉肴》：「教然后知困」，「困」古义为困惑、不通，不是贫困。"
+    },
+    {
+      "id": "wyj_jiayao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "判断：「教然后知难」是《虽有嘉肴》中的句子。",
+      "claimLine": "教然后知难",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「教然后知困」；「困」古义为困惑不通，题句按今义改作「难」，并非原文。"
+    },
+    {
+      "id": "wyj_jiayao-order-1",
+      "type": "order",
+      "poemId": "wyj_jiayao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "知不足",
+        "然后能自反也",
+        "是故学然后知不足",
+        "教然后知困"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "知不足",
+        "然后能自反也",
+        "是故学然后知不足",
+        "教然后知困"
+      ],
+      "explain": "出自《虽有嘉肴》：「是故学然后知不足，教然后知困。知不足，然后能自反也」。"
+    },
+    {
+      "id": "wyj_jiayao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "教与学是互相促进的。",
+      "answer": "教学相长也",
+      "options": [
+        "教学相长也",
+        "不知其旨也",
+        "然后能自强也",
+        "其此之谓乎"
+      ],
+      "explain": "对应《虽有嘉肴》「教学相长也」：「长」读 zhǎng，促进。"
+    },
+    {
+      "id": "wyj_jiayao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_jiayao",
+      "difficulty": 2,
+      "prompt": "「虽有嘉肴，弗食，不知其旨也」在文中起什么作用？",
+      "answer": "类比引出「虽有至道，弗学，不知其善」",
+      "options": [
+        "类比引出「虽有至道，弗学，不知其善」",
+        "说明菜肴的美味",
+        "证明吃饭的重要",
+        "与论证无关的闲笔"
+      ],
+      "explain": "出自《虽有嘉肴》：以嘉肴与至道类比，由生活经验引出学习道理。"
+    },
+    {
+      "id": "wyj_dadao-next-1",
+      "type": "next",
+      "poemId": "wyj_dadao",
+      "difficulty": 1,
+      "prompt": "天下为公，______。",
+      "answer": "选贤与能",
+      "options": [
+        "选贤与能",
+        "讲信修睦",
+        "男有分",
+        "大道之行也"
+      ],
+      "explain": "出自《大道之行也》第二、三句：「天下为公，选贤与能」，开篇立骨。"
+    },
+    {
+      "id": "wyj_dadao-next-2",
+      "type": "next",
+      "poemId": "wyj_dadao",
+      "difficulty": 1,
+      "prompt": "故人不独亲其亲，______。",
+      "answer": "不独子其子",
+      "options": [
+        "不独子其子",
+        "使老有所终",
+        "货恶其弃于地也",
+        "盗窃乱贼而不作"
+      ],
+      "explain": "出自《大道之行也》第五、六句：「故人不独亲其亲，不独子其子」。"
+    },
+    {
+      "id": "wyj_dadao-next-3",
+      "type": "next",
+      "poemId": "wyj_dadao",
+      "difficulty": 1,
+      "prompt": "是故谋闭而不兴，______。",
+      "answer": "盗窃乱贼而不作",
+      "options": [
+        "盗窃乱贼而不作",
+        "故外户而不闭",
+        "是谓大同",
+        "力恶其不出于身也"
+      ],
+      "explain": "出自《大道之行也》第十七、十八句：「是故谋闭而不兴，盗窃乱贼而不作」。"
+    },
+    {
+      "id": "wyj_dadao-fill-1",
+      "type": "fill",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "天下□公",
+      "answer": "为",
+      "options": [
+        "为",
+        "是",
+        "成",
+        "归",
+        "属",
+        "在"
+      ],
+      "explain": "「天下为公」的「为」是判断词「是」：天下是公共的。"
+    },
+    {
+      "id": "wyj_dadao-fill-2",
+      "type": "fill",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "故人不独亲□亲",
+      "answer": "其",
+      "options": [
+        "其",
+        "之",
+        "以",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「故人不独亲其亲」的「其」是代词「自己的」；前一个「亲」是意动用法，以……为亲。"
+    },
+    {
+      "id": "wyj_dadao-author-1",
+      "type": "author",
+      "poemId": "wyj_dadao",
+      "difficulty": 1,
+      "prompt": "《大道之行也》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "明"
+      ],
+      "explain": "《大道之行也》节选自《礼记·礼运》，先秦至秦汉间儒家论著的汇编。"
+    },
+    {
+      "id": "wyj_dadao-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "「女有归」中的「归」意思是？",
+      "answer": "女子出嫁（古义）",
+      "options": [
+        "女子出嫁（古义）",
+        "返回（今义）",
+        "归还",
+        "归属"
+      ],
+      "explain": "「归」古义指女子出嫁；句意：女子有归宿。"
+    },
+    {
+      "id": "wyj_dadao-judge-1",
+      "type": "judge",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "判断：「天下为公」是《大道之行也》中的句子。",
+      "claimLine": "天下为公",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《大道之行也》：「天下为公」，「为」即「是」，天下是公共的。"
+    },
+    {
+      "id": "wyj_dadao-judge-2",
+      "type": "judge",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "判断：「男有分，女有嫁」是《大道之行也》中的句子。",
+      "claimLine": "男有分，女有嫁",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「男有分，女有归」；「归」古义为女子出嫁，题句按今义改作「嫁」，并非原文。"
+    },
+    {
+      "id": "wyj_dadao-order-1",
+      "type": "order",
+      "poemId": "wyj_dadao",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "幼有所长",
+        "矜、寡、孤、独、废疾者皆有所养",
+        "使老有所终",
+        "壮有所用"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "幼有所长",
+        "矜、寡、孤、独、废疾者皆有所养",
+        "使老有所终",
+        "壮有所用"
+      ],
+      "explain": "出自《大道之行也》：「使老有所终，壮有所用，幼有所长，矜、寡、孤、独、废疾者皆有所养」。"
+    },
+    {
+      "id": "wyj_dadao-trans-1",
+      "type": "trans",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "选拔推举品德高尚、有才干的人。",
+      "answer": "选贤与能",
+      "options": [
+        "选贤与能",
+        "讲信修睦",
+        "天下为公",
+        "是谓大同"
+      ],
+      "explain": "对应《大道之行也》「选贤与能」：「与」同「举」，推举。"
+    },
+    {
+      "id": "wyj_dadao-scene-1",
+      "type": "scene",
+      "poemId": "wyj_dadao",
+      "difficulty": 2,
+      "prompt": "「大同」社会以哪句为核心特征？",
+      "answer": "天下为公",
+      "options": [
+        "天下为公",
+        "男有分",
+        "女有归",
+        "故外户而不闭"
+      ],
+      "explain": "出自《大道之行也》：「天下为公」是大同社会的根本特征。"
+    },
+    {
+      "id": "wyj_mashuo-next-1",
+      "type": "next",
+      "poemId": "wyj_mashuo",
+      "difficulty": 1,
+      "prompt": "世有伯乐，然后有千里马，______。",
+      "answer": "千里马常有，而伯乐不常有",
+      "options": [
+        "千里马常有，而伯乐不常有",
+        "故虽有名马",
+        "不以千里称也",
+        "其真不知马也"
+      ],
+      "explain": "出自《马说》第二句：「千里马常有，而伯乐不常有」，立论精警。"
+    },
+    {
+      "id": "wyj_mashuo-next-2",
+      "type": "next",
+      "poemId": "wyj_mashuo",
+      "difficulty": 1,
+      "prompt": "食不饱，力不足，______。",
+      "answer": "才美不外见",
+      "options": [
+        "才美不外见",
+        "且欲与常马等不可得",
+        "安求其能千里也",
+        "马之千里者"
+      ],
+      "explain": "出自《马说》第十一、十二句：「食不饱，力不足，才美不外见」。"
+    },
+    {
+      "id": "wyj_mashuo-next-3",
+      "type": "next",
+      "poemId": "wyj_mashuo",
+      "difficulty": 1,
+      "prompt": "其真无马邪，______。",
+      "answer": "其真不知马也",
+      "options": [
+        "其真不知马也",
+        "天下无马",
+        "呜呼",
+        "策之不以其道"
+      ],
+      "explain": "出自《马说》末句：「其真无马邪？其真不知马也」，以问作结，力重千钧。"
+    },
+    {
+      "id": "wyj_mashuo-fill-1",
+      "type": "fill",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "马□千里者",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "所"
+      ],
+      "explain": "「马之千里者」的「之」是定语后置的标志：能日行千里的马。"
+    },
+    {
+      "id": "wyj_mashuo-fill-2",
+      "type": "fill",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "才美不外□",
+      "answer": "见",
+      "options": [
+        "见",
+        "现",
+        "显",
+        "露",
+        "表",
+        "出"
+      ],
+      "explain": "「才美不外见」的「见」同「现」，读 xiàn，表现、显露。"
+    },
+    {
+      "id": "wyj_mashuo-author-1",
+      "type": "author",
+      "poemId": "wyj_mashuo",
+      "difficulty": 1,
+      "prompt": "《马说》的作者是？",
+      "answer": "韩愈",
+      "options": [
+        "韩愈",
+        "柳宗元",
+        "欧阳修",
+        "苏轼"
+      ],
+      "explain": "《马说》是唐代韩愈所作的杂说，选自《韩昌黎文集》。"
+    },
+    {
+      "id": "wyj_mashuo-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "「食马者不知其能千里而食也」中「食」的意思是？",
+      "answer": "通「饲」，喂养（sì）",
+      "options": [
+        "通「饲」，喂养（sì）",
+        "吃（shí）",
+        "食物",
+        "粮食"
+      ],
+      "explain": "「食」通「饲」，读 sì，喂养；「食马者」即喂马的人。"
+    },
+    {
+      "id": "wyj_mashuo-judge-1",
+      "type": "judge",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "判断：「才美不外见」是《马说》中的句子。",
+      "claimLine": "才美不外见",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《马说》：「才美不外见」，「见」同「现」（xiàn），表现出来。"
+    },
+    {
+      "id": "wyj_mashuo-judge-2",
+      "type": "judge",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "判断：「驱之不以其道」是《马说》中的句子。",
+      "claimLine": "驱之不以其道",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「策之不以其道」；「策」名词作动词，用马鞭驱赶，题句按今义改作「驱」，并非原文。"
+    },
+    {
+      "id": "wyj_mashuo-order-1",
+      "type": "order",
+      "poemId": "wyj_mashuo",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "鸣之而不能通其意",
+        "执策而临之",
+        "策之不以其道",
+        "食之不能尽其材"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "鸣之而不能通其意",
+        "执策而临之",
+        "策之不以其道",
+        "食之不能尽其材"
+      ],
+      "explain": "出自《马说》：「策之不以其道，食之不能尽其材，鸣之而不能通其意，执策而临之」。"
+    },
+    {
+      "id": "wyj_mashuo-trans-1",
+      "type": "trans",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "想要和普通的马一样尚且办不到。",
+      "answer": "且欲与常马等不可得",
+      "options": [
+        "且欲与常马等不可得",
+        "安求其能千里也",
+        "食不饱，力不足",
+        "马之千里者"
+      ],
+      "explain": "对应《马说》「且欲与常马等不可得」：「等」即等同、一样。"
+    },
+    {
+      "id": "wyj_mashuo-scene-1",
+      "type": "scene",
+      "poemId": "wyj_mashuo",
+      "difficulty": 2,
+      "prompt": "「执策而临之，曰：天下无马」刻画了怎样的形象？",
+      "answer": "愚昧无知、埋没人才的食马者",
+      "options": [
+        "愚昧无知、埋没人才的食马者",
+        "善于相马的伯乐",
+        "日行千里的骏马",
+        "奴隶人的形象"
+      ],
+      "explain": "出自《马说》：「执策而临之，曰：天下无马」，讽刺不识人才的掌权者。"
+    }
+  ],
+  "skipped": []
+}

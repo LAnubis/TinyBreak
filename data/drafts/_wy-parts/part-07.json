@@ -1,0 +1,365 @@
+{
+  "poems": [
+    {
+      "id": "wyj_daxie",
+      "genre": "wenyan",
+      "title": "答谢中书书",
+      "author": "陶弘景",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": ["文言散文", "山水"],
+      "lines": [
+        "山川之美",
+        "古来共谈",
+        "高峰入云",
+        "清流见底",
+        "两岸石壁",
+        "五色交辉",
+        "青林翠竹",
+        "四时俱备",
+        "晓雾将歇",
+        "猿鸟乱鸣",
+        "夕日欲颓",
+        "沉鳞竞跃",
+        "实是欲界之仙都",
+        "自康乐以来",
+        "未复有能与其奇者"
+      ],
+      "pinyinLines": [
+        "shān chuān zhī měi",
+        "gǔ lái gòng tán",
+        "gāo fēng rù yún",
+        "qīng liú jiàn dǐ",
+        "liǎng àn shí bì",
+        "wǔ sè jiāo huī",
+        "qīng lín cuì zhú",
+        "sì shí jù bèi",
+        "xiǎo wù jiāng xiē",
+        "yuán niǎo luàn míng",
+        "xī rì yù tuí",
+        "chén lín jìng yuè",
+        "shí shì yù jiè zhī xiān dū",
+        "zì kāng lè yǐ lái",
+        "wèi fù yǒu néng yǔ qí qí zhě"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "歇", "gloss": "古今异义：古义为消散；「晓雾将歇」即早晨的雾气将要消散。" },
+        { "word": "颓", "gloss": "坠落。「夕日欲颓」即夕阳快要落山。" },
+        { "word": "与", "gloss": "参与，这里指欣赏（yù）。「未复有能与其奇者」即再没有能欣赏这种奇景的人。" }
+      ],
+      "translation": "山川景色的美丽，自古以来就是人们共同谈论的。高耸的山峰插入云霄，清澈的溪流直见水底；两岸的石壁色彩斑斓交相辉映；青葱的树林、翠绿的竹林，四季常青。清晨的雾气将要消散，猿猴鸟雀此起彼落地鸣叫；夕阳快要落山，潜游的鱼争相跳出水面。这里实在是人间仙境啊。自从谢灵运以来，就再也没有能欣赏这种奇丽景色的人了。",
+      "appreciation": "六十八字的山水小品，四字句如画轴展开：高峰清流、石壁翠竹、晓雾猿鸟、夕日沉鳞，动静相衬；末以谢康乐作结，自负中含知音之叹。",
+      "sources": [
+        "识典古籍·陶隐居集·答谢中书书（https://www.shidianguji.com/）",
+        "维基文库·汉魏六朝百三家集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chengtian",
+      "genre": "wenyan",
+      "title": "记承天寺夜游",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": ["文言散文", "闲情"],
+      "lines": [
+        "元丰六年十月十二日夜",
+        "解衣欲睡",
+        "月色入户",
+        "欣然起行",
+        "念无与为乐者",
+        "遂至承天寺寻张怀民",
+        "怀民亦未寝",
+        "相与步于中庭",
+        "庭下如积水空明",
+        "水中藻荇交横",
+        "盖竹柏影也",
+        "何夜无月",
+        "何处无竹柏",
+        "但少闲人如吾两人者耳"
+      ],
+      "pinyinLines": [
+        "yuán fēng liù nián shí èr yuè shí èr rì yè",
+        "jiě yī yù shuì",
+        "yuè sè rù hù",
+        "xīn rán qǐ xíng",
+        "niàn wú yǔ wéi lè zhě",
+        "suì zhì chéng tiān sì xún zhāng huái mín",
+        "huái mín yì wèi qǐn",
+        "xiāng yǔ bù yú zhōng tíng",
+        "tíng xià rú jī shuǐ kōng míng",
+        "shuǐ zhōng zǎo xìng jiāo héng",
+        "gài zhú bǎi yǐng yě",
+        "hé yè wú yuè",
+        "hé chù wú zhú bǎi",
+        "dàn shào xián rén rú wú liǎng rén zhě ěr"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "户", "gloss": "古今异义：古义指门；「月色入户」即月光照进门里，不是窗户。" },
+        { "word": "念", "gloss": "考虑、想到。「念无与为乐者」即想到没有可以共同游乐的人。" },
+        { "word": "盖", "gloss": "大概是，原来是。「盖竹柏影也」用「盖……也」表解释判断。" }
+      ],
+      "translation": "元丰六年十月十二日夜里，我解开衣服正要睡觉，月光照进门里，便高兴地起来走到户外。想到没有可以共同游乐的人，于是到承天寺去找张怀民。怀民也还没有睡，我们一起在庭院里散步。庭院里的月光如积水般清明澄澈，水中水藻、荇菜纵横交错——大概是竹子和柏树的影子吧。哪一个夜晚没有月亮？哪个地方没有竹柏呢？只是缺少像我们两个这样的闲人罢了。",
+      "appreciation": "以「闲」字立骨：叙事只几句，写景仅十八字，「积水空明」「藻荇交横」虚实相生；末句「但少闲人如吾两人者耳」自嘲自许，贬谪的悲凉与漫步的闲适尽在其中。",
+      "sources": [
+        "识典古籍·苏轼文集·记承天寺夜游（https://www.shidianguji.com/）",
+        "维基文库·东坡全集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_daxie-next-1",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "山川之美，______。",
+      "answer": "古来共谈",
+      "options": ["古来共谈", "高峰入云", "实是欲界之仙都", "自康乐以来"],
+      "explain": "出自《答谢中书书》第二句：「山川之美，古来共谈」，总起全文。"
+    },
+    {
+      "id": "wyj_daxie-next-2",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "晓雾将歇，______。",
+      "answer": "猿鸟乱鸣",
+      "options": ["猿鸟乱鸣", "夕日欲颓", "沉鳞竞跃", "四时俱备"],
+      "explain": "出自《答谢中书书》第九、十句：「晓雾将歇，猿鸟乱鸣」，由静景转写晨间动景。"
+    },
+    {
+      "id": "wyj_daxie-next-3",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "自康乐以来，______。",
+      "answer": "未复有能与其奇者",
+      "options": ["未复有能与其奇者", "实是欲界之仙都", "古来共谈", "五色交辉"],
+      "explain": "出自《答谢中书书》末句：「自康乐以来，未复有能与其奇者」，以谢灵运作结。"
+    },
+    {
+      "id": "wyj_daxie-fill-1",
+      "type": "fill",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "实是欲界□仙都",
+      "answer": "之",
+      "options": ["之", "其", "以", "而", "者", "所"],
+      "explain": "「实是欲界之仙都」的「之」是结构助词「的」，「欲界」指人间。"
+    },
+    {
+      "id": "wyj_daxie-fill-2",
+      "type": "fill",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "未复有能与其奇□",
+      "answer": "者",
+      "options": ["者", "也", "之", "乎", "焉", "所"],
+      "explain": "「未复有能与其奇者」的「者」指「……的人」，与「能」构成名词性短语。"
+    },
+    {
+      "id": "wyj_daxie-author-1",
+      "type": "author",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "《答谢中书书》的作者是？",
+      "answer": "陶弘景",
+      "options": ["陶弘景", "陶渊明", "吴均", "郦道元"],
+      "explain": "《答谢中书书》是南朝梁陶弘景写给友人谢中书的山水书札。"
+    },
+    {
+      "id": "wyj_daxie-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "「晓雾将歇」中的「歇」意思是？",
+      "answer": "消散（古义）",
+      "options": ["消散（古义）", "休息（今义）", "停止", "停歇"],
+      "explain": "「歇」古义为消散；句意：早晨的雾气将要消散。"
+    },
+    {
+      "id": "wyj_daxie-judge-1",
+      "type": "judge",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "判断：「晓雾将歇」是《答谢中书书》中的句子。",
+      "claimLine": "晓雾将歇",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《答谢中书书》：「晓雾将歇」，「歇」古义为消散，不是休息。"
+    },
+    {
+      "id": "wyj_daxie-judge-2",
+      "type": "judge",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "判断：「晓雾将散」是《答谢中书书》中的句子。",
+      "claimLine": "晓雾将散",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「晓雾将歇」；「歇」古义为消散，题句按今义改作「散」，并非原文。"
+    },
+    {
+      "id": "wyj_daxie-order-1",
+      "type": "order",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["两岸石壁", "五色交辉", "高峰入云", "清流见底"],
+      "answer": [2, 3, 0, 1],
+      "options": ["两岸石壁", "五色交辉", "高峰入云", "清流见底"],
+      "explain": "出自《答谢中书书》：「高峰入云，清流见底。两岸石壁，五色交辉」。"
+    },
+    {
+      "id": "wyj_daxie-trans-1",
+      "type": "trans",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "夕阳快要落山了。",
+      "answer": "夕日欲颓",
+      "options": ["夕日欲颓", "沉鳞竞跃", "晓雾将歇", "猿鸟乱鸣"],
+      "explain": "对应《答谢中书书》「夕日欲颓」：「颓」即坠落。"
+    },
+    {
+      "id": "wyj_daxie-scene-1",
+      "type": "scene",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "「实是欲界之仙都」流露出作者怎样的情感？",
+      "answer": "对山川美景的由衷赞叹",
+      "options": ["对山川美景的由衷赞叹", "对官场的厌倦", "对友人的思念", "对光阴流逝的感伤"],
+      "explain": "出自《答谢中书书》：「实是欲界之仙都」，把山水称作人间仙境，是赞叹之情。"
+    },
+    {
+      "id": "wyj_chengtian-next-1",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "元丰六年十月十二日夜，______。",
+      "answer": "解衣欲睡",
+      "options": ["解衣欲睡", "月色入户", "怀民亦未寝", "何夜无月"],
+      "explain": "出自《记承天寺夜游》第二句：「元丰六年十月十二日夜，解衣欲睡」，点明时间。"
+    },
+    {
+      "id": "wyj_chengtian-next-2",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "庭下如积水空明，______。",
+      "answer": "水中藻荇交横",
+      "options": ["水中藻荇交横", "盖竹柏影也", "相与步于中庭", "何处无竹柏"],
+      "explain": "出自《记承天寺夜游》第九、十句：「庭下如积水空明，水中藻荇交横」。"
+    },
+    {
+      "id": "wyj_chengtian-next-3",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "何夜无月，______。",
+      "answer": "何处无竹柏",
+      "options": ["何处无竹柏", "但少闲人如吾两人者耳", "盖竹柏影也", "念无与为乐者"],
+      "explain": "出自《记承天寺夜游》第十二、十三句：「何夜无月？何处无竹柏？」以反问引出闲人之叹。"
+    },
+    {
+      "id": "wyj_chengtian-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "月色入□",
+      "answer": "户",
+      "options": ["户", "窗", "室", "堂", "屋", "房"],
+      "explain": "「月色入户」的「户」古义指门，不是窗户。"
+    },
+    {
+      "id": "wyj_chengtian-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "盖竹柏影□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「盖竹柏影也」用「盖……也」表解释判断：原来是竹柏的影子。"
+    },
+    {
+      "id": "wyj_chengtian-author-1",
+      "type": "author",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "《记承天寺夜游》的作者是？",
+      "answer": "苏轼",
+      "options": ["苏轼", "苏洵", "欧阳修", "王安石"],
+      "explain": "《记承天寺夜游》是北宋苏轼贬官黄州期间写的游记小品。"
+    },
+    {
+      "id": "wyj_chengtian-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "「但少闲人如吾两人者耳」中的「但」意思是？",
+      "answer": "只、只是（古义）",
+      "options": ["只、只是（古义）", "但是（今义）", "不过", "然而"],
+      "explain": "「但」古义为只、只是；句意：只是缺少像我们两个这样的闲人罢了。"
+    },
+    {
+      "id": "wyj_chengtian-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "判断：「月色入户」是《记承天寺夜游》中的句子。",
+      "claimLine": "月色入户",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《记承天寺夜游》：「月色入户」，「户」古义指门，不是窗户。"
+    },
+    {
+      "id": "wyj_chengtian-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "判断：「月色入窗」是《记承天寺夜游》中的句子。",
+      "claimLine": "月色入窗",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「月色入户」；「户」古义指门，不是窗户，题句按今义改作「窗」，并非原文。"
+    },
+    {
+      "id": "wyj_chengtian-order-1",
+      "type": "order",
+      "poemId": "wyj_chengtian",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["盖竹柏影也", "庭下如积水空明", "何夜无月", "水中藻荇交横"],
+      "answer": [1, 3, 0, 2],
+      "options": ["盖竹柏影也", "庭下如积水空明", "何夜无月", "水中藻荇交横"],
+      "explain": "出自《记承天寺夜游》：「庭下如积水空明，水中藻荇交横，盖竹柏影也……何夜无月」。"
+    },
+    {
+      "id": "wyj_chengtian-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "想到没有可以一起游乐的人。",
+      "answer": "念无与为乐者",
+      "options": ["念无与为乐者", "解衣欲睡", "欣然起行", "怀民亦未寝"],
+      "explain": "对应《记承天寺夜游》「念无与为乐者」：「念」即想到。"
+    },
+    {
+      "id": "wyj_chengtian-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "「庭下如积水空明，水中藻荇交横，盖竹柏影也」描写的核心对象是什么？",
+      "answer": "月光",
+      "options": ["月光", "庭院里的池水", "竹子和柏树", "水中的藻荇"],
+      "explain": "出自《记承天寺夜游》：以积水喻月光、藻荇喻竹柏影，正面写的其实是月色。"
+    }
+  ],
+  "skipped": []
+}

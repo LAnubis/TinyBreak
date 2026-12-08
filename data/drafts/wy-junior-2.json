@@ -1,0 +1,1885 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_sunquan",
+      "genre": "wenyan",
+      "title": "孙权劝学",
+      "author": "司马光",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "劝学"
+      ],
+      "lines": [
+        "初，权谓吕蒙曰",
+        "卿今当涂掌事",
+        "不可不学",
+        "蒙辞以军中多务",
+        "权曰",
+        "孤岂欲卿治经为博士邪",
+        "但当涉猎",
+        "见往事耳",
+        "卿言多务，孰若孤",
+        "孤常读书，自以为大有所益",
+        "蒙乃始就学",
+        "及鲁肃过寻阳",
+        "与蒙论议",
+        "大惊曰",
+        "卿今者才略",
+        "非复吴下阿蒙",
+        "蒙曰",
+        "士别三日",
+        "即更刮目相待",
+        "大兄何见事之晚乎",
+        "肃遂拜蒙母，结友而别"
+      ],
+      "pinyinLines": [
+        "chū, quán wèi lǚ méng yuē",
+        "qīng jīn dāng tú zhǎng shì",
+        "bù kě bù xué",
+        "méng cí yǐ jūn zhōng duō wù",
+        "quán yuē",
+        "gū qǐ yù qīng zhì jīng wéi bó shì yé",
+        "dàn dāng shè liè",
+        "jiàn wǎng shì ěr",
+        "qīng yán duō wù, shú ruò gū",
+        "gū cháng dú shū, zì yǐ wéi dà yǒu suǒ yì",
+        "méng nǎi shǐ jiù xué",
+        "jí lǔ sù guò xún yáng",
+        "yǔ méng lùn yì",
+        "dà jīng yuē",
+        "qīng jīn zhě cái lüè",
+        "fēi fù wú xià ā méng",
+        "méng yuē",
+        "shì bié sān rì",
+        "jí gèng guā mù xiāng dài",
+        "dà xiōng hé jiàn shì zhī wǎn hū",
+        "sù suì bài méng mǔ, jié yǒu ér bié"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "博士",
+          "gloss": "古今异义：古义指专掌经学传授的学官，不是今天的学位名称。"
+        },
+        {
+          "word": "往事",
+          "gloss": "古今异义：古义指历史；「见往事耳」即了解历史罢了。"
+        },
+        {
+          "word": "更",
+          "gloss": "另、另外（gèng）。「即更刮目相待」即就要另外用新的眼光看待。"
+        }
+      ],
+      "translation": "当初，孙权对吕蒙说：「你现在当权管事了，不可不学习！」吕蒙用军中事务繁多来推托。孙权说：「我难道要你研究儒家经典成为学官吗？只是应当粗略阅读，了解历史罢了。你说事务多，谁比得上我？我经常读书，自认为大有好处。」吕蒙于是开始学习。等到鲁肃经过寻阳，和吕蒙议论事情，十分惊奇地说：「你如今的才干谋略，不再是当年吴地的那个阿蒙了！」吕蒙说：「士别三日，就要另外用新的眼光看待，长兄知晓事情怎么这么晚呢！」鲁肃于是拜见吕蒙的母亲，和吕蒙结为朋友后分别。",
+      "appreciation": "一篇劝学短文全用对话推进：孙权现身说法、吕蒙才略大进、鲁肃惊而拜之，层层印证「学」的实效；「刮目相待」至今活在汉语里。",
+      "sources": [
+        "识典古籍·资治通鉴·汉纪（https://www.shidianguji.com/）",
+        "维基文库·资治通鉴（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_maiyouweng",
+      "genre": "wenyan",
+      "title": "卖油翁",
+      "author": "欧阳修",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "技艺"
+      ],
+      "lines": [
+        "陈康肃公善射",
+        "当世无双",
+        "公亦以此自矜",
+        "尝射于家圃",
+        "有卖油翁释担而立",
+        "睨之久而不去",
+        "见其发矢十中八九",
+        "但微颔之",
+        "康肃问曰",
+        "汝亦知射乎，吾射不亦精乎",
+        "翁曰：无他，但手熟尔",
+        "康肃忿然曰",
+        "尔安敢轻吾射",
+        "翁曰：以我酌油知之",
+        "乃取一葫芦置于地",
+        "以钱覆其口",
+        "徐以杓酌油沥之",
+        "自钱孔入，而钱不湿",
+        "因曰",
+        "我亦无他，惟手熟尔",
+        "康肃笑而遣之"
+      ],
+      "pinyinLines": [
+        "chén kāng sù gōng shàn shè",
+        "dāng shì wú shuāng",
+        "gōng yì yǐ cǐ zì jīn",
+        "cháng shè yú jiā pǔ",
+        "yǒu mài yóu wēng shì dàn ér lì",
+        "nì zhī jiǔ ér bù qù",
+        "jiàn qí fā shǐ shí zhòng bā jiǔ",
+        "dàn wēi hàn zhī",
+        "kāng sù wèn yuē",
+        "rǔ yì zhī shè hū, wú shè bù yì jīng hū",
+        "wēng yuē: wú tā, dàn shǒu shú ěr",
+        "kāng sù fèn rán yuē",
+        "ěr ān gǎn qīng wú shè",
+        "wēng yuē: yǐ wǒ zhuó yóu zhī zhī",
+        "nǎi qǔ yī hú lú zhì yú dì",
+        "yǐ qián fù qí kǒu",
+        "xú yǐ sháo zhuó yóu lì zhī",
+        "zì qián kǒng rù, ér qián bù shī",
+        "yīn yuē",
+        "wǒ yì wú tā, wéi shǒu shú ěr",
+        "kāng sù xiào ér qiǎn zhī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "但",
+          "gloss": "古今异义：古义为只、只是；「但微颔之」即只是微微点头。"
+        },
+        {
+          "word": "颔",
+          "gloss": "点头，名词作动词。「但微颔之」写卖油翁只微微点头，并不十分称许。"
+        },
+        {
+          "word": "安",
+          "gloss": "怎么、哪里。「尔安敢轻吾射」即你怎么敢轻视我射箭的本领？"
+        }
+      ],
+      "translation": "康肃公陈尧咨擅长射箭，当世没有第二个人能与他相比，他也凭这个本领自夸。有一次他在自家园子里射箭，有个卖油的老翁放下担子站在那儿，斜着眼看他射箭，很久不离开。老翁见他射十箭能中八九箭，只是对此微微点头。陈尧咨问道：「你也懂得射箭吗？我射箭的本领不也很精湛吗？」老翁说：「没有别的奥秘，只是手法熟练罢了。」陈尧咨气愤地说：「你怎么敢轻视我射箭的本领！」老翁说：「凭我倒油的经验知道这个道理。」于是拿出一个葫芦放在地上，用一枚铜钱盖住葫芦口，慢慢地用勺舀油注入葫芦，油从钱孔进去而铜钱不沾湿。老翁于是说：「我也没有别的奥秘，只是手法熟练罢了。」陈尧咨笑着打发他走了。",
+      "appreciation": "卖油翁「睨之」「微颔」两个淡笔动作，就把康肃的骄气比了下去；「惟手熟尔」四字道破熟能生巧，结尾「笑而遣之」写他心服而口不肯认，极有分寸。",
+      "sources": [
+        "识典古籍·欧阳文忠公文集·归田录（https://www.shidianguji.com/）",
+        "维基文库·欧阳修全集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_loushiming",
+      "genre": "wenyan",
+      "title": "陋室铭",
+      "author": "刘禹锡",
+      "dynasty": "唐",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "言志"
+      ],
+      "lines": [
+        "山不在高",
+        "有仙则名",
+        "水不在深",
+        "有龙则灵",
+        "斯是陋室",
+        "惟吾德馨",
+        "苔痕上阶绿",
+        "草色入帘青",
+        "谈笑有鸿儒",
+        "往来无白丁",
+        "可以调素琴",
+        "阅金经",
+        "无丝竹之乱耳",
+        "无案牍之劳形",
+        "南阳诸葛庐",
+        "西蜀子云亭",
+        "孔子云",
+        "何陋之有"
+      ],
+      "pinyinLines": [
+        "shān bù zài gāo",
+        "yǒu xiān zé míng",
+        "shuǐ bù zài shēn",
+        "yǒu lóng zé líng",
+        "sī shì lòu shì",
+        "wéi wú dé xīn",
+        "tái hén shàng jiē lǜ",
+        "cǎo sè rù lián qīng",
+        "tán xiào yǒu hóng rú",
+        "wǎng lái wú bái dīng",
+        "kě yǐ diào sù qín",
+        "yuè jīn jīng",
+        "wú sī zhú zhī luàn ěr",
+        "wú àn dú zhī láo xíng",
+        "nán yáng zhū gě lú",
+        "xī shǔ zǐ yún tíng",
+        "kǒng zǐ yún",
+        "hé lòu zhī yǒu"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "馨",
+          "gloss": "香气，这里指品德美好。「惟吾德馨」即只因我的品德好就不觉得简陋。"
+        },
+        {
+          "word": "白丁",
+          "gloss": "古今异义：古义指平民、没有功名的人，文中指没有学问的粗鄙之人。"
+        },
+        {
+          "word": "何陋之有",
+          "gloss": "宾语前置句式，即「有何陋」：有什么简陋的呢？「之」是提宾标志。"
+        }
+      ],
+      "translation": "山不一定要高，有仙人居住就有名；水不一定要深，有龙潜藏就显灵。这虽是简陋的屋舍，只因我的品德好就不觉得简陋了。苔痕蔓延到台阶上使台阶碧绿，草色映入帘子让室内青葱。到这里谈笑的都是博学的人，来来往往没有粗鄙之人。可以弹奏素朴的古琴，浏览珍贵的佛经。没有世俗的乐曲扰乱心境，没有官府公文劳神伤身。它好比南阳诸葛亮的草庐，西蜀扬子云的亭子。孔子说：有什么简陋的呢？",
+      "appreciation": "以山水起兴，「惟吾德馨」是一篇之眼；苔痕草色、素琴金经，处处以清雅驳「陋」；末引孔子「何陋之有」，借圣人之言自占地步，含蓄有力。",
+      "sources": [
+        "识典古籍·刘梦得文集·陋室铭（https://www.shidianguji.com/）",
+        "维基文库·全唐文（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_ailianshuo",
+      "genre": "wenyan",
+      "title": "爱莲说",
+      "author": "周敦颐",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "言志"
+      ],
+      "lines": [
+        "水陆草木之花，可爱者甚蕃",
+        "晋陶渊明独爱菊",
+        "自李唐来，世人甚爱牡丹",
+        "予独爱莲之出淤泥而不染",
+        "濯清涟而不妖",
+        "中通外直",
+        "不蔓不枝",
+        "香远益清",
+        "亭亭净植",
+        "可远观而不可亵玩焉",
+        "予谓菊，花之隐逸者也",
+        "牡丹，花之富贵者也",
+        "莲，花之君子者也",
+        "噫",
+        "菊之爱，陶后鲜有闻",
+        "莲之爱，同予者何人",
+        "牡丹之爱，宜乎众矣"
+      ],
+      "pinyinLines": [
+        "shuǐ lù cǎo mù zhī huā, kě ài zhě shèn fán",
+        "jìn táo yuān míng dú ài jú",
+        "zì lǐ táng lái, shì rén shèn ài mǔ dān",
+        "yǔ dú ài lián zhī chū yū ní ér bù rǎn",
+        "zhuó qīng lián ér bù yāo",
+        "zhōng tōng wài zhí",
+        "bù màn bù zhī",
+        "xiāng yuǎn yì qīng",
+        "tíng tíng jìng zhí",
+        "kě yuǎn guān ér bù kě xiè wán yān",
+        "yǔ wèi jú, huā zhī yǐn yì zhě yě",
+        "mǔ dān, huā zhī fù guì zhě yě",
+        "lián, huā zhī jūn zǐ zhě yě",
+        "yī",
+        "jú zhī ài, táo hòu xiān yǒu wén",
+        "lián zhī ài, tóng yǔ zhě hé rén",
+        "mǔ dān zhī ài, yí hū zhòng yǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "染",
+          "gloss": "沾染（污秽）。「出淤泥而不染」即从淤泥里长出来却不沾染污秽。"
+        },
+        {
+          "word": "益",
+          "gloss": "古今异义：古义为更加；「香远益清」即香气传得越远越清芬。"
+        },
+        {
+          "word": "蔓、枝",
+          "gloss": "名词作动词：横生藤蔓、旁生枝节。「不蔓不枝」写莲的茎干挺直不旁逸。"
+        }
+      ],
+      "translation": "水上、地上各种草木的花，可爱的很多。晋朝的陶渊明只爱菊花。自唐朝以来，世人十分喜爱牡丹。我只喜爱莲——莲从淤泥里长出来却不沾染污秽，经过清水洗涤却不显得妖艳；茎干内空外直，不横生藤蔓、不旁生枝节；香气传得越远越清芬，笔挺洁净地立在水中；可以远远观赏却不可轻慢地玩弄它。我认为，菊是花中的隐士，牡丹是花中的富贵者，莲是花中的君子。唉！对于菊花的喜爱，陶渊明之后很少听说了；对于莲的喜爱，像我一样的还有什么人呢？对于牡丹的喜爱，人该是很多了。",
+      "appreciation": "托物言志的范本：「出淤泥而不染」写莲之洁，「可远观而不可亵玩」写莲之敬；菊、牡丹一衬一比，「花之君子」便是作者自况，末三叹把爱花与爱人合成一问。",
+      "sources": [
+        "识典古籍·周元公集·爱莲说（https://www.shidianguji.com/）",
+        "维基文库·周濂溪集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_sanxia",
+      "genre": "wenyan",
+      "title": "三峡",
+      "author": "郦道元",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "自三峡七百里中",
+        "两岸连山，略无阙处",
+        "重岩叠嶂，隐天蔽日",
+        "自非亭午夜分，不见曦月",
+        "至于夏水襄陵，沿溯阻绝",
+        "或王命急宣",
+        "有时朝发白帝，暮到江陵",
+        "其间千二百里",
+        "虽乘奔御风，不以疾也",
+        "春冬之时",
+        "则素湍绿潭，回清倒影",
+        "绝巘多生怪柏",
+        "悬泉瀑布，飞漱其间",
+        "清荣峻茂，良多趣味",
+        "每至晴初霜旦，林寒涧肃",
+        "常有高猿长啸，属引凄异",
+        "空谷传响，哀转久绝",
+        "故渔者歌曰",
+        "巴东三峡巫峡长",
+        "猿鸣三声泪沾裳"
+      ],
+      "pinyinLines": [
+        "zì sān xiá qī bǎi lǐ zhōng",
+        "liǎng àn lián shān, lüè wú quē chù",
+        "chóng yán dié zhàng, yǐn tiān bì rì",
+        "zì fēi tíng wǔ yè fēn, bù jiàn xī yuè",
+        "zhì yú xià shuǐ xiāng líng, yán sù zǔ jué",
+        "huò wáng mìng jí xuān",
+        "yǒu shí zhāo fā bái dì, mù dào jiāng líng",
+        "qí jiān qiān èr bǎi lǐ",
+        "suī chéng bēn yù fēng, bù yǐ jí yě",
+        "chūn dōng zhī shí",
+        "zé sù tuān lǜ tán, huí qīng dào yǐng",
+        "jué yǎn duō shēng guài bǎi",
+        "xuán quán pù bù, fēi shù qí jiān",
+        "qīng róng jùn mào, liáng duō qù wèi",
+        "měi zhì qíng chū shuāng dàn, lín hán jiàn sù",
+        "cháng yǒu gāo yuán cháng xiào, shǔ yǐn qī yì",
+        "kōng gǔ chuán xiǎng, āi zhuǎn jiǔ jué",
+        "gù yú zhě gē yuē",
+        "bā dōng sān xiá wū xiá cháng",
+        "yuán míng sān shēng lèi zhān cháng"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "阙",
+          "gloss": "通「缺」，空缺。「略无阙处」即完全没有中断的地方。"
+        },
+        {
+          "word": "奔",
+          "gloss": "飞奔的马，动词作名词。「虽乘奔御风」即骑着飞奔的马、驾着风。"
+        },
+        {
+          "word": "虽",
+          "gloss": "古今异义：古义为即使；「虽乘奔御风，不以疾也」不是「虽然」。"
+        }
+      ],
+      "translation": "在三峡七百里之间，两岸都是连绵的高山，全然没有中断的地方；重重叠叠的悬崖峭壁，遮蔽了天空和太阳。如果不是正午就看不见太阳，不是半夜就看不见月亮。到了夏天江水漫上山丘，下行和上行的航路都被阻断。有时遇到皇帝命令必须急速传达，早晨从白帝城出发，傍晚就到了江陵，中间相隔一千二百里，即使骑着飞奔的马、驾着风，也没有这么快。春冬季节，雪白的急流碧绿的深潭，回旋着清波倒映着景物的影子；极高的山峰上多生奇形怪柏，悬泉瀑布在山峰间飞流冲荡；水清树荣山高草盛，实在趣味无穷。每逢初晴的日子或结霜的早晨，树林山涧清冷寂静，常有高处的猿猴拉长声音鸣叫，声音连续不断凄凉怪异，空旷的山谷里回声荡漾，悲哀婉转很久才消失。所以渔歌唱道：巴东三峡巫峡长，猿鸣三声泪沾裳。",
+      "appreciation": "一百五十余字写尽三峡四时：先山后水，夏水奔放、春冬清荣、秋景凄异，各取一特征；末引渔歌收束，情景交融，是《水经注》山水小品的巅峰。",
+      "sources": [
+        "识典古籍·水经注·江水注（https://www.shidianguji.com/）",
+        "维基文库·水经注（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_daxie",
+      "genre": "wenyan",
+      "title": "答谢中书书",
+      "author": "陶弘景",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "山水"
+      ],
+      "lines": [
+        "山川之美",
+        "古来共谈",
+        "高峰入云",
+        "清流见底",
+        "两岸石壁",
+        "五色交辉",
+        "青林翠竹",
+        "四时俱备",
+        "晓雾将歇",
+        "猿鸟乱鸣",
+        "夕日欲颓",
+        "沉鳞竞跃",
+        "实是欲界之仙都",
+        "自康乐以来",
+        "未复有能与其奇者"
+      ],
+      "pinyinLines": [
+        "shān chuān zhī měi",
+        "gǔ lái gòng tán",
+        "gāo fēng rù yún",
+        "qīng liú jiàn dǐ",
+        "liǎng àn shí bì",
+        "wǔ sè jiāo huī",
+        "qīng lín cuì zhú",
+        "sì shí jù bèi",
+        "xiǎo wù jiāng xiē",
+        "yuán niǎo luàn míng",
+        "xī rì yù tuí",
+        "chén lín jìng yuè",
+        "shí shì yù jiè zhī xiān dū",
+        "zì kāng lè yǐ lái",
+        "wèi fù yǒu néng yǔ qí qí zhě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "歇",
+          "gloss": "古今异义：古义为消散；「晓雾将歇」即早晨的雾气将要消散。"
+        },
+        {
+          "word": "颓",
+          "gloss": "坠落。「夕日欲颓」即夕阳快要落山。"
+        },
+        {
+          "word": "与",
+          "gloss": "参与，这里指欣赏（yù）。「未复有能与其奇者」即再没有能欣赏这种奇景的人。"
+        }
+      ],
+      "translation": "山川景色的美丽，自古以来就是人们共同谈论的。高耸的山峰插入云霄，清澈的溪流直见水底；两岸的石壁色彩斑斓交相辉映；青葱的树林、翠绿的竹林，四季常青。清晨的雾气将要消散，猿猴鸟雀此起彼落地鸣叫；夕阳快要落山，潜游的鱼争相跳出水面。这里实在是人间仙境啊。自从谢灵运以来，就再也没有能欣赏这种奇丽景色的人了。",
+      "appreciation": "六十八字的山水小品，四字句如画轴展开：高峰清流、石壁翠竹、晓雾猿鸟、夕日沉鳞，动静相衬；末以谢康乐作结，自负中含知音之叹。",
+      "sources": [
+        "识典古籍·陶隐居集·答谢中书书（https://www.shidianguji.com/）",
+        "维基文库·汉魏六朝百三家集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chengtian",
+      "genre": "wenyan",
+      "title": "记承天寺夜游",
+      "author": "苏轼",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "闲情"
+      ],
+      "lines": [
+        "元丰六年十月十二日夜",
+        "解衣欲睡",
+        "月色入户",
+        "欣然起行",
+        "念无与为乐者",
+        "遂至承天寺寻张怀民",
+        "怀民亦未寝",
+        "相与步于中庭",
+        "庭下如积水空明",
+        "水中藻荇交横",
+        "盖竹柏影也",
+        "何夜无月",
+        "何处无竹柏",
+        "但少闲人如吾两人者耳"
+      ],
+      "pinyinLines": [
+        "yuán fēng liù nián shí èr yuè shí èr rì yè",
+        "jiě yī yù shuì",
+        "yuè sè rù hù",
+        "xīn rán qǐ xíng",
+        "niàn wú yǔ wéi lè zhě",
+        "suì zhì chéng tiān sì xún zhāng huái mín",
+        "huái mín yì wèi qǐn",
+        "xiāng yǔ bù yú zhōng tíng",
+        "tíng xià rú jī shuǐ kōng míng",
+        "shuǐ zhōng zǎo xìng jiāo héng",
+        "gài zhú bǎi yǐng yě",
+        "hé yè wú yuè",
+        "hé chù wú zhú bǎi",
+        "dàn shào xián rén rú wú liǎng rén zhě ěr"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "户",
+          "gloss": "古今异义：古义指门；「月色入户」即月光照进门里，不是窗户。"
+        },
+        {
+          "word": "念",
+          "gloss": "考虑、想到。「念无与为乐者」即想到没有可以共同游乐的人。"
+        },
+        {
+          "word": "盖",
+          "gloss": "大概是，原来是。「盖竹柏影也」用「盖……也」表解释判断。"
+        }
+      ],
+      "translation": "元丰六年十月十二日夜里，我解开衣服正要睡觉，月光照进门里，便高兴地起来走到户外。想到没有可以共同游乐的人，于是到承天寺去找张怀民。怀民也还没有睡，我们一起在庭院里散步。庭院里的月光如积水般清明澄澈，水中水藻、荇菜纵横交错——大概是竹子和柏树的影子吧。哪一个夜晚没有月亮？哪个地方没有竹柏呢？只是缺少像我们两个这样的闲人罢了。",
+      "appreciation": "以「闲」字立骨：叙事只几句，写景仅十八字，「积水空明」「藻荇交横」虚实相生；末句「但少闲人如吾两人者耳」自嘲自许，贬谪的悲凉与漫步的闲适尽在其中。",
+      "sources": [
+        "识典古籍·苏轼文集·记承天寺夜游（https://www.shidianguji.com/）",
+        "维基文库·东坡全集（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_sunquan-next-1",
+      "type": "next",
+      "poemId": "wyj_sunquan",
+      "difficulty": 1,
+      "prompt": "初，权谓吕蒙曰，______。",
+      "answer": "卿今当涂掌事",
+      "options": [
+        "卿今当涂掌事",
+        "不可不学",
+        "蒙辞以军中多务",
+        "权曰"
+      ],
+      "explain": "出自《孙权劝学》第二句：「卿今当涂掌事」，孙权劝学先摆出当权理事的理由。"
+    },
+    {
+      "id": "wyj_sunquan-next-2",
+      "type": "next",
+      "poemId": "wyj_sunquan",
+      "difficulty": 1,
+      "prompt": "但当涉猎，______。",
+      "answer": "见往事耳",
+      "options": [
+        "见往事耳",
+        "孤岂欲卿治经为博士邪",
+        "蒙乃始就学",
+        "非复吴下阿蒙"
+      ],
+      "explain": "出自《孙权劝学》第七、八句：「但当涉猎，见往事耳」，「往事」古义指历史。"
+    },
+    {
+      "id": "wyj_sunquan-next-3",
+      "type": "next",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "士别三日，______。",
+      "answer": "即更刮目相待",
+      "options": [
+        "即更刮目相待",
+        "大兄何见事之晚乎",
+        "卿今者才略",
+        "肃遂拜蒙母，结友而别"
+      ],
+      "explain": "出自《孙权劝学》第十八、十九句：「士别三日，即更刮目相待」。"
+    },
+    {
+      "id": "wyj_sunquan-fill-1",
+      "type": "fill",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "孤岂欲卿治经为博士□",
+      "answer": "邪",
+      "options": [
+        "邪",
+        "也",
+        "乎",
+        "矣",
+        "焉",
+        "哉"
+      ],
+      "explain": "「孤岂欲卿治经为博士邪」的「邪」同「耶」，表反问语气。"
+    },
+    {
+      "id": "wyj_sunquan-fill-2",
+      "type": "fill",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "见往事□",
+      "answer": "耳",
+      "options": [
+        "耳",
+        "也",
+        "矣",
+        "乎",
+        "焉",
+        "者"
+      ],
+      "explain": "「见往事耳」的「耳」相当于「罢了」，语气轻缓，是孙权给的台阶。"
+    },
+    {
+      "id": "wyj_sunquan-author-1",
+      "type": "author",
+      "poemId": "wyj_sunquan",
+      "difficulty": 1,
+      "prompt": "《孙权劝学》的作者是？",
+      "answer": "司马光",
+      "options": [
+        "司马光",
+        "司马迁",
+        "欧阳修",
+        "刘义庆"
+      ],
+      "explain": "《孙权劝学》选自《资治通鉴》，北宋司马光主持编纂的编年体通史。"
+    },
+    {
+      "id": "wyj_sunquan-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "「见往事耳」中的「往事」意思是？",
+      "answer": "历史（古义）",
+      "options": [
+        "历史（古义）",
+        "过去的事情（今义）",
+        "旧交情",
+        "往日经历"
+      ],
+      "explain": "「往事」古义指历史；句意：只是应当粗略阅读，了解历史罢了。"
+    },
+    {
+      "id": "wyj_sunquan-judge-1",
+      "type": "judge",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "判断：「孤岂欲卿治经为博士邪」是《孙权劝学》中的句子。",
+      "claimLine": "孤岂欲卿治经为博士邪",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《孙权劝学》：「孤岂欲卿治经为博士邪」，「博士」古义为专掌经学传授的学官。"
+    },
+    {
+      "id": "wyj_sunquan-judge-2",
+      "type": "judge",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "判断：「孤岂欲卿治经为博士也」是《孙权劝学》中的句子。",
+      "claimLine": "孤岂欲卿治经为博士也",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「孤岂欲卿治经为博士邪」；「邪」同「耶」表反问，题句改「也」，并非原文；「博士」古义为学官。"
+    },
+    {
+      "id": "wyj_sunquan-order-1",
+      "type": "order",
+      "poemId": "wyj_sunquan",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "不可不学",
+        "蒙辞以军中多务",
+        "卿今当涂掌事",
+        "权曰"
+      ],
+      "answer": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "options": [
+        "不可不学",
+        "蒙辞以军中多务",
+        "卿今当涂掌事",
+        "权曰"
+      ],
+      "explain": "出自《孙权劝学》：「初，权谓吕蒙曰：卿今当涂掌事，不可不学。蒙辞以军中多务。权曰……」"
+    },
+    {
+      "id": "wyj_sunquan-trans-1",
+      "type": "trans",
+      "poemId": "wyj_sunquan",
+      "difficulty": 2,
+      "prompt": "你说事务繁多，哪里比得上我呢？",
+      "answer": "卿言多务，孰若孤",
+      "options": [
+        "卿言多务，孰若孤",
+        "孤常读书，自以为大有所益",
+        "但当涉猎",
+        "蒙辞以军中多务"
+      ],
+      "explain": "对应《孙权劝学》「卿言多务，孰若孤」：孙权以自己为例反问吕蒙。"
+    },
+    {
+      "id": "wyj_sunquan-scene-1",
+      "type": "scene",
+      "poemId": "wyj_sunquan",
+      "difficulty": 1,
+      "prompt": "鲁肃惊叹「非复吴下阿蒙」，表明吕蒙发生了什么变化？",
+      "answer": "才干谋略大有长进",
+      "options": [
+        "才干谋略大有长进",
+        "性情变得温和",
+        "改换了衣着装束",
+        "升任了更高的官职"
+      ],
+      "explain": "出自《孙权劝学》：「卿今者才略，非复吴下阿蒙」，「才略」即才干谋略。"
+    },
+    {
+      "id": "wyj_maiyouweng-next-1",
+      "type": "next",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 1,
+      "prompt": "陈康肃公善射，______。",
+      "answer": "当世无双",
+      "options": [
+        "当世无双",
+        "公亦以此自矜",
+        "但微颔之",
+        "康肃笑而遣之"
+      ],
+      "explain": "出自《卖油翁》第二句：「陈康肃公善射，当世无双」，先写陈尧咨射技之高。"
+    },
+    {
+      "id": "wyj_maiyouweng-next-2",
+      "type": "next",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 1,
+      "prompt": "见其发矢十中八九，______。",
+      "answer": "但微颔之",
+      "options": [
+        "但微颔之",
+        "睨之久而不去",
+        "尔安敢轻吾射",
+        "翁曰：以我酌油知之"
+      ],
+      "explain": "出自《卖油翁》第八句：「见其发矢十中八九，但微颔之」，「但」即只是。"
+    },
+    {
+      "id": "wyj_maiyouweng-next-3",
+      "type": "next",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "乃取一葫芦置于地，______。",
+      "answer": "以钱覆其口",
+      "options": [
+        "以钱覆其口",
+        "徐以杓酌油沥之",
+        "自钱孔入，而钱不湿",
+        "翁曰：无他，但手熟尔"
+      ],
+      "explain": "出自《卖油翁》第十七、十八句：「乃取一葫芦置于地，以钱覆其口」。"
+    },
+    {
+      "id": "wyj_maiyouweng-fill-1",
+      "type": "fill",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "但微颔□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "焉"
+      ],
+      "explain": "「但微颔之」的「之」代陈尧咨射箭十中八九这件事。"
+    },
+    {
+      "id": "wyj_maiyouweng-fill-2",
+      "type": "fill",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "睨之久而不□",
+      "answer": "去",
+      "options": [
+        "去",
+        "走",
+        "离",
+        "返",
+        "留",
+        "止"
+      ],
+      "explain": "「睨之久而不去」的「去」古义是离开，不是「前往」。"
+    },
+    {
+      "id": "wyj_maiyouweng-author-1",
+      "type": "author",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 1,
+      "prompt": "《卖油翁》的作者是？",
+      "answer": "欧阳修",
+      "options": [
+        "欧阳修",
+        "苏轼",
+        "范仲淹",
+        "司马光"
+      ],
+      "explain": "《卖油翁》选自《归田录》，北宋欧阳修撰。"
+    },
+    {
+      "id": "wyj_maiyouweng-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "「但微颔之」中的「但」意思是？",
+      "answer": "只、只是（古义）",
+      "options": [
+        "只、只是（古义）",
+        "但是（今义）",
+        "不过",
+        "所以"
+      ],
+      "explain": "「但」古义为只、只是；句意：只是对此微微点头。"
+    },
+    {
+      "id": "wyj_maiyouweng-judge-1",
+      "type": "judge",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "判断：「但微颔之」是《卖油翁》中的句子。",
+      "claimLine": "但微颔之",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《卖油翁》：「但微颔之」，「但」古义为只是，「颔」即点头。"
+    },
+    {
+      "id": "wyj_maiyouweng-judge-2",
+      "type": "judge",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "判断：「翁曰：无他，但熟练尔」是《卖油翁》中的句子。",
+      "claimLine": "翁曰：无他，但熟练尔",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「无他，但手熟尔」；「但」古义为只是，「手熟」即手法熟练，题句按今义改写，并非原文。"
+    },
+    {
+      "id": "wyj_maiyouweng-order-1",
+      "type": "order",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "徐以杓酌油沥之",
+        "自钱孔入，而钱不湿",
+        "乃取一葫芦置于地",
+        "以钱覆其口"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "徐以杓酌油沥之",
+        "自钱孔入，而钱不湿",
+        "乃取一葫芦置于地",
+        "以钱覆其口"
+      ],
+      "explain": "出自《卖油翁》：「乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿」。"
+    },
+    {
+      "id": "wyj_maiyouweng-trans-1",
+      "type": "trans",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 2,
+      "prompt": "没有别的奥秘，只是手法熟练罢了。",
+      "answer": "翁曰：无他，但手熟尔",
+      "options": [
+        "翁曰：无他，但手熟尔",
+        "尔安敢轻吾射",
+        "翁曰：以我酌油知之",
+        "但微颔之"
+      ],
+      "explain": "对应《卖油翁》「无他，但手熟尔」：熟能生巧的道理。"
+    },
+    {
+      "id": "wyj_maiyouweng-scene-1",
+      "type": "scene",
+      "poemId": "wyj_maiyouweng",
+      "difficulty": 1,
+      "prompt": "卖油翁用什么方式让陈尧咨明白道理？",
+      "answer": "当场酌油沥钱示范",
+      "options": [
+        "当场酌油沥钱示范",
+        "和他比试射箭",
+        "讲述古人故事",
+        "请旁人作证评理"
+      ],
+      "explain": "出自《卖油翁》：「乃取一葫芦置于地……徐以杓酌油沥之」，以酌油示范说明手熟。"
+    },
+    {
+      "id": "wyj_loushiming-next-1",
+      "type": "next",
+      "poemId": "wyj_loushiming",
+      "difficulty": 1,
+      "prompt": "山不在高，______。",
+      "answer": "有仙则名",
+      "options": [
+        "有仙则名",
+        "水不在深",
+        "斯是陋室",
+        "何陋之有"
+      ],
+      "explain": "出自《陋室铭》第二句：「山不在高，有仙则名」，以山水起兴引出陋室。"
+    },
+    {
+      "id": "wyj_loushiming-next-2",
+      "type": "next",
+      "poemId": "wyj_loushiming",
+      "difficulty": 1,
+      "prompt": "斯是陋室，______。",
+      "answer": "惟吾德馨",
+      "options": [
+        "惟吾德馨",
+        "苔痕上阶绿",
+        "谈笑有鸿儒",
+        "孔子云"
+      ],
+      "explain": "出自《陋室铭》第六句：「斯是陋室，惟吾德馨」，「德馨」是一篇之眼。"
+    },
+    {
+      "id": "wyj_loushiming-next-3",
+      "type": "next",
+      "poemId": "wyj_loushiming",
+      "difficulty": 1,
+      "prompt": "无丝竹之乱耳，______。",
+      "answer": "无案牍之劳形",
+      "options": [
+        "无案牍之劳形",
+        "可以调素琴",
+        "阅金经",
+        "南阳诸葛庐"
+      ],
+      "explain": "出自《陋室铭》第十三、十四句：「无丝竹之乱耳，无案牍之劳形」。"
+    },
+    {
+      "id": "wyj_loushiming-fill-1",
+      "type": "fill",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "有仙□名",
+      "answer": "则",
+      "options": [
+        "则",
+        "而",
+        "即",
+        "乃",
+        "以",
+        "其"
+      ],
+      "explain": "「有仙则名，有龙则灵」两个「则」是连词，「就」的意思。"
+    },
+    {
+      "id": "wyj_loushiming-fill-2",
+      "type": "fill",
+      "poemId": "wyj_loushiming",
+      "difficulty": 3,
+      "prompt": "何陋□有",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "者",
+        "以",
+        "而",
+        "所"
+      ],
+      "explain": "「何陋之有」是宾语前置句式，「之」是提宾标志，即「有何陋」。"
+    },
+    {
+      "id": "wyj_loushiming-author-1",
+      "type": "author",
+      "poemId": "wyj_loushiming",
+      "difficulty": 1,
+      "prompt": "《陋室铭》的作者是？",
+      "answer": "刘禹锡",
+      "options": [
+        "刘禹锡",
+        "柳宗元",
+        "白居易",
+        "韩愈"
+      ],
+      "explain": "《陋室铭》是唐代文学家刘禹锡所作的铭文。"
+    },
+    {
+      "id": "wyj_loushiming-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "「无案牍之劳形」中的「案牍」意思是？",
+      "answer": "官府公文（古义）",
+      "options": [
+        "官府公文（古义）",
+        "书桌（今义）",
+        "案卷材料",
+        "文房用具"
+      ],
+      "explain": "「案牍」古义指官府公文；「劳形」即劳累身体，「形」古义指身体。"
+    },
+    {
+      "id": "wyj_loushiming-judge-1",
+      "type": "judge",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "判断：「往来无白丁」是《陋室铭》中的句子。",
+      "claimLine": "往来无白丁",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《陋室铭》：「往来无白丁」，「白丁」古义指平民、没有功名的人。"
+    },
+    {
+      "id": "wyj_loushiming-judge-2",
+      "type": "judge",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "判断：「无乐器之乱耳」是《陋室铭》中的句子。",
+      "claimLine": "无乐器之乱耳",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「无丝竹之乱耳」；「丝竹」借代音乐，题句按今义直改作「乐器」，并非原文。"
+    },
+    {
+      "id": "wyj_loushiming-order-1",
+      "type": "order",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "草色入帘青",
+        "谈笑有鸿儒",
+        "苔痕上阶绿",
+        "往来无白丁"
+      ],
+      "answer": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "options": [
+        "草色入帘青",
+        "谈笑有鸿儒",
+        "苔痕上阶绿",
+        "往来无白丁"
+      ],
+      "explain": "出自《陋室铭》：「苔痕上阶绿，草色入帘青。谈笑有鸿儒，往来无白丁」。"
+    },
+    {
+      "id": "wyj_loushiming-trans-1",
+      "type": "trans",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "来来往往的没有粗鄙无知的人。",
+      "answer": "往来无白丁",
+      "options": [
+        "往来无白丁",
+        "谈笑有鸿儒",
+        "苔痕上阶绿",
+        "何陋之有"
+      ],
+      "explain": "对应《陋室铭》「往来无白丁」：「白丁」古义指平民、没有功名的人。"
+    },
+    {
+      "id": "wyj_loushiming-scene-1",
+      "type": "scene",
+      "poemId": "wyj_loushiming",
+      "difficulty": 2,
+      "prompt": "哪句写陋室台阶上的青苔？",
+      "answer": "苔痕上阶绿",
+      "options": [
+        "苔痕上阶绿",
+        "草色入帘青",
+        "谈笑有鸿儒",
+        "惟吾德馨"
+      ],
+      "explain": "出自《陋室铭》：「苔痕上阶绿，草色入帘青」，写陋室环境清幽。"
+    },
+    {
+      "id": "wyj_ailianshuo-next-1",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "水陆草木之花，可爱者甚蕃，______。",
+      "answer": "晋陶渊明独爱菊",
+      "options": [
+        "晋陶渊明独爱菊",
+        "自李唐来，世人甚爱牡丹",
+        "香远益清",
+        "亭亭净植"
+      ],
+      "explain": "出自《爱莲说》第二句：「晋陶渊明独爱菊」，先以菊引出陶渊明。"
+    },
+    {
+      "id": "wyj_ailianshuo-next-2",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "予独爱莲之出淤泥而不染，______。",
+      "answer": "濯清涟而不妖",
+      "options": [
+        "濯清涟而不妖",
+        "中通外直",
+        "不蔓不枝",
+        "可远观而不可亵玩焉"
+      ],
+      "explain": "出自《爱莲说》第五句：「出淤泥而不染，濯清涟而不妖」，写莲洁身自好。"
+    },
+    {
+      "id": "wyj_ailianshuo-next-3",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "菊之爱，陶后鲜有闻，______。",
+      "answer": "莲之爱，同予者何人",
+      "options": [
+        "莲之爱，同予者何人",
+        "牡丹之爱，宜乎众矣",
+        "予谓菊，花之隐逸者也",
+        "噫"
+      ],
+      "explain": "出自《爱莲说》第十五、十六句：「菊之爱，陶后鲜有闻；莲之爱，同予者何人」。"
+    },
+    {
+      "id": "wyj_ailianshuo-fill-1",
+      "type": "fill",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "予独爱莲□出淤泥而不染",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "所"
+      ],
+      "explain": "「予独爱莲之出淤泥而不染」的「之」用在主谓之间取消句子独立性。"
+    },
+    {
+      "id": "wyj_ailianshuo-fill-2",
+      "type": "fill",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "可远观而不可亵玩□",
+      "answer": "焉",
+      "options": [
+        "焉",
+        "也",
+        "乎",
+        "者",
+        "矣",
+        "耳"
+      ],
+      "explain": "「可远观而不可亵玩焉」的「焉」是句末语气词，兼有感叹意味。"
+    },
+    {
+      "id": "wyj_ailianshuo-author-1",
+      "type": "author",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "《爱莲说》的作者是？",
+      "answer": "周敦颐",
+      "options": [
+        "周敦颐",
+        "刘禹锡",
+        "王安石",
+        "苏轼"
+      ],
+      "explain": "《爱莲说》是北宋理学家周敦颐所作的托物言志短文。"
+    },
+    {
+      "id": "wyj_ailianshuo-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "「香远益清」中的「益」意思是？",
+      "answer": "更加（古义）",
+      "options": [
+        "更加（古义）",
+        "好处（今义）",
+        "渐渐",
+        "有益"
+      ],
+      "explain": "「益」古义为更加；句意：香气传得越远越清芬。"
+    },
+    {
+      "id": "wyj_ailianshuo-judge-1",
+      "type": "judge",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "判断：「香远益清」是《爱莲说》中的句子。",
+      "claimLine": "香远益清",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《爱莲说》：「香远益清」，「益」古义为更加，不是「好处」。"
+    },
+    {
+      "id": "wyj_ailianshuo-judge-2",
+      "type": "judge",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "判断：「香远更清」是《爱莲说》中的句子。",
+      "claimLine": "香远更清",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「香远益清」；「益」古义为更加，题句改作「更」，并非原文。"
+    },
+    {
+      "id": "wyj_ailianshuo-order-1",
+      "type": "order",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "莲，花之君子者也",
+        "噫",
+        "予谓菊，花之隐逸者也",
+        "牡丹，花之富贵者也"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "莲，花之君子者也",
+        "噫",
+        "予谓菊，花之隐逸者也",
+        "牡丹，花之富贵者也"
+      ],
+      "explain": "出自《爱莲说》：「予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。噫」。"
+    },
+    {
+      "id": "wyj_ailianshuo-trans-1",
+      "type": "trans",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "可以在远处观赏，却不可轻慢地玩弄它。",
+      "answer": "可远观而不可亵玩焉",
+      "options": [
+        "可远观而不可亵玩焉",
+        "濯清涟而不妖",
+        "中通外直",
+        "香远益清"
+      ],
+      "explain": "对应《爱莲说》「可远观而不可亵玩焉」：「亵玩」即态度不庄重地玩弄。"
+    },
+    {
+      "id": "wyj_ailianshuo-scene-1",
+      "type": "scene",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "文中哪句把莲比作君子？",
+      "answer": "莲，花之君子者也",
+      "options": [
+        "莲，花之君子者也",
+        "牡丹，花之富贵者也",
+        "予谓菊，花之隐逸者也",
+        "菊之爱，陶后鲜有闻"
+      ],
+      "explain": "出自《爱莲说》：「莲，花之君子者也」，以花喻人点明托物言志。"
+    },
+    {
+      "id": "wyj_sanxia-next-1",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 1,
+      "prompt": "自三峡七百里中，______。",
+      "answer": "两岸连山，略无阙处",
+      "options": [
+        "两岸连山，略无阙处",
+        "重岩叠嶂，隐天蔽日",
+        "或王命急宣",
+        "故渔者歌曰"
+      ],
+      "explain": "出自《三峡》第二句：「两岸连山，略无阙处」，总写山势连绵无缺。"
+    },
+    {
+      "id": "wyj_sanxia-next-2",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "至于夏水襄陵，沿溯阻绝，______。",
+      "answer": "或王命急宣",
+      "options": [
+        "或王命急宣",
+        "有时朝发白帝，暮到江陵",
+        "其间千二百里",
+        "春冬之时"
+      ],
+      "explain": "出自《三峡》第六句：「至于夏水襄陵，沿溯阻绝。或王命急宣」，转写夏水行船。"
+    },
+    {
+      "id": "wyj_sanxia-next-3",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "常有高猿长啸，属引凄异，______。",
+      "answer": "空谷传响，哀转久绝",
+      "options": [
+        "空谷传响，哀转久绝",
+        "故渔者歌曰",
+        "巴东三峡巫峡长",
+        "清荣峻茂，良多趣味"
+      ],
+      "explain": "出自《三峡》第十六、十七句：「常有高猿长啸，属引凄异，空谷传响，哀转久绝」。"
+    },
+    {
+      "id": "wyj_sanxia-fill-1",
+      "type": "fill",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "春冬□时",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "以",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「春冬之时」的「之」是结构助词「的」，领起春冬一段。"
+    },
+    {
+      "id": "wyj_sanxia-fill-2",
+      "type": "fill",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "虽乘奔御风，不以疾□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「虽乘奔御风，不以疾也」句末「也」表肯定语气；「虽」古义为即使。"
+    },
+    {
+      "id": "wyj_sanxia-author-1",
+      "type": "author",
+      "poemId": "wyj_sanxia",
+      "difficulty": 1,
+      "prompt": "《三峡》的作者是？",
+      "answer": "郦道元",
+      "options": [
+        "郦道元",
+        "徐霞客",
+        "柳宗元",
+        "陶弘景"
+      ],
+      "explain": "《三峡》节选自北魏地理学家郦道元的《水经注·江水注》。"
+    },
+    {
+      "id": "wyj_sanxia-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "「不以疾也」中的「疾」意思是？",
+      "answer": "快（古义）",
+      "options": [
+        "快（古义）",
+        "疾病（今义）",
+        "痛恨",
+        "急速地"
+      ],
+      "explain": "「疾」古义为快；句意：即使骑着飞奔的马、驾着风，也没有这么快。"
+    },
+    {
+      "id": "wyj_sanxia-judge-1",
+      "type": "judge",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "判断：「虽乘奔御风，不以疾也」是《三峡》中的句子。",
+      "claimLine": "虽乘奔御风，不以疾也",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《三峡》：「虽乘奔御风，不以疾也」，「虽」古义为即使，「奔」指飞奔的马。"
+    },
+    {
+      "id": "wyj_sanxia-judge-2",
+      "type": "judge",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "判断：「虽然乘奔御风，不以疾也」是《三峡》中的句子。",
+      "claimLine": "虽然乘奔御风，不以疾也",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「虽乘奔御风，不以疾也」；「虽」古义为即使，题句按今义加字作「虽然」，并非原文。"
+    },
+    {
+      "id": "wyj_sanxia-order-1",
+      "type": "order",
+      "poemId": "wyj_sanxia",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "空谷传响，哀转久绝",
+        "故渔者歌曰",
+        "每至晴初霜旦，林寒涧肃",
+        "常有高猿长啸，属引凄异"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "空谷传响，哀转久绝",
+        "故渔者歌曰",
+        "每至晴初霜旦，林寒涧肃",
+        "常有高猿长啸，属引凄异"
+      ],
+      "explain": "出自《三峡》秋景一段：「每至晴初霜旦……常有高猿长啸……空谷传响……故渔者歌曰」。"
+    },
+    {
+      "id": "wyj_sanxia-trans-1",
+      "type": "trans",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "雪白的急流，碧绿的深潭，回旋着清波，倒映着景物的影子。",
+      "answer": "则素湍绿潭，回清倒影",
+      "options": [
+        "则素湍绿潭，回清倒影",
+        "清荣峻茂，良多趣味",
+        "悬泉瀑布，飞漱其间",
+        "绝巘多生怪柏"
+      ],
+      "explain": "对应《三峡》「则素湍绿潭，回清倒影」，写春冬之水的清丽。"
+    },
+    {
+      "id": "wyj_sanxia-scene-1",
+      "type": "scene",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "「巴东三峡巫峡长，猿鸣三声泪沾裳」渲染的是哪个季节的气氛？",
+      "answer": "秋季",
+      "options": [
+        "秋季",
+        "夏季",
+        "春冬",
+        "早春"
+      ],
+      "explain": "出自《三峡》：渔歌收束「晴初霜旦，林寒涧肃」的秋景，渲染萧瑟凄清。"
+    },
+    {
+      "id": "wyj_daxie-next-1",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "山川之美，______。",
+      "answer": "古来共谈",
+      "options": [
+        "古来共谈",
+        "高峰入云",
+        "实是欲界之仙都",
+        "自康乐以来"
+      ],
+      "explain": "出自《答谢中书书》第二句：「山川之美，古来共谈」，总起全文。"
+    },
+    {
+      "id": "wyj_daxie-next-2",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "晓雾将歇，______。",
+      "answer": "猿鸟乱鸣",
+      "options": [
+        "猿鸟乱鸣",
+        "夕日欲颓",
+        "沉鳞竞跃",
+        "四时俱备"
+      ],
+      "explain": "出自《答谢中书书》第九、十句：「晓雾将歇，猿鸟乱鸣」，由静景转写晨间动景。"
+    },
+    {
+      "id": "wyj_daxie-next-3",
+      "type": "next",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "自康乐以来，______。",
+      "answer": "未复有能与其奇者",
+      "options": [
+        "未复有能与其奇者",
+        "实是欲界之仙都",
+        "古来共谈",
+        "五色交辉"
+      ],
+      "explain": "出自《答谢中书书》末句：「自康乐以来，未复有能与其奇者」，以谢灵运作结。"
+    },
+    {
+      "id": "wyj_daxie-fill-1",
+      "type": "fill",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "实是欲界□仙都",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "以",
+        "而",
+        "者",
+        "所"
+      ],
+      "explain": "「实是欲界之仙都」的「之」是结构助词「的」，「欲界」指人间。"
+    },
+    {
+      "id": "wyj_daxie-fill-2",
+      "type": "fill",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "未复有能与其奇□",
+      "answer": "者",
+      "options": [
+        "者",
+        "也",
+        "之",
+        "乎",
+        "焉",
+        "所"
+      ],
+      "explain": "「未复有能与其奇者」的「者」指「……的人」，与「能」构成名词性短语。"
+    },
+    {
+      "id": "wyj_daxie-author-1",
+      "type": "author",
+      "poemId": "wyj_daxie",
+      "difficulty": 1,
+      "prompt": "《答谢中书书》的作者是？",
+      "answer": "陶弘景",
+      "options": [
+        "陶弘景",
+        "陶渊明",
+        "吴均",
+        "郦道元"
+      ],
+      "explain": "《答谢中书书》是南朝梁陶弘景写给友人谢中书的山水书札。"
+    },
+    {
+      "id": "wyj_daxie-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "「晓雾将歇」中的「歇」意思是？",
+      "answer": "消散（古义）",
+      "options": [
+        "消散（古义）",
+        "休息（今义）",
+        "停止",
+        "停歇"
+      ],
+      "explain": "「歇」古义为消散；句意：早晨的雾气将要消散。"
+    },
+    {
+      "id": "wyj_daxie-judge-1",
+      "type": "judge",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "判断：「晓雾将歇」是《答谢中书书》中的句子。",
+      "claimLine": "晓雾将歇",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《答谢中书书》：「晓雾将歇」，「歇」古义为消散，不是休息。"
+    },
+    {
+      "id": "wyj_daxie-judge-2",
+      "type": "judge",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "判断：「晓雾将散」是《答谢中书书》中的句子。",
+      "claimLine": "晓雾将散",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「晓雾将歇」；「歇」古义为消散，题句按今义改作「散」，并非原文。"
+    },
+    {
+      "id": "wyj_daxie-order-1",
+      "type": "order",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "两岸石壁",
+        "五色交辉",
+        "高峰入云",
+        "清流见底"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "两岸石壁",
+        "五色交辉",
+        "高峰入云",
+        "清流见底"
+      ],
+      "explain": "出自《答谢中书书》：「高峰入云，清流见底。两岸石壁，五色交辉」。"
+    },
+    {
+      "id": "wyj_daxie-trans-1",
+      "type": "trans",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "夕阳快要落山了。",
+      "answer": "夕日欲颓",
+      "options": [
+        "夕日欲颓",
+        "沉鳞竞跃",
+        "晓雾将歇",
+        "猿鸟乱鸣"
+      ],
+      "explain": "对应《答谢中书书》「夕日欲颓」：「颓」即坠落。"
+    },
+    {
+      "id": "wyj_daxie-scene-1",
+      "type": "scene",
+      "poemId": "wyj_daxie",
+      "difficulty": 2,
+      "prompt": "「实是欲界之仙都」流露出作者怎样的情感？",
+      "answer": "对山川美景的由衷赞叹",
+      "options": [
+        "对山川美景的由衷赞叹",
+        "对官场的厌倦",
+        "对友人的思念",
+        "对光阴流逝的感伤"
+      ],
+      "explain": "出自《答谢中书书》：「实是欲界之仙都」，把山水称作人间仙境，是赞叹之情。"
+    },
+    {
+      "id": "wyj_chengtian-next-1",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "元丰六年十月十二日夜，______。",
+      "answer": "解衣欲睡",
+      "options": [
+        "解衣欲睡",
+        "月色入户",
+        "怀民亦未寝",
+        "何夜无月"
+      ],
+      "explain": "出自《记承天寺夜游》第二句：「元丰六年十月十二日夜，解衣欲睡」，点明时间。"
+    },
+    {
+      "id": "wyj_chengtian-next-2",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "庭下如积水空明，______。",
+      "answer": "水中藻荇交横",
+      "options": [
+        "水中藻荇交横",
+        "盖竹柏影也",
+        "相与步于中庭",
+        "何处无竹柏"
+      ],
+      "explain": "出自《记承天寺夜游》第九、十句：「庭下如积水空明，水中藻荇交横」。"
+    },
+    {
+      "id": "wyj_chengtian-next-3",
+      "type": "next",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "何夜无月，______。",
+      "answer": "何处无竹柏",
+      "options": [
+        "何处无竹柏",
+        "但少闲人如吾两人者耳",
+        "盖竹柏影也",
+        "念无与为乐者"
+      ],
+      "explain": "出自《记承天寺夜游》第十二、十三句：「何夜无月？何处无竹柏？」以反问引出闲人之叹。"
+    },
+    {
+      "id": "wyj_chengtian-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "月色入□",
+      "answer": "户",
+      "options": [
+        "户",
+        "窗",
+        "室",
+        "堂",
+        "屋",
+        "房"
+      ],
+      "explain": "「月色入户」的「户」古义指门，不是窗户。"
+    },
+    {
+      "id": "wyj_chengtian-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "盖竹柏影□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「盖竹柏影也」用「盖……也」表解释判断：原来是竹柏的影子。"
+    },
+    {
+      "id": "wyj_chengtian-author-1",
+      "type": "author",
+      "poemId": "wyj_chengtian",
+      "difficulty": 1,
+      "prompt": "《记承天寺夜游》的作者是？",
+      "answer": "苏轼",
+      "options": [
+        "苏轼",
+        "苏洵",
+        "欧阳修",
+        "王安石"
+      ],
+      "explain": "《记承天寺夜游》是北宋苏轼贬官黄州期间写的游记小品。"
+    },
+    {
+      "id": "wyj_chengtian-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "「但少闲人如吾两人者耳」中的「但」意思是？",
+      "answer": "只、只是（古义）",
+      "options": [
+        "只、只是（古义）",
+        "但是（今义）",
+        "不过",
+        "然而"
+      ],
+      "explain": "「但」古义为只、只是；句意：只是缺少像我们两个这样的闲人罢了。"
+    },
+    {
+      "id": "wyj_chengtian-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "判断：「月色入户」是《记承天寺夜游》中的句子。",
+      "claimLine": "月色入户",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《记承天寺夜游》：「月色入户」，「户」古义指门，不是窗户。"
+    },
+    {
+      "id": "wyj_chengtian-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "判断：「月色入窗」是《记承天寺夜游》中的句子。",
+      "claimLine": "月色入窗",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「月色入户」；「户」古义指门，不是窗户，题句按今义改作「窗」，并非原文。"
+    },
+    {
+      "id": "wyj_chengtian-order-1",
+      "type": "order",
+      "poemId": "wyj_chengtian",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "盖竹柏影也",
+        "庭下如积水空明",
+        "何夜无月",
+        "水中藻荇交横"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "盖竹柏影也",
+        "庭下如积水空明",
+        "何夜无月",
+        "水中藻荇交横"
+      ],
+      "explain": "出自《记承天寺夜游》：「庭下如积水空明，水中藻荇交横，盖竹柏影也……何夜无月」。"
+    },
+    {
+      "id": "wyj_chengtian-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "想到没有可以一起游乐的人。",
+      "answer": "念无与为乐者",
+      "options": [
+        "念无与为乐者",
+        "解衣欲睡",
+        "欣然起行",
+        "怀民亦未寝"
+      ],
+      "explain": "对应《记承天寺夜游》「念无与为乐者」：「念」即想到。"
+    },
+    {
+      "id": "wyj_chengtian-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chengtian",
+      "difficulty": 2,
+      "prompt": "「庭下如积水空明，水中藻荇交横，盖竹柏影也」描写的核心对象是什么？",
+      "answer": "月光",
+      "options": [
+        "月光",
+        "庭院里的池水",
+        "竹子和柏树",
+        "水中的藻荇"
+      ],
+      "explain": "出自《记承天寺夜游》：以积水喻月光、藻荇喻竹柏影，正面写的其实是月色。"
+    }
+  ],
+  "skipped": []
+}

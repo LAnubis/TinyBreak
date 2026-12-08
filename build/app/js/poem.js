@@ -29,7 +29,7 @@
   /* 五模式（第 115 轮）：每模式独立 50 关线性 */
   const TRACKS = (PACK.trackInfo && PACK.trackInfo.length)
     ? PACK.trackInfo
-    : [{ id: 'mixed', name: '混合' }, { id: 'primary', name: '小学' }, { id: 'junior', name: '初中' }, { id: 'senior', name: '高中' }, { id: 'parent', name: '家长' }];
+    : [{ id: 'mixed', name: '混合', cat: 'shi' }, { id: 'primary', name: '小学', cat: 'shi' }, { id: 'junior', name: '初中', cat: 'shi' }, { id: 'senior', name: '高中', cat: 'shi' }, { id: 'parent', name: '家长', cat: 'shi' }];
   const trackLevels = (tid) => (PACK.tracks && PACK.tracks[tid]) || (PACK.levels || []).filter((l) => (l.track || 'mixed') === tid);
   const feihuaOf = (tid, idx) => (PACK.feihua || {})[`${tid}:${idx}`];
   /* 第 116 轮：每次进关随机出题（顺序+题目都变），同关内不重复、同诗 ≤2 次不连续、避开近期已见 */
@@ -222,12 +222,17 @@
     return TRACKS.reduce((n, tr) => n + bestClearedCount(tr.id), 0);
   }
 
-  /* ── 闯关面板（第 115 轮：五模式 × 50 关线性，一关一关下去） ── */
+  /* ── 闯关面板（第 117 轮：诗词/文言文两大分类 + 各模式 × 50 关线性） ── */
   let playTrack = 'mixed';
+  let playCat = 'shi';
   function renderPlay() {
     const box = $('#poem-pane-play');
     if (!box) return;
-    const chips = TRACKS.map((t) => {
+    const catTabs = [['shi', '📚 诗词'], ['wen', '📜 文言文']].map(([c, n]) =>
+      `<button class="pm-chip cat${playCat === c ? ' on' : ''}" data-cat="${c}">${n}</button>`).join('');
+    const tracks = TRACKS.filter((t) => (t.cat || 'shi') === playCat);
+    if (!tracks.some((t) => t.id === playTrack)) playTrack = tracks[0].id;
+    const chips = tracks.map((t) => {
       const cleared = bestClearedCount(t.id);
       return `<button class="pm-chip track${playTrack === t.id ? ' on' : ''}" data-tr="${t.id}">${t.name}${cleared ? ` ·${cleared}` : ''}</button>`;
     }).join('');
@@ -240,6 +245,7 @@
     const clearedN = bestClearedCount(playTrack);
     const tName = (TRACKS.find((x) => x.id === playTrack) || {}).name || '';
     box.innerHTML = `
+      <div class="pp-cats">${catTabs}</div>
       <div class="pp-tracks">${chips}</div>
       <div class="pp-card">
         <div class="pp-stage">${tName}篇 · 第 ${idx + 1} 关${level.boss ? ' · 飞花令 BOSS' : ''}</div>
@@ -248,27 +254,34 @@
         <button class="pm-btn primary pp-start" id="pp-start">${t.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
         <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>
       </div>`;
+    box.querySelectorAll('.pm-chip.cat').forEach((b) => b.addEventListener('click', () => { playCat = b.dataset.cat; renderPlay(); }));
     box.querySelectorAll('.pm-chip.track').forEach((b) => b.addEventListener('click', () => { playTrack = b.dataset.tr; renderPlay(); }));
     $('#pp-start').addEventListener('click', () => startLevel(playTrack, idx));
   }
 
+  let cardCat = 'shi';
   function renderCards() {
     const box = $('#poem-pane-cards');
     if (!box) return;
     box.innerHTML = '';
+    const isWen = cardCat === 'wen';
+    const pool = PACK.poems.filter((p) => (p.genre === 'wenyan') === isWen);
+    const gotTotal = pool.filter((p) => state.cards.includes(p.id)).length;
     box.appendChild(el(`
       <div class="pm-card-top">
         <div class="pm-card-title">诗卡</div>
-        <div class="pm-card-count">${state.cards.length} / ${PACK.poems.length}</div>
+        <div class="pm-card-count">${gotTotal} / ${pool.length}</div>
       </div>
       <div class="pm-card-filters">
+        <button class="pm-chip cat${cardCat === 'shi' ? ' on' : ''}" data-cat="shi">📚 诗词</button>
+        <button class="pm-chip cat${cardCat === 'wen' ? ' on' : ''}" data-cat="wen">📜 文言文</button>
         <button class="pm-chip${cardFilter === 'all' ? ' on' : ''}" data-f="all">全部</button>
         <button class="pm-chip${cardFilter === 'got' ? ' on' : ''}" data-f="got">已收集</button>
         <button class="pm-chip${cardFilter === 'miss' ? ' on' : ''}" data-f="miss">未收集</button>
       </div>`));
     const grid0 = el(`<div></div>`);
     for (const st of STAGES) {
-      const list = PACK.poems.filter((p) => stageOf(p) === st);
+      const list = pool.filter((p) => stageOf(p) === st);
       if (!list.length) continue;
       const gotN = list.filter((p) => state.cards.includes(p.id)).length;
       const group = el(`<div class="pm-card-group"><div class="pm-card-gh">${st}篇 <b>${gotN}/${list.length}</b></div><div class="pm-card-grid"></div></div>`);
@@ -284,7 +297,7 @@
             ${got ? '<span class="pm-seal">已收</span>' : '<span class="pm-lock">🔒</span>'}
           </div>`);
         card.addEventListener('click', () => {
-          if (!got) { toast('答对与这首诗相关的题即可解锁'); return; }
+          if (!got) { toast(isWen ? '答对与这篇文言相关的题即可解锁' : '答对与这首诗相关的题即可解锁'); return; }
           showDetail(p.id);
         });
         grid.appendChild(card);
@@ -295,7 +308,8 @@
     box.querySelector('.pm-card-filters').addEventListener('click', (e) => {
       const b = e.target.closest('.pm-chip');
       if (!b) return;
-      cardFilter = b.dataset.f;
+      if (b.dataset.cat) cardCat = b.dataset.cat;
+      else cardFilter = b.dataset.f;
       renderCards();
     });
   }

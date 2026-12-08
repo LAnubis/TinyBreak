@@ -1,0 +1,381 @@
+{
+  "poems": [
+    {
+      "id": "wyj_ailianshuo",
+      "genre": "wenyan",
+      "title": "爱莲说",
+      "author": "周敦颐",
+      "dynasty": "宋",
+      "stage": "初中",
+      "theme": ["文言散文", "言志"],
+      "lines": [
+        "水陆草木之花，可爱者甚蕃",
+        "晋陶渊明独爱菊",
+        "自李唐来，世人甚爱牡丹",
+        "予独爱莲之出淤泥而不染",
+        "濯清涟而不妖",
+        "中通外直",
+        "不蔓不枝",
+        "香远益清",
+        "亭亭净植",
+        "可远观而不可亵玩焉",
+        "予谓菊，花之隐逸者也",
+        "牡丹，花之富贵者也",
+        "莲，花之君子者也",
+        "噫",
+        "菊之爱，陶后鲜有闻",
+        "莲之爱，同予者何人",
+        "牡丹之爱，宜乎众矣"
+      ],
+      "pinyinLines": [
+        "shuǐ lù cǎo mù zhī huā, kě ài zhě shèn fán",
+        "jìn táo yuān míng dú ài jú",
+        "zì lǐ táng lái, shì rén shèn ài mǔ dān",
+        "yǔ dú ài lián zhī chū yū ní ér bù rǎn",
+        "zhuó qīng lián ér bù yāo",
+        "zhōng tōng wài zhí",
+        "bù màn bù zhī",
+        "xiāng yuǎn yì qīng",
+        "tíng tíng jìng zhí",
+        "kě yuǎn guān ér bù kě xiè wán yān",
+        "yǔ wèi jú, huā zhī yǐn yì zhě yě",
+        "mǔ dān, huā zhī fù guì zhě yě",
+        "lián, huā zhī jūn zǐ zhě yě",
+        "yī",
+        "jú zhī ài, táo hòu xiān yǒu wén",
+        "lián zhī ài, tóng yǔ zhě hé rén",
+        "mǔ dān zhī ài, yí hū zhòng yǐ"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "染", "gloss": "沾染（污秽）。「出淤泥而不染」即从淤泥里长出来却不沾染污秽。" },
+        { "word": "益", "gloss": "古今异义：古义为更加；「香远益清」即香气传得越远越清芬。" },
+        { "word": "蔓、枝", "gloss": "名词作动词：横生藤蔓、旁生枝节。「不蔓不枝」写莲的茎干挺直不旁逸。" }
+      ],
+      "translation": "水上、地上各种草木的花，可爱的很多。晋朝的陶渊明只爱菊花。自唐朝以来，世人十分喜爱牡丹。我只喜爱莲——莲从淤泥里长出来却不沾染污秽，经过清水洗涤却不显得妖艳；茎干内空外直，不横生藤蔓、不旁生枝节；香气传得越远越清芬，笔挺洁净地立在水中；可以远远观赏却不可轻慢地玩弄它。我认为，菊是花中的隐士，牡丹是花中的富贵者，莲是花中的君子。唉！对于菊花的喜爱，陶渊明之后很少听说了；对于莲的喜爱，像我一样的还有什么人呢？对于牡丹的喜爱，人该是很多了。",
+      "appreciation": "托物言志的范本：「出淤泥而不染」写莲之洁，「可远观而不可亵玩」写莲之敬；菊、牡丹一衬一比，「花之君子」便是作者自况，末三叹把爱花与爱人合成一问。",
+      "sources": [
+        "识典古籍·周元公集·爱莲说（https://www.shidianguji.com/）",
+        "维基文库·周濂溪集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_sanxia",
+      "genre": "wenyan",
+      "title": "三峡",
+      "author": "郦道元",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": ["文言散文", "山水"],
+      "lines": [
+        "自三峡七百里中",
+        "两岸连山，略无阙处",
+        "重岩叠嶂，隐天蔽日",
+        "自非亭午夜分，不见曦月",
+        "至于夏水襄陵，沿溯阻绝",
+        "或王命急宣",
+        "有时朝发白帝，暮到江陵",
+        "其间千二百里",
+        "虽乘奔御风，不以疾也",
+        "春冬之时",
+        "则素湍绿潭，回清倒影",
+        "绝巘多生怪柏",
+        "悬泉瀑布，飞漱其间",
+        "清荣峻茂，良多趣味",
+        "每至晴初霜旦，林寒涧肃",
+        "常有高猿长啸，属引凄异",
+        "空谷传响，哀转久绝",
+        "故渔者歌曰",
+        "巴东三峡巫峡长",
+        "猿鸣三声泪沾裳"
+      ],
+      "pinyinLines": [
+        "zì sān xiá qī bǎi lǐ zhōng",
+        "liǎng àn lián shān, lüè wú quē chù",
+        "chóng yán dié zhàng, yǐn tiān bì rì",
+        "zì fēi tíng wǔ yè fēn, bù jiàn xī yuè",
+        "zhì yú xià shuǐ xiāng líng, yán sù zǔ jué",
+        "huò wáng mìng jí xuān",
+        "yǒu shí zhāo fā bái dì, mù dào jiāng líng",
+        "qí jiān qiān èr bǎi lǐ",
+        "suī chéng bēn yù fēng, bù yǐ jí yě",
+        "chūn dōng zhī shí",
+        "zé sù tuān lǜ tán, huí qīng dào yǐng",
+        "jué yǎn duō shēng guài bǎi",
+        "xuán quán pù bù, fēi shù qí jiān",
+        "qīng róng jùn mào, liáng duō qù wèi",
+        "měi zhì qíng chū shuāng dàn, lín hán jiàn sù",
+        "cháng yǒu gāo yuán cháng xiào, shǔ yǐn qī yì",
+        "kōng gǔ chuán xiǎng, āi zhuǎn jiǔ jué",
+        "gù yú zhě gē yuē",
+        "bā dōng sān xiá wū xiá cháng",
+        "yuán míng sān shēng lèi zhān cháng"
+      ],
+      "variants": [],
+      "notes": [
+        { "word": "阙", "gloss": "通「缺」，空缺。「略无阙处」即完全没有中断的地方。" },
+        { "word": "奔", "gloss": "飞奔的马，动词作名词。「虽乘奔御风」即骑着飞奔的马、驾着风。" },
+        { "word": "虽", "gloss": "古今异义：古义为即使；「虽乘奔御风，不以疾也」不是「虽然」。" }
+      ],
+      "translation": "在三峡七百里之间，两岸都是连绵的高山，全然没有中断的地方；重重叠叠的悬崖峭壁，遮蔽了天空和太阳。如果不是正午就看不见太阳，不是半夜就看不见月亮。到了夏天江水漫上山丘，下行和上行的航路都被阻断。有时遇到皇帝命令必须急速传达，早晨从白帝城出发，傍晚就到了江陵，中间相隔一千二百里，即使骑着飞奔的马、驾着风，也没有这么快。春冬季节，雪白的急流碧绿的深潭，回旋着清波倒映着景物的影子；极高的山峰上多生奇形怪柏，悬泉瀑布在山峰间飞流冲荡；水清树荣山高草盛，实在趣味无穷。每逢初晴的日子或结霜的早晨，树林山涧清冷寂静，常有高处的猿猴拉长声音鸣叫，声音连续不断凄凉怪异，空旷的山谷里回声荡漾，悲哀婉转很久才消失。所以渔歌唱道：巴东三峡巫峡长，猿鸣三声泪沾裳。",
+      "appreciation": "一百五十余字写尽三峡四时：先山后水，夏水奔放、春冬清荣、秋景凄异，各取一特征；末引渔歌收束，情景交融，是《水经注》山水小品的巅峰。",
+      "sources": [
+        "识典古籍·水经注·江水注（https://www.shidianguji.com/）",
+        "维基文库·水经注（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_ailianshuo-next-1",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "水陆草木之花，可爱者甚蕃，______。",
+      "answer": "晋陶渊明独爱菊",
+      "options": ["晋陶渊明独爱菊", "自李唐来，世人甚爱牡丹", "香远益清", "亭亭净植"],
+      "explain": "出自《爱莲说》第二句：「晋陶渊明独爱菊」，先以菊引出陶渊明。"
+    },
+    {
+      "id": "wyj_ailianshuo-next-2",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "予独爱莲之出淤泥而不染，______。",
+      "answer": "濯清涟而不妖",
+      "options": ["濯清涟而不妖", "中通外直", "不蔓不枝", "可远观而不可亵玩焉"],
+      "explain": "出自《爱莲说》第五句：「出淤泥而不染，濯清涟而不妖」，写莲洁身自好。"
+    },
+    {
+      "id": "wyj_ailianshuo-next-3",
+      "type": "next",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "菊之爱，陶后鲜有闻，______。",
+      "answer": "莲之爱，同予者何人",
+      "options": ["莲之爱，同予者何人", "牡丹之爱，宜乎众矣", "予谓菊，花之隐逸者也", "噫"],
+      "explain": "出自《爱莲说》第十五、十六句：「菊之爱，陶后鲜有闻；莲之爱，同予者何人」。"
+    },
+    {
+      "id": "wyj_ailianshuo-fill-1",
+      "type": "fill",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "予独爱莲□出淤泥而不染",
+      "answer": "之",
+      "options": ["之", "其", "而", "以", "者", "所"],
+      "explain": "「予独爱莲之出淤泥而不染」的「之」用在主谓之间取消句子独立性。"
+    },
+    {
+      "id": "wyj_ailianshuo-fill-2",
+      "type": "fill",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "可远观而不可亵玩□",
+      "answer": "焉",
+      "options": ["焉", "也", "乎", "者", "矣", "耳"],
+      "explain": "「可远观而不可亵玩焉」的「焉」是句末语气词，兼有感叹意味。"
+    },
+    {
+      "id": "wyj_ailianshuo-author-1",
+      "type": "author",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "《爱莲说》的作者是？",
+      "answer": "周敦颐",
+      "options": ["周敦颐", "刘禹锡", "王安石", "苏轼"],
+      "explain": "《爱莲说》是北宋理学家周敦颐所作的托物言志短文。"
+    },
+    {
+      "id": "wyj_ailianshuo-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "「香远益清」中的「益」意思是？",
+      "answer": "更加（古义）",
+      "options": ["更加（古义）", "好处（今义）", "渐渐", "有益"],
+      "explain": "「益」古义为更加；句意：香气传得越远越清芬。"
+    },
+    {
+      "id": "wyj_ailianshuo-judge-1",
+      "type": "judge",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "判断：「香远益清」是《爱莲说》中的句子。",
+      "claimLine": "香远益清",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《爱莲说》：「香远益清」，「益」古义为更加，不是「好处」。"
+    },
+    {
+      "id": "wyj_ailianshuo-judge-2",
+      "type": "judge",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "判断：「香远更清」是《爱莲说》中的句子。",
+      "claimLine": "香远更清",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「香远益清」；「益」古义为更加，题句改作「更」，并非原文。"
+    },
+    {
+      "id": "wyj_ailianshuo-order-1",
+      "type": "order",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["莲，花之君子者也", "噫", "予谓菊，花之隐逸者也", "牡丹，花之富贵者也"],
+      "answer": [2, 3, 0, 1],
+      "options": ["莲，花之君子者也", "噫", "予谓菊，花之隐逸者也", "牡丹，花之富贵者也"],
+      "explain": "出自《爱莲说》：「予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。噫」。"
+    },
+    {
+      "id": "wyj_ailianshuo-trans-1",
+      "type": "trans",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 2,
+      "prompt": "可以在远处观赏，却不可轻慢地玩弄它。",
+      "answer": "可远观而不可亵玩焉",
+      "options": ["可远观而不可亵玩焉", "濯清涟而不妖", "中通外直", "香远益清"],
+      "explain": "对应《爱莲说》「可远观而不可亵玩焉」：「亵玩」即态度不庄重地玩弄。"
+    },
+    {
+      "id": "wyj_ailianshuo-scene-1",
+      "type": "scene",
+      "poemId": "wyj_ailianshuo",
+      "difficulty": 1,
+      "prompt": "文中哪句把莲比作君子？",
+      "answer": "莲，花之君子者也",
+      "options": ["莲，花之君子者也", "牡丹，花之富贵者也", "予谓菊，花之隐逸者也", "菊之爱，陶后鲜有闻"],
+      "explain": "出自《爱莲说》：「莲，花之君子者也」，以花喻人点明托物言志。"
+    },
+    {
+      "id": "wyj_sanxia-next-1",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 1,
+      "prompt": "自三峡七百里中，______。",
+      "answer": "两岸连山，略无阙处",
+      "options": ["两岸连山，略无阙处", "重岩叠嶂，隐天蔽日", "或王命急宣", "故渔者歌曰"],
+      "explain": "出自《三峡》第二句：「两岸连山，略无阙处」，总写山势连绵无缺。"
+    },
+    {
+      "id": "wyj_sanxia-next-2",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "至于夏水襄陵，沿溯阻绝，______。",
+      "answer": "或王命急宣",
+      "options": ["或王命急宣", "有时朝发白帝，暮到江陵", "其间千二百里", "春冬之时"],
+      "explain": "出自《三峡》第六句：「至于夏水襄陵，沿溯阻绝。或王命急宣」，转写夏水行船。"
+    },
+    {
+      "id": "wyj_sanxia-next-3",
+      "type": "next",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "常有高猿长啸，属引凄异，______。",
+      "answer": "空谷传响，哀转久绝",
+      "options": ["空谷传响，哀转久绝", "故渔者歌曰", "巴东三峡巫峡长", "清荣峻茂，良多趣味"],
+      "explain": "出自《三峡》第十六、十七句：「常有高猿长啸，属引凄异，空谷传响，哀转久绝」。"
+    },
+    {
+      "id": "wyj_sanxia-fill-1",
+      "type": "fill",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "春冬□时",
+      "answer": "之",
+      "options": ["之", "其", "以", "而", "者", "所"],
+      "explain": "「春冬之时」的「之」是结构助词「的」，领起春冬一段。"
+    },
+    {
+      "id": "wyj_sanxia-fill-2",
+      "type": "fill",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "虽乘奔御风，不以疾□",
+      "answer": "也",
+      "options": ["也", "者", "矣", "乎", "焉", "耳"],
+      "explain": "「虽乘奔御风，不以疾也」句末「也」表肯定语气；「虽」古义为即使。"
+    },
+    {
+      "id": "wyj_sanxia-author-1",
+      "type": "author",
+      "poemId": "wyj_sanxia",
+      "difficulty": 1,
+      "prompt": "《三峡》的作者是？",
+      "answer": "郦道元",
+      "options": ["郦道元", "徐霞客", "柳宗元", "陶弘景"],
+      "explain": "《三峡》节选自北魏地理学家郦道元的《水经注·江水注》。"
+    },
+    {
+      "id": "wyj_sanxia-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "「不以疾也」中的「疾」意思是？",
+      "answer": "快（古义）",
+      "options": ["快（古义）", "疾病（今义）", "痛恨", "急速地"],
+      "explain": "「疾」古义为快；句意：即使骑着飞奔的马、驾着风，也没有这么快。"
+    },
+    {
+      "id": "wyj_sanxia-judge-1",
+      "type": "judge",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "判断：「虽乘奔御风，不以疾也」是《三峡》中的句子。",
+      "claimLine": "虽乘奔御风，不以疾也",
+      "claimOk": true,
+      "answer": "对",
+      "options": ["对", "错"],
+      "explain": "出自《三峡》：「虽乘奔御风，不以疾也」，「虽」古义为即使，「奔」指飞奔的马。"
+    },
+    {
+      "id": "wyj_sanxia-judge-2",
+      "type": "judge",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "判断：「虽然乘奔御风，不以疾也」是《三峡》中的句子。",
+      "claimLine": "虽然乘奔御风，不以疾也",
+      "claimOk": false,
+      "answer": "错",
+      "options": ["对", "错"],
+      "explain": "原句作「虽乘奔御风，不以疾也」；「虽」古义为即使，题句按今义加字作「虽然」，并非原文。"
+    },
+    {
+      "id": "wyj_sanxia-order-1",
+      "type": "order",
+      "poemId": "wyj_sanxia",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": ["空谷传响，哀转久绝", "故渔者歌曰", "每至晴初霜旦，林寒涧肃", "常有高猿长啸，属引凄异"],
+      "answer": [2, 3, 0, 1],
+      "options": ["空谷传响，哀转久绝", "故渔者歌曰", "每至晴初霜旦，林寒涧肃", "常有高猿长啸，属引凄异"],
+      "explain": "出自《三峡》秋景一段：「每至晴初霜旦……常有高猿长啸……空谷传响……故渔者歌曰」。"
+    },
+    {
+      "id": "wyj_sanxia-trans-1",
+      "type": "trans",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "雪白的急流，碧绿的深潭，回旋着清波，倒映着景物的影子。",
+      "answer": "则素湍绿潭，回清倒影",
+      "options": ["则素湍绿潭，回清倒影", "清荣峻茂，良多趣味", "悬泉瀑布，飞漱其间", "绝巘多生怪柏"],
+      "explain": "对应《三峡》「则素湍绿潭，回清倒影」，写春冬之水的清丽。"
+    },
+    {
+      "id": "wyj_sanxia-scene-1",
+      "type": "scene",
+      "poemId": "wyj_sanxia",
+      "difficulty": 2,
+      "prompt": "「巴东三峡巫峡长，猿鸣三声泪沾裳」渲染的是哪个季节的气氛？",
+      "answer": "秋季",
+      "options": ["秋季", "夏季", "春冬", "早春"],
+      "explain": "出自《三峡》：渔歌收束「晴初霜旦，林寒涧肃」的秋景，渲染萧瑟凄清。"
+    }
+  ],
+  "skipped": []
+}

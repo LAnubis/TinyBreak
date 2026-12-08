@@ -1,0 +1,1920 @@
+{
+  "stage": "初中",
+  "genre": "wenyan",
+  "poems": [
+    {
+      "id": "wyj_yongxue",
+      "genre": "wenyan",
+      "title": "咏雪",
+      "author": "刘义庆",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "聪慧"
+      ],
+      "lines": [
+        "谢太傅寒雪日内集",
+        "与儿女讲论文义",
+        "俄而雪骤",
+        "公欣然曰",
+        "白雪纷纷何所似",
+        "兄子胡儿曰",
+        "撒盐空中差可拟",
+        "兄女曰",
+        "未若柳絮因风起",
+        "公大笑乐",
+        "即公大兄无奕女",
+        "左将军王凝之妻也"
+      ],
+      "pinyinLines": [
+        "xiè tài fù hán xuě rì nèi jí",
+        "yǔ ér nǚ jiǎng lùn wén yì",
+        "é ér xuě zhòu",
+        "gōng xīn rán yuē",
+        "bái xuě fēn fēn hé suǒ sì",
+        "xiōng zǐ hú ér yuē",
+        "sǎ yán kōng zhōng chā kě nǐ",
+        "xiōng nǚ yuē",
+        "wèi ruò liǔ xù yīn fēng qǐ",
+        "gōng dà xiào lè",
+        "jí gōng dà xiōng wú yì nǚ",
+        "zuǒ jiāng jūn wáng níng zhī qī yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "儿女",
+          "gloss": "古今异义：古义指子女、侄辈等小辈，不是今天说的「儿子和女儿」。"
+        },
+        {
+          "word": "因",
+          "gloss": "乘、趁。「未若柳絮因风起」即不如比作柳絮乘着风漫天飞起。"
+        },
+        {
+          "word": "差可拟",
+          "gloss": "大体可以相比。差（chā），大体；拟，相比。"
+        }
+      ],
+      "translation": "谢安在寒冷的雪天把家里人聚在一起，跟子侄辈讲解谈论文章的义理。不久雪下得紧了，他高兴地说：「纷纷扬扬的白雪像什么呢？」他哥哥的儿子胡儿说：「大体可以比作把盐撒在空中。」哥哥的女儿说：「不如比作柳絮乘风而起。」谢安大笑起来。她就是谢安长兄谢无奕的女儿、左将军王凝之的妻子。",
+      "appreciation": "「撒盐空中」只取色白，「柳絮因风」兼得轻盈与神韵，谢道韫的比喻遂成千古咏雪典故；篇末补点女子身份，是《世说新语》记人的冷笔。",
+      "sources": [
+        "识典古籍·世说新语笺疏·言语（https://www.shidianguji.com/）",
+        "维基文库·世说新语（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chenqi",
+      "genre": "wenyan",
+      "title": "陈太丘与友期行",
+      "author": "刘义庆",
+      "dynasty": "南北朝",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "诚信"
+      ],
+      "lines": [
+        "陈太丘与友期行",
+        "期日中",
+        "过中不至",
+        "太丘舍去",
+        "去后乃至",
+        "元方时年七岁",
+        "门外戏",
+        "客问元方",
+        "尊君在不",
+        "答曰",
+        "待君久不至，已去",
+        "友人便怒曰",
+        "非人哉",
+        "与人期行，相委而去",
+        "元方曰",
+        "君与家君期日中",
+        "日中不至，则是无信",
+        "对子骂父，则是无礼",
+        "友人惭",
+        "下车引之",
+        "元方入门不顾"
+      ],
+      "pinyinLines": [
+        "chén tài qiū yǔ yǒu qī xíng",
+        "qī rì zhōng",
+        "guò zhōng bù zhì",
+        "tài qiū shě qù",
+        "qù hòu nǎi zhì",
+        "yuán fāng shí nián qī suì",
+        "mén wài xì",
+        "kè wèn yuán fāng",
+        "zūn jūn zài fǒu",
+        "dá yuē",
+        "dài jūn jiǔ bù zhì, yǐ qù",
+        "yǒu rén biàn nù yuē",
+        "fēi rén zāi",
+        "yǔ rén qī xíng, xiāng wěi ér qù",
+        "yuán fāng yuē",
+        "jūn yǔ jiā jūn qī rì zhōng",
+        "rì zhōng bù zhì, zé shì wú xìn",
+        "duì zǐ mà fù, zé shì wú lǐ",
+        "yǒu rén cán",
+        "xià chē yǐn zhī",
+        "yuán fāng rù mén bù gù"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "期",
+          "gloss": "古今异义：古义为约定。「期日中」即约定的时间是正午。"
+        },
+        {
+          "word": "委",
+          "gloss": "舍弃。「相委而去」即丢下我走了。"
+        },
+        {
+          "word": "引",
+          "gloss": "拉、牵。「下车引之」写友人惭愧后伸手来拉元方。"
+        }
+      ],
+      "translation": "陈太丘和朋友相约同行，约定的时间是正午。过了正午朋友还没到，陈太丘不再等候就离开了，他走后朋友才到。元方当时七岁，在门外玩耍。客人问元方：「令尊在不在？」元方答道：「等您好久不来，他已经走了。」友人便生气地说：「真不是人啊！和别人相约同行，却丢下人家走了。」元方说：「您与我父亲约定正午。正午不到，就是不讲信用；对着儿子骂父亲，就是没有礼貌。」友人感到惭愧，下车来拉元方。元方头也不回地走进门去。",
+      "appreciation": "全凭对话推进：友人的怒、元方据理反驳、友人惭而引之，三笔立起「信」「礼」二字；七岁小儿驳得成人哑口，结尾「入门不顾」留不尽余味。",
+      "sources": [
+        "识典古籍·世说新语笺疏·方正（https://www.shidianguji.com/）",
+        "维基文库·世说新语（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_lunyu12",
+      "genre": "wenyan",
+      "title": "论语十二章（节选）",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "治学"
+      ],
+      "lines": [
+        "学而时习之",
+        "不亦说乎",
+        "有朋自远方来",
+        "不亦乐乎",
+        "人不知而不愠",
+        "不亦君子乎",
+        "吾日三省吾身",
+        "为人谋而不忠乎",
+        "与朋友交而不信乎",
+        "传不习乎",
+        "温故而知新",
+        "可以为师矣",
+        "学而不思则罔",
+        "思而不学则殆",
+        "知之者不如好之者",
+        "好之者不如乐之者",
+        "三人行",
+        "必有我师焉",
+        "择其善者而从之",
+        "其不善者而改之"
+      ],
+      "pinyinLines": [
+        "xué ér shí xí zhī",
+        "bù yì yuè hū",
+        "yǒu péng zì yuǎn fāng lái",
+        "bù yì lè hū",
+        "rén bù zhī ér bù yùn",
+        "bù yì jūn zǐ hū",
+        "wú rì sān xǐng wú shēn",
+        "wèi rén móu ér bù zhōng hū",
+        "yǔ péng yǒu jiāo ér bù xìn hū",
+        "chuán bù xí hū",
+        "wēn gù ér zhī xīn",
+        "kě yǐ wéi shī yǐ",
+        "xué ér bù sī zé wǎng",
+        "sī ér bù xué zé dài",
+        "zhī zhī zhě bù rú hào zhī zhě",
+        "hào zhī zhě bù rú lè zhī zhě",
+        "sān rén xíng",
+        "bì yǒu wǒ shī yān",
+        "zé qí shàn zhě ér cóng zhī",
+        "qí bù shàn zhě ér gǎi zhī"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "说",
+          "gloss": "通「悦」，愉快。「不亦说乎」即不也很愉快吗。"
+        },
+        {
+          "word": "日",
+          "gloss": "每天，名词作状语。「吾日三省吾身」即我每天多次反省自己。"
+        },
+        {
+          "word": "可以",
+          "gloss": "古今异义：古义「可以凭借」；「可以为师矣」即可以凭借这一点做老师了。"
+        }
+      ],
+      "translation": "学了知识又按时温习它，不也很愉快吗？有志同道合的人从远方来，不也很快乐吗？别人不了解自己却不恼怒，不也是有才德的人吗？我每天多次反省自己：替别人办事是不是尽心竭力呢？跟朋友交往是不是诚实可信呢？老师传授的知识是不是复习过呢？温习学过的知识获得新的理解和体会，就可以凭借这一点做老师了。只读书却不思考就会迷惑，只空想却不读书就会疑惑。懂得学问的人不如爱好学问的人，爱好学问的人不如以学问为乐的人。几个人同行，其中必定有可以做我老师的人；选取他们的优点来学习，看到他们的缺点就对照改正自己。",
+      "appreciation": "语录体句句是金石：从学习方法（学而时习、温故知新、学思结合）到学习态度（三人行必有我师），再到修身做人（人不知而不愠），反问与排比把道理说得斩截温润。",
+      "sources": [
+        "识典古籍·论语注疏·学而篇（https://www.shidianguji.com/）",
+        "维基文库·论语（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_jiezishu",
+      "genre": "wenyan",
+      "title": "诫子书",
+      "author": "诸葛亮",
+      "dynasty": "三国",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "修身"
+      ],
+      "lines": [
+        "夫君子之行",
+        "静以修身",
+        "俭以养德",
+        "非淡泊无以明志",
+        "非宁静无以致远",
+        "夫学须静也",
+        "才须学也",
+        "非学无以广才",
+        "非志无以成学",
+        "淫慢则不能励精",
+        "险躁则不能治性",
+        "年与时驰",
+        "意与日去",
+        "遂成枯落",
+        "多不接世",
+        "悲守穷庐",
+        "将复何及"
+      ],
+      "pinyinLines": [
+        "fū jūn zǐ zhī xíng",
+        "jìng yǐ xiū shēn",
+        "jiǎn yǐ yǎng dé",
+        "fēi dàn bó wú yǐ míng zhì",
+        "fēi níng jìng wú yǐ zhì yuǎn",
+        "fū xué xū jìng yě",
+        "cái xū xué yě",
+        "fēi xué wú yǐ guǎng cái",
+        "fēi zhì wú yǐ chéng xué",
+        "yín màn zé bù néng lì jīng",
+        "xiǎn zào zé bù néng zhì xìng",
+        "nián yǔ shí chí",
+        "yì yǔ rì qù",
+        "suì chéng kū luò",
+        "duō bù jiē shì",
+        "bēi shǒu qióng lú",
+        "jiāng fù hé jí"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "夫",
+          "gloss": "发语词，读 fú，引出议论，不必译出。「夫君子之行」即君子的品行。"
+        },
+        {
+          "word": "无以",
+          "gloss": "没有什么可以拿来。「非淡泊无以明志」即不恬淡寡欲就无法明确志向。"
+        },
+        {
+          "word": "慢",
+          "gloss": "古今异义：古义为怠慢、懈怠，不是缓慢。「淫慢则不能励精」即放纵懈怠就不能振奋精神。"
+        }
+      ],
+      "translation": "君子的品行，靠宁静来修养身心，靠节俭来培养品德。不恬淡寡欲就无法明确志向，不宁静专一就无法达到远大目标。学习必须静心专一，才干来自学习；不学习就无法增长才干，没有志向就无法使学习有所成就。放纵懈怠就不能振奋精神，轻薄浮躁就不能修养性情。年纪随同时光飞驰而去，意志随同岁月一天天消逝，最终像枯枝落叶般凋零，大多对社会没有什么作为，只能悲哀地守着陋室老去，到那时悔恨又怎么来得及！",
+      "appreciation": "一个「静」字领起全篇：静以修身、学须静也；「非……无以……」双重否定一气贯下，把志、学、才的因果链敲得斩钉截铁，末以「将复何及」反问收束，警策动人。",
+      "sources": [
+        "识典古籍·诸葛武侯集·诫子书（https://www.shidianguji.com/）",
+        "维基文库·诸葛亮集（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_lang",
+      "genre": "wenyan",
+      "title": "狼（节选）",
+      "author": "蒲松龄",
+      "dynasty": "清",
+      "stage": "初中",
+      "theme": [
+        "文言小说",
+        "讽刺"
+      ],
+      "lines": [
+        "一屠晚归",
+        "担中肉尽",
+        "止有剩骨",
+        "途中两狼",
+        "缀行甚远",
+        "屠惧",
+        "投以骨",
+        "后狼止而前狼又至",
+        "骨已尽矣",
+        "而两狼之并驱如故",
+        "屠大窘",
+        "恐前后受其敌",
+        "少时",
+        "一狼径去",
+        "其一犬坐于前",
+        "久之",
+        "目似瞑",
+        "意暇甚",
+        "屠暴起",
+        "以刀劈狼首",
+        "又数刀毙之",
+        "乃悟前狼假寐",
+        "盖以诱敌",
+        "狼亦黠矣",
+        "而顷刻两毙",
+        "禽兽之变诈几何哉",
+        "止增笑耳"
+      ],
+      "pinyinLines": [
+        "yī tǔ wǎn guī",
+        "dàn zhōng ròu jìn",
+        "zhǐ yǒu shèng gǔ",
+        "tú zhōng liǎng láng",
+        "zhuì xíng shèn yuǎn",
+        "tǔ jù",
+        "tóu yǐ gǔ",
+        "hòu láng zhǐ ér qián láng yòu zhì",
+        "gǔ yǐ jìn yǐ",
+        "ér liǎng láng zhī bìng qū rú gù",
+        "tǔ dà jiǒng",
+        "kǒng qián hòu shòu qí dí",
+        "shǎo shí",
+        "yī láng jìng qù",
+        "qí yī quǎn zuò yú qián",
+        "jiǔ zhī",
+        "mù sì míng",
+        "yì xiá shèn",
+        "tǔ bào qǐ",
+        "yǐ dāo pī láng shǒu",
+        "yòu shù dāo bì zhī",
+        "nǎi wù qián láng jiǎ mèi",
+        "gài yǐ yòu dí",
+        "láng yì xiá yǐ",
+        "ér qǐng kè liǎng bì",
+        "qín shòu zhī biàn zhà jǐ hé zāi",
+        "zhǐ zēng xiào ěr"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "敌",
+          "gloss": "古今异义：古义为攻击、胁迫；「恐前后受其敌」即担心前后受到狼的攻击。"
+        },
+        {
+          "word": "犬",
+          "gloss": "名词作状语，像狗一样。「其一犬坐于前」即另一只狼像狗似的蹲坐在前面。"
+        },
+        {
+          "word": "几何",
+          "gloss": "古今异义：古义为多少；「禽兽之变诈几何哉」即禽兽的诡诈手段能有多少呢？"
+        }
+      ],
+      "translation": "一个屠户傍晚回家，担子里的肉已经卖完，只剩下骨头。路上遇到两只狼，紧跟着走了很远。屠户害怕了，把骨头扔给狼。后面的狼得到骨头停下，前面的狼又跟上来；骨头已经扔完了，可两只狼仍像原来一样一起追赶。屠户非常窘迫，担心前后受到狼的攻击。一会儿，一只狼径直走开，另一只像狗似的蹲坐在前面。过了很久，那只狼眼睛好像闭上了，神情悠闲得很。屠户突然跳起来，用刀劈狼的头，又连砍几刀杀死了它。这才明白先前那只狼假装睡觉，原来是用来诱骗对手的。狼也真狡猾啊，可是一会儿工夫两只都被杀死了，禽兽的诡诈手段能有多少呢？只是增加笑料罢了。",
+      "appreciation": "以屠户心理变化（惧、窘、暴起）串起人狼斗智；「其一犬坐于前」「目似瞑，意暇甚」写狼的假寐极传神，末段议论冷峭点醒：禽兽之变诈几何哉，止增笑耳。",
+      "sources": [
+        "识典古籍·聊斋志异·狼三则（https://www.shidianguji.com/）",
+        "维基文库·聊斋志异（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_chuanjing",
+      "genre": "wenyan",
+      "title": "穿井得一人",
+      "author": "佚名",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "寓言"
+      ],
+      "lines": [
+        "宋之丁氏",
+        "家无井而出溉汲",
+        "常一人居外",
+        "及其家穿井",
+        "告人曰",
+        "吾穿井得一人",
+        "有闻而传之者",
+        "丁氏穿井得一人",
+        "国人道之",
+        "闻之于宋君",
+        "宋君令人问之于丁氏",
+        "丁氏对曰",
+        "得一人之使",
+        "非得一人于井中也",
+        "求闻之若此",
+        "不若无闻也"
+      ],
+      "pinyinLines": [
+        "sòng zhī dīng shì",
+        "jiā wú jǐng ér chū gài jí",
+        "cháng yī rén jū wài",
+        "jí qí jiā chuān jǐng",
+        "gào rén yuē",
+        "wú chuān jǐng dé yī rén",
+        "yǒu wén ér chuán zhī zhě",
+        "dīng shì chuān jǐng dé yī rén",
+        "guó rén dào zhī",
+        "wén zhī yú sòng jūn",
+        "sòng jūn lìng rén wèn zhī yú dīng shì",
+        "dīng shì duì yuē",
+        "dé yī rén zhī shǐ",
+        "fēi dé yī rén yú jǐng zhōng yě",
+        "qiú wén zhī ruò cǐ",
+        "bù ruò wú wén yě"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "溉汲",
+          "gloss": "打水浇田。溉，浇灌；汲，从井里取水。"
+        },
+        {
+          "word": "道",
+          "gloss": "古今异义：古义为讲述、传说；「国人道之」即国都里的人都在讲这件事。"
+        },
+        {
+          "word": "使",
+          "gloss": "古今异义：古义为劳力、使唤；「得一人之使」即多得到一个人的劳力。"
+        }
+      ],
+      "translation": "宋国有一户姓丁的人家，家里没有井，要外出打水浇田，经常派一个人住在外面专管打水。等到他家挖了井，丁氏告诉别人说：「我家挖井得到了一个人。」有听到这话又去传话的人说：「丁家挖井挖出了一个人。」国都里的人都在讲这件事，传到宋国国君那里。宋君派人向丁家询问。丁家答道：「是多得到一个人的劳力，不是从井里得到一个人。」像这样听到传闻，还不如什么都没听到。",
+      "appreciation": "一则小寓言三层转述：丁氏的本意、传闻的走样、宋君的查证，把「以讹传讹」的链条拆得清清楚楚；末句「求闻之若此，不若无闻也」冷峭收束，教人对传闻先辨真伪。",
+      "sources": [
+        "识典古籍·吕氏春秋·慎行论（https://www.shidianguji.com/）",
+        "维基文库·吕氏春秋（https://zh.wikisource.org/）"
+      ]
+    },
+    {
+      "id": "wyj_qiren",
+      "genre": "wenyan",
+      "title": "杞人忧天（节选）",
+      "author": "列御寇",
+      "dynasty": "先秦",
+      "stage": "初中",
+      "theme": [
+        "文言散文",
+        "寓言"
+      ],
+      "lines": [
+        "杞国有人忧天地崩坠",
+        "身亡所寄",
+        "废寝食者",
+        "又有忧彼之所忧者",
+        "因往晓之",
+        "曰",
+        "天积气耳",
+        "亡处亡气",
+        "若屈伸呼吸",
+        "终日在天中行止",
+        "奈何忧崩坠乎",
+        "其人曰",
+        "奈地坏何",
+        "晓者曰",
+        "地积块耳",
+        "充塞四虚",
+        "亡处亡块",
+        "若躇步跐蹈",
+        "终日在地上行止",
+        "奈何忧其坏",
+        "其人舍然大喜",
+        "晓之者亦舍然大喜"
+      ],
+      "pinyinLines": [
+        "qǐ guó yǒu rén yōu tiān dì bēng zhuì",
+        "shēn wú suǒ jì",
+        "fèi qǐn shí zhě",
+        "yòu yǒu yōu bǐ zhī suǒ yōu zhě",
+        "yīn wǎng xiǎo zhī",
+        "yuē",
+        "tiān jī qì ěr",
+        "wú chǔ wú qì",
+        "ruò qū shēn hū xī",
+        "zhōng rì zài tiān zhōng xíng zhǐ",
+        "nài hé yōu bēng zhuì hū",
+        "qí rén yuē",
+        "nài dì huài hé",
+        "xiǎo zhě yuē",
+        "dì jī kuài ěr",
+        "chōng sè sì xū",
+        "wú chǔ wú kuài",
+        "ruò chí bù cǐ dǎo",
+        "zhōng rì zài dì shàng xíng zhǐ",
+        "nài hé yōu qí huài",
+        "qí rén shì rán dà xǐ",
+        "xiǎo zhī zhě yì shì rán dà xǐ"
+      ],
+      "variants": [],
+      "notes": [
+        {
+          "word": "亡",
+          "gloss": "通「无」，读 wú，没有。「身亡所寄」即自己没有可以依托的地方。"
+        },
+        {
+          "word": "身",
+          "gloss": "古今异义：古义为自己；「身亡所寄」不是「身体死亡」。"
+        },
+        {
+          "word": "舍然",
+          "gloss": "同「释然」，消除疑虑的样子。舍（shì）同「释」，解除。"
+        }
+      ],
+      "translation": "杞国有个人担忧天会塌、地会陷，自己没有容身之处，整天睡不着觉、吃不下饭。又有个人为他的担忧而担忧，就前去开导他，说：「天不过是聚积的气体罢了，没有哪个地方没有气。你一举一动、一呼一吸，整天都在空气里活动，怎么还担心天会塌下来呢？」那人说：「如果地陷下去怎么办？」开导他的人说：「地不过是堆积的土块罢了，填满了四方，没有什么地方没有土块。你行走踩踏，整天都在地上活动，怎么还担心地会陷下去呢？」那个杞国人放下心来很高兴，开导他的人也放了心。",
+      "appreciation": "两个人，一个忧、一个晓，把「不必要的忧虑」拆成一场好笑又耐想的对话；「舍然大喜」写疑虑冰释，末句连开导者也「舍然大喜」，一笔多趣。",
+      "sources": [
+        "识典古籍·列子·天瑞（https://www.shidianguji.com/）",
+        "维基文库·列子（https://zh.wikisource.org/）"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wyj_yongxue-next-1",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "谢太傅寒雪日内集，______。",
+      "answer": "与儿女讲论文义",
+      "options": [
+        "与儿女讲论文义",
+        "俄而雪骤",
+        "公大笑乐",
+        "白雪纷纷何所似"
+      ],
+      "explain": "出自《咏雪》第二句：「谢太傅寒雪日内集，与儿女讲论文义」，寒雪天聚家讲论文章义理。"
+    },
+    {
+      "id": "wyj_yongxue-next-2",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "俄而雪骤，______。",
+      "answer": "公欣然曰",
+      "options": [
+        "公欣然曰",
+        "兄子胡儿曰",
+        "兄女曰",
+        "即公大兄无奕女"
+      ],
+      "explain": "出自《咏雪》第四句：「俄而雪骤，公欣然曰」，雪忽然下紧，谢安高兴地发问。"
+    },
+    {
+      "id": "wyj_yongxue-next-3",
+      "type": "next",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "兄子胡儿曰，______。",
+      "answer": "撒盐空中差可拟",
+      "options": [
+        "撒盐空中差可拟",
+        "未若柳絮因风起",
+        "左将军王凝之妻也",
+        "与儿女讲论文义"
+      ],
+      "explain": "出自《咏雪》第七句：「兄子胡儿曰：撒盐空中差可拟」，胡儿以撒盐比飞雪。"
+    },
+    {
+      "id": "wyj_yongxue-fill-1",
+      "type": "fill",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "左将军王凝之妻□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「左将军王凝之妻也」是判断句，句末「也」表判断语气。"
+    },
+    {
+      "id": "wyj_yongxue-fill-2",
+      "type": "fill",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "未若柳絮□风起",
+      "answer": "因",
+      "options": [
+        "因",
+        "随",
+        "乘",
+        "从",
+        "借",
+        "御"
+      ],
+      "explain": "「未若柳絮因风起」的「因」是「乘、趁」，不是「因为」。"
+    },
+    {
+      "id": "wyj_yongxue-author-1",
+      "type": "author",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "《咏雪》的作者是？",
+      "answer": "刘义庆",
+      "options": [
+        "刘义庆",
+        "刘向",
+        "陶渊明",
+        "柳宗元"
+      ],
+      "explain": "《咏雪》出自《世说新语·言语》，南朝宋刘义庆组织编写。"
+    },
+    {
+      "id": "wyj_yongxue-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "「与儿女讲论文义」中的「儿女」意思是？",
+      "answer": "子女、侄辈等小辈（古义）",
+      "options": [
+        "子女、侄辈等小辈（古义）",
+        "儿子和女儿（今义）",
+        "少男少女",
+        "家中仆婢"
+      ],
+      "explain": "「儿女」古义指子侄辈小辈；句意：谢安跟小辈们讲解谈论文章的义理。"
+    },
+    {
+      "id": "wyj_yongxue-judge-1",
+      "type": "judge",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "判断：「撒盐空中差可拟」是《咏雪》中的句子。",
+      "claimLine": "撒盐空中差可拟",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《咏雪》：「撒盐空中差可拟」，「差」古义为大体、大致，谓大体可与撒盐相比。"
+    },
+    {
+      "id": "wyj_yongxue-judge-2",
+      "type": "judge",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "判断：「与儿子讲论文义」是《咏雪》中的句子。",
+      "claimLine": "与儿子讲论文义",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "《咏雪》原句作「与儿女讲论文义」；「儿女」古义指子侄辈小辈，题句按今义改作「儿子」，并非原文。"
+    },
+    {
+      "id": "wyj_yongxue-order-1",
+      "type": "order",
+      "poemId": "wyj_yongxue",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "兄女曰",
+        "撒盐空中差可拟",
+        "未若柳絮因风起",
+        "兄子胡儿曰"
+      ],
+      "answer": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "options": [
+        "兄女曰",
+        "撒盐空中差可拟",
+        "未若柳絮因风起",
+        "兄子胡儿曰"
+      ],
+      "explain": "出自《咏雪》：先「兄子胡儿曰」对「撒盐空中差可拟」，再「兄女曰」接「未若柳絮因风起」。"
+    },
+    {
+      "id": "wyj_yongxue-trans-1",
+      "type": "trans",
+      "poemId": "wyj_yongxue",
+      "difficulty": 2,
+      "prompt": "大体可以比作把盐撒在空中。",
+      "answer": "撒盐空中差可拟",
+      "options": [
+        "撒盐空中差可拟",
+        "未若柳絮因风起",
+        "白雪纷纷何所似",
+        "俄而雪骤"
+      ],
+      "explain": "对应《咏雪》「撒盐空中差可拟」：胡儿把飞雪比作撒盐。"
+    },
+    {
+      "id": "wyj_yongxue-scene-1",
+      "type": "scene",
+      "poemId": "wyj_yongxue",
+      "difficulty": 1,
+      "prompt": "「撒盐空中差可拟」与「未若柳絮因风起」分别出自谁之口？",
+      "answer": "兄子胡儿与兄女（谢道韫）",
+      "options": [
+        "兄子胡儿与兄女（谢道韫）",
+        "谢安与兄子胡儿",
+        "兄女与谢安",
+        "王凝之与谢无奕"
+      ],
+      "explain": "出自《咏雪》：先「兄子胡儿曰」，后「兄女曰」，即谢道韫的柳絮之喻。"
+    },
+    {
+      "id": "wyj_chenqi-next-1",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "陈太丘与友期行，______。",
+      "answer": "期日中",
+      "options": [
+        "期日中",
+        "过中不至",
+        "太丘舍去",
+        "门外戏"
+      ],
+      "explain": "出自《陈太丘与友期行》第二句：「陈太丘与友期行，期日中」，约定正午同行。"
+    },
+    {
+      "id": "wyj_chenqi-next-2",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "太丘舍去，______。",
+      "answer": "去后乃至",
+      "options": [
+        "去后乃至",
+        "元方时年七岁",
+        "友人惭",
+        "下车引之"
+      ],
+      "explain": "出自《陈太丘与友期行》第五句：「太丘舍去，去后乃至」，友人迟到扑空。"
+    },
+    {
+      "id": "wyj_chenqi-next-3",
+      "type": "next",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "日中不至，则是无信，______。",
+      "answer": "对子骂父，则是无礼",
+      "options": [
+        "对子骂父，则是无礼",
+        "君与家君期日中",
+        "尊君在不",
+        "与人期行，相委而去"
+      ],
+      "explain": "出自《陈太丘与友期行》第十八句：「日中不至，则是无信；对子骂父，则是无礼」。"
+    },
+    {
+      "id": "wyj_chenqi-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "尊君在□",
+      "answer": "不",
+      "options": [
+        "不",
+        "否",
+        "无",
+        "未",
+        "弗",
+        "非"
+      ],
+      "explain": "「尊君在不」的「不」同「否」，读 fǒu，句末表疑问。"
+    },
+    {
+      "id": "wyj_chenqi-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "下车引□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "而",
+        "以",
+        "者",
+        "焉"
+      ],
+      "explain": "「下车引之」的「之」代元方，「引」是拉、牵。"
+    },
+    {
+      "id": "wyj_chenqi-author-1",
+      "type": "author",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "《陈太丘与友期行》是哪个时期的作品？",
+      "answer": "南北朝",
+      "options": [
+        "南北朝",
+        "先秦",
+        "唐",
+        "宋"
+      ],
+      "explain": "《陈太丘与友期行》出自《世说新语》，南朝宋刘义庆组织编写，属南北朝。"
+    },
+    {
+      "id": "wyj_chenqi-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "「太丘舍去」中的「去」意思是？",
+      "answer": "离开（古义）",
+      "options": [
+        "离开（古义）",
+        "前往（今义）",
+        "过去",
+        "除去"
+      ],
+      "explain": "「去」古义为离开、今义为前往；「太丘舍去」即陈太丘丢下友人离开了。"
+    },
+    {
+      "id": "wyj_chenqi-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chenqi",
+      "difficulty": 1,
+      "prompt": "判断：「与人期行，相委而去」是《陈太丘与友期行》中的句子。",
+      "claimLine": "与人期行，相委而去",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《陈太丘与友期行》：「与人期行，相委而去」，「期」古义为约定，「委」古义为舍弃。"
+    },
+    {
+      "id": "wyj_chenqi-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "判断：「下车迎之」是《陈太丘与友期行》中的句子。",
+      "claimLine": "下车迎之",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "《陈太丘与友期行》原句作「下车引之」；「引」古义为拉、牵，写友人惭愧伸手拉元方，「迎」并非原文。"
+    },
+    {
+      "id": "wyj_chenqi-order-1",
+      "type": "order",
+      "poemId": "wyj_chenqi",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "客问元方",
+        "元方时年七岁",
+        "尊君在不",
+        "门外戏"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "客问元方",
+        "元方时年七岁",
+        "尊君在不",
+        "门外戏"
+      ],
+      "explain": "出自《陈太丘与友期行》：「元方时年七岁，门外戏。客问元方：尊君在不？」"
+    },
+    {
+      "id": "wyj_chenqi-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "等您好久不见人来，他已经走了。",
+      "answer": "待君久不至，已去",
+      "options": [
+        "待君久不至，已去",
+        "过中不至",
+        "君与家君期日中",
+        "非人哉"
+      ],
+      "explain": "对应《陈太丘与友期行》「待君久不至，已去」：元方答客问。"
+    },
+    {
+      "id": "wyj_chenqi-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chenqi",
+      "difficulty": 2,
+      "prompt": "元方反驳友人时指出的两个缺失是什么？",
+      "answer": "无信与无礼",
+      "options": [
+        "无信与无礼",
+        "无信与无勇",
+        "无礼与无仁",
+        "无孝与无信"
+      ],
+      "explain": "出自《陈太丘与友期行》：「日中不至，则是无信；对子骂父，则是无礼」。"
+    },
+    {
+      "id": "wyj_lunyu12-next-1",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "学而时习之，______。",
+      "answer": "不亦说乎",
+      "options": [
+        "不亦说乎",
+        "不亦乐乎",
+        "不亦君子乎",
+        "传不习乎"
+      ],
+      "explain": "出自《论语·学而》第一章：「学而时习之，不亦说乎」，「说」通「悦」。"
+    },
+    {
+      "id": "wyj_lunyu12-next-2",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "温故而知新，______。",
+      "answer": "可以为师矣",
+      "options": [
+        "可以为师矣",
+        "学而不思则罔",
+        "必有我师焉",
+        "择其善者而从之"
+      ],
+      "explain": "出自《论语·为政》：「温故而知新，可以为师矣」，温习旧知得新悟即可为师。"
+    },
+    {
+      "id": "wyj_lunyu12-next-3",
+      "type": "next",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "学而不思则罔，______。",
+      "answer": "思而不学则殆",
+      "options": [
+        "思而不学则殆",
+        "温故而知新",
+        "传不习乎",
+        "其不善者而改之"
+      ],
+      "explain": "出自《论语·为政》：「学而不思则罔，思而不学则殆」，学思不可偏废。"
+    },
+    {
+      "id": "wyj_lunyu12-fill-1",
+      "type": "fill",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "不亦说□",
+      "answer": "乎",
+      "options": [
+        "乎",
+        "也",
+        "者",
+        "焉",
+        "哉",
+        "耳"
+      ],
+      "explain": "「不亦说乎」用「乎」表反问语气，与「不亦乐乎」「不亦君子乎」同构。"
+    },
+    {
+      "id": "wyj_lunyu12-fill-2",
+      "type": "fill",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "择其善者而从□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "者",
+        "以",
+        "而",
+        "焉"
+      ],
+      "explain": "「择其善者而从之」的「之」代指「善者」（他们的优点）。"
+    },
+    {
+      "id": "wyj_lunyu12-author-1",
+      "type": "author",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "《论语十二章（节选）》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "宋"
+      ],
+      "explain": "《论语》是先秦儒家经典，由孔子弟子及再传弟子编纂，本篇节选其中六章。"
+    },
+    {
+      "id": "wyj_lunyu12-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "「传不习乎」中的「传」意思是？",
+      "answer": "老师传授的知识（动词作名词）",
+      "options": [
+        "老师传授的知识（动词作名词）",
+        "传播",
+        "传递",
+        "解释经书的著作"
+      ],
+      "explain": "「传」读 chuán，动词作名词，指老师传授的知识；句意：老师传授的知识是不是复习过呢？"
+    },
+    {
+      "id": "wyj_lunyu12-judge-1",
+      "type": "judge",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 1,
+      "prompt": "判断：「温故而知新」是《论语十二章（节选）》中的句子。",
+      "claimLine": "温故而知新",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《论语·为政》：「温故而知新」，「故」古义指学过的旧知识。"
+    },
+    {
+      "id": "wyj_lunyu12-judge-2",
+      "type": "judge",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "判断：「有朋友自远方来」是《论语十二章（节选）》中的句子。",
+      "claimLine": "有朋友自远方来",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「有朋自远方来」；「朋」古义指同门志同道合的人，题句按今义加字作「朋友」，并非原文。"
+    },
+    {
+      "id": "wyj_lunyu12-order-1",
+      "type": "order",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "有朋自远方来",
+        "不亦说乎",
+        "学而时习之",
+        "不亦乐乎"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "options": [
+        "有朋自远方来",
+        "不亦说乎",
+        "学而时习之",
+        "不亦乐乎"
+      ],
+      "explain": "出自《论语·学而》：「学而时习之，不亦说乎？有朋自远方来，不亦乐乎？」"
+    },
+    {
+      "id": "wyj_lunyu12-trans-1",
+      "type": "trans",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "只读书却不认真思考，就会迷茫而没有收获。",
+      "answer": "学而不思则罔",
+      "options": [
+        "学而不思则罔",
+        "思而不学则殆",
+        "温故而知新",
+        "传不习乎"
+      ],
+      "explain": "对应《论语·为政》「学而不思则罔」：「罔」即迷惑、迷茫无所得。"
+    },
+    {
+      "id": "wyj_lunyu12-scene-1",
+      "type": "scene",
+      "poemId": "wyj_lunyu12",
+      "difficulty": 2,
+      "prompt": "哪两句论述了「学习」与「思考」的辩证关系？",
+      "answer": "学而不思则罔，思而不学则殆",
+      "options": [
+        "学而不思则罔，思而不学则殆",
+        "温故而知新，可以为师矣",
+        "知之者不如好之者，好之者不如乐之者",
+        "三人行，必有我师焉"
+      ],
+      "explain": "出自《论语·为政》：学思结合，「罔」「殆」分别是只学不思、只思不学的弊病。"
+    },
+    {
+      "id": "wyj_jiezishu-next-1",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "夫君子之行，______。",
+      "answer": "静以修身",
+      "options": [
+        "静以修身",
+        "俭以养德",
+        "夫学须静也",
+        "年与时驰"
+      ],
+      "explain": "出自《诫子书》第二句：「夫君子之行，静以修身」，以「静」字开篇立论。"
+    },
+    {
+      "id": "wyj_jiezishu-next-2",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "静以修身，______。",
+      "answer": "俭以养德",
+      "options": [
+        "俭以养德",
+        "非淡泊无以明志",
+        "才须学也",
+        "遂成枯落"
+      ],
+      "explain": "出自《诫子书》第三句：「静以修身，俭以养德」，静、俭并举养德修身。"
+    },
+    {
+      "id": "wyj_jiezishu-next-3",
+      "type": "next",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "非学无以广才，______。",
+      "answer": "非志无以成学",
+      "options": [
+        "非志无以成学",
+        "非淡泊无以明志",
+        "非宁静无以致远",
+        "险躁则不能治性"
+      ],
+      "explain": "出自《诫子书》第九句：「非学无以广才，非志无以成学」，志是成学的前提。"
+    },
+    {
+      "id": "wyj_jiezishu-fill-1",
+      "type": "fill",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "静□修身",
+      "answer": "以",
+      "options": [
+        "以",
+        "而",
+        "之",
+        "于",
+        "则",
+        "其"
+      ],
+      "explain": "「静以修身」的「以」是连词，相当于「来」：靠宁静来修养身心。"
+    },
+    {
+      "id": "wyj_jiezishu-fill-2",
+      "type": "fill",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "夫学须静□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「夫学须静也，才须学也」两个「也」字收尾，表判断肯定语气。"
+    },
+    {
+      "id": "wyj_jiezishu-author-1",
+      "type": "author",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 1,
+      "prompt": "《诫子书》的作者是？",
+      "answer": "诸葛亮",
+      "options": [
+        "诸葛亮",
+        "司马迁",
+        "曹操",
+        "杜甫"
+      ],
+      "explain": "《诫子书》是三国蜀汉诸葛亮写给儿子诸葛瞻的一封家书。"
+    },
+    {
+      "id": "wyj_jiezishu-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "「非宁静无以致远」中的「致」意思是？",
+      "answer": "达到（古义）",
+      "options": [
+        "达到（古义）",
+        "招致",
+        "给予",
+        "以致"
+      ],
+      "explain": "「致」古义为达到；句意：不宁静专一就无法达到远大目标。"
+    },
+    {
+      "id": "wyj_jiezishu-judge-1",
+      "type": "judge",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "判断：「淫慢则不能励精」是《诫子书》中的句子。",
+      "claimLine": "淫慢则不能励精",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《诫子书》：「淫慢则不能励精」，「慢」古义为怠慢、懈怠，不是缓慢。"
+    },
+    {
+      "id": "wyj_jiezishu-judge-2",
+      "type": "judge",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "判断：「淫缓则不能励精」是《诫子书》中的句子。",
+      "claimLine": "淫缓则不能励精",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「淫慢则不能励精」；「慢」古义是怠慢懈怠而非缓慢，题句按今义改作「缓」，并非原文。"
+    },
+    {
+      "id": "wyj_jiezishu-order-1",
+      "type": "order",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "才须学也",
+        "静以修身",
+        "夫学须静也",
+        "俭以养德"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "才须学也",
+        "静以修身",
+        "夫学须静也",
+        "俭以养德"
+      ],
+      "explain": "出自《诫子书》：「静以修身，俭以养德……夫学须静也，才须学也」。"
+    },
+    {
+      "id": "wyj_jiezishu-trans-1",
+      "type": "trans",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "年纪随同时光一天天飞逝而去。",
+      "answer": "年与时驰",
+      "options": [
+        "年与时驰",
+        "意与日去",
+        "遂成枯落",
+        "多不接世"
+      ],
+      "explain": "对应《诫子书》「年与时驰」：「驰」即疾行，喻时光飞逝。"
+    },
+    {
+      "id": "wyj_jiezishu-scene-1",
+      "type": "scene",
+      "poemId": "wyj_jiezishu",
+      "difficulty": 2,
+      "prompt": "哪句直接点明「志」对「学」的决定作用？",
+      "answer": "非志无以成学",
+      "options": [
+        "非志无以成学",
+        "静以修身",
+        "俭以养德",
+        "年与时驰"
+      ],
+      "explain": "出自《诫子书》：「非志无以成学」，没有志向就无法使学习有所成就。"
+    },
+    {
+      "id": "wyj_lang-next-1",
+      "type": "next",
+      "poemId": "wyj_lang",
+      "difficulty": 1,
+      "prompt": "一屠晚归，______。",
+      "answer": "担中肉尽",
+      "options": [
+        "担中肉尽",
+        "止有剩骨",
+        "少时",
+        "盖以诱敌"
+      ],
+      "explain": "出自《狼》第二句：「一屠晚归，担中肉尽」，交代屠户归途遇狼的背景。"
+    },
+    {
+      "id": "wyj_lang-next-2",
+      "type": "next",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "骨已尽矣，______。",
+      "answer": "而两狼之并驱如故",
+      "options": [
+        "而两狼之并驱如故",
+        "恐前后受其敌",
+        "目似瞑",
+        "止增笑耳"
+      ],
+      "explain": "出自《狼》第十句：「骨已尽矣，而两狼之并驱如故」，写狼贪得无厌。"
+    },
+    {
+      "id": "wyj_lang-next-3",
+      "type": "next",
+      "poemId": "wyj_lang",
+      "difficulty": 1,
+      "prompt": "乃悟前狼假寐，______。",
+      "answer": "盖以诱敌",
+      "options": [
+        "盖以诱敌",
+        "意暇甚",
+        "屠暴起",
+        "禽兽之变诈几何哉"
+      ],
+      "explain": "出自《狼》第二十三句：「乃悟前狼假寐，盖以诱敌」，点破狼的图谋。"
+    },
+    {
+      "id": "wyj_lang-fill-1",
+      "type": "fill",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "禽兽之变诈几何□",
+      "answer": "哉",
+      "options": [
+        "哉",
+        "乎",
+        "也",
+        "矣",
+        "焉",
+        "耳"
+      ],
+      "explain": "「禽兽之变诈几何哉」用「哉」表感叹反问，兼收议论。"
+    },
+    {
+      "id": "wyj_lang-fill-2",
+      "type": "fill",
+      "poemId": "wyj_lang",
+      "difficulty": 3,
+      "prompt": "投□骨",
+      "answer": "以",
+      "options": [
+        "以",
+        "之",
+        "于",
+        "而",
+        "其",
+        "者"
+      ],
+      "explain": "「投以骨」即「以骨投之」，介词「以」带宾语后置，是文言省略、倒装句式。"
+    },
+    {
+      "id": "wyj_lang-author-1",
+      "type": "author",
+      "poemId": "wyj_lang",
+      "difficulty": 1,
+      "prompt": "《狼》的作者是？",
+      "answer": "蒲松龄",
+      "options": [
+        "蒲松龄",
+        "纪昀",
+        "柳宗元",
+        "吴承恩"
+      ],
+      "explain": "《狼》选自文言短篇小说集《聊斋志异》，清代蒲松龄著。"
+    },
+    {
+      "id": "wyj_lang-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "「恐前后受其敌」中的「敌」意思是？",
+      "answer": "攻击（古义）",
+      "options": [
+        "攻击（古义）",
+        "敌人（今义）",
+        "抵挡",
+        "仇敌"
+      ],
+      "explain": "「敌」古义为攻击、胁迫；句意：屠户担心前后受到两只狼的攻击。"
+    },
+    {
+      "id": "wyj_lang-judge-1",
+      "type": "judge",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "判断：「禽兽之变诈几何哉」是《狼（节选）》中的句子。",
+      "claimLine": "禽兽之变诈几何哉",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《狼》末段议论：「禽兽之变诈几何哉」，「几何」古义为多少，非今义的几何学。"
+    },
+    {
+      "id": "wyj_lang-judge-2",
+      "type": "judge",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "判断：「恐前后受其袭」是《狼（节选）》中的句子。",
+      "claimLine": "恐前后受其袭",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「恐前后受其敌」；「敌」古义为攻击，题句改作「袭」，并非原文。"
+    },
+    {
+      "id": "wyj_lang-order-1",
+      "type": "order",
+      "poemId": "wyj_lang",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "其一犬坐于前",
+        "目似瞑",
+        "少时",
+        "一狼径去"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "其一犬坐于前",
+        "目似瞑",
+        "少时",
+        "一狼径去"
+      ],
+      "explain": "出自《狼》：「少时，一狼径去，其一犬坐于前。久之，目似瞑」。"
+    },
+    {
+      "id": "wyj_lang-trans-1",
+      "type": "trans",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "另一只狼像狗一样蹲坐在前面。",
+      "answer": "其一犬坐于前",
+      "options": [
+        "其一犬坐于前",
+        "一狼径去",
+        "目似瞑",
+        "意暇甚"
+      ],
+      "explain": "对应《狼》「其一犬坐于前」：「犬」名词作状语，像狗一样。"
+    },
+    {
+      "id": "wyj_lang-scene-1",
+      "type": "scene",
+      "poemId": "wyj_lang",
+      "difficulty": 2,
+      "prompt": "「乃悟前狼假寐」——前狼假装睡觉的真实意图是什么？",
+      "answer": "麻痹屠户，诱敌放松警惕",
+      "options": [
+        "麻痹屠户，诱敌放松警惕",
+        "闭目养神等待同伴",
+        "假装死狼以便逃生",
+        "观察屠户动向准备逃跑"
+      ],
+      "explain": "出自《狼》：「乃悟前狼假寐，盖以诱敌」，假寐是为诱使屠户放松戒备。"
+    },
+    {
+      "id": "wyj_chuanjing-next-1",
+      "type": "next",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 1,
+      "prompt": "宋之丁氏，______。",
+      "answer": "家无井而出溉汲",
+      "options": [
+        "家无井而出溉汲",
+        "常一人居外",
+        "告人曰",
+        "国人道之"
+      ],
+      "explain": "出自《穿井得一人》第二句：「宋之丁氏，家无井而出溉汲」，交代挖井缘由。"
+    },
+    {
+      "id": "wyj_chuanjing-next-2",
+      "type": "next",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 1,
+      "prompt": "及其家穿井，______。",
+      "answer": "告人曰",
+      "options": [
+        "告人曰",
+        "吾穿井得一人",
+        "丁氏对曰",
+        "不若无闻也"
+      ],
+      "explain": "出自《穿井得一人》第五句：「及其家穿井，告人曰」，引出丁氏原话。"
+    },
+    {
+      "id": "wyj_chuanjing-next-3",
+      "type": "next",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "求闻之若此，______。",
+      "answer": "不若无闻也",
+      "options": [
+        "不若无闻也",
+        "得一人之使",
+        "非得一人于井中也",
+        "常一人居外"
+      ],
+      "explain": "出自《穿井得一人》末句：「求闻之若此，不若无闻也」，议论作结。"
+    },
+    {
+      "id": "wyj_chuanjing-fill-1",
+      "type": "fill",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "求闻□若此",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "于",
+        "而",
+        "者",
+        "以"
+      ],
+      "explain": "「求闻之若此」的「之」用在主谓之间取消句子独立性，不必译出。"
+    },
+    {
+      "id": "wyj_chuanjing-fill-2",
+      "type": "fill",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "非得一人于井中□",
+      "answer": "也",
+      "options": [
+        "也",
+        "者",
+        "矣",
+        "乎",
+        "焉",
+        "耳"
+      ],
+      "explain": "「非……也」是否定判断句式：不是从井里得到一个人。"
+    },
+    {
+      "id": "wyj_chuanjing-author-1",
+      "type": "author",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 1,
+      "prompt": "《穿井得一人》是哪个时期的作品？",
+      "answer": "先秦",
+      "options": [
+        "先秦",
+        "汉",
+        "唐",
+        "明"
+      ],
+      "explain": "《穿井得一人》选自先秦杂家著作《吕氏春秋·慎行论》，秦相吕不韦集合门客编写。"
+    },
+    {
+      "id": "wyj_chuanjing-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "「国人道之」中的「道」意思是？",
+      "answer": "讲述、传说（古义）",
+      "options": [
+        "讲述、传说（古义）",
+        "道路（今义）",
+        "道理",
+        "道德"
+      ],
+      "explain": "「道」古义为讲述、传说；句意：国都里的人都在讲这件事。"
+    },
+    {
+      "id": "wyj_chuanjing-judge-1",
+      "type": "judge",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "判断：「得一人之使」是《穿井得一人》中的句子。",
+      "claimLine": "得一人之使",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《穿井得一人》：「得一人之使」，「使」古义为劳力、使唤，非「使用」之义。"
+    },
+    {
+      "id": "wyj_chuanjing-judge-2",
+      "type": "judge",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "判断：「国人传之」是《穿井得一人》中的句子。",
+      "claimLine": "国人传之",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「国人道之」；「道」古义为讲述、传说，题句改作「传」，并非原文。"
+    },
+    {
+      "id": "wyj_chuanjing-order-1",
+      "type": "order",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "丁氏穿井得一人",
+        "告人曰",
+        "有闻而传之者",
+        "吾穿井得一人"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "options": [
+        "丁氏穿井得一人",
+        "告人曰",
+        "有闻而传之者",
+        "吾穿井得一人"
+      ],
+      "explain": "出自《穿井得一人》：先「告人曰：吾穿井得一人」，再「有闻而传之者：丁氏穿井得一人」。"
+    },
+    {
+      "id": "wyj_chuanjing-trans-1",
+      "type": "trans",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "国都里的人都在讲这件事。",
+      "answer": "国人道之",
+      "options": [
+        "国人道之",
+        "闻之于宋君",
+        "宋君令人问之于丁氏",
+        "求闻之若此"
+      ],
+      "explain": "对应《穿井得一人》「国人道之」：「道」即讲述、传说。"
+    },
+    {
+      "id": "wyj_chuanjing-scene-1",
+      "type": "scene",
+      "poemId": "wyj_chuanjing",
+      "difficulty": 2,
+      "prompt": "「吾穿井得一人」的本意是什么？",
+      "answer": "挖井省出一个劳力",
+      "options": [
+        "挖井省出一个劳力",
+        "从井里挖出一个人",
+        "井里救了一个人",
+        "家里添了一口人"
+      ],
+      "explain": "出自《穿井得一人》：「得一人之使，非得一人于井中也」，是省下一份使唤的劳力。"
+    },
+    {
+      "id": "wyj_qiren-next-1",
+      "type": "next",
+      "poemId": "wyj_qiren",
+      "difficulty": 1,
+      "prompt": "杞国有人忧天地崩坠，______。",
+      "answer": "身亡所寄",
+      "options": [
+        "身亡所寄",
+        "废寝食者",
+        "因往晓之",
+        "地积块耳"
+      ],
+      "explain": "出自《杞人忧天》第二句：「杞国有人忧天地崩坠，身亡所寄」，写杞人忧得无处容身。"
+    },
+    {
+      "id": "wyj_qiren-next-2",
+      "type": "next",
+      "poemId": "wyj_qiren",
+      "difficulty": 1,
+      "prompt": "天积气耳，______。",
+      "answer": "亡处亡气",
+      "options": [
+        "亡处亡气",
+        "若屈伸呼吸",
+        "奈何忧崩坠乎",
+        "充塞四虚"
+      ],
+      "explain": "出自《杞人忧天》第七、八句：「天积气耳，亡处亡气」，「亡」通「无」。"
+    },
+    {
+      "id": "wyj_qiren-next-3",
+      "type": "next",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "若躇步跐蹈，______。",
+      "answer": "终日在地上行止",
+      "options": [
+        "终日在地上行止",
+        "奈何忧其坏",
+        "亡处亡块",
+        "其人舍然大喜"
+      ],
+      "explain": "出自《杞人忧天》第十八、十九句：「若躇步跐蹈，终日在地上行止」。"
+    },
+    {
+      "id": "wyj_qiren-fill-1",
+      "type": "fill",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "天积气□",
+      "answer": "耳",
+      "options": [
+        "耳",
+        "也",
+        "矣",
+        "乎",
+        "焉",
+        "哉"
+      ],
+      "explain": "「天积气耳」的「耳」是语气词，相当于「罢了」。"
+    },
+    {
+      "id": "wyj_qiren-fill-2",
+      "type": "fill",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "因往晓□",
+      "answer": "之",
+      "options": [
+        "之",
+        "其",
+        "者",
+        "以",
+        "而",
+        "焉"
+      ],
+      "explain": "「因往晓之」的「之」代杞人；「晓」是开导。"
+    },
+    {
+      "id": "wyj_qiren-author-1",
+      "type": "author",
+      "poemId": "wyj_qiren",
+      "difficulty": 1,
+      "prompt": "《杞人忧天》的作者是？",
+      "answer": "列御寇",
+      "options": [
+        "列御寇",
+        "庄子",
+        "韩非",
+        "吕不韦"
+      ],
+      "explain": "《杞人忧天》选自《列子·天瑞》，旧题战国时期道家人物列御寇著。"
+    },
+    {
+      "id": "wyj_qiren-meaning-1",
+      "type": "meaning",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "「身亡所寄」中的「身」意思是？",
+      "answer": "自己（古义）",
+      "options": [
+        "自己（古义）",
+        "身体（今义）",
+        "性命",
+        "亲自"
+      ],
+      "explain": "「身」古义为自己；句意：自己没有可以容身依托的地方。"
+    },
+    {
+      "id": "wyj_qiren-judge-1",
+      "type": "judge",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "判断：「身亡所寄」是《杞人忧天（节选）》中的句子。",
+      "claimLine": "身亡所寄",
+      "claimOk": true,
+      "answer": "对",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "出自《杞人忧天》：「身亡所寄」，「亡」通「无」（wú），「身」古义为自己。"
+    },
+    {
+      "id": "wyj_qiren-judge-2",
+      "type": "judge",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "判断：「身死所寄」是《杞人忧天（节选）》中的句子。",
+      "claimLine": "身死所寄",
+      "claimOk": false,
+      "answer": "错",
+      "options": [
+        "对",
+        "错"
+      ],
+      "explain": "原句作「身亡所寄」；「亡」通「无」读 wú，意为「没有」，不是「死亡」，题句按今义改作「死」，并非原文。"
+    },
+    {
+      "id": "wyj_qiren-order-1",
+      "type": "order",
+      "poemId": "wyj_qiren",
+      "difficulty": 3,
+      "prompt": "把下面四句按原诗顺序排好",
+      "items": [
+        "若屈伸呼吸",
+        "终日在天中行止",
+        "天积气耳",
+        "亡处亡气"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "options": [
+        "若屈伸呼吸",
+        "终日在天中行止",
+        "天积气耳",
+        "亡处亡气"
+      ],
+      "explain": "出自《杞人忧天》：「天积气耳，亡处亡气。若屈伸呼吸，终日在天中行止」。"
+    },
+    {
+      "id": "wyj_qiren-trans-1",
+      "type": "trans",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "天不过是聚积起来的气体罢了。",
+      "answer": "天积气耳",
+      "options": [
+        "天积气耳",
+        "亡处亡气",
+        "地积块耳",
+        "充塞四虚"
+      ],
+      "explain": "对应《杞人忧天》「天积气耳」：「耳」即「罢了」。"
+    },
+    {
+      "id": "wyj_qiren-scene-1",
+      "type": "scene",
+      "poemId": "wyj_qiren",
+      "difficulty": 2,
+      "prompt": "开导者消除杞人忧虑的理由是什么？",
+      "answer": "天是积气、地是积块，人终日在其中活动",
+      "options": [
+        "天是积气、地是积块，人终日在其中活动",
+        "天塌下来有神明撑住",
+        "搬到别处可以避开灾祸",
+        "祭祀天地就能免灾"
+      ],
+      "explain": "出自《杞人忧天》：「天积气耳」「地积块耳」「终日在天中行止」「终日在地上行止」。"
+    }
+  ],
+  "skipped": [
+    {
+      "title": "木兰诗",
+      "reason": "乐府歌行属诗歌体，归诗词卷，不入文言散文卷"
+    },
+    {
+      "title": "陈涉世家",
+      "reason": "人教旧版篇目，不在统编初中语文目录内"
+    },
+    {
+      "title": "公输",
+      "reason": "不在统编初中语文目录内"
+    },
+    {
+      "title": "答谢中书书·与朱元思书合卷",
+      "reason": "两篇已各自独立成篇收录，无需合并条目"
+    }
+  ]
+}
