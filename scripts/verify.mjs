@@ -2367,6 +2367,19 @@ try {
       wrongBtn: !!document.getElementById('wd-btn-wrong'),
       equipBtn: !!document.getElementById('wd-btn-equip'),
     })`);
+    const wdRealClick = await evalExpr(cdp, `(async () => {
+      // 真实点击路径：点当前层节点 → 必须有题目或预习弹层（曾漏测致空白页 bug）
+      document.querySelector('#wd-map .wd-node.cur').click();
+      await new Promise((r) => setTimeout(r, 300));
+      const q = document.querySelector('#wdg-quiz .wd-q-prompt');
+      const ov = document.getElementById('wdg-ov');
+      return {
+        view: !document.getElementById('view-wordgame').classList.contains('hidden'),
+        quizText: q ? q.textContent.trim().slice(0, 24) : null,
+        ovVisible: ov ? !ov.classList.contains('hidden') : false,
+        ovText: ov && !ov.classList.contains('hidden') ? ov.textContent.replace(/\\s+/g, ' ').trim().slice(0, 24) : null,
+      };
+    })()`);
     const wdBattle = await evalExpr(cdp, `(async () => {
       window.__word.battle('primary', 1);
       await new Promise((r) => setTimeout(r, 120));
@@ -2382,6 +2395,7 @@ try {
     })()`);
     const wdTypes = await evalExpr(cdp, `window.__word.types('primary')`);
     const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
+      && wdRealClick.view && (wdRealClick.quizText || wdRealClick.ovVisible)
       && wdBattle.q0 && wdBattle.before.mobHp != null
       && wdBattle.after1.mobHp < wdBattle.before.mobHp
       && wdBattle.after2.heroHp < wdBattle.after1.heroHp
@@ -2389,8 +2403,8 @@ try {
       && wdBattle.after2.stats.answered === wdBattle.before.stats.answered + 2
       && wdTypes && wdTypes.every((t) => t.ok)
       && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
-    record('word', 'word', '单词秘境：四档 30 层地图/竖版战斗答对出伤答错掉血入错词本/掌握度/三题型结构', wdOk ? 'PASS' : 'FAIL',
-      { map: wdMap, battle: wdBattle, types: wdTypes });
+    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/竖版战斗答对出伤答错掉血入错词本/掌握度/三题型结构', wdOk ? 'PASS' : 'FAIL',
+      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes });
   } catch (e) {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }
@@ -2482,11 +2496,13 @@ try {
     const wdNavMap = await evalExpr(cdp, "!document.getElementById('view-word').classList.contains('hidden')");
     await click(cdp, '#wd-map .wd-node.cur'); await sleep(220);
     const wdNavGame = await evalExpr(cdp, "!document.getElementById('view-wordgame').classList.contains('hidden')");
-    await click(cdp, '#wdg-back'); await sleep(180);
+    // 模态弹层开着时头部返回键被遮挡（正确行为）——走弹层出口「回地图」，否则走返回键
+    const wdOvOpen = await evalExpr(cdp, "!document.getElementById('wdg-ov').classList.contains('hidden')");
+    await click(cdp, wdOvOpen ? '#wdg-ov-map' : '#wdg-back'); await sleep(180);
     const wdNavBack = await evalExpr(cdp, "!document.getElementById('view-word').classList.contains('hidden')");
     await click(cdp, '#wd-back'); await sleep(150);
     const wdNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
-    steps.push({ nav: '单词秘境流程（地图→战斗→返回→地图→主页）', ok: wdNavMap && wdNavGame && wdNavBack && wdNavHub, map: wdNavMap, game: wdNavGame, back: wdNavBack, hub: wdNavHub });
+    steps.push({ nav: '单词秘境流程（地图→战斗→弹层出口/返回→地图→主页）', ok: wdNavMap && wdNavGame && wdNavBack && wdNavHub, map: wdNavMap, game: wdNavGame, ovOpen: wdOvOpen, back: wdNavBack, hub: wdNavHub });
     const ok = steps.every((s) => s.ok);
     record('navigation', 'navigation', '全部返回键导航回归（17 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });

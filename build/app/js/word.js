@@ -242,6 +242,10 @@
     syncDaily();
     const isBoss = floor % 10 === 0;
     const rooms = isBoss ? ['prey', 'battle', 'boss'] : shuffle(['prey', 'battle', 'battle', 'chest']);
+    if (!isBoss && floor % 5 === 0) {          // 宝箱层（地图 🧰 标记与实际一致）
+      const i = rooms.indexOf('chest');
+      if (i > 0) { const t = rooms[0]; rooms[0] = rooms[i]; rooms[i] = t; }
+    }
     const pool = pickWords(tier, CONFIG.floorWords);
     const es = equipStats();
     F = {
@@ -494,19 +498,50 @@
         render();
       });
     }
-    // 30 层节点
+    // 30 层节点（第 134 轮：塔楼蜿蜒路径，对齐 UI v2 效果图）
     const cleared = S.progress[curTier] || 0;
     map.innerHTML = '';
+    const ZIG = [26, 50, 74, 50];            // 蜿蜒 x 位置（%）
+    const GAP = 72;                          // 层间距 px
+    const H = (CONFIG.floors - 1) * GAP + 120;
+    map.style.height = H + 'px';
+    const pts = [];
+    for (let f = 1; f <= CONFIG.floors; f++) {
+      pts.push([ZIG[(f - 1) % 4], (CONFIG.floors - f) * GAP + 60]);
+    }
+    // 蜿蜒路径（SVG 折线，non-scaling-stroke 防拉伸变形）
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'wd-path');
+    svg.setAttribute('viewBox', `0 0 100 ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = `<polyline points="${pts.map(([x, y]) => `${x},${y}`).join(' ')}" fill="none" stroke="rgba(240,217,160,.4)" stroke-width="2" stroke-dasharray="5 9" vector-effect="non-scaling-stroke"/>`;
+    map.appendChild(svg);
     for (let f = CONFIG.floors; f >= 1; f--) {
+      const [x, y] = pts[f - 1];
       const isBoss = f % 10 === 0;
+      const isChest = !isBoss && f % 5 === 0;
       const unlocked = f <= cleared + 1;
       const done = f <= cleared;
       const n = document.createElement('div');
-      n.className = 'wd-node' + (isBoss ? ' boss' : '') + (done ? ' done' : '') + (unlocked && !done ? ' cur' : '') + (!unlocked ? ' lock' : '');
+      n.className = 'wd-node' + (isBoss ? ' boss' : '') + (isChest ? ' chest' : '') + (done ? ' done' : '') + (unlocked && !done ? ' cur' : '') + (!unlocked ? ' lock' : '');
       n.dataset.floor = f;
-      n.innerHTML = `<span class="wd-f">${f}F</span><span class="wd-ico">${isBoss ? '💀' : done ? '✓' : unlocked ? '⚔' : '🔒'}</span>`;
+      n.style.left = `calc(${x}% - 30px)`;
+      n.style.top = (y - 26) + 'px';
+      n.innerHTML = `<span class="wd-f">${f}F</span><span class="wd-ico">${isBoss ? '💀' : isChest ? '🧰' : done ? '✓' : unlocked ? '⚔' : '🔒'}</span>`;
       map.appendChild(n);
+      // 当前层：冒险者小立绘站在节点旁
+      if (unlocked && !done) {
+        const mark = document.createElement('img');
+        mark.className = 'wd-hero-mark';
+        mark.src = 'img/word/word-hero-idle.png';
+        mark.style.left = `calc(${x}% + 34px)`;
+        mark.style.top = (y - 40) + 'px';
+        map.appendChild(mark);
+      }
     }
+    // 打开地图自动定位到当前层（否则默认停在 30F 顶端看不到进度）
+    const curNode = map.querySelector('.wd-node.cur') || map.querySelector('.wd-node.done');
+    if (curNode) requestAnimationFrame(() => curNode.scrollIntoView({ block: 'center' }));
   }
 
   /* ── 渲染：战斗页 ── */
@@ -519,11 +554,18 @@
     $('#wdg-coin').textContent = window.Coins ? window.Coins.state.wallet.toLocaleString('en-US') : '0';
     const mobEl = $('#wdg-mob');
     if (F.mob) {
+      mobEl.style.display = '';
       mobEl.src = F.mob.img;
       mobEl.classList.toggle('boss', !!F.mob.boss);
       $('#wdg-mob-name').textContent = F.mob.name + (F.mob.boss ? ' · BOSS' : '');
       $('#wdg-mob-hp').style.width = (100 * F.mob.hp / F.mob.max) + '%';
+    } else {
+      // 宝箱/复习等无怪房间：不留上一场的残影
+      mobEl.removeAttribute('src');
+      mobEl.style.display = 'none';
+      $('#wdg-mob-name').textContent = '';
     }
+    stage.classList.toggle('chest', F.mode === 'chest');
     $('#wdg-hero-hp').style.width = (100 * F.heroHp / F.heroMax) + '%';
     $('#wdg-hero-hp-text').textContent = `${F.heroHp}/${F.heroMax}`;
     if (fx) playFx(fx);
@@ -710,11 +752,15 @@
     ov.innerHTML = `
       <div class="big">🧰 宝箱开启</div>
       <div class="sub">金币 +${c}${drop ? `<br>获得装备：${drop.name}` : ''}</div>
-      <div class="row"><button class="primary" id="wdg-ov-ok">继续</button></div>`;
+      <div class="row">
+        <button class="primary" id="wdg-ov-ok">继续</button>
+        <button id="wdg-ov-map">回地图</button>
+      </div>`;
     $('#wdg-ov-ok').addEventListener('click', () => {
       ov.classList.add('hidden');
       nextRoom();
     });
+    $('#wdg-ov-map').addEventListener('click', exitToMap);
     if (window.TBAudio) window.TBAudio.play('coin');
   }
 
@@ -731,12 +777,16 @@
       <div class="big">📖 预习密室</div>
       <div class="sub">先认认这 ${F.preyWords.length} 个词，它们马上会考</div>
       <div class="wd-cards">${cards}</div>
-      <div class="row"><button class="primary" id="wdg-prey-ok">记住啦</button></div>`;
+      <div class="row">
+        <button class="primary" id="wdg-prey-ok">记住啦</button>
+        <button id="wdg-ov-map">回地图</button>
+      </div>`;
     $('#wdg-prey-ok').addEventListener('click', () => {
       window.TBAudio && window.TBAudio.play('tap');
       ov.classList.add('hidden');
       nextRoom();
     });
+    $('#wdg-ov-map').addEventListener('click', exitToMap);
   }
 
   /* ── 房间结算卡 ── */
@@ -747,12 +797,16 @@
     ov.innerHTML = `
       <div class="big">⚔ 战斗胜利</div>
       <div class="sub">${d && d.equip ? `掉落装备：${d.equip.name}<br>` : ''}继续前进</div>
-      <div class="row"><button class="primary" id="wdg-ov-ok">下一个房间</button></div>`;
+      <div class="row">
+        <button class="primary" id="wdg-ov-ok">下一个房间</button>
+        <button id="wdg-ov-map">回地图</button>
+      </div>`;
     $('#wdg-ov-ok').addEventListener('click', () => {
       ov.classList.add('hidden');
       F.drop = null;
       nextRoom();
     });
+    $('#wdg-ov-map').addEventListener('click', () => { F.drop = null; exitToMap(); });
     save();
   }
 
@@ -801,26 +855,47 @@
     F.onReviewEnd = () => { $('#wdg-stage').classList.remove('review'); exitToMap(); };
   }
 
+  /* ── 装备面板（二期：立绘 + 总战力 + 图标槽位 + 词条，对齐 UI v2-04） ── */
+  function equipPower() {
+    let p = 1000;
+    for (const it of Object.values(S.equip)) {
+      if (!it) continue;
+      p += (it.power || 0) * 10 + (it.atk || 0) * 20 + (it.crit || 0) * 15 + (it.counter || 0) * 18 + (it.dodge || 0) * 25 + (it.hp || 0) * 3;
+    }
+    return p;
+  }
   function renderEquip() {
     const ov = $('#wd-ov');
     ov.classList.remove('hidden');
-    const slotRow = (slot, label) => {
+    const slotCard = (slot, label) => {
       const it = S.equip[slot];
-      return `<div class="wd-eq"><span class="wd-eq-k">${label}</span><b>${it ? it.name : '（空）'}</b><small>${it ? affixText(it) : ''}</small></div>`;
+      const icon = slot === 'weapon' ? 'sword' : slot;
+      return `<div class="wd-eq-slot">
+        <img class="wd-eq-ico" src="img/word/word-equip-${icon}.png" alt="">
+        <div class="wd-eq-meta">
+          <b>${it ? it.name : label + ' · 空'}</b>
+          <small>${it ? affixText(it) : '战斗掉落 / 宝箱获得'}</small>
+        </div>
+        <span class="wd-eq-tag">${label}</span>
+      </div>`;
     };
     const bag = S.bag.map((it, i) =>
       `<button class="wd-bag" data-i="${i}"><b>${it.name}</b><small>${affixText(it)}</small></button>`).join('');
     ov.innerHTML = `
       <div class="big">🛡 装备</div>
-      <div class="sub">词条只改战斗手感，不影响学习收益</div>
-      <div class="wd-cards">
-        ${slotRow('weapon', '⚔ 武器')}${slotRow('amulet', '📿 护符')}${slotRow('boots', '👢 靴子')}
-        <div class="wd-eq-k">背包（点选装备）</div>
-        <div class="wd-bag-list">${bag || '<div class="sub">背包空空</div>'}</div>
+      <div class="wd-eq-hero-row">
+        <img class="wd-eq-hero" src="img/word/word-hero-idle.png" alt="">
+        <div class="wd-eq-power"><small>总战力</small><b>${equipPower().toLocaleString('en-US')}</b><span>词条只改战斗手感 · 不影响学习收益</span></div>
       </div>
-      <div class="row"><button id="wd-ov-close">关闭</button></div>`;
+      <div class="wd-cards">
+        ${slotCard('weapon', '⚔ 武器')}${slotCard('amulet', '📿 护符')}${slotCard('boots', '👢 靴子')}
+        <div class="wd-eq-k">背包（点选装备）</div>
+        <div class="wd-bag-list">${bag || '<div class="sub">背包空空 · 多打怪多开箱</div>'}</div>
+      </div>
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
     ov.querySelectorAll('.wd-bag').forEach((b) => b.addEventListener('click', () => {
+      window.TBAudio && window.TBAudio.play('tap');
       equipItem(S.bag[Number(b.dataset.i)]);
       renderEquip();
     }));
@@ -832,10 +907,11 @@
 
   /* ── 进出战斗页 ── */
   function enterFloor(tier, floor) {
-    startFloor(tier, floor);
-    window.__gamebox && window.__gamebox.showView('wordgame');
+    // 先清旧覆盖层再开房间（否则预习密室弹层会被秒藏，答题区空白——实测 bug）
     $('#wdg-ov').classList.add('hidden');
     $('#wdg-stage').classList.remove('review');
+    startFloor(tier, floor);
+    window.__gamebox && window.__gamebox.showView('wordgame');
   }
   function exitToMap() {
     F = null;

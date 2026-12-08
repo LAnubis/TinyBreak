@@ -21,8 +21,8 @@ SPRITE_SIZE = 384
 ICON_SIZE = 128
 FRAME_SIZE = 256
 
-# 暗色怪物身上的纯白烟雾块 → 雾蓝（这些精灵没有合法纯白部件，定向染色安全）
-TINT_WHITE = {'word-mob-wraith.png', 'word-mob-gargoyle.png', 'word-mob-shade.png', 'word-boss-skull.png'}
+# 暗色怪物/装备身上的纯白块 → 雾蓝（这些精灵没有合法纯白部件，定向染色安全）
+TINT_WHITE = {'word-mob-wraith.png', 'word-mob-gargoyle.png', 'word-mob-shade.png', 'word-boss-skull.png', 'word-equip-amulet.png'}
 
 # (原图名, 输出模式, 目标尺寸/参数)
 ITEMS = [
