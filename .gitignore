@@ -4,3 +4,7 @@ build/selftest/*.log
 node_modules/
 build/fruit-raw/
 android/local.properties
+
+# 正式版签名凭据（不入库）
+android/keystore/
+android/keystore.properties
