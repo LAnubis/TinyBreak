@@ -2257,7 +2257,11 @@ try {
     const pmDaily = await evalExpr(cdp, `(() => {
       const boxText = document.getElementById('poem-pane-daily').textContent;
       const dayNo = Math.floor(Date.now() / 86400000);
-      const pool = window.PoemPack.questions.filter((x) => x.type !== 'order');
+      const pool = window.PoemPack.questions.filter((x) => {
+        if (x.type === 'order') return false;
+        const p = window.PoemPack.poems.find((y) => y.id === x.poemId);
+        return p && ((p.genre === 'wenyan') === false);   // 当前分类=诗词（每日题分类隔离）
+      });
       const q = pool[dayNo % pool.length];
       window.__poem.dailyAnswer(q.options.indexOf(q.answer));
       return { has: /每日一诗/.test(boxText), wallet: window.Coins.state.wallet };
@@ -2428,7 +2432,10 @@ try {
     await click(cdp, '#pm-back'); await sleep(180);
     const pmNavBack = await evalExpr(cdp, "!document.getElementById('view-poem').classList.contains('hidden')");
     await click(cdp, '#poem-back'); await sleep(150);
-    steps.push({ nav: '诗书闯关流程（闯关→答题→返回主页）', ok: pmNavEntry && pmNavGame && pmNavBack, entry: pmNavEntry, game: pmNavGame, back: pmNavBack });
+    const pmNavLanding = await evalExpr(cdp, "!document.getElementById('poem-landing').classList.contains('hidden')");
+    await click(cdp, '#poem-back'); await sleep(150);
+    const pmNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
+    steps.push({ nav: '文言诗词流程（入口选类→答题→返回→选择页→主页）', ok: pmNavEntry && pmNavGame && pmNavBack && pmNavLanding && pmNavHub, entry: pmNavEntry, game: pmNavGame, back: pmNavBack, landing: pmNavLanding, hub: pmNavHub });
     const ok = steps.every((s) => s.ok);
     record('navigation', 'navigation', '全部返回键导航回归（16 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });

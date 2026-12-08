@@ -229,7 +229,6 @@
   }
   function chooseCat(cat) {
     playCat = cat;
-    cardCat = cat;
     const first = TRACKS.find((t) => (t.cat || 'shi') === cat);
     if (first) playTrack = first.id;
     const l = document.getElementById('poem-landing');
@@ -253,8 +252,6 @@
   function renderPlay() {
     const box = $('#poem-pane-play');
     if (!box) return;
-    const catTabs = [['shi', '📚 诗词'], ['wen', '📜 文言文']].map(([c, n]) =>
-      `<button class="pm-chip cat${playCat === c ? ' on' : ''}" data-cat="${c}">${n}</button>`).join('');
     const tracks = TRACKS.filter((t) => (t.cat || 'shi') === playCat);
     if (!tracks.some((t) => t.id === playTrack)) playTrack = tracks[0].id;
     const chips = tracks.map((t) => {
@@ -271,7 +268,6 @@
     const tName = (TRACKS.find((x) => x.id === playTrack) || {}).name || '';
     box.innerHTML = `
       <div class="pp-hero"><img src="img/wenyan/hero-banner.png" alt="文言诗词大冒险" draggable="false"></div>
-      <div class="pp-cats">${catTabs}</div>
       <div class="pp-tracks">${chips}</div>
       <div class="pp-card">
         <div class="pp-card-art"><img src="img/wenyan/${playCat === 'wen' ? 'cat-wen' : 'cat-shi'}.png" alt="" draggable="false"></div>
@@ -282,18 +278,17 @@
           <button class="pm-btn primary pp-start" id="pp-start">${t.cleared[idx] ? `再玩第 ${idx + 1} 关` : `开始第 ${idx + 1} 关`}</button>
         </div>
       </div>
-      <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>`;
-    box.querySelectorAll('.pm-chip.cat').forEach((b) => b.addEventListener('click', () => { playCat = b.dataset.cat; updateCatLabels(); renderPlay(); }));
+      <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。<br>返回键回分类选择页。</div>`;
     box.querySelectorAll('.pm-chip.track').forEach((b) => b.addEventListener('click', () => { playTrack = b.dataset.tr; renderPlay(); }));
     $('#pp-start').addEventListener('click', () => startLevel(playTrack, idx));
   }
 
-  let cardCat = 'shi';
   function renderCards() {
     const box = $('#poem-pane-cards');
     if (!box) return;
     box.innerHTML = '';
-    const isWen = cardCat === 'wen';
+    // 分类严格隔离（第 120 轮）：诗卡只出诗词、文言卡片只出文言
+    const isWen = playCat === 'wen';
     const pool = PACK.poems.filter((p) => (p.genre === 'wenyan') === isWen);
     const gotTotal = pool.filter((p) => state.cards.includes(p.id)).length;
     box.appendChild(el(`
@@ -302,8 +297,6 @@
         <div class="pm-card-count">${gotTotal} / ${pool.length}</div>
       </div>
       <div class="pm-card-filters">
-        <button class="pm-chip cat${cardCat === 'shi' ? ' on' : ''}" data-cat="shi">📚 诗词</button>
-        <button class="pm-chip cat${cardCat === 'wen' ? ' on' : ''}" data-cat="wen">📜 文言文</button>
         <button class="pm-chip${cardFilter === 'all' ? ' on' : ''}" data-f="all">全部</button>
         <button class="pm-chip${cardFilter === 'got' ? ' on' : ''}" data-f="got">已收集</button>
         <button class="pm-chip${cardFilter === 'miss' ? ' on' : ''}" data-f="miss">未收集</button>
@@ -337,8 +330,7 @@
     box.querySelector('.pm-card-filters').addEventListener('click', (e) => {
       const b = e.target.closest('.pm-chip');
       if (!b) return;
-      if (b.dataset.cat) { cardCat = b.dataset.cat; playCat = b.dataset.cat; updateCatLabels(); }
-      else cardFilter = b.dataset.f;
+      cardFilter = b.dataset.f;
       renderCards();
     });
   }
@@ -376,9 +368,14 @@
     $('#pd-close').addEventListener('click', () => box.classList.add('hidden'));
   }
 
-  /* ── 每日一诗 ── */
+  /* ── 每日一诗（分类隔离：诗词出诗词题、文言文出文言题） ── */
   function dailyQuestion() {
-    const pool = PACK.questions.filter((q) => q.type !== 'order');   // 排序题不进每日（答案形态不同）
+    const isWen = playCat === 'wen';
+    const pool = PACK.questions.filter((q) => {
+      if (q.type === 'order') return false;
+      const p = PACK.poems.find((x) => x.id === q.poemId);
+      return p && ((p.genre === 'wenyan') === isWen);
+    });
     const dayNo = Math.floor(Date.now() / 86400000);
     return pool[dayNo % pool.length];
   }
@@ -987,7 +984,12 @@
     init(hooks) {
       P.hooks = hooks || {};
       load();
-      $('#poem-back').addEventListener('click', () => window.__gamebox.showView('hub'));
+      $('#poem-back').addEventListener('click', () => {
+        // 返回键：分类内容页 → 回分类选择画面；选择画面 → 回大厅（第 120 轮）
+        const l = document.getElementById('poem-landing');
+        if (l && l.classList.contains('hidden')) showLanding();
+        else window.__gamebox.showView('hub');
+      });
       $('#pm-back').addEventListener('click', () => exitQuiz());
       $('#pm-hint').addEventListener('click', () => useHint());
       $('#poem-tabs').addEventListener('click', (e) => {
