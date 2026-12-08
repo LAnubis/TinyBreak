@@ -2152,6 +2152,8 @@ try {
     const pmEntry = await evalExpr(cdp, `(() => ({
       view: !document.getElementById('view-poem').classList.contains('hidden'),
       start: !!document.getElementById('pp-start') && document.getElementById('pp-start').getBoundingClientRect().height > 0,
+      landing: !document.getElementById('poem-landing').classList.contains('hidden') && /诗词/.test(document.getElementById('poem-landing').textContent) && /文言文/.test(document.getElementById('poem-landing').textContent),
+      cardTab: document.getElementById('poem-tab-cards').textContent.trim(),
       linear: !document.getElementById('poem-pane-map') && !document.getElementById('poem-pane-chapters'),
       text: (document.getElementById('poem-pane-play') || { textContent: '' }).textContent.replace(/\\s+/g, ' ').trim().slice(0, 60),
     }))()`);
@@ -2160,6 +2162,8 @@ try {
     // 钱包基准：冻结等级奖励/连携礼等顺手收入，保证本段金币断言只反映诗书闯关经济
     await evalExpr(cdp, `(() => { window.Coins.state.levelAwarded = 999; const d = new Date(); const p = (n) => String(n).padStart(2, '0'); window.Coins.state.crossDate = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); return true; })()`);
     const w0 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await click(cdp, '#pm-go-shi');   // 入口分类选择：点「诗词」进诗词游戏（第 119 轮）
+    await sleep(120);
     await click(cdp, '#pp-start');
     await sleep(200);
     const pmStart = await evalExpr(cdp, `(() => ({ game: !document.getElementById('view-poemgame').classList.contains('hidden'), snap: window.__poem.snapshot() }))()`);
@@ -2319,7 +2323,7 @@ try {
     await sleep(200);
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
 
-    const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.linear
+    const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.landing && pmEntry.cardTab === '诗卡' && pmEntry.linear
       && pmStart.game && pmStart.snap.lives === 5
       && pmTypes.size >= 8
       && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmWen.ok && pmDetailOk && pmBossOk;
@@ -2418,6 +2422,7 @@ try {
     steps.push({ nav: '蓝天大战流程（游戏→菜单→主页）', ok: afInGame2 && afBackMenu2 });
     await click(cdp, '#row-poem'); await sleep(200);
     const pmNavEntry = await evalExpr(cdp, "!document.getElementById('view-poem').classList.contains('hidden') && document.getElementById('pp-start').getBoundingClientRect().height > 0");
+    await click(cdp, '#pm-go-shi'); await sleep(120);   // 入口分类选择（第 119 轮）
     await click(cdp, '#pp-start'); await sleep(220);
     const pmNavGame = await evalExpr(cdp, "!document.getElementById('view-poemgame').classList.contains('hidden')");
     await click(cdp, '#pm-back'); await sleep(180);

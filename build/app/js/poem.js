@@ -222,9 +222,34 @@
     return TRACKS.reduce((n, tr) => n + bestClearedCount(tr.id), 0);
   }
 
+  /* ── 入口分类选择（第 119 轮）：诗词 / 文言文 两个大选择 ── */
+  function showLanding() {
+    const l = document.getElementById('poem-landing');
+    if (l) l.classList.remove('hidden');
+  }
+  function chooseCat(cat) {
+    playCat = cat;
+    cardCat = cat;
+    const first = TRACKS.find((t) => (t.cat || 'shi') === cat);
+    if (first) playTrack = first.id;
+    const l = document.getElementById('poem-landing');
+    if (l) l.classList.add('hidden');
+    showPane('play');
+    updateCatLabels();
+    renderPlay();
+    renderCards();
+    sfx('tap');
+  }
+  /* 分类命名：诗词=诗卡 / 文言文=文言卡片 */
+  function updateCatLabels() {
+    const tab = document.getElementById('poem-tab-cards');
+    if (tab) tab.textContent = playCat === 'wen' ? '文言卡片' : '诗卡';
+  }
+
   /* ── 闯关面板（第 117 轮：诗词/文言文两大分类 + 各模式 × 50 关线性） ── */
   let playTrack = 'mixed';
   let playCat = 'shi';
+  let skipLanding = false;   // 从答题页返回时不弹分类选择层（第 119 轮）
   function renderPlay() {
     const box = $('#poem-pane-play');
     if (!box) return;
@@ -258,7 +283,7 @@
         </div>
       </div>
       <div class="pp-hint">每关 20 题 · 5 条命 · 答错看讲解；每 10 关一场飞花令 BOSS。<br>一关一关闯到底，通关自动进下一关。</div>`;
-    box.querySelectorAll('.pm-chip.cat').forEach((b) => b.addEventListener('click', () => { playCat = b.dataset.cat; renderPlay(); }));
+    box.querySelectorAll('.pm-chip.cat').forEach((b) => b.addEventListener('click', () => { playCat = b.dataset.cat; updateCatLabels(); renderPlay(); }));
     box.querySelectorAll('.pm-chip.track').forEach((b) => b.addEventListener('click', () => { playTrack = b.dataset.tr; renderPlay(); }));
     $('#pp-start').addEventListener('click', () => startLevel(playTrack, idx));
   }
@@ -273,7 +298,7 @@
     const gotTotal = pool.filter((p) => state.cards.includes(p.id)).length;
     box.appendChild(el(`
       <div class="pm-card-top">
-        <div class="pm-card-title">诗卡</div>
+        <div class="pm-card-title">${isWen ? '文言卡片' : '诗卡'}</div>
         <div class="pm-card-count">${gotTotal} / ${pool.length}</div>
       </div>
       <div class="pm-card-filters">
@@ -312,7 +337,7 @@
     box.querySelector('.pm-card-filters').addEventListener('click', (e) => {
       const b = e.target.closest('.pm-chip');
       if (!b) return;
-      if (b.dataset.cat) cardCat = b.dataset.cat;
+      if (b.dataset.cat) { cardCat = b.dataset.cat; playCat = b.dataset.cat; updateCatLabels(); }
       else cardFilter = b.dataset.f;
       renderCards();
     });
@@ -730,7 +755,7 @@
     });
     box.querySelector('#fail-back').addEventListener('click', () => {
       box.classList.add('hidden');
-      window.__gamebox.showView('poem');
+      skipLanding = true; window.__gamebox.showView('poem');
     });
     sfx('hurt');
   }
@@ -927,7 +952,7 @@
     });
     box.querySelector('#rs-back').addEventListener('click', () => {
       box.classList.add('hidden');
-      window.__gamebox.showView('poem');
+      skipLanding = true; window.__gamebox.showView('poem');
     });
     sfx(won ? 'win' : 'hurt');
     renderCoin();
@@ -953,7 +978,7 @@
     run.started = false;
     if (run.boss) clearInterval(run.boss.timer);
     hideOverlays();
-    window.__gamebox.showView('poem');
+    skipLanding = true; window.__gamebox.showView('poem');
   }
 
   /* ═══════════════ 初始化 / 导出 ═══════════════ */
@@ -969,10 +994,19 @@
         const t = e.target.closest('.pm-tab');
         if (t) showPane(t.dataset.pane);
       });
+      const g = document.getElementById('pm-go-shi');
+      const w = document.getElementById('pm-go-wen');
+      if (g) g.addEventListener('click', () => chooseCat('shi'));
+      if (w) w.addEventListener('click', () => chooseCat('wen'));
       renderCoin();
+      updateCatLabels();
       showPane('play');
     },
-    render() { renderCoin(); showPane('play'); },   // 每次进入固定落闯关页（线性闯关心智）
+    render() {
+      renderCoin(); showPane('play');
+      // 从大厅进入弹「诗词/文言文」选择层；从答题页返回则跳过（第 119 轮）
+      if (skipLanding) { skipLanding = false; } else showLanding();
+    },
     showPane,
     showDetail,
     cardsOwned: () => state.cards.slice(),

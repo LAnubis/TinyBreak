@@ -867,8 +867,29 @@
     </header>
     <div class="pm-tabs" id="poem-tabs">
       <button class="pm-tab on" data-pane="play">闯关</button>
-      <button class="pm-tab" data-pane="cards">诗卡</button>
+      <button class="pm-tab" data-pane="cards" id="poem-tab-cards">诗卡</button>
       <button class="pm-tab" data-pane="daily">每日</button>
+    </div>
+    <!-- 入口分类选择（第 119 轮）：点「诗词」进诗词游戏，点「文言文」进文言文游戏 -->
+    <div class="pm-landing" id="poem-landing">
+      <div class="pp-hero"><img src="img/wenyan/hero-banner.png" alt="文言诗词大冒险" draggable="false"></div>
+      <button class="pm-cat-card" id="pm-go-shi">
+        <img class="pm-cat-art" src="img/wenyan/cat-shi.png" alt="" draggable="false">
+        <div class="pm-cat-body">
+          <div class="pm-cat-name">📚 诗词</div>
+          <div class="pm-cat-desc">课标诗词 · 五模式 × 50 关<br>接句 · 飞花令 · 收诗卡</div>
+        </div>
+        <span class="pm-cat-go">›</span>
+      </button>
+      <button class="pm-cat-card" id="pm-go-wen">
+        <img class="pm-cat-art" src="img/wenyan/cat-wen.png" alt="" draggable="false">
+        <div class="pm-cat-body">
+          <div class="pm-cat-name">📜 文言文</div>
+          <div class="pm-cat-desc">课内文言 · 小学到高三<br>接句 · 断章 · 收文言卡片</div>
+        </div>
+        <span class="pm-cat-go">›</span>
+      </button>
+      <div class="pm-landing-hint">选择一个分类开始冒险</div>
     </div>
     <div class="pm-scroll">
       <div id="poem-pane-play"></div>

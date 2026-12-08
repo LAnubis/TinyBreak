@@ -55,6 +55,34 @@
   color: #F7E9C8; border-color: #E8C77A;
   box-shadow: 0 4px 14px rgba(160, 50, 35, .35);
 }
+/* ── 入口分类选择层（第 119 轮） ── */
+#view-poem .game-top { position: relative; z-index: 7; }   /* 返回键/题字/金币保持可点 */
+.pm-landing {
+  position: absolute; inset: 0; z-index: 6;
+  background: #F7F0E1 url('../img/wenyan/quiz-bg.png') top center / 100% auto no-repeat;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 66px 16px 24px; overflow-y: auto;
+}
+.pm-landing.hidden { display: none; }
+.pm-cat-card {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 14px 16px; border-radius: 18px; cursor: pointer;
+  background: rgba(255, 252, 243, .9);
+  border: 2px solid rgba(201, 164, 92, .85);
+  box-shadow: 0 6px 18px rgba(120, 80, 40, .18);
+}
+.pm-cat-card:active { transform: scale(.98); }
+.pm-cat-art {
+  width: 92px; height: 92px; object-fit: cover; border-radius: 14px;
+  border: 1.5px solid rgba(201, 164, 92, .8); flex: none;
+}
+.pm-cat-body { flex: 1; min-width: 0; }
+.pm-cat-name { font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif; font-size: 22px; font-weight: 800; color: #7A2A1E; letter-spacing: 2px; }
+.pm-cat-desc { font-size: 11.5px; color: #6B6257; line-height: 1.7; margin-top: 4px; }
+.pm-cat-go { font-size: 30px; color: #B23A2E; font-weight: 800; flex: none; }
+#pm-go-wen .pm-cat-name { color: #3D5A45; }
+.pm-landing-hint { text-align: center; font-size: 11px; color: #8A7F70; letter-spacing: 3px; margin-top: 2px; }
+
 /* 面板卡片：绢面 + 分类插画 */
 .pp-card { display: flex; align-items: center; gap: 14px; }
 .pp-card-art { flex: none; }

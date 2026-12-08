@@ -30,6 +30,12 @@ const shot = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync('build/selftest/shots/hub-poem-card.png', Buffer.from(shot.data, 'base64'));
 const txt = await send('Runtime.evaluate', { expression: `document.getElementById('game-grid') ? [...document.querySelectorAll('#game-grid .game-card')].map(c => c.textContent.trim().slice(0, 30)).join(' | ') : 'no grid'`, returnByValue: true });
 console.log('cards:', txt.result && txt.result.value);
+// 入口分类选择层实景（第 119 轮）
+await send('Runtime.evaluate', { expression: `window.__gamebox.showView('poem')` });
+await new Promise((r) => setTimeout(r, 700));
+const shot2 = await send('Page.captureScreenshot', { format: 'png' });
+writeFileSync('build/selftest/shots/poem-landing.png', Buffer.from(shot2.data, 'base64'));
+console.log('已保存 build/selftest/shots/poem-landing.png');
 ws.close();
 chrome.kill();
 console.log('已保存 build/selftest/shots/hub-poem-card.png');
