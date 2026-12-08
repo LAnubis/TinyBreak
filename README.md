@@ -2,7 +2,7 @@
 
 > 一个**完全离线**的小游戏合集 App —— 10 款精品小游戏，零广告、零内购、零外部请求，装上就能玩。
 >
-> Android 优先（Capacitor 9 + 纯 HTML / CSS / JS），进度本地持久化，卸载重装才清档。
+> Android ，进度本地持久化，卸载重装才清档。
 
 ![首页](build/selftest/shots/00-boot.png)
 
@@ -20,9 +20,6 @@
 | 🔀 **数字华容道** | 3×3/4×4/5×5 · 步数与用时双纪录 |
 | 🔗 **连连看** | 100 关 · 可解生成 · 提示/洗牌 |
 | 🧱 **俄罗斯方块** | 经典无尽 · 消行金币 |
-
-![诗书闯关答题](build/selftest/shots/62-poem-quiz.png)
-![飞花令 BOSS](build/selftest/shots/probe-poem-390-boss.png)
 
 ## ✨ 特色系统
 
