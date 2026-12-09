@@ -519,6 +519,7 @@
       if (t.id === 'schedule') grid.appendChild(el('div', 'mth-grp v2', '进阶十类 · v2 ★新'));
       const st = rec.typeBest[t.id] ? `🏆 最佳 ${rec.typeBest[t.id].toLocaleString('en-US')} · 正确率 ${Math.round((rec.typeAcc[t.id] || 0) * 100)}%` : '未开始';
       const card = el('button', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : '') + (t.id === 'schedule' || list.indexOf(t) > list.findIndex((x) => x.id === 'schedule') ? ' v2' : ''));
+      card.dataset.type = t.id;
       card.append(
         el('div', 'mth-typecard-em', t.icon),
         el('div', 'mth-typecard-nm', t.name),

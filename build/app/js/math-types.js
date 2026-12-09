@@ -350,21 +350,21 @@
    * ═══════════════════════════════════════════════════════════ */
   function genBalance(idx, rng) {
     const k = idx < 4 ? 2 : idx < 8 ? 3 : 4;      // 每盘 k 张
-    const L = []; for (let i = 0; i < k - 1; i++) L.push(ri(rng, 1, 9));
-    L.push(ri(rng, Math.max(1, L.reduce((a, b) => a + b, 0) - 8), L.reduce((a, b) => a + b, 0) + 8));
-    const sum = L.reduce((a, b) => a + b, 0);
-    const R = [];
-    for (let t = 0; t < 60 && R.length < k - 1; t++) {
-      const v = ri(rng, 1, 12);
-      if (!L.includes(v) || t > 30) R.push(v);
+    // GROUNDED：先造两组等和的牌（按「牌的来源」记答案，允许两组出现同值牌）
+    for (let attempt = 0; attempt < 80; attempt++) {
+      const L = []; for (let i = 0; i < k; i++) L.push(ri(rng, 1, 12));
+      const sum = L.reduce((a, b) => a + b, 0);
+      const R = [];
+      for (let i = 0; i < k - 1; i++) R.push(ri(rng, 1, 12));
+      const last = sum - R.reduce((a, b) => a + b, 0);
+      if (last < 1 || last > 15) continue;
+      R.push(last);
+      const items = shuffle(rng, [...L.map((v) => ({ v, g: 0 })), ...R.map((v) => ({ v, g: 1 }))]);
+      return { type: 'balance', cards: items.map((it) => it.v), solution: items.map((it) => it.g), sum,
+               explain: `每盘合计 ${sum} 就平衡了。` };
     }
-    const last = sum - R.reduce((a, b) => a + b, 0);
-    if (last < 1 || last > 15) return genBalance(idx, rng);
-    R.push(last);
-    const cards = shuffle(rng, [...L, ...R]);
-    const sol = cards.map((v) => (L.includes(v) ? 0 : 1));
-    return { type: 'balance', cards, solution: sol, sum,
-             explain: `每盘合计 ${sum} 就平衡了。` };
+    return { type: 'balance', cards: [3, 7, 5, 5], solution: [0, 0, 1, 1], sum: 10,
+             explain: '每盘合计 10 就平衡了。' };
   }
   function checkBalance(q, answer) {
     const a = answer || [];
