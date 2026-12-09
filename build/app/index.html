@@ -1,6 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="a">
+<html lang="zh-CN" data-skin="p">
 <head>
+  <!-- 主题防闪烁（2026-12-09）：存档在 IndexedDB（异步就绪），首帧前同步读 localStorage 镜像，
+       按上次选择的主题渲染，消除「先默认主题→再切换」的黑白闪屏 -->
+  <script>
+    try { var __skin = localStorage.getItem('tinybreak.skin'); if (__skin) document.documentElement.dataset.skin = __skin; } catch (e) { /* 隐私模式等静默 */ }
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">

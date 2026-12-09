@@ -74,17 +74,20 @@
 
   const backend = { open: openIdb, loadAll: idbLoadAll, putAll: idbPutAll, clear: idbClear };
 
-  /* ── 旧 localStorage 一次性迁移（迁完即清，不再依赖） ── */
+  /* ── 旧 localStorage 一次性迁移（迁完即清，不再依赖） ──
+     tinybreak.skin = 主题同步镜像（index.html 首帧前内联读取，coins.js 维护），
+     是防闪烁通道而非遗留数据——不迁移、不清除 */
+  const MIGRATE_KEEP = new Set(['tinybreak.skin']);
   function migrateLegacy() {
     try {
       const keys = [];
       for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
       for (const k of keys) {
-        if (cache.has(k)) continue;
+        if (MIGRATE_KEEP.has(k) || cache.has(k)) continue;
         const v = localStorage.getItem(k);
         if (v != null) { cache.set(k, v); pending.set(k, v); }
       }
-      for (const k of keys) localStorage.removeItem(k);
+      for (const k of keys) if (!MIGRATE_KEEP.has(k)) localStorage.removeItem(k);
     } catch (e) { /* 隐私模式等场景无 localStorage：忽略 */ }
   }
 

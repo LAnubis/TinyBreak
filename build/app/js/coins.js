@@ -201,7 +201,7 @@
   function load() {
     try {
       const raw = window.TBStorage.get(STORAGE_KEY);
-      if (!raw) return;
+      if (raw) {
       const s = JSON.parse(raw);
       if (typeof s.wallet === 'number') state.wallet = s.wallet;
       if (typeof s.totalEarned === 'number') state.totalEarned = s.totalEarned;
@@ -220,7 +220,14 @@
       if (s.gameLevels && typeof s.gameLevels === 'object') state.gameLevels = s.gameLevels;
       if (typeof s.lastGame === 'string') state.lastGame = s.lastGame;
       if (s.dailyChallenge && typeof s.dailyChallenge === 'object') state.dailyChallenge = s.dailyChallenge;
+      }
     } catch (e) { /* 存档损坏时用默认值 */ }
+    // 主题镜像校正（无条件执行）：镜像同步写入、永不落后于防抖落库的存档——不一致时以镜像为准
+    // （消除「切换主题后立刻刷新，存档未落库被默认值覆盖」的竞态；见 taptmp/test-skin-flash.mjs）
+    try {
+      const mir = localStorage.getItem('tinybreak.skin');
+      if (mir && state.ownedSkins.includes(mir)) state.activeSkin = mir;
+    } catch (e) { /* 忽略 */ }
   }
   function save() {
     try { window.TBStorage.set(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 忽略 */ }
@@ -308,6 +315,7 @@
     if (!trialSkinId) return false;
     trialSkinId = null;
     document.documentElement.dataset.skin = state.activeSkin;
+    mirrorSkin(state.activeSkin);
     return true;
   }
   function inTrial() { return trialSkinId; }
@@ -329,10 +337,19 @@
     trialSkinId = null;
     save();
     document.documentElement.dataset.skin = skinId;
+    mirrorSkin(skinId);
     return true;
   }
 
-  function applySkin() { document.documentElement.dataset.skin = state.activeSkin; }
+  /** 主题同步镜像（localStorage）：index.html 内联脚本在首帧前同步读取，
+   *  避免刷新时「先默认主题后切换」的黑白闪屏（IndexedDB 存档异步就绪补一刀确认） */
+  function mirrorSkin(id) {
+    try { localStorage.setItem('tinybreak.skin', id); } catch (e) { /* 忽略 */ }
+  }
+  function applySkin() {
+    document.documentElement.dataset.skin = state.activeSkin;
+    mirrorSkin(state.activeSkin);
+  }
 
   /** 每日签到：每天首次领取返回 {amount, day}，当天重复领取返回 null */
   /** 签到状态（大厅签到条用；第 56 轮手动签到） */
