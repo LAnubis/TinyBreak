@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>全局 UI · 方向 B 极光玻璃 2.0</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1635px; overflow-x: hidden; }
+  body { background: #0a1020; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 26px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(700px 320px at 85% -8%, rgba(124,92,255,.32), transparent 60%),
+      radial-gradient(620px 300px at -10% 22%, rgba(46,230,198,.20), transparent 60%),
+      radial-gradient(700px 420px at 55% 108%, rgba(77,127,255,.16), transparent 62%),
+      linear-gradient(180deg, #101a2e 0%, #0b1322 100%);
+    color: #eaf2fb; box-shadow: 0 14px 40px rgba(20,40,90,.5); }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #06263f; background: linear-gradient(135deg,#7ec8ff,#4da3f5); padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .scroll { padding: 52px 16px 96px; }
+  .card { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 15px; margin-bottom: 12px; backdrop-filter: blur(8px); }
+  .glow { box-shadow: 0 0 24px rgba(46,230,198,.12), inset 0 1px 0 rgba(255,255,255,.12); }
+  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 800; }
+  .pill.gold { background: rgba(255,209,102,.16); color: #ffd166; border: 1px solid rgba(255,209,102,.35); }
+  .pill.hot { background: linear-gradient(135deg,#ff6b8a,#ff8f6b); color: #fff; }
+  .pill.rec { background: linear-gradient(135deg,#2ee6c6,#4da3f5); color: #06263f; }
+  .pill.soft { background: rgba(255,255,255,.08); color: #8fb6d9; }
+  .topbar2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .logo { width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(135deg,#2ee6c6,#4da3f5); display: flex; align-items: center; justify-content: center; font-size: 23px; box-shadow: 0 0 18px rgba(46,230,198,.35); }
+  .app-name { font-size: 20px; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#fff,#a8d8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app-sub { font-size: 9px; color: #6d87a3; letter-spacing: 2px; }
+  .coinbox { margin-left: auto; background: rgba(255,209,102,.12); border: 1px solid rgba(255,209,102,.3); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 900; color: #ffd166; }
+  .idcard { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 52px; height: 52px; border-radius: 18px; background: linear-gradient(135deg,rgba(126,200,255,.3),rgba(183,154,255,.25)); display: flex; align-items: center; justify-content: center; font-size: 25px; border: 1px solid rgba(255,255,255,.15); }
+  .lv { font-size: 13px; font-weight: 900; color: #7ec8ff; }
+  .xp { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); margin-top: 5px; width: 140px; overflow: hidden; }
+  .xp i { display: block; height: 100%; width: 32%; border-radius: 999px; background: linear-gradient(90deg,#2ee6c6,#7ec8ff); }
+  .banner { position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(46,230,198,.22), rgba(77,127,255,.22)); border: 1px solid rgba(126,200,255,.35); border-radius: 22px; padding: 17px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .banner::after { content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%; background: rgba(126,200,255,.18); right: -30px; top: -50px; }
+  .banner .t1 { font-size: 17px; font-weight: 900; }
+  .banner .t2 { font-size: 10.5px; color: #a8c8e6; margin-top: 3px; }
+  .banner .go { margin-left: auto; background: linear-gradient(135deg,#2ee6c6,#4da3f5); color: #06263f; border-radius: 999px; padding: 9px 15px; font-size: 12px; font-weight: 900; }
+  .stats { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat { flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 17px; padding: 11px 6px; text-align: center; }
+  .stat .lb { font-size: 9px; color: #8fb6d9; }
+  .stat .v { font-size: 17px; font-weight: 900; color: #7ec8ff; margin-top: 2px; }
+  .chips { display: flex; gap: 8px; margin-bottom: 12px; }
+  .chip { font-size: 12.5px; padding: 8px 15px; border-radius: 999px; background: rgba(255,255,255,.055); color: #8fb6d9; font-weight: 700; border: 1px solid rgba(255,255,255,.09); }
+  .chip.on { background: linear-gradient(135deg,#2ee6c6,#4da3f5); color: #06263f; border-color: transparent; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gamecard { border-radius: 20px; padding: 13px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
+  .gamecard .em { font-size: 22px; }
+  .gamecard .nm { font-size: 14px; font-weight: 900; margin-top: 5px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .gamecard .ds { font-size: 9.5px; color: #8fb6d9; margin-top: 3px; line-height: 1.5; }
+  .gamecard .bs { font-size: 9px; color: #6fe3b8; margin-top: 6px; font-weight: 800; }
+  .gamecard:hover { border-color: rgba(126,200,255,.4); }
+  .h2 { font-size: 17px; font-weight: 900; letter-spacing: 1px; margin-bottom: 11px; }
+  .ach { display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 12px 14px; margin-bottom: 9px; }
+  .ach .em { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; background: rgba(126,200,255,.14); }
+  .ach .nm { font-size: 13px; font-weight: 900; }
+  .ach .ds { font-size: 9.5px; color: #8fb6d9; margin-top: 2px; }
+  .bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#2ee6c6,#7ec8ff); }
+  .claim { margin-left: auto; background: linear-gradient(135deg,#ffd166,#ffb246); color: #4a3200; border-radius: 999px; padding: 8px 13px; font-size: 11px; font-weight: 900; }
+  .claim.done { background: rgba(255,255,255,.08); color: #6d87a3; }
+  .sk { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 13px; margin-bottom: 10px; }
+  .sw { width: 54px; height: 54px; border-radius: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 7px; flex: none; background: rgba(255,255,255,.06); }
+  .sw i { border-radius: 6px; }
+  .sk .nm { font-size: 14px; font-weight: 900; }
+  .sk .en { font-size: 9px; color: #6d87a3; margin-top: 2px; }
+  .btn { border-radius: 999px; padding: 9px 14px; font-size: 11px; font-weight: 900; }
+  .btn.ghost { background: rgba(255,255,255,.08); color: #8fb6d9; }
+  .btn.fill { background: linear-gradient(135deg,#2ee6c6,#4da3f5); color: #06263f; }
+  .btn.gold { background: linear-gradient(135deg,#ffd166,#ffb246); color: #4a3200; }
+  .row { display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 14px 15px; margin-bottom: 9px; }
+  .row .em { font-size: 19px; }
+  .row .nm { font-size: 13.5px; font-weight: 800; }
+  .row .val { margin-left: auto; font-size: 12px; font-weight: 800; color: #7ec8ff; }
+  .dots { display: flex; gap: 6px; margin-top: 8px; }
+  .dot { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.08); color: #6d87a3; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .dot.on { background: linear-gradient(135deg,#ffd166,#ffb246); color: #4a3200; }
+  .foot { text-align: center; font-size: 9.5px; color: #4d6480; line-height: 1.9; margin: 14px 0; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 12px; background: rgba(18,28,46,.88); border: 1px solid rgba(255,255,255,.10); border-radius: 22px; display: flex; padding: 9px 4px; backdrop-filter: blur(12px); }
+  .t { flex: 1; text-align: center; font-size: 10px; color: #6d87a3; font-weight: 800; }
+  .t .ico { font-size: 19px; display: block; margin-bottom: 2px; }
+  .t.on { color: #2ee6c6; }
+</style>
+</head>
+<body>
+
+<!-- ① 首页 -->
+<div class="frame">
+  <div class="vlabel">B · ① 首页</div>
+  <div class="scroll">
+    <div class="topbar2">
+      <div class="logo">🎮</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="card glow">
+      <div class="idcard">
+        <div class="avatar">🐤</div>
+        <div><div class="lv">⭐ Lv.1 · 0/100 XP</div><div class="xp"><i></i></div></div>
+        <div class="pill gold" style="margin-left:auto">📅 签到 +1</div>
+      </div>
+    </div>
+    <div class="banner">
+      <div><div class="t2">今日挑战 · 10 款轮换</div><div class="t1">俄罗斯方块 · 玩一局</div><div class="t2">玩一局即完成 · +8 金币</div></div>
+      <div class="go">去玩 →</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div>
+      <div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div>
+      <div class="stat"><div class="lb">可领成就</div><div class="v">2 枚</div></div>
+    </div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div><div class="chip">游戏</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险 <span class="pill rec">推荐</span></div><div class="ds">小学、初中、高中 · 课标内容</div><div class="bs">🏆 已过 23 关 · 已玩 8 盘</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学 <span class="pill rec">推荐</span></div><div class="ds">限时冲关 + 二十类题型</div><div class="bs">🏆 最高第 12 关 · 已玩 6 盘</div></div>
+      <div class="gamecard"><div class="em">🔤</div><div class="nm">单词秘境 <span class="pill rec">推荐</span></div><div class="ds">闯关背词 · 9198 词</div><div class="bs">🏆 已过 9 层 · 已玩 4 盘</div></div>
+      <div class="gamecard"><div class="em">🍉</div><div class="nm">合成大西瓜 <span class="pill hot">最热</span></div><div class="ds">物理堆叠 · 两两合成</div><div class="bs">🏆 最高 8,420 · 已玩 15 盘</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ② 成就 -->
+<div class="frame">
+  <div class="vlabel">B · ② 成就</div>
+  <div class="scroll">
+    <div class="h2">成就 · 已达成 23 / 80</div>
+    <div class="chips"><div class="chip on">全局</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div><div class="chip">游戏</div></div>
+    <div class="ach"><div class="em">🎁</div><div><div class="nm">初见门径</div><div class="ds">累计完成 10 盘游戏 · 12/10</div><div class="bar"><i style="width:100%"></i></div></div><div class="claim">领取 +2</div></div>
+    <div class="ach"><div class="em">📚</div><div><div class="nm">百盘老手</div><div class="ds">累计完成 100 盘游戏 · 42/100</div><div class="bar"><i style="width:42%"></i></div></div><div class="claim done">42%</div></div>
+    <div class="ach"><div class="em">🎓</div><div><div class="nm">十关快手</div><div class="ds">学好数学闯关单局到达第 10 关 · 12/10</div><div class="bar"><i style="width:100%"></i></div></div><div class="claim">领取 +4</div></div>
+    <div class="ach"><div class="em">🧮</div><div><div class="nm">二十项全能</div><div class="ds">二十类题型各完成一组 · 7/20</div><div class="bar"><i style="width:35%"></i></div></div><div class="claim done">35%</div></div>
+    <div class="ach"><div class="em">🍉</div><div><div class="nm">果王</div><div class="ds">合成出金西瓜 · 未达成</div><div class="bar"><i style="width:0%"></i></div></div><div class="claim done">0%</div></div>
+  </div>
+  <div class="tabbar"><div class="t"><span class="ico">🏠</span>大厅</div><div class="t on"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ③ 皮肤商店 -->
+<div class="frame">
+  <div class="vlabel">B · ③ 皮肤商店</div>
+  <div class="scroll">
+    <div class="h2">皮肤商店 <span class="pill gold" style="float:right">🪙 余额 629</span></div>
+    <div class="card glow" style="padding:13px 15px">
+      <div style="font-size:12px;font-weight:900;color:#2ee6c6">🏆 收藏馆</div>
+      <div style="font-size:10px;color:#8fb6d9;line-height:2;margin-top:4px">主题皮肤 <b style="float:right;color:#fff">9 款可选</b><br>飞机皮肤 <b style="float:right;color:#fff">1 / 9</b><br>诗书诗卡 <b style="float:right;color:#fff">128 / 606</b></div>
+    </div>
+    <div class="chips"><div class="chip on">APP 皮肤</div><div class="chip">✈️ 飞机</div><div class="chip">🍉 水果</div><div class="chip">📜 诗卡</div></div>
+    <div class="sk"><div class="sw"><i style="background:#2ee6c6"></i><i style="background:#4da3f5"></i><i style="background:#7c5cff"></i><i style="background:#0c1520"></i></div><div><div class="nm">极光玻璃</div><div class="en">Aurora Glass · 默认主题</div></div><div class="btn ghost" style="margin-left:auto">使用中</div></div>
+    <div class="sk"><div class="sw"><i style="background:#22c1a5"></i><i style="background:#7c5cff"></i><i style="background:#ffb246"></i><i style="background:#ff5d8f"></i></div><div><div class="nm">糖果玩具盒</div><div class="en">Candy Toy Box · 亮色糖果</div></div><div class="btn ghost" style="margin-left:auto">免费 · 点卡即用</div></div>
+    <div class="sk"><div class="sw"><i style="background:#2f6fdb"></i><i style="background:#e8607d"></i><i style="background:#f6fafd"></i><i style="background:#243447"></i></div><div><div class="nm">晨光课桌</div><div class="en">Morning Desk · 纸感亮色</div></div><div class="btn gold" style="margin-left:auto">兑换 25</div></div>
+  </div>
+  <div class="tabbar"><div class="t"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t on"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ④ 设置 -->
+<div class="frame">
+  <div class="vlabel">B · ④ 设置</div>
+  <div class="scroll">
+    <div class="topbar2">
+      <div class="logo">🎮</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · v1.36</div></div>
+    </div>
+    <div class="card glow">
+      <div style="display:flex;align-items:center"><div><div style="font-size:11px;color:#8fb6d9;font-weight:800">🪙 我的金币</div><div style="font-size:30px;font-weight:900;color:#ffd166">629</div><div style="font-size:9px;color:#8fb6d9">累计获得 1,204</div></div>
+      <div style="margin-left:auto;text-align:right"><div style="font-size:10px;color:#8fb6d9;font-weight:800">📅 第 3/7 天 · 累计 12 天</div><div class="dots" style="justify-content:flex-end"><div class="dot on">1</div><div class="dot on">2</div><div class="dot on">3</div><div class="dot">4</div><div class="dot">5</div><div class="dot">6</div><div class="dot">7</div></div></div></div>
+    </div>
+    <div class="h2" style="margin:14px 0 10px">设置</div>
+    <div class="row"><span class="em">🎨</span><span class="nm">主题皮肤</span><span class="val">极光玻璃 ›</span></div>
+    <div class="row"><span class="em">🔊</span><span class="nm">音效</span><span class="val">开</span></div>
+    <div class="row"><span class="em">🛡</span><span class="nm">未成年人保护模式</span><span class="val">未开启 ›</span></div>
+    <div class="h2" style="margin:14px 0 10px">统计</div>
+    <div class="row"><span class="em">🎮</span><span class="nm">游戏统计</span><span class="val">11 款 · 42 盘 ›</span></div>
+    <div class="row"><span class="em">💰</span><span class="nm">金币统计</span><span class="val">收 1,204 · 用 575 ›</span></div>
+    <div class="foot">碎片小盒 TinyBreak v1.36 · 离线小游戏合集<br>零广告 · 零内购 · 数据只存本机</div>
+  </div>
+  <div class="tabbar"><div class="t"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t on"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+</body>
+</html>

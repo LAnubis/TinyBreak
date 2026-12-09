@@ -46,7 +46,7 @@
     /* 全局（成就页置顶） */
     { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 2, game: 'global', done: (s) => s.games >= 10, progress: (s) => ({ cur: Math.min(s.games | 0, 10), total: 10 }) },
     { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 15, game: 'global', done: (s) => s.games >= 100, progress: (s) => ({ cur: Math.min(s.games | 0, 100), total: 100 }) },
-    { id: 'skin-2', name: '换新装', desc: '解锁 4 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 4, progress: (s) => ({ cur: Math.min(s.skinsOwned | 0, 4), total: 4 }) },
+    { id: 'skin-2', name: '换新装', desc: '解锁 6 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 6, progress: (s) => ({ cur: Math.min(s.skinsOwned | 0, 6), total: 6 }) },
     { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 5, game: 'global', done: (s) => s.dailyClaims >= 7, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 7), total: 7 }) },
     { id: 'sign-30', name: '月度之约', desc: '累计签到 30 天', coins: 30, game: 'global', done: (s) => s.dailyClaims >= 30, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 30), total: 30 }) },
     { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 1000 金币', coins: 10, game: 'global', done: (s) => s.totalEarned >= 1000 },
@@ -149,9 +149,12 @@
   ];
 
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题
-   *  第 54 轮：C/A/H 三套免费置顶（免兑换、免使用键，点卡即换）；其余 ≤50 金币 */
+   *  第 54 轮：C/A/H 免费置顶；第 全局改版轮：P/J 补入免费五件套（免兑换、免使用键，点卡即换）；其余 ≤50 金币 */
   const SKINS = [
-    { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 默认主题', price: 0 },
+    { id: 'p', name: '纸艺文具铺', desc: 'Paper Studio · 默认主题（2026-12-09 改版）', price: 0 },
+    { id: 'j', name: '糖果玩具盒', desc: 'Candy Toy Box · 亮色糖果', price: 0 },
+    { id: 'k', name: '极光玻璃', desc: 'Aurora Glass · 深色极光', price: 25 },
+    { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 极光渐变', price: 0 },
     { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 经典暗色', price: 0 },
     { id: 'h', name: '樱花奶昔', desc: 'Sakura Milkshake · 樱花淡粉', price: 0 },
     { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 20 },
@@ -162,7 +165,7 @@
     { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 50 },
     // 后续皮肤在此追加
   ];
-  const FREE_SKINS = ['c', 'a', 'h'];   // 免费三件套：点卡即用，无需按钮
+  const FREE_SKINS = ['p', 'j', 'c', 'a', 'h'];   // 免费五件套（含 2026-12-09 改版默认主题）：点卡即用，无需按钮
 
   /** ★ 测试期开关：true = 全部皮肤免购买解锁。第 53 轮起默认 false
    *  （测试期也展示金币兑换区；任意皮肤可用「试用」预览）。 */
@@ -173,8 +176,8 @@
   const state = {
     wallet: 0,
     totalEarned: 0,
-    activeSkin: 'c',               // 默认皮肤：玻璃拟态
-    ownedSkins: ['a', 'c', 'h'],   // 免费三件套（C/A/H）
+    activeSkin: 'p',               // 默认皮肤：纸艺文具铺（2026-12-09 全局 UI 改版）
+    ownedSkins: ['p', 'j', 'a', 'c', 'h'],   // 免费五件套（P/J/A/C/H）
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
     stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 2 },
@@ -204,7 +207,7 @@
       if (typeof s.activeSkin === 'string' && state.ownedSkins.includes(s.activeSkin)) state.activeSkin = s.activeSkin;
       // 旧默认 A 视为未显式选择 → 迁移到新默认 C 玻璃拟态
       if (state.activeSkin === 'a' && !(s.activeSkin === 'a' && Array.isArray(s.ownedSkins) && s.ownedSkins.length > 2)) state.activeSkin = 'c';
-      if (Array.isArray(s.ownedSkins) && s.ownedSkins.length) state.ownedSkins = Array.from(new Set([...s.ownedSkins, 'a', 'c']));
+      if (Array.isArray(s.ownedSkins) && s.ownedSkins.length) state.ownedSkins = Array.from(new Set([...s.ownedSkins, 'p', 'j', 'a', 'c']));
       if (typeof s.lastDailyDate === 'string') state.lastDailyDate = s.lastDailyDate;
       if (typeof s.dailyStreak === 'number') state.dailyStreak = s.dailyStreak;
       if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
