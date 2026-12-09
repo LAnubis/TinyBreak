@@ -256,17 +256,17 @@
 
   /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩（分类改版：语文/数学/英语/游戏） ── */
   const GAME_DEFS = [
-    { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
-    { id: 'suika', go: 'suika', cat: 'you', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '新游' },
     { id: 'poem', go: 'poem', cat: 'yu', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
-    { id: 'word', go: 'word', cat: 'ying', em: '🔤', name: '单词秘境', desc: '小学、初中、高中 · 闯关背词', tag: '新游' },
-    { id: 'wsort', go: 'wsort', cat: 'you', em: '🍶', name: '清泉分流', desc: '倒水排序 · 可解保证', tag: '200 关' },
-    { id: 'gomoku', go: 'gomoku', cat: 'you', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
-    { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
+    { id: 'math', go: 'math', cat: 'shu', em: '🎓', name: '学好数学', desc: '限时冲关 + 二十类题型', tag: '推荐' },
+    { id: 'word', go: 'word', cat: 'ying', em: '🔤', name: '单词秘境', desc: '小学、初中、高中 · 闯关背词', tag: '推荐' },
+    { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
+    { id: 'suika', go: 'suika', cat: 'you', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '最热' },
     { id: 'sudoku', go: 'sudoku', cat: 'shu', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
+    { id: 'gomoku', go: 'gomoku', cat: 'you', em: '⚫', name: '五子棋', desc: '三档 AI · 同机双人' },
     { id: 'huarong', go: 'huarong', cat: 'shu', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
-    { id: 'math', go: 'math', cat: 'shu', em: '🎓', name: '学好数学', desc: '限时冲关 + 十类题型', tag: '新游' },
+    { id: 'wsort', go: 'wsort', cat: 'you', em: '🍶', name: '清泉分流', desc: '倒水排序 · 200 关可解保证' },
     { id: 'tetris', go: 'tetris', cat: 'you', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
+    { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关' },
   ];
   let currentCat = 'all';
   /* C3 未成年人保护：全 App 可见游戏过滤（除设置管理面板外统一走这里） */
