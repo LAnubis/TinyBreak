@@ -47,6 +47,16 @@
     chestCoins: [2, 5],
     chestEquipRate: 0.35,
     bossEquipRate: 1,
+    // B2 称号阶梯（按掌握词数解锁；学者/大师另加正确率门槛）
+    titles: [
+      { name: '见习学员', need: 0 },
+      { name: '单词菜鸟', need: 30 },
+      { name: '单词学徒', need: 100 },
+      { name: '单词达人', need: 500 },
+      { name: '单词学霸', need: 1500 },
+      { name: '单词学者', need: 2500, acc: 0.9 },
+      { name: '单词大师', need: 3000, acc: 0.95 },
+    ],
     // 装备词条池（方案 A 固定池；power 用于比较，数值只影响战斗）
     equipPool: {
       weapon: [
@@ -79,7 +89,8 @@
       hints: { date: '', free: 0 },
       meditate: { date: '', n: 0 },
       daily: { date: '', first: false },
-      stats: { clears: 0, bosses: 0, correct: 0, answered: 0, chests: 0, spells: 0, reviews: 0 },
+      lastDay: '',
+      stats: { clears: 0, bosses: 0, correct: 0, answered: 0, chests: 0, spells: 0, reviews: 0, bestStreak: 0, streak: 0, daysPlayed: 0 },
     };
   }
   let S = defaultState();
@@ -119,6 +130,7 @@
     if (S.hints.date !== t) S.hints = { date: t, free: CONFIG.hintFreeDaily };
     if (S.meditate.date !== t) S.meditate = { date: t, n: 0 };
     if (S.daily.date !== t) S.daily = { date: t, first: false };
+    if (S.lastDay !== t) { S.lastDay = t; S.stats.daysPlayed++; save(); }   // B1 累计学习天数
   }
 
   /* ── 词池 ── */
@@ -147,6 +159,19 @@
   }
   function masteredCount() {
     return Object.values(S.mastery).filter((m) => m.lv >= CONFIG.masteryMax).length;
+  }
+  /* B2 称号阶梯：按掌握词数（学者/大师另加正确率门槛）取最高达成档 */
+  function titleInfo() {
+    const mastered = masteredCount();
+    const acc = S.stats.answered ? S.stats.correct / S.stats.answered : 0;
+    let idx = 0;
+    for (let i = 0; i < CONFIG.titles.length; i++) {
+      const t = CONFIG.titles[i];
+      if (mastered >= t.need && acc >= (t.acc || 0)) idx = i;
+    }
+    const cur = CONFIG.titles[idx];
+    const next = CONFIG.titles[idx + 1] || null;
+    return { mastered, acc, idx, cur, next };
   }
 
   /* ── 出题引擎 ── */
@@ -380,6 +405,8 @@
       masteryUp(q.idx);
       S.wrong = S.wrong.filter((i) => i !== q.idx);
       F.correctCount++;
+      st.streak++;                                     // B1 连击
+      if (st.streak > st.bestStreak) st.bestStreak = st.streak;
       if (F.mode === 'chest') {
         renderStage({ heroHits: true, dmg: 0 });
         save();
@@ -414,6 +441,7 @@
     }
 
     // 答错：扣 1 命（闪避词条可免）；错词进本
+    st.streak = 0;                                     // B1 连击断档
     masteryDown(q.idx);
     const dodged = Math.random() * 100 < es.dodge;
     if (!dodged) F.hearts = Math.max(0, F.hearts - 1);
@@ -779,6 +807,7 @@
     });
     $('#wd-btn-wrong').addEventListener('click', renderWrongBook);
     $('#wd-btn-equip').addEventListener('click', renderEquip);
+    $('#wd-btn-learn').addEventListener('click', renderLearning);
   }
 
   function drawSlots() {
@@ -988,6 +1017,43 @@
     return Object.keys(map).filter((k) => it[k]).map((k) => `${map[k]} +${it[k]}`).join(' · ');
   }
 
+  /* ── 学习记录面板（B1）+ 称号阶梯（B2），对齐效果图 b12 ── */
+  function renderLearning() {
+    const ov = $('#wd-ov');
+    ov.classList.remove('hidden');
+    const ti = titleInfo();
+    const st = S.stats;
+    const accPct = st.answered ? Math.round(ti.acc * 100) : 0;
+    const dist = { primary: 0, junior: 0, senior: 0 };
+    for (const [k, m] of Object.entries(S.mastery)) {
+      if (m.lv >= CONFIG.masteryMax && WORDS[k] && dist[WORDS[k].t] != null) dist[WORDS[k].t]++;
+    }
+    const bar = (tier, label) => {
+      const total = byTier[tier].length;
+      return `<div class="wd-lr-bar"><span class="wd-lr-k">${label}</span><span class="wd-lr-track"><i style="width:${Math.min(100, Math.round(dist[tier] / total * 100))}%"></i></span><b>${dist[tier]} / ${total}</b></div>`;
+    };
+    const tile = (k, v) => `<div class="wd-lr-tile"><small>${k}</small><b>${v}</b></div>`;
+    ov.innerHTML = `
+      <div class="big">📊 学习记录</div>
+      <div class="wd-lr-title">
+        <div class="wd-lr-cur"><small>当前称号</small><b>${ti.cur.name}</b></div>
+        ${ti.next ? `<div class="wd-lr-next"><small>${ti.next.name}${ti.next.acc ? ` · 正确率 ≥${Math.round(ti.next.acc * 100)}%` : ''}</small><b>${ti.mastered} / ${ti.next.need}</b><span class="wd-lr-track"><i style="width:${Math.min(100, Math.round(ti.mastered / ti.next.need * 100))}%"></i></span></div>` : '<div class="wd-lr-next"><small>称号已满级</small><b>🏆</b></div>'}
+      </div>
+      <div class="wd-lr-grid">
+        ${tile('掌握词数', ti.mastered)}${tile('答题总数', st.answered.toLocaleString('en-US'))}
+        ${tile('正确率', accPct + '%')}${tile('最高连击', st.bestStreak)}
+      </div>
+      <div class="wd-lr-sec">词汇等级分布</div>
+      ${bar('primary', '小学')}${bar('junior', '初中')}${bar('senior', '高中')}
+      <div class="wd-cards">
+        <button class="wd-lr-wrong" id="wd-lr-to-wrong">📖 错词本 <b>${S.wrong.length} 词</b> ›</button>
+        <div class="wd-lr-days">⏳ 累计学习 <b>${st.daysPlayed}</b> 天</div>
+      </div>
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div>`;
+    $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
+    $('#wd-lr-to-wrong').addEventListener('click', () => renderWrongBook());
+  }
+
   /* ── 进出战斗页 ── */
   function enterFloor(tier, floor) {
     // 先清旧覆盖层再开房间（否则预习密室弹层会被秒藏，答题区空白——实测 bug）
@@ -1073,6 +1139,22 @@
         }
       }
       return { samples: n || 50, bad: bad.length, badList: bad.slice(0, 5) };
+    },
+    /** verify 用：学习记录/称号（B1/B2） */
+    learning() {
+      const ti = titleInfo();
+      return {
+        title: ti.cur.name,
+        titleIdx: ti.idx,
+        nextNeed: ti.next ? ti.next.need : null,
+        mastered: ti.mastered,
+        answered: S.stats.answered,
+        correct: S.stats.correct,
+        bestStreak: S.stats.bestStreak,
+        daysPlayed: S.stats.daysPlayed,
+        wrongCount: S.wrong.length,
+        ladder: CONFIG.titles.map((t) => t.name),
+      };
     },
     q() {
       if (!F || !F.q) return null;
