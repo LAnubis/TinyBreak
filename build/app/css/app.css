@@ -876,13 +876,46 @@ html, body {
 @keyframes fillPop {
   0% { transform: scaleY(.96); } 55% { transform: scaleY(1.02); } 100% { transform: scaleY(1); }
 }
-/* 瓶体 + 内胆（液体裁剪圆角）；第 77 轮瓶身皮肤重设计：轮廓/瓶颈/瓶塞/配色四重差异 */
+/* 瓶体 + 内胆（液体裁剪圆角）；第 77 轮瓶身皮肤重设计：轮廓/瓶颈/瓶塞/配色四重差异
+   2026-12-09 改版：游戏自带「深潭清泉」背景（与 App 主题解耦），瓶壁改深描边玻璃
+   ——白底白瓶隐身问题的根治：瓶身不再依赖主题半透明色，任意皮肤下都清晰 */
+#view-wsortgame {
+  background:
+    radial-gradient(700px 300px at 20% -10%, rgba(120, 220, 255, .25), transparent 60%),
+    linear-gradient(180deg, #1d6480 0%, #0e3b52 60%, #0a2c3f 100%) !important;
+  color: #eaf7ff;
+  height: 100%; min-height: 0;      /* 背景铺满整屏（勿只画内容高） */
+}
+/* 潭底鹅卵石带 */
+#view-wsortgame::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 74px; height: 52px; pointer-events: none; opacity: .55;
+  background:
+    radial-gradient(22px 13px at 8% 68%, #4c7d92 98%, transparent), radial-gradient(27px 16px at 24% 82%, #3d6c82 98%, transparent),
+    radial-gradient(20px 12px at 40% 66%, #5b90a5 98%, transparent), radial-gradient(29px 17px at 60% 84%, #3d6c82 98%, transparent),
+    radial-gradient(22px 13px at 78% 68%, #4c7d92 98%, transparent), radial-gradient(25px 15px at 93% 82%, #5b90a5 98%, transparent);
+}
+#view-wsortgame .scores .score-box {
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(160, 225, 255, .3); color: #eaf7ff;
+}
+#view-wsortgame .scores .score-box b { color: rgba(234, 247, 255, .75); }
+#view-wsortgame .scores .score-box strong { color: #eaf7ff; }
+#view-wsortgame .actions button {
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(160, 225, 255, .35); color: #eaf7ff;
+}
+#view-wsortgame .actions button.primary { background: #2ee6c6; color: #06263f; border-color: transparent; }
+/* 潭底鹅卵石在内容之下：HUD/按钮浮层 */
+#view-wsortgame .game-top, #view-wsortgame .scores, #view-wsortgame .actions, #view-wsortgame .ws-board { position: relative; z-index: 2; }
 .ws-bottle {
   position: relative; width: 48px; height: 164px; flex: none;
-  border: 3px solid rgba(255, 255, 255, .30);
+  border: 3px solid #0e3a4d;
   border-radius: 10px 10px 22px 22px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 32%, rgba(255, 255, 255, .08));
+  background: linear-gradient(90deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .10) 32%, rgba(255, 255, 255, .20));
   cursor: pointer; transition: transform .15s ease, border-color .15s ease;
+}
+/* 玻璃竖高光（任意底色都提"玻璃感"） */
+.ws-bottle::after {
+  content: ''; position: absolute; left: 8px; top: 18px; bottom: 18px; width: 5px;
+  border-radius: 999px; background: rgba(255, 255, 255, .6); pointer-events: none;
 }
 .ws-liquid { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: inherit; }
 /* 第 83 轮：瓶子多（>10）时瓶身收窄，保一屏排布 */
@@ -936,7 +969,7 @@ html, body {
 /* ── 瓶身皮肤 ① 玻璃瓶（默认）：厚壁直身 + 瓶口圈（其余瓶身已于 2026-12-09 移除） ── */
 .ws-bottle.style-glass::before {
   content: ''; position: absolute; top: -7px; left: 3px; right: 3px; height: 11px;
-  border: 3px solid rgba(255, 255, 255, .32); border-radius: 6px;
+  border: 3px solid #0e3a4d; border-radius: 6px; background: rgba(255, 255, 255, .3);
 }
 /* 皮肤选择器（飞机/水果皮肤卡片复用） */
 .ws-style {

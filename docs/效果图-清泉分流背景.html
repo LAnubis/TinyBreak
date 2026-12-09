@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>清泉分流 · 游戏自带背景设计图（现状 / 深潭清泉 / 溪边浅滩 / 规则说明）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1635px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden; color: #243447; }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: #e8607d; padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  /* 底部通用 HUD */
+  .hud { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; gap: 8px; }
+  .hbtn { flex: 1; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  /* 深潭 A */
+  .bg-pond { background: radial-gradient(700px 300px at 20% -10%, rgba(120,220,255,.25), transparent 60%), linear-gradient(180deg, #1d6480 0%, #0e3b52 60%, #0a2c3f 100%); color: #eaf7ff; }
+  .ripple { position: absolute; border: 2px solid rgba(160,225,255,.28); border-radius: 50%; }
+  .pebbles { position: absolute; left: 0; right: 0; bottom: 70px; height: 46px; background:
+    radial-gradient(22px 14px at 8% 70%, #4c7d92 98%, transparent), radial-gradient(26px 16px at 24% 82%, #3d6c82 98%, transparent),
+    radial-gradient(20px 13px at 40% 68%, #5b90a5 98%, transparent), radial-gradient(28px 17px at 60% 84%, #3d6c82 98%, transparent),
+    radial-gradient(22px 14px at 78% 70%, #4c7d92 98%, transparent), radial-gradient(25px 15px at 93% 82%, #5b90a5 98%, transparent); }
+  /* 浅滩 B */
+  .bg-shore { background: linear-gradient(180deg, #bfeef7 0%, #8ed9ea 55%, #6cc3db 100%); color: #17506b; }
+  .waves { position: absolute; left: 0; right: 0; top: 210px; height: 60px; background:
+    radial-gradient(60px 14px at 12% 30%, rgba(255,255,255,.55) 98%, transparent),
+    radial-gradient(70px 14px at 45% 55%, rgba(255,255,255,.5) 98%, transparent),
+    radial-gradient(64px 14px at 80% 32%, rgba(255,255,255,.5) 98%, transparent); }
+  .sand { position: absolute; left: 0; right: 0; bottom: 64px; height: 40px; background:
+    radial-gradient(20px 12px at 10% 60%, #d9c08c 98%, transparent), radial-gradient(24px 14px at 30% 78%, #cbb07e 98%, transparent),
+    radial-gradient(18px 11px at 52% 62%, #d9c08c 98%, transparent), radial-gradient(25px 14px at 72% 80%, #cbb07e 98%, transparent),
+    radial-gradient(20px 12px at 92% 64%, #d9c08c 98%, transparent); }
+  /* 分数条 */
+  .scores { position: absolute; left: 14px; right: 14px; top: 58px; display: flex; gap: 8px; }
+  .sbox { flex: 1; border-radius: 12px; padding: 7px 4px; text-align: center; font-size: 9px; opacity: .95; }
+  .sbox b { display: block; font-size: 8.5px; opacity: .75; font-weight: 700; }
+  .sbox strong { font-size: 14px; }
+  .bg-pond .sbox { background: rgba(255,255,255,.12); border: 1px solid rgba(160,225,255,.3); }
+  .bg-shore .sbox { background: rgba(255,255,255,.55); border: 1px solid rgba(23,80,107,.18); }
+  .bg-plain { background: linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%); }
+  .bg-plain .sbox { background: #fff; border: 1.5px solid #dce7f2; }
+  .bg-pond .hbtn { background: rgba(255,255,255,.14); border: 1px solid rgba(160,225,255,.35); color: #eaf7ff; }
+  .bg-shore .hbtn { background: rgba(255,255,255,.6); border: 1px solid rgba(23,80,107,.2); color: #17506b; }
+  .bg-plain .hbtn { background: #fff; border: 1.5px solid #dce7f2; color: #243447; }
+
+  /* ── 瓶子（CSS 玻璃瓶：深描边 + 高光 + 彩色液体） ── */
+  .board { position: absolute; left: 14px; right: 14px; top: 128px; display: flex; flex-wrap: wrap; gap: 20px 12px; justify-content: center; }
+  .btl { position: relative; width: 48px; height: 158px; border-radius: 10px 10px 22px 22px; padding: 3px; overflow: hidden; }
+  .btl.dark { border: 3px solid #0e3a4d; background: rgba(255,255,255,.22); }
+  .btl.light { border: 3px solid #2a6f8e; background: rgba(255,255,255,.45); }
+  .btl.invisible { border: 3px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); }
+  .btl::before { content: ''; position: absolute; top: -8px; left: 4px; right: 4px; height: 12px; border-radius: 6px; }
+  .btl.dark::before { border: 3px solid #0e3a4d; background: rgba(255,255,255,.3); }
+  .btl.light::before { border: 3px solid #2a6f8e; background: rgba(255,255,255,.55); }
+  .btl.invisible::before { border: 3px solid rgba(255,255,255,.3); }
+  .liq { position: absolute; inset: 3px; border-radius: 7px 7px 18px 18px; display: flex; flex-direction: column-reverse; overflow: hidden; }
+  .seg { height: 25%; border-radius: 4px; margin: 1px; }
+  .hl { position: absolute; left: 9px; top: 18px; bottom: 18px; width: 5px; border-radius: 999px; background: rgba(255,255,255,.65); }
+  .cap-note { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 11px; font-weight: 800; opacity: .9; }
+
+  /* ── 说明帧 ── */
+  .note-card { background: #fff; border: 1.5px solid #dce7f2; border-radius: 16px; padding: 14px 15px; margin: 0 16px 11px; box-shadow: 3px 3px 0 rgba(40,70,110,.08); }
+  .note-card h3 { font-size: 13px; color: #1c3c66; margin-bottom: 7px; }
+  .note-card p { font-size: 11px; line-height: 1.85; color: #4a5b70; }
+  .note-card p b { color: #1c3c66; }
+  .swatch-row { display: flex; gap: 8px; margin-top: 9px; }
+  .sw { flex: 1; height: 54px; border-radius: 10px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font-size: 8.5px; font-weight: 800; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ═══ 帧 1 · 现状问题 ═══ -->
+<div class="frame bg-plain">
+  <div class="vlabel">① 现状 · 浅色主题瓶子隐身</div>
+  <div class="scores">
+    <div class="sbox"><b>关卡</b><strong>第 5 关</strong></div>
+    <div class="sbox"><b>步数</b><strong>12</strong></div>
+    <div class="sbox"><b>用时</b><strong>02:31</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board" style="top:120px">
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#e35d6a"></div></div></div>
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#22c1a5"></div></div></div>
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#22c1a5"></div><div class="seg" style="background:#ffd166"></div></div></div>
+    <div class="btl invisible"><div class="liq"></div></div>
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#ffd166"></div><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#4d8aef"></div></div></div>
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#22c1a5"></div></div></div>
+    <div class="btl invisible"><div class="liq"><div class="seg" style="background:#ffd166"></div></div></div>
+    <div class="btl invisible"><div class="liq"></div></div>
+  </div>
+  <div class="cap-note" style="top:470px; color:#c23b28">▲ 瓶壁是「白色半透明」——浅色主题上白底白瓶，只剩水块悬空</div>
+  <div class="hud"><div class="hbtn">↩ 撤销</div><div class="hbtn">💡 提示</div><div class="hbtn">🧴 +1 瓶</div><div class="hbtn">重新开始</div></div>
+</div>
+
+<!-- ═══ 帧 2 · 方案 A 深潭清泉 ═══ -->
+<div class="frame bg-pond">
+  <div class="vlabel">② 方案 A · 深潭清泉</div>
+  <div class="ripple" style="width:260px;height:70px;left:20px;top:120px"></div>
+  <div class="ripple" style="width:200px;height:54px;left:150px;top:160px"></div>
+  <div class="ripple" style="width:300px;height:80px;left:30px;top:320px"></div>
+  <div class="pebbles"></div>
+  <div class="scores">
+    <div class="sbox"><b>关卡</b><strong>第 5 关</strong></div>
+    <div class="sbox"><b>步数</b><strong>12</strong></div>
+    <div class="sbox"><b>用时</b><strong>02:31</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board" style="top:120px">
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#e35d6a"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#22c1a5"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#22c1a5"></div><div class="seg" style="background:#ffd166"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#ffd166"></div><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#4d8aef"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#22c1a5"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"><div class="seg" style="background:#ffd166"></div></div><div class="hl"></div></div>
+    <div class="btl dark"><div class="liq"></div><div class="hl"></div></div>
+  </div>
+  <div class="cap-note" style="top:470px; color:#bfe9ff">游戏自带深潭背景 · 玻璃瓶深描边白高光 · 任意 App 主题下都清晰</div>
+  <div class="hud"><div class="hbtn">↩ 撤销</div><div class="hbtn">💡 提示</div><div class="hbtn">🧴 +1 瓶</div><div class="hbtn">重新开始</div></div>
+</div>
+
+<!-- ═══ 帧 3 · 方案 B 溪边浅滩 ═══ -->
+<div class="frame bg-shore">
+  <div class="vlabel">③ 方案 B · 溪边浅滩</div>
+  <div class="waves"></div>
+  <div class="sand"></div>
+  <div class="scores">
+    <div class="sbox"><b>关卡</b><strong>第 5 关</strong></div>
+    <div class="sbox"><b>步数</b><strong>12</strong></div>
+    <div class="sbox"><b>用时</b><strong>02:31</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board" style="top:120px">
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#e35d6a"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#4d8aef"></div><div class="seg" style="background:#22c1a5"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#22c1a5"></div><div class="seg" style="background:#ffd166"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#ffd166"></div><div class="seg" style="background:#e35d6a"></div><div class="seg" style="background:#4d8aef"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#b06bff"></div><div class="seg" style="background:#22c1a5"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"><div class="seg" style="background:#ffd166"></div></div><div class="hl"></div></div>
+    <div class="btl light"><div class="liq"></div><div class="hl"></div></div>
+  </div>
+  <div class="cap-note" style="top:470px; color:#17506b">游戏自带浅滩背景 · 瓶壁换深青描边 · 浅底也清晰</div>
+  <div class="hud"><div class="hbtn">↩ 撤销</div><div class="hbtn">💡 提示</div><div class="hbtn">🧴 +1 瓶</div><div class="hbtn">重新开始</div></div>
+</div>
+
+<!-- ═══ 帧 4 · 规则说明 ═══ -->
+<div class="frame bg-plain">
+  <div class="vlabel">④ 通用规则 · 游戏自带背景</div>
+  <div style="height:52px"></div>
+  <div class="note-card">
+    <h3>🔍 根因</h3>
+    <p>瓶壁/描边是 <b>rgba(255,255,255,.3) 白色半透明</b>「玻璃」画法，为深色主题设计——浅色主题（纸艺文具铺/糖果玩具盒）上白底白瓶直接隐身，只剩水块悬空。</p>
+  </div>
+  <div class="note-card">
+    <h3>🎨 修法：游戏自带背景（与 App 主题解耦）</h3>
+    <p><b>游戏画面的底色归游戏自己管</b>，不再跟随全局皮肤——瓶身画法改为「深描边 + 白高光 + 半透明内胆」，在任何底色上都清晰。选 A 深潭或 B 浅滩定稿后，皮肤切换只影响菜单/弹层，对局画面恒定。</p>
+    <div class="swatch-row">
+      <div class="sw" style="background:#1d6480">方案 A · 深潭</div>
+      <div class="sw" style="background:#8ed9ea;color:#17506b">方案 B · 浅滩</div>
+      <div class="sw" style="background:#2c4a3c">备选 · 墨绿池</div>
+    </div>
+  </div>
+  <div class="note-card">
+    <h3>📐 瓶子玻璃画法（两方案通用）</h3>
+    <p>① 瓶壁 <b>3px 深色描边</b>（深潭 #0e3a4d / 浅滩 #2a6f8e）；② 瓶身半透明浅色内胆；③ 左侧<b>竖高光条</b>提"玻璃感"；④ 瓶口圈同描边；彩色水块四格 1/4 高不变。<b>交互/皮肤系统零改动</b>（瓶身皮肤已删，玻璃瓶唯一款）。</p>
+  </div>
+  <div class="note-card">
+    <h3>🚀 适用范围（先清泉分流，其他按需跟进）</h3>
+    <p>同理排查：蓝天大战场地、俄罗斯方块场地区、五子棋棋盘、数独宫格等<b>游戏内画布</b>——凡是靠主题半透明色「贴合背景」的元素，都改为游戏自带底色 + 自带对比色。<b>菜单/弹层/按钮继续走主题令牌</b>，皮肤系统不受影响。</p>
+  </div>
+</div>
+
+</body>
+</html>
