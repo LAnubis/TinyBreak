@@ -74,6 +74,14 @@
     { id: 'sd-expert', name: '数独大师', desc: '完成一盘专家数独', coins: 15, game: 'sudoku', done: (s) => (s.sudoku?.clearedExpert ?? 0) > 0 },
     { id: 'sd-fast', name: '争分夺秒', desc: '困难及以上 15 分钟内完成', coins: 6, game: 'sudoku', done: (s) => (s.sudoku?.fastHard ?? 0) > 0 },
     { id: 'sd-10', name: '十盘常客', desc: '累计完成 10 盘数独', coins: 5, game: 'sudoku', done: (s) => (s.sudoku?.clears ?? 0) >= 10 },
+    /* 学好数学（2026-12-09 新游：限时闯关 + 十类题型训练） */
+    { id: 'ms-5', name: '初出茅庐', desc: '限时闯关单局到达第 5 关', coins: 2, game: 'math', done: (s) => (s.math?.bestLevel ?? 0) >= 5, progress: (s) => ({ cur: Math.min(s.math?.bestLevel ?? 0, 5), total: 5 }) },
+    { id: 'ms-10', name: '十关快手', desc: '限时闯关单局到达第 10 关', coins: 4, game: 'math', done: (s) => (s.math?.bestLevel ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.math?.bestLevel ?? 0, 10), total: 10 }) },
+    { id: 'ms-20', name: '二十关算手', desc: '限时闯关单局到达第 20 关', coins: 8, game: 'math', done: (s) => (s.math?.bestLevel ?? 0) >= 20, progress: (s) => ({ cur: Math.min(s.math?.bestLevel ?? 0, 20), total: 20 }) },
+    { id: 'ms-score', name: '万分选手', desc: '学好数学单局得分达到 10,000', coins: 10, game: 'math', done: (s) => (s.math?.bestScore ?? 0) >= 10000 },
+    { id: 'ms-100', name: '算式老手', desc: '闯关累计消除 100 组配对', coins: 5, game: 'math', done: (s) => (s.math?.matches ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.math?.matches ?? 0, 100), total: 100 }) },
+    { id: 'ms-types', name: '十项全能', desc: '十类题型各完成一组', coins: 8, game: 'math', done: (s) => Object.keys(s.math?.typeSets ?? {}).length >= 10, progress: (s) => ({ cur: Math.min(Object.keys(s.math?.typeSets ?? {}).length, 10), total: 10 }) },
+    { id: 'ms-perfect', name: '满分一组', desc: '任意题型一组 10 题全对', coins: 6, game: 'math', done: (s) => (s.math?.perfectSets ?? 0) >= 1 },
     /* 五子棋 */
     { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
     { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 5, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },
@@ -254,7 +262,7 @@
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';
     if (r === 'puzzle-clear') return '🧩 技能残局';
-    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境' };
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境', math: '🎓 学好数学' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行', daily: '每日一诗', boss: '首领首通', cards: '集齐诗卡', first: '层首通', chest: '宝箱', review: '冥想复习', 'daily-entry': '今日首进' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
     const m = r.match(/^([a-z0-9]+)-(.+)$/);
@@ -530,7 +538,7 @@
 
   /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
   /* ── 每日挑战 + 连携奖励（第 107 轮） ── */
-  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'tetris', 'airfight', 'poem', 'word'];
+  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'tetris', 'airfight', 'poem', 'word', 'math'];
   function todayKey() {
     const d = new Date();
     const p = (n) => String(n).padStart(2, '0');

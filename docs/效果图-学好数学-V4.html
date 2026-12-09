@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>学好数学 · V4 黑板粉笔风</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1635px; overflow-x: hidden; }
+  body { background: #6b4a2b; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame {
+    width: 390px; height: 844px; flex: none; border-radius: 8px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 20%, #37594a 0%, #2c4a3c 55%, #25402f 100%);
+    color: #f2efe4;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.28), 0 12px 30px rgba(0,0,0,.35);
+    font-family: "Kaiti SC", "STKaiti", "PingFang SC", serif;
+  }
+  .frame::before { content: ''; position: absolute; inset: 8px; border: 1.5px solid rgba(244,241,232,.16); border-radius: 5px; pointer-events: none; }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; color: #25402f; background: #ffd166; padding: 3px 11px; border-radius: 3px; z-index: 9; transform: rotate(1.5deg); font-weight: 900; }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 20px 20px 0; }
+  .back { width: 38px; height: 38px; border-radius: 6px; border: 1.5px solid rgba(244,241,232,.65); display: flex; align-items: center; justify-content: center; font-size: 18px; flex: none; }
+  .game-title { font-size: 19px; letter-spacing: 3px; font-weight: 700; }
+  /* ── 菜单 ── */
+  .hero { margin: 20px 20px 0; text-align: center; padding: 18px 10px 8px; }
+  .hero .ico { font-size: 40px; filter: grayscale(.15); }
+  .hero h1 { font-size: 32px; letter-spacing: 8px; margin-top: 8px; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.22); }
+  .hero .rule { width: 190px; height: 2px; margin: 12px auto 0; background: repeating-linear-gradient(90deg, #ffd166 0 12px, transparent 12px 22px); }
+  .hero .sub { font-size: 11.5px; color: rgba(242,239,228,.75); letter-spacing: 3px; margin-top: 10px; }
+  .mode-card { margin: 14px 20px 0; border: 1.5px solid rgba(242,239,228,.5); border-radius: 8px; padding: 15px 16px; display: flex; align-items: center; gap: 13px; background: rgba(255,255,255,.05); }
+  .mode-card .em { font-size: 23px; flex: none; width: 46px; height: 46px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1.5px dashed rgba(255,209,102,.75); }
+  .mode-card .t1 { font-size: 16px; letter-spacing: 2px; color: #ffd166; }
+  .mode-card .t2 { font-size: 10.5px; color: rgba(242,239,228,.7); margin-top: 4px; line-height: 1.5; }
+  .mode-card .go { margin-left: auto; flex: none; background: #ffd166; color: #25402f; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 900; }
+  .mode-card.red .go { background: #f08080; color: #4a1f1f; }
+  .rec-card { margin: 13px 20px 0; display: flex; gap: 9px; }
+  .rec { flex: 1; border: 1.5px solid rgba(242,239,228,.4); border-radius: 8px; padding: 10px 4px; text-align: center; background: rgba(255,255,255,.04); }
+  .rec .lb { font-size: 9px; color: rgba(242,239,228,.65); }
+  .rec .v { font-size: 17px; margin-top: 3px; color: #ffd166; letter-spacing: 1px; }
+  .fine { margin: 13px 20px 0; font-size: 10px; color: rgba(242,239,228,.55); text-align: center; line-height: 1.9; }
+  /* ── HUD ── */
+  .hud { margin: 15px 16px 0; display: flex; align-items: stretch; gap: 8px; }
+  .hud .cell { border: 1.5px solid rgba(242,239,228,.45); border-radius: 7px; padding: 7px 11px; text-align: center; flex: none; background: rgba(255,255,255,.045); }
+  .hud .cell .lb { font-size: 8.5px; color: rgba(242,239,228,.6); }
+  .hud .cell .v { font-size: 16px; margin-top: 1px; color: #fff; }
+  .hud .time { flex: 1; border: 1.5px solid rgba(255,209,102,.55); border-radius: 7px; padding: 7px 11px; background: rgba(255,209,102,.07); }
+  .hud .time .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .hud .time .lb { font-size: 8.5px; color: rgba(255,209,102,.8); }
+  .hud .time .v { font-size: 15px; color: #ffd166; }
+  .tbar { height: 5px; border-radius: 2px; background: rgba(255,255,255,.14); margin-top: 5px; overflow: hidden; }
+  .tbar i { display: block; height: 100%; background: #ffd166; }
+  .sec-lb { margin: 14px 20px 7px; font-size: 10.5px; color: rgba(242,239,228,.6); letter-spacing: 2px; display: flex; justify-content: space-between; }
+  /* ── 目标与数字（粉笔卡片） ── */
+  .targets { margin: 0 16px; display: flex; gap: 8px; }
+  .tgt { flex: 1; border-radius: 8px; padding: 11px 6px; text-align: center; border: 1.5px solid #ffd166; background: rgba(255,209,102,.10); }
+  .tgt .v { font-size: 21px; color: #ffd166; }
+  .tgt .st { font-size: 9px; color: rgba(255,209,102,.7); margin-top: 2px; }
+  .tgt.done { border: 1.5px dashed rgba(242,239,228,.3); background: transparent; }
+  .tgt.done .v { color: rgba(242,239,228,.35); text-decoration: line-through; }
+  .tgt.done .st { color: rgba(242,239,228,.3); }
+  .tiles { margin: 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile { height: 62px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.55); display: flex; align-items: center; justify-content: center; font-size: 23px; color: #fff; background: rgba(255,255,255,.05); }
+  .tile.sel { border-color: #f08080; color: #ffb3b3; background: rgba(240,128,128,.14); box-shadow: 0 0 12px rgba(240,128,128,.25); }
+  .tile.used { opacity: .25; }
+  .ops { margin: 14px 16px 0; display: flex; gap: 8px; }
+  .op { flex: 1; height: 50px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.5); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; background: rgba(255,255,255,.05); }
+  .op.on { background: #f08080; color: #4a1f1f; border-color: #f08080; }
+  .feedback { margin: 12px 16px 0; border-radius: 6px; padding: 9px 13px; font-size: 12.5px; display: flex; align-items: center; gap: 7px; border-left: 4px solid; }
+  .feedback.hit { background: rgba(144,238,144,.1); color: #b8e6b8; border-color: #90ee90; }
+  .feedback.miss { background: rgba(240,128,128,.1); color: #ffb3b3; border-color: #f08080; }
+  .tools { position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 8px; }
+  .tool { flex: 1; height: 46px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #f2efe4; background: rgba(255,255,255,.045); }
+  .tool .ico { font-size: 15px; }
+  .tool .coin { font-size: 9px; color: #ffd166; margin-top: 1px; }
+  /* ── 题型宫格 ── */
+  .type-grid { margin: 13px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .type-card { border-radius: 8px; border: 1.5px solid rgba(242,239,228,.35); padding: 11px 12px; background: rgba(255,255,255,.04); }
+  .type-card .em { font-size: 17px; }
+  .type-card .nm { font-size: 12.5px; letter-spacing: 1px; margin-top: 4px; color: #fff; }
+  .type-card .ds { font-size: 8.5px; color: rgba(242,239,228,.6); margin-top: 3px; line-height: 1.5; }
+  .type-card .bs { font-size: 8.5px; color: #ffd166; margin-top: 5px; }
+  .type-card.hi { border-color: #f08080; background: rgba(240,128,128,.08); }
+  .type-card.hi .bs { color: #ffb3b3; }
+  /* ── 题型对局 ── */
+  .q-progress { margin: 13px 16px 0; display: flex; align-items: center; gap: 8px; }
+  .q-progress .pg { flex: 1; height: 5px; border-radius: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .q-progress .pg i { display: block; height: 100%; width: 30%; background: #ffd166; }
+  .q-progress .txt { font-size: 10px; color: rgba(242,239,228,.7); }
+  .q-title { margin: 16px 20px 0; font-size: 15.5px; line-height: 1.8; color: #fff; }
+  .q-title .hl { color: #ffd166; }
+  .scale { margin: 14px 26px 0; }
+  .scale .beam { height: 6px; border-radius: 2px; background: #f2efe4; position: relative; }
+  .scale .pivot { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 22px solid #f2efe4; }
+  .pans { display: flex; justify-content: space-between; margin-top: 11px; }
+  .pan { width: 46%; border: 1.5px solid rgba(242,239,228,.5); border-radius: 8px; padding: 9px; background: rgba(255,255,255,.045); }
+  .pan .plb { font-size: 9px; color: rgba(242,239,228,.65); text-align: center; margin-bottom: 7px; }
+  .pitems { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .pitem { width: 36px; height: 36px; border-radius: 6px; border: 1.5px solid rgba(255,209,102,.7); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #ffd166; background: rgba(255,209,102,.08); }
+  .pitem.sel { border-color: #f08080; color: #ffb3b3; background: rgba(240,128,128,.12); }
+  .pitem.add { border-style: dashed; color: rgba(242,239,228,.4); border-color: rgba(242,239,228,.3); background: transparent; }
+  .card-bank { margin: 8px 16px 0; display: flex; gap: 7px; flex-wrap: wrap; }
+  .bank-lb { margin: 14px 20px 4px; font-size: 10px; color: rgba(242,239,228,.6); letter-spacing: 2px; }
+  .submit { position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 8px; }
+  .submit .s1 { flex: 2; height: 48px; border-radius: 8px; background: #ffd166; color: #25402f; font-size: 14px; font-weight: 900; letter-spacing: 4px; display: flex; align-items: center; justify-content: center; }
+  .submit .s2 { flex: 1; height: 48px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.5); color: #f2efe4; font-size: 12.5px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); }
+  .feedback.abs { position: absolute; left: 16px; right: 16px; bottom: 78px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ 帧 1 · 菜单 ═══ -->
+<div class="frame">
+  <div class="vlabel">① 菜单 · 黑板粉笔</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">学好数学</div></div>
+  <div class="hero">
+    <div class="ico">🎓</div>
+    <h1>学好数学</h1>
+    <div class="rule"></div>
+    <div class="sub">MATH LAB · 心算 · 配对 · 十类思维</div>
+  </div>
+  <div class="mode-card">
+    <div class="em">⏱</div>
+    <div><div class="t1">限时闯关</div><div class="t2">黑数配对消蓝数 · 时间池累计 · 破纪录</div></div>
+    <div class="go">开始</div>
+  </div>
+  <div class="mode-card red">
+    <div class="em">📐</div>
+    <div><div class="t1">题型训练</div><div class="t2">十类数学思维 · 每组 10 题 · 即时讲解</div></div>
+    <div class="go">进入</div>
+  </div>
+  <div class="rec-card">
+    <div class="rec"><div class="lb">🏆 闯关最高到达</div><div class="v">第 12 关</div></div>
+    <div class="rec"><div class="lb">⭐ 闯关最高分</div><div class="v">8,420</div></div>
+    <div class="rec"><div class="lb">📚 训练完成</div><div class="v">4 / 10 类</div></div>
+  </div>
+  <div class="fine">每关未用完的时间自动累计到下一关<br>撤销免费 · 提示 3 金币 · 重排 5 金币</div>
+</div>
+
+<!-- ═══ 帧 2 · 限时闯关对局 ═══ -->
+<div class="frame">
+  <div class="vlabel">② 限时闯关 · 第 7 关</div>
+  <div class="hud">
+    <div class="cell"><div class="lb">关卡</div><div class="v">7</div></div>
+    <div class="time">
+      <div class="row"><span class="lb">⏱ 时间池（过关 +30s）</span><span class="v">01:12</span></div>
+      <div class="tbar"><i style="width:62%"></i></div>
+    </div>
+    <div class="cell"><div class="lb">得分</div><div class="v">2,150</div></div>
+    <div class="cell"><div class="lb">错误</div><div class="v">2</div></div>
+  </div>
+  <div class="sec-lb"><span>蓝色目标 · 全消过关</span><span>已消 1 / 4</span></div>
+  <div class="targets">
+    <div class="tgt done"><div class="v">21</div><div class="st">✓ 已消除</div></div>
+    <div class="tgt"><div class="v">13</div><div class="st">待消除</div></div>
+    <div class="tgt"><div class="v">8</div><div class="st">待消除</div></div>
+    <div class="tgt"><div class="v">30</div><div class="st">待消除</div></div>
+  </div>
+  <div class="sec-lb"><span>黑色数字 · 选两个拼算式</span><span>剩 7</span></div>
+  <div class="tiles">
+    <div class="tile used">3</div>
+    <div class="tile used">7</div>
+    <div class="tile sel">6</div>
+    <div class="tile sel">7</div>
+    <div class="tile">5</div>
+    <div class="tile">11</div>
+    <div class="tile">2</div>
+    <div class="tile">9</div>
+  </div>
+  <div class="ops">
+    <div class="op">+</div>
+    <div class="op">−</div>
+    <div class="op on">×</div>
+    <div class="op">÷</div>
+  </div>
+  <div class="feedback hit">✓ 3×7=21 命中！蓝数 21 消除</div>
+  <div class="tools">
+    <div class="tool"><span class="ico">↩</span>撤销</div>
+    <div class="tool"><span class="ico">💡</span>提示<span class="coin">3 金币</span></div>
+    <div class="tool"><span class="ico">🔀</span>重排<span class="coin">5 金币</span></div>
+    <div class="tool"><span class="ico">⏸</span>菜单</div>
+  </div>
+</div>
+
+<!-- ═══ 帧 3 · 题型选择宫格 ═══ -->
+<div class="frame">
+  <div class="vlabel">③ 题型训练 · 十类</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">题型训练</div></div>
+  <div class="sec-lb"><span>选一种数学思维开始训练</span><span>每组 10 题</span></div>
+  <div class="type-grid">
+    <div class="type-card hi"><div class="em">🧮</div><div class="nm">配对消除</div><div class="ds">四则运算凑出蓝色目标</div><div class="bs">🏆 最佳 1,280 · 正确率 90%</div></div>
+    <div class="type-card"><div class="em">🟰</div><div class="nm">等值归组</div><div class="ds">把相等的式子归成一组</div><div class="bs">🏆 最佳 940</div></div>
+    <div class="type-card"><div class="em">🔢</div><div class="nm">序列排序</div><div class="ds">把推理步骤排好顺序</div><div class="bs">未开始</div></div>
+    <div class="type-card"><div class="em">🧩</div><div class="nm">图形割补</div><div class="ds">找出能拼合的图形</div><div class="bs">🏆 最佳 760</div></div>
+    <div class="type-card"><div class="em">✏️</div><div class="nm">约束填空</div><div class="ds">填一个数让等式成立</div><div class="bs">未开始</div></div>
+    <div class="type-card"><div class="em">⚖️</div><div class="nm">天平平衡</div><div class="ds">两边放牌让天平平衡</div><div class="bs">🏆 最佳 1,100</div></div>
+    <div class="type-card"><div class="em">🔍</div><div class="nm">消去排除</div><div class="ds">筛掉不符合的留下答案</div><div class="bs">未开始</div></div>
+    <div class="type-card"><div class="em">🔗</div><div class="nm">异构连线</div><div class="ds">左右两列一对一连线</div><div class="bs">未开始</div></div>
+    <div class="type-card"><div class="em">🔄</div><div class="nm">图形变换</div><div class="ds">旋转翻转让图形归位</div><div class="bs">未开始</div></div>
+    <div class="type-card"><div class="em">🧠</div><div class="nm">规则归纳</div><div class="ds">看例子找出数字规律</div><div class="bs">未开始</div></div>
+  </div>
+  <div class="fine" style="position:absolute;bottom:18px;left:0;right:0">同一题型一组 10 题由易到难 · 答错可重做本题</div>
+</div>
+
+<!-- ═══ 帧 4 · 题型对局（天平平衡样例） ═══ -->
+<div class="frame">
+  <div class="vlabel">④ 题型对局 · 天平平衡</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">天平平衡</div></div>
+  <div class="q-progress">
+    <div class="txt">第 3 / 10 题</div>
+    <div class="pg"><i></i></div>
+    <div class="txt">得分 260 · 连对 3</div>
+  </div>
+  <div class="q-title">把下面的牌放到<span class="hl">左右两个托盘</span>，<br>让天平平衡（每张牌都要用上）</div>
+  <div class="scale">
+    <div class="beam"><div class="pivot"></div></div>
+    <div class="pans">
+      <div class="pan"><div class="plb">左盘 · 合计 13</div><div class="pitems"><div class="pitem">8</div><div class="pitem">5</div><div class="pitem add">+</div></div></div>
+      <div class="pan"><div class="plb">右盘 · 合计 13</div><div class="pitems"><div class="pitem">3</div><div class="pitem">10</div><div class="pitem add">+</div></div></div>
+    </div>
+  </div>
+  <div class="bank-lb">剩余的牌 · 点一张放进高亮托盘</div>
+  <div class="card-bank">
+    <div class="pitem sel">6</div>
+    <div class="pitem">4</div>
+    <div class="pitem">7</div>
+    <div class="pitem">2</div>
+    <div class="pitem">9</div>
+    <div class="pitem">1</div>
+  </div>
+  <div class="feedback hit abs">✓ 8+5 = 3+10，天平平衡！</div>
+  <div class="submit">
+    <div class="s1">提 交</div>
+    <div class="s2">重置本题</div>
+  </div>
+</div>
+
+</body>
+</html>

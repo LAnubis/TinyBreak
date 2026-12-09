@@ -1,0 +1,146 @@
+/**
+ * 学好数学 · V4 黑板粉笔主题（仅作用于本游戏四个视图）
+ * ── 墨绿黑板 + 粉笔白/黄 + 红勾批改 + 楷体标题 ──
+ */
+#view-math, #view-mathgame, #view-mathtypes, #view-mathtype {
+  background:
+    radial-gradient(ellipse at 30% 20%, #37594a 0%, #2c4a3c 55%, #25402f 100%) !important;
+  color: #f2efe4;
+  font-family: "Kaiti SC", "STKaiti", "PingFang SC", serif;
+  min-height: 100%;
+}
+#view-mathgame, #view-mathtype { position: relative; }
+#view-math .game-title, #view-mathgame .game-title, #view-mathtypes .game-title, #view-mathtype .game-title { letter-spacing: 3px; }
+.mth-fine { margin: 12px 18px 0; font-size: 10px; color: rgba(242,239,228,.55); text-align: center; line-height: 1.9; }
+.mth-hint { font-size: 10px; color: rgba(242,239,228,.5); }
+.mth-sublb { margin: 12px 20px 4px; font-size: 11px; color: rgba(255,209,102,.85); letter-spacing: 2px; }
+.mth-qtext { margin: 14px 20px 4px; font-size: 15px; line-height: 1.7; color: #fff; }
+
+/* ── 菜单 ── */
+.mth-hero { margin: 16px 20px 0; text-align: center; padding: 14px 10px 6px; }
+.mth-hero .em { font-size: 38px; }
+.mth-hero h1 { font-size: 30px; letter-spacing: 8px; margin-top: 6px; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.22); }
+.mth-hero .rule { width: 190px; height: 2px; margin: 11px auto 0; background: repeating-linear-gradient(90deg, #ffd166 0 12px, transparent 12px 22px); }
+.mth-hero .sub { font-size: 11px; color: rgba(242,239,228,.75); letter-spacing: 3px; margin-top: 9px; }
+.mth-modecard { margin: 13px 20px 0; border: 1.5px solid rgba(242,239,228,.5); border-radius: 8px; padding: 15px 16px; display: flex; align-items: center; gap: 13px; background: rgba(255,255,255,.05); cursor: pointer; }
+.mth-modecard .em { font-size: 22px; flex: none; width: 46px; height: 46px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1.5px dashed rgba(255,209,102,.75); }
+.mth-modecard .t1 { font-size: 16px; letter-spacing: 2px; color: #ffd166; }
+.mth-modecard .t2 { font-size: 10.5px; color: rgba(242,239,228,.7); margin-top: 4px; line-height: 1.5; }
+.mth-modecard .go { margin-left: auto; flex: none; background: #ffd166; color: #25402f; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 900; }
+.mth-modecard.red .go { background: #f08080; color: #4a1f1f; }
+.mth-recs { margin: 13px 20px 0; display: flex; gap: 9px; }
+.mth-rec { flex: 1; border: 1.5px solid rgba(242,239,228,.4); border-radius: 8px; padding: 10px 4px; text-align: center; background: rgba(255,255,255,.04); }
+.mth-rec .lb { font-size: 9px; color: rgba(242,239,228,.65); }
+.mth-rec .v { font-size: 17px; margin-top: 3px; color: #ffd166; letter-spacing: 1px; }
+
+/* ── HUD ── */
+.mth-hud { margin: 12px 16px 0; display: flex; align-items: stretch; gap: 8px; }
+.mth-cell { border: 1.5px solid rgba(242,239,228,.45); border-radius: 7px; padding: 6px 10px; text-align: center; flex: none; background: rgba(255,255,255,.045); }
+.mth-cell .lb { font-size: 8.5px; color: rgba(242,239,228,.6); }
+.mth-cell .v { font-size: 16px; margin-top: 1px; color: #fff; }
+.mth-timebox { flex: 1; border: 1.5px solid rgba(255,209,102,.55); border-radius: 7px; padding: 6px 11px; background: rgba(255,209,102,.07); }
+.mth-timebox .row { display: flex; justify-content: space-between; align-items: baseline; }
+.mth-timebox .lb { font-size: 8.5px; color: rgba(255,209,102,.8); }
+.mth-timebox .v { font-size: 15px; color: #ffd166; }
+.mth-timebox .v.low { color: #ff9c9c; }
+.mth-timewrap { height: 5px; border-radius: 2px; background: rgba(255,255,255,.14); margin-top: 5px; overflow: hidden; }
+.mth-timebar { display: block; height: 100%; background: #ffd166; border-radius: 2px; }
+.mth-timebar.low { background: #f08080; }
+
+/* ── 目标 / 黑数 / 运算符 ── */
+.mth-sec { margin: 12px 20px 6px; font-size: 10.5px; color: rgba(242,239,228,.6); letter-spacing: 2px; display: flex; justify-content: space-between; }
+.mth-targets { margin: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+.mth-tgt { flex: 1; min-width: 64px; border-radius: 8px; padding: 9px 6px; text-align: center; border: 1.5px solid #ffd166; background: rgba(255,209,102,.10); }
+.mth-tgt-v { font-size: 20px; color: #ffd166; }
+.mth-tgt-st { font-size: 9px; color: rgba(255,209,102,.7); margin-top: 2px; }
+.mth-tgt.done { border: 1.5px dashed rgba(242,239,228,.3); background: transparent; }
+.mth-tgt.done .mth-tgt-v { color: rgba(242,239,228,.35); text-decoration: line-through; }
+.mth-tgt.done .mth-tgt-st { color: rgba(242,239,228,.3); }
+.mth-tgt.hint { box-shadow: 0 0 12px rgba(255,209,102,.5); animation: mth-pulse 1s infinite; }
+.mth-tiles { margin: 8px 16px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mth-tile { height: 58px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.55); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; background: rgba(255,255,255,.05); font-family: inherit; cursor: pointer; }
+.mth-tile.sel { border-color: #f08080; color: #ffb3b3; background: rgba(240,128,128,.14); box-shadow: 0 0 12px rgba(240,128,128,.25); }
+.mth-tile.used { opacity: .25; }
+.mth-tile.hint { box-shadow: 0 0 12px rgba(255,209,102,.5); animation: mth-pulse 1s infinite; }
+@keyframes mth-pulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+.mth-ops { margin: 12px 16px 0; display: flex; gap: 8px; }
+.mth-op { flex: 1; height: 48px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.5); display: flex; align-items: center; justify-content: center; font-size: 21px; color: #fff; background: rgba(255,255,255,.05); font-family: inherit; cursor: pointer; }
+.mth-op:active { background: #f08080; color: #4a1f1f; }
+
+/* ── 反馈条 ── */
+.mth-feedback { margin: 11px 16px 0; border-radius: 6px; padding: 9px 13px; font-size: 12.5px; display: flex; align-items: center; gap: 7px; border-left: 4px solid; line-height: 1.6; }
+.mth-feedback.hit { background: rgba(144,238,144,.1); color: #b8e6b8; border-color: #90ee90; }
+.mth-feedback.miss { background: rgba(240,128,128,.1); color: #ffb3b3; border-color: #f08080; }
+
+/* ── 工具栏 / 按钮 ── */
+.mth-tools { margin: 12px 16px 0; display: flex; gap: 8px; }
+.mth-tool { flex: 1; height: 46px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #f2efe4; background: rgba(255,255,255,.045); font-family: inherit; cursor: pointer; }
+.mth-tool .ico { font-size: 15px; }
+.mth-tool .coin { font-size: 9px; color: #ffd166; margin-top: 1px; }
+.mth-btn { border: 1.5px solid rgba(242,239,228,.5); border-radius: 8px; padding: 11px 18px; background: rgba(255,255,255,.05); color: #f2efe4; font-size: 13px; font-family: inherit; cursor: pointer; }
+.mth-btn.primary { background: #ffd166; color: #25402f; border-color: #ffd166; font-weight: 900; }
+.mth-btn.small { padding: 7px 12px; font-size: 12px; }
+
+/* ── 结算弹层 ── */
+.mth-overlay { position: absolute; inset: 0; background: rgba(10,20,15,.72); display: flex; align-items: center; justify-content: center; z-index: 40; }
+.mth-ov-card { width: 84%; background: #2c4a3c; border: 2px solid rgba(242,239,228,.5); border-radius: 12px; padding: 24px 20px; text-align: center; }
+.mth-ov-card .t { font-size: 21px; letter-spacing: 3px; color: #ffd166; }
+.mth-ov-card .s { font-size: 12.5px; color: #f2efe4; margin-top: 12px; line-height: 2; }
+.mth-ov-actions { margin-top: 18px; display: flex; gap: 9px; justify-content: center; }
+
+/* ── 题型训练 ── */
+.mth-typegrid { margin: 12px 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.mth-typecard { border-radius: 8px; border: 1.5px solid rgba(242,239,228,.35); padding: 11px 12px; background: rgba(255,255,255,.04); text-align: left; font-family: inherit; cursor: pointer; }
+.mth-typecard.done { border-color: #ffd166; }
+.mth-typecard-em { font-size: 17px; }
+.mth-typecard-nm { font-size: 12.5px; letter-spacing: 1px; margin-top: 4px; color: #fff; }
+.mth-typecard-ds { font-size: 8.5px; color: rgba(242,239,228,.6); margin-top: 3px; line-height: 1.5; }
+.mth-typecard-bs { font-size: 8.5px; color: #ffd166; margin-top: 5px; }
+.mth-qp { margin: 12px 16px 0; display: flex; align-items: center; gap: 8px; }
+.mth-qp .pg { flex: 1; height: 5px; border-radius: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
+.mth-qp .pg i { display: block; height: 100%; background: #ffd166; }
+.mth-qp .txt { font-size: 10px; color: rgba(242,239,228,.7); }
+.mth-qroot { padding-bottom: 8px; }
+.mth-qactions { margin: 12px 16px 0; display: flex; gap: 8px; }
+.mth-qactions .mth-btn { flex: 1; }
+.mth-pairwrap .mth-targets { margin: 8px 0 0; }
+.mth-pairwrap .mth-tiles { margin: 8px 0 0; }
+.mth-pairwrap .mth-ops { margin: 10px 0 0; }
+
+/* ── 通用题型控件 ── */
+.mth-bank { margin: 10px 16px 0; display: flex; gap: 7px; flex-wrap: wrap; }
+.mth-card { min-width: 52px; padding: 10px 12px; border-radius: 8px; border: 1.5px solid rgba(255,209,102,.7); color: #ffd166; background: rgba(255,209,102,.08); font-size: 15px; font-family: inherit; cursor: pointer; }
+.mth-card.num { min-width: 44px; text-align: center; }
+.mth-card.sel { border-color: #f08080; color: #ffb3b3; background: rgba(240,128,128,.14); }
+.mth-card.placed { opacity: .45; }
+.mth-card.out { text-decoration: line-through; opacity: .45; }
+.mth-card.piece { padding: 8px; }
+.mth-cardwrap { position: relative; }
+.mth-gbadge { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #f08080; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.mth-tabs { margin: 10px 16px 0; display: flex; gap: 8px; align-items: center; }
+.mth-tab { padding: 8px 14px; border-radius: 8px; border: 1.5px solid rgba(242,239,228,.45); background: transparent; color: #f2efe4; font-family: inherit; font-size: 12px; cursor: pointer; }
+.mth-tab.on { background: #ffd166; color: #25402f; border-color: #ffd166; font-weight: 900; }
+.mth-seqrow { margin: 10px 16px 0; display: flex; flex-direction: column; gap: 6px; }
+.mth-slot { padding: 9px 12px; border-radius: 6px; border: 1.5px dashed rgba(255,209,102,.6); color: #ffd166; font-size: 12.5px; cursor: pointer; }
+.mth-rect { margin: 10px 16px 0; display: grid; gap: 3px; width: max-content; padding: 6px; border: 1.5px dashed rgba(242,239,228,.5); border-radius: 6px; }
+.mth-rcell { width: 26px; height: 26px; border: 1px solid rgba(242,239,228,.3); border-radius: 3px; }
+.mth-pgrid { display: grid; gap: 2px; }
+.mth-pcell { width: 16px; height: 16px; border-radius: 2px; }
+.mth-pcell.on { background: #ffd166; }
+.mth-pans { margin: 10px 16px 0; display: flex; gap: 8px; }
+.mth-pan { flex: 1; border: 1.5px solid rgba(242,239,228,.5); border-radius: 8px; padding: 9px; background: rgba(255,255,255,.045); font-family: inherit; cursor: pointer; }
+.mth-pan.on { border-color: #ffd166; background: rgba(255,209,102,.10); }
+.mth-panlb { font-size: 9px; color: rgba(242,239,228,.65); text-align: center; margin-bottom: 7px; }
+.mth-panitems { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.mth-match { margin: 10px 16px 0; display: flex; gap: 12px; }
+.mth-mcol { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.mth-tr-stage { margin: 10px 16px 0; }
+.mth-tr-grid { position: relative; display: grid; grid-template-columns: repeat(3, 72px); gap: 4px; width: max-content; margin: 0 auto; }
+.mth-tr-cell { width: 72px; height: 72px; border: 1px solid rgba(242,239,228,.25); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+.mth-tr-cell.on { background: rgba(255,209,102,.10); }
+.mth-tr-arrow { font-size: 30px; color: #ffd166; line-height: 1; }
+.mth-tr-mark { position: absolute; width: 30%; height: 30%; border: 2px dashed #f08080; border-radius: 6px; pointer-events: none; }
+.mth-tr-goal { margin: 10px 16px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mth-tr-goal .mth-tr-cell { width: 52px; height: 52px; border-color: rgba(240,128,128,.6); }
+.mth-tr-goal .mth-tr-arrow { font-size: 22px; }
+.mth-tr-btns { margin: 12px 16px 0; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }

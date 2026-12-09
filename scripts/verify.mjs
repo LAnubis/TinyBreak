@@ -452,7 +452,7 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 10 && chipCounts.yu === 1 && chipCounts.shu === 2 && chipCounts.ying === 1 && chipCounts.you === 6
+    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 11 && chipCounts.yu === 1 && chipCounts.shu === 3 && chipCounts.ying === 1 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
@@ -2304,6 +2304,131 @@ try {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }
 
+  /* ── math（2026-12-09 新游 · 学好数学：双模式 / 十类题型 / GROUNDED 可解性 / 撤销提示重排 / 超时结算 / 存档金币） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await click(cdp, '#row-math');
+    await sleep(200);
+    const mathEntry = await evalExpr(cdp, `(() => ({
+      view: !document.getElementById('view-math').classList.contains('hidden'),
+      modes: document.querySelectorAll('#view-math .mth-modecard').length,
+      recs: document.querySelectorAll('#view-math .mth-rec').length,
+    }))()`);
+    // 十类题型生成期自检：正解必过 / 反例必拒
+    const mathTypes = await evalExpr(cdp, 'window.__math.selfTest(42)');
+    // 生成器 20 关：不变量 G1~G4 全过 + 求解器必有解
+    const mathGen = await evalExpr(cdp, `(() => {
+      const E = window.__mathEngine;
+      let bad = 0, unsolved = 0;
+      for (let i = 1; i <= 20; i++) {
+        const rng = E.makeRng(2000 + i);
+        const lv = E.genLevel({ pairs: E.pairsForLevel(i), pool: E.poolFor(i >= 10 ? 2 : 1), maxTarget: 200 }, rng);
+        if (!E.verifyLevel(lv).ok) bad++;
+        if (!E.searchSolution(lv.blacks, lv.blues)) unsolved++;
+      }
+      return { bad, unsolved };
+    })()`);
+    // 真实点击进入闯关 + 选中方块
+    await click(cdp, '#mth-go-challenge');
+    await sleep(250);
+    const mathUi = await evalExpr(cdp, `(() => ({
+      gameView: !document.getElementById('view-mathgame').classList.contains('hidden'),
+      tiles: document.querySelectorAll('#mth-tiles .mth-tile').length,
+      targets: document.querySelectorAll('#mth-targets .mth-tgt').length,
+    }))()`);
+    await click(cdp, '#mth-tiles .mth-tile');
+    await sleep(120);
+    const mathSel = await evalExpr(cdp, `document.querySelectorAll('#mth-tiles .mth-tile.sel').length`);
+    // 提示扣费（真实点击 UI 按钮）：钱包 −3 且反馈条出现
+    await evalExpr(cdp, 'window.Coins.debugGrant(50)');
+    const walletBeforeHint = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await click(cdp, '#mth-hint');
+    await sleep(150);
+    const hintCoin = await evalExpr(cdp, `(() => ({
+      wallet: window.Coins.state.wallet,
+      feedback: !document.getElementById('mth-feedback').classList.contains('hidden'),
+      hintLit: document.querySelectorAll('#mth-tiles .mth-tile.hint').length,
+    }))()`);
+    const hintCoinOk = hintCoin.wallet === walletBeforeHint - 3 && hintCoin.feedback && hintCoin.hintLit >= 1;
+    // 闯关流程：命中/撤销/提示扣费/重排可解/过关推进/误答扣分/超时结算
+    const mathFlow = await evalExpr(cdp, `(() => {
+      const M = window.__math;
+      M.start();
+      const wallet0 = window.Coins.state.wallet;
+      const s1 = M.snapshot();
+      const sol = M.engine.searchSolution(s1.blacks.filter(b => !b.used).map(b => ({ id: b.id, value: b.value })), s1.blues.filter(b => !b.cleared).map(b => ({ id: b.id, value: b.value })));
+      const r1 = M.move(sol[0].aId, sol[0].bId, sol[0].op);
+      const afterHit = M.snapshot();
+      M.undo();
+      const afterUndo = M.snapshot();
+      const hint = M.hint();
+      const walletAfterHint = window.Coins.state.wallet;
+      M.reshuffle();
+      const afterShuffle = M.snapshot();
+      let levelClear = false;
+      for (let k = 0; k < 20 && !levelClear; k++) {
+        const s = M.snapshot();
+        const sol2 = M.engine.searchSolution(s.blacks.filter(b => !b.used).map(b => ({ id: b.id, value: b.value })), s.blues.filter(b => !b.cleared).map(b => ({ id: b.id, value: b.value })));
+        if (!sol2) break;
+        if (M.move(sol2[0].aId, sol2[0].bId, sol2[0].op).levelClear) levelClear = true;
+      }
+      const beforeMiss = M.snapshot();
+      const rMiss = (() => { const bs = beforeMiss.blacks.filter(b => !b.used); return M.move(bs[0].id, bs[1].id, '+'); })();
+      const s2 = M.snapshot();
+      M.setTimePool(50);
+      const rTick = M.tick(100);
+      return {
+        startOk: s1.phase === 'PLAYING' && s1.blacks.length === 4 && s1.blues.length === 2,
+        hitOk: r1.matched === true && afterHit.hits === 1,
+        undoOk: afterUndo.hits === 0,
+        hintOk: Array.isArray(hint) && hint.length > 0,
+        shuffleOk: afterShuffle.solvable === true,
+        levelClear, levelAfter: s2.level,
+        missOk: rMiss.matched === false && s2.mistakes === beforeMiss.mistakes + 1,
+        timeoutOk: rTick.gameOver === true,
+        overlay: !document.getElementById('mth-overlay').classList.contains('hidden'),
+      };
+    })()`);
+    // 题型训练：十类各 10 题全对结算，且反例被拒
+    const mathTrain = await evalExpr(cdp, `(() => {
+      const M = window.__math;
+      const out = [];
+      for (const t of window.MathTypes.list) {
+        M.trainStart(t.id);
+        const q0 = M.trainQuestion();
+        const badAns = Array.isArray(q0.solution) ? [] : (typeof q0.solution === 'number' ? q0.solution + 999 : { rule: 99, pred: 99 });
+        const bad = M.trainCheck(t.id, q0, badAns);
+        const scoreBefore = M.trainState().score;
+        M.trainAnswer(q0.solution);
+        const okScore = M.trainState().score > scoreBefore;
+        M.trainNext();
+        for (let i = 1; i < 10; i++) { const q = M.trainQuestion(); M.trainAnswer(q.solution); M.trainNext(); }
+        const s = M.trainState();
+        out.push({ id: t.id, badRejected: !bad.ok, okScore, done: s.done, firstTry: s.firstTry === 10 });
+      }
+      return out;
+    })()`);
+    // 纪录持久化（刷新后仍在）
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__math", 15000);
+    await sleep(300);
+    const mathRec = await evalExpr(cdp, `(() => { const r = window.__math.records(); return { types: Object.keys(r.typeSets).length, bestLevel: r.bestLevel, sets: r.sets }; })()`);
+    const mathOk = mathEntry.view && mathEntry.modes === 2 && mathEntry.recs === 3
+      && Array.isArray(mathTypes) && mathTypes.length === 10 && mathTypes.every((x) => x.genOk && x.passOk && x.rejectBad)
+      && mathGen.bad === 0 && mathGen.unsolved === 0
+      && mathUi.gameView && mathUi.tiles === 4 && mathUi.targets === 2 && mathSel === 1
+      && hintCoinOk
+      && mathFlow.startOk && mathFlow.hitOk && mathFlow.undoOk && mathFlow.hintOk && mathFlow.shuffleOk
+      && mathFlow.levelClear && mathFlow.levelAfter === 2 && mathFlow.missOk && mathFlow.timeoutOk && mathFlow.overlay
+      && Array.isArray(mathTrain) && mathTrain.length === 10 && mathTrain.every((x) => x.badRejected && x.okScore && x.done && x.firstTry)
+      && mathRec.types === 10 && mathRec.bestLevel >= 2 && mathRec.sets >= 10;
+    record('math', 'math', '学好数学：双模式入口/十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/十类训练全对结算/纪录持久化', mathOk ? 'PASS' : 'FAIL',
+      { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, records: mathRec });
+  } catch (e) {
+    record('math', 'math', '学好数学', 'FAIL', { error: String(e) });
+  }
+
   /* ── guardian（未成年人保护模式：设密两遍/开关隐藏/错密码拒退/退出清密/重启持久） ── */
   try {
     // 幂等：先重置保护状态（防上次运行残留）
@@ -2376,13 +2501,13 @@ try {
       rowText: (document.getElementById('guardian-state') || {}).textContent || '',
     }))()`);
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');   // 收尾回 hub 面板，不给后续用例留坑
-    const ok = gdReject && gdManage.rows === 10 && gdManage.exit
+    const ok = gdReject && gdManage.rows === 11 && gdManage.exit
       && gdDraftOnly
       && gdHidden.badge && !gdHidden.home.includes('word') && !gdHidden.home.includes('suika')
       && gdHidden.dailyGame !== 'word' && gdHidden.dailyGame !== 'suika'
       && gdAch && gdPersist && gdRejectExit
       && !gdAfter.enabled && gdAfter.pinGone && gdAfter.unhidden && gdAfter.rowText.includes('未开启');
-    record('guardian', 'guardian', '未成年人保护模式：两遍设密/10 款开关草稿+保存/全局隐藏（首页·成就·每日）/错密码拒退/退出清密/重启持久', ok ? 'PASS' : 'FAIL',
+    record('guardian', 'guardian', '未成年人保护模式：两遍设密/11 款开关草稿+保存/全局隐藏（首页·成就·每日）/错密码拒退/退出清密/重启持久', ok ? 'PASS' : 'FAIL',
       { rejectMismatch: gdReject, manage: gdManage, draftOnly: gdDraftOnly, hidden: gdHidden, achHidden: gdAch, persist: gdPersist, rejectExit: gdRejectExit, after: gdAfter });
   } catch (e) {
     try { await evalExpr(cdp, `(() => { const d = document.getElementById('guardian-dialog'); if (d) d.classList.add('hidden'); if (window.__gamebox) { window.__gamebox.showView('hub'); window.__gamebox.switchTab('hub'); } return true; })()`); } catch (_) { /* 清理尽力而为 */ }

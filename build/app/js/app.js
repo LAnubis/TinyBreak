@@ -41,11 +41,13 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame', 'mathgame', 'mathtype']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'poem' && window.GamePoem) window.GamePoem.render();
     if (name === 'word' && window.GameWord) window.GameWord.render();
+    if (name === 'math' && window.GameMath) window.GameMath.renderMenu();
+    if (name === 'mathtypes' && window.GameMath) window.GameMath.renderTypesGrid();
     // 第 115 轮：离开蓝天大战即暂停（原先 rAF 常驻、子弹声在后台/返回后持续——用户反馈）
     if (name !== 'airfightgame' && window.GameAirfight && window.GameAirfight.pause) window.GameAirfight.pause();
     if (name === 'modes') {
@@ -263,6 +265,7 @@
     { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
     { id: 'sudoku', go: 'sudoku', cat: 'shu', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'shu', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
+    { id: 'math', go: 'math', cat: 'shu', em: '🎓', name: '学好数学', desc: '限时冲关 + 十类题型', tag: '新游' },
     { id: 'tetris', go: 'tetris', cat: 'you', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
@@ -292,6 +295,7 @@
       case 'wsort': return (g.bestLevel | 0) > 0 ? `🏆 已过 ${g.bestLevel} 关` : '倒水排序 · 可解保证';
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
       case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 关 · 诗卡 ${g.cards | 0}` : '五模式 · 飞花令 · 收诗卡';
+      case 'math': return (g.bestLevel | 0) > 0 ? `🏆 最高第 ${g.bestLevel} 关 · 训练 ${Object.keys(g.typeSets || {}).length} 类` : '限时冲关 · 十类题型训练';
       case 'word': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 层 · 掌握 ${((window.GameWord && window.GameWord.state && Object.values(window.GameWord.state.mastery).filter((m) => m.lv >= 3).length) || 0)} 词` : '四档词库 · 竖版战斗 · 错词本';
       default: return '';
     }
@@ -1305,6 +1309,23 @@
       window.Coins.playEnd();
       renderHub();
       showToast(`🎉 华容道 ${size}×${size} 通关：${steps} 步${isRecord ? ' · 🏆 新纪录' : ''}${noUndo ? ' · ✨ 无撤销' : ''}｜本局 +${coinsEarned} 金币`);
+    },
+    onAchievements(list) {
+      renderHub();
+      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
+    },
+    onToast(msg) { showToast(msg); },
+    onBackToHub() { showView('hub'); },
+  });
+
+  /* ── 学好数学（2026-12-09 新游） ── */
+  window.GameMath.init({
+    onGameStart() { window.Coins.markLastGame('math'); },
+    onGameEnd({ game, maxLevel, score, mistakes, trainType, coinsEarned, isRecord }) {
+      window.Coins.playEnd();
+      renderHub();
+      const where = trainType ? `题型训练 ${trainType}` : `限时闯关到达第 ${maxLevel} 关 · 错误 ${mistakes}`;
+      showToast(`🎓 学好数学：${where} · 得分 ${score.toLocaleString('en-US')}${isRecord ? ' · 🏆 新纪录' : ''}｜+${coinsEarned} 金币`);
     },
     onAchievements(list) {
       renderHub();

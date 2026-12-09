@@ -1,10 +1,10 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-09T05:25:54.806Z",
+  "generatedAt": "2026-12-09T07:19:23.197Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-    "node": "v24.21.0",
+    "node": "v24.16.0",
     "viewport": {
       "width": 390,
       "height": 844,
@@ -56,7 +56,7 @@
       "details": {
         "hub": {
           "wallet": "0",
-          "gameCards": 10,
+          "gameCards": 11,
           "skinCards": 9,
           "tabs": 4,
           "panelVisible": true
@@ -81,9 +81,9 @@
           "closed": true
         },
         "chipCounts": {
-          "all": 10,
+          "all": 11,
           "yu": 1,
-          "shu": 2,
+          "shu": 3,
           "ying": 1,
           "you": 6
         },
@@ -107,7 +107,7 @@
         "achHierarchy": {
           "home": {
             "globalRows": 6,
-            "gameCards": 10
+            "gameCards": 11
           },
           "detail2048": 9,
           "claim": {
@@ -297,7 +297,7 @@
           "shakeFeedback": true
         },
         "moveLogicPerf": {
-          "avgMsPerMove": 0.0038000000715255737,
+          "avgMsPerMove": 0.002399999976158142,
           "note": "纯逻辑基准；>2ms 视为性能回归"
         },
         "scoring": {
@@ -694,13 +694,13 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796793975126
+                "at": 1796800782555
               }
             ],
             "clears": 1,
             "cleared4": 1,
             "best4Steps": 10,
-            "best4Time": 1026,
+            "best4Time": 1028,
             "noUndoClears": 1
           },
           "note": "结算 = 保底 30 + 纪录 100 + 成就 80/100/150"
@@ -785,12 +785,12 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796793975126
+                "at": 1796800782555
               }
             ],
             "clears": 1,
             "clearedEasy": 1,
-            "besteasyTime": 1174
+            "besteasyTime": 1175
           },
           "note": "结算 = 纪录 100 + 成就 30"
         },
@@ -842,7 +842,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.7,
+          "easyBlockRate": 0.6333333333333333,
           "realMoves": 2
         },
         "persist": {
@@ -903,13 +903,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "S",
+            "type": "I",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "S",
+            "type": "I",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1058,8 +1058,8 @@
         "playStats": {
           "ok": true,
           "closedMs": 3202,
-          "rows": 10,
-          "gameCount": 10,
+          "rows": 11,
+          "gameCount": 11,
           "stats": {
             "count": 1,
             "totalMs": 3202,
@@ -1067,7 +1067,7 @@
             "log": [
               {
                 "ms": 3202,
-                "at": 1796794007466
+                "at": 1796800814859
               }
             ]
           },
@@ -1272,8 +1272,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 179.89676097861957,
-              "y": 300.9625,
+              "x": 180.11485334625468,
+              "y": 301.92499999999995,
               "hp": -9,
               "dead": true
             }
@@ -1364,7 +1364,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 10
+          "used": 9
         },
         "persist": {
           "ok": true,
@@ -1416,13 +1416,13 @@
         },
         "types": [
           "fill",
-          "order",
-          "next",
-          "author",
           "scene",
-          "trans",
           "meaning",
-          "judge"
+          "author",
+          "next",
+          "judge",
+          "order",
+          "trans"
         ],
         "trace": [
           {
@@ -1438,7 +1438,7 @@
           },
           {
             "k": 1,
-            "t": "order",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1449,7 +1449,7 @@
           },
           {
             "k": 2,
-            "t": "fill",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1460,7 +1460,7 @@
           },
           {
             "k": 3,
-            "t": "next",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1471,7 +1471,7 @@
           },
           {
             "k": 4,
-            "t": "next",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1482,7 +1482,7 @@
           },
           {
             "k": 5,
-            "t": "author",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1493,7 +1493,7 @@
           },
           {
             "k": 6,
-            "t": "scene",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1504,7 +1504,7 @@
           },
           {
             "k": 7,
-            "t": "trans",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1515,7 +1515,7 @@
           },
           {
             "k": 8,
-            "t": "meaning",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1526,7 +1526,7 @@
           },
           {
             "k": 9,
-            "t": "meaning",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1537,7 +1537,7 @@
           },
           {
             "k": 10,
-            "t": "author",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1548,7 +1548,7 @@
           },
           {
             "k": 11,
-            "t": "trans",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1559,7 +1559,7 @@
           },
           {
             "k": 12,
-            "t": "scene",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1570,7 +1570,7 @@
           },
           {
             "k": 13,
-            "t": "judge",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1581,7 +1581,7 @@
           },
           {
             "k": 14,
-            "t": "order",
+            "t": "trans",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1592,7 +1592,7 @@
           },
           {
             "k": 15,
-            "t": "judge",
+            "t": "trans",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1603,7 +1603,7 @@
           },
           {
             "k": 16,
-            "t": "next",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1614,7 +1614,7 @@
           },
           {
             "k": 17,
-            "t": "fill",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1625,7 +1625,7 @@
           },
           {
             "k": 18,
-            "t": "judge",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1704,26 +1704,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xx_yujiehang-fill-1",
-                  "xb_p_biedongda-order-1",
-                  "xs_tianxianzi-fill-1",
-                  "xx_xijiangyue_sushi-next-2",
-                  "g_qya-next-1",
-                  "p_songyuaner-author-1",
-                  "xs_baima-scene-1",
-                  "sup_jueshi_trans",
-                  "xs2_dingfengbo-meaning-2",
-                  "xx_shanpoyang_lishan-meaning-1",
-                  "xj_yssc-author-1",
-                  "xs_baima-trans-1",
-                  "xj2_gyt-scene-1",
-                  "xj_gym-judge-1",
-                  "sup_p_furonglou_order",
-                  "xs2_yijianmei-judge-1",
-                  "c_jihai-next-1",
-                  "xj2_szsb-fill-1",
-                  "xx_junziyuyi-judge-1",
-                  "p_fengqiao-next-2"
+                  "xb_shancun-fill-2",
+                  "xs_congjunxing-scene-1",
+                  "xx_yutaiti-meaning-1",
+                  "xb_p_songyuaner-scene-1",
+                  "xt_tg-author-1",
+                  "xb_shancun-next-1",
+                  "sup_c_chunwang_judge2",
+                  "chishang-meaning-1",
+                  "xj_bszhz-next-1",
+                  "xb_p_feng2-judge-1",
+                  "xa_cjx-next-2",
+                  "xb_p_changgexing-order-1",
+                  "xs_manjianghong-fill-1",
+                  "sup_c_shiwucongjun_order",
+                  "xx_jianbiewangshiyi-trans-1",
+                  "xa_hua-trans-1",
+                  "sup_c_shuidiaogetou_judge2",
+                  "p_liangzhouci1-author-1",
+                  "xj_xzlt-fill-1",
+                  "xj2_lq-next-3"
                 ]
               }
             }
@@ -1737,7 +1737,7 @@
           "ok": true,
           "walletDelta": 1,
           "open": true,
-          "text": "★★★ 三星通关 第 1 关 正确18 / 20 用时00:19 金币+1 连击诗仙 ×7 诗卡新收 17 张 下一关 再玩一次 回地图",
+          "text": "★★★ 三星通关 第 1 关 正确18 / 20 用时00:19 金币+1 连击诗仙 ×7 诗卡新收 18 张 下一关 再玩一次 回地图",
           "snap": {
             "track": "mixed",
             "mode": "normal",
@@ -1806,23 +1806,24 @@
                 }
               },
               "cards": [
-                "xx_yujiehang",
-                "p_biedongda",
-                "xs_tianxianzi",
-                "xx_xijiangyue_sushi",
-                "g_qya",
-                "xs_baima",
-                "jueshi",
-                "xs2_dingfengbo",
-                "xx_shanpoyang_lishan",
-                "xj_yssc",
-                "xj_gym",
-                "p_furonglou",
-                "xj_yjm",
-                "c_jihai",
-                "xj2_szsb",
-                "xx_junziyuyi",
-                "p_fengqiao"
+                "xb_shancun",
+                "xs_congjunxing",
+                "xx_yutaiti",
+                "p_songyuaner",
+                "xt_tongguan",
+                "c_chunwang",
+                "chishang",
+                "xj_bszhz",
+                "p_feng2",
+                "xa_cjx",
+                "p_changgexing",
+                "c_shiwucongjun",
+                "xx_jianbiewangshiyi",
+                "xa_hua",
+                "c_shuidiaogetou",
+                "p_liangzhouci1",
+                "xj_xzlt",
+                "xj2_lq"
               ],
               "chapterClear": {},
               "cardBonus": {},
@@ -1836,26 +1837,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xx_yujiehang-fill-1",
-                  "xb_p_biedongda-order-1",
-                  "xs_tianxianzi-fill-1",
-                  "xx_xijiangyue_sushi-next-2",
-                  "g_qya-next-1",
-                  "p_songyuaner-author-1",
-                  "xs_baima-scene-1",
-                  "sup_jueshi_trans",
-                  "xs2_dingfengbo-meaning-2",
-                  "xx_shanpoyang_lishan-meaning-1",
-                  "xj_yssc-author-1",
-                  "xs_baima-trans-1",
-                  "xj2_gyt-scene-1",
-                  "xj_gym-judge-1",
-                  "sup_p_furonglou_order",
-                  "xs2_yijianmei-judge-1",
-                  "c_jihai-next-1",
-                  "xj2_szsb-fill-1",
-                  "xx_junziyuyi-judge-1",
-                  "p_fengqiao-next-2"
+                  "xb_shancun-fill-2",
+                  "xs_congjunxing-scene-1",
+                  "xx_yutaiti-meaning-1",
+                  "xb_p_songyuaner-scene-1",
+                  "xt_tg-author-1",
+                  "xb_shancun-next-1",
+                  "sup_c_chunwang_judge2",
+                  "chishang-meaning-1",
+                  "xj_bszhz-next-1",
+                  "xb_p_feng2-judge-1",
+                  "xa_cjx-next-2",
+                  "xb_p_changgexing-order-1",
+                  "xs_manjianghong-fill-1",
+                  "sup_c_shiwucongjun_order",
+                  "xx_jianbiewangshiyi-trans-1",
+                  "xa_hua-trans-1",
+                  "sup_c_shuidiaogetou_judge2",
+                  "p_liangzhouci1-author-1",
+                  "xj_xzlt-fill-1",
+                  "xj2_lq-next-3"
                 ]
               }
             }
@@ -1863,14 +1864,14 @@
         },
         "replayVariation": {
           "ok": true,
-          "q1": "xx_yujiehang-fill-1,xb_p_biedongda-order-1,xs_tianxianzi-fill-1,xx_xijiangyue_su",
-          "q2": "xb_p_jiangpan-order-1,xj2_hxs4-author-1,xa_cf-fill-2,xx_shuoren-trans-1,xx_tanqi"
+          "q1": "xb_shancun-fill-2,xs_congjunxing-scene-1,xx_yutaiti-meaning-1,xb_p_songyuaner-sc",
+          "q2": "xj_zhjy-scene-1,xx_shizhouyin-judge-2,sup_c_chibi_judge1,xs_changxiangsi-scene-1"
         },
         "persist": {
           "ok": true,
           "stars0": 3,
           "cleared0": true,
-          "cards": 17
+          "cards": 18
         },
         "hint": {
           "ok": true,
@@ -1892,8 +1893,8 @@
         "wenyan": {
           "ok": true,
           "total": 20,
-          "qType": "judge",
-          "title": "桃花源记（节选）"
+          "qType": "next",
+          "title": "鱼我所欲也（节选）"
         },
         "detail": {
           "ok": true,
@@ -1905,7 +1906,7 @@
           "ok": true,
           "chips": 3,
           "before": 361,
-          "gotN": 14,
+          "gotN": 17,
           "gotOnly": true,
           "missOnly": true,
           "backN": 361
@@ -1955,13 +1956,13 @@
         },
         "battle": {
           "q0": {
-            "type": "meaning",
-            "idx": 1460,
+            "type": "fill",
+            "idx": 1340,
             "options": [
-              "pron. 我（宾格）；n. 自我；极端自私的人；自我的一部分",
-              "正面",
-              "一天；白天",
-              "慕尼黑"
+              "q",
+              "u",
+              "s",
+              "a"
             ],
             "answer": 1,
             "tiles": null
@@ -2032,7 +2033,7 @@
             "totalQ": 1,
             "floorQuestions": 20,
             "failWrongs": 5,
-            "mobHp": 102,
+            "mobHp": 106,
             "waveIdx": 0,
             "equip": {
               "weapon": null,
@@ -2069,7 +2070,7 @@
             "totalQ": 2,
             "floorQuestions": 20,
             "failWrongs": 5,
-            "mobHp": 102,
+            "mobHp": 106,
             "waveIdx": 0,
             "equip": {
               "weapon": null,
@@ -2144,14 +2145,195 @@
       "evidence": {}
     },
     {
+      "id": "math",
+      "contract": "math",
+      "name": "学好数学：双模式入口/十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/十类训练全对结算/纪录持久化",
+      "status": "PASS",
+      "details": {
+        "entry": {
+          "view": true,
+          "modes": 2,
+          "recs": 3
+        },
+        "types": [
+          {
+            "id": "pair",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "group",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "seq",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "cut",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "blank",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "balance",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "elim",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "match",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "transform",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "rule",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          }
+        ],
+        "generator": {
+          "bad": 0,
+          "unsolved": 0
+        },
+        "ui": {
+          "gameView": true,
+          "tiles": 4,
+          "targets": 2,
+          "sel": 1
+        },
+        "hintCoin": {
+          "ok": true,
+          "wallet": 6062,
+          "feedback": true,
+          "hintLit": 2
+        },
+        "flow": {
+          "startOk": true,
+          "hitOk": true,
+          "undoOk": true,
+          "hintOk": true,
+          "shuffleOk": true,
+          "levelClear": true,
+          "levelAfter": 2,
+          "missOk": true,
+          "timeoutOk": true,
+          "overlay": true
+        },
+        "train": [
+          {
+            "id": "pair",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "group",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "seq",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "cut",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "blank",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "balance",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "elim",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "match",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "transform",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "rule",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          }
+        ],
+        "records": {
+          "types": 10,
+          "bestLevel": 2,
+          "sets": 10
+        }
+      },
+      "evidence": {}
+    },
+    {
       "id": "guardian",
       "contract": "guardian",
-      "name": "未成年人保护模式：两遍设密/10 款开关草稿+保存/全局隐藏（首页·成就·每日）/错密码拒退/退出清密/重启持久",
+      "name": "未成年人保护模式：两遍设密/11 款开关草稿+保存/全局隐藏（首页·成就·每日）/错密码拒退/退出清密/重启持久",
       "status": "PASS",
       "details": {
         "rejectMismatch": true,
         "manage": {
-          "rows": 10,
+          "rows": 11,
           "exit": true
         },
         "draftOnly": true,
@@ -2164,10 +2346,11 @@
             "airfight",
             "sudoku",
             "huarong",
+            "math",
             "tetris"
           ],
           "badge": true,
-          "dailyGame": "huarong"
+          "dailyGame": "airfight"
         },
         "achHidden": true,
         "persist": true,
@@ -2304,8 +2487,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6035,
-          "after": 6035
+          "before": 6157,
+          "after": 6157
         }
       },
       "evidence": {
@@ -2329,8 +2512,8 @@
   ],
   "summary": {
     "status": "PASS",
-    "passed": 21,
+    "passed": 22,
     "failed": 0,
-    "total": 21
+    "total": 22
   }
 }
