@@ -242,9 +242,10 @@
   }
   function makeQuestion(idx, type, tier) {
     const wd = WORDS[idx];
+    const meta = [wd.ph, wd.pos].filter(Boolean).join(' ');          // 词表版条目无音标/词性时自适应
     if (type === 'meaning' || type === 'quick') {
       const opts = shuffle([wd.m, ...distractorMeanings(idx, tier)]);
-      return { type, idx, prompt: wd.w, sub: `${wd.ph} ${wd.pos}`, options: opts, answer: opts.indexOf(wd.m) };
+      return { type, idx, prompt: wd.w, sub: meta, options: opts, answer: opts.indexOf(wd.m) };
     }
     if (type === 'fill') {
       const w = wd.w;
@@ -252,13 +253,13 @@
       const ch = w[pos];
       const masked = w.slice(0, pos) + '＿' + w.slice(pos + 1);
       const letters = shuffle([ch, ...shuffle('abcdefghijklmnopqrstuvwxyz'.replace(ch, '').split('')).slice(0, 3)]);
-      return { type, idx, prompt: masked, sub: `${wd.ph} · ${wd.m}`, options: letters, answer: letters.indexOf(ch), letter: ch };
+      return { type, idx, prompt: masked, sub: [meta, wd.m].filter(Boolean).join(' · '), options: letters, answer: letters.indexOf(ch), letter: ch };
     }
     if (type === 'spell') {
       const letters = wd.w.toUpperCase().split('');
       const extra = shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter((c) => !letters.includes(c))).slice(0, 2);
       return {
-        type, idx, prompt: wd.m, sub: `${wd.ph} · ${wd.pos}`, tiles: shuffle([...letters, ...extra]),
+        type, idx, prompt: wd.m, sub: meta, tiles: shuffle([...letters, ...extra]),
         answer: letters.join(''), len: letters.length,
       };
     }
@@ -901,7 +902,9 @@
     F.mode = 'prey';
     const cards = F.preyWords.map((i) => {
       const w = WORDS[i];
-      return `<div class="wd-card"><div class="wd-card-w">${w.w} <small>${w.ph}</small></div><div class="wd-card-m">${w.pos} ${w.m}</div><div class="wd-card-ex">${w.ex}<br><span>${w.exCn}</span></div></div>`;
+      const ph = w.ph ? ` <small>${w.ph}</small>` : '';
+      const ex = w.ex ? `<div class="wd-card-ex">${w.ex}${w.exCn ? `<br><span>${w.exCn}</span>` : ''}</div>` : '';
+      return `<div class="wd-card"><div class="wd-card-w">${w.w}${ph}</div><div class="wd-card-m">${w.pos ? w.pos + ' ' : ''}${w.m}</div>${ex}</div>`;
     }).join('');
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
@@ -1111,8 +1114,8 @@
       const w = WORDS[i];
       const art = themeArt(w.th);
       return `<div class="wd-cg-card"${art ? ` style="background-image:linear-gradient(180deg, rgba(13,17,34,.15), rgba(13,17,34,.88)), url('${art}')"` : ''}>
-        <div class="wd-cg-w">${w.w}</div><div class="wd-cg-ph">${w.ph}</div>
-        <div class="wd-cg-m">${w.pos} ${w.m}</div>
+        <div class="wd-cg-w">${w.w}</div>${w.ph ? `<div class="wd-cg-ph">${w.ph}</div>` : ''}
+        <div class="wd-cg-m">${w.pos ? w.pos + ' ' : ''}${w.m}</div>
         <div class="wd-bar"><i style="width:100%"></i></div>
       </div>`;
     }).join('');

@@ -171,7 +171,8 @@
       list.appendChild(back);
       const t = document.createElement('div');
       t.className = 'sec-title';
-      const gdef = GAME_DEFS.find((g) => g.id === achDetail);
+      const gdef = visibleDefs().find((g) => g.id === achDetail);
+      if (!gdef) { achDetail = null; renderAchList(); return; }
       t.innerHTML = `<span>${gdef ? gdef.name : achDetail}成就</span>`;
       list.appendChild(t);
       for (const a of A.filter((x) => x.game === achDetail)) list.appendChild(rowOf(a));
@@ -186,7 +187,7 @@
     for (const a of A.filter((x) => x.game === 'global')) list.appendChild(rowOf(a));
 
     for (const c of ACH_CATS) {
-      const games = GAME_DEFS.filter((g) => g.cat === c.cat);
+      const games = visibleDefs().filter((g) => g.cat === c.cat);
       if (!games.length) continue;
       const t = document.createElement('div');
       t.className = 'sec-title';
@@ -265,6 +266,8 @@
     { id: 'tetris', go: 'tetris', cat: 'you', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
+  /* C3 未成年人保护：全 App 可见游戏过滤（除设置管理面板外统一走这里） */
+  const visibleDefs = () => (window.Guardian ? window.Guardian.visibleGames(GAME_DEFS) : GAME_DEFS);
 
   function gameBadge(id) {
     // 第 76 轮：每卡显示已玩盘数（用户要求"每个游戏方块都显示玩了多少盘"）
@@ -298,7 +301,8 @@
     const grid = $('#game-grid');
     if (!grid) return;
     grid.innerHTML = '';
-    const lastDef = GAME_DEFS.find((d) => d.id === window.Coins.state.lastGame);
+    const vis = visibleDefs();
+    const lastDef = vis.find((d) => d.id === window.Coins.state.lastGame);
     if (lastDef && currentCat === 'all') {
       const c = document.createElement('div');
       c.className = 'game-card gc-continue';
@@ -306,7 +310,7 @@
       c.innerHTML = `<div class="em">${lastDef.em}</div><div><div class="nm">最近在玩 · ${lastDef.name}</div><div class="ds">${gameBadge(lastDef.id)}</div></div><div class="go">继续</div>`;
       grid.appendChild(c);
     }
-    for (const d of GAME_DEFS) {
+    for (const d of vis) {
       if (currentCat !== 'all' && d.cat !== currentCat) continue;
       const el = document.createElement('div');
       el.className = 'game-card';
@@ -420,8 +424,8 @@
     renderDaily();
     renderPlayerLevel();
     let gCount = 0, gMs = 0;
-    for (const d of GAME_DEFS) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
-    $('#row-stats-sum').textContent = gCount ? `${GAME_DEFS.length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
+    for (const d of visibleDefs()) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
+    $('#row-stats-sum').textContent = gCount ? `${visibleDefs().length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
     const cs = window.Coins.coinSummary();
     $('#row-costats-sum').textContent = `收 ${cs.totalIn.toLocaleString('en-US')} · 用 ${cs.totalOut.toLocaleString('en-US')} ›`;
     // 第 111 轮：首页「最常玩/玩得最久」统计带撤下（信息移入设置-游戏统计页）
@@ -448,6 +452,7 @@
     renderGames();
     renderSkins();
     renderAchList();
+    guardianRenderState();
     const skin = window.Coins.SKINS.find((x) => x.id === s.activeSkin);
     $('#active-skin-name').textContent = (skin ? skin.name : '') + ' ›';
   }
@@ -478,7 +483,7 @@
     const def = GAME_DEFS.find((d) => d.id === info.game);
     const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '已完成 · 可领取' : '玩一局即完成';
     box.innerHTML =
-      `<div class="dc-rib"><div class="dc-k">今日挑战 · 10 款轮换</div>` +
+      `<div class="dc-rib"><div class="dc-k">今日挑战 · ${visibleDefs().length} 款轮换</div>` +
       `<div class="dc-1">${def ? def.name : ''} · 玩一局</div>` +
       `<div class="dc-2">${stateTxt} · +${info.coins} 金币</div></div>` +
       `<span class="dc-fx">${def ? def.em : '🎮'}</span>` +
@@ -509,7 +514,7 @@
   function weeklyStats() {
     const weekAgo = Date.now() - 7 * 86400000;
     let topGame = null, topMs = 0, totalMs = 0, totalPlays = 0;
-    for (const d of GAME_DEFS) {
+    for (const d of visibleDefs()) {
       const ps = window.Coins.playStats(d.id);
       const inWeek = ps.log.filter((e) => e.at >= weekAgo);
       const ms = inWeek.reduce((n, e) => n + e.ms, 0);
@@ -550,8 +555,8 @@
     box.innerHTML =
       `<div class="col-title">🏆 收藏馆</div>` +
       `<div class="col-row"><span>🎨 主题皮肤</span><b>${themes} 款可选</b></div>` +
-      `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>` +
-      `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / ${cardsTotal}</b></div>` +
+      (window.Guardian && window.Guardian.isGameHidden('airfight') ? '' : `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>`) +
+      (window.Guardian && window.Guardian.isGameHidden('poem') ? '' : `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / ${cardsTotal}</b></div>`) +
       `<div class="col-hint">集齐套装解锁成就：机库满员 · 诗卡收藏家</div>`;
   }
 
@@ -559,6 +564,11 @@
     renderAfSkins();
     renderCollection();
     renderFruitSkins();
+    // C3 皮肤页：飞机/水果页签随所属游戏隐藏（主题皮肤恒在）
+    const planeTab = document.querySelector('#skin-tabs [data-skin="plane"]');
+    const fruitTab = document.querySelector('#skin-tabs [data-skin="fruit"]');
+    if (planeTab) planeTab.classList.toggle('hidden', !!(window.Guardian && window.Guardian.isGameHidden('airfight')));
+    if (fruitTab) fruitTab.classList.toggle('hidden', !!(window.Guardian && window.Guardian.isGameHidden('suika')));
     $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';
@@ -680,7 +690,7 @@
     if (!box) return;
     box.innerHTML = '';
     let tCount = 0, tMs = 0, top = null, long = null;
-    for (const d of GAME_DEFS) {
+    for (const d of visibleDefs()) {
       const st = window.Coins.playStats(d.id);
       tCount += st.count;
       tMs += st.totalMs;
@@ -696,7 +706,7 @@
     $('#ss-long-sub').textContent = long && long.st.totalMs ? `${fmtDurMin(long.st.totalMs)} · 按累计时长` : '按累计时长';
     $('#stats-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
     // 列表按累计时长降序（最长的在最上面），占比条相对最长游戏满格
-    const sorted = GAME_DEFS.map((d) => ({ def: d, st: window.Coins.playStats(d.id) }))
+    const sorted = visibleDefs().map((d) => ({ def: d, st: window.Coins.playStats(d.id) }))
       .sort((a, b) => b.st.totalMs - a.st.totalMs);
     const maxMs = sorted.length ? sorted[0].st.totalMs : 0;
     for (const { def: d, st } of sorted) {
@@ -733,7 +743,10 @@
       `<div><div class="cs-k">${isOut ? '累计消耗' : '累计收益'}</div>` +
       `<div class="cs-big ${isOut ? 'out' : 'in'}">${total.toLocaleString('en-US')}</div></div>` +
       `<div class="cs-rt">共 ${count} 笔<br>日均 ${Math.round(total / sum.days)} 币 · ${sum.days} 天</div>`;
-    const rows = isOut ? sum.rows.out : sum.rows.in;
+    const rows = (isOut ? sum.rows.out : sum.rows.in).filter((g) => {
+      // C3 隐藏游戏的金币来源行一并隐藏
+      return !GAME_DEFS.some((d) => window.Guardian && window.Guardian.isGameHidden(d.id) && g.name.includes(d.name));
+    });
     rBox.innerHTML = rows.map((g) => {
       const pct = total ? (g.total / total) * 100 : 0;
       return `<div class="coin-row"><div class="cr-top"><span class="cr-name">${g.name}</span>` +
@@ -1075,6 +1088,96 @@
     $('#audio-toggle').textContent = window.TBAudio.enabled ? '开' : '关';
     if (window.TBAudio.enabled) window.TBAudio.play('tap');
   });
+
+  /* ── 未成年人保护模式（开发清单 C1~C6，2026-12-09） ── */
+  function guardianRenderState() {
+    const on = window.Guardian && window.Guardian.isEnabled();
+    const el = $('#guardian-state');
+    if (el) el.textContent = on ? '已开启 ›' : '未开启 ›';
+    const badge = $('#guardian-badge');
+    if (badge) badge.classList.toggle('hidden', !on);
+  }
+  function guardianDialog(title, sub, bodyHtml, actionsHtml, wire) {
+    $('#gd-title').innerHTML = title;
+    $('#gd-sub').innerHTML = sub;
+    $('#gd-body').innerHTML = bodyHtml;
+    $('#gd-actions').innerHTML = actionsHtml;
+    $('#guardian-dialog').classList.remove('hidden');
+    if (wire) wire();
+  }
+  function guardianClose() { $('#guardian-dialog').classList.add('hidden'); }
+  function guardianSetup() {
+    guardianDialog('设置密码', '请输入 4-6 位数字密码（两次一致）',
+      `<input class="gd-pin" id="gd-pin1" type="tel" inputmode="numeric" maxlength="6" placeholder="设置密码">
+       <input class="gd-pin" id="gd-pin2" type="tel" inputmode="numeric" maxlength="6" placeholder="再次输入密码">
+       <div class="gd-hint">密码仅保存在本机，忘记无法找回</div>`,
+      '<button class="primary" id="gd-ok">确认开启</button><button id="gd-cancel">取消</button>',
+      () => {
+        $('#gd-cancel').addEventListener('click', guardianClose);
+        $('#gd-ok').addEventListener('click', () => {
+          const p1 = $('#gd-pin1').value.trim();
+          const p2 = $('#gd-pin2').value.trim();
+          if (p1 !== p2) { showToast('两次输入不一致'); return; }
+          const r = window.Guardian.enable(p1);
+          if (!r.ok) { showToast(r.reason || '设置失败'); return; }
+          guardianRenderState();
+          renderHub();
+          guardianManage();
+        });
+      });
+  }
+  let gdDraft = null;   // C2 管理面板草稿：点「保存」才生效（返回放弃改动）
+  function guardianManage() {
+    if (!gdDraft) gdDraft = window.Guardian.hiddenMap();
+    const rows = GAME_DEFS.map((d) => {
+      const off = !!gdDraft[d.id];
+      return `<div class="gd-row"><span class="gd-em">${d.em}</span><span class="gd-name">${d.name}</span>` +
+        `<button class="gd-switch${off ? '' : ' on'}" data-game="${d.id}" aria-label="${d.name} 开关"></button></div>`;
+    }).join('');
+    guardianDialog('🛡 未成年人保护模式', '关闭的游戏在首页/皮肤页/成就/统计/周报等全部隐藏（本页除外）· 改动点「保存」生效',
+      `<div class="gd-list">${rows}</div>`,
+      '<button class="primary" id="gd-save">保存</button><button class="gd-danger" id="gd-exit">关闭未成年人保护模式</button><button id="gd-cancel">返回</button>',
+      () => {
+        $('#gd-cancel').addEventListener('click', () => { gdDraft = null; guardianClose(); });
+        $('#gd-exit').addEventListener('click', () => { gdDraft = null; guardianExit(); });
+        $('#gd-save').addEventListener('click', () => {
+          window.Guardian.applyHidden(gdDraft);
+          gdDraft = null;
+          guardianRenderState();
+          renderGames(); renderAchList(); renderSkins(); renderDaily(); renderHub();
+          showToast('未成年人保护设置已保存');
+          guardianManage();
+        });
+        $('#gd-body').querySelectorAll('.gd-switch').forEach((b) => b.addEventListener('click', () => {
+          const id = b.dataset.game;
+          gdDraft[id] = !gdDraft[id];
+          b.classList.toggle('on', !gdDraft[id]);   // 开=游戏可见
+          window.TBAudio && window.TBAudio.play('tap');
+        }));
+      });
+  }
+  function guardianExit() {
+    guardianDialog('关闭未成年人保护模式', '请输入密码验证',
+      `<input class="gd-pin" id="gd-pin1" type="tel" inputmode="numeric" maxlength="6" placeholder="请输入密码">
+       <div class="gd-hint gd-warn">关闭后所有游戏将恢复显示，下次开启需重新设置密码</div>`,
+      '<button class="gd-danger" id="gd-ok">确认关闭</button><button id="gd-cancel">取消</button>',
+      () => {
+        $('#gd-cancel').addEventListener('click', () => guardianManage());
+        $('#gd-ok').addEventListener('click', () => {
+          const r = window.Guardian.disable($('#gd-pin1').value.trim());
+          if (!r.ok) { showToast(r.reason || '密码错误'); return; }
+          guardianClose();
+          guardianRenderState();
+          renderGames(); renderAchList(); renderSkins(); renderDaily(); renderHub();
+          showToast('未成年人保护模式已关闭');
+        });
+      });
+  }
+  $('#row-guardian').addEventListener('click', () => {
+    window.TBAudio && window.TBAudio.play('tap');
+    if (window.Guardian.isEnabled()) guardianManage();
+    else guardianSetup();
+  });
   $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
   $('#ach-tabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
@@ -1145,6 +1248,7 @@
   /* ── 启动：数据库就绪后引导（TBStorage/IndexedDB） ── */
   TBStorage.init().then(() => {
   window.Coins.init();
+  window.Guardian.boot();   // 保护模式存档须在缓存就绪后载入
   window.TBAudio.init();
   const audioToggleEl = $('#audio-toggle');
   if (audioToggleEl) audioToggleEl.textContent = window.TBAudio.enabled ? '开' : '关';

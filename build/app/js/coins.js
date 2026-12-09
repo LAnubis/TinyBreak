@@ -539,7 +539,10 @@
   }
   function dailyChallengeInfo() {
     const dayNo = Math.floor(Date.now() / 86400000);
-    const game = DC_GAMES[dayNo % DC_GAMES.length];
+    // C5 未成年人保护：跳过已隐藏游戏，在可见池内轮换（全隐藏时回落全池防卡死）
+    const pool = DC_GAMES.filter((id) => !(window.Guardian && window.Guardian.isGameHidden && window.Guardian.isGameHidden(id)));
+    const games = pool.length ? pool : DC_GAMES;
+    const game = games[dayNo % games.length];
     return { game, done: playedToday(game), claimed: state.dailyChallengeClaimed === todayKey(), coins: 8 };
   }
   function claimDailyChallenge() {

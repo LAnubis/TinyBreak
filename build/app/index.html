@@ -49,6 +49,7 @@
         </div>
         <button class="hub-chip" id="btn-collection" aria-label="收藏馆">📦 <span id="hub-col-count">0</span></button>
         <button class="hub-chip" id="hub-sign" aria-label="签到">📅 <span id="hub-sign-label">签到</span></button>
+        <button class="hub-chip hidden" id="guardian-badge" aria-label="未成年人保护模式">🛡 保护</button>
       </div>
 
       <!-- 今日挑战主横幅（第 107 轮引入，第 110 轮升为渐变大横幅） -->
@@ -103,6 +104,7 @@
       <div class="sec-title"><span>设置</span></div>
       <div class="setting-row" id="row-to-skins"><span>🎨 主题皮肤</span><span class="sec-more" id="active-skin-name">›</span></div>
       <div class="setting-row" id="row-audio"><span>🔊 音效</span><span class="badge" id="audio-toggle">开</span></div>
+      <div class="setting-row" id="row-guardian"><span>🛡 未成年人保护模式</span><span class="sec-more" id="guardian-state">未开启 ›</span></div>
       <!-- 第 93 轮：统计收成双入口（游戏统计独立页 + 金币统计双标签） -->
       <div class="sec-title" style="margin: 16px 2px 8px;"><span>📊 统计</span></div>
       <div class="setting-row" id="row-stats"><span>🎮 游戏统计</span><span class="sec-more" id="row-stats-sum">暂无记录 ›</span></div>
@@ -909,6 +911,14 @@
     <div class="prompt hidden" id="wdg-ov"></div>
   </div>
 
+  <!-- 未成年人保护模式弹层（C1 设置密码 / C2 管理面板 / C4 退出验证） -->
+  <div class="prompt hidden" id="guardian-dialog">
+    <div class="big" id="gd-title"></div>
+    <div class="sub" id="gd-sub"></div>
+    <div id="gd-body"></div>
+    <div class="row" id="gd-actions"></div>
+  </div>
+
   <!-- 通用关卡提示（闯关模式：继续/重新开始/取消） -->
   <div class="prompt hidden" id="lvlp-dialog">
     <div class="big" id="lvlp-title">第 1 关</div>
@@ -935,6 +945,7 @@
 
 <script src="js/storage.js?v=2.1"></script>
 <script src="js/audio.js?v=2.1"></script>
+<script src="js/guardian.js?v=2.1"></script>
 <script src="js/coins.js?v=2.1"></script>
 <script src="js/poem-data.js?v=2.1"></script>
 <script src="js/poem.js?v=2.1"></script>

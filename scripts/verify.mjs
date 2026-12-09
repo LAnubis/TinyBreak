@@ -2264,9 +2264,95 @@ try {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }
 
+  /* ── guardian（未成年人保护模式：设密两遍/开关隐藏/错密码拒退/退出清密/重启持久） ── */
+  try {
+    // 幂等：先重置保护状态（防上次运行残留）
+    await evalExpr(cdp, `(() => { window.TBStorage.set('tinybreak.guardian', JSON.stringify({ enabled: false, pin: '', hidden: {} })); return true; })()`);
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gamebox && !!window.Guardian', 15000);
+    await sleep(250);
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
+    await sleep(150);
+    await click(cdp, '#row-guardian');
+    await sleep(200);
+    // C1 两次密码不一致 → 拒绝开启
+    await evalExpr(cdp, `(() => { document.getElementById('gd-pin1').value = '1234'; document.getElementById('gd-pin2').value = '1235'; return true; })()`);
+    await click(cdp, '#gd-ok');
+    await sleep(150);
+    const gdReject = await evalExpr(cdp, `document.getElementById('guardian-dialog') && !document.getElementById('guardian-dialog').classList.contains('hidden') && (document.getElementById('gd-pin2') != null)`);
+    // C1 设密一致 → 开启 → C2 管理面板（10 行）
+    await evalExpr(cdp, `(() => { document.getElementById('gd-pin1').value = '1234'; document.getElementById('gd-pin2').value = '1234'; return true; })()`);
+    await click(cdp, '#gd-ok');
+    await sleep(250);
+    const gdManage = await evalExpr(cdp, `({ rows: document.querySelectorAll('#gd-body .gd-row').length, exit: !!document.getElementById('gd-exit') })`);
+    // C2 开关 word + suika 两款（草稿态，保存前不生效）→ 点保存生效
+    await click(cdp, '#gd-body .gd-switch[data-game="word"]');
+    await sleep(120);
+    await click(cdp, '#gd-body .gd-switch[data-game="suika"]');
+    await sleep(150);
+    const gdDraftOnly = await evalExpr(cdp, `!window.Guardian.isGameHidden('word') && !window.Guardian.isGameHidden('suika')`);
+    await click(cdp, '#gd-save');
+    await sleep(250);
+    // C3 全局隐藏：首页无卡/徽章出现/每日挑战跳过/成就隐藏
+    const gdHidden = await evalExpr(cdp, `(() => {
+      document.getElementById('guardian-dialog').classList.add('hidden');
+      window.__gamebox.showView('hub');
+      return {
+        home: [...document.querySelectorAll('#game-grid .game-card')].map((c) => c.dataset.game || '').filter(Boolean),
+        badge: !document.getElementById('guardian-badge').classList.contains('hidden'),
+        dailyGame: window.Coins.dailyChallengeInfo().game,
+      };
+    })()`);
+    await sleep(150);
+    const gdAch = await evalExpr(cdp, `(() => {
+      window.__gamebox.switchTab('achievements');
+      return !document.getElementById('ach-list').textContent.includes('单词秘境');
+    })()`);
+    // 重启持久
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gamebox && !!window.Guardian', 15000);
+    await sleep(300);
+    const gdPersist = await evalExpr(cdp, `window.Guardian.isEnabled() && window.Guardian.isGameHidden('word') && window.Guardian.isGameHidden('suika')`);
+    // C4 错密码拒退 → 正确密码退出 → 密码清空（再进须重设）
+    await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
+    await click(cdp, '#row-guardian');
+    await sleep(200);
+    await click(cdp, '#gd-exit');
+    await sleep(200);
+    await evalExpr(cdp, `(() => { document.getElementById('gd-pin1').value = '9999'; return true; })()`);
+    await click(cdp, '#gd-ok');
+    await sleep(150);
+    const gdRejectExit = await evalExpr(cdp, `window.Guardian.isEnabled()`);
+    await evalExpr(cdp, `(() => { document.getElementById('gd-pin1').value = '1234'; return true; })()`);
+    await click(cdp, '#gd-ok');
+    await sleep(250);
+    const gdAfter = await evalExpr(cdp, `(() => ({
+      enabled: window.Guardian.isEnabled(),
+      pinGone: !window.Guardian.pinMatch('1234'),
+      unhidden: !window.Guardian.isGameHidden('word') && !window.Guardian.isGameHidden('suika'),
+      rowText: (document.getElementById('guardian-state') || {}).textContent || '',
+    }))()`);
+    await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');   // 收尾回 hub 面板，不给后续用例留坑
+    const ok = gdReject && gdManage.rows === 10 && gdManage.exit
+      && gdDraftOnly
+      && gdHidden.badge && !gdHidden.home.includes('word') && !gdHidden.home.includes('suika')
+      && gdHidden.dailyGame !== 'word' && gdHidden.dailyGame !== 'suika'
+      && gdAch && gdPersist && gdRejectExit
+      && !gdAfter.enabled && gdAfter.pinGone && gdAfter.unhidden && gdAfter.rowText.includes('未开启');
+    record('guardian', 'guardian', '未成年人保护模式：两遍设密/10 款开关草稿+保存/全局隐藏（首页·成就·每日）/错密码拒退/退出清密/重启持久', ok ? 'PASS' : 'FAIL',
+      { rejectMismatch: gdReject, manage: gdManage, draftOnly: gdDraftOnly, hidden: gdHidden, achHidden: gdAch, persist: gdPersist, rejectExit: gdRejectExit, after: gdAfter });
+  } catch (e) {
+    try { await evalExpr(cdp, `(() => { const d = document.getElementById('guardian-dialog'); if (d) d.classList.add('hidden'); if (window.__gamebox) { window.__gamebox.showView('hub'); window.__gamebox.switchTab('hub'); } return true; })()`); } catch (_) { /* 清理尽力而为 */ }
+    record('guardian', 'guardian', '未成年人保护模式', 'FAIL', { error: String(e) });
+  }
+
   /* ── navigation（全部返回键：真机安全区问题曾致 2048 选玩法页返回失效） ── */
   try {
-    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    // 起点必须回到 hub 面板（此前用例可能停在设置/统计子面板，隐藏面板元素坐标全 0 会让真实点击误触发）
+    await evalExpr(cdp, 'window.__gamebox.showView("hub"); window.__gamebox.switchTab("hub");');
     await sleep(150);
     const steps = [];
     const enterAndBack = async (entrySel, backSel, expectView, innerSel) => {
