@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>数独 · 游戏自带背景设计图（现状 / 墨蓝书房 / 黑板教室 / 暖纸书桌）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1635px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden; }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: #e8607d; padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 18px 18px 0; }
+  .back { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+  .game-title { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+  .scores { display: flex; gap: 8px; margin: 12px 16px 0; }
+  .sbox { flex: 1; border-radius: 12px; padding: 7px 4px; text-align: center; }
+  .sbox b { display: block; font-size: 8.5px; font-weight: 700; opacity: .7; }
+  .sbox strong { font-size: 15px; }
+
+  /* ── 数独盘 ── */
+  .sboard { display: grid; grid-template-columns: repeat(9, 1fr); width: 330px; margin: 14px auto 0; border-radius: 10px; overflow: hidden; }
+  .sq { height: 36.6px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; position: relative; }
+  .sq.g { font-weight: 900; }
+  .sq.u { font-weight: 700; }
+  .sq.err { color: #e5484d; }
+  .pad { display: flex; gap: 5px; width: 330px; margin: 14px auto 0; }
+  .pk { flex: 1; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; }
+  .actions { position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 9px; }
+  .abtn { flex: 1; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 900; }
+  .cap { position: absolute; left: 18px; right: 18px; text-align: center; font-size: 10.5px; font-weight: 800; }
+
+  /* ① 现状：主题令牌 */
+  .plain { background: linear-gradient(180deg, #f7fbff, #edf4fb); color: #243447; }
+  .plain .back { background: #fff; border: 1.5px solid #d4e0ec; color: #2f6fdb; }
+  .plain .sbox { background: #fff; border: 1.5px solid #dce7f2; color: #243447; }
+  .plain .sboard { background: #fff; border: 1.5px solid #d4e0ec; }
+  .plain .sq { background: #fff; border: .5px solid #d4e0ec; color: #243447; }
+  .plain .sq.g { color: #243447; }
+  .plain .sq.u { color: #2f6fdb; }
+  .plain .sq.sel { background: #e8f0f9; }
+  .plain .sq.same { background: #f2f7fc; }
+  .plain .pk { background: #fff; border: 1.5px solid #d4e0ec; color: #243447; }
+  .plain .abtn { background: #fff; border: 1.5px solid #d4e0ec; color: #243447; }
+  .plain .abtn.pri { background: #2f6fdb; color: #fff; border-color: transparent; }
+
+  /* ② 方案 A 墨蓝书房 */
+  .ink { background: radial-gradient(640px 300px at 85% -8%, rgba(90,130,220,.3), transparent 60%), linear-gradient(180deg, #1c2c4e 0%, #142138 60%, #0d1728 100%); color: #eaf1ff; }
+  .ink .back { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #b9cdf5; }
+  .ink .sbox { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .ink .sboard { background: #fdfbf4; border: 3px solid #d9b25c; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .ink .sq { background: #fdfbf4; border: .5px solid #c8bfa4; color: #1c2c4e; }
+  .ink .sq.g { color: #16233d; }
+  .ink .sq.u { color: #2563c9; }
+  .ink .sq.err { color: #e5484d; }
+  .ink .sq.sel { background: #f6e3ae; }
+  .ink .sq.same { background: #f8efd2; }
+  .ink .pk { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eaf1ff; }
+  .ink .abtn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eaf1ff; }
+  .ink .abtn.pri { background: linear-gradient(135deg,#d9b25c,#b8860b); color: #221703; border: 0; }
+
+  /* ③ 方案 B 黑板教室 */
+  .chalk { background: linear-gradient(180deg, #33463c 0%, #26382f 55%, #1b2b23 100%); color: #eef7f0; }
+  .chalk .back { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #cfe8d5; }
+  .chalk .sbox { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .chalk .sboard { background: #1e3129; border: 3px solid #c9a86a; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .chalk .sq { background: #1e3129; border: .5px solid rgba(238,247,240,.28); color: #f4fbf6; }
+  .chalk .sq.g { color: #fff; }
+  .chalk .sq.u { color: #8fe3ff; }
+  .chalk .sq.err { color: #ff8a8a; }
+  .chalk .sq.sel { background: rgba(255, 216, 120, .3); }
+  .chalk .sq.same { background: rgba(255, 216, 120, .14); }
+  .chalk .pk { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eef7f0; }
+  .chalk .abtn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eef7f0; }
+  .chalk .abtn.pri { background: #f4d06f; color: #221703; border: 0; }
+
+  /* ④ 方案 C 暖纸书桌 */
+  .paper { background: linear-gradient(180deg, #f3e7cf 0%, #e9d6b2 55%, #dcc092 100%); color: #4a3b28; }
+  .paper .back { background: #fffdf6; border: 1.5px solid #c9ab7c; color: #8a5a2e; }
+  .paper .sbox { background: #fffdf6; border: 1.5px solid #c9ab7c; }
+  .paper .sboard { background: #fffdf6; border: 3px solid #8a5a2e; box-shadow: 0 12px 28px rgba(90,55,20,.25); }
+  .paper .sq { background: #fffdf6; border: .5px solid #cbb894; color: #4a3b28; }
+  .paper .sq.g { color: #2f2314; }
+  .paper .sq.u { color: #2563c9; }
+  .paper .sq.err { color: #c23b28; }
+  .paper .sq.sel { background: #f7e2ac; }
+  .paper .sq.same { background: #faedd0; }
+  .paper .pk { background: #fffdf6; border: 1.5px solid #c9ab7c; color: #4a3b28; }
+  .paper .abtn { background: #fffdf6; border: 1.5px solid #c9ab7c; color: #4a3b28; }
+  .paper .abtn.pri { background: #8a5a2e; color: #ffe3b8; border: 0; }
+</style>
+</head>
+<body>
+
+<!-- ① 现状 -->
+<div class="frame plain">
+  <div class="vlabel">① 现状 · 浅色主题灰蒙蒙</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">数独</div></div>
+  <div class="scores">
+    <div class="sbox"><b>难度</b><strong>困难</strong></div>
+    <div class="sbox"><b>用时</b><strong>04:12</strong></div>
+    <div class="sbox"><b>错误</b><strong>1 / 3</strong></div>
+    <div class="sbox"><b>金币</b><strong>+0</strong></div>
+  </div>
+  <div class="sboard">
+    <div class="sq g">5</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq g">5</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq g">9</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div>
+    <div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">3</div>
+    <div class="sq g">4</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">8</div><div class="sq">·</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div>
+    <div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div>
+    <div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq g">8</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">4</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">5</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq g">9</div>
+  </div>
+  <div class="pad">
+    <div class="pk">1</div><div class="pk">2</div><div class="pk">3</div><div class="pk">4</div><div class="pk">5</div><div class="pk">6</div><div class="pk">7</div><div class="pk">8</div><div class="pk">9</div>
+  </div>
+  <div class="cap" style="bottom:84px; color:#c23b28">▲ 盘面/格线/按键全是同色系淡灰，白底上层次全无、格界难辨</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn">💡 提示</div><div class="abtn pri">检查</div></div>
+</div>
+
+<!-- ② 方案 A 墨蓝书房 -->
+<div class="frame ink">
+  <div class="vlabel">② 方案 A · 墨蓝书房</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">数独</div></div>
+  <div class="scores">
+    <div class="sbox"><b>难度</b><strong>困难</strong></div>
+    <div class="sbox"><b>用时</b><strong>04:12</strong></div>
+    <div class="sbox"><b>错误</b><strong>1 / 3</strong></div>
+    <div class="sbox"><b>金币</b><strong>+0</strong></div>
+  </div>
+  <div class="sboard">
+    <div class="sq g">5</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq g">5</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq g">9</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div>
+    <div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">3</div>
+    <div class="sq g">4</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">8</div><div class="sq u sel">6</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div>
+    <div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div>
+    <div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq g">8</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">4</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">5</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq u err">6</div><div class="sq">·</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq g">9</div>
+  </div>
+  <div class="pad">
+    <div class="pk">1</div><div class="pk">2</div><div class="pk">3</div><div class="pk">4</div><div class="pk">5</div><div class="pk">6</div><div class="pk">7</div><div class="pk">8</div><div class="pk">9</div>
+  </div>
+  <div class="cap" style="bottom:84px; color:#b9cdf5">深夜蓝书房 + 米白纸盘金框 · 题面墨黑/作答蓝/错误红 · 选中金格</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn">💡 提示</div><div class="abtn pri">检查</div></div>
+</div>
+
+<!-- ③ 方案 B 黑板教室 -->
+<div class="frame chalk">
+  <div class="vlabel">③ 方案 B · 黑板教室</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">数独</div></div>
+  <div class="scores">
+    <div class="sbox"><b>难度</b><strong>困难</strong></div>
+    <div class="sbox"><b>用时</b><strong>04:12</strong></div>
+    <div class="sbox"><b>错误</b><strong>1 / 3</strong></div>
+    <div class="sbox"><b>金币</b><strong>+0</strong></div>
+  </div>
+  <div class="sboard">
+    <div class="sq g">5</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq g">5</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq g">9</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div>
+    <div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">3</div>
+    <div class="sq g">4</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">8</div><div class="sq u sel">6</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div>
+    <div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div>
+    <div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq g">8</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">4</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">5</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq u err">6</div><div class="sq">·</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq g">9</div>
+  </div>
+  <div class="pad">
+    <div class="pk">1</div><div class="pk">2</div><div class="pk">3</div><div class="pk">4</div><div class="pk">5</div><div class="pk">6</div><div class="pk">7</div><div class="pk">8</div><div class="pk">9</div>
+  </div>
+  <div class="cap" style="bottom:84px; color:#cfe8d5">墨绿黑板 + 金框粉笔盘 · 题面白/作答浅蓝/错误红 · 黄色选中</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn">💡 提示</div><div class="abtn pri">检查</div></div>
+</div>
+
+<!-- ④ 方案 C 暖纸书桌 -->
+<div class="frame paper">
+  <div class="vlabel">④ 方案 C · 暖纸书桌</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">数独</div></div>
+  <div class="scores">
+    <div class="sbox"><b>难度</b><strong>困难</strong></div>
+    <div class="sbox"><b>用时</b><strong>04:12</strong></div>
+    <div class="sbox"><b>错误</b><strong>1 / 3</strong></div>
+    <div class="sbox"><b>金币</b><strong>+0</strong></div>
+  </div>
+  <div class="sboard">
+    <div class="sq g">5</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq g">5</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq g">9</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div>
+    <div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">3</div>
+    <div class="sq g">4</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">8</div><div class="sq u sel">6</div><div class="sq g">3</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">1</div>
+    <div class="sq g">7</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">6</div>
+    <div class="sq">·</div><div class="sq g">6</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">2</div><div class="sq g">8</div><div class="sq">·</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">4</div><div class="sq g">1</div><div class="sq g">9</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">5</div>
+    <div class="sq">·</div><div class="sq">·</div><div class="sq u err">6</div><div class="sq">·</div><div class="sq g">8</div><div class="sq">·</div><div class="sq">·</div><div class="sq g">7</div><div class="sq g">9</div>
+  </div>
+  <div class="pad">
+    <div class="pk">1</div><div class="pk">2</div><div class="pk">3</div><div class="pk">4</div><div class="pk">5</div><div class="pk">6</div><div class="pk">7</div><div class="pk">8</div><div class="pk">9</div>
+  </div>
+  <div class="cap" style="bottom:84px; color:#7a5227">暖木桌 + 奶油纸盘棕框 · 题面墨棕/作答蓝/错误红 · 蜜糖选中</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn">💡 提示</div><div class="abtn pri">检查</div></div>
+</div>
+
+</body>
+</html>

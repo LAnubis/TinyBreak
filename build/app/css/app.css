@@ -1021,6 +1021,53 @@ html, body {
 #view-game #mode-context, #view-game #g2-skills .mcard {
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #eef0ff;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   数独 · 游戏自带「墨蓝书房」（2026-12-09 拍板方案 A，与 App 主题解耦）
+   根因同 2048/清泉分流：盘面/格线/按键同色系淡灰，浅色主题灰蒙蒙。
+   米白纸盘金框 + 语义数字色（题面墨/作答蓝/错误红/选中金）全固定。
+   ═══════════════════════════════════════════════════════════════ */
+#view-sudokugame {
+  background:
+    radial-gradient(640px 300px at 85% -8%, rgba(90, 130, 220, .3), transparent 60%),
+    linear-gradient(180deg, #1c2c4e 0%, #142138 60%, #0d1728 100%) !important;
+  color: #eaf1ff;
+  height: 100%; min-height: 0;
+}
+#view-sudokugame .game-title { color: #eaf1ff; }
+#view-sudokugame .scores .score-box {
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; color: #eaf1ff;
+}
+#view-sudokugame .scores .score-box b { color: rgba(234, 241, 255, .65); }
+#view-sudokugame .scores .score-box strong { color: #eaf1ff; }
+#view-sudokugame #sd-errors.bad { color: #ff8a8a; }
+#view-sudokugame #sd-board {
+  background: #cbb894; border: 3px solid #d9b25c; box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}   /* 盘底=格线色：2px 间隙自然显形为米色格线，宫分界另用深棕加粗 */
+#view-sudokugame .sd-cell { background: #fdfbf4; }
+#view-sudokugame .sd-cell:nth-child(9n + 3),
+#view-sudokugame .sd-cell:nth-child(9n + 6) { border-right-color: #8a7040; }
+#view-sudokugame .sd-cell:nth-child(n + 19):nth-child(-n + 27),
+#view-sudokugame .sd-cell:nth-child(n + 46):nth-child(-n + 54) { border-bottom-color: #8a7040; }
+#view-sudokugame .sd-val { color: #2563c9; }
+#view-sudokugame .sd-cell.given .sd-val { color: #16233d; }
+#view-sudokugame .sd-cell.error .sd-val { color: #e5484d; }
+#view-sudokugame .sd-cell.error { background: rgba(229, 72, 77, .16); }
+#view-sudokugame .sd-cell.hl { background: #f2ead2; }
+#view-sudokugame .sd-cell.same { background: #f8efd2; }
+#view-sudokugame .sd-cell.sel { background: #f6e3ae; }
+#view-sudokugame .sd-cell.sel .sd-val { color: #16233d; }
+#view-sudokugame .sd-note span { color: #8a7a55; }
+#view-sudokugame .sd-pad button {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #eaf1ff;
+}
+#view-sudokugame .actions button {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #eaf1ff; box-shadow: none;
+}
+#view-sudokugame .actions button.primary {
+  background: linear-gradient(135deg, #d9b25c, #b8860b); color: #221703; border-color: transparent;
+}
+#view-sudokugame .actions button.on { background: #d9b25c; color: #221703; border-color: transparent; }
 /* 皮肤选择器（飞机/水果皮肤卡片复用） */
 .ws-style {
   flex: 1 1 44%; min-width: 140px; display: flex; align-items: center; gap: 12px;
