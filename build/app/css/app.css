@@ -1727,60 +1727,75 @@ html, body {
 
 /* ═══════════════════════════════════════════════════════════════
    电子木鱼（2026-12-09 拍板：自动敲击 3s/次 + 点鱼手动 +1 · 纯娱乐统计）
-   首页：今日挑战横幅压短，右侧敲木鱼组件（功德+1 持续上冒）
+   V2 改版：浅底等高白卡（与页面底色一致）+ 敲棒/鱼摆/飘字三重循环动画
    ═══════════════════════════════════════════════════════════════ */
 .muyu-row { display: flex; gap: 9px; align-items: stretch; }
-.muyu-row .daily-challenge { flex: 1.55; min-width: 0; margin-bottom: 10px; }
+.muyu-row .daily-challenge { flex: 1.5; min-width: 0; margin-bottom: 10px; height: 76px; }
 .muyu-row .dc-fx { display: none; }          /* 压短后去掉大水印，保文字可读 */
+.muyu-row .dc-1 { font-size: 13px; }          /* V2：游戏名缩小，横幅不挤字 */
+.muyu-row .dc-k { font-size: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.muyu-row .dc-2 { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .muyu-widget {
-  position: relative; flex: 1; min-width: 0; overflow: hidden; cursor: pointer;
-  border: 0; border-radius: 16px; padding: 8px 8px 7px; text-align: center;
-  background: linear-gradient(160deg, #8b5a2b, #6b4220);
-  box-shadow: var(--panel-shadow); font-family: inherit;
+  position: relative; flex: 1; min-width: 0; height: 76px; overflow: visible; cursor: pointer;
+  border: 1.5px solid var(--panel-border); border-radius: 16px; padding: 0 10px;
+  background: var(--panel-bg); box-shadow: var(--panel-shadow); font-family: inherit;
+  display: flex; align-items: center; gap: 8px; color: var(--text);
 }
-.muyu-fish { width: 58px; height: 44px; display: block; margin: 2px auto 0; }
-.muyu-lb { display: block; font-size: 10.5px; font-weight: 900; color: #ffe3b8; margin-top: 1px; }
-.muyu-sub { display: block; font-size: 8px; color: #e8c48f; white-space: nowrap; }
-.muyu-floats, .muyu-floats2 { position: absolute; inset: 0; pointer-events: none; }
+.muyu-fishwrap { position: relative; width: 62px; height: 58px; flex: none; margin-top: -14px; }
+.muyu-fish { width: 62px; height: 52px; display: block; animation: muyuBob 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.muyu-hammer2 {
+  position: absolute; width: 32px; height: 32px; right: -2px; top: -8px;
+  transform-origin: 85% 15%; animation: muyuSwing 1.2s ease-in-out infinite;
+}
+.muyu-txt { min-width: 0; text-align: left; }
+.muyu-lb { display: block; font-size: 11.5px; font-weight: 900; color: #8b5a2b; }
+.muyu-sub { display: block; font-size: 8px; color: #b08b3c; white-space: nowrap; }
+/* 深色皮肤下木色文字改浅木色保对比 */
+[data-skin="a"] .muyu-lb, [data-skin="c"] .muyu-lb, [data-skin="e"] .muyu-lb, [data-skin="k"] .muyu-lb { color: #ffd7a0; }
+[data-skin="a"] .muyu-sub, [data-skin="c"] .muyu-sub, [data-skin="e"] .muyu-sub, [data-skin="k"] .muyu-sub { color: #e8c48f; }
+.muyu-floats, .muyu-floats2 { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .muyu-float {
-  position: absolute; top: 22px; font-size: 10.5px; font-weight: 900; color: #ffd166;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .35); white-space: nowrap;
-  animation: muyuRise 2.2s linear forwards;
+  position: absolute; top: -2px; font-size: 10px; font-weight: 900; color: #e8722c;
+  white-space: nowrap; animation: muyuRise 2s linear forwards;
 }
 .muyu-float2 {
   position: absolute; top: 60px; font-size: 15px; font-weight: 900; color: #e8722c; white-space: nowrap;
   animation: muyuRise 1.8s linear forwards;
 }
 @keyframes muyuRise {
-  0% { transform: translateY(14px) scale(.8); opacity: 0; }
+  0% { transform: translateY(12px) scale(.8); opacity: 0; }
   25% { opacity: 1; }
-  100% { transform: translateY(-30px) scale(1.05); opacity: 0; }
+  100% { transform: translateY(-26px) scale(1.05); opacity: 0; }
 }
-/* ── 木鱼弹窗（.muyu-card 挂在 .prompt 全屏遮罩内；深木卡在任何皮肤下都清晰） ── */
+/* 敲棒 1.2s 循环摆动敲击 + 鱼身受击轻摆（同频） */
+@keyframes muyuSwing {
+  0%, 100% { transform: rotate(10deg); }
+  35% { transform: rotate(42deg); }
+  55% { transform: rotate(18deg); }
+}
+@keyframes muyuBob {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-4deg); }
+  60% { transform: rotate(2deg); }
+}
+/* ── 木鱼弹窗（V2 浅色版：.muyu-card 挂在 .prompt 全屏遮罩内，随皮肤令牌走） ── */
 .muyu-card {
   width: min(340px, 86vw); padding: 18px 16px 14px; text-align: center;
-  background: linear-gradient(160deg, #32220f, #241708);
-  border: 1.5px solid rgba(255, 215, 160, .35); border-radius: 22px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .4);
+  background: var(--panel-bg); border: 1.5px solid var(--panel-border); border-radius: 22px;
+  box-shadow: var(--panel-shadow); color: var(--text);
 }
-.muyu-title { font-size: 17px; font-weight: 900; letter-spacing: 1px; color: #ffd166; }
-.muyu-subtitle { font-size: 10px; color: #d9b98c; margin-top: 4px; }
+.muyu-title { font-size: 17px; font-weight: 900; letter-spacing: 1px; color: var(--accent-solid); }
+.muyu-subtitle { font-size: 10px; color: var(--text-dim); margin-top: 4px; }
 .muyu-stage { position: relative; height: 218px; }
 .muyu-fishbtn {
   display: block; margin: 44px auto 0; width: 190px; height: 150px;
   border: 0; background: none; padding: 0; cursor: pointer;
 }
-.muyu-fishbtn svg { width: 100%; height: 100%; }
+.muyu-fishbtn svg { width: 100%; height: 100%; animation: muyuBob 1.2s ease-in-out infinite; transform-origin: 50% 90%; }
 .muyu-fishbtn:active { transform: scale(.96); }
 .muyu-hammer {
-  position: absolute; width: 66px; height: 66px; right: 58px; top: 12px;
-  transform: rotate(18deg); transform-origin: 80% 20%;
-}
-.muyu-hammer.knock { animation: muyuKnock .32s ease; }
-@keyframes muyuKnock {
-  0% { transform: rotate(18deg); }
-  45% { transform: rotate(46deg); }
-  100% { transform: rotate(18deg); }
+  position: absolute; width: 62px; height: 62px; right: 62px; top: 18px;
+  transform-origin: 85% 15%; animation: muyuSwing 1.2s ease-in-out infinite;
 }
 .muyu-impact { position: absolute; left: 56%; top: 66px; width: 52px; height: 26px; opacity: 0; }
 .muyu-impact.show { animation: muyuFx .32s ease; }
@@ -1789,12 +1804,15 @@ html, body {
   40% { opacity: 1; transform: scale(1.05); }
   100% { opacity: 0; transform: scale(1.15); }
 }
-.muyu-taphint { position: absolute; left: 0; right: 0; bottom: 2px; font-size: 10px; font-weight: 800; color: #ffb26b; }
-.muyu-stats { display: flex; gap: 9px; margin: 8px 0 2px; }
-.mstat { flex: 1; border-radius: 13px; padding: 10px 6px; border: 1.5px solid rgba(255, 209, 102, .35); background: rgba(255, 209, 102, .12); }
-.mstat .lb { font-size: 9px; color: #e8c48f; }
-.mstat .v { font-size: 19px; font-weight: 900; color: #ffd166; margin-top: 2px; }
+.muyu-taphint { text-align: center; font-size: 10px; font-weight: 800; color: #e8722c; margin-top: -4px; }
+.muyu-stats { display: flex; gap: 9px; margin: 10px 0 2px; }
+.mstat { flex: 1; border-radius: 13px; padding: 10px 6px; border: 1.5px solid #f0d9a0; background: #fff8e7; }
+.mstat .lb { font-size: 9px; color: #b08b3c; }
+.mstat .v { font-size: 19px; font-weight: 900; color: #c27a12; margin-top: 2px; }
 .muyu-card .row { margin-top: 12px; }
-.muyu-card .row button { background: #6b4220; color: #ffe3b8; border-radius: 999px; }
-.muyu-card .row button.primary { background: #ffd166; color: #4a3200; box-shadow: none; }
-.muyu-fine { font-size: 8.5px; color: #a98c62; margin-top: 10px; }
+.muyu-card .row button {
+  background: var(--btn-ghost-bg); color: var(--btn-ghost-ink);
+  border: 1.5px solid var(--btn-ghost-border); border-radius: 999px;
+}
+.muyu-card .row button.primary { background: #8b5a2b; color: #ffe3b8; border-color: #8b5a2b; box-shadow: none; }
+.muyu-fine { font-size: 8.5px; color: var(--text-dim); opacity: .75; margin-top: 10px; }

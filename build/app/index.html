@@ -64,15 +64,23 @@
         <div class="daily-challenge dc-ribbon" id="daily-challenge"></div>
         <button class="muyu-widget" id="muyu-widget" aria-label="敲木鱼">
           <span class="muyu-floats" id="muyu-floats"></span>
-          <svg class="muyu-fish" viewBox="0 0 120 92" aria-hidden="true">
-            <defs><linearGradient id="muyu-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
-            <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#muyu-wd)"/>
-            <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
-            <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
-            <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
-          </svg>
-          <span class="muyu-lb">敲木鱼</span>
-          <span class="muyu-sub" id="muyu-sub">今日 +0 · 总 0</span>
+          <span class="muyu-fishwrap">
+            <svg class="muyu-fish" viewBox="0 0 120 92" aria-hidden="true">
+              <defs><linearGradient id="muyu-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+              <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#muyu-wd)"/>
+              <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+              <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+              <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+            </svg>
+            <svg class="muyu-hammer2" viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="34" y="18" width="12" height="52" rx="6" fill="#8b5a2b" stroke="#6b4220" stroke-width="3" transform="rotate(28 40 40)"/>
+              <circle cx="24" cy="24" r="13" fill="#c08a52" stroke="#8b5a2b" stroke-width="4"/>
+            </svg>
+          </span>
+          <span class="muyu-txt">
+            <span class="muyu-lb">敲木鱼</span>
+            <span class="muyu-sub" id="muyu-sub">今日 +0 · 总 0</span>
+          </span>
         </button>
       </div>
       <!-- 本周战绩（第 110 轮 C 案）：盘数/时长/金币 + 战报按钮 -->
