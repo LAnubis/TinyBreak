@@ -509,42 +509,40 @@
   /* ═══════ 题型训练 UI ═══════ */
   let train = null;   // {typeId, typeName, idx, score, streak, firstTry, wrongThisQ, q, rng}
 
-  function renderTypesGrid() {
+  /** 题型选择宫格（2026-12-09 改版：外层四入口 → 本页按模式二选一）
+   *  mode: 'set' = 题型训练（每组 10 题）；'endless' = 题型无尽训练（3 命制） */
+  let typesMode = 'set';
+  function renderTypesGrid(mode) {
+    if (mode === 'set' || mode === 'endless') typesMode = mode;
     const grid = $('mth-types-grid');
     if (!grid) return;
+    const endless = typesMode === 'endless';
+    const set = (id, v) => { const n = $(id); if (n) n.textContent = v; };
+    set('mth-types-title', endless ? '题型无尽训练' : '题型训练');
+    set('mth-types-h1', endless ? '选一种题型开始无尽挑战' : '选一种数学思维开始训练');
+    set('mth-types-h2', endless ? '3 命制' : '每组 10 题');
+    set('mth-types-fine', endless
+      ? '答错扣 1 命看讲解跳下一题 · 难度随题数递进（每 5 题一档） · 纪录最长连对 / 最多题数'
+      : '同一题型一组 10 题由易到难 · 答错可重做本题');
     grid.innerHTML = '';
-    // 混合无尽大横幅（二十类随机轮换 · 3 命制）
-    const eMixed = rec.endless.mixed || { bestStreak: 0, maxAnswered: 0 };
-    const mix = el('div', 'mth-mixed');
-    const mixTx = el('div', 'mth-mixed-tx');
-    mixTx.append(
-      el('div', 'mth-mixed-t1', '🔀 混合无尽'),
-      el('div', 'mth-mixed-t2', eMixed.bestStreak
-        ? `🏆 最长连对 ${eMixed.bestStreak} · 单局最多 ${eMixed.maxAnswered} 题`
-        : '二十类随机轮换 · 3 命制 · 冲最长连对'),
-    );
-    mix.append(mixTx, el('div', 'mth-mixed-go', '挑战 →'));
-    mix.addEventListener('click', () => startEndless('mixed'));
-    grid.appendChild(mix);
     const list = window.MathTypes.list;
     const v2From = list.findIndex((x) => x.id === 'schedule');
     for (const t of list) {
       if (t.id === 'pair') grid.appendChild(el('div', 'mth-grp', '基础十类 · v1'));
       if (t.id === 'schedule') grid.appendChild(el('div', 'mth-grp v2', '进阶十类 · v2'));
       const e = rec.endless[t.id];
-      const st = rec.typeBest[t.id] ? `🏆 最佳 ${rec.typeBest[t.id].toLocaleString('en-US')} · 正确率 ${Math.round((rec.typeAcc[t.id] || 0) * 100)}%` : '未开始';
-      const card = el('div', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : '') + (v2From >= 0 && list.indexOf(t) >= v2From ? ' v2' : ''));
+      const st = endless
+        ? (e ? `🏆 最长连对 ${e.bestStreak} · 单局最多 ${e.maxAnswered} 题` : '未挑战 · 3 命制')
+        : (rec.typeBest[t.id] ? `🏆 最佳 ${rec.typeBest[t.id].toLocaleString('en-US')} · 正确率 ${Math.round((rec.typeAcc[t.id] || 0) * 100)}%` : '未开始');
+      const card = el('div', 'mth-typecard' + (!endless && rec.typeSets[t.id] ? ' done' : '') + (v2From >= 0 && list.indexOf(t) >= v2From ? ' v2' : ''));
       card.dataset.type = t.id;
       card.append(
         el('div', 'mth-typecard-em', t.icon),
         el('div', 'mth-typecard-nm', t.name),
         el('div', 'mth-typecard-ds', t.desc),
-        el('div', 'mth-typecard-bs', st + (e ? ` · ♾ 连对 ${e.bestStreak}` : '')),
+        el('div', 'mth-typecard-bs', st),
       );
-      const eb = el('button', 'mth-ebtn', '♾ 无尽');
-      eb.addEventListener('click', (ev2) => { ev2.stopPropagation(); startEndless(t.id); });
-      card.appendChild(eb);
-      card.addEventListener('click', () => startTrain(t.id));
+      card.addEventListener('click', () => (endless ? startEndless(t.id) : startTrain(t.id)));
       grid.appendChild(card);
     }
   }
@@ -1009,7 +1007,9 @@
     const on = (id, fn) => { const n = $(id); if (n) n.addEventListener('click', fn); };
     on('mth-menu-back', () => hooks.onBackToHub && hooks.onBackToHub());
     on('mth-go-challenge', () => GameMath.enterChallenge());
-    on('mth-go-types', () => go('mathtypes'));
+    on('mth-go-mixed', () => startEndless('mixed'));
+    on('mth-go-endless', () => { renderTypesGrid('endless'); go('mathtypes'); });
+    on('mth-go-types', () => { renderTypesGrid('set'); go('mathtypes'); });
     on('mth-types-back', () => go('math'));
     on('mth-type-back', () => { renderTypesGrid(); go('mathtypes'); });
     on('mth-back', () => { persistRun(); go('math'); });

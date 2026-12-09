@@ -411,6 +411,16 @@
       <div><div class="t1">限时闯关</div><div class="t2">黑数配对消蓝色目标 · 时间池累计 · 无尽冲关</div></div>
       <div class="go">开始</div>
     </div>
+    <div class="mth-modecard purple" id="mth-go-mixed">
+      <div class="em">🔀</div>
+      <div><div class="t1">混合无尽</div><div class="t2">二十类随机轮换 · 3 命制 · 冲最长连对</div></div>
+      <div class="go">挑战</div>
+    </div>
+    <div class="mth-modecard teal" id="mth-go-endless">
+      <div class="em">♾</div>
+      <div><div class="t1">题型无尽训练</div><div class="t2">任选一类 · 3 命制 · 难度随题数递进</div></div>
+      <div class="go">进入</div>
+    </div>
     <div class="mth-modecard red" id="mth-go-types">
       <div class="em">📐</div>
       <div><div class="t1">题型训练</div><div class="t2">二十类数学思维 · 每组 10 题 · 即时讲解</div></div>
@@ -421,7 +431,7 @@
       <div class="mth-rec"><div class="lb">⭐ 闯关最高分</div><div class="v" id="mth-rec-score">—</div></div>
       <div class="mth-rec"><div class="lb">📚 训练完成</div><div class="v" id="mth-rec-types">0 / 20 类</div></div>
     </div>
-    <div class="mth-fine">每关未用完的时间自动累计到下一关 · 撤销免费<br>提示 3 金币 · 重排 5 金币 · 除法只算整除</div>
+    <div class="mth-fine">每关未用完的时间自动累计到下一关 · 撤销免费<br>提示 3 金币 · 重排 5 金币 · 除法只算整除 · 无尽模式 3 命制</div>
   </div>
 
   <!-- ═══════ 学好数学 · 限时闯关 ═══════ -->
@@ -469,12 +479,12 @@
   <div id="view-mathtypes" class="hidden">
     <header class="game-top">
       <button class="icon-btn" id="mth-types-back" aria-label="返回">‹</button>
-      <div class="game-title">题型训练</div>
+      <div class="game-title" id="mth-types-title">题型训练</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="mth-types-coin">0</span></div>
     </header>
-    <div class="mth-sec"><span>选一种数学思维开始训练</span><span>每组 10 题</span></div>
+    <div class="mth-sec"><span id="mth-types-h1">选一种数学思维开始训练</span><span id="mth-types-h2">每组 10 题</span></div>
     <div class="mth-typegrid" id="mth-types-grid"></div>
-    <div class="mth-fine">同一题型一组 10 题由易到难 · 答错可重做本题</div>
+    <div class="mth-fine" id="mth-types-fine">同一题型一组 10 题由易到难 · 答错可重做本题</div>
   </div>
 
   <!-- ═══════ 学好数学 · 题型对局 ═══════ -->

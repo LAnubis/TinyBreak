@@ -2469,7 +2469,7 @@ try {
     await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__math", 15000);
     await sleep(300);
     const mathRec = await evalExpr(cdp, `(() => { const r = window.__math.records(); return { types: Object.keys(r.typeSets).length, bestLevel: r.bestLevel, sets: r.sets }; })()`);
-    const mathOk = mathEntry.view && mathEntry.modes === 2 && mathEntry.recs === 3
+    const mathOk = mathEntry.view && mathEntry.modes === 4 && mathEntry.recs === 3
       && Array.isArray(mathTypes) && mathTypes.length === 20 && mathTypes.every((x) => x.genOk && x.passOk && x.rejectBad)
       && mathGen.bad === 0 && mathGen.unsolved === 0
       && mathUi.gameView && mathUi.tiles === 4 && mathUi.targets === 2 && mathSel === 1
@@ -2479,7 +2479,7 @@ try {
       && Array.isArray(mathTrain) && mathTrain.length === 20 && mathTrain.every((x) => x.badRejected && x.okScore && x.done && x.firstTry)
       && endlessOk
       && mathRec.types === 20 && mathRec.bestLevel >= 2 && mathRec.sets >= 20;
-    record('math', 'math', '学好数学：双模式入口/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/无尽三件套（配对命连对·单类扣命结算·混合轮换）/纪录持久化', mathOk ? 'PASS' : 'FAIL',
+    record('math', 'math', '学好数学：四入口（闯关/混合无尽/题型无尽/题型训练）/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/无尽三件套（配对命连对·单类扣命结算·混合轮换）/纪录持久化', mathOk ? 'PASS' : 'FAIL',
       { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, endless, records: mathRec });
   } catch (e) {
     record('math', 'math', '学好数学', 'FAIL', { error: String(e) });
