@@ -1,5 +1,7 @@
 # 🎮 碎片小盒 TinyBreak
 
+<p align="center"><img src="design/icons/export/master-1024.png" width="120" alt="碎片小盒 logo"></p>
+
 > 一个**完全离线**的小游戏合集 App —— 11 款精品小游戏，零广告、零内购、零外部请求，装上就能玩。
 >
 > Android ，进度本地持久化，卸载重装才清档。

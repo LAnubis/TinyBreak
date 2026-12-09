@@ -1540,6 +1540,9 @@ html, body {
    16~20px 圆角卡 + 1.5px 描边 + 剪贴投影（--panel-shadow）。
    ═══════════════════════════════════════════════════════════════ */
 
+/* ── 品牌位 logo（2026-12-09「百宝小盒」矢量定稿，替换 🎮 占位） ── */
+.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+
 /* p 皮肤：方格纸底纹的层尺寸 */
 [data-skin="p"] #app { background-size: 26px 26px, 26px 26px, cover; }
 
