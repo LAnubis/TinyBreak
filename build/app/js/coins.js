@@ -127,7 +127,10 @@
     { id: 'wd-boss', name: '屠龙者', desc: '击败龙骷领主', coins: 6, game: 'word', done: (s) => (s.word?.bosses ?? 0) >= 1 },
     { id: 'wd-floor30', name: '登顶秘境', desc: '到达第 30 层', coins: 12, game: 'word', done: (s) => (s.word?.bestFloor ?? 0) >= 30 },
     { id: 'wd-100', name: '百题斩', desc: '累计答对 100 题', coins: 8, game: 'word', done: (s) => (s.word?.correct ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.word?.correct ?? 0, 100), total: 100 }) },
-    { id: 'wd-master50', name: '词汇新秀', desc: '掌握 50 个单词', coins: 10, game: 'word', done: (s) => (s.word?.mastered ?? 0) >= 50, progress: (s) => ({ cur: Math.min(s.word?.mastered ?? 0, 50), total: 50 }) },
+    { id: 'wd-card30', name: '初集卡册', desc: '集齐 30 张单词卡', coins: 5, game: 'word', done: (s) => (s.word?.cards ?? 0) >= 30, progress: (s) => ({ cur: Math.min(s.word?.cards ?? 0, 30), total: 30 }) },
+    { id: 'wd-card100', name: '卡册小成', desc: '集齐 100 张单词卡', coins: 8, game: 'word', done: (s) => (s.word?.cards ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.word?.cards ?? 0, 100), total: 100 }) },
+    { id: 'wd-card300', name: '卡册大成', desc: '集齐 300 张单词卡', coins: 15, game: 'word', done: (s) => (s.word?.cards ?? 0) >= 300, progress: (s) => ({ cur: Math.min(s.word?.cards ?? 0, 300), total: 300 }) },
+    { id: 'wd-equipall', name: '装备收藏家', desc: '集齐全部 9 件装备', coins: 10, game: 'word', done: (s) => (s.word?.equips ?? 0) >= 9, progress: (s) => ({ cur: Math.min(s.word?.equips ?? 0, 9), total: 9 }) },
     { id: 'wd-chest10', name: '开箱能手', desc: '开启 10 个宝箱', coins: 5, game: 'word', done: (s) => (s.word?.chests ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.word?.chests ?? 0, 10), total: 10 }) },
     /* 收藏馆（第 107 轮；瓶中四景已随瓶身皮肤 2026-12-09 移除退役） */
     { id: 'collect-planes', name: '机库满员', desc: '集齐蓝天大战全部 9 款飞机皮肤', coins: 10, game: 'airfight', done: (s) => (s.airfight?.ownedSkins?.length ?? 1) >= 9, progress: (s) => ({ cur: Math.min(s.airfight?.ownedSkins?.length ?? 1, 9), total: 9 }) },

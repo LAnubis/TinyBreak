@@ -139,6 +139,18 @@ for name, mode, param in ITEMS:
         for j, t in enumerate(thumbs, 1):
             tiles.append((t, name.replace('word-fx-', 'fx-').replace('.png', '') + f'-{j}'))
 
+# ── 主题插画（B5 卡面背景）：raw/theme-*.png → 480 宽 ──
+import glob
+
+for src in sorted(glob.glob(os.path.join(RAW, 'theme-*.png'))):
+    name = os.path.basename(src)
+    dst = os.path.join(DST, name)
+    img = Image.open(src).convert('RGB')
+    w = 480
+    img = img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
+    img.save(dst, optimize=True)
+    print(f'{name}: theme bg {img.width}x{img.height} {os.path.getsize(dst) // 1024}KB')
+
 # ── 总预览拼图 ──
 if tiles:
     try:

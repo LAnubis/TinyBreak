@@ -86,6 +86,7 @@
       wrong: [],                   // 错词本（idx，最近在前）
       equip: { weapon: null, amulet: null, boots: null },
       bag: [],
+      owned: [],                   // B4 装备图鉴：曾获得的装备名（去重）
       hints: { date: '', free: 0 },
       meditate: { date: '', n: 0 },
       daily: { date: '', first: false },
@@ -116,6 +117,8 @@
     g.spells = S.stats.spells;
     g.bestFloor = Math.max(0, ...Object.values(S.progress));
     g.mastered = masteredCount();
+    g.cards = masteredCount();                 // B5 单词卡 = 掌握的词
+    g.equips = S.owned.length;                 // B4 装备图鉴收集数
     if (window.Coins.commitStats) window.Coins.commitStats();
   }
   load();
@@ -265,7 +268,9 @@
   /* ── 装备 ── */
   function genEquip(slot) {
     const base = CONFIG.equipPool[slot][rnd(CONFIG.equipPool[slot].length)];
-    return Object.assign({ slot }, base);
+    const it = Object.assign({ slot }, base);
+    if (!S.owned.includes(it.name)) S.owned.push(it.name);   // B4 图鉴登记
+    return it;
   }
   function equipStats() {
     const st = { atk: 0, crit: 0, counter: 0, dodge: 0, hp: 0 };
@@ -1010,9 +1015,11 @@
         ${slotCard('weapon', '⚔ 武器')}${slotCard('amulet', '📿 护符')}${slotCard('boots', '👢 靴子')}
         <div class="wd-eq-k">背包（点选装备）</div>
         <div class="wd-bag-list">${bag || '<div class="sub">背包空空 · 多打怪多开箱</div>'}</div>
+        <button class="wd-lr-wrong" id="wd-eq-to-gallery">📖 装备图鉴 <b>${S.owned.length} / 9</b> ›</button>
       </div>
       <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
+    $('#wd-eq-to-gallery').addEventListener('click', () => renderEquipGallery());
     ov.querySelectorAll('.wd-bag').forEach((b) => b.addEventListener('click', () => {
       window.TBAudio && window.TBAudio.play('tap');
       equipItem(S.bag[Number(b.dataset.i)]);
@@ -1022,6 +1029,31 @@
   function affixText(it) {
     const map = { atk: '攻击', crit: '暴击', counter: '反伤', dodge: '闪避', hp: '生命' };
     return Object.keys(map).filter((k) => it[k]).map((k) => `${map[k]} +${it[k]}`).join(' · ');
+  }
+
+  /* ── 装备图鉴（B4）：9 件收集，已拥有/未获得 ── */
+  function renderEquipGallery() {
+    const ov = $('#wd-ov');
+    ov.classList.remove('hidden');
+    const all = [];
+    for (const [slot, list] of Object.entries(CONFIG.equipPool)) {
+      for (const base of list) all.push(Object.assign({ slot }, base));
+    }
+    const cards = all.map((it) => {
+      const got = S.owned.includes(it.name);
+      const icon = it.slot === 'weapon' ? 'sword' : it.slot;
+      return `<div class="wd-cg-card wd-eq-g${got ? '' : ' lock'}">
+        <img class="wd-eq-ico" src="img/word/word-equip-${icon}.png" alt="">
+        <div class="wd-cg-m"><b>${got ? it.name : '？？？'}</b><small>${got ? affixText(it) : '未获得'}</small></div>
+      </div>`;
+    }).join('');
+    ov.innerHTML = `<div class="wd-modal">
+      <div class="big">📖 装备图鉴</div>
+      <div class="sub">收集进度 ${S.owned.length} / 9 · 战斗掉落 / 宝箱获得</div>
+      <div class="wd-cg-grid wd-eq-grid">${cards}</div>
+      <div class="sub">🏆 装备收藏家 · 集齐 9 件</div>
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
+    $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
   }
 
   /* ── 学习记录面板（B1）+ 称号阶梯（B2），对齐效果图 b12 ── */
@@ -1053,12 +1085,55 @@
       <div class="wd-lr-sec">词汇等级分布</div>
       ${bar('primary', '小学')}${bar('junior', '初中')}${bar('senior', '高中')}
       <div class="wd-cards">
+        <button class="wd-lr-wrong" id="wd-lr-to-cards">📇 单词卡册 <b>${masteredCount()} 张</b> ›</button>
         <button class="wd-lr-wrong" id="wd-lr-to-wrong">📖 错词本 <b>${S.wrong.length} 词</b> ›</button>
         <div class="wd-lr-days">⏳ 累计学习 <b>${st.daysPlayed}</b> 天</div>
       </div>
       <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
     $('#wd-lr-to-wrong').addEventListener('click', () => renderWrongBook());
+    $('#wd-lr-to-cards').addEventListener('click', () => renderCards());
+  }
+
+  /* ── 单词卡册（B5）：掌握即得卡，卡面=主题插画+词/音标/释义/掌握度 ── */
+  function themeArt(thIdx) {
+    const t = PACK.themes.find((x) => x.idx === thIdx);
+    return t ? `img/word/theme-${t.id}.png` : '';
+  }
+  function renderCards() {
+    const ov = $('#wd-ov');
+    ov.classList.remove('hidden');
+    const tab = renderCards.tab || 'primary';
+    const ids = byTier[tab];
+    const owned = ids.filter((i) => mget(i).lv >= CONFIG.masteryMax);
+    const shown = owned.slice(0, 120);
+    const cards = shown.map((i) => {
+      const w = WORDS[i];
+      const art = themeArt(w.th);
+      return `<div class="wd-cg-card"${art ? ` style="background-image:linear-gradient(180deg, rgba(13,17,34,.15), rgba(13,17,34,.88)), url('${art}')"` : ''}>
+        <div class="wd-cg-w">${w.w}</div><div class="wd-cg-ph">${w.ph}</div>
+        <div class="wd-cg-m">${w.pos} ${w.m}</div>
+        <div class="wd-bar"><i style="width:100%"></i></div>
+      </div>`;
+    }).join('');
+    const tabs = ['primary', 'junior', 'senior'].map((t) => {
+      const list = byTier[t];
+      const got = list.filter((i) => mget(i).lv >= CONFIG.masteryMax).length;
+      return `<button class="chip wd-cg-tab${t === tab ? ' on' : ''}" data-t="${t}">${TIER_NAME[t]} ${got}/${list.length}</button>`;
+    }).join('');
+    ov.innerHTML = `<div class="wd-modal">
+      <div class="big">📇 单词卡册</div>
+      <div class="sub">掌握 1 词得 1 卡 · 掌握度满 3 级即入册</div>
+      <div class="wd-cg-tabs">${tabs}</div>
+      <div class="wd-cg-grid">${cards || '<div class="sub">还没有单词卡 · 先去闯关掌握单词</div>'}</div>
+      ${owned.length > 120 ? `<div class="sub">仅显示前 120 张（共 ${owned.length} 张）</div>` : ''}
+      <div class="sub">🏆 集卡成就：30 / 100 / 300 张</div>
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
+    $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
+    ov.querySelectorAll('.wd-cg-tab').forEach((b) => b.addEventListener('click', () => {
+      renderCards.tab = b.dataset.t;
+      renderCards();
+    }));
   }
 
   /* ── 进出战斗页 ── */
@@ -1173,6 +1248,8 @@
         bestStreak: S.stats.bestStreak,
         daysPlayed: S.stats.daysPlayed,
         wrongCount: S.wrong.length,
+        cards: masteredCount(),
+        equips: S.owned.length,
         ladder: CONFIG.titles.map((t) => t.name),
       };
     },

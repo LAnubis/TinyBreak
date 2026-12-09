@@ -22,7 +22,10 @@ const MIN_COUNT = { primary: 500, junior: 280, senior: 250 };
 
 const lines = readFileSync(SRC, 'utf8').split(/\r?\n/);
 let tier = null;
+let theme = null;
+let themeIdx = 0;
 const words = [];
+const themes = [];       // { idx, id, name, tier }
 const errors = [];
 const seen = new Set();
 
@@ -36,6 +39,13 @@ function splitExample(raw) {
 for (const line of lines) {
   const part = line.match(/^## (第[一二三]部分)/);
   if (part) { tier = TIER_BY_PART[part[1]] || null; continue; }
+  const sec = line.match(/^### \d+\.\d+\s+(.+?)\s*$/);        // 主题小节（B5 卡面插画按主题配）
+  if (sec && tier) {
+    theme = sec[1].replace(/\s+/g, '');
+    themeIdx++;
+    themes.push({ idx: themeIdx, id: 't' + String(themeIdx).padStart(2, '0'), name: theme, tier });
+    continue;
+  }
   if (!tier || !line.startsWith('|')) continue;
   const cells = line.split('|').slice(1, -1).map((c) => c.trim());
   if (cells.length < 6) continue;
@@ -55,7 +65,7 @@ for (const line of lines) {
   if (seen.has(key)) { console.log(`  ⚠ 去重跳过：${tag}`); continue; }  // 同学段重复保首个
   seen.add(key);
   // single=false：代词组/形近组（含 / 或空格），只进词义题，不进拼写题
-  words.push({ w, ph, pos, m, u: u || '', ex, exCn, t: tier, single: !/[\s/]/.test(w) });
+  words.push({ w, ph, pos, m, u: u || '', ex, exCn, t: tier, single: !/[\s/]/.test(w), th: themeIdx });
 }
 
 const counts = { primary: 0, junior: 0, senior: 0 };
@@ -73,11 +83,12 @@ if (errors.length) {
 }
 
 const pack = {
-  version: 1,
+  version: 2,
   generatedAt: new Date().toISOString(),
   tiers: ['primary', 'junior', 'senior'],
   tierName: TIER_NAME,
   counts,
+  themes,
   words,
 };
 const js = `/* 本文件由 scripts/build-word-data.mjs 生成，勿手改。来源：data/words-src/小初高英语核心词汇详解.md */\nwindow.WordPack = ${JSON.stringify(pack)};\n`;

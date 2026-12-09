@@ -187,6 +187,25 @@
 .wd-lr-days { text-align: center; font-size: 11px; color: #9aa6c2; margin-top: 6px; }
 .wd-lr-days b { color: #f0d9a0; }
 
+/* ── 单词卡册 / 装备图鉴（B4/B5） ── */
+.wd-cg-tabs { display: flex; gap: 6px; margin: 8px 0; }
+.wd-cg-tab { flex: 1; padding: 8px 0; font-size: 11.5px; }
+.wd-cg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; max-height: 46vh; overflow-y: auto; scrollbar-width: none; }
+.wd-cg-grid::-webkit-scrollbar { display: none; }
+.wd-eq-grid { grid-template-columns: 1fr 1fr 1fr; }
+.wd-cg-card {
+  border-radius: 12px; padding: 12px 10px; text-align: center;
+  background: rgba(255, 255, 255, .06) center/cover no-repeat;
+  border: 1px solid rgba(240, 217, 160, .22); min-height: 108px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 3px;
+}
+.wd-cg-w { font-family: Georgia, serif; font-size: 16px; font-weight: 700; color: #f4f7ff; text-shadow: 0 1px 4px #000; }
+.wd-cg-ph { font-size: 10px; color: #cfe0ee; text-shadow: 0 1px 3px #000; }
+.wd-cg-m { font-size: 10.5px; color: #f0d9a0; text-shadow: 0 1px 3px #000; }
+.wd-cg-m small { display: block; color: #9aa6c2; }
+.wd-eq-g .wd-eq-ico { margin: 0 auto; }
+.wd-eq-g.lock { opacity: .45; border-style: dashed; }
+
 /* ── 覆盖层（预习/结算/战败/宝箱/错词本/装备/学习记录） ──
    两层结构：.prompt = 全屏遮罩；.wd-modal = 居中弹窗卡片（四周留边距、无滚动条） */
 #view-wordgame .prompt, #view-word .prompt {
