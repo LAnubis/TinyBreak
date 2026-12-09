@@ -295,6 +295,12 @@
   /* ── 战斗/遭遇状态 ──
      每层 = 预习(0 题) + 4 遭遇（题量 5/5/1/9，合计 20）；每答一题记账一次 */
   let F = null;
+  /* B3 BOSS 多样化：10F/20F/30F 各不同 BOSS + 专属掉宝槽位 */
+  const BOSS_DEFS = {
+    10: { name: '龙骷领主', img: 'img/word/word-boss-skull.png', dropSlot: 'amulet' },
+    20: { name: '熔岩巨像', img: 'img/word/word-boss-golem.png', dropSlot: 'weapon' },
+    30: { name: '巫妖龙王', img: 'img/word/word-boss-lich.png', dropSlot: 'boots' },
+  };
   function curWave() { return F && F.waves[F.waveIdx]; }
 
   function startFloor(tier, floor) {
@@ -328,8 +334,9 @@
       { name: '裂石像鬼', img: 'img/word/word-mob-gargoyle.png' },
       { name: '暗影雾兽', img: 'img/word/word-mob-shade.png' },
     ];
-    const mob = wave.room === 'boss'
-      ? { name: '龙骷领主', img: 'img/word/word-boss-skull.png', boss: true }
+    const bdef = wave.room === 'boss' ? BOSS_DEFS[F.floor] : null;
+    const mob = bdef
+      ? { name: bdef.name, img: bdef.img, boss: true }
       : Object.assign({}, mobs[rnd(mobs.length)]);
     mob.max = wave.quota * CONFIG.waveMobHpPerQ;
     mob.hp = mob.max;
@@ -485,7 +492,7 @@
     if (wave.room === 'boss') {
       S.stats.bosses++;
       bonus = coins_earn(5, 'word-boss');
-      drop = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
+      drop = genEquip((BOSS_DEFS[F.floor] && BOSS_DEFS[F.floor].dropSlot) || ['weapon', 'amulet', 'boots'][rnd(3)]);
       S.bag.unshift(drop); if (S.bag.length > 12) S.bag.length = 12;
     } else if (Math.random() < CONFIG.chestEquipRate) {
       drop = genEquip(['weapon', 'amulet', 'boots'][rnd(3)]);
@@ -557,13 +564,13 @@
     save();
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">🏆 第 ${F.floor} 层通关</div>
       <div class="sub">首通 +${first}${bossBonus ? ` · BOSS +${bossBonus}` : ''}${dailyBonus ? ` · 今日首通 +${dailyBonus}` : ''}${meditateBonus ? ` · 冥想 +${meditateBonus}` : ''}<br>20 题答对 ${F.correctCount} 题 · 累计掌握 ${masteredCount()} 词</div>
       <div class="row">
         ${F.floor < CONFIG.floors ? '<button class="primary" id="wdg-next-floor">下一层</button>' : '<button class="primary" id="wdg-next-floor">🎉 全部通关</button>'}
         <button id="wdg-to-map">回地图</button>
-      </div>`;
+      </div></div>`;
     $('#wdg-next-floor').addEventListener('click', () => {
       window.TBAudio && window.TBAudio.play('tap');
       if (F.floor < CONFIG.floors) startFloor(F.tier, F.floor + 1);
@@ -577,14 +584,14 @@
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
     const canRevive = !F.reviveUsed;
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">💫 战败了</div>
       <div class="sub">5 次答错即败退，装备和金币都还在。<br>错词已进错词本，下次它们会再来找你。</div>
       <div class="row">
         ${canRevive ? `<button class="primary" id="wdg-revive">复活继续 · ${CONFIG.revivePrice} 金币</button>` : ''}
         <button id="wdg-retry">本层重来</button>
         <button id="wdg-to-map">回地图</button>
-      </div>`;
+      </div></div>`;
     const rv = $('#wdg-revive');
     if (rv) rv.addEventListener('click', () => {
       const r = coins_spend(CONFIG.revivePrice, 'word-revive');
@@ -869,13 +876,13 @@
     save();
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">🧰 宝箱开启</div>
       <div class="sub">金币 +${c}${drop ? `<br>获得装备：${drop.name}` : ''}</div>
       <div class="row">
         <button class="primary" id="wdg-ov-ok">继续</button>
         <button id="wdg-ov-map">回地图</button>
-      </div>`;
+      </div></div>`;
     $('#wdg-ov-ok').addEventListener('click', () => {
       ov.classList.add('hidden');
       nextRoom();
@@ -893,14 +900,14 @@
     }).join('');
     const ov = $('#wdg-ov');
     ov.classList.remove('hidden');
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">📖 预习密室</div>
       <div class="sub">先认认这 ${F.preyWords.length} 个词，本层 20 题里它们马上会考</div>
       <div class="wd-cards">${cards}</div>
       <div class="row">
         <button class="primary" id="wdg-prey-ok">记住啦</button>
         <button id="wdg-ov-map">回地图</button>
-      </div>`;
+      </div></div>`;
     $('#wdg-prey-ok').addEventListener('click', () => {
       window.TBAudio && window.TBAudio.play('tap');
       ov.classList.add('hidden');
@@ -916,13 +923,13 @@
     const d = F.drop || {};
     const wave = curWave();
     const isLast = F.waveIdx >= F.waves.length - 1;
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">${wave.room === 'boss' ? '👑 BOSS 讨伐' : isLast ? '⚔ 战斗胜利' : '⚔ 击退成功'}</div>
       <div class="sub">${d.bonus ? `BOSS 奖励 +${d.bonus} 金币<br>` : ''}${d.equip ? `掉落装备：${d.equip.name}<br>` : ''}${isLast ? '本层题目打完，去冥想复习' : `第 ${F.totalQ}/${CONFIG.floorQuestions} 题`}</div>
       <div class="row">
         <button class="primary" id="wdg-ov-ok">${isLast ? '冥想复习' : '下一个遭遇'}</button>
         <button id="wdg-ov-map">回地图</button>
-      </div>`;
+      </div></div>`;
     $('#wdg-ov-ok').addEventListener('click', () => {
       ov.classList.add('hidden');
       F.drop = null;
@@ -941,14 +948,14 @@
       const lv = mget(i).lv;
       return `<div class="wd-wrow"><b>${w.w}</b> <small>${w.ph}</small><span class="wd-wm">${w.m}</span><span class="wd-bar"><i style="width:${lv / CONFIG.masteryMax * 100}%"></i></span></div>`;
     }).join('');
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">📖 错词本 · ${S.wrong.length} 词</div>
       <div class="sub">答错的词都在这里，复习通过才移出</div>
       <div class="wd-cards">${items || '<div class="sub">暂无错词 🎉</div>'}</div>
       <div class="row">
         ${S.wrong.length ? '<button class="primary" id="wd-review">开始复习 · 5 题</button>' : ''}
         <button id="wd-ov-close">关闭</button>
-      </div>`;
+      </div></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
     const rb = $('#wd-review');
     if (rb) rb.addEventListener('click', () => {
@@ -993,7 +1000,7 @@
     };
     const bag = S.bag.map((it, i) =>
       `<button class="wd-bag" data-i="${i}"><b>${it.name}</b><small>${affixText(it)}</small></button>`).join('');
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">🛡 装备</div>
       <div class="wd-eq-hero-row">
         <img class="wd-eq-hero" src="img/word/word-hero-idle.png" alt="">
@@ -1004,7 +1011,7 @@
         <div class="wd-eq-k">背包（点选装备）</div>
         <div class="wd-bag-list">${bag || '<div class="sub">背包空空 · 多打怪多开箱</div>'}</div>
       </div>
-      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div>`;
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
     ov.querySelectorAll('.wd-bag').forEach((b) => b.addEventListener('click', () => {
       window.TBAudio && window.TBAudio.play('tap');
@@ -1033,7 +1040,7 @@
       return `<div class="wd-lr-bar"><span class="wd-lr-k">${label}</span><span class="wd-lr-track"><i style="width:${Math.min(100, Math.round(dist[tier] / total * 100))}%"></i></span><b>${dist[tier]} / ${total}</b></div>`;
     };
     const tile = (k, v) => `<div class="wd-lr-tile"><small>${k}</small><b>${v}</b></div>`;
-    ov.innerHTML = `
+    ov.innerHTML = `<div class="wd-modal">
       <div class="big">📊 学习记录</div>
       <div class="wd-lr-title">
         <div class="wd-lr-cur"><small>当前称号</small><b>${ti.cur.name}</b></div>
@@ -1049,7 +1056,7 @@
         <button class="wd-lr-wrong" id="wd-lr-to-wrong">📖 错词本 <b>${S.wrong.length} 词</b> ›</button>
         <div class="wd-lr-days">⏳ 累计学习 <b>${st.daysPlayed}</b> 天</div>
       </div>
-      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div>`;
+      <div class="row"><button class="primary" id="wd-ov-close">关闭</button></div></div>`;
     $('#wd-ov-close').addEventListener('click', () => ov.classList.add('hidden'));
     $('#wd-lr-to-wrong').addEventListener('click', () => renderWrongBook());
   }
@@ -1108,6 +1115,19 @@
         const ov = $('#wdg-ov'); if (ov) ov.classList.add('hidden');
         openRoom(); renderStage();
       }
+    },
+    /** verify 用：直接进入 BOSS 战（B3 多样化核对） */
+    boss(tier, floor) {
+      enterFloor(tier || 'primary', floor || 10);
+      if (F) {
+        F.waves = [{ room: 'boss', quota: CONFIG.waveQuotas[3] }];
+        F.waveIdx = 0; F.waveQ = 0; F.mode = 'rooms';
+        const ov = $('#wdg-ov'); if (ov) ov.classList.add('hidden');
+        openRoom(); renderStage();
+      }
+    },
+    bosses() {
+      return Object.entries(BOSS_DEFS).map(([f, b]) => ({ floor: Number(f), name: b.name, img: b.img }));
     },
     /** verify 用：四题型各出一题并做结构自检 */
     types(tier) {

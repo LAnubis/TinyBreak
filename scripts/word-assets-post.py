@@ -35,6 +35,8 @@ ITEMS = [
     ('word-mob-gargoyle.png', 'cut', SPRITE_SIZE),
     ('word-mob-shade.png', 'cut', SPRITE_SIZE),
     ('word-boss-skull.png', 'cut', SPRITE_SIZE),
+    ('word-boss-golem.png', 'cut', SPRITE_SIZE),
+    ('word-boss-lich.png', 'cut', SPRITE_SIZE),
     ('word-equip-sword.png', 'cut', SPRITE_SIZE),
     ('word-equip-amulet.png', 'cut', SPRITE_SIZE),
     ('word-equip-boots.png', 'cut', SPRITE_SIZE),

@@ -15,6 +15,8 @@ const KEY = process.env.FRUIT_API_KEY || '';
 if (!KEY) { console.error('缺 FRUIT_API_KEY 环境变量'); process.exit(1); }
 
 const STYLE = 'Modern sleek dark fantasy RPG-lite mobile game UI mockup, portrait phone screen, deep navy and charcoal gradient background (#141A2E), teal (#2DD4BF) and amber gold (#F5B841) accent colors, flat vector illustration with subtle geometric line patterns, elegant thin sans-serif Chinese typography, minimalist premium icons, soft glow highlights, clean mature casual game interface for teenage audience age 12 plus, sophisticated and cool, no kawaii, no childish cartoon mascots, high quality, no watermark';
+// App 级界面（未成年人保护模式）严格贴合 App 现有 UI：紫粉蓝渐变 + 玻璃拟态圆角行 + emoji 行图标 + 青色强调值
+const STYLE_APP = 'Glassmorphism mobile app UI mockup, portrait phone screen, purple pink blue gradient background (indigo purple top fading to teal blue bottom), translucent frosted rounded card rows with thin light borders, bold white Chinese text, teal cyan accent values on the right, small emoji-style icons at the left of each row, pill toggle buttons, bottom navigation bar with 4 emoji tab icons labeled 大厅 成就 皮肤 设置, UI of a casual offline mini-game collection app named 碎片小盒, clean flat modern Chinese mobile app design, consistent simple styling, no fantasy scenery, no castles, no characters, no game world art, high quality, no watermark';
 
 const SHOTS = [
   {
@@ -24,7 +26,7 @@ const SHOTS = [
   {
     name: 'b3-boss-20f.png',
     size: '1024x1024',
-    prompt: `${STYLE}. Game boss monster sprite: a towering shadow golem overlord, dark obsidian stone body with glowing amber magma cracks, broad shoulders, floating rock fragments around it, menacing orange eyes, stylized flat painterly game art, centered, isolated on pure white background, no shadow, no text`,
+    prompt: `Character concept art of ONE single monster on a plain pure white background: a towering magma stone golem, dark obsidian rock body with glowing orange magma cracks, floating rock fragments around its shoulders, two glowing amber eyes. Full body, centered, stylized flat painterly game art. STRICTLY a character sprite only: NO user interface, NO panels, NO buttons, NO text, NO numbers, NO scene, NO background scenery, NO borders. Just the monster on white.`,
   },
   {
     name: 'b3-boss-30f.png',
@@ -41,19 +43,19 @@ const SHOTS = [
   },
   {
     name: 'c1-guardian-setup.png',
-    prompt: `${STYLE}. App settings screen showing a list of setting rows; one row highlighted "🛡 未成年人保护模式 未开启" with a toggle switch. Over the screen a centered dark modal dialog titled "设置密码" with subtitle "请输入 4-6 位数字密码，用于管理模式退出验证", showing six password dots "● ● ● ● ● ●", below it a second row of dots labeled "再次输入密码", and two buttons "确认开启" (teal) and "取消" (ghost). A small hint "密码仅保存在本机，忘记无法找回".`,
+    prompt: `${STYLE_APP}. Settings page of this exact app style: top app header row "碎片小盒 TINYBREAK · 离线小游戏合集" with a gamepad app icon and a gear button, below a purple-pink gradient coin card "我的金币 0" with a 7-day sign-in dot strip, then a small grey section label "设置" followed by frosted glass rows: "🎨 主题皮肤" with right value "玻璃拟态 ›", "🔊 音效" with a small round "开" button, a NEW highlighted row "🛡 未成年人保护模式" with right value "未开启 ›" highlighted with a teal glow border, then section label "统计" with rows "🎮 游戏统计 暂无记录 ›" and "💰 金币统计 收 0 · 用 0 ›". Over the page a dark translucent overlay with a centered frosted modal card titled "设置密码", subtitle "请输入 4-6 位数字密码", a rounded password input with six dots, label "再次输入密码", a second rounded input with six dots, two buttons "确认开启" (teal filled pill) and "取消" (grey outline pill), and a small hint "密码仅保存在本机，忘记无法找回".`,
   },
   {
     name: 'c2-guardian-panel.png',
-    prompt: `${STYLE}. App parental control management screen titled "未成年人保护模式 · 管理" in gold with a small shield icon and "已开启" badge. A vertical list of 10 game rows, each row with a small game icon, game name, and a pill toggle switch on the right: some toggles teal "开启", three toggles grey "关闭" (dimmed row). Games shown include "文言诗词大冒险 开启", "单词秘境 关闭", "数独 9×9 开启", "合成大西瓜 关闭". At the very bottom a red outline button "关闭未成年人保护模式".`,
+    prompt: `${STYLE_APP}. Guardian management sub-page in this exact app style: top header row with a back chevron and title "未成年人保护模式", a frosted banner card with a shield icon, the text "未成年人保护模式" and a teal "已开启" pill. Below a vertical list of exactly these 10 frosted glass rows in this order, each with an emoji-style icon on the left, the exact game name in white bold, and a pill toggle switch on the right: "文言诗词大冒险" 开启(teal), "单词秘境" 关闭(grey), "2048" 开启, "合成大西瓜" 关闭(grey), "清泉分流" 开启, "五子棋" 开启, "蓝天大战" 开启, "数独 9×9" 开启, "数字华容道" 开启, "俄罗斯方块" 关闭(grey). Every game name must be exactly these Chinese names and no other game names anywhere. At the bottom a red outline pill button "关闭未成年人保护模式".`,
   },
   {
     name: 'c3-hidden-games-home.png',
-    prompt: `${STYLE}. App home game list screen under parental control: category chips "全部 语文 数学 英语 游戏" at top, below a grid of game cards where several slots are simply absent leaving fewer cards than usual (6 cards instead of 10), the visible cards are "文言诗词大冒险", "数独 9×9", "2048", "五子棋", "数字华容道", "俄罗斯方块"; no trace of hidden games. A small shield badge "未成年人保护模式 · 已开启" sits in the top-right corner of the header.`,
+    prompt: `${STYLE_APP}. Home page of this exact app style (same layout as the app's real lobby): top identity card with the app icon and title "碎片小盒 TINYBREAK", a "Lv.1" experience bar, a coin chip "5 / 629" and a "签到 +1" chip; a small teal shield pill "🛡 保护模式" added at the top-right corner of the identity card. Below a purple-to-teal gradient ribbon banner "今日挑战 · 10 款轮换 / 俄罗斯方块 · 玩一局 / 玩一局即完成 · +8 金币" with a white "去玩 →" button; a frosted weekly stats row "本周盘数 0 盘 · 本周时长 0 分 · 金币 +0" with a "战报" button; a row of category chips "全部 语文 数学 英语 游戏" with 全部 active; a teal-purple gradient banner "最近在玩 · 清泉分流 继续". Below a two-column grid of exactly 6 frosted dark game cards with emoji icons and gold accent detail lines: "🔢 2048", "🍉 合成大西瓜", "📜 文言诗词大冒险", "🧩 数独 9×9", "⚫ 五子棋", "🧱 俄罗斯方块". No other game cards anywhere. Bottom navigation bar 大厅 成就 皮肤 设置.`,
   },
   {
     name: 'c4-guardian-exit.png',
-    prompt: `${STYLE}. App screen with a centered dark modal dialog titled "关闭未成年人保护模式" with subtitle "请输入密码验证", a single row of six password dots "● ● ● ● ● ●", a small red warning line "关闭后所有游戏将恢复显示，下次开启需重新设置密码", and two buttons "确认关闭" (red outline) and "取消" (ghost). Background is a dimmed settings list.`,
+    prompt: `${STYLE_APP}. The same settings page as this app (app header "碎片小盒 TINYBREAK · 离线小游戏合集", gradient coin card, section label "设置", frosted rows "🎨 主题皮肤 玻璃拟态 ›", "🛡 未成年人保护模式 已开启 ›", "🔊 音效"), dimmed under a dark translucent overlay with a centered frosted modal card titled "关闭未成年人保护模式", subtitle "请输入密码验证", a rounded password input with six dots, a red warning line "关闭后所有游戏将恢复显示，下次开启需重新设置密码", and two buttons "确认关闭" (red outline pill) and "取消" (grey outline pill).`,
   },
 ];
 

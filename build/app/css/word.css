@@ -187,12 +187,23 @@
 .wd-lr-days { text-align: center; font-size: 11px; color: #9aa6c2; margin-top: 6px; }
 .wd-lr-days b { color: #f0d9a0; }
 
-/* ── 覆盖层（预习/结算/战败/宝箱/错词本/装备） ──
-   .prompt 是 position:fixed 铺满整窗（宽窗口下像横屏大幕），收敛到 App 栏宽居中成竖版卡片 */
+/* ── 覆盖层（预习/结算/战败/宝箱/错词本/装备/学习记录） ──
+   两层结构：.prompt = 全屏遮罩；.wd-modal = 居中弹窗卡片（四周留边距、无滚动条） */
 #view-wordgame .prompt, #view-word .prompt {
-  left: 0; right: 0; margin-inline: auto; max-width: 480px;
+  background: rgba(10, 15, 30, .78);
+}
+#view-wordgame .prompt .wd-modal, #view-word .prompt .wd-modal {
+  width: min(420px, calc(100vw - 48px));
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  scrollbar-width: none;               /* 弹窗不要滚动条 */
+  -ms-overflow-style: none;
   background: rgba(16, 21, 42, .96); border: 1px solid rgba(240, 217, 160, .28);
-  color: #e8ecf6; max-height: 78vh; overflow-y: auto;
+  border-radius: 18px; padding: 18px 16px;
+}
+.wd-modal::-webkit-scrollbar { display: none; }
+#view-wordgame .prompt, #view-word .prompt {
+  color: #e8ecf6;
 }
 #view-wordgame .prompt .big, #view-word .prompt .big { color: #f0d9a0; }
 #view-wordgame .prompt .sub, #view-word .prompt .sub { color: #9aa6c2; }

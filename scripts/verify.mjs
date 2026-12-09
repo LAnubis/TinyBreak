@@ -2243,6 +2243,7 @@ try {
     const wdTypes = await evalExpr(cdp, `window.__word.types('primary')`);
     const wdAudit = await evalExpr(cdp, `window.__word.distractorAudit('mixed', 50)`);
     const wdLearn = await evalExpr(cdp, `window.__word.learning()`);
+    const wdBoss = await evalExpr(cdp, `window.__word.bosses()`);
     const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
       && wdRealClick.view && (wdRealClick.quizText || wdRealClick.ovVisible)
       && wdBattle.q0 && wdBattle.before.mobHp != null
@@ -2255,9 +2256,10 @@ try {
       && wdTypes && wdTypes.every((t) => t.ok)
       && wdAudit && wdAudit.bad === 0
       && wdLearn && wdLearn.ladder.length === 7 && wdLearn.ladder.includes(wdLearn.title) && wdLearn.ladder.includes('单词大师')
+      && wdBoss && wdBoss.length === 3 && wdBoss.every((b, i) => wdBoss.findIndex((x) => x.name === b.name) === i)
       && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
-    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗/干扰项近义审计/学习记录与称号阶梯/三题型结构', wdOk ? 'PASS' : 'FAIL',
-      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes, distractorAudit: wdAudit, learning: wdLearn });
+    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗/干扰项近义审计/学习记录与称号阶梯/BOSS 多样化/三题型结构', wdOk ? 'PASS' : 'FAIL',
+      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes, distractorAudit: wdAudit, learning: wdLearn, bosses: wdBoss });
   } catch (e) {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }
