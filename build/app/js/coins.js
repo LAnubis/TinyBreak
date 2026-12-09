@@ -93,6 +93,10 @@
     { id: 'tm-tetris5', name: '四连老手', desc: '累计 5 次四行消除', coins: 8, game: 'tetris', done: (s) => (s.tetris?.tetrisCount ?? 0) >= 5 },
     { id: 'tm-level5', name: '节节高升', desc: '单局达到 5 级', coins: 5, game: 'tetris', done: (s) => (s.tetris?.maxLevel ?? 0) >= 5 },
     { id: 'tm-score', name: '万分选手', desc: '单局达到 10,000 分', coins: 10, game: 'tetris', done: (s) => (s.tetris?.bestScore ?? 0) >= 10000 },
+    /* 俄罗斯方块新模式（2026-12-09 QA 整改 P1） */
+    { id: 'tm-marathon', name: '马拉松通关', desc: '马拉松升到 15 级通关', coins: 12, game: 'tetris', done: (s) => (s.tetris?.marathonWin ?? 0) >= 1 },
+    { id: 'tm-lv10', name: '十级方块手', desc: '马拉松达到 10 级', coins: 6, game: 'tetris', done: (s) => (s.tetris?.bestMarathonLevel ?? 0) >= 10 },
+    { id: 'tm-timed5k', name: '限时五千分', desc: '限时挑战达到 5,000 分', coins: 6, game: 'tetris', done: (s) => (s.tetris?.bestTimed ?? 0) >= 5000 },
     /* 合成大西瓜（第 59 轮新增） */
     { id: 'sk-16', name: '初尝甜蜜', desc: '合成出柠檬（16 分果）', coins: 2, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 16 },
     { id: 'sk-128', name: '渐入佳境', desc: '合成出梨（128 分果）', coins: 4, game: 'suika', done: (s) => (s.suika?.maxFruit ?? 0) >= 128 },

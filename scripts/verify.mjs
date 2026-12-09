@@ -1397,10 +1397,30 @@ try {
     const ttRestored = await evalExpr(cdp, 'window.__tetris.snapshot()');
     const ttPersistOk = ttRestored.score === ttBefore.score && ttRestored.piecesPlaced === ttBefore.piecesPlaced;
 
+    // 2026-12-09 QA 整改 P1：马拉松（目标 15 级）/ 限时挑战（2 分钟）冒烟
+    const ttModes = await evalExpr(cdp, `(async () => {
+      const t = window.GameTetris;
+      window.__tetris.newGame('marathon');
+      t.lines = 95; t.level = 10; t.maxLevel = 10;
+      t.render();
+      const info10 = (document.getElementById('tt-mode-info') || {}).textContent || '';
+      t.settleGameOver('marathon');
+      const g = window.Coins.gameStats('tetris');
+      const win = { marathonWin: g.marathonWin | 0, best: g.bestMarathonLevel | 0, big: (document.getElementById('tt-overlay-big') || {}).textContent || '' };
+      window.__tetris.newGame('timed');
+      const timedStart = (document.getElementById('tt-mode-info') || {}).textContent || '';
+      window.__tetris.forceTimeout();
+      await new Promise((r) => setTimeout(r, 800));
+      return { info10, win, timedStart, timeup: (document.getElementById('tt-overlay-big') || {}).textContent || '' };
+    })()`);
+    const ttModesOk = ttModes.info10.includes('10 / 15')
+      && ttModes.win.marathonWin >= 1 && ttModes.win.big.includes('马拉松通关')
+      && /^\d+:\d\d$/.test(ttModes.timedStart.trim()) && ttModes.timeup.includes('时间到');
+
     const ok = ttMenu.visible && ttMenu.start && ttNew.cells === 200 && ttNew.piece
       && ttNew.boardW >= 240 && ttNew.ctrlBottom <= 844
-      && ttMoveOk && ttClearOk && ttTetrisOk && ttOverOk && ttPersistOk;
-    record('tetris', 'tetris', '俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档', ok ? 'PASS' : 'FAIL',
+      && ttMoveOk && ttClearOk && ttTetrisOk && ttOverOk && ttPersistOk && ttModesOk;
+    record('tetris', 'tetris', '俄罗斯方块：经典无尽/马拉松 15 级通关/限时挑战 2 分钟/移动旋转/消行金币/最高纪录/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: ttMenu,
         board: { ok: ttNew.cells === 200 && ttNew.piece, ...ttNew },
@@ -1409,6 +1429,7 @@ try {
         tetrisReward: { ok: ttTetrisOk, lines: ttTetris.lines, tetrisCount: ttTetris.tetrisCount, coins: ttTetris.coinsEarned },
         gameOver: { ok: ttOverOk, overlay: ttOver.overlay, records: ttOver.records },
         persist: { ok: ttPersistOk, score: ttRestored.score },
+        modes: { ok: ttModesOk, ...ttModes },
       }, { screenshots: ttShots });
   } catch (e) {
     record('tetris', 'tetris', '俄罗斯方块', 'FAIL', { error: String(e) });

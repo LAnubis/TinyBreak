@@ -403,7 +403,7 @@
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
     const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
-      $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
+      $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行 · 马拉松 ${ttl.bestMarathonLevel | 0} 级 · 限时 ${(ttl.bestTimed | 0).toLocaleString('en-US')}`;
     }
     const ski = window.GameSuika && window.GameSuika.records ? window.GameSuika.records() : null;
     if (ski) {
@@ -1027,7 +1027,17 @@
   $('#tt-menu-back').addEventListener('click', () => showView('hub'));
   $('#tt-back').addEventListener('click', () => showView('tetris'));
   $('#tt-start').addEventListener('click', () => {
-    window.GameTetris.newGame();
+    window.GameTetris.newGame('endless');
+    showView('tetrisgame');
+    renderHub();
+  });
+  $('#tt-marathon').addEventListener('click', () => {
+    window.GameTetris.newGame('marathon');
+    showView('tetrisgame');
+    renderHub();
+  });
+  $('#tt-timed').addEventListener('click', () => {
+    window.GameTetris.newGame('timed');
     showView('tetrisgame');
     renderHub();
   });

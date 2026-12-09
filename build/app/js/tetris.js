@@ -26,6 +26,9 @@
     dropMsBase: 800,
     dropMsStep: 70,
     dropMsMin: 80,
+    // 2026-12-09 QA 整改 P1：马拉松 / 限时挑战
+    marathonLevel: 15,        // 马拉松目标：升到 15 级即通关
+    timedMs: 120000,          // 限时挑战：2 分钟冲分
   };
 
   /* 七种块 × 4 旋转态（4×4 预置帧，防旋转漂移） */
@@ -64,6 +67,7 @@
   let rng = Math.random;
   let cells = [];
   let timer = null;
+  let clockTimer = null;
 
   /* ═══════════════════════════ 游戏状态 ═══════════════════════════ */
   const T = {
@@ -112,11 +116,12 @@
     /** 记录（菜单/结算显示） */
     records() {
       const g = window.Coins ? window.Coins.gameStats('tetris') : {};
-      return { bestScore: g.bestScore | 0, bestLines: g.bestLines | 0 };
+      return { bestScore: g.bestScore | 0, bestLines: g.bestLines | 0, bestTimed: g.bestTimed | 0, bestMarathonLevel: g.bestMarathonLevel | 0 };
     },
 
-    /* ── 对局流程（经典无尽） ── */
-    newGame() {
+    /* ── 对局流程（经典无尽 / 马拉松 / 限时挑战） ── */
+    newGame(mode) {
+      this.mode = mode || 'endless';
       this.board = Array.from({ length: CONFIG.rows }, () => new Array(CONFIG.cols).fill(''));
       this.level = 1;
       this.maxLevel = 1;
@@ -126,14 +131,16 @@
       this.startTs = Date.now();
       this.elapsedMs = 0;
       this.coinsEarned = 0;
+      this.deadlineTs = this.mode === 'timed' ? Date.now() + CONFIG.timedMs : 0;
       this.newAchievements = null;
       this.next = TYPES[Math.floor(rng() * TYPES.length)];
       this.spawn();
       hideOverlay();
       this.render();
       this.startTimer();
+      this.startClock();
       this.persist();
-      this.hooks.onGameStart?.({ game: 'tetris' });
+      this.hooks.onGameStart?.({ game: 'tetris', mode: this.mode });
     },
 
     spawn() {
@@ -242,6 +249,10 @@
           this.startTimer();
           window.TBAudio?.play('coin');
           this.hooks.onToast?.(`🎉 升级！等级 ${lv}`);
+          if (this.mode === 'marathon' && this.level >= CONFIG.marathonLevel) {
+            this.settleGameOver('marathon');      // 马拉松：升到目标级即通关
+            return;
+          }
         }
       }
       this.spawn();
@@ -249,9 +260,11 @@
       this.persist();
     },
 
-    settleGameOver() {
+    settleGameOver(kind) {
+      kind = kind || 'gameover';
       this.over = true;
       this.stopTimer();
+      this.stopClock();
       this.elapsedMs = Date.now() - this.startTs;
       let isRecord = false;
       if (window.Coins) {
@@ -271,6 +284,13 @@
           recParts.push('消除行数');
           isRecord = true;
         }
+        if (this.mode === 'timed') {
+          if (!(g.bestTimed > 0) || this.score > (g.bestTimed | 0)) { g.bestTimed = this.score; recParts.push('限时积分'); isRecord = true; }
+        }
+        if (this.mode === 'marathon') {
+          if ((g.bestMarathonLevel | 0) < this.maxLevel) { g.bestMarathonLevel = this.maxLevel; recParts.push('马拉松等级'); isRecord = true; }
+          if (kind === 'marathon') g.marathonWin = (g.marathonWin | 0) + 1;
+        }
         this._recParts = recParts;
         const res = window.Coins.claimGameFinish({ moves: this.piecesPlaced, score: this.score, isRecord });
         this.coinsEarned += res.total | 0;
@@ -278,7 +298,7 @@
       }
       this.persist();
       this.render();
-      overlayBigEl.textContent = '游戏结束';
+      overlayBigEl.textContent = kind === 'marathon' ? '🎉 马拉松通关' : kind === 'timeup' ? '⏰ 时间到' : '游戏结束';
       overlaySubEl.innerHTML =
         `积分 <b>${this.score.toLocaleString('en-US')}</b> · 消除 <b>${this.lines}</b> 行 · 等级 ${this.level} · 本局金币 +${this.coinsEarned}` +
         (isRecord ? `<br>🏆 新纪录：${(this._recParts || []).join(' / ')}` : '');
@@ -331,6 +351,7 @@
       earnEl.textContent = '+' + this.coinsEarned;
       const rec = this.records();
       bestEl.textContent = Math.max(rec.bestScore, this.score).toLocaleString('en-US');
+      this.renderModeInfo();
     },
 
     ghostPiece() {
@@ -348,6 +369,33 @@
     },
     stopTimer() { if (timer) { clearInterval(timer); timer = null; } },
 
+    /* ── 模式时钟（限时倒计时 / 等级·目标显示） ── */
+    startClock() {
+      this.stopClock();
+      clockTimer = setInterval(() => {
+        if (this.over) { this.stopClock(); return; }
+        this.renderModeInfo();
+        if (this.mode === 'timed' && Date.now() >= this.deadlineTs) this.settleGameOver('timeup');
+      }, 500);
+    },
+    stopClock() { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } },
+    renderModeInfo() {
+      const el = document.getElementById('tt-mode-info');
+      const label = document.getElementById('tt-mode-label');
+      if (!el) return;
+      if (this.mode === 'timed') {
+        const s = Math.max(0, Math.ceil((this.deadlineTs - Date.now()) / 1000));
+        el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        if (label) label.textContent = '剩余';
+      } else if (this.mode === 'marathon') {
+        el.textContent = `${this.level} / ${CONFIG.marathonLevel}`;
+        if (label) label.textContent = '目标';
+      } else {
+        el.textContent = '等级 ' + this.level;
+        if (label) label.textContent = '等级';
+      }
+    },
+
     /* ── 存档 ── */
     snapshotState() {
       return {
@@ -357,6 +405,7 @@
         score: this.score, lines: this.lines, level: this.level, maxLevel: this.maxLevel,
         piecesPlaced: this.piecesPlaced, tetrisCount: this.tetrisCount,
         over: this.over, started: this.started, elapsedMs: this.elapsedMs, coinsEarned: this.coinsEarned,
+        mode: this.mode || 'endless', deadlineTs: this.deadlineTs | 0,
       };
     },
     restoreState(s) {
@@ -369,11 +418,14 @@
       this.tetrisCount = s.tetrisCount | 0;
       this.over = !!s.over;
       this.started = !!s.started;
+      this.mode = s.mode || 'endless';
+      this.deadlineTs = s.deadlineTs | 0;
       this.startTs = this.started && !s.over ? Date.now() : 0;
       this.elapsedMs = s.elapsedMs | 0;
       this.coinsEarned = s.coinsEarned | 0;
       if (!this.piece && !this.over) this.spawn();
       this.render();
+      if (this.started && !this.over) this.startClock();
     },
     persist() {
       try { window.TBStorage.set(CONFIG.storageKey, JSON.stringify(this.snapshotState())); } catch (e) { /* 忽略 */ }
@@ -481,7 +533,9 @@
       };
     },
     records() { return T.records(); },
-    newGame() { return T.newGame(); },
+    newGame(mode) { return T.newGame(mode); },
+    /** verify 用：限时挑战直接跳到截止点（下一个时钟 tick 触发时间到） */
+    forceTimeout() { T.deadlineTs = Date.now() - 1; return true; },
     move(d) { return T.move(d); },
     rotate() { return T.rotate(); },
     softDrop() { return T.softDrop(); },

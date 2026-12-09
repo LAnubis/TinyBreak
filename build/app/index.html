@@ -528,13 +528,27 @@
       <div class="coin-pill"><span class="coin-dot"></span><span id="tt-menu-coin">0</span></div>
     </header>
     <div class="panel">
-      <div class="sec-title"><span>经典模式</span><span class="sec-more" id="tt-info">最高分 0 · 最高 0 行</span></div>
+      <div class="sec-title"><span>选择模式</span><span class="sec-more" id="tt-info">最高分 0 · 最高 0 行</span></div>
       <div class="mode-grid">
         <button class="mode-card primary wide" id="tt-start">
           <div class="mc-ico">🧱</div>
           <div>
-            <div class="mc-name">开始游戏</div>
-            <div class="mc-desc" id="tt-desc">无尽挑战 · 消行金币实时入账 · 破纪录再 +5</div>
+            <div class="mc-name">经典无尽</div>
+            <div class="mc-desc" id="tt-desc">消行金币实时入账 · 破纪录再 +5</div>
+          </div>
+        </button>
+        <button class="mode-card" id="tt-marathon">
+          <div class="mc-ico">🏔</div>
+          <div>
+            <div class="mc-name">马拉松</div>
+            <div class="mc-desc">升到 15 级即通关 · 等级速度线</div>
+          </div>
+        </button>
+        <button class="mode-card" id="tt-timed">
+          <div class="mc-ico">⏱</div>
+          <div>
+            <div class="mc-name">限时挑战</div>
+            <div class="mc-desc">2 分钟冲最高分</div>
           </div>
         </button>
       </div>
@@ -551,6 +565,7 @@
     <div class="scores">
       <div class="score-box"><b>分数</b><strong id="tt-score">0</strong></div>
       <div class="score-box"><b>消行</b><strong id="tt-lines">0</strong></div>
+      <div class="score-box"><b id="tt-mode-label">等级</b><strong id="tt-mode-info">1</strong></div>
       <div class="score-box"><b>本局金币</b><strong id="tt-earn">+0</strong></div>
       <div class="score-box"><b>最高</b><strong id="tt-best">0</strong></div>
     </div>
