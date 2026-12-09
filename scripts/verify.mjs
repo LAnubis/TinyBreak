@@ -2137,6 +2137,24 @@ try {
       return { py, verticalOff, pyOff };
     })()`);
     const pmDetailOk = pmDetail.py === 4 && pmDetail.verticalOff && pmDetail.pyOff === 0;
+    // 7.6) DEF-01 回归（2026-12-09 QA）：诗卡筛选条必须渲染且可筛
+    //      （曾因两个并列顶层节点被 el() 只取首个而丢弃，筛选条从未渲染、每次进卡页报 TypeError）
+    const pmFilter = await evalExpr(cdp, `(() => {
+      window.GamePoem.showPane('cards');
+      const box = document.querySelector('.pm-card-filters');
+      const chips = box ? box.querySelectorAll('.pm-chip').length : 0;
+      const before = document.querySelectorAll('.pm-card').length;
+      if (box) box.querySelector('[data-f="got"]').click();
+      const gotN = document.querySelectorAll('.pm-card').length;
+      const gotOnly = [...document.querySelectorAll('.pm-card')].every((c) => !c.classList.contains('lock'));
+      if (box) box.querySelector('[data-f="miss"]').click();
+      const missOnly = [...document.querySelectorAll('.pm-card')].every((c) => c.classList.contains('lock'));
+      if (box) box.querySelector('[data-f="all"]').click();
+      const backN = document.querySelectorAll('.pm-card').length;
+      return { chips, before, gotN, gotOnly, missOnly, backN };
+    })()`);
+    const pmFilterOk = pmFilter.chips === 3 && pmFilter.before > 0 && pmFilter.backN === pmFilter.before
+      && (pmFilter.gotN === 0 || pmFilter.gotOnly) && (pmFilter.before - pmFilter.gotN === 0 || pmFilter.missOnly);
     // 8) 飞花令 BOSS：3 轮 6 选 3（30 秒计时/交卷逐句反馈），全中 3★ + BOSS 首通 +5
     await evalExpr(cdp, `(() => {
       const s = window.__poem.state;
@@ -2178,7 +2196,7 @@ try {
     const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.landing && pmEntry.cardTab === '诗卡' && pmEntry.linear
       && pmStart.game && pmStart.snap.lives === 5
       && pmTypes.size >= 8
-      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmWen.ok && pmDetailOk && pmBossOk;
+      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmWen.ok && pmDetailOk && pmFilterOk && pmBossOk;
     record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
       {
         data: pmData,
@@ -2195,6 +2213,7 @@ try {
         daily: { ok: pmDailyOk, walletDelta: pmDaily.wallet - w7 },
         wenyan: pmWen,
         detail: { ok: pmDetailOk, ...pmDetail },
+        filter: { ok: pmFilterOk, ...pmFilter },
         boss: { ok: pmBossOk, remain: pmBossStart.snap.boss?.remain, wins: pmBossEnd.snap.boss?.roundWins, walletDelta: w9 - w8, text: pmBossEnd.text },
       }, { screenshots: pmShots });
   } catch (e) {

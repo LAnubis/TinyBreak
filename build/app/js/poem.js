@@ -291,11 +291,13 @@
     const isWen = playCat === 'wen';
     const pool = PACK.poems.filter((p) => (p.genre === 'wenyan') === isWen);
     const gotTotal = pool.filter((p) => state.cards.includes(p.id)).length;
+    // DEF-01（2026-12-09 QA）：el() 只取 firstElementChild，两个并列顶层节点必须分开 append
     box.appendChild(el(`
       <div class="pm-card-top">
         <div class="pm-card-title">${isWen ? '文言卡片' : '诗卡'}</div>
         <div class="pm-card-count">${gotTotal} / ${pool.length}</div>
-      </div>
+      </div>`));
+    box.appendChild(el(`
       <div class="pm-card-filters">
         <button class="pm-chip${cardFilter === 'all' ? ' on' : ''}" data-f="all">全部</button>
         <button class="pm-chip${cardFilter === 'got' ? ' on' : ''}" data-f="got">已收集</button>
@@ -327,7 +329,8 @@
       if (grid.children.length) grid0.appendChild(group);
     }
     box.appendChild(grid0);
-    box.querySelector('.pm-card-filters').addEventListener('click', (e) => {
+    const filters = box.querySelector('.pm-card-filters');
+    if (filters) filters.addEventListener('click', (e) => {   // 空值保护（防再犯）
       const b = e.target.closest('.pm-chip');
       if (!b) return;
       cardFilter = b.dataset.f;
