@@ -2408,6 +2408,61 @@ try {
       }
       return out;
     })()`);
+    // 无尽三件套（2026-12-09）：配对练习命/连对、单类无尽扣命结算、混合无尽题型轮换
+    const endless = await evalExpr(cdp, `(() => {
+      const M = window.__math, E = window.__mathEngine;
+      const r = {};
+      // 配对无尽：一击（连对+1）一误（扣 1 命清连对）
+      M.endlessStart('pair');
+      let s = M.endlessState();
+      r.pairStart = s.hearts === 3 && s.mode === 'endless';
+      const q0 = M.endlessQuestion();
+      const sol = E.searchSolution(q0.level.blacks, q0.level.blues);
+      const h = M.endlessPairMove(sol[0].aId, sol[0].bId, sol[0].op);
+      const s1 = M.endlessState();
+      // 必不命中组合：只在【未消耗方块 × 未消除目标】里找（用掉的方块会被真实落子拒绝）
+      const findMiss = () => {
+        const usedIds = new Set([sol[0].aId, sol[0].bId]);
+        const free = q0.level.blacks.filter((b) => !usedIds.has(b.id));
+        const targets = q0.level.blues.filter((b) => b.id !== sol[0].targetId).map((b) => b.value);
+        for (let i = 0; i < free.length; i++) for (let j = 0; j < free.length; j++) {
+          if (i === j) continue;
+          for (const op of ['+', '-', '*', '/']) {
+            const v = E.resultOf(free[i].value, free[j].value, op);
+            if (v === null || !targets.includes(v)) return { a: free[i].id, b: free[j].id, op };
+          }
+        }
+        return null;
+      };
+      const miss = findMiss();
+      if (miss) M.endlessPairMove(miss.a, miss.b, miss.op);
+      const s2 = M.endlessState();
+      r.pairHit = h.matched === true && s1.answered === 1 && s1.streak === 1 && s1.bestStreak === 1;
+      r.pairMiss = !!miss && s2.hearts === 2 && s2.streak === 0 && s2.answered === 1;
+      // 单类无尽：答对 1 题后连错 3 题 → 命尽结算
+      M.endlessStart('blank');
+      M.endlessAnswer(M.endlessQuestion().solution);
+      const t1 = M.endlessState();
+      for (let i = 0; i < 3 && !M.endlessState().done; i++) {
+        M.endlessAnswer(M.endlessQuestion().solution + 999);
+        if (!M.endlessState().done) M.endlessNext();
+      }
+      const t2 = M.endlessState();
+      r.singleHit = t1.answered === 1 && t1.streak === 1;
+      r.singleSettle = t2.done === true && t2.hearts === 0;
+      // 混合无尽：连续两题题型不同（轮换不重复）+ 连对纪录入档
+      M.endlessStart('mixed');
+      const ty1 = M.endlessState().qTypeId;
+      M.endlessAnswer(M.endlessQuestion().solution);
+      M.endlessNext();
+      const ty2 = M.endlessState().qTypeId;
+      r.mixedRotate = ty1 !== ty2 && M.endlessState().done === false;
+      r.mixedRecord = M.endlessState().bestStreak >= 1;   // 会话内最长连对（落档在结算时）
+      return r;
+    })()`);
+    const endlessOk = endless.pairStart && endless.pairHit && endless.pairMiss
+      && endless.singleHit && endless.singleSettle && endless.mixedRotate && endless.mixedRecord;
+
     // 纪录持久化（刷新后仍在）
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
@@ -2422,9 +2477,10 @@ try {
       && mathFlow.startOk && mathFlow.hitOk && mathFlow.undoOk && mathFlow.hintOk && mathFlow.shuffleOk
       && mathFlow.levelClear && mathFlow.levelAfter === 2 && mathFlow.missOk && mathFlow.timeoutOk && mathFlow.overlay
       && Array.isArray(mathTrain) && mathTrain.length === 20 && mathTrain.every((x) => x.badRejected && x.okScore && x.done && x.firstTry)
+      && endlessOk
       && mathRec.types === 20 && mathRec.bestLevel >= 2 && mathRec.sets >= 20;
-    record('math', 'math', '学好数学：双模式入口/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/纪录持久化', mathOk ? 'PASS' : 'FAIL',
-      { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, records: mathRec });
+    record('math', 'math', '学好数学：双模式入口/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/无尽三件套（配对命连对·单类扣命结算·混合轮换）/纪录持久化', mathOk ? 'PASS' : 'FAIL',
+      { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, endless, records: mathRec });
   } catch (e) {
     record('math', 'math', '学好数学', 'FAIL', { error: String(e) });
   }

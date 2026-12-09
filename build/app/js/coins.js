@@ -82,6 +82,8 @@
     { id: 'ms-100', name: '算式老手', desc: '闯关累计消除 100 组配对', coins: 5, game: 'math', done: (s) => (s.math?.matches ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.math?.matches ?? 0, 100), total: 100 }) },
     { id: 'ms-types', name: '二十项全能', desc: '二十类题型各完成一组', coins: 10, game: 'math', done: (s) => Object.keys(s.math?.typeSets ?? {}).length >= 20, progress: (s) => ({ cur: Math.min(Object.keys(s.math?.typeSets ?? {}).length, 20), total: 20 }) },
     { id: 'ms-perfect', name: '满分一组', desc: '任意题型一组 10 题全对', coins: 6, game: 'math', done: (s) => (s.math?.perfectSets ?? 0) >= 1 },
+    { id: 'ms-streak30', name: '连对三十', desc: '任意无尽模式最长连对达到 30', coins: 6, game: 'math', done: (s) => (s.math?.endlessBestStreak ?? 0) >= 30, progress: (s) => ({ cur: Math.min(s.math?.endlessBestStreak ?? 0, 30), total: 30 }) },
+    { id: 'ms-mixed100', name: '混合百题', desc: '混合无尽单局答对 100 题', coins: 8, game: 'math', done: (s) => (s.math?.endlessMixedMax ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.math?.endlessMixedMax ?? 0, 100), total: 100 }) },
     /* 五子棋 */
     { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
     { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 5, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },

@@ -303,7 +303,7 @@
   }
 
   /* ═══════ 纪录（TBStorage） ═══════ */
-  let rec = { bestLevel: 0, bestScore: 0, matches: 0, sets: 0, perfectSets: 0, typeSets: {}, typeBest: {}, typeAcc: {} };
+  let rec = { bestLevel: 0, bestScore: 0, matches: 0, sets: 0, perfectSets: 0, typeSets: {}, typeBest: {}, typeAcc: {}, endless: {} };
   function loadRec() {
     try {
       const raw = window.TBStorage.get(CONFIG.storageKey + ':rec');
@@ -513,19 +513,37 @@
     const grid = $('mth-types-grid');
     if (!grid) return;
     grid.innerHTML = '';
+    // 混合无尽大横幅（二十类随机轮换 · 3 命制）
+    const eMixed = rec.endless.mixed || { bestStreak: 0, maxAnswered: 0 };
+    const mix = el('div', 'mth-mixed');
+    const mixTx = el('div', 'mth-mixed-tx');
+    mixTx.append(
+      el('div', 'mth-mixed-t1', '🔀 混合无尽'),
+      el('div', 'mth-mixed-t2', eMixed.bestStreak
+        ? `🏆 最长连对 ${eMixed.bestStreak} · 单局最多 ${eMixed.maxAnswered} 题`
+        : '二十类随机轮换 · 3 命制 · 冲最长连对'),
+    );
+    mix.append(mixTx, el('div', 'mth-mixed-go', '挑战 →'));
+    mix.addEventListener('click', () => startEndless('mixed'));
+    grid.appendChild(mix);
     const list = window.MathTypes.list;
+    const v2From = list.findIndex((x) => x.id === 'schedule');
     for (const t of list) {
       if (t.id === 'pair') grid.appendChild(el('div', 'mth-grp', '基础十类 · v1'));
-      if (t.id === 'schedule') grid.appendChild(el('div', 'mth-grp v2', '进阶十类 · v2 ★新'));
+      if (t.id === 'schedule') grid.appendChild(el('div', 'mth-grp v2', '进阶十类 · v2'));
+      const e = rec.endless[t.id];
       const st = rec.typeBest[t.id] ? `🏆 最佳 ${rec.typeBest[t.id].toLocaleString('en-US')} · 正确率 ${Math.round((rec.typeAcc[t.id] || 0) * 100)}%` : '未开始';
-      const card = el('button', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : '') + (t.id === 'schedule' || list.indexOf(t) > list.findIndex((x) => x.id === 'schedule') ? ' v2' : ''));
+      const card = el('div', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : '') + (v2From >= 0 && list.indexOf(t) >= v2From ? ' v2' : ''));
       card.dataset.type = t.id;
       card.append(
         el('div', 'mth-typecard-em', t.icon),
         el('div', 'mth-typecard-nm', t.name),
         el('div', 'mth-typecard-ds', t.desc),
-        el('div', 'mth-typecard-bs', st),
+        el('div', 'mth-typecard-bs', st + (e ? ` · ♾ 连对 ${e.bestStreak}` : '')),
       );
+      const eb = el('button', 'mth-ebtn', '♾ 无尽');
+      eb.addEventListener('click', (ev2) => { ev2.stopPropagation(); startEndless(t.id); });
+      card.appendChild(eb);
       card.addEventListener('click', () => startTrain(t.id));
       grid.appendChild(card);
     }
@@ -547,7 +565,98 @@
   }
   function hashCode(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }
 
+  /* ═══════ 无尽模式（2026-12-09 拍板：3 命扣命跳题 / 配对练习 / 混合 20 类） ═══════ */
+  function startEndless(typeId) {
+    const t = typeId === 'mixed' ? null : window.MathTypes.get(typeId);
+    train = {
+      mode: 'endless', typeId, typeName: typeId === 'mixed' ? '混合无尽' : t.name + ' · 无尽',
+      idx: 0, score: 0, streak: 0, bestStreak: 0, answered: 0, hearts: 3, done: false,
+      wrongThisQ: false, lastType: null, pairState: null,
+      rng: makeRng((SEED_PARAM ?? (Date.now() & 0xffffffff)) ^ Math.imul(hashCode('e-' + typeId), 0x85EBCA6B)),
+    };
+    if (hooks.onGameStart) hooks.onGameStart();
+    $('mth-qfeedback').classList.add('hidden');
+    $('mth-overlay2').classList.add('hidden');
+    $('mth-type-title').textContent = typeId === 'mixed' ? '混合无尽' : t.name + ' · 无尽';
+    nextQuestion();
+    go('mathtype');
+    snd('tap');
+  }
+  function pickMixedType() {
+    const list = window.MathTypes.list;
+    let t = list[0].id;
+    for (let i = 0; i < 8; i++) {
+      t = list[Math.floor(train.rng.next() * list.length)].id;
+      if (t !== train.lastType) break;
+    }
+    return t;
+  }
+  /** 无尽答对（计分同训练组：100 + 连对加成，单题封顶 280） */
+  function markEndlessCorrect() {
+    train.streak += 1;
+    train.bestStreak = Math.max(train.bestStreak, train.streak);
+    train.answered += 1;
+    train.score += Math.min(280, 100 + 20 * (train.streak - 1));
+    updateTrainHud();
+  }
+  /** 无尽答错：扣 1 命清连对；命尽结算 */
+  function endlessMiss() {
+    train.hearts -= 1;
+    train.streak = 0;
+    updateTrainHud();
+    if (train.hearts <= 0) settleEndless();
+  }
+  function settleEndless() {
+    if (!train || train.done) return;
+    train.done = true;
+    const key = train.typeId;
+    const prev = rec.endless[key] || { bestStreak: 0, maxAnswered: 0 };
+    const isRecord = train.bestStreak > prev.bestStreak || train.answered > prev.maxAnswered;
+    prev.bestStreak = Math.max(prev.bestStreak, train.bestStreak);
+    prev.maxAnswered = Math.max(prev.maxAnswered, train.answered);
+    rec.endless[key] = prev;
+    saveRec();
+    let coins = 0, newAch = [];
+    const C = window.Coins;
+    if (C) {
+      const g = C.gameStats('math');
+      g.endlessBestStreak = Math.max(g.endlessBestStreak | 0, train.bestStreak);
+      if (key === 'mixed') g.endlessMixedMax = Math.max(g.endlessMixedMax | 0, train.answered);
+      const res = C.claimGameFinish({ moves: train.answered, score: train.score, isRecord });
+      coins = res.total | 0;
+      C.recordGameEnd({ score: train.score });
+      newAch = C.commitStats();
+    }
+    $('mth-ov2-title').textContent = '💔 命用完了';
+    $('mth-ov2-sub').innerHTML =
+      `${train.typeName} · 答题 <b>${train.answered}</b> · 最长连对 <b>${train.bestStreak}</b> · 得分 <b>${train.score.toLocaleString('en-US')}</b>` +
+      (isRecord ? '<br>🏆 新纪录！' : '') + ` · 本次金币 +${coins}`;
+    const act = $('mth-ov2-actions');
+    act.innerHTML = '';
+    const again = el('button', 'mth-btn primary', '再来一次');
+    again.addEventListener('click', () => startEndless(train.typeId));
+    const back = el('button', 'mth-btn', '回题型选择');
+    back.addEventListener('click', () => { renderTypesGrid(); go('mathtypes'); });
+    act.append(again, back);
+    $('mth-overlay2').classList.remove('hidden');
+    snd('win');
+    if (hooks.onGameEnd) hooks.onGameEnd({ game: 'math', endlessType: train.typeId, answered: train.answered, bestStreak: train.bestStreak, score: train.score, coinsEarned: coins, isRecord });
+    if (newAch && newAch.length && hooks.onAchievements) hooks.onAchievements(newAch);
+    updateRecordsUI();
+  }
+
   function nextQuestion() {
+    if (train.mode === 'endless') {
+      const tid = train.typeId === 'mixed' ? pickMixedType() : train.typeId;
+      train.lastType = tid;
+      train.qTypeId = tid;
+      train.q = window.MathTypes.gen(tid, Math.min(9, Math.floor(train.answered / 5)), train.rng);
+      train.wrongThisQ = false;
+      train.pairState = null;
+      renderQuestion();
+      updateTrainHud();
+      return;
+    }
     train.q = window.MathTypes.gen(train.typeId, train.idx, train.rng);
     train.wrongThisQ = false;
     renderQuestion();
@@ -570,19 +679,31 @@
   function renderQuestion() {
     const root = $('mth-qroot');
     const ctx = {
+      endless: train.mode === 'endless',
       done: (ok, detail) => {
+        if (train.mode === 'endless') { if (ok) nextQuestion(); return; }   // 配对无尽：清板自动下一题
         if (ok) markSolved(detail && detail.explain ? detail.explain : (train.q && train.q.explain) || '');
       },
+      hit: () => { if (train.mode === 'endless') markEndlessCorrect(); },
+      miss: () => { if (train.mode === 'endless') endlessMiss(); },
     };
-    const extra = window.MathTypes.render(train.typeId, root, train.q, ctx);
+    const extra = window.MathTypes.render(train.qTypeId || train.typeId, root, train.q, ctx);
     train.getAnswer = extra.getAnswer || null;
-    const isPair = train.typeId === 'pair';
+    const isPair = (train.qTypeId || train.typeId) === 'pair';
     $('mth-qsubmit').classList.toggle('hidden', isPair);
-    $('mth-qreset').classList.toggle('hidden', isPair);
+    $('mth-qreset').classList.toggle('hidden', isPair || train.mode === 'endless');
     $('mth-qnext').classList.add('hidden');
     $('mth-qfeedback').classList.add('hidden');
   }
   function updateTrainHud() {
+    if (train.mode === 'endless') {
+      const isMixed = train.typeId === 'mixed';
+      const sub = isMixed && train.qTypeId ? ` · ${window.MathTypes.get(train.qTypeId).name}` : '';
+      $('mth-qp-text').textContent = (isMixed ? '🔀 混合无尽' : '♾ 无尽') + sub;
+      $('mth-qp-bar').style.width = ((train.answered % 5) / 5 * 100) + '%';
+      $('mth-qp-stat').textContent = `${'❤'.repeat(Math.max(0, train.hearts))}${'♡'.repeat(Math.max(0, 3 - train.hearts))} 已答 ${train.answered} · 连对 ${train.streak} · 最长 ${train.bestStreak}`;
+      return;
+    }
     $('mth-qp-text').textContent = `第 ${train.idx + 1} / ${CONFIG.trainSetSize} 题`;
     $('mth-qp-bar').style.width = ((train.idx) / CONFIG.trainSetSize) * 100 + '%';
     $('mth-qp-stat').textContent = `得分 ${train.score} · 连对 ${train.streak}`;
@@ -596,18 +717,49 @@
   function submitQuestion() {
     if (!train || train.done) return;
     const ans = train.getAnswer ? train.getAnswer() : null;
-    const res = window.MathTypes.check(train.typeId, train.q, ans);
+    const res = window.MathTypes.check(train.qTypeId || train.typeId, train.q, ans);
     if (res.ok) {
+      if (train.mode === 'endless') {
+        markEndlessCorrect();
+        snd('merge');
+        qFeedback(true, `✓ ${res.reason}（+${Math.min(280, 100 + 20 * (train.streak - 1))} 分 · 连对 ${train.streak}）${res.explain ? ' · ' + res.explain : ''}`);
+        $('mth-qsubmit').classList.add('hidden');
+        $('mth-qreset').classList.add('hidden');
+        $('mth-qnext').classList.remove('hidden');
+        $('mth-qnext').textContent = '下一题';
+        return;
+      }
       markSolved(res.explain);
     } else {
+      snd('error');
+      if (train.mode === 'endless') {
+        train.hearts -= 1;
+        train.streak = 0;
+        updateTrainHud();
+        if (train.hearts <= 0) {
+          qFeedback(false, `✗ ${res.reason}`);
+          settleEndless();
+          return;
+        }
+        qFeedback(false, `✗ ${res.reason}${res.explain ? ' · ' + res.explain : ''}（扣 1 命 · 剩 ${train.hearts} 命）`);
+        $('mth-qsubmit').classList.add('hidden');
+        $('mth-qreset').classList.add('hidden');
+        $('mth-qnext').classList.remove('hidden');
+        $('mth-qnext').textContent = '下一题';
+        return;
+      }
       train.streak = 0;
       train.wrongThisQ = true;
-      snd('error');
       qFeedback(false, `✗ ${res.reason}`);
       updateTrainHud();
     }
   }
   function advanceQuestion() {
+    if (train.mode === 'endless') {
+      if (train.hearts <= 0) settleEndless();
+      else nextQuestion();
+      return;
+    }
     train.idx += 1;
     if (train.idx >= CONFIG.trainSetSize) settleTrain();
     else nextQuestion();
@@ -659,27 +811,41 @@
     updateRecordsUI();
   }
 
-  /* ═══════ 配对消除训练题渲染器（注册进 MathTypes） ═══════ */
+  /* ═══════ 配对消除题渲染器（训练/无尽共用；内核抽离供测试接口直驱） ═══════ */
+  function pairCore(q, ps, aId, bId, op) {
+    const A = q.level.blacks.find((x) => x.id === aId), B = q.level.blacks.find((x) => x.id === bId);
+    if (!A || !B || aId === bId || ps.used.has(aId) || ps.used.has(bId)) return { ok: false, reason: 'BAD_TILE' };
+    const r = resultOf(A.value, B.value, op);
+    const expr = `${A.value}${OPSYM[op] || op}${B.value}`;
+    if (r === null) return { ok: true, matched: false, expr, reason: 'DIV_INVALID' };
+    const t = q.level.blues.find((x) => !ps.cleared.has(x.id) && x.value === r);
+    if (!t) return { ok: true, matched: false, expr, result: r, reason: 'NO_MATCH' };
+    ps.used.add(aId); ps.used.add(bId); ps.cleared.add(t.id);
+    return { ok: true, matched: true, expr, result: r, complete: ps.cleared.size === q.level.blues.length };
+  }
   function renderPairTrain(root, q, ctx) {
-    const lv = q.level;
-    const used = new Set(), cleared = new Set();
+    const ps = (train && train.pairState && train.pairState.q === q)
+      ? train.pairState : { q, used: new Set(), cleared: new Set() };
+    if (train) train.pairState = ps;
     const wrap = el('div', 'mth-pairwrap');
     const tw = el('div', 'mth-targets');
     const bw = el('div', 'mth-tiles');
     const opsWrap = el('div', 'mth-ops');
     let aSel = null, bSel = null;
     const mk = () => {
+      if (train) train._pairMk = mk;
       tw.innerHTML = ''; bw.innerHTML = '';
-      for (const t of lv.blues) {
-        const done = cleared.has(t.id);
+      for (const t of q.level.blues) {
+        const done = ps.cleared.has(t.id);
         const card = el('div', 'mth-tgt' + (done ? ' done' : ''));
         card.append(el('div', 'mth-tgt-v', String(t.value)), el('div', 'mth-tgt-st', done ? '✓ 已消除' : '待消除'));
         tw.appendChild(card);
       }
-      for (const b of lv.blacks) {
-        const isUsed = used.has(b.id);
+      for (const b of q.level.blacks) {
+        const isUsed = ps.used.has(b.id);
         const card = el('button', 'mth-tile' + (isUsed ? ' used' : '') + (aSel === b.id || bSel === b.id ? ' sel' : ''), String(b.value));
         if (!isUsed) card.addEventListener('click', () => {
+          if (train && train.done) return;
           if (aSel === b.id) aSel = null;
           else if (bSel === b.id) bSel = null;
           else if (!aSel) aSel = b.id;
@@ -693,18 +859,29 @@
     for (const op of OPS) {
       const b = el('button', 'mth-op', OPSYM[op]);
       b.addEventListener('click', () => {
+        if (train && train.done) return;
         if (!aSel || !bSel) return;
-        const A = lv.blacks.find((x) => x.id === aSel), B = lv.blacks.find((x) => x.id === bSel);
-        const r = resultOf(A.value, B.value, op);
-        const expr = `${A.value}${OPSYM[op]}${B.value}`;
-        if (r === null) { train.wrongThisQ = true; qFeedback(false, `✗ ${expr} 除不尽（只允许整除）`); return; }
-        const t = lv.blues.find((x) => !cleared.has(x.id) && x.value === r);
-        if (!t) { train.wrongThisQ = true; snd('error'); qFeedback(false, `✗ ${expr}=${r} 不在目标中`); aSel = null; bSel = null; mk(); return; }
-        used.add(aSel); used.add(bSel); cleared.add(t.id);
+        const res = pairCore(q, ps, aSel, bSel, op);
+        if (!res.ok) return;
         aSel = null; bSel = null;
+        if (!res.matched) {
+          snd('error');
+          const tail = res.reason === 'DIV_INVALID' ? ' 除不尽（只允许整除）' : `=${res.result} 不在目标中`;
+          if (ctx.endless) {
+            ctx.miss();
+            if (train && train.done) return;
+            qFeedback(false, `✗ ${res.expr}${tail}（扣 1 命 · 剩 ${train.hearts} 命）`);
+          } else {
+            train.wrongThisQ = true;
+            qFeedback(false, `✗ ${res.expr}${tail}`);
+          }
+          mk();
+          return;
+        }
         snd('merge');
+        if (ctx.endless) ctx.hit();
         mk();
-        if (cleared.size === lv.blues.length) {
+        if (res.complete) {
           qFeedback(true, '✓ 全部消除！');
           ctx.done(true);
         }
@@ -713,7 +890,7 @@
     }
     mk();
     wrap.append(tw, bw, opsWrap);
-    root.append(el('div', 'mth-qtext', `消除全部蓝色目标（${lv.pairs} 对）：点两个黑数 → 点运算符`), wrap);
+    root.append(el('div', 'mth-qtext', `消除全部蓝色目标（${q.level.pairs} 对）：点两个黑数 → 点运算符`), wrap);
     return {};
   }
 
@@ -796,6 +973,29 @@
     trainAnswer: (ans) => { if (train) { train.getAnswer = () => ans; return submitQuestion(); } },
     trainNext: () => advanceQuestion(),
     trainState: () => (train ? { typeId: train.typeId, idx: train.idx, score: train.score, streak: train.streak, firstTry: train.firstTry, done: train.done } : null),
+    /* ── 无尽三件套（verify 用） ── */
+    endlessStart: (typeId) => startEndless(typeId),
+    endlessState: () => (train ? { mode: train.mode, typeId: train.typeId, qTypeId: train.qTypeId, answered: train.answered, streak: train.streak, bestStreak: train.bestStreak, hearts: train.hearts, score: train.score, done: train.done } : null),
+    endlessQuestion: () => (train ? train.q : null),
+    endlessAnswer: (ans) => { if (train) { train.getAnswer = () => ans; return submitQuestion(); } },
+    endlessNext: () => advanceQuestion(),
+    endlessPairMove: (a, b, op) => {
+      if (!train || train.mode !== 'endless' || train.done) return { ok: false };
+      const ps = (train.pairState && train.pairState.q === train.q)
+        ? train.pairState : (train.pairState = { q: train.q, used: new Set(), cleared: new Set() });
+      const res = pairCore(train.q, ps, a, b, op);
+      if (!res.ok) return res;
+      if (!res.matched) {
+        endlessMiss();
+        if (!train.done && train._pairMk && train.pairState.q === train.q) train._pairMk();
+      } else {
+        markEndlessCorrect();
+        if (res.complete) { nextQuestion(); return res; }
+        if (train._pairMk && train.pairState.q === train.q) train._pairMk();
+      }
+      return res;
+    },
+    endlessRecords: () => rec.endless,
     trainQuestion: () => (train ? train.q : null),
     trainCheck: (id, q, ans) => window.MathTypes.check(id, q, ans),
     selfTest: (seed) => window.MathTypes.selfTest(seed),
