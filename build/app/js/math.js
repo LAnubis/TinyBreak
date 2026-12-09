@@ -676,6 +676,8 @@
   }
   function renderQuestion() {
     const root = $('mth-qroot');
+    const sc = root && root.closest ? root.closest('.mth-scroll') : null;
+    if (sc) sc.scrollTop = 0;   // 换题回顶（长题型如证明链可下滑阅读）
     const ctx = {
       endless: train.mode === 'endless',
       done: (ok, detail) => {
