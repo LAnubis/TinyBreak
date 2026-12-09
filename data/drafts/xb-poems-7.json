@@ -64,7 +64,7 @@
     {"id": "xb_qibushi-next-3", "type": "next", "poemId": "xb_qibushi", "difficulty": 1, "prompt": "本自同根生，______。", "answer": "相煎何太急", "options": ["相煎何太急", "萁在釜下燃", "豆在釜中泣", "古人学问无遗力"], "explain": "出自《七步诗》末句：「本自同根生，相煎何太急」。"},
     {"id": "xb_qibushi-fill-1", "type": "fill", "poemId": "xb_qibushi", "difficulty": 2, "prompt": "萁在釜下□", "answer": "燃", "options": ["燃", "烧", "焚", "着", "炊", "焰"], "explain": "出自《七步诗》第三句：「萁在釜下燃」，豆萁在锅下燃烧。"},
     {"id": "xb_qibushi-fill-2", "type": "fill", "poemId": "xb_qibushi", "difficulty": 2, "prompt": "豆在釜中□", "answer": "泣", "options": ["泣", "哭", "沸", "滚", "煮", "叹"], "explain": "出自《七步诗》第四句：「豆在釜中泣」，「泣」把豆子写成了人。"},
-    {"id": "xb_qibushi-author-1", "type": "author", "poemId": "xb_qibushi", "difficulty": 1, "prompt": "《七步诗》是哪个时期的作品？", "answer": "三国魏", "options": ["三国魏", "汉", "唐", "南北朝"], "explain": "《七步诗》相传为三国魏曹植七步内所作。"},
+    {"id": "xb_qibushi-author-1", "type": "author", "poemId": "xb_qibushi", "difficulty": 1, "prompt": "《七步诗》是哪个时期的作品？", "answer": "三国", "options": ["三国", "汉", "唐", "南北朝"], "explain": "《七步诗》相传为三国魏曹植七步内所作。"},
     {"id": "xb_qibushi-meaning-1", "type": "meaning", "poemId": "xb_qibushi", "difficulty": 2, "prompt": "「相煎何太急」的「煎」是？", "answer": "煎熬，比喻迫害", "options": ["煎熬，比喻迫害", "煮东西", "加热", "煎药"], "explain": "「相煎」用萁煮豆比喻兄弟互相迫害。"},
     {"id": "xb_qibushi-judge-1", "type": "judge", "poemId": "xb_qibushi", "difficulty": 2, "prompt": "判断：「相煎何太急」是《七步诗》中的句子。", "claimLine": "相煎何太急", "claimOk": true, "answer": "对", "options": ["对", "错"], "explain": "「相煎何太急」正是《七步诗》末句。"},
     {"id": "xb_qibushi-judge-2", "type": "judge", "poemId": "xb_qibushi", "difficulty": 2, "prompt": "判断：「常记溪亭日暮」是《七步诗》中的句子。", "claimLine": "常记溪亭日暮", "claimOk": false, "answer": "错", "options": ["对", "错"], "explain": "「常记溪亭日暮」出自李清照《如梦令》，不是《七步诗》的句子。"},

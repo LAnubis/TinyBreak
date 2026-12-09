@@ -52,7 +52,8 @@ function shuffled(arr, rng) {
 const core = JSON.parse(readFileSync(PACK_PATH, 'utf8'));
 
 /* ── 合并：诗按「作者+首句」去重（优先核心包），题目按「诗+题型+题干」内容去重 ── */
-const normLine = (l) => String(l).replace(/[，。、！？；：""''（）《》\s]/g, '');
+/* 归一化比对键：剥全部标点/引号（含 ASCII 直引号，转义写死防字面量打偏） */
+const normLine = (l) => String(l).replace(/[\uFF0C\u3002\u3001\uFF01\uFF1F\uFF1B\uFF1A\u201C\u201D\u2018\u2019\u300C\u300D\u300E\u300F\u0022\u0027\u0060\uFF02\uFF07\uFF08\uFF09\u300A\u300B\s]/g, '');
 /* 诗词按「作者+首句」去重（绝句两首互不吞）；文言按「作者+篇名+学段」（篇目制，两版《论语》十二章并存） */
 const poemKey = (p) => p.genre === 'wenyan'
   ? `${String(p.author).trim()}|${String(p.title).trim()}|${p.stage || ''}`
@@ -123,6 +124,28 @@ function canonQ(q) {
   else if (out.type === 'judge') out.claimLine = canon(out.claimLine);
   else out.options = (out.options || []).map((o) => (out.type === 'fill' ? o : canon(o)));
   if (out.type !== 'order' && out.type !== 'fill' && out.type !== 'judge') out.answer = canon(out.answer);
+  // 2026-12-09 断句补题自动批②：next/trans 题干也归一化（引号残留曾致「题干不是原句」）
+  if (out.prompt && out.type !== 'fill' && out.type !== 'order') out.prompt = canon(out.prompt);
+  // 2026-12-09 断句补题自动批③：next 干扰项修复——库内化 / 去重 / 补齐含答案（§5.3 只从诗库取）
+  if (out.type === 'next') {
+    const allLines = new Set(poems.flatMap((p) => p.lines));
+    const uniq = [];
+    for (const o of out.options || []) {
+      if (o === out.answer || !allLines.has(o) || uniq.includes(o)) continue;
+      uniq.push(o);
+    }
+    if (allLines.has(out.answer)) {
+      const pos = (out.id || '').length % (uniq.length + 1);   // 答案位置按题号确定性分散
+      uniq.splice(pos, 0, out.answer);
+    }
+    const mine = byId.get(out.poemId);
+    const pool = (mine ? mine.lines : []).slice();
+    while (uniq.length < 4 && pool.length) {
+      const l = pool.shift();
+      if (l !== out.answer && allLines.has(l) && !uniq.includes(l)) uniq.push(l);
+    }
+    out.options = uniq;
+  }
   return out;
 }
 for (const q of [...core.questions, ...drafts.questions]) {
@@ -396,7 +419,7 @@ const reportLines = [
   `诗书闯关题库构建报告 v3 · ${new Date().toISOString()}`,
   `诗 ${stats.poems} 首（${stageCount}）/ 题 ${stats.questions} / 关卡 ${stats.levels}（${perTrack}）/ 飞花令 ${stats.feihua} 关`,
   `终检错误 ${errors.length} · 警告 ${warnings.length} · 去重跳过诗 ${dupSkipped.length} · 孤儿题 ${orphanQ.length} · 跨题干去重 ${dupQ.length} · 坏题丢弃 ${droppedQ.length} · 整首隔离 ${quarantined.length}`,
-  ...(droppedQ.length ? [`  [坏题丢弃] ${droppedQ.slice(0, 30).map((d) => `${d.id}：${(d.errors && d.errors[0]) || ''}`).join(' | ')}`] : []),
+  ...(droppedQ.length ? [`  [坏题丢弃] ${droppedQ.map((d) => `${d.id}：${(d.errors && d.errors[0]) || ''}`).join(' | ')}`] : []),
   ...(dupQ.length ? [`  [同题干丢弃] ${dupQ.slice(0, 20).join('、')}${dupQ.length > 20 ? '…' : ''}`] : []),
   ...quarantined.slice(0, 40).map((q) => `  [隔离] ${q.title}（${q.id}）：${q.errors[0] || ''}`),
   ...warnings.map((w) => `[警告] ${w}`),
