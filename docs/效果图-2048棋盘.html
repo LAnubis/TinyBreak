@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>2048 · 游戏自带棋盘背景设计图（现状 / 深空 / 暖木 / 糖果）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1635px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden; }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: #e8607d; padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 18px 18px 0; }
+  .back { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+  .game-title { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+  .scores { display: flex; gap: 8px; margin: 12px 16px 0; }
+  .sbox { flex: 1; border-radius: 13px; padding: 8px 4px; text-align: center; }
+  .sbox b { display: block; font-size: 8.5px; font-weight: 700; opacity: .7; }
+  .sbox strong { font-size: 16px; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 14px 18px 0; padding: 10px; border-radius: 16px; }
+  .cell { height: 66px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900; }
+  .actions { position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 9px; }
+  .abtn { flex: 1; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+  .cap { position: absolute; left: 18px; right: 18px; text-align: center; font-size: 10.5px; font-weight: 800; }
+
+  /* ① 现状：浅色主题令牌（淡色数字底） */
+  .plain { background: linear-gradient(180deg, #f7fbff, #edf4fb); color: #243447; }
+  .plain .back { background: #fff; border: 1.5px solid #d4e0ec; color: #2f6fdb; }
+  .plain .sbox { background: #fff; border: 1.5px solid #dce7f2; color: #243447; }
+  .plain .board { background: #eef2f7; }
+  .plain .cell { background: rgba(255,255,255,.55); color: #243447; }
+  .plain .cell.t2 { background: #e8f0f9; } .plain .cell.t4 { background: #d4e4f4; } .plain .cell.t8 { background: #b8d2ee; }
+  .plain .cell.t16 { background: #8ab4e2; color: #fff; } .plain .cell.t32 { background: #5a93cf; color: #fff; }
+  .plain .cell.t64 { background: #2f6fdb; color: #fff; } .plain .cell.t128 { background: #1d5bc0; color: #fff; }
+  .plain .cell.t256 { background: #e8607d; color: #fff; } .plain .cell.t512 { background: #d8455c; color: #fff; }
+  .plain .cell.t1024 { background: #c27a12; color: #fff; } .plain .cell.t2048 { background: #f59e0b; color: #fff; }
+  .plain .abtn { background: #fff; border: 1.5px solid #d4e0ec; color: #243447; }
+  .plain .abtn.pri { background: #2f6fdb; color: #fff; border-color: transparent; }
+
+  /* ② 方案 A 深空棋盘 */
+  .deep { background: radial-gradient(700px 320px at 80% -10%, rgba(124,92,255,.35), transparent 60%), linear-gradient(180deg, #22204a 0%, #171436 60%, #100d28 100%); color: #eef0ff; }
+  .deep .back { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #cbb8ff; }
+  .deep .sbox { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .deep .board { background: rgba(10,8,32,.55); border: 1.5px solid rgba(160,140,255,.35); }
+  .deep .cell { background: rgba(255,255,255,.07); color: #eef0ff; }
+  .deep .cell.t2 { background: #46406e; } .deep .cell.t4 { background: #564b8c; }
+  .deep .cell.t8 { background: #6a55c9; color: #fff; } .deep .cell.t16 { background: #7c5cff; color: #fff; }
+  .deep .cell.t32 { background: #4d8aef; color: #fff; } .deep .cell.t64 { background: #22c1e0; color: #fff; }
+  .deep .cell.t128 { background: #22c1a5; color: #fff; } .deep .cell.t256 { background: #ffd166; color: #4a3200; }
+  .deep .cell.t512 { background: #ff9f43; color: #fff; } .deep .cell.t1024 { background: #ff6b5e; color: #fff; }
+  .deep .cell.t2048 { background: linear-gradient(135deg,#ffe27a,#ffb246); color: #5a3200; box-shadow: 0 0 22px rgba(255,200,90,.75); }
+  .deep .abtn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eef0ff; }
+  .deep .abtn.pri { background: linear-gradient(135deg,#7c5cff,#4d8aef); color: #fff; border: 0; }
+
+  /* ③ 方案 B 暖木棋盘 */
+  .wood { background: linear-gradient(180deg, #8a5a2e 0%, #6b4220 55%, #503115 100%); color: #fff4e2; }
+  .wood .back { background: rgba(255,244,226,.15); border: 1px solid rgba(255,244,226,.3); color: #ffe3b8; }
+  .wood .sbox { background: rgba(255,244,226,.14); border: 1px solid rgba(255,244,226,.25); }
+  .wood .board { background: #3c2510; border: 3px solid #a9713d; }
+  .wood .cell { background: rgba(255,244,226,.16); color: #fff4e2; }
+  .wood .cell.t2 { background: #f4e4c1; color: #6b4220; } .wood .cell.t4 { background: #eed5a3; color: #6b4220; }
+  .wood .cell.t8 { background: #f2b25c; color: #5a3200; } .wood .cell.t16 { background: #e8933d; color: #fff; }
+  .wood .cell.t32 { background: #e8722c; color: #fff; } .wood .cell.t64 { background: #d84c2a; color: #fff; }
+  .wood .cell.t128 { background: #c23b28; color: #fff; } .wood .cell.t256 { background: #ffd166; color: #5a3200; }
+  .wood .cell.t512 { background: #f0a92c; color: #5a3200; } .wood .cell.t1024 { background: #b06bff; color: #fff; }
+  .wood .cell.t2048 { background: linear-gradient(135deg,#ffe27a,#ffb246); color: #5a3200; box-shadow: 0 0 22px rgba(255,200,90,.75); }
+  .wood .abtn { background: rgba(255,244,226,.16); border: 1px solid rgba(255,244,226,.3); color: #fff4e2; }
+  .wood .abtn.pri { background: #ffd166; color: #5a3200; border: 0; }
+
+  /* ④ 方案 C 糖果棋盘 */
+  .candy { background: linear-gradient(180deg, #ffe9f0 0%, #ffd9e8 55%, #ffc9dd 100%); color: #5b2740; }
+  .candy .back { background: #fff; border: 1.5px solid #f3b8ce; color: #e8607d; }
+  .candy .sbox { background: #fff; border: 1.5px solid #f3b8ce; }
+  .candy .board { background: #fff; border: 2px solid #f3b8ce; }
+  .candy .cell { background: #ffeef4; color: #5b2740; }
+  .candy .cell.t2 { background: #c9f0e4; color: #1c6b52; } .candy .cell.t4 { background: #b8e6ff; color: #145a7d; }
+  .candy .cell.t8 { background: #ffe08a; color: #7a5200; } .candy .cell.t16 { background: #ffb246; color: #fff; }
+  .candy .cell.t32 { background: #ff8a5c; color: #fff; } .candy .cell.t64 { background: #ff5d8f; color: #fff; }
+  .candy .cell.t128 { background: #e8455c; color: #fff; } .candy .cell.t256 { background: #b06bff; color: #fff; }
+  .candy .cell.t512 { background: #7c5cff; color: #fff; } .candy .cell.t1024 { background: #22c1a5; color: #fff; }
+  .candy .cell.t2048 { background: linear-gradient(135deg,#ffe27a,#ffb246); color: #5a3200; box-shadow: 0 0 22px rgba(255,180,60,.7); }
+  .candy .abtn { background: #fff; border: 1.5px solid #f3b8ce; color: #e8607d; }
+  .candy .abtn.pri { background: #ff5d8f; color: #fff; border: 0; }
+</style>
+</head>
+<body>
+
+<!-- ① 现状 -->
+<div class="frame plain">
+  <div class="vlabel">① 现状 · 浅色主题看不清</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">2048</div></div>
+  <div class="scores">
+    <div class="sbox"><b>分数</b><strong>2,436</strong></div>
+    <div class="sbox"><b>最高</b><strong>8,420</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board">
+    <div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell t16">16</div><div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t32">32</div>
+    <div class="cell"></div><div class="cell t64">64</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell"></div><div class="cell"></div><div class="cell t128">128</div><div class="cell t4">4</div>
+  </div>
+  <div class="cap" style="bottom:86px; color:#c23b28">▲ 2/4/8 底色太淡（浅蓝令牌），白底上几乎看不清块的边界</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn pri">重新开始</div></div>
+</div>
+
+<!-- ② 方案 A 深空棋盘 -->
+<div class="frame deep">
+  <div class="vlabel">② 方案 A · 深空棋盘</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">2048</div></div>
+  <div class="scores">
+    <div class="sbox"><b>分数</b><strong>2,436</strong></div>
+    <div class="sbox"><b>最高</b><strong>8,420</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board">
+    <div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell t16">16</div><div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t32">32</div>
+    <div class="cell"></div><div class="cell t64">64</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell"></div><div class="cell"></div><div class="cell t2048">2048</div><div class="cell t4">4</div>
+  </div>
+  <div class="cap" style="bottom:86px; color:#cbb8ff">紫蓝渐变星空 + 深色棋格 · 数字块全饱和色阶 · 2048 金色发光</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn pri">重新开始</div></div>
+</div>
+
+<!-- ③ 方案 B 暖木棋盘 -->
+<div class="frame wood">
+  <div class="vlabel">③ 方案 B · 暖木棋盘</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">2048</div></div>
+  <div class="scores">
+    <div class="sbox"><b>分数</b><strong>2,436</strong></div>
+    <div class="sbox"><b>最高</b><strong>8,420</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board">
+    <div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell t16">16</div><div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t32">32</div>
+    <div class="cell"></div><div class="cell t64">64</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell"></div><div class="cell"></div><div class="cell t2048">2048</div><div class="cell t4">4</div>
+  </div>
+  <div class="cap" style="bottom:86px; color:#ffe3b8">木纹底 + 深木棋格 · 经典 2048 米色→橙红暖色阶 · 2048 金色发光</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn pri">重新开始</div></div>
+</div>
+
+<!-- ④ 方案 C 糖果棋盘 -->
+<div class="frame candy">
+  <div class="vlabel">④ 方案 C · 糖果棋盘</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">2048</div></div>
+  <div class="scores">
+    <div class="sbox"><b>分数</b><strong>2,436</strong></div>
+    <div class="sbox"><b>最高</b><strong>8,420</strong></div>
+    <div class="sbox"><b>金币</b><strong>+2</strong></div>
+  </div>
+  <div class="board">
+    <div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell t16">16</div><div class="cell t2">2</div><div class="cell t4">4</div><div class="cell t32">32</div>
+    <div class="cell"></div><div class="cell t64">64</div><div class="cell t2">2</div><div class="cell t8">8</div>
+    <div class="cell"></div><div class="cell"></div><div class="cell t2048">2048</div><div class="cell t4">4</div>
+  </div>
+  <div class="cap" style="bottom:86px; color:#c23b28">马卡龙粉底 + 白棋格 · 十色糖果色阶（青/蓝/黄/橙/粉/紫/绿）· 2048 金色发光</div>
+  <div class="actions"><div class="abtn">↩ 撤销</div><div class="abtn pri">重新开始</div></div>
+</div>
+
+</body>
+</html>

@@ -971,6 +971,56 @@ html, body {
   content: ''; position: absolute; top: -7px; left: 3px; right: 3px; height: 11px;
   border: 3px solid #0e3a4d; border-radius: 6px; background: rgba(255, 255, 255, .3);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   2048 · 游戏自带「深空棋盘」（2026-12-09 拍板方案 A，与 App 主题解耦）
+   根因同清泉分流：数字块底色是主题令牌（--t2 淡蓝等），浅色主题上
+   2/4/8 与白底融为一体。改为游戏自带星空底 + 固定饱和色阶。
+   ═══════════════════════════════════════════════════════════════ */
+#view-game {
+  background:
+    radial-gradient(700px 320px at 80% -10%, rgba(124, 92, 255, .35), transparent 60%),
+    linear-gradient(180deg, #22204a 0%, #171436 60%, #100d28 100%) !important;
+  color: #eef0ff;
+  height: 100%; min-height: 0;
+}
+#view-game .game-title { color: #eef0ff; }
+#view-game .scores .score-box {
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; color: #eef0ff;
+}
+#view-game .scores .score-box b { color: rgba(238, 240, 255, .65); }
+#view-game .scores .score-box strong { color: #eef0ff; }
+#view-game #board {
+  background: rgba(10, 8, 32, .55); border: 1.5px solid rgba(160, 140, 255, .35); box-shadow: none;
+}
+#view-game .cell { background: rgba(255, 255, 255, .07); }
+#view-game .actions button {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #eef0ff; box-shadow: none;
+}
+#view-game .actions button.primary {
+  background: linear-gradient(135deg, #7c5cff, #4d8aef); color: #fff; border-color: transparent;
+}
+#view-game .actions button.danger { background: #ff6b5e; color: #fff; border-color: transparent; }
+/* 数字块固定色阶（低数字浅底深字 → 高数字饱和白字 → 2048 金色发光） */
+#view-game .face.v2 { background: #46406e; color: #eef0ff; }
+#view-game .face.v4 { background: #564b8c; color: #eef0ff; }
+#view-game .face.v8 { background: #6a55c9; color: #fff; }
+#view-game .face.v16 { background: #7c5cff; color: #fff; }
+#view-game .face.v32 { background: #4d8aef; color: #fff; }
+#view-game .face.v64 { background: #22c1e0; color: #fff; }
+#view-game .face.v128 { background: #22c1a5; color: #fff; }
+#view-game .face.v256 { background: #ffd166; color: #4a3200; box-shadow: 0 10px 28px rgba(255, 209, 102, .35); }
+#view-game .face.v512 { background: #ff9f43; color: #fff; }
+#view-game .face.v1024 { background: #ff6b5e; color: #fff; }
+#view-game .face.v2048 {
+  background: linear-gradient(135deg, #ffe27a, #ffb246); color: #5a3200;
+  box-shadow: 0 0 22px rgba(255, 200, 90, .75), 0 12px 32px rgba(245, 158, 11, .5);
+}
+/* 超 2048（4096+）沿用金橙但更深一档 */
+#view-game .face.v4096, #view-game .face.v8192 { background: #e8933d; color: #fff; box-shadow: 0 12px 32px rgba(245, 158, 11, .45); }
+#view-game #mode-context, #view-game #g2-skills .mcard {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #eef0ff;
+}
 /* 皮肤选择器（飞机/水果皮肤卡片复用） */
 .ws-style {
   flex: 1 1 44%; min-width: 140px; display: flex; align-items: center; gap: 12px;
