@@ -929,6 +929,7 @@
       if (window.MathTypes) window.MathTypes.setRenderer('pair', renderPairTrain);
       bindUI();
       renderMenu();
+      window.__math.inited = true;   // 纪录已载入（verify 等此标记再断言持久化）
     },
     renderMenu,
     renderTypesGrid,

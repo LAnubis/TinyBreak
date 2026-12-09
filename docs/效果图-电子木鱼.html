@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首页电子木鱼 · 设计图（首页 / 自动敲击弹窗 / 手动版变体）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1230px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden;
+    background:
+      linear-gradient(rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+    background-size: 26px 26px, 26px 26px, 100% 100%;
+    color: #2c3e55; box-shadow: 0 12px 32px rgba(40,70,110,.28); }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: #e8607d; padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .scroll { padding: 52px 16px 96px; }
+  .card { background: #fff; border: 1.5px solid #dce7f2; border-radius: 18px; padding: 15px; box-shadow: 3px 3px 0 rgba(40,70,110,.08); margin-bottom: 12px; }
+  /* 顶部身份条（简化） */
+  .idbar { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 42px; height: 42px; border-radius: 13px; background: #2f6fdb; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .app-name { font-size: 17px; font-weight: 900; color: #1c3c66; }
+  .app-sub { font-size: 8.5px; color: #93a3b8; letter-spacing: 2px; }
+  .coinbox { margin-left: auto; background: #fff1cf; border: 1px solid #f0d9a0; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 900; color: #c27a12; }
+  /* ── 缩短的挑战行 + 木鱼组件 ── */
+  .row2 { display: flex; gap: 9px; margin-bottom: 12px; }
+  .challenge { flex: 1.55; background: linear-gradient(120deg, #2f6fdb, #5b9bf8); color: #fff; border-radius: 16px; padding: 11px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 3px 3px 0 rgba(30,70,150,.22); min-width: 0; }
+  .challenge .em { font-size: 19px; flex: none; }
+  .challenge .tx { min-width: 0; }
+  .challenge .t1 { font-size: 10px; opacity: .85; }
+  .challenge .t2 { font-size: 13px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .challenge .go { margin-left: auto; flex: none; background: #fff; color: #2f6fdb; border-radius: 999px; padding: 7px 11px; font-size: 10.5px; font-weight: 900; }
+  /* 木鱼小组件 */
+  .muyu { position: relative; flex: 1; background: linear-gradient(160deg, #8b5a2b, #6b4220); border-radius: 16px; padding: 8px 8px 7px; text-align: center; box-shadow: 3px 3px 0 rgba(90,55,20,.3); overflow: hidden; cursor: pointer; }
+  .muyu .fish { width: 62px; height: 46px; margin: 2px auto 0; display: block; }
+  .muyu .lb { font-size: 10.5px; font-weight: 900; color: #ffe3b8; margin-top: 1px; }
+  .muyu .sub { font-size: 8px; color: #e8c48f; }
+  .float { position: absolute; font-size: 11px; font-weight: 900; color: #ffd166; text-shadow: 0 1px 2px rgba(0,0,0,.35); animation: rise 2.2s linear infinite; white-space: nowrap; }
+  .float.a { left: 10px; top: 8px; animation-delay: 0s; }
+  .float.b { right: 8px; top: 22px; animation-delay: .8s; }
+  .float.c { left: 38%; top: 0px; animation-delay: 1.5s; opacity: .85; }
+  @keyframes rise { 0% { transform: translateY(14px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+  /* 统计行/卡/底栏（简化复用） */
+  .stats { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat { flex: 1; background: #fff; border: 1.5px solid #dce7f2; border-radius: 15px; padding: 10px 6px; text-align: center; box-shadow: 2px 2px 0 rgba(40,70,110,.07); }
+  .stat .lb { font-size: 9px; color: #93a3b8; }
+  .stat .v { font-size: 16px; font-weight: 900; color: #2f6fdb; margin-top: 2px; }
+  .chips { display: flex; gap: 8px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 7px 14px; border-radius: 10px; background: #fff; color: #7a8ba6; font-weight: 700; border: 1.5px solid #dce7f2; box-shadow: 2px 2px 0 rgba(40,70,110,.07); }
+  .chip.on { background: #2f6fdb; color: #fff; border-color: #2f6fdb; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gamecard { border-radius: 16px; padding: 12px; background: #fff; border: 1.5px solid #dce7f2; box-shadow: 3px 3px 0 rgba(40,70,110,.08); }
+  .gamecard .em { font-size: 20px; }
+  .gamecard .nm { font-size: 13px; font-weight: 900; margin-top: 4px; color: #1c3c66; }
+  .gamecard .bs { font-size: 8.5px; color: #1d8a4e; margin-top: 5px; font-weight: 800; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 12px; background: #fff; border: 1.5px solid #dce7f2; border-radius: 18px; display: flex; padding: 9px 4px; box-shadow: 3px 3px 0 rgba(40,70,110,.12); }
+  .t { flex: 1; text-align: center; font-size: 10px; color: #7a8ba6; font-weight: 800; }
+  .t .ico { font-size: 18px; display: block; margin-bottom: 2px; }
+  .t.on { color: #2f6fdb; }
+  /* ── 弹窗 ── */
+  .dim { position: absolute; inset: 0; background: rgba(30,45,65,.5); }
+  .modal { position: absolute; left: 22px; right: 22px; top: 150px; background: #fff; border: 1.5px solid #dce7f2; border-radius: 22px; padding: 20px 18px; box-shadow: 6px 6px 0 rgba(40,70,110,.18); text-align: center; }
+  .modal .close { position: absolute; top: 12px; right: 14px; font-size: 16px; color: #a4b1c1; }
+  .modal h2 { font-size: 17px; font-weight: 900; color: #1c3c66; letter-spacing: 1px; }
+  .modal .sub { font-size: 10px; color: #7a8ba6; margin-top: 4px; }
+  .stage { position: relative; height: 230px; margin: 8px 0 4px; }
+  .stage .fish-big { width: 190px; height: 150px; display: block; margin: 56px auto 0; }
+  .stage .hammer { position: absolute; width: 70px; height: 70px; right: 52px; top: 14px; transform: rotate(18deg); }
+  .stage .impact { position: absolute; left: 218px; top: 62px; width: 56px; height: 28px; }
+  .stage .float2 { position: absolute; font-size: 15px; font-weight: 900; color: #e8722c; animation: rise2 1.8s linear infinite; white-space: nowrap; }
+  .stage .f1 { left: 34px; top: 18px; animation-delay: 0s; }
+  .stage .f2 { right: 30px; top: 0px; animation-delay: .6s; }
+  .stage .f3 { left: 148px; top: 26px; animation-delay: 1.2s; }
+  @keyframes rise2 { 0% { transform: translateY(18px) scale(.8); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-34px) scale(1.05); opacity: 0; } }
+  .merit-card { display: flex; gap: 9px; margin: 10px 0 4px; }
+  .merit { flex: 1; border-radius: 13px; padding: 11px 6px; border: 1.5px solid #f0d9a0; background: #fff8e7; }
+  .merit .lb { font-size: 9px; color: #b08b3c; }
+  .merit .v { font-size: 19px; font-weight: 900; color: #c27a12; margin-top: 2px; }
+  .btn-row { display: flex; gap: 9px; margin-top: 12px; }
+  .btn { flex: 1; height: 42px; border-radius: 13px; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .btn.main { background: #8b5a2b; color: #ffe3b8; box-shadow: 2px 2px 0 rgba(90,55,20,.3); }
+  .btn.ghost { background: #eef2f7; color: #2c3e55; border: 1.5px solid #dce7f2; }
+  .note { position: absolute; left: 16px; right: 16px; bottom: 76px; font-size: 9.5px; color: #a4b1c1; text-align: center; line-height: 1.8; }
+  .tap-hint { position: absolute; left: 0; right: 0; top: 246px; text-align: center; font-size: 10px; font-weight: 800; color: #e8722c; }
+</style>
+</head>
+<body>
+<!-- 木鱼 SVG 复用片段见各 frame -->
+
+<!-- ═══ 帧 1 · 首页（挑战行缩短 + 敲木鱼组件 + 飘字动画） ═══ -->
+<div class="frame">
+  <div class="vlabel">① 首页 · 敲木鱼组件</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+
+    <!-- ★ 缩短的挑战行 + 木鱼组件 ★ -->
+    <div class="row2">
+      <div class="challenge">
+        <div class="em">🎮</div>
+        <div class="tx">
+          <div class="t1">今日挑战 · 玩一局</div>
+          <div class="t2">俄罗斯方块</div>
+        </div>
+        <div class="go">去玩</div>
+      </div>
+      <div class="muyu">
+        <div class="float a">功德 +1</div>
+        <div class="float b">功德 +1</div>
+        <div class="float c">功德 +1</div>
+        <svg class="fish" viewBox="0 0 120 92">
+          <defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+          <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wd)"/>
+          <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+          <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+          <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+        </svg>
+        <div class="lb">敲木鱼</div>
+        <div class="sub">今日 +128 功德</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div>
+      <div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div>
+      <div class="stat"><div class="lb">总功德</div><div class="v" style="color:#c27a12">1,024</div></div>
+    </div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div><div class="chip">游戏</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ═══ 帧 2 · 弹窗（自动敲击版） ═══ -->
+<div class="frame">
+  <div class="vlabel">② 木鱼弹窗 · 自动敲击</div>
+  <div class="dim"></div>
+  <div class="modal">
+    <div class="close">✕</div>
+    <h2>🪵 电子木鱼</h2>
+    <div class="sub">自动敲击中 · 每 3 秒自动 +1 功德 · 后台也会敲</div>
+    <div class="stage">
+      <div class="float2 f1">功德 +1</div>
+      <div class="float2 f2">功德 +1</div>
+      <div class="float2 f3">功德 +1</div>
+      <svg class="fish-big" viewBox="0 0 120 92">
+        <defs><linearGradient id="wd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57c47"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+        <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wd2)"/>
+        <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+        <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+        <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+      </svg>
+      <svg class="hammer" viewBox="0 0 80 80">
+        <rect x="34" y="18" width="12" height="52" rx="6" fill="#8b5a2b" stroke="#6b4220" stroke-width="3" transform="rotate(28 40 40)"/>
+        <circle cx="24" cy="24" r="13" fill="#c08a52" stroke="#8b5a2b" stroke-width="4"/>
+      </svg>
+      <svg class="impact" viewBox="0 0 60 30">
+        <path d="M6 24 L18 8 M22 26 L28 6 M40 26 L36 6 M52 22 L44 8" stroke="#e8722c" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="tap-hint">🪵 点木鱼也可以马上 +1</div>    <div class="merit-card">
+      <div class="merit"><div class="lb">📅 今日功德</div><div class="v">+128</div></div>
+      <div class="merit"><div class="lb">✨ 总功德</div><div class="v">1,024</div></div>
+    </div>
+    <div class="btn-row">
+      <div class="btn ghost">关闭</div>
+      <div class="btn main">继续敲 →</div>
+    </div>
+  </div>
+  <div class="note">功德为纯娱乐统计，与金币相互独立<br>自动敲击在应用打开期间持续累积</div>
+</div>
+
+<!-- ═══ 帧 3 · 弹窗变体（手动连敲版 · 大数字/连击感） ═══ -->
+<div class="frame">
+  <div class="vlabel">③ 弹窗变体 · 手动连敲</div>
+  <div class="dim"></div>
+  <div class="modal" style="top:120px">
+    <div class="close">✕</div>
+    <h2>🪵 电子木鱼</h2>
+    <div class="sub">点一下，敲一下 · 敲到心平气和</div>
+    <div class="stage" style="height:260px">
+      <div class="float2 f1">功德 +1</div>
+      <div class="float2 f2">功德 +1</div>
+      <div class="float2 f3">功德 +1</div>
+      <div class="float2 f1" style="left:150px;top:0px;animation-delay:.3s">功德 +1</div>
+      <svg class="fish-big" style="width:220px;height:170px;margin-top:62px" viewBox="0 0 120 92">
+        <defs><linearGradient id="wd3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57c47"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+        <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wd3)"/>
+        <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+        <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+        <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+      </svg>
+    </div>
+    <div class="tap-hint" style="top:278px">👆 连续敲击 · 每下 +1 功德（每秒最多 5 下）</div>
+    <div class="merit-card">
+      <div class="merit"><div class="lb">📅 今日功德</div><div class="v">+128</div></div>
+      <div class="merit"><div class="lb">✨ 总功德</div><div class="v">1,024</div></div>
+      <div class="merit"><div class="lb">🔥 本次连敲</div><div class="v">×24</div></div>
+    </div>
+    <div class="btn-row">
+      <div class="btn ghost">关闭</div>
+      <div class="btn main">🪵 敲一下 +1</div>
+    </div>
+  </div>
+  <div class="note">手动版无自动累积 · 纯点击互动（防刷限速）</div>
+</div>
+
+</body>
+</html>

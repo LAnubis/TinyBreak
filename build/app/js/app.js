@@ -1263,6 +1263,7 @@
   TBStorage.init().then(() => {
   window.Coins.init();
   window.Guardian.boot();   // 保护模式存档须在缓存就绪后载入
+  if (window.Muyu) window.Muyu.boot();   // 电子木鱼存档同理（TBStorage 就绪后）
   window.TBAudio.init();
   const audioToggleEl = $('#audio-toggle');
   if (audioToggleEl) audioToggleEl.textContent = window.TBAudio.enabled ? '开' : '关';

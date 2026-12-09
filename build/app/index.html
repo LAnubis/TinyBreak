@@ -58,8 +58,23 @@
         <button class="hub-chip hidden" id="guardian-badge" aria-label="未成年人保护模式">🛡 保护</button>
       </div>
 
-      <!-- 今日挑战主横幅（第 107 轮引入，第 110 轮升为渐变大横幅） -->
-      <div class="daily-challenge dc-ribbon" id="daily-challenge"></div>
+      <!-- 今日挑战主横幅（第 107 轮引入，第 110 轮升为渐变大横幅）
+           2026-12-09 电子木鱼：横幅压短，右侧并排敲木鱼组件（功德+1 持续上冒） -->
+      <div class="muyu-row">
+        <div class="daily-challenge dc-ribbon" id="daily-challenge"></div>
+        <button class="muyu-widget" id="muyu-widget" aria-label="敲木鱼">
+          <span class="muyu-floats" id="muyu-floats"></span>
+          <svg class="muyu-fish" viewBox="0 0 120 92" aria-hidden="true">
+            <defs><linearGradient id="muyu-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+            <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#muyu-wd)"/>
+            <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+            <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+            <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+          </svg>
+          <span class="muyu-lb">敲木鱼</span>
+          <span class="muyu-sub" id="muyu-sub">今日 +0 · 总 0</span>
+        </button>
+      </div>
       <!-- 本周战绩（第 110 轮 C 案）：盘数/时长/金币 + 战报按钮 -->
       <div class="wk" id="weekly-card"></div>
       <div class="chips" id="game-chips">
@@ -168,6 +183,40 @@
       <img id="weekly-img" class="wk-img" alt="战报">
       <div class="sub">长按图片保存分享</div>
       <div class="row"><button class="primary" id="weekly-close">关闭</button></div>
+    </div>
+
+    <!-- 电子木鱼弹窗（2026-12-09）：自动敲击 + 手动点鱼 +1 · 今日/总功德统计 -->
+    <div class="prompt hidden" id="muyu-overlay">
+      <div class="muyu-card">
+      <div class="muyu-title">🪵 电子木鱼</div>
+      <div class="muyu-subtitle">自动敲击中 · 每 3 秒自动 +1 功德 · 应用开着就会敲</div>
+      <div class="muyu-stage">
+        <span class="muyu-floats2" id="muyu-floats2"></span>
+        <svg class="muyu-hammer" id="muyu-hammer" viewBox="0 0 80 80" aria-hidden="true">
+          <rect x="34" y="18" width="12" height="52" rx="6" fill="#8b5a2b" stroke="#6b4220" stroke-width="3" transform="rotate(28 40 40)"/>
+          <circle cx="24" cy="24" r="13" fill="#c08a52" stroke="#8b5a2b" stroke-width="4"/>
+        </svg>
+        <svg class="muyu-impact" id="muyu-impact" viewBox="0 0 60 30" aria-hidden="true">
+          <path d="M6 24 L18 8 M22 26 L28 6 M40 26 L36 6 M52 22 L44 8" stroke="#e8722c" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <button class="muyu-fishbtn" id="muyu-fishbtn" aria-label="敲一下木鱼">
+          <svg viewBox="0 0 120 92" aria-hidden="true">
+            <defs><linearGradient id="muyu-wd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57c47"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+            <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#muyu-wd2)"/>
+            <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+            <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+            <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+          </svg>
+        </button>
+        <div class="muyu-taphint">🪵 点木鱼也可以马上 +1</div>
+      </div>
+      <div class="muyu-stats">
+        <div class="mstat"><div class="lb">📅 今日功德</div><div class="v" id="muyu-today">+0</div></div>
+        <div class="mstat"><div class="lb">✨ 总功德</div><div class="v" id="muyu-total">0</div></div>
+      </div>
+      <div class="row"><button id="muyu-knock">🪵 敲一下 +1</button><button class="primary" id="muyu-close">关闭</button></div>
+      <div class="muyu-fine">功德为纯娱乐统计 · 与金币相互独立 · 离线时间不补计</div>
+      </div>
     </div>
   </div>
 
@@ -1090,6 +1139,7 @@
 <script src="js/audio.js?v=2.1"></script>
 <script src="js/guardian.js?v=2.1"></script>
 <script src="js/coins.js?v=2.1"></script>
+<script src="js/muyu.js?v=2.1"></script>
 <script src="js/poem-data.js?v=2.1"></script>
 <script src="js/poem.js?v=2.1"></script>
 <script src="js/word-data.js?v=2.1"></script>

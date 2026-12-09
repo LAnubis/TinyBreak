@@ -69,7 +69,7 @@
 # 本地预览（浏览器打开 http://127.0.0.1:8080/index.html）
 node scripts/serve.mjs --port=8080
 
-# 全量自检（22 项，必须全绿）
+# 全量自检（23 项，必须全绿）
 node scripts/verify.mjs
 
 # 诗词内容构建（校验全绿才生成数据包）

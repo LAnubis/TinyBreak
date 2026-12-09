@@ -2466,7 +2466,7 @@ try {
     // 纪录持久化（刷新后仍在）
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
-    await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__math", 15000);
+    await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__math && window.__math.inited === true", 15000);
     await sleep(300);
     const mathRec = await evalExpr(cdp, `(() => { const r = window.__math.records(); return { types: Object.keys(r.typeSets).length, bestLevel: r.bestLevel, sets: r.sets }; })()`);
     const mathOk = mathEntry.view && mathEntry.modes === 4 && mathEntry.recs === 3
@@ -2483,6 +2483,54 @@ try {
       { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, endless, records: mathRec });
   } catch (e) {
     record('math', 'math', '学好数学', 'FAIL', { error: String(e) });
+  }
+
+  /* ── muyu（2026-12-09 电子木鱼：首页组件/自动敲击累积/手动点鱼+1/弹窗统计/持久化） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    const muyuHome = await evalExpr(cdp, `(() => ({
+      widget: !!document.getElementById('muyu-widget'),
+      rowSplit: !!document.querySelector('.muyu-row #daily-challenge'),
+      sub: (document.getElementById('muyu-sub') || {}).textContent || '',
+    }))()`);
+    // 自动敲击累积（测试接口直驱 5 次，等价 15 秒自动量）
+    const muyuTick = await evalExpr(cdp, `window.__muyu.tick(5).total`);
+    // 手动点鱼 +1（真实点击）→ 弹窗统计同步
+    await evalExpr(cdp, 'window.__muyu.open()');
+    await sleep(150);
+    await click(cdp, '#muyu-fishbtn');
+    await sleep(150);
+    const muyuAfter = await evalExpr(cdp, `(() => {
+      const ov = document.getElementById('muyu-overlay');
+      const s = window.__muyu.state();
+      return {
+        total: s.total, today: s.today,
+        open: !ov.classList.contains('hidden'),
+        todayTxt: (document.getElementById('muyu-today') || {}).textContent || '',
+        totalTxt: (document.getElementById('muyu-total') || {}).textContent || '',
+      };
+    })()`);
+    const muyuShot = await shot(cdp, 'muyu-popup.png');
+    await evalExpr(cdp, 'window.__muyu.close()');
+    // 持久化：刷新后功德保留
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__muyu && window.__muyu.booted() === true", 15000);
+    await sleep(300);
+    const muyuPersist = await evalExpr(cdp, `(() => {
+      const s = window.__muyu.state();
+      return { total: s.total, widget: !!document.getElementById('muyu-widget') };
+    })()`);
+    const muyuOk = muyuHome.widget && muyuHome.rowSplit
+      && muyuAfter.total === muyuTick + 1 && muyuAfter.open
+      && muyuAfter.todayTxt === '+' + (muyuAfter.today).toLocaleString('en-US')
+      && muyuAfter.totalTxt === (muyuAfter.total).toLocaleString('en-US')
+      && muyuPersist.total === muyuAfter.total && muyuPersist.widget;
+    record('muyu', 'muyu', '电子木鱼：首页敲木鱼组件+挑战行压短/自动敲击累积/手动点鱼+1/弹窗今日·总功德统计/刷新持久化', muyuOk ? 'PASS' : 'FAIL',
+      { home: muyuHome, afterTick: muyuTick, after: muyuAfter, persist: muyuPersist }, { screenshots: [muyuShot] });
+  } catch (e) {
+    record('muyu', 'muyu', '电子木鱼', 'FAIL', { error: String(e) });
   }
 
   /* ── guardian（未成年人保护模式：设密两遍/开关隐藏/错密码拒退/退出清密/重启持久） ── */
