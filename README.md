@@ -4,22 +4,24 @@
 >
 > Android ，进度本地持久化，卸载重装才清档。
 
-![首页](build/selftest/shots/00-boot.png)
+| 首页 | 设置 | 未成年人保护模式 |
+|---|---|---|
+| <img src="build/selftest/shots/appui-hub.png" width="280"> | <img src="build/selftest/shots/appui-settings.png" width="280"> | <img src="build/selftest/shots/guardian-manage.png" width="280"> |
 
 ## 🕹 游戏清单（10 款）
 
-| 游戏 | 玩法 |
-|---|---|
-| 🔢 **2048** | 经典合成 · 12 关闯关 · 娱乐技能制 |
-| 🍉 **合成大西瓜** | 物理堆叠两两合成 · 9 模式 · 果园图鉴 · 水果皮肤 |
-| 📜 **文言诗词大冒险** | 诗词 / 文言文双卷：诗词五模式 × 50 关 × 20 题 · 8 种题型 · 挖字回忆飞花令 · 606 篇卡片图鉴 |
-| 🍶 **清泉分流** | 倒水排序 · 200 关 + 无尽工坊 · 可解保证 |
-| ⚫ **五子棋** | 三档 AI · 同机双人 · 技能对战 · 10 残局 |
-| ✈️ **蓝天大战** | 竖版弹幕 · 无尽 + 20 关闯关 · 9 皮肤 · 道具系统 |
-| 🧩 **数独 9×9** | 四档难度 · 题库唯一解 |
-| 🔀 **数字华容道** | 3×3/4×4/5×5 · 步数与用时双纪录 |
-| 🔤 **单词秘境** | 四档词库（小学/初中/高中/混合）· 30 层竖版战斗 · **9198 词** · 错词本 / 称号 / 单词卡收集 |
-| 🧱 **俄罗斯方块** | 经典无尽 / 马拉松 15 级通关 / 限时挑战 2 分钟 · 消行金币 |
+| 游戏 | 玩法 | 截图 |
+|---|---|---|
+| 🔢 **2048** | 经典合成 · 12 关闯关 · 娱乐技能制 | <img src="build/selftest/shots/02-game.png" width="280"> |
+| 🍉 **合成大西瓜** | 物理堆叠两两合成 · 9 模式 · 果园图鉴 · 水果皮肤 | <img src="build/selftest/shots/22-suika-game.png" width="280"> |
+| 📜 **文言诗词大冒险** | 诗词 / 文言文双卷：诗词五模式 × 50 关 × 20 题 · 8 种题型 · 挖字回忆飞花令 · 606 篇卡片图鉴 | <img src="build/selftest/shots/62-poem-quiz.png" width="280"> |
+| 🍶 **清泉分流** | 倒水排序 · 200 关 + 无尽工坊 · 可解保证 | <img src="build/selftest/shots/31-wsort-pour-anim.png" width="280"> |
+| ⚫ **五子棋** | 三档 AI · 同机双人 · 技能对战 · 10 残局 | <img src="build/selftest/shots/19-gomoku-game.png" width="280"> |
+| ✈️ **蓝天大战** | 竖版弹幕 · 无尽 + 20 关闯关 · 9 皮肤 · 道具系统 | <img src="build/selftest/shots/40-airfight.png" width="280"> |
+| 🧩 **数独 9×9** | 四档难度 · 题库唯一解 | <img src="build/selftest/shots/readme-sudoku.png" width="280"> |
+| 🔀 **数字华容道** | 3×3/4×4/5×5 · 步数与用时双纪录 | <img src="build/selftest/shots/readme-huarong.png" width="280"> |
+| 🔤 **单词秘境** | 四档词库（小学/初中/高中/混合）· 30 层竖版战斗 · **9198 词** · 错词本 / 称号 / 单词卡收集 | <img src="build/selftest/shots/probe-word-battle.png" width="280"> |
+| 🧱 **俄罗斯方块** | 经典无尽 / 马拉松 15 级通关 / 限时挑战 2 分钟 · 消行金币 | <img src="build/selftest/shots/readme-tetris.png" width="280"> |
 
 ## ✨ 特色系统
 
