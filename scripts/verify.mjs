@@ -2241,6 +2241,7 @@ try {
       return { q0, before, after1, after2 };
     })()`);
     const wdTypes = await evalExpr(cdp, `window.__word.types('primary')`);
+    const wdAudit = await evalExpr(cdp, `window.__word.distractorAudit('mixed', 50)`);
     const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
       && wdRealClick.view && (wdRealClick.quizText || wdRealClick.ovVisible)
       && wdBattle.q0 && wdBattle.before.mobHp != null
@@ -2251,9 +2252,10 @@ try {
       && wdBattle.after2.wrongCount >= 1
       && wdBattle.after2.stats.answered === wdBattle.before.stats.answered + 2
       && wdTypes && wdTypes.every((t) => t.ok)
+      && wdAudit && wdAudit.bad === 0
       && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
-    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗答对出伤答错扣命入错词本/三题型结构', wdOk ? 'PASS' : 'FAIL',
-      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes });
+    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗/干扰项近义审计/三题型结构', wdOk ? 'PASS' : 'FAIL',
+      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes, distractorAudit: wdAudit });
   } catch (e) {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }

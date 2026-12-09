@@ -30,6 +30,9 @@
     heroDmgBase: 18,              // 答对伤害 = base + 词长×2 + 攻击词条
     heroDmgPerLen: 2,
     bossSpellBonus: 1.5,          // BOSS 战拼写题伤害倍率（词长=伤害爽点）
+    // A2 题型配比（%，外露可调；实机调优只改这里）
+    typeMix: { meaning: 45, fill: 35, spell: 20 },
+    bossSpellPct: 70,             // BOSS 战拼写题占比（%）
     floorWords: 16,               // 每层词池
     preyWords: 3,                 // 预习密室新词数
     wrongWeight: 3,               // 错词出题权重
@@ -176,14 +179,38 @@
     const pool = tierPool(tier).filter((i) => i !== idx && WORDS[i].m !== WORDS[idx].m);
     const out = [];
     const used = new Set([WORDS[idx].m]);
+    const src = WORDS[idx];
+    // A1 干扰项近义去重（规则化）：释义包含/共享字串 + 源词同根；不足 3 个再放宽只保互异
+    const pass = (i) => !tooSimilar(src.w, src.m, WORDS[i].w, WORDS[i].m);
     let guard = 0;
-    while (out.length < 3 && guard++ < 200) {
+    while (out.length < 3 && guard++ < 400) {
       const i = pool[rnd(pool.length)];
-      if (used.has(WORDS[i].m)) continue;
+      if (used.has(WORDS[i].m) || !pass(i)) continue;
       used.add(WORDS[i].m);
       out.push(WORDS[i].m);
     }
+    if (out.length < 3) {                       // 放宽档：只做精确去重
+      guard = 0;
+      while (out.length < 3 && guard++ < 400) {
+        const i = pool[rnd(pool.length)];
+        if (used.has(WORDS[i].m)) continue;
+        used.add(WORDS[i].m);
+        out.push(WORDS[i].m);
+      }
+    }
     return out;
+  }
+  /** A1 近义判定：释义归一化后「包含/共享二字串」或源词「包含/同四字母词根」 → 判近义 */
+  function tooSimilar(wa, ma, wb, mb) {
+    const na = String(ma || '').toLowerCase().replace(/[\s，。；、,.;;:：（）()「」【】""']/g, '');
+    const nb = String(mb || '').toLowerCase().replace(/[\s，。；、,.;;:：（）()「」【】""']/g, '');
+    if (na && nb && (na.includes(nb) || nb.includes(na))) return true;
+    for (let i = 0; i + 2 <= na.length; i++) { if (nb.includes(na.slice(i, i + 2))) return true; }
+    const sa = String(wa || '').toLowerCase().replace(/[^a-z]/g, '');
+    const sb = String(wb || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (sa && sb && (sa.includes(sb) || sb.includes(sa))) return true;
+    if (sa.length >= 4 && sb.length >= 4 && sa.slice(0, 4) === sb.slice(0, 4)) return true;
+    return false;
   }
   function makeQuestion(idx, type, tier) {
     const wd = WORDS[idx];
@@ -306,11 +333,15 @@
     const pickFrom = F.pool.filter((i) => !F.recent.slice(-CONFIG.recentAvoid).includes(i));
     const idx = (pickFrom.length ? pickFrom : F.pool)[rnd(pickFrom.length || F.pool.length)];
     F.recent.push(idx);
-    const r = Math.random();
+    const r = Math.random() * 100;
     let type;
     if (F.mode === 'review') type = 'quick';
-    else if (curWave() && curWave().room === 'boss') type = r < 0.7 ? 'spell' : 'meaning';   // BOSS：拼写为刃
-    else type = r < 0.45 ? 'meaning' : (r < 0.8 ? 'fill' : 'spell');
+    else if (curWave() && curWave().room === 'boss') {
+      type = r < CONFIG.bossSpellPct ? 'spell' : 'meaning';          // BOSS：拼写为刃
+    } else {
+      const m = CONFIG.typeMix;
+      type = r < m.meaning ? 'meaning' : (r < m.meaning + m.fill ? 'fill' : 'spell');
+    }
     // 组词条（I / me / my 等，single=false）只进词义题，不进拼写/补全（否则拼出斜杠乱码）
     if ((type === 'spell' || type === 'fill') && !WORDS[idx].single) type = 'meaning';
     return makeQuestion(idx, type, F.tier);
@@ -1025,6 +1056,23 @@
           : (q.options || []).length === 4 && q.options[q.answer] != null && q.answer >= 0;
         return { type, ok };
       });
+    },
+    /** verify 用：干扰项近义审计（A1）——抽样词义题，返回违规对（应为 0） */
+    distractorAudit(tier, n) {
+      const t = tier || 'primary';
+      const pool = tierPool(t);
+      const bad = [];
+      for (let k = 0; k < (n || 50); k++) {
+        const idx = pool[Math.floor(Math.random() * pool.length)];
+        const q = makeQuestion(idx, 'meaning', t);
+        const wd = WORDS[idx];
+        for (const opt of q.options) {
+          if (opt === wd.m) continue;
+          const srcIdx = WORDS.findIndex((w) => w.m === opt);
+          if (srcIdx >= 0 && tooSimilar(wd.w, wd.m, WORDS[srcIdx].w, opt)) bad.push({ w: wd.w, m: wd.m, opt });
+        }
+      }
+      return { samples: n || 50, bad: bad.length, badList: bad.slice(0, 5) };
     },
     q() {
       if (!F || !F.q) return null;
