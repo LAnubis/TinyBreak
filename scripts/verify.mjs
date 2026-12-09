@@ -224,6 +224,14 @@ try {
   /* ── 1/7 launch ── */
   try {
     await waitFor(cdp, "document.readyState === 'complete' && !!window.__gamebox && !!window.__game2048", 15000);
+    // 等存档引导完成（TBStorage.init().then 内才 boot），再收掉启动弹层
+    //（离线功德弹卡会在 boot 时弹出，若不收会挡住后续全部真实点击）
+    await waitFor(cdp, "!!window.__muyu && window.__muyu.booted() === true", 8000);
+    await evalExpr(cdp, `(() => {
+      if (window.__muyu && window.__muyu.closeOfflinePopup) window.__muyu.closeOfflinePopup();
+      const ov = document.getElementById('muyu-overlay'); if (ov) ov.classList.add('hidden');
+      return true;
+    })()`);
     await sleep(300);
     const title = await evalExpr(cdp, 'document.title');
     const config = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__game2048.config))');
@@ -2496,7 +2504,8 @@ try {
     }))()`);
     // 自动敲击累积（测试接口直驱 5 次，等价 15 秒自动量）
     const muyuTick = await evalExpr(cdp, `window.__muyu.tick(5).total`);
-    // 手动点鱼 +1（真实点击）→ 弹窗统计同步
+    // 手动点鱼 +1（真实点击；先收掉可能残留的离线功德弹卡防遮挡）
+    await evalExpr(cdp, 'window.__muyu.closeOfflinePopup()');
     await evalExpr(cdp, 'window.__muyu.open()');
     await sleep(150);
     await click(cdp, '#muyu-fishbtn');
@@ -2522,13 +2531,33 @@ try {
       const s = window.__muyu.state();
       return { total: s.total, widget: !!document.getElementById('muyu-widget') };
     })()`);
-    const muyuOk = muyuHome.widget && muyuHome.rowSplit
-      && muyuAfter.total === muyuTick + 1 && muyuAfter.open
+    // 离线功德：模拟离线 5.5h → 随机 3~8/时入账 + 居中弹卡 + 计入总功德；10 分钟不触发
+    const off = await evalExpr(cdp, `window.__muyu.grantOffline(${5.5 * 3600 * 1000})`);
+    await sleep(150);
+    const offUi = await evalExpr(cdp, `(() => {
+      const ov = document.getElementById('muyu-offline');
+      return {
+        open: !ov.classList.contains('hidden'),
+        amt: (document.getElementById('muyu-off-amt') || {}).textContent || '',
+        sub: (document.getElementById('muyu-off-sub') || {}).textContent || '',
+      };
+    })()`);
+    const offTotal = await evalExpr(cdp, 'window.__muyu.state().total');
+    const offSmall = await evalExpr(cdp, 'window.__muyu.grantOffline(10 * 60 * 1000)');
+    await evalExpr(cdp, `document.getElementById('muyu-off-close').click()`);
+    const offClosed = await evalExpr(cdp, `document.getElementById('muyu-offline').classList.contains('hidden')`);
+    const offlineOk = off.granted === true && off.amount >= Math.round(3 * 5.5) && off.amount <= Math.round(8 * 5.5)
+      && offUi.open && offUi.amt === '+' + off.amount.toLocaleString('en-US') && offUi.sub.includes(String(off.amount))
+      && offTotal === muyuPersist.total + off.amount
+      && offSmall.granted === false && offClosed;
+    const muyuOk = muyuHome.widget && muyuHome.rowSplit && offlineOk
+      // +1~+2：手动点鱼 +1，可能恰好混入 1 次 3s 自动敲击（容忍）
+      && muyuAfter.total >= muyuTick + 1 && muyuAfter.total <= muyuTick + 2 && muyuAfter.open
       && muyuAfter.todayTxt === '+' + (muyuAfter.today).toLocaleString('en-US')
       && muyuAfter.totalTxt === (muyuAfter.total).toLocaleString('en-US')
       && muyuPersist.total === muyuAfter.total && muyuPersist.widget;
-    record('muyu', 'muyu', '电子木鱼：首页敲木鱼组件+挑战行压短/自动敲击累积/手动点鱼+1/弹窗今日·总功德统计/刷新持久化', muyuOk ? 'PASS' : 'FAIL',
-      { home: muyuHome, afterTick: muyuTick, after: muyuAfter, persist: muyuPersist }, { screenshots: [muyuShot] });
+    record('muyu', 'muyu', '电子木鱼：首页敲木鱼组件+挑战行压短/自动敲击累积/手动点鱼+1/弹窗今日·总功德统计/离线功德按时长随机结算+弹卡/刷新持久化', muyuOk ? 'PASS' : 'FAIL',
+      { home: muyuHome, afterTick: muyuTick, after: muyuAfter, persist: muyuPersist, offline: { grant: off, ui: offUi, totalAfter: offTotal, small: offSmall, closed: offClosed } }, { screenshots: [muyuShot] });
   } catch (e) {
     record('muyu', 'muyu', '电子木鱼', 'FAIL', { error: String(e) });
   }

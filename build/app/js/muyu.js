@@ -15,8 +15,13 @@
   const KEY = 'tinybreak.muyu';
   const AUTO_MS = 3000;
   const TAP_MIN_MS = 200;      // 手动敲击限速：每秒最多 5 下
+  /* 离线功德（2026-12-09 拍板：居中弹卡 + 按时长随机）
+   * 公式：随机 3~8/小时 × 离线小时数；30 分钟起算；最多计 12 小时（封顶 96） */
+  const OFF_MIN_MS = 30 * 60 * 1000;
+  const OFF_MAX_H = 12;
+  const OFF_RATE_MIN = 3, OFF_RATE_MAX = 8;
 
-  const st = { total: 0, date: '', today: 0 };
+  const st = { total: 0, date: '', today: 0, lastAt: 0 };
   let lastTap = 0;
   let booted = false;      // 存储就绪标记：boot() 前不入账（TBStorage 缓存未加载，load 会读空）
 
@@ -79,6 +84,40 @@
     if (fx) { fx.classList.remove('show'); void fx.offsetWidth; fx.classList.add('show'); }
   }
 
+  /* ── 离线功德：每次打开应用按「上次关闭时间」结算，随机给一笔并弹卡 ── */
+  function fmtDur(ms) {
+    const m = Math.max(1, Math.floor(ms / 60000));
+    const h = Math.floor(m / 60), mm = m % 60;
+    return h > 0 ? `${h} 小时 ${mm} 分` : `${mm} 分`;
+  }
+  const grants = [];   // 发放日志（诊断用）
+  function grantOffline(ms, who) {
+    if (!(ms >= OFF_MIN_MS)) return { granted: false };
+    const hours = Math.min(ms / 3600000, OFF_MAX_H);
+    const rate = OFF_RATE_MIN + Math.floor(Math.random() * (OFF_RATE_MAX - OFF_RATE_MIN + 1));
+    const amount = Math.max(1, Math.round(rate * hours));
+    grants.push({ who: who || '?', ms, amount });
+    add(amount, true);                 // 立即入账（今日/总功德），弹卡只是报喜
+    const durText = fmtDur(ms);
+    showOfflinePopup(amount, durText);
+    return { granted: true, amount, rate, durText };
+  }
+  function showOfflinePopup(amount, durText) {
+    const ov = document.getElementById('muyu-offline');
+    if (!ov) return;
+    const amt = document.getElementById('muyu-off-amt');
+    const sub = document.getElementById('muyu-off-sub');
+    if (amt) amt.textContent = '+' + amount.toLocaleString('en-US');
+    if (sub) sub.innerHTML = `离开 ${durText}<br>木鱼替你敲了 <b>${amount.toLocaleString('en-US')}</b> 次`;
+    ov.classList.remove('hidden');
+    const f = document.getElementById('muyu-off-floats');
+    if (f) { spawnFloat(f, '功德 +' + amount, 'muyu-float2'); }
+  }
+  function closeOfflinePopup() {
+    const ov = document.getElementById('muyu-offline');
+    if (ov) ov.classList.add('hidden');
+  }
+
   /* ── 统计渲染 ── */
   function renderStats() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -109,6 +148,9 @@
     on('muyu-close', closeOverlay);
     on('muyu-fishbtn', () => tapKnock());
     on('muyu-knock', () => tapKnock());
+    on('muyu-off-close', closeOfflinePopup);
+    // 关闭应用时记时间戳（离线功德的起算依据）
+    window.addEventListener('pagehide', () => { st.lastAt = Date.now(); save(); });
     function tapKnock() {
       const now = Date.now();
       if (now - lastTap < TAP_MIN_MS) return;    // 限速防刷
@@ -132,6 +174,13 @@
     load();
     booted = true;
     renderStats();
+    // 离线功德：按上次关闭时间结算（不足 30 分钟不触发；同一时段不重复发放）
+    // 注意：时间戳不能用 `| 0`（32 位取整会把 1.77e12 的 Date.now() 溢出成乱数）
+    const now = Date.now();
+    const last = Number(st.lastAt) || 0;
+    st.lastAt = now;
+    save();
+    if (last > 0) grantOffline(now - last, 'boot');
   }
 
   window.Muyu = { boot };
@@ -141,6 +190,9 @@
     booted: () => booted,   // 存档已载入（verify 等此标记再断言持久化）
     add: (n) => add(n | 0 || 1),
     tick: (n) => { for (let i = 0; i < (n | 0 || 1); i++) add(1, true); return { ...st }; },
+    grantOffline: (ms) => grantOffline(ms, 'sim'),   // 注入离线时长（ms）模拟结算（verify 用）
+    grants,
+    closeOfflinePopup,
     open: openOverlay,
     close: closeOverlay,
     boot,

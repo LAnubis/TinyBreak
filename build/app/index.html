@@ -226,6 +226,26 @@
       <div class="muyu-fine">功德为纯娱乐统计 · 与金币相互独立 · 离线时间不补计</div>
       </div>
     </div>
+
+    <!-- 离线功德弹卡（2026-12-09 拍板）：启动按上次关闭时间结算，随机给一笔 -->
+    <div class="prompt hidden" id="muyu-offline">
+      <div class="muyu-gift">
+        <span class="muyu-floats2" id="muyu-off-floats"></span>
+        <div class="muyu-moon">🌙</div>
+        <svg class="muyu-giftfish" viewBox="0 0 120 92" aria-hidden="true">
+          <defs><linearGradient id="muyu-wd3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57c47"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+          <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#muyu-wd3)"/>
+          <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+          <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+          <ellipse cx="42" cy="42" rx="13" ry="8" fill="#c08a52" opacity=".55"/>
+        </svg>
+        <div class="muyu-gifttitle">离线功德</div>
+        <div class="muyu-giftamt" id="muyu-off-amt">+0</div>
+        <div class="muyu-giftsub" id="muyu-off-sub"></div>
+        <button class="muyu-giftbtn" id="muyu-off-close">收下</button>
+        <div class="muyu-fine">已计入今日功德与总功德 · 每次打开应用自动结算</div>
+      </div>
+    </div>
   </div>
 
   <!-- ═══════ 2048 模式选择（方块卡片） ═══════ -->

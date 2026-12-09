@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>离线功德 · 设计图（居中弹卡 / 顶部横幅 / 规则说明）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1230px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden;
+    background:
+      linear-gradient(rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+    background-size: 26px 26px, 26px 26px, 100% 100%;
+    color: #2c3e55; box-shadow: 0 12px 32px rgba(40,70,110,.28); }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: #e8607d; padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .scroll { padding: 52px 16px 96px; filter: none; }
+  .dim { position: absolute; inset: 0; background: rgba(30,45,65,.42); }
+  .card { background: #fff; border: 1.5px solid #dce7f2; border-radius: 18px; padding: 15px; box-shadow: 3px 3px 0 rgba(40,70,110,.08); margin-bottom: 12px; }
+  .idbar { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 42px; height: 42px; border-radius: 13px; background: #2f6fdb; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .app-name { font-size: 17px; font-weight: 900; color: #1c3c66; }
+  .app-sub { font-size: 8.5px; color: #93a3b8; letter-spacing: 2px; }
+  .coinbox { margin-left: auto; background: #fff1cf; border: 1px solid #f0d9a0; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 900; color: #c27a12; }
+  .row2 { display: flex; gap: 9px; margin-bottom: 12px; }
+  .challenge { flex: 1.5; background: linear-gradient(120deg, #2f6fdb, #5b9bf8); color: #fff; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; height: 76px; }
+  .challenge .em { font-size: 18px; flex: none; }
+  .challenge .t1 { font-size: 8.5px; opacity: .85; }
+  .challenge .t2 { font-size: 11px; font-weight: 800; margin-top: 1px; }
+  .challenge .go { margin-left: auto; background: #fff; color: #2f6fdb; border-radius: 999px; padding: 7px 11px; font-size: 10.5px; font-weight: 900; }
+  .muyu { position: relative; flex: 1; height: 76px; background: #fff; border: 1.5px solid #dce7f2; border-radius: 16px; display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  .muyu .fishwrap { position: relative; width: 62px; height: 58px; flex: none; margin-top: -14px; }
+  .muyu .fish { width: 62px; height: 52px; display: block; }
+  .muyu .mt1 { font-size: 11.5px; font-weight: 900; color: #8b5a2b; }
+  .muyu .mt2 { font-size: 8px; color: #b08b3c; margin-top: 2px; }
+  .stats { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat { flex: 1; background: #fff; border: 1.5px solid #dce7f2; border-radius: 15px; padding: 10px 6px; text-align: center; }
+  .stat .lb { font-size: 9px; color: #93a3b8; }
+  .stat .v { font-size: 16px; font-weight: 900; color: #2f6fdb; margin-top: 2px; }
+  .chips { display: flex; gap: 8px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 7px 14px; border-radius: 10px; background: #fff; color: #7a8ba6; font-weight: 700; border: 1.5px solid #dce7f2; }
+  .chip.on { background: #2f6fdb; color: #fff; border-color: #2f6fdb; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gamecard { border-radius: 16px; padding: 12px; background: #fff; border: 1.5px solid #dce7f2; }
+  .gamecard .em { font-size: 20px; }
+  .gamecard .nm { font-size: 13px; font-weight: 900; margin-top: 4px; color: #1c3c66; }
+  .gamecard .bs { font-size: 8.5px; color: #1d8a4e; margin-top: 5px; font-weight: 800; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 12px; background: #fff; border: 1.5px solid #dce7f2; border-radius: 18px; display: flex; padding: 9px 4px; }
+  .t { flex: 1; text-align: center; font-size: 10px; color: #7a8ba6; font-weight: 800; }
+  .t .ico { font-size: 18px; display: block; margin-bottom: 2px; }
+  .t.on { color: #2f6fdb; }
+
+  /* ── 帧1：居中弹卡 ── */
+  .gift { position: absolute; left: 30px; right: 30px; top: 280px; background: #fff; border: 2px solid #f0d9a0; border-radius: 22px; padding: 22px 18px 18px; text-align: center; box-shadow: 6px 6px 0 rgba(40,70,110,.18); }
+  .gift .fish-gift { width: 120px; height: 96px; display: block; margin: 0 auto; }
+  .gift .moon { position: absolute; right: 22px; top: 18px; font-size: 22px; }
+  .gift h2 { font-size: 19px; font-weight: 900; color: #c27a12; margin-top: 6px; letter-spacing: 1px; }
+  .gift .amt { font-size: 40px; font-weight: 900; color: #e8722c; margin: 4px 0 2px; }
+  .gift .sub { font-size: 10.5px; color: #7a8ba6; line-height: 1.8; }
+  .gift .btn { margin-top: 14px; height: 44px; border-radius: 14px; background: #8b5a2b; color: #ffe3b8; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 rgba(90,55,20,.3); }
+  .gift .fine { font-size: 8.5px; color: #a4b1c1; margin-top: 10px; }
+  .float2 { position: absolute; font-size: 13px; font-weight: 900; color: #e8722c; animation: rise 1.8s linear infinite; white-space: nowrap; }
+  .r1 { left: 46px; top: 250px; }
+  .r2 { right: 48px; top: 230px; animation-delay: .7s; }
+  @keyframes rise { 0% { transform: translateY(14px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-28px); opacity: 0; } }
+
+  /* ── 帧2：顶部横幅 ── */
+  .banner { position: absolute; left: 16px; right: 16px; top: 60px; background: linear-gradient(120deg, #8b5a2b, #b57c47); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 11px; box-shadow: 0 10px 24px rgba(90,55,20,.35); }
+  .banner .fish-s { width: 52px; height: 42px; flex: none; }
+  .banner .t1 { font-size: 13px; font-weight: 900; color: #ffe3b8; }
+  .banner .t2 { font-size: 9px; color: #e8c48f; margin-top: 2px; }
+  .banner .amt { margin-left: auto; font-size: 20px; font-weight: 900; color: #ffd166; }
+
+  /* ── 帧3：规则说明 ── */
+  .anno-item { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1.5px solid #dce7f2; border-radius: 13px; padding: 12px 13px; margin-bottom: 10px; box-shadow: 2px 2px 0 rgba(40,70,110,.07); }
+  .anno-item .n { width: 22px; height: 22px; flex: none; border-radius: 50%; background: #e8607d; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .anno-item .t { font-size: 11px; line-height: 1.75; }
+  .anno-item .t b { color: #1c3c66; }
+  .formula { font-size: 12px; font-weight: 900; color: #2f6fdb; background: #eaf2fe; border: 1.5px dashed #7db8f0; border-radius: 12px; padding: 12px 14px; text-align: center; line-height: 2; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ 帧 1 · 居中弹卡（推荐） ═══ -->
+<div class="frame">
+  <div class="vlabel">① 居中弹卡 · 推荐</div>
+  <div class="scroll" style="filter: blur(1px); opacity: .55;">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge">
+        <div class="em">🎮</div>
+        <div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div>
+        <div class="go">去玩</div>
+      </div>
+      <div class="muyu">
+        <div class="fishwrap">
+          <svg class="fish" viewBox="0 0 120 92">
+            <defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+            <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wd)"/>
+            <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+            <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+          </svg>
+        </div>
+        <div><div class="mt1">敲木鱼</div><div class="mt2">今日 +140 · 总 1,032</div></div>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="dim"></div>
+  <div class="float2 r1">功德 +1</div>
+  <div class="float2 r2">功德 +1</div>
+  <div class="gift">
+    <div class="moon">🌙</div>
+    <svg class="fish-gift" viewBox="0 0 120 92">
+      <defs><linearGradient id="wdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57c47"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+      <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wdg)"/>
+      <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+      <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+    </svg>
+    <h2>离线功德</h2>
+    <div class="amt">+12</div>
+    <div class="sub">离开 5 小时 32 分<br>木鱼替你敲了 <b style="color:#c27a12">12</b> 次</div>
+    <div class="btn">收下</div>
+    <div class="fine">已计入今日功德与总功德 · 每次打开应用自动结算</div>
+  </div>
+</div>
+
+<!-- ═══ 帧 2 · 顶部横幅变体 ═══ -->
+<div class="frame">
+  <div class="vlabel">② 顶部横幅 · 不打断</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="banner">
+      <svg class="fish-s" viewBox="0 0 120 92">
+        <defs><linearGradient id="wdb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b071"/><stop offset="1" stop-color="#b57c47"/></linearGradient></defs>
+        <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wdb)"/>
+        <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#6b4220"/>
+        <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+      </svg>
+      <div><div class="t1">🌙 离线功德 · 木鱼替你敲了 5 小时</div><div class="t2">已计入今日功德 · 点我看看木鱼</div></div>
+      <div class="amt">+12</div>
+    </div>
+    <div class="row2">
+      <div class="challenge">
+        <div class="em">🎮</div>
+        <div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div>
+        <div class="go">去玩</div>
+      </div>
+      <div class="muyu">
+        <div class="fishwrap">
+          <svg class="fish" viewBox="0 0 120 92">
+            <defs><linearGradient id="wd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9713d"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>
+            <path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="url(#wd2)"/>
+            <path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#4d2c12"/>
+            <circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/>
+          </svg>
+        </div>
+        <div><div class="mt1">敲木鱼</div><div class="mt2">今日 +140 · 总 1,032</div></div>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ═══ 帧 3 · 规则说明 ═══ -->
+<div class="frame">
+  <div class="vlabel">③ 结算规则</div>
+  <div class="scroll" style="padding-top:60px">
+    <div class="formula">
+      离线功德 = 随机 (3 ~ 8) × 离线小时数<br>
+      <span style="font-size:10px;color:#7a8ba6">离线 30 分钟起算 · 最多计 12 小时 · 封顶 96</span>
+    </div>
+    <div class="anno-item"><div class="n">1</div><div class="t"><b>每次打开应用自动结算</b>：启动后 0.5s 弹出「离线功德」卡（或顶部横幅），随机给一笔，点「收下」入账</div></div>
+    <div class="anno-item"><div class="n">2</div><div class="t"><b>随机给</b>：每小时随机 3~8 功德（乘离线小时数），一晚挂 8 小时约 +24~64，不会一夜暴富也不会太少</div></div>
+    <div class="anno-item"><div class="n">3</div><div class="t"><b>30 分钟门槛</b>：离线不足 30 分钟不触发（防止反复关开刷功德）；超过 12 小时按 12 小时封顶</div></div>
+    <div class="anno-item"><div class="n">4</div><div class="t"><b>入账</b>：计入<b>今日功德</b>与<b>总功德</b>（弹窗统计、首页组件同步更新），与金币依旧完全独立</div></div>
+    <div class="anno-item"><div class="n">5</div><div class="t"><b>存档</b>：记录「上次关闭时间」，跨天/重启不丢；同一时间段不重复发放</div></div>
+    <div class="anno-item"><div class="n">6</div><div class="t">弹卡版有仪式感、横幅版不打断 —— 二选一（或按离线时长分级：≥1 小时弹卡、&lt;1 小时横幅）</div></div>
+  </div>
+</div>
+
+</body>
+</html>
