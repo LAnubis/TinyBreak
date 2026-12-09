@@ -697,7 +697,7 @@
     if (train.mode === 'endless') {
       const isMixed = train.typeId === 'mixed';
       const sub = isMixed && train.qTypeId ? ` · ${window.MathTypes.get(train.qTypeId).name}` : '';
-      $('mth-qp-text').textContent = (isMixed ? '🔀 混合无尽' : '♾ 无尽') + sub;
+      $('mth-qp-text').textContent = (isMixed ? '🔀 混合无尽' : '∞ 无尽') + sub;
       $('mth-qp-bar').style.width = ((train.answered % 5) / 5 * 100) + '%';
       $('mth-qp-stat').textContent = `${'❤'.repeat(Math.max(0, train.hearts))}${'♡'.repeat(Math.max(0, 3 - train.hearts))} 已答 ${train.answered} · 连对 ${train.streak} · 最长 ${train.bestStreak}`;
       return;
