@@ -80,7 +80,7 @@
     { id: 'ms-20', name: '二十关算手', desc: '限时闯关单局到达第 20 关', coins: 8, game: 'math', done: (s) => (s.math?.bestLevel ?? 0) >= 20, progress: (s) => ({ cur: Math.min(s.math?.bestLevel ?? 0, 20), total: 20 }) },
     { id: 'ms-score', name: '万分选手', desc: '学好数学单局得分达到 10,000', coins: 10, game: 'math', done: (s) => (s.math?.bestScore ?? 0) >= 10000 },
     { id: 'ms-100', name: '算式老手', desc: '闯关累计消除 100 组配对', coins: 5, game: 'math', done: (s) => (s.math?.matches ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.math?.matches ?? 0, 100), total: 100 }) },
-    { id: 'ms-types', name: '十项全能', desc: '十类题型各完成一组', coins: 8, game: 'math', done: (s) => Object.keys(s.math?.typeSets ?? {}).length >= 10, progress: (s) => ({ cur: Math.min(Object.keys(s.math?.typeSets ?? {}).length, 10), total: 10 }) },
+    { id: 'ms-types', name: '二十项全能', desc: '二十类题型各完成一组', coins: 10, game: 'math', done: (s) => Object.keys(s.math?.typeSets ?? {}).length >= 20, progress: (s) => ({ cur: Math.min(Object.keys(s.math?.typeSets ?? {}).length, 20), total: 20 }) },
     { id: 'ms-perfect', name: '满分一组', desc: '任意题型一组 10 题全对', coins: 6, game: 'math', done: (s) => (s.math?.perfectSets ?? 0) >= 1 },
     /* 五子棋 */
     { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },

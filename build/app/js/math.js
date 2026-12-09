@@ -513,9 +513,12 @@
     const grid = $('mth-types-grid');
     if (!grid) return;
     grid.innerHTML = '';
-    for (const t of window.MathTypes.list) {
+    const list = window.MathTypes.list;
+    for (const t of list) {
+      if (t.id === 'pair') grid.appendChild(el('div', 'mth-grp', '基础十类 · v1'));
+      if (t.id === 'schedule') grid.appendChild(el('div', 'mth-grp v2', '进阶十类 · v2 ★新'));
       const st = rec.typeBest[t.id] ? `🏆 最佳 ${rec.typeBest[t.id].toLocaleString('en-US')} · 正确率 ${Math.round((rec.typeAcc[t.id] || 0) * 100)}%` : '未开始';
-      const card = el('button', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : ''));
+      const card = el('button', 'mth-typecard' + (rec.typeSets[t.id] ? ' done' : '') + (t.id === 'schedule' || list.indexOf(t) > list.findIndex((x) => x.id === 'schedule') ? ' v2' : ''));
       card.append(
         el('div', 'mth-typecard-em', t.icon),
         el('div', 'mth-typecard-nm', t.name),
@@ -719,7 +722,7 @@
     set('mth-rec-level', rec.bestLevel > 0 ? `第 ${rec.bestLevel} 关` : '—');
     set('mth-rec-score', rec.bestScore > 0 ? rec.bestScore.toLocaleString('en-US') : '—');
     const done = Object.keys(rec.typeSets).length;
-    set('mth-rec-types', `${done} / 10 类`);
+    set('mth-rec-types', `${done} / ${window.MathTypes.list.length} 类`);
   }
   function renderMenu() {
     updateRecordsUI();

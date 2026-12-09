@@ -681,8 +681,10 @@
   for (const t of TYPES) if (t.render) renderers[t.id] = t.render;
 
   window.MathTypes = {
-    list: TYPES.map(({ id, name, icon, desc }) => ({ id, name, icon, desc })),
+    get list() { return TYPES.map(({ id, name, icon, desc }) => ({ id, name, icon, desc })); },
     get: (id) => TYPES.find((t) => t.id === id),
+    /** v2 题型注册（math-types2.js 用） */
+    register: (t) => { TYPES.push(t); if (t.render) renderers[t.id] = t.render; return t; },
     gen: (id, idx, rng) => TYPES.find((t) => t.id === id).gen(idx, rng),
     check: (id, q, answer) => TYPES.find((t) => t.id === id).check(q, answer),
     setRenderer: (id, fn) => { renderers[id] = fn; },
@@ -691,7 +693,7 @@
       const extra = renderers[id] ? renderers[id](root, q, ctx) : null;
       return extra || {};
     },
-    /** 生成期自检（verify 用）：十类各出一题，正解必过、反例必拒 */
+    /** 生成期自检（verify 用）：全部题型各出一题，正解必过、反例必拒 */
     selfTest(seed) {
       const badAnswer = {
         pair: () => [],                                   // 一步不走必不完整
@@ -711,8 +713,8 @@
         const rng = window.__mathEngine.makeRng((seed || 42) + i * 7919);
         const q = t.gen(0, rng);
         const ok1 = t.check(q, q.solution);
-        const wrong = t.check(q, badAnswer[t.id](q));
-        out.push({ id: t.id, genOk: !!q, passOk: !!ok1.ok, rejectBad: !wrong.ok });
+        const bad = t.check(q, t.bad ? t.bad(q) : badAnswer[t.id](q));
+        out.push({ id: t.id, genOk: !!q, passOk: !!ok1.ok, rejectBad: !bad.ok });
       }
       return out;
     },

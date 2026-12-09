@@ -2314,7 +2314,7 @@ try {
       modes: document.querySelectorAll('#view-math .mth-modecard').length,
       recs: document.querySelectorAll('#view-math .mth-rec').length,
     }))()`);
-    // 十类题型生成期自检：正解必过 / 反例必拒
+    // 二十类题型生成期自检：正解必过 / 反例必拒
     const mathTypes = await evalExpr(cdp, 'window.__math.selfTest(42)');
     // 生成器 20 关：不变量 G1~G4 全过 + 求解器必有解
     const mathGen = await evalExpr(cdp, `(() => {
@@ -2389,7 +2389,7 @@ try {
         overlay: !document.getElementById('mth-overlay').classList.contains('hidden'),
       };
     })()`);
-    // 题型训练：十类各 10 题全对结算，且反例被拒
+    // 题型训练：二十类各 10 题全对结算，且反例被拒
     const mathTrain = await evalExpr(cdp, `(() => {
       const M = window.__math;
       const out = [];
@@ -2415,15 +2415,15 @@ try {
     await sleep(300);
     const mathRec = await evalExpr(cdp, `(() => { const r = window.__math.records(); return { types: Object.keys(r.typeSets).length, bestLevel: r.bestLevel, sets: r.sets }; })()`);
     const mathOk = mathEntry.view && mathEntry.modes === 2 && mathEntry.recs === 3
-      && Array.isArray(mathTypes) && mathTypes.length === 10 && mathTypes.every((x) => x.genOk && x.passOk && x.rejectBad)
+      && Array.isArray(mathTypes) && mathTypes.length === 20 && mathTypes.every((x) => x.genOk && x.passOk && x.rejectBad)
       && mathGen.bad === 0 && mathGen.unsolved === 0
       && mathUi.gameView && mathUi.tiles === 4 && mathUi.targets === 2 && mathSel === 1
       && hintCoinOk
       && mathFlow.startOk && mathFlow.hitOk && mathFlow.undoOk && mathFlow.hintOk && mathFlow.shuffleOk
       && mathFlow.levelClear && mathFlow.levelAfter === 2 && mathFlow.missOk && mathFlow.timeoutOk && mathFlow.overlay
-      && Array.isArray(mathTrain) && mathTrain.length === 10 && mathTrain.every((x) => x.badRejected && x.okScore && x.done && x.firstTry)
-      && mathRec.types === 10 && mathRec.bestLevel >= 2 && mathRec.sets >= 10;
-    record('math', 'math', '学好数学：双模式入口/十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/十类训练全对结算/纪录持久化', mathOk ? 'PASS' : 'FAIL',
+      && Array.isArray(mathTrain) && mathTrain.length === 20 && mathTrain.every((x) => x.badRejected && x.okScore && x.done && x.firstTry)
+      && mathRec.types === 20 && mathRec.bestLevel >= 2 && mathRec.sets >= 20;
+    record('math', 'math', '学好数学：双模式入口/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/纪录持久化', mathOk ? 'PASS' : 'FAIL',
       { entry: mathEntry, types: mathTypes, generator: mathGen, ui: { ...mathUi, sel: mathSel }, hintCoin: { ok: hintCoinOk, ...hintCoin }, flow: mathFlow, train: mathTrain, records: mathRec });
   } catch (e) {
     record('math', 'math', '学好数学', 'FAIL', { error: String(e) });

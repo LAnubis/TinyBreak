@@ -1,7 +1,7 @@
 {
   "tool": "gamebox-verify",
   "command": "node scripts/verify.mjs --out build/selftest/verify-report.json --shots build/selftest/shots",
-  "generatedAt": "2026-12-09T07:19:23.197Z",
+  "generatedAt": "2026-12-09T07:44:11.937Z",
   "runtime": {
     "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "node": "v24.16.0",
@@ -694,13 +694,13 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796800782555
+                "at": 1796802272303
               }
             ],
             "clears": 1,
             "cleared4": 1,
             "best4Steps": 10,
-            "best4Time": 1028,
+            "best4Time": 1026,
             "noUndoClears": 1
           },
           "note": "结算 = 保底 30 + 纪录 100 + 成就 80/100/150"
@@ -785,12 +785,12 @@
             "playLog": [
               {
                 "ms": 30000,
-                "at": 1796800782555
+                "at": 1796802272303
               }
             ],
             "clears": 1,
             "clearedEasy": 1,
-            "besteasyTime": 1175
+            "besteasyTime": 1180
           },
           "note": "结算 = 纪录 100 + 成就 30"
         },
@@ -842,7 +842,7 @@
           "winOk": true,
           "blockOk": true,
           "legal": true,
-          "easyBlockRate": 0.6333333333333333,
+          "easyBlockRate": 0.7,
           "realMoves": 2
         },
         "persist": {
@@ -903,13 +903,13 @@
         "moveRotate": {
           "ok": true,
           "before": {
-            "type": "I",
+            "type": "L",
             "rot": 0,
             "r": 0,
             "c": 3
           },
           "after": {
-            "type": "I",
+            "type": "L",
             "rot": 1,
             "r": 1,
             "c": 2
@@ -1057,17 +1057,17 @@
         },
         "playStats": {
           "ok": true,
-          "closedMs": 3202,
+          "closedMs": 3200,
           "rows": 11,
           "gameCount": 11,
           "stats": {
             "count": 1,
-            "totalMs": 3202,
-            "lastMs": 3202,
+            "totalMs": 3200,
+            "lastMs": 3200,
             "log": [
               {
-                "ms": 3202,
-                "at": 1796800814859
+                "ms": 3200,
+                "at": 1796802305224
               }
             ]
           },
@@ -1239,7 +1239,7 @@
             "y": 290,
             "power": 1,
             "speedMul": 1,
-            "shieldMs": 1183.333333333332,
+            "shieldMs": 1166.6666666666652,
             "alive": true
           }
         },
@@ -1272,8 +1272,8 @@
           "enemies": [
             {
               "type": "e1",
-              "x": 180.11485334625468,
-              "y": 301.92499999999995,
+              "x": 180,
+              "y": 300,
               "hp": -9,
               "dead": true
             }
@@ -1364,7 +1364,7 @@
         },
         "aiSkill": {
           "ok": true,
-          "used": 9
+          "used": 10
         },
         "persist": {
           "ok": true,
@@ -1416,12 +1416,12 @@
         },
         "types": [
           "fill",
-          "scene",
-          "meaning",
-          "author",
           "next",
-          "judge",
+          "scene",
+          "author",
           "order",
+          "judge",
+          "meaning",
           "trans"
         ],
         "trace": [
@@ -1438,7 +1438,7 @@
           },
           {
             "k": 1,
-            "t": "scene",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1449,7 +1449,7 @@
           },
           {
             "k": 2,
-            "t": "meaning",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1460,7 +1460,7 @@
           },
           {
             "k": 3,
-            "t": "scene",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1471,7 +1471,7 @@
           },
           {
             "k": 4,
-            "t": "author",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1482,7 +1482,7 @@
           },
           {
             "k": 5,
-            "t": "next",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1493,7 +1493,7 @@
           },
           {
             "k": 6,
-            "t": "judge",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1504,7 +1504,7 @@
           },
           {
             "k": 7,
-            "t": "meaning",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1515,7 +1515,7 @@
           },
           {
             "k": 8,
-            "t": "next",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1526,7 +1526,7 @@
           },
           {
             "k": 9,
-            "t": "judge",
+            "t": "fill",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1537,7 +1537,7 @@
           },
           {
             "k": 10,
-            "t": "next",
+            "t": "judge",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1548,7 +1548,7 @@
           },
           {
             "k": 11,
-            "t": "order",
+            "t": "author",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1559,7 +1559,7 @@
           },
           {
             "k": 12,
-            "t": "fill",
+            "t": "order",
             "total": 20,
             "ret": true,
             "wrongTurn": true,
@@ -1570,7 +1570,7 @@
           },
           {
             "k": 13,
-            "t": "order",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1581,7 +1581,7 @@
           },
           {
             "k": 14,
-            "t": "trans",
+            "t": "meaning",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1592,7 +1592,7 @@
           },
           {
             "k": 15,
-            "t": "trans",
+            "t": "next",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1614,7 +1614,7 @@
           },
           {
             "k": 17,
-            "t": "author",
+            "t": "scene",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1625,7 +1625,7 @@
           },
           {
             "k": 18,
-            "t": "fill",
+            "t": "trans",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1636,7 +1636,7 @@
           },
           {
             "k": 19,
-            "t": "next",
+            "t": "trans",
             "total": 20,
             "ret": true,
             "wrongTurn": false,
@@ -1704,26 +1704,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xb_shancun-fill-2",
-                  "xs_congjunxing-scene-1",
-                  "xx_yutaiti-meaning-1",
-                  "xb_p_songyuaner-scene-1",
-                  "xt_tg-author-1",
-                  "xb_shancun-next-1",
-                  "sup_c_chunwang_judge2",
-                  "chishang-meaning-1",
-                  "xj_bszhz-next-1",
-                  "xb_p_feng2-judge-1",
+                  "xx_shuiyin_zhangzhiefu-fill-1",
+                  "xx_qiuriwugongtai-next-2",
+                  "xs_changxiangsi-scene-1",
+                  "xx_shanpoyang_lishan-author-1",
+                  "xx_suigong-order-1",
+                  "xx_xunnanchangdaoshi-judge-2",
                   "xa_cjx-next-2",
-                  "xb_p_changgexing-order-1",
-                  "xs_manjianghong-fill-1",
-                  "sup_c_shiwucongjun_order",
-                  "xx_jianbiewangshiyi-trans-1",
-                  "xa_hua-trans-1",
-                  "sup_c_shuidiaogetou_judge2",
-                  "p_liangzhouci1-author-1",
-                  "xj_xzlt-fill-1",
-                  "xj2_lq-next-3"
+                  "xt_qycs-next-3",
+                  "xx_yutaiti-fill-1",
+                  "xa_qpg-fill-2",
+                  "xb_p_sishitianyuan1-judge-2",
+                  "xx_gukoushuzhai-author-1",
+                  "xb_p_qiuyejiangxiao-order-1",
+                  "xx_qingdongyuan_ciyun-meaning-1",
+                  "wanglushan-meaning-1",
+                  "xs2_extra_xs_youyuan-next-1",
+                  "xb_chunyouhu-judge-1",
+                  "xx_dielianhua_ouyang-scene-1",
+                  "xa_zlg-trans-1",
+                  "xs_baima-trans-1"
                 ]
               }
             }
@@ -1806,24 +1806,24 @@
                 }
               },
               "cards": [
-                "xb_shancun",
-                "xs_congjunxing",
-                "xx_yutaiti",
-                "p_songyuaner",
-                "xt_tongguan",
-                "c_chunwang",
-                "chishang",
-                "xj_bszhz",
-                "p_feng2",
+                "xx_shuiyin_zhangzhiefu",
+                "xx_qiuriwugongtai",
+                "xa_cxs",
+                "xx_shanpoyang_lishan",
+                "xx_suigong",
                 "xa_cjx",
-                "p_changgexing",
-                "c_shiwucongjun",
-                "xx_jianbiewangshiyi",
-                "xa_hua",
-                "c_shuidiaogetou",
-                "p_liangzhouci1",
-                "xj_xzlt",
-                "xj2_lq"
+                "xt_qycs",
+                "xx_yutaiti",
+                "xa_qpg",
+                "p_sishitianyuan1",
+                "xx_gukoushuzhai",
+                "xx_qingdongyuan_ciyun",
+                "wanglushan",
+                "xs_youyuan",
+                "xb_chunyouhu",
+                "xs2_dielianhua",
+                "xa_zlg",
+                "xs_baima"
               ],
               "chapterClear": {},
               "cardBonus": {},
@@ -1837,26 +1837,26 @@
               "daily": {},
               "recentQ": {
                 "mixed": [
-                  "xb_shancun-fill-2",
-                  "xs_congjunxing-scene-1",
-                  "xx_yutaiti-meaning-1",
-                  "xb_p_songyuaner-scene-1",
-                  "xt_tg-author-1",
-                  "xb_shancun-next-1",
-                  "sup_c_chunwang_judge2",
-                  "chishang-meaning-1",
-                  "xj_bszhz-next-1",
-                  "xb_p_feng2-judge-1",
+                  "xx_shuiyin_zhangzhiefu-fill-1",
+                  "xx_qiuriwugongtai-next-2",
+                  "xs_changxiangsi-scene-1",
+                  "xx_shanpoyang_lishan-author-1",
+                  "xx_suigong-order-1",
+                  "xx_xunnanchangdaoshi-judge-2",
                   "xa_cjx-next-2",
-                  "xb_p_changgexing-order-1",
-                  "xs_manjianghong-fill-1",
-                  "sup_c_shiwucongjun_order",
-                  "xx_jianbiewangshiyi-trans-1",
-                  "xa_hua-trans-1",
-                  "sup_c_shuidiaogetou_judge2",
-                  "p_liangzhouci1-author-1",
-                  "xj_xzlt-fill-1",
-                  "xj2_lq-next-3"
+                  "xt_qycs-next-3",
+                  "xx_yutaiti-fill-1",
+                  "xa_qpg-fill-2",
+                  "xb_p_sishitianyuan1-judge-2",
+                  "xx_gukoushuzhai-author-1",
+                  "xb_p_qiuyejiangxiao-order-1",
+                  "xx_qingdongyuan_ciyun-meaning-1",
+                  "wanglushan-meaning-1",
+                  "xs2_extra_xs_youyuan-next-1",
+                  "xb_chunyouhu-judge-1",
+                  "xx_dielianhua_ouyang-scene-1",
+                  "xa_zlg-trans-1",
+                  "xs_baima-trans-1"
                 ]
               }
             }
@@ -1864,8 +1864,8 @@
         },
         "replayVariation": {
           "ok": true,
-          "q1": "xb_shancun-fill-2,xs_congjunxing-scene-1,xx_yutaiti-meaning-1,xb_p_songyuaner-sc",
-          "q2": "xj_zhjy-scene-1,xx_shizhouyin-judge-2,sup_c_chibi_judge1,xs_changxiangsi-scene-1"
+          "q1": "xx_shuiyin_zhangzhiefu-fill-1,xx_qiuriwugongtai-next-2,xs_changxiangsi-scene-1,x",
+          "q2": "xb_qiusi-judge-2,xx_mantingfang_qinguan-judge-2,xx_gugurenzhuang-order-1,xx_fude"
         },
         "persist": {
           "ok": true,
@@ -1893,8 +1893,8 @@
         "wenyan": {
           "ok": true,
           "total": 20,
-          "qType": "next",
-          "title": "鱼我所欲也（节选）"
+          "qType": "order",
+          "title": "屈原列传"
         },
         "detail": {
           "ok": true,
@@ -1906,7 +1906,7 @@
           "ok": true,
           "chips": 3,
           "before": 361,
-          "gotN": 17,
+          "gotN": 12,
           "gotOnly": true,
           "missOnly": true,
           "backN": 361
@@ -1956,15 +1956,15 @@
         },
         "battle": {
           "q0": {
-            "type": "fill",
-            "idx": 1340,
+            "type": "meaning",
+            "idx": 166,
             "options": [
-              "q",
-              "u",
-              "s",
-              "a"
+              "面包",
+              "走；步行",
+              "爱好",
+              "adv.稍微，有点"
             ],
-            "answer": 1,
+            "answer": 0,
             "tiles": null
           },
           "before": {
@@ -2033,7 +2033,7 @@
             "totalQ": 1,
             "floorQuestions": 20,
             "failWrongs": 5,
-            "mobHp": 106,
+            "mobHp": 102,
             "waveIdx": 0,
             "equip": {
               "weapon": null,
@@ -2070,7 +2070,7 @@
             "totalQ": 2,
             "floorQuestions": 20,
             "failWrongs": 5,
-            "mobHp": 106,
+            "mobHp": 102,
             "waveIdx": 0,
             "equip": {
               "weapon": null,
@@ -2147,7 +2147,7 @@
     {
       "id": "math",
       "contract": "math",
-      "name": "学好数学：双模式入口/十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/十类训练全对结算/纪录持久化",
+      "name": "学好数学：双模式入口/二十类题型判定正反例/生成器 20 关可解/命中·撤销·提示扣费·重排/过关推进/误答扣分/超时结算/二十类训练全对结算/纪录持久化",
       "status": "PASS",
       "details": {
         "entry": {
@@ -2212,6 +2212,66 @@
           },
           {
             "id": "rule",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "schedule",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "path",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "latin",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "interval",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "counter",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "classify",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "structure",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "bestev",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "invariant",
+            "genOk": true,
+            "passOk": true,
+            "rejectBad": true
+          },
+          {
+            "id": "proof",
             "genOk": true,
             "passOk": true,
             "rejectBad": true
@@ -2315,12 +2375,82 @@
             "okScore": true,
             "done": true,
             "firstTry": true
+          },
+          {
+            "id": "schedule",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "path",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "latin",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "interval",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "counter",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "classify",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "structure",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "bestev",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "invariant",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
+          },
+          {
+            "id": "proof",
+            "badRejected": true,
+            "okScore": true,
+            "done": true,
+            "firstTry": true
           }
         ],
         "records": {
-          "types": 10,
+          "types": 20,
           "bestLevel": 2,
-          "sets": 10
+          "sets": 20
         }
       },
       "evidence": {}
@@ -2487,8 +2617,8 @@
           "score": 0
         },
         "walletUnchanged": {
-          "before": 6157,
-          "after": 6157
+          "before": 6227,
+          "after": 6227
         }
       },
       "evidence": {
