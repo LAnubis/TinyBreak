@@ -253,6 +253,74 @@ html, body {
   --t128: #1d5bc0; --t256: #e8607d; --t512: #d8455c; --t1024: #c27a12; --t2048: #f59e0b;
   --tile-ink: #243447; --tile-ink-b: #fff; --tile-ink-c: #fff;
 }
+/* ── l 墨竹书简（2026-12-09 新增）：竹绿米白 · 文人气 ── */
+[data-skin="l"] {
+  --app-bg: linear-gradient(180deg, #eef3ea 0%, #e2ebe0 100%);
+  --text: #24352a; --text-dim: #7e9180;
+  --panel-bg: #fbfdf8; --panel-border: #bccdb8; --panel-shadow: 3px 3px 0 rgba(47, 107, 79, .12);
+  --wallet-bg: #fbfdf8;
+  --wallet-border: #bccdb8; --wallet-shadow: 3px 3px 0 rgba(47, 107, 79, .12);
+  --accent-bg: #2f6b4f; --accent-ink: #fff; --accent-solid: #2f6b4f;
+  --accent-glow: 3px 3px 0 rgba(47, 107, 79, .25);
+  --coin-text: #7a6b2c;
+  --coin-pill-bg: #f3efdc; --coin-pill-border: #cfc491; --coin-pill-ink: #7a6b2c;
+  --cell-bg: #eef2ea;
+  --board-bg: #fbfdf8; --board-border: #bccdb8;
+  --btn-ghost-bg: #eef2ea; --btn-ghost-ink: #24352a; --btn-ghost-border: #bccdb8;
+  --badge-bg: #eef2ea; --badge-ink: #7e9180;
+  --tabbar-bg: #fbfdf8; --tabbar-border: #bccdb8;
+  --toast-bg: rgba(36, 53, 42, .95);
+  --radius-card: 16px; --radius-btn: 12px;
+  --t2: #e4ede2; --t4: #cfdfc9; --t8: #a9c7a2; --t16: #7fae80; --t32: #579062; --t64: #2f6b4f;
+  --t128: #1f5238; --t256: #c2a24a; --t512: #a8842c; --t1024: #8a5a2e; --t2048: #c99a2e;
+  --tile-ink: #24352a; --tile-ink-b: #fff; --tile-ink-c: #fff8e7;
+}
+/* ── m 落日熔金（2026-12-09 新增）：深梅紫底 · 夕阳橙金 ── */
+[data-skin="m"] {
+  --app-bg:
+    radial-gradient(700px 320px at 85% -8%, rgba(255, 122, 77, .22), transparent 60%),
+    linear-gradient(180deg, #2b1a2e 0%, #241528 60%, #1c1020 100%);
+  --text: #ffeede; --text-dim: #c99a86;
+  --panel-bg: rgba(255, 244, 238, .08); --panel-border: rgba(255, 178, 70, .3); --panel-shadow: none;
+  --wallet-bg: linear-gradient(135deg, #3a2032, #46211c);
+  --wallet-border: rgba(255, 178, 70, .35); --wallet-shadow: 0 12px 34px rgba(255, 122, 77, .18);
+  --accent-bg: #ff7a4d; --accent-ink: #401508; --accent-solid: #ff9d68;
+  --accent-glow: 0 10px 26px rgba(255, 122, 77, .35);
+  --coin-text: #ffd9a0;
+  --coin-pill-bg: rgba(255, 178, 70, .15); --coin-pill-border: rgba(255, 178, 70, .4); --coin-pill-ink: #ffd9a0;
+  --cell-bg: rgba(255, 244, 238, .07);
+  --board-bg: rgba(255, 244, 238, .06); --board-border: rgba(255, 178, 70, .25);
+  --btn-ghost-bg: rgba(255, 244, 238, .1); --btn-ghost-ink: #ffeede; --btn-ghost-border: rgba(255, 178, 70, .3);
+  --badge-bg: #46211c; --badge-ink: #e8b088;
+  --tabbar-bg: rgba(43, 26, 46, .92); --tabbar-border: rgba(255, 178, 70, .18);
+  --toast-bg: rgba(58, 26, 36, .97);
+  --radius-card: 18px; --radius-btn: 16px;
+  --t2: #4a2b3a; --t4: #5c3428; --t8: #a8532e; --t16: #c96a34; --t32: #e8823c; --t64: #ff7a4d;
+  --t128: #ffb246; --t256: #ffd166; --t512: #e8b64c; --t1024: #b0413e; --t2048: #ff9d68;
+  --tile-ink: #ffeede; --tile-ink-b: #401508; --tile-ink-c: #3c1508;
+}
+/* ── n 敦煌沙金（2026-12-09 新增）：沙金朱砂 · 壁画感 ── */
+[data-skin="n"] {
+  --app-bg: linear-gradient(180deg, #f6ecd6 0%, #eeddbc 100%);
+  --text: #4a3b28; --text-dim: #a08a5e;
+  --panel-bg: #fffaf0; --panel-border: #d9b25c; --panel-shadow: 3px 3px 0 rgba(194, 122, 18, .14);
+  --wallet-bg: #fffaf0;
+  --wallet-border: #d9b25c; --wallet-shadow: 3px 3px 0 rgba(194, 122, 18, .14);
+  --accent-bg: #c27a12; --accent-ink: #fff8e7; --accent-solid: #c27a12;
+  --accent-glow: 3px 3px 0 rgba(194, 122, 18, .25);
+  --coin-text: #8a5a12;
+  --coin-pill-bg: #faedd0; --coin-pill-border: #d9b25c; --coin-pill-ink: #8a5a12;
+  --cell-bg: #f6ecd6;
+  --board-bg: #fffaf0; --board-border: #d9b25c;
+  --btn-ghost-bg: #f6ecd6; --btn-ghost-ink: #4a3b28; --btn-ghost-border: #d9b25c;
+  --badge-bg: #f6ecd6; --badge-ink: #a08a5e;
+  --tabbar-bg: #fffaf0; --tabbar-border: #d9b25c;
+  --toast-bg: rgba(74, 59, 40, .95);
+  --radius-card: 16px; --radius-btn: 12px;
+  --t2: #f3e3c2; --t4: #e6cd9c; --t8: #d4ae68; --t16: #c2912e; --t32: #c27a12; --t64: #b0413e;
+  --t128: #9c3328; --t256: #7a5c1e; --t512: #5c4212; --t1024: #b8860b; --t2048: #d9a441;
+  --tile-ink: #4a3b28; --tile-ink-b: #fff8e7; --tile-ink-c: #fff8e7;
+}
 [data-skin="j"] {
   --app-bg: linear-gradient(180deg, #fff6ec 0%, #ffeeda 100%);
   --text: #4a3b52; --text-dim: #9a8ba8;
@@ -1319,7 +1387,7 @@ html, body {
   padding: 8px 16px; background: var(--panel-bg); color: var(--text-dim);
 }
 .mode.on { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; box-shadow: var(--accent-glow); }
-.mode-context { margin-bottom: 12px; flex: none; min-height: 24px; }
+.mode-context { margin-bottom: 12px; flex: none; min-height: 24px; border-radius: 12px; }
 .ctx-text { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 8px; line-height: 1.7; }
 .ctx-text b { color: var(--accent-solid); font-size: 13px; }
 .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
@@ -1479,6 +1547,12 @@ html, body {
 .pv-j i:nth-child(3) { background: #22c1a5; } .pv-j i:nth-child(4) { background: #ff5d8f; }
 .pv-k i:nth-child(1) { background: #2ee6c6; } .pv-k i:nth-child(2) { background: #4da3f5; }
 .pv-k i:nth-child(3) { background: #7c5cff; } .pv-k i:nth-child(4) { background: #0c1520; }
+.pv-l i:nth-child(1) { background: #2f6b4f; } .pv-l i:nth-child(2) { background: #a9c7a2; }
+.pv-l i:nth-child(3) { background: #fbfdf8; } .pv-l i:nth-child(4) { background: #c2a24a; }
+.pv-m i:nth-child(1) { background: #ff7a4d; } .pv-m i:nth-child(2) { background: #ffb246; }
+.pv-m i:nth-child(3) { background: #2b1a2e; } .pv-m i:nth-child(4) { background: #ffd166; }
+.pv-n i:nth-child(1) { background: #c27a12; } .pv-n i:nth-child(2) { background: #d9b25c; }
+.pv-n i:nth-child(3) { background: #fffaf0; } .pv-n i:nth-child(4) { background: #b0413e; }
 .skin-meta { flex: 1; }
 .skin-btn {
   font: inherit; font-size: 13px; font-weight: 700; border: 0; cursor: pointer;
@@ -1881,8 +1955,8 @@ html, body {
 .muyu-lb { display: block; font-size: 11.5px; font-weight: 900; color: #8b5a2b; }
 .muyu-sub { display: block; font-size: 8px; color: #b08b3c; white-space: nowrap; }
 /* 深色皮肤下木色文字改浅木色保对比 */
-[data-skin="a"] .muyu-lb, [data-skin="c"] .muyu-lb, [data-skin="e"] .muyu-lb, [data-skin="k"] .muyu-lb { color: #ffd7a0; }
-[data-skin="a"] .muyu-sub, [data-skin="c"] .muyu-sub, [data-skin="e"] .muyu-sub, [data-skin="k"] .muyu-sub { color: #e8c48f; }
+[data-skin="a"] .muyu-lb, [data-skin="c"] .muyu-lb, [data-skin="e"] .muyu-lb, [data-skin="k"] .muyu-lb, [data-skin="m"] .muyu-lb { color: #ffd7a0; }
+[data-skin="a"] .muyu-sub, [data-skin="c"] .muyu-sub, [data-skin="e"] .muyu-sub, [data-skin="k"] .muyu-sub, [data-skin="m"] .muyu-sub { color: #e8c48f; }
 .muyu-floats, .muyu-floats2 { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .muyu-float {
   position: absolute; top: -2px; font-size: 10px; font-weight: 900; color: #e8722c;

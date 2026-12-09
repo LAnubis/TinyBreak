@@ -165,6 +165,9 @@
     { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 40 },
     { id: 'g', name: '奶油慕斯', desc: 'Cream Mousse · 暖奶油淡彩', price: 45 },
     { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 50 },
+    { id: 'l', name: '墨竹书简', desc: 'Ink Bamboo · 竹绿米白（2026-12-09）', price: 30 },
+    { id: 'm', name: '落日熔金', desc: 'Sunset Gold · 深梅夕阳（2026-12-09）', price: 35 },
+    { id: 'n', name: '敦煌沙金', desc: 'Dunhuang Sand · 沙金朱砂（2026-12-09）', price: 40 },
     // 后续皮肤在此追加
   ];
   const FREE_SKINS = ['p', 'j', 'c', 'a', 'h'];   // 免费五件套（含 2026-12-09 改版默认主题）：点卡即用，无需按钮

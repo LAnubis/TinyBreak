@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>App 主题皮肤 · 新 6 款候选（青花瓷 / 墨竹 / 落日 / 樱花 / 赛博 / 敦煌）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 2445px; overflow-x: hidden; }
+  body { background: #b9c9d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; flex: none; border-radius: 24px; position: relative; overflow: hidden;
+    background: var(--bg); color: var(--text); box-shadow: 0 12px 32px rgba(40,70,110,.28); }
+  .vlabel { position: absolute; top: 12px; right: 14px; font-size: 11px; font-weight: 800; color: #fff; background: var(--tag, #e8607d); padding: 4px 12px; border-radius: 999px; z-index: 9; }
+  .scroll { padding: 52px 16px 96px; }
+  .card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 18px; padding: 15px; box-shadow: var(--shadow); margin-bottom: 12px; }
+  .idbar { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 42px; height: 42px; border-radius: 13px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .app-name { font-size: 17px; font-weight: 900; color: var(--title); }
+  .app-sub { font-size: 8.5px; color: var(--dim); letter-spacing: 2px; }
+  .coinbox { margin-left: auto; background: var(--gold-bg); border: 1px solid var(--gold-bd); border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 900; color: var(--gold-ink); }
+  .row2 { display: flex; gap: 9px; margin-bottom: 12px; }
+  .challenge { flex: 1.5; background: linear-gradient(120deg, var(--accent), var(--accent2)); color: var(--acc-ink); border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; height: 76px; }
+  .challenge .em { font-size: 18px; flex: none; }
+  .challenge .t1 { font-size: 8.5px; opacity: .85; }
+  .challenge .t2 { font-size: 11px; font-weight: 800; margin-top: 1px; }
+  .challenge .go { margin-left: auto; background: var(--panel); color: var(--accent); border-radius: 999px; padding: 7px 11px; font-size: 10.5px; font-weight: 900; }
+  .muyu { position: relative; flex: 1; height: 76px; background: var(--panel); border: 1.5px solid var(--border); border-radius: 16px; display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  .muyu .fishwrap { position: relative; width: 62px; height: 58px; flex: none; margin-top: -14px; }
+  .muyu .fish { width: 62px; height: 52px; display: block; }
+  .muyu .mt1 { font-size: 11.5px; font-weight: 900; color: var(--title); }
+  .muyu .mt2 { font-size: 8px; color: var(--dim); margin-top: 2px; }
+  .stats { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat { flex: 1; background: var(--panel); border: 1.5px solid var(--border); border-radius: 15px; padding: 10px 6px; text-align: center; }
+  .stat .lb { font-size: 9px; color: var(--dim); }
+  .stat .v { font-size: 16px; font-weight: 900; color: var(--accent); margin-top: 2px; }
+  .chips { display: flex; gap: 8px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 7px 14px; border-radius: 10px; background: var(--panel); color: var(--dim); font-weight: 700; border: 1.5px solid var(--border); }
+  .chip.on { background: var(--accent); color: var(--acc-ink); border-color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .gamecard { border-radius: 16px; padding: 12px; background: var(--panel); border: 1.5px solid var(--border); }
+  .gamecard .em { font-size: 20px; }
+  .gamecard .nm { font-size: 13px; font-weight: 900; margin-top: 4px; color: var(--title); }
+  .gamecard .bs { font-size: 8.5px; color: var(--ok); margin-top: 5px; font-weight: 800; }
+  .tabbar { position: absolute; left: 14px; right: 14px; bottom: 12px; background: var(--panel); border: 1.5px solid var(--border); border-radius: 18px; display: flex; padding: 9px 4px; }
+  .t { flex: 1; text-align: center; font-size: 10px; color: var(--dim); font-weight: 800; }
+  .t .ico { font-size: 18px; display: block; margin-bottom: 2px; }
+  .t.on { color: var(--accent); }
+
+  .f1 { --bg: #eef3f8; --panel: #ffffff; --border: #c3d5e4; --text: #22384e; --title: #173352; --dim: #7c93a8;
+        --accent: #1e5aa8; --accent2: #3b82c4; --acc-ink: #fff; --gold-bg: #fdf3d8; --gold-bd: #e2c274; --gold-ink: #9a7214;
+        --ok: #2c7a51; --shadow: 3px 3px 0 rgba(30,90,168,.1); --tag: #1e5aa8; }
+  .f2 { --bg: #e9efe6; --panel: #fbfdf8; --border: #bccdb8; --text: #24352a; --title: #1c2f22; --dim: #7e9180;
+        --accent: #2f6b4f; --accent2: #4d8a68; --acc-ink: #fff; --gold-bg: #f3efdc; --gold-bd: #cfc491; --gold-ink: #7a6b2c;
+        --ok: #2f6b4f; --shadow: 3px 3px 0 rgba(47,107,79,.12); --tag: #2f6b4f; }
+  .f3 { --bg: #2b1a2e; --panel: rgba(255,244,238,.08); --border: rgba(255,178,70,.35); --text: #ffeede; --title: #fff1e2; --dim: #c99a86;
+        --accent: #ff7a4d; --accent2: #ffb246; --acc-ink: #401508; --gold-bg: rgba(255,178,70,.18); --gold-bd: rgba(255,178,70,.5); --gold-ink: #ffd9a0;
+        --ok: #ffc46b; --shadow: 3px 3px 0 rgba(0,0,0,.25); --tag: #ff7a4d; }
+  .f4 { --bg: #fff2f5; --panel: #ffffff; --border: #f2c8d4; --text: #5b3040; --title: #4a2032; --dim: #b08a99;
+        --accent: #e8607d; --accent2: #f494ac; --acc-ink: #fff; --gold-bg: #fff6e6; --gold-bd: #eccf9a; --gold-ink: #b08234;
+        --ok: #c05172; --shadow: 3px 3px 0 rgba(232,96,125,.12); --tag: #e8607d; }
+  .f5 { --bg: #0d0d1f; --panel: rgba(0,229,255,.07); --border: rgba(0,229,255,.35); --text: #d8f6ff; --title: #eafcff; --dim: #6f93a8;
+        --accent: #00e5ff; --accent2: #7a2dff; --acc-ink: #04222b; --gold-bg: rgba(255,45,149,.15); --gold-bd: rgba(255,45,149,.5); --gold-ink: #ff8ac2;
+        --ok: #6dff8a; --shadow: 3px 3px 0 rgba(0,229,255,.12); --tag: #ff2d95; }
+  .f6 { --bg: #f4e8d0; --panel: #fffaf0; --border: #d9b25c; --text: #4a3b28; --title: #3c2c16; --dim: #a08a5e;
+        --accent: #c27a12; --accent2: #b0413e; --acc-ink: #fff8e7; --gold-bg: #faedd0; --gold-bd: #d9b25c; --gold-ink: #8a5a12;
+        --ok: #a05a24; --shadow: 3px 3px 0 rgba(194,122,18,.14); --tag: #c27a12; }
+</style>
+</head>
+<body>
+
+<!-- ① 青花瓷 -->
+<div class="frame f1">
+  <div class="vlabel">① 青花瓷</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#6b87a8"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#3d5570"/><circle cx="60" cy="14" r="8" fill="#e8cf8f" stroke="#b09344" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ② 墨竹 -->
+<div class="frame f2">
+  <div class="vlabel">② 墨竹书简</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#7a9c7e"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#456047"/><circle cx="60" cy="14" r="8" fill="#e8cf8f" stroke="#b09344" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ③ 落日熔金 -->
+<div class="frame f3">
+  <div class="vlabel">③ 落日熔金</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#c9743f"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#7a3c1a"/><circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ④ 樱花和风 -->
+<div class="frame f4">
+  <div class="vlabel">④ 樱花和风</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#d98698"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#9c4a60"/><circle cx="60" cy="14" r="8" fill="#ffd166" stroke="#c99a2e" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ⑤ 赛博霓虹 -->
+<div class="frame f5">
+  <div class="vlabel">⑤ 赛博霓虹</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#2a6f8e"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#123849"/><circle cx="60" cy="14" r="8" fill="#00e5ff" stroke="#0091a8" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+<!-- ⑥ 敦煌沙金 -->
+<div class="frame f6">
+  <div class="vlabel">⑥ 敦煌沙金</div>
+  <div class="scroll">
+    <div class="card idbar" style="padding:12px 14px">
+      <div class="logo">📦</div>
+      <div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div>
+      <div class="coinbox">🪙 629</div>
+    </div>
+    <div class="row2">
+      <div class="challenge"><div class="em">🎮</div><div><div class="t1">今日挑战 · 玩一局</div><div class="t2">俄罗斯方块</div></div><div class="go">去玩</div></div>
+      <div class="muyu"><div class="fishwrap"><svg class="fish" viewBox="0 0 120 92"><path d="M12 62 Q12 22 60 16 Q108 22 108 62 Q108 74 96 76 L24 76 Q12 74 12 62Z" fill="#b98c4f"/><path d="M28 76 Q60 62 92 76 L92 82 Q60 70 28 82Z" fill="#6b4a1e"/><circle cx="60" cy="14" r="8" fill="#e8b64c" stroke="#a97c24" stroke-width="3"/></svg></div><div><div class="mt1">敲木鱼</div><div class="mt2">今日 +128 · 总 1,024</div></div></div>
+    </div>
+    <div class="stats"><div class="stat"><div class="lb">本周盘数</div><div class="v">12 盘</div></div><div class="stat"><div class="lb">本周时长</div><div class="v">3.5 时</div></div><div class="stat"><div class="lb">金币</div><div class="v">+0</div></div></div>
+    <div class="chips"><div class="chip on">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div></div>
+    <div class="grid2">
+      <div class="gamecard"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="bs">🏆 已过 23 关</div></div>
+      <div class="gamecard"><div class="em">🎓</div><div class="nm">学好数学</div><div class="bs">🏆 最高第 12 关</div></div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="t on"><span class="ico">🏠</span>大厅</div><div class="t"><span class="ico">🏆</span>成就</div><div class="t"><span class="ico">🎨</span>皮肤</div><div class="t"><span class="ico">⚙️</span>设置</div></div>
+</div>
+
+</body>
+</html>

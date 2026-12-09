@@ -417,7 +417,7 @@ try {
     await sleep(150);
     const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
     const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
-    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 12 && skinsPanelVisible;
+    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 15 && skinsPanelVisible;
     // 音效层 + 设置开关（第 47 轮）
     const audioCheck = await evalExpr(cdp, `(() => {
       try {
@@ -462,7 +462,7 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 11 && chipCounts.yu === 1 && chipCounts.shu === 3 && chipCounts.ying === 1 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
-      && hub.skinCards === 12 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
+      && hub.skinCards === 15 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
@@ -751,7 +751,7 @@ try {
         const during = document.documentElement.dataset.skin;
         window.__gamebox.switchTab('hub');                 // 焦点离开 → 恢复
         const after = document.documentElement.dataset.skin;
-        return { ok: buyBtns === 6 && during !== before && after === before, buyBtns, before, during, after };
+        return { ok: buyBtns === 9 && during !== before && after === before, buyBtns, before, during, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
     // 今日挑战 + 连携奖励（第 107 轮）：全新档案下总账精确 = 挑战 8 + 连携 5 = 13
