@@ -24,9 +24,9 @@
 
 ## 🖼 界面预览
 
-| 首页 | 设置 | 未成年人保护模式 |
+| 首页 | 设置 | 电子木鱼弹卡 |
 |---|---|---|
-| <img src="build/selftest/shots/appui-hub.png" width="280"> | <img src="build/selftest/shots/appui-settings.png" width="280"> | <img src="build/selftest/shots/guardian-manage.png" width="280"> |
+| <img src="build/selftest/shots/ui2-hub.png" width="280"> | <img src="build/selftest/shots/ui2-settings.png" width="280"> | <img src="build/selftest/shots/muyu-popup.png" width="280"> |
 
 | 2048 | 合成大西瓜 | 文言诗词大冒险 |
 |---|---|---|
@@ -44,9 +44,14 @@
 |---|---|---|
 | <img src="build/selftest/shots/probe-word-battle.png" width="280"> | <img src="build/selftest/shots/readme-tetris.png" width="280"> | <img src="build/selftest/shots/math-types.png" width="280"> |
 
+| 未成年人保护模式 | 成就殿堂 | 学好数学 · 题型宫格 |
+|---|---|---|
+| <img src="build/selftest/shots/guardian-manage.png" width="280"> | <img src="build/selftest/shots/ui2-ach.png" width="280"> | <img src="build/selftest/shots/mathtypes-bottom.png" width="280"> |
+
 ## ✨ 特色系统
 
 - **离线优先**：启动后 0 外部请求（自检硬断言），无广告、无内购、无账号体系
+- **电子木鱼**（2026-12-09）：首页敲木鱼组件（敲棒摆动/鱼身轻摆/功德+1 飘字三重动画）；点开弹窗自动敲击（每 3 秒 +1）+ 点鱼手动 +1；**离线功德**——关掉软件期间木鱼替你敲，每次打开按离线时长随机结算（3~8/小时，30 分钟起算、12 小时封顶）居中礼卡弹出；今日/总功德统计，纯娱乐与金币独立
 - **金币经济**：签到 / 里程碑 / 首通 / 每日挑战 / 连携奖励；提示、复活、皮肤兑换
 - **皮肤与收藏**：APP 主题 / 水果套系 / 飞机皮肤 + 诗卡 / 文言卡片 / 单词卡图鉴，统一收藏馆
 - **成长体系**：成就（手动领取）、玩家等级、每日任务、周报战报卡片
