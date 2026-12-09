@@ -82,12 +82,10 @@
         <button class="chip on" data-skin="app">🎨 APP 皮肤</button>
         <button class="chip" data-skin="plane">✈️ 飞机</button>
         <button class="chip" data-skin="fruit">🍎 水果</button>
-        <button class="chip" data-skin="bottle">🧴 瓶身</button>
       </div>
       <div id="skin-list"></div>
       <div id="af-skins" class="hidden"></div>
       <div id="fruit-skins" class="hidden"></div>
-      <div id="bottle-skins" class="hidden"></div>
       <div class="hint" id="skin-hint">皮肤只改变视觉，不影响玩法与数值；后续将持续加入新皮肤。</div>
     </section>
 
@@ -520,59 +518,6 @@
     </div>
   </div>
 
-  <!-- ═══════ 连连看 · 选难度 ═══════ -->
-  <div id="view-llk" class="hidden">
-    <header class="game-top">
-      <button class="icon-btn" id="llk-menu-back" aria-label="返回">‹</button>
-      <div class="game-title">连连看</div>
-      <div class="coin-pill"><span class="coin-dot"></span><span id="llk-menu-coin">0</span></div>
-    </header>
-    <div class="panel">
-      <div class="sec-title"><span>闯关模式</span><span class="sec-more" id="llk-level-info">第 1 关 / 共 100 关</span></div>
-      <div class="mode-grid">
-        <button class="mode-card primary wide" id="llk-start">
-          <div class="mc-ico">🚀</div>
-          <div>
-            <div class="mc-name">开始闯关</div>
-            <div class="mc-desc" id="llk-level-desc">线性推进 · 首通得金币 · 全部可解保证</div>
-          </div>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════ 连连看 · 游戏 ═══════ -->
-  <div id="view-llkgame" class="hidden">
-    <header class="game-top">
-      <button class="icon-btn" id="llk-back" aria-label="返回">‹</button>
-      <div class="game-title">连连看</div>
-      <div class="coin-pill"><span class="coin-dot"></span><span id="llk-coin">0</span></div>
-    </header>
-    <div class="scores">
-      <div class="score-box"><b>关卡</b><strong id="llk-diff">第 1 关</strong></div>
-      <div class="score-box"><b>用时</b><strong id="llk-time">00:00</strong></div>
-      <div class="score-box"><b>剩余</b><strong id="llk-remain">18 对</strong></div>
-      <div class="score-box"><b>本局金币</b><strong id="llk-coins">+0</strong></div>
-    </div>
-    <div class="board-wrap">
-      <div id="llk-board"></div>
-      <div id="llk-lines"></div>
-      <div id="llk-overlay" class="hidden">
-        <div class="big" id="llk-overlay-big"></div>
-        <div class="sub" id="llk-overlay-sub"></div>
-        <div class="row">
-          <button class="primary" id="llk-next">下一关</button>
-          <button id="llk-to-hub">回大厅</button>
-        </div>
-      </div>
-    </div>
-    <div class="actions">
-      <button id="llk-hint">💡 提示 · 免费 3 次</button>
-      <button id="llk-shuffle">🔀 洗牌 · 免费 3 次</button>
-      <button id="llk-restart" class="primary">重新开始</button>
-    </div>
-  </div>
-
   <!-- ═══════ 俄罗斯方块 · 选难度 ═══════ -->
   <div id="view-tetris" class="hidden">
     <header class="game-top">
@@ -748,8 +693,6 @@
           </div>
         </button>
       </div>
-      <div class="sec-title" style="margin: 14px 2px 8px;"><span>🧴 瓶身皮肤</span><span class="sec-more">金币解锁 · 纯视觉</span></div>
-      <div class="ws-styles" id="ws-styles"></div>
       <div class="hint">点选一个瓶子、再点目标瓶，倒出顶部同色水（目标瓶须同色或空）；全部满瓶同色即胜。</div>
     </div>
   </div>
@@ -999,7 +942,6 @@
 <script src="js/game2048.js?v=2.1"></script>
 <script src="js/huarong.js?v=2.1"></script>
 <script src="js/gomoku.js?v=2.1"></script>
-<script src="js/llk.js?v=2.1"></script>
 <script src="js/tetris.js?v=2.1"></script>
 <script src="js/suika.js?v=2.1"></script>
 <script src="js/wsort.js?v=2.1"></script>

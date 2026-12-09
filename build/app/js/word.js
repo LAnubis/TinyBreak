@@ -290,7 +290,8 @@
     if (wave.room === 'prey') return renderPrey();
     if (wave.room === 'chest') {
       F.mode = 'chest';
-      const idx = pickWords(F.tier, 1)[0];
+      const cand = F.pool.filter((i) => WORDS[i].single);
+      const idx = (cand.length ? cand : tierPool(F.tier).filter((i) => WORDS[i].single))[rnd(cand.length || 1)];
       F.q = makeQuestion(idx, 'spell', F.tier);
       renderStage();
       return;
@@ -310,6 +311,8 @@
     if (F.mode === 'review') type = 'quick';
     else if (curWave() && curWave().room === 'boss') type = r < 0.7 ? 'spell' : 'meaning';   // BOSS：拼写为刃
     else type = r < 0.45 ? 'meaning' : (r < 0.8 ? 'fill' : 'spell');
+    // 组词条（I / me / my 等，single=false）只进词义题，不进拼写/补全（否则拼出斜杠乱码）
+    if ((type === 'spell' || type === 'fill') && !WORDS[idx].single) type = 'meaning';
     return makeQuestion(idx, type, F.tier);
   }
 
@@ -1013,10 +1016,12 @@
     types(tier) {
       const t = tier || 'primary';
       const pool = tierPool(t);
+      const singles = pool.filter((i) => WORDS[i].single);
       return ['meaning', 'fill', 'spell', 'quick'].map((type) => {
-        const q = makeQuestion(pool[Math.floor(Math.random() * pool.length)], type, t);
+        const src = (type === 'spell' || type === 'fill') ? singles : pool;
+        const q = makeQuestion(src[Math.floor(Math.random() * src.length)], type, t);
         const ok = type === 'spell'
-          ? q.answer.length === q.len && q.tiles.length >= q.len
+          ? q.answer.length === q.len && q.tiles.length >= q.len && !/\W/.test(q.answer)
           : (q.options || []).length === 4 && q.options[q.answer] != null && q.answer >= 0;
         return { type, ok };
       });

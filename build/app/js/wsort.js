@@ -41,12 +41,7 @@
 
   /* 10 色（高区分色相）；瓶子满 4 格同色即封口 */
   const COLORS = ['#e5484d', '#f79226', '#f2c94c', '#4caf50', '#26c6da', '#4f7cff', '#8e5bd8', '#e85d9e', '#a0673f', '#2e7d5b'];
-  const STYLE_LIST = [
-    { id: 'glass', name: '玻璃瓶', price: 0 },
-    { id: 'tube', name: '试管', price: 20 },
-    { id: 'flask', name: '烧瓶', price: 35 },
-    { id: 'vintage', name: '复古瓶', price: 50 },
-  ];
+  /* （瓶身皮肤已于 2026-12-09 彻底移除，固定玻璃瓶外观） */
 
   /* ── DOM ── */
   const viewEl = document.getElementById('view-wsortgame');
@@ -185,7 +180,7 @@
     boardEl.innerHTML = '';
     S.bottles.forEach((b, idx) => {
       const el = document.createElement('div');
-      el.className = 'ws-bottle style-' + S.style + (S.sel === idx ? ' sel' : '') + (b.length === CONFIG.capacity && topChunk(b) === b.length ? ' sealed' : '')
+      el.className = 'ws-bottle style-glass' + (S.sel === idx ? ' sel' : '') + (b.length === CONFIG.capacity && topChunk(b) === b.length ? ' sealed' : '')
         + (S.hintPair && (S.hintPair[0] === idx || S.hintPair[1] === idx) ? ' hint' : '');
       el.dataset.idx = idx;
       // 内胆容器承载液体（overflow 裁剪圆角），瓶体可加瓶颈/瓶塞装饰
@@ -557,39 +552,6 @@
     } catch (e) { return false; }
   }
 
-  /* ── 瓶身皮肤（首版 4 款，金币商店） ── */
-  function ownedStyles() {
-    const g = window.Coins ? window.Coins.gameStats('wsort') : {};
-    const owned = Array.isArray(g.ownedStyles) ? g.ownedStyles : ['glass'];
-    return owned;
-  }
-  function buyStyle(id) {
-    const st = STYLE_LIST.find((x) => x.id === id);
-    if (!st) return false;
-    const owned = ownedStyles();
-    if (owned.includes(id)) {
-      S.style = id;
-      const g = window.Coins.gameStats('wsort');
-      g.activeStyle = id;
-      window.Coins.commitStats();
-      window.TBAudio?.play('tap');
-      return true;
-    }
-    if (!window.Coins || !window.Coins.spend(st.price, 'wsort-style')) {
-      S.hooks.onToast?.(`解锁「${st.name}」需要 ${st.price} 金币`);
-      return false;
-    }
-    const g = window.Coins.gameStats('wsort');
-    g.ownedStyles = owned.concat([id]);
-    g.activeStyle = id;
-    window.Coins.commitStats();
-    S.style = id;
-    window.TBAudio?.play('win');
-    S.hooks.onToast?.(`🧴 已解锁并换上「${st.name}」`);
-    render();
-    return true;
-  }
-
   /* ── 输入 ── */
   function bindInput() {
     if (boardEl) {
@@ -638,8 +600,6 @@
   const W = {
     init(hooks) {
       S.hooks = hooks || {};
-      const g = window.Coins ? window.Coins.gameStats('wsort') : {};
-      if (g.activeStyle && STYLE_LIST.some((x) => x.id === g.activeStyle)) S.style = g.activeStyle;
       if (!restore()) newGame(0, { silent: true });
       bindInput();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) persist(); });
@@ -651,7 +611,6 @@
     undo,
     hint,
     addBottle,
-    buyStyle,
     records() {
       const g = window.Coins?.state?.stats?.wsort || {};
       return {
@@ -659,11 +618,8 @@
         bestLevel: g.bestLevel | 0,
         fastClears: g.fastClears | 0,
         workshopClears: g.workshopClears | 0,
-        ownedStyles: Array.isArray(g.ownedStyles) ? g.ownedStyles : ['glass'],
-        activeStyle: g.activeStyle || 'glass',
       };
     },
-    styles: STYLE_LIST,
     render,
   };
 

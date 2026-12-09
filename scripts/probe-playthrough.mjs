@@ -37,7 +37,7 @@ const ev = async (expr) => {
 await send('Runtime.enable');
 // 就绪轮询（曾因单次检查竞态致前 10 关空跑）
 for (let i = 0; i < 100; i++) {
-  const ready = await ev("document.readyState === 'complete' && !!window.__game2048 && !!window.__llk && !!window.__gamebox");
+  const ready = await ev("document.readyState === 'complete' && !!window.__game2048 && !!window.__gamebox");
   if (ready === true) break;
   await sleep(300);
 }
@@ -102,35 +102,7 @@ for (const li of (ONLY ?? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])) {
   else console.log(`L${r.level} | ${r.target}@${r.size}x${r.size} | ${L[1]} | ${r.moves} | ${r.win ? '✅通' : r.dead ? '❌步尽/死' : '…'}`);
 }
 
-console.log('== 连连看贪婪试玩 ==');
-const llk = await ev(`(async () => {
-  try {
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    const out = [];
-    for (const li of [0, 9, 24, 49, 99]) {
-      window.__llk.newGame(li);
-      await sleep(150);
-      let guard = 0;
-      while (guard++ < 3000) {
-        const s = window.__llk.snapshot();
-        if (s.over) break;
-        const p = window.__llk.findPair();
-        if (!p) break;
-        const x = Array.isArray(p) ? p[0] : p.a;
-        const y = Array.isArray(p) ? p[1] : p.b;
-        if (!x || !y) break;
-        window.__llk.tapTile(x.r, x.c);
-        window.__llk.tapTile(y.r, y.c);
-        await sleep(55);
-      }
-      const s = window.__llk.snapshot();
-      out.push({ level: li + 1, done: s.over && s.remaining === 0, remaining: s.remaining, guard });
-    }
-    return out;
-  } catch (e) { return { error: String(e) }; }
-})()`);
-if (llk && llk.error) console.log('LLK ERROR:', llk.error);
-else for (const r of llk) console.log(`L${r.level} | ${r.done ? '✅通' : '❌'} | 剩余 ${r.remaining} | 步 ${r.guard}`);
+console.log('== 连连看贪婪试玩 ==（2026-12-09 连连看下架，段落退役）');
 
 chrome.kill();
 process.exit(0);

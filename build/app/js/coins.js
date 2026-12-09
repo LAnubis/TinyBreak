@@ -85,13 +85,7 @@
     { id: 'gm-skillwin', name: '技高一筹', desc: '赢得一局技能对战', coins: 3, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 1 },
     { id: 'gm-blast', name: '爆破专家', desc: '使用力拔山兮', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.blastUses ?? 0) >= 1 },
     { id: 'gm-skill3', name: '技能大师', desc: '赢得 3 局技能对战', coins: 8, game: 'gomoku', done: (s) => (s.gomoku?.winsSkill ?? 0) >= 3 },
-    /* 连连看 */
-    { id: 'lk-easy', name: '初窥门径', desc: '通过第 1 关', coins: 2, game: 'llk', done: (s) => (s.llk?.clearedEasy ?? 0) > 0 },
-    { id: 'lk-medium', name: '渐入佳境', desc: '完成一盘中等连连看', coins: 4, game: 'llk', done: (s) => (s.llk?.clearedMedium ?? 0) > 0 },
-    { id: 'lk-hard', name: '眼疾手快', desc: '完成一盘困难连连看', coins: 8, game: 'llk', done: (s) => (s.llk?.clearedHard ?? 0) > 0 },
-    { id: 'lk-expert', name: '火眼金睛', desc: '完成一盘专家连连看', coins: 15, game: 'llk', done: (s) => (s.llk?.clearedExpert ?? 0) > 0 },
-    { id: 'lk-fast', name: '一目十行', desc: '2 分钟内完成一盘', coins: 4, game: 'llk', done: (s) => (s.llk?.fastClears ?? 0) > 0 },
-    { id: 'lk-10', name: '消除常客', desc: '累计完成 10 盘连连看', coins: 5, game: 'llk', done: (s) => (s.llk?.clears ?? 0) >= 10 },
+    /* 连连看（2026-12-09 下架移除，成就随游戏一并退役） */
     /* 俄罗斯方块 */
     { id: 'tm-line', name: '初露锋芒', desc: '消除第一行', coins: 2, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) > 0 },
     { id: 'tm-100', name: '百行铁臂', desc: '累计消除 100 行', coins: 5, game: 'tetris', done: (s) => (s.tetris?.totalLines ?? 0) >= 100 },
@@ -135,8 +129,7 @@
     { id: 'wd-100', name: '百题斩', desc: '累计答对 100 题', coins: 8, game: 'word', done: (s) => (s.word?.correct ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.word?.correct ?? 0, 100), total: 100 }) },
     { id: 'wd-master50', name: '词汇新秀', desc: '掌握 50 个单词', coins: 10, game: 'word', done: (s) => (s.word?.mastered ?? 0) >= 50, progress: (s) => ({ cur: Math.min(s.word?.mastered ?? 0, 50), total: 50 }) },
     { id: 'wd-chest10', name: '开箱能手', desc: '开启 10 个宝箱', coins: 5, game: 'word', done: (s) => (s.word?.chests ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.word?.chests ?? 0, 10), total: 10 }) },
-    /* 收藏馆（第 107 轮） */
-    { id: 'collect-bottles', name: '瓶中四景', desc: '集齐清泉分流全部 4 款瓶身', coins: 5, game: 'wsort', done: (s) => (s.wsort?.ownedStyles?.length ?? 1) >= 4, progress: (s) => ({ cur: Math.min(s.wsort?.ownedStyles?.length ?? 1, 4), total: 4 }) },
+    /* 收藏馆（第 107 轮；瓶中四景已随瓶身皮肤 2026-12-09 移除退役） */
     { id: 'collect-planes', name: '机库满员', desc: '集齐蓝天大战全部 9 款飞机皮肤', coins: 10, game: 'airfight', done: (s) => (s.airfight?.ownedSkins?.length ?? 1) >= 9, progress: (s) => ({ cur: Math.min(s.airfight?.ownedSkins?.length ?? 1, 9), total: 9 }) },
   ];
 
@@ -254,7 +247,7 @@
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';
     if (r === 'puzzle-clear') return '🧩 技能残局';
-    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', llk: '🔗 连连看', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境' };
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行', daily: '每日一诗', boss: '首领首通', cards: '集齐诗卡', first: '层首通', chest: '宝箱', review: '冥想复习', 'daily-entry': '今日首进' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
     const m = r.match(/^([a-z0-9]+)-(.+)$/);
@@ -478,7 +471,7 @@
     };
   }
 
-  /** 每游戏闯关进度容器（连连看/俄罗斯方块等）：gameLevels('llk') 直接读 */
+  /** 每游戏闯关进度容器（俄罗斯方块等）：gameLevels('tetris') 直接读 */
   function gameLevels(gameId) {
     if (!state.gameLevels[gameId]) state.gameLevels[gameId] = { progress: 0, cleared: {} };
     return state.gameLevels[gameId];
@@ -530,7 +523,7 @@
 
   /** 每日挑战：模式已下线（第 12 轮），保留函数位 */
   /* ── 每日挑战 + 连携奖励（第 107 轮） ── */
-  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'llk', 'tetris', 'airfight', 'poem', 'word'];
+  const DC_GAMES = ['2048', 'suika', 'wsort', 'gomoku', 'sudoku', 'huarong', 'tetris', 'airfight', 'poem', 'word'];
   function todayKey() {
     const d = new Date();
     const p = (n) => String(n).padStart(2, '0');

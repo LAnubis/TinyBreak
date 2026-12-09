@@ -452,7 +452,7 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 11 && chipCounts.yu === 1 && chipCounts.shu === 2 && chipCounts.ying === 1 && chipCounts.you === 7
+    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 10 && chipCounts.yu === 1 && chipCounts.shu === 2 && chipCounts.ying === 1 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 9 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
@@ -776,7 +776,7 @@ try {
       return { tabs, cards, setImgs: new Set(srcs).size, classicFirst: (srcs[0] || '').includes('set-classic'), defTxt, okBuy, skin: window.GameSuika.fruitSkin(), delta: w0 - window.__gamebox.coins.wallet };
     })()`);
     await evalExpr(cdp, `window.__gamebox.switchTab('hub')`);
-    const skTabOk = skTab.tabs === 4 && skTab.cards === 5 && skTab.setImgs === 5 && skTab.classicFirst && skTab.defTxt.includes('默认')
+    const skTabOk = skTab.tabs === 3 && skTab.cards === 5 && skTab.setImgs === 5 && skTab.classicFirst && skTab.defTxt.includes('默认')
       && skTab.okBuy && skTab.skin === 'gold' && skTab.delta === 15;
     const ok = ladderOk && dailyOk && stripCheck.ok && finishMathOk && firstMergeOk && tier256Ok && undoOk && newGameResetOk && buyOk && skinPersistOk && skinsOk && trialCheck.ok && guardOk && reviveOk && reviveLimitOk && dcOk && skTabOk;
     record('economy', 'economy', '金币全渠道（里程碑/签到/对局奖励）+ 皮肤兑换 + 后悔一步', ok ? 'PASS' : 'FAIL',
@@ -1332,146 +1332,6 @@ try {
     record('gomoku', 'gomoku', '五子棋', 'FAIL', { error: String(e) });
   }
 
-  /* ── llk（连连看：可解生成/寻路消除/道具计费/通关/存档） ── */
-  try {
-    const llkShots = [];
-    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
-    await sleep(150);
-    await click(cdp, '#row-llk');
-    await sleep(200);
-    const lkMenu = await evalExpr(cdp, `({ visible: !document.getElementById('view-llk').classList.contains('hidden'), start: !!document.getElementById('llk-start'), info: (document.getElementById('llk-level-info') || {}).textContent || '' })`);
-    await click(cdp, '#llk-start');
-    await sleep(250);
-    const lkPrompt = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");   // 无进度 → 不弹提示（第 49 轮）
-    const lkNew = await evalExpr(cdp, `(() => {
-      const s = window.__llk.snapshot();
-      const vals = new Set();
-      let adj = 0;
-      for (let r = 1; r <= s.rows; r++) {
-        for (let c = 1; c <= s.cols; c++) {
-          vals.add(s.grid[r][c]);
-          if (c < s.cols && s.grid[r][c] === s.grid[r][c + 1]) adj++;
-          if (r < s.rows && s.grid[r][c] === s.grid[r + 1][c]) adj++;
-        }
-      }
-      return { tiles: document.querySelectorAll('#llk-board .llk-tile').length, remaining: s.remaining, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove(), distinct: vals.size, adjEqual: adj };
-    })()`);
-    // 真实点击一对可连消除
-    const pair1 = await evalExpr(cdp, 'window.__llk.findPair()');
-    const cellSel = (p) => `#llk-board .llk-tile[data-r="${p.r}"][data-c="${p.c}"]`;
-    await click(cdp, cellSel(pair1.a));
-    await sleep(120);
-    await click(cdp, cellSel(pair1.b));
-    await sleep(250);
-    const lkAfter1 = await evalExpr(cdp, 'window.__llk.snapshot()');
-    const lkRemoveOk = lkAfter1.remaining === lkNew.remaining - 1;
-    // 提示（免费 1 次）→ 高亮两块
-    await click(cdp, '#llk-hint');
-    await sleep(150);
-    const lkHint = await evalExpr(cdp, `({ used: window.__llk.snapshot().hintUsed, marked: document.querySelectorAll('#llk-board .llk-tile.hint').length })`);
-    // 洗牌（免费）→ 仍可解
-    await click(cdp, '#llk-shuffle');
-    await sleep(200);
-    const lkShuf = await evalExpr(cdp, `({ used: window.__llk.snapshot().shuffleUsed, solvable: window.__llk.isSolvable(), hasMove: window.__llk.hasMove() })`);
-    // 道具计费：免费额度 3 次用满 → 第 4 次真实点击弹窗确认扣 20
-    await click(cdp, '#llk-hint');
-    await sleep(150);
-    await click(cdp, '#llk-hint');
-    await sleep(150);
-    const wL0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '#llk-hint');
-    await sleep(150);
-    await click(cdp, '#confirm-yes');
-    await sleep(200);
-    const wL1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    const lkPaidOk = (wL0 - wL1) === 2;
-    // 通关：摆两块同图案（边框环格式 8×8 = 6×6 盘 + 一圈空沿）→ 真实点击消除 → 弹层 + 关卡进度推进
-    const g2 = Array.from({ length: 8 }, () => new Array(8).fill(0));
-    g2[1][1] = 1; g2[1][2] = 1;
-    await evalExpr(cdp, `window.__llk.setupBoard(${JSON.stringify(g2)}, 0)`);
-    await sleep(150);
-    await click(cdp, cellSel({ r: 1, c: 1 }));
-    await sleep(120);
-    await click(cdp, cellSel({ r: 1, c: 2 }));
-    await sleep(250);
-    const lkWin = await evalExpr(cdp, `({ ...window.__llk.snapshot(), overlay: !document.getElementById('llk-overlay').classList.contains('hidden'), progress: window.__llk.levelInfo().progress })`);
-    const lkWinOk = lkWin.over === true && lkWin.overlay && lkWin.progress >= 1;
-    llkShots.push(await shot(cdp, '20-llk-win.png'));
-    await click(cdp, '#llk-to-hub');
-    await sleep(150);
-    // 有进度后重进 → 提示框此时才出现（第 49 轮双向锁定）
-    await click(cdp, '#row-llk'); await sleep(200);
-    await click(cdp, '#llk-start'); await sleep(200);
-    const lkPromptAfter = await evalExpr(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
-    await click(cdp, '#lvlp-cancel'); await sleep(150);
-    // 存档：新关 → reload 后保留
-    await evalExpr(cdp, `window.__llk.newGame(5)`);
-    await sleep(150);
-    const lkBefore = await evalExpr(cdp, 'window.__llk.snapshot()');
-    await evalExpr(cdp, 'window.TBStorage.flush()');
-    await cdp.send('Page.reload');
-    await waitFor(cdp, '!!window.__llk && !!window.__gamebox', 15000);
-    await sleep(300);
-    const lkRestored = await evalExpr(cdp, 'window.__llk.snapshot()');
-    const lkPersistOk = lkRestored.levelIndex === 5 && lkRestored.remaining === lkBefore.remaining;
-
-    // 寻路回归锁定：连线任何一段都不得穿越方块（第 35 轮一转弯横段漏检 bug）
-    const pathOk = await evalExpr(cdp, `(() => {
-      const G = window.__llk;
-      const g = Array.from({ length: 8 }, () => new Array(8).fill(0));
-      g[2][2] = 1; g[4][4] = 1;
-      g[2][3] = 2; g[2][4] = 2; g[3][4] = 2; g[4][3] = 3;
-      G.setupBoard(g, 0);
-      const p = G.findPath({ r: 2, c: 2 }, { r: 4, c: 4 });
-      if (!p || p.length < 2) return false;
-      for (let i = 0; i < p.length - 1; i++) {
-        const A = p[i], B = p[i + 1];
-        if (A.r === B.r) {
-          for (let c = Math.min(A.c, B.c) + 1; c < Math.max(A.c, B.c); c++) if (g[A.r][c] !== 0) return false;
-        } else if (A.c === B.c) {
-          for (let r = Math.min(A.r, B.r) + 1; r < Math.max(A.r, B.r); r++) if (g[r][A.c] !== 0) return false;
-        } else return false;
-      }
-      return true;
-    })()`);
-    // 折线取短回归：可走贴身桥时不得绕外沿（第 46 轮"折线翻顶"修复）
-    const pathShortOk = await evalExpr(cdp, `(() => {
-      const G = window.__llk;
-      const g = Array.from({ length: 8 }, () => new Array(8).fill(0));
-      g[4][2] = 1; g[4][7] = 1;
-      for (let c = 3; c <= 6; c++) g[4][c] = 2;   // 同行被挡
-      G.setupBoard(g, 0);
-      const p = G.findPath({ r: 4, c: 2 }, { r: 4, c: 7 });
-      if (!p || p.length < 2) return false;
-      let len = 0;
-      for (let i = 0; i < p.length - 1; i++) len += Math.abs(p[i].r - p[i + 1].r) + Math.abs(p[i].c - p[i + 1].c);
-      return len <= 8;   // 贴身桥总长 7；翻到上/下边框要 13+
-    })()`);
-    // 第 70 轮回归：通关用时必须 >0（曾因 settleWin 先置 over 再取 elapsed() 恒为 0——
-    // 通关用时显示 00:00、最快纪录存 0、每局误判破纪录）。取值须在通关当场（后续 setupBoard 会重置）
-    const lkTimeOk = lkWin.elapsedMs > 0;
-
-    const ok = lkMenu.visible && lkMenu.start && !lkPrompt && lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8
-      && lkRemoveOk && lkHint.used === 1 && lkHint.marked === 2 && lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove
-      && lkPaidOk && lkWinOk && lkPromptAfter && lkPersistOk && pathOk && pathShortOk && lkTimeOk;
-    record('llk', 'llk', '连连看：闯关模式/可解生成/寻路消除/提示洗牌计费/通关/存档', ok ? 'PASS' : 'FAIL',
-      {
-        menu: { ...lkMenu, noPromptWhenFresh: !lkPrompt },
-        generate: { ok: lkNew.tiles === 36 && lkNew.solvable && lkNew.hasMove && lkNew.distinct >= 4 && lkNew.adjEqual <= 8, ...lkNew, note: '环形走廊构造：相邻同图案仅结构性小边例外（≤8）' },
-        remove: { ok: lkRemoveOk, remaining: lkAfter1.remaining },
-        hint: { ok: lkHint.used === 1 && lkHint.marked === 2, ...lkHint },
-        shuffle: { ok: lkShuf.used === 1 && lkShuf.solvable && lkShuf.hasMove, ...lkShuf },
-        paidTool: { ok: lkPaidOk, charged: wL0 - wL1 },
-        win: { ok: lkWinOk, overlay: lkWin.overlay, timeOk: lkTimeOk, elapsedMs: lkWin.elapsedMs },
-        promptAfterProgress: { ok: lkPromptAfter },
-        persist: { ok: lkPersistOk, levelIndex: lkRestored.levelIndex },
-        pathNoCross: { ok: pathOk, note: '连线任意段不得穿越方块（一转弯横段漏检修复锁定）' },
-        pathShortest: { ok: pathShortOk, note: '折线取最短桥（不翻边框）' },
-      }, { screenshots: llkShots });
-  } catch (e) {
-    record('llk', 'llk', '连连看', 'FAIL', { error: String(e) });
-  }
-
   /* ── tetris（俄罗斯方块：经典无尽/移动旋转/消行金币/最高纪录/存档） ── */
   try {
     const ttShots = [];
@@ -1788,18 +1648,7 @@ try {
     await sleep(300);
     const wsAfterReload = await evalExpr(cdp, 'window.__wsort.snapshot()');
     const wsPersistOk = wsAfterReload.levelIndex === 7 && JSON.stringify(wsAfterReload.bottles) === JSON.stringify(wsBeforeReload.bottles);
-    // 瓶身皮肤兑换：烧瓶 35 币
-    await evalExpr(cdp, 'window.__gamebox.showView("wsort")');
-    await sleep(150);
-    wsShots.push(await shot(cdp, '29-wsort-styles.png'));
-    const wsW3 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
-    await click(cdp, '#ws-styles .ws-style[data-style="flask"]');
-    await sleep(200);
-    const wsStyle = await evalExpr(cdp, `(() => ({ rec: window.__wsort.records(), wallet: window.__gamebox.coins.wallet }))()`);
-    await evalExpr(cdp, 'window.__gamebox.showView("wsortgame")');
-    await sleep(150);
-    wsShots.push(await shot(cdp, '30-wsort-flask.png'));
-    await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');
+    // （瓶身皮肤已于 2026-12-09 彻底移除，兑换测试段退役）
 
     // 无尽工坊（第 107 轮）：200 关解锁 → 随机可解关 + 工坊计数
     await evalExpr(cdp, `window.Coins.gameStats('wsort').bestLevel = 200`);
@@ -1813,7 +1662,7 @@ try {
     const wsr = await evalExpr(cdp, `(() => { const b = window.GameSuika.book(); return { seen: b.seen.length, made: b.made.length, table: b.table.length }; })()`);
     const afBookOk = wsr.table === 17 && wsr.seen >= 1;
 
-    const ok = wsMenu.visible && wsMenu.styles === 4 && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started && wsWsOk && afBookOk
+    const ok = wsMenu.visible && wsNew.bottles === 9 && wsNew.board === 9 && wsNew.started && wsWsOk && afBookOk
       && wsCfg.first.bottles === 9 && wsCfg.first.colors === 6 && wsCfg.first.empties === 3
       && wsCfg.last.bottles === 14 && wsCfg.last.colors <= 12 && wsCfg.last.empties >= 1
       && wsSegOrder === 'rgb(229, 72, 77),rgb(229, 72, 77),rgb(247, 146, 38),rgb(247, 146, 38)'
@@ -1824,9 +1673,8 @@ try {
       && wsWinOk && wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1
       && wsHint && wsHint.length === 2
       && wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20
-      && wsDead === true && wsPersistOk
-      && wsStyle.rec.activeStyle === 'flask' && wsStyle.rec.ownedStyles.includes('flask') && wsStyle.wallet === wsW3 - 35;
-    record('wsort', 'wsort', '清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档/皮肤', ok ? 'PASS' : 'FAIL',
+      && wsDead === true && wsPersistOk;
+    record('wsort', 'wsort', '清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: wsMenu,
         workshop: { ok: wsWsOk, ...wsWs },
@@ -1841,7 +1689,6 @@ try {
         addBottle: { ok: wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20, ...wsBottleAdd },
         deadEnd: { ok: wsDead === true },
         persist: { ok: wsPersistOk, level: wsAfterReload.levelIndex },
-        style: { ok: wsStyle.rec.activeStyle === 'flask' && wsStyle.wallet === wsW3 - 35, ...wsStyle },
       }, { screenshots: wsShots });
   } catch (e) {
     record('wsort', 'wsort', '清泉分流', 'FAIL', { error: String(e) });
@@ -2445,15 +2292,6 @@ try {
     const gmBackMenu2 = await evalExpr(cdp, "!document.getElementById('view-gomoku').classList.contains('hidden')");
     await click(cdp, '#gm-menu-back'); await sleep(150);
     steps.push({ nav: '五子棋流程（玩法选择→技能→游戏→菜单→主页）', ok: gmInGame2 && gmBackMenu2 });
-    // 连连看/方块闯关流程：菜单 → 提示框 → 继续 → 游戏 → 返回
-    await click(cdp, '#row-llk'); await sleep(200);
-    await click(cdp, '#llk-start'); await sleep(150);
-    await click(cdp, '#lvlp-continue'); await sleep(250);
-    const lkInGame = await evalExpr(cdp, "!document.getElementById('view-llkgame').classList.contains('hidden')");
-    await click(cdp, '#llk-back'); await sleep(150);
-    const lkBackMenu = await evalExpr(cdp, "!document.getElementById('view-llk').classList.contains('hidden')");
-    await click(cdp, '#llk-menu-back'); await sleep(150);
-    steps.push({ nav: '连连看闯关流程（提示框→游戏→菜单→主页）', ok: lkInGame && lkBackMenu });
     await click(cdp, '#row-tetris'); await sleep(200);
     await click(cdp, '#tt-start'); await sleep(250);
     const ttInGame = await evalExpr(cdp, "!document.getElementById('view-tetrisgame').classList.contains('hidden')");
@@ -2506,7 +2344,7 @@ try {
     const wdNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
     steps.push({ nav: '单词秘境流程（地图→战斗→弹层出口/返回→地图→主页）', ok: wdNavMap && wdNavGame && wdNavBack && wdNavHub, map: wdNavMap, game: wdNavGame, ovOpen: wdOvOpen, back: wdNavBack, hub: wdNavHub });
     const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（17 条路径）', ok ? 'PASS' : 'FAIL',
+    record('navigation', 'navigation', '全部返回键导航回归（16 条路径）', ok ? 'PASS' : 'FAIL',
       { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });

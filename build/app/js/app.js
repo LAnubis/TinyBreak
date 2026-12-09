@@ -30,8 +30,6 @@
       }
       $('#toast')?.classList.add('hidden');
       window.GameGomoku && window.GameGomoku.clearFx && window.GameGomoku.clearFx();
-      const ll = document.getElementById('llk-lines');
-      if (ll) ll.innerHTML = '';
     } catch (e) { /* 忽略 */ }
     for (const v of document.querySelectorAll('#app > div[id^="view-"]')) {
       v.classList.toggle('hidden', v.id !== 'view-' + name);
@@ -43,7 +41,7 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'llkgame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'poem' && window.GamePoem) window.GamePoem.render();
@@ -264,7 +262,6 @@
     { id: 'airfight', go: 'airfight', cat: 'you', em: '✈️', name: '蓝天大战', desc: '竖版弹幕 · 无尽+闯关', tag: '新游' },
     { id: 'sudoku', go: 'sudoku', cat: 'shu', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'shu', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
-    { id: 'llk', go: 'llk', cat: 'you', em: '🔗', name: '连连看', desc: '可解保证 · 提示洗牌', tag: '100 关' },
     { id: 'tetris', go: 'tetris', cat: 'you', em: '🧱', name: '俄罗斯方块', desc: '经典无尽 · 消行金币' },
   ];
   let currentCat = 'all';
@@ -286,10 +283,6 @@
       }
       case 'huarong': return (g.bestSteps | 0) > 0 ? `🏆 最少 ${g.bestSteps} 步` : '步数/用时双纪录';
       case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局` : '五连取胜得金币';
-      case 'llk': {
-        const p = window.Coins.gameLevels('llk').progress | 0;
-        return p > 0 ? `已通过 ${p} / 100 关` : '100 关 · 首通得金币';
-      }
       case 'tetris': return (g.bestLines | 0) > 0 ? `🏆 最高 ${g.bestLines} 行` : '消行得金币';
       case 'suika': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')}` : '合成大西瓜得金币';
     case 'gomoku': return (g.wins | 0) > 0 ? `🏆 胜 ${g.wins} 局 · 残局 ${((g.puzzleDone || []).length)} / 10` : '五连取胜得金币';
@@ -395,8 +388,6 @@
     $('#sd-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#gm-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#gm-coin').textContent = s.wallet.toLocaleString('en-US');
-    $('#llk-menu-coin').textContent = s.wallet.toLocaleString('en-US');
-    $('#llk-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#tt-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#suika-menu-coin').textContent = s.wallet.toLocaleString('en-US');
@@ -406,11 +397,6 @@
     $('#af-menu-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#af-coin').textContent = s.wallet.toLocaleString('en-US');
     $('#skin-wallet').textContent = `余额 ${s.wallet.toLocaleString('en-US')}`;
-    const lkl = window.GameLLK && window.GameLLK.levelInfo ? window.GameLLK.levelInfo() : null;
-    if (lkl) {
-      $('#llk-level-info').textContent = `第 ${lkl.next + 1} 关 / 共 ${lkl.total} 关`;
-      $('#llk-level-desc').textContent = `已通过 ${lkl.cleared} 关 · 首通得金币 · 全部可解保证`;
-    }
     const ttl = window.GameTetris && window.GameTetris.records ? window.GameTetris.records() : null;
     if (ttl) {
       $('#tt-info').textContent = `最高分 ${ttl.bestScore.toLocaleString('en-US')} · 最高 ${ttl.bestLines} 行`;
@@ -425,7 +411,6 @@
     const wsr = window.GameWsort && window.GameWsort.records ? window.GameWsort.records() : null;
     if (wsr) {
       $('#wsort-info').textContent = `已通过 ${wsr.bestLevel} / ${window.__wsort ? window.__wsort.config.levelCount : 200} 关`;
-      renderWsortStyles();
     }
     const afr = window.GameAirfight && window.GameAirfight.records ? window.GameAirfight.records() : null;
     if (afr) {
@@ -455,11 +440,10 @@
     if ($('#hub-col-count')) {
       const ownedTheme = (window.Coins.SKINS || []).filter((k) => window.Coins.owns(k.id)).length;
       const ownedFruit = (window.GameSuika && window.GameSuika.ownedFruitSkins ? window.GameSuika.ownedFruitSkins().length : 1);
-      const ownedBottle = (window.GameWsort ? window.GameWsort.records().ownedStyles.length : 1);
       const ownedPlane = (window.GameAirfight ? window.GameAirfight.records().ownedSkins.length : 1);
       const ownedCards = (window.GamePoem ? window.GamePoem.cardsOwned().length : 0);
       const totalCards = (window.GamePoem ? window.GamePoem.totalCards() : 25);
-      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedBottle + ownedPlane + ownedCards} / ${(window.Coins.SKINS || []).length + 5 + 4 + 9 + totalCards}`;
+      $('#hub-col-count').textContent = `${ownedTheme + ownedFruit + ownedPlane + ownedCards} / ${(window.Coins.SKINS || []).length + 5 + 9 + totalCards}`;
     }
     renderGames();
     renderSkins();
@@ -494,7 +478,7 @@
     const def = GAME_DEFS.find((d) => d.id === info.game);
     const stateTxt = info.claimed ? '今日已领 ✓' : info.done ? '已完成 · 可领取' : '玩一局即完成';
     box.innerHTML =
-      `<div class="dc-rib"><div class="dc-k">今日挑战 · 11 款轮换</div>` +
+      `<div class="dc-rib"><div class="dc-k">今日挑战 · 10 款轮换</div>` +
       `<div class="dc-1">${def ? def.name : ''} · 玩一局</div>` +
       `<div class="dc-2">${stateTxt} · +${info.coins} 金币</div></div>` +
       `<span class="dc-fx">${def ? def.em : '🎮'}</span>` +
@@ -559,25 +543,22 @@
   function renderCollection() {
     const box = $('#collection-summary');
     if (!box || !window.Coins) return;
-    const ws = window.GameWsort ? window.GameWsort.records() : { ownedStyles: ['glass'] };
-    const af = window.GameAirfight ? window.GameAirfight.records() : { ownedSkins: ['plane-player'] };
     const themes = (window.Coins.SKINS || []).length;
+    const af = window.GameAirfight ? window.GameAirfight.records() : { ownedSkins: ['plane-player'] };
     const cards = window.GamePoem ? window.GamePoem.cardsOwned().length : 0;
     const cardsTotal = window.GamePoem ? window.GamePoem.totalCards() : 25;
     box.innerHTML =
       `<div class="col-title">🏆 收藏馆</div>` +
       `<div class="col-row"><span>🎨 主题皮肤</span><b>${themes} 款可选</b></div>` +
-      `<div class="col-row"><span>🧴 瓶身皮肤</span><b>${ws.ownedStyles.length} / 4</b></div>` +
       `<div class="col-row"><span>✈️ 飞机皮肤</span><b>${af.ownedSkins.length} / 9</b></div>` +
       `<div class="col-row"><span>📜 诗书诗卡</span><b>${cards} / ${cardsTotal}</b></div>` +
-      `<div class="col-hint">集齐套装解锁成就：瓶中四景 · 机库满员 · 诗卡收藏家</div>`;
+      `<div class="col-hint">集齐套装解锁成就：机库满员 · 诗卡收藏家</div>`;
   }
 
   function renderSkins() {
     renderAfSkins();
     renderCollection();
     renderFruitSkins();
-    renderWsortStyles('#bottle-skins');
     $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
     const list = $('#skin-list');
     list.innerHTML = '';
@@ -885,12 +866,10 @@
     $('#skin-list').classList.toggle('hidden', kind !== 'app');
     $('#af-skins').classList.toggle('hidden', kind !== 'plane');
     $('#fruit-skins').classList.toggle('hidden', kind !== 'fruit');
-    $('#bottle-skins').classList.toggle('hidden', kind !== 'bottle');
     for (const btn of document.querySelectorAll('#skin-tabs .chip')) {
       btn.classList.toggle('on', btn.dataset.skin === kind);
     }
     if (kind === 'fruit') renderFruitSkins();
-    if (kind === 'bottle') renderWsortStyles('#bottle-skins');
     if (kind === 'plane') renderAfSkins();
   }
 
@@ -917,26 +896,6 @@
         `<img class="fruit-set-img" src="${fruitSetPreview(st)}" alt="${st.name}">` +
         `<div><div class="nm">${st.name}${st.isDefault ? '<span class="fs-def">默认</span>' : ''}</div><div class="pr">${pr}</div></div>`;
       el.addEventListener('click', () => { window.GameSuika.setFruitSkin(st.id); renderFruitSkins(); renderSkins(); });
-      box.appendChild(el);
-    }
-  }
-
-  function renderWsortStyles(sel) {
-    const box = $(sel || '#ws-styles');
-    if (!box || !window.GameWsort) return;
-    const rec = window.GameWsort.records();
-    box.innerHTML = '';
-    for (const st of window.GameWsort.styles) {
-      const owned = rec.ownedStyles.includes(st.id);
-      const el = document.createElement('button');
-      el.className = 'ws-style' + (rec.activeStyle === st.id ? ' on' : '');
-      el.dataset.style = st.id;
-      el.innerHTML = `<span class="sw"></span><div><div class="nm">${st.name}</div><div class="pr">${rec.activeStyle === st.id ? '使用中' : owned ? '已拥有 · 点击换上' : `${st.price} 金币解锁`}</div></div>`;
-      el.addEventListener('click', () => {
-        window.GameWsort.buyStyle(st.id);
-        renderWsortStyles('#ws-styles');
-        renderWsortStyles('#bottle-skins');
-      });
       box.appendChild(el);
     }
   }
@@ -1052,21 +1011,6 @@
   };
   $('#gm-mode-grid').addEventListener('click', gmStartHandler);
   $('#gm-skill-grid').addEventListener('click', gmStartHandler);
-  $('#llk-menu-back').addEventListener('click', () => showView('hub'));
-  $('#llk-back').addEventListener('click', () => showView('llk'));
-  $('#llk-start').addEventListener('click', async () => {
-    const info = window.GameLLK.levelInfo();
-    let choice = 'continue';
-    // 无进度或仍在第一关 → 直接开局，不打扰（第 49 轮）
-    if (info.next > 0 && window.UILevelPrompt) {
-      choice = await window.UILevelPrompt(`第 ${info.next + 1} 关`, `已通过 ${info.cleared} / ${info.total} 关 · 首通得金币`);
-      if (choice === 'cancel') return;
-      if (choice === 'restart') window.Coins.resetGameLevel('llk');
-    }
-    window.GameLLK.newGame(choice === 'restart' ? 0 : info.next);
-    showView('llkgame');
-    renderHub();
-  });
   $('#tt-menu-back').addEventListener('click', () => showView('hub'));
   $('#tt-back').addEventListener('click', () => showView('tetris'));
   $('#tt-start').addEventListener('click', () => {
@@ -1294,26 +1238,6 @@
     window.GameGomoku.newGame({ mode: window.GameGomoku.mode, aiLevel: window.GameGomoku.aiLevel, skills: window.GameGomoku.skillMode });
   });
   $('#gm-to-hub').addEventListener('click', () => showView('hub'));
-  /* ── 连连看 ── */
-  window.GameLLK.init({
-    onGameStart() { window.Coins.markLastGame('llk'); renderHub(); },
-    onGameEnd({ levelIndex, timeMs, coinsEarned, isRecord }) {
-      window.Coins.playEnd();
-      renderHub();
-      showToast(`🎉 连连看第 ${levelIndex + 1} 关完成：${fmtMs(timeMs)}${isRecord ? ' · 🏆 最快' : ''}${coinsEarned ? `｜本局 +${coinsEarned} 金币` : ''}`);
-    },
-    onAchievements(list) {
-      renderHub();
-      for (const a of list) showToast(`🏆 成就解锁：${a.name}（+${a.coins} 金币）`);
-    },
-    onToast(msg) { showToast(msg); },
-    onBackToHub() { showView('hub'); },
-  });
-  $('#llk-next').addEventListener('click', () => {
-    window.GameLLK.nextLevel();
-    renderHub();
-  });
-  $('#llk-to-hub').addEventListener('click', () => showView('hub'));
 
   /* ── 俄罗斯方块 ── */
   window.GameTetris.init({
