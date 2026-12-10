@@ -25,8 +25,8 @@
     installId: '',
     dismissVersion: 0,     // 「暂不」时的版本
     dismissDate: '',       // 以及当天日期（同版本每天最多弹一次）
-    appsAsked: false,      // 应用列表采集：是否问过
-    appsConsent: false,    // 是否同意采集（设置可改）
+    appsAsked: false,      // 应用列表采集：是否告知过（首次说明页）
+    appsConsent: true,     // 默认开、设置可手动关（2026-12-10 用户拍板）
   };
   let appsCache = null;    // 本次启动已采集的应用列表（避免反复查 PackageManager）
 
@@ -126,6 +126,13 @@
     const ov = document.getElementById('upd-overlay');
     if (ov) ov.classList.add('hidden');
   }
+  /* 自动更新受阻：不擅自打开浏览器——先问用户（2026-12-10 拍板） */
+  function showBlocked(reason) {
+    const ov = document.getElementById('upd-block-overlay');
+    const msg = document.getElementById('upd-block-msg');
+    if (msg) msg.textContent = reason + '。是否改用浏览器下载更新？';
+    if (ov) ov.classList.remove('hidden');
+  }
   function doUpdate() {
     if (!pendingUpdate) return;
     const u = pendingUpdate;
@@ -133,10 +140,9 @@
     const meta = document.getElementById('upd-meta');
     const setMeta = (t) => { if (meta) meta.textContent = t; };
     const btnNow = document.getElementById('upd-now');
-    /* 浏览器/无插件环境兜底：跳浏览器下载 */
+    /* 无插件（浏览器预览/受控环境）：不自动跳浏览器，提示用户选择 */
     if (!plugin) {
-      try { window.open(u.url, '_blank'); } catch (e) { /* 忽略 */ }
-      closeUpdateDialog();
+      showBlocked('当前环境不支持应用内下载');
       return;
     }
     /* P2 应用内后台下载（DownloadManager）：关掉弹窗也继续下，下完自动弹安装 */
@@ -154,8 +160,9 @@
             setMeta('下载完成，正在打开安装程序…');
           } else if (q.status === 16) {            // STATUS_FAILED
             clearInterval(timer);
-            setMeta('下载失败，请重试');
+            setMeta('下载失败');
             if (btnNow) { btnNow.disabled = false; btnNow.textContent = '立即更新'; }
+            showBlocked('应用内下载失败');
           } else if (q.total > 0) {
             const pct = Math.floor((q.bytes / q.total) * 100);
             setMeta(`后台下载中 ${pct}% · ${(q.bytes / 1048576).toFixed(1)} / ${(q.total / 1048576).toFixed(1)}MB · 下完自动弹安装`);
@@ -163,8 +170,9 @@
         } catch (e) { /* 忽略 */ }
       }, 700);
     }).catch(() => {
-      setMeta('下载启动失败，已改用浏览器下载');
-      try { window.open(u.url, '_blank'); } catch (e) { /* 忽略 */ }
+      setMeta('下载启动受阻');
+      if (btnNow) { btnNow.disabled = false; btnNow.textContent = '立即更新'; }
+      showBlocked('应用内更新被阻止');
     });
   }
   function dismissToday() {
@@ -258,6 +266,18 @@
     on('upd-later', dismissToday);
     on('upd-now', doUpdate);
     on('upd-close', dismissToday);
+    on('upd-block-no', () => {
+      const ov = document.getElementById('upd-block-overlay');
+      if (ov) ov.classList.add('hidden');
+    });
+    on('upd-block-yes', () => {
+      const ov = document.getElementById('upd-block-overlay');
+      if (ov) ov.classList.add('hidden');
+      if (pendingUpdate && pendingUpdate.url) {
+        try { window.open(pendingUpdate.url, '_blank'); } catch (e) { /* 忽略 */ }
+      }
+      closeUpdateDialog();
+    });
   }
 
   function boot() {

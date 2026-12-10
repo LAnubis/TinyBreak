@@ -2610,12 +2610,14 @@ try {
         reopen: !document.getElementById('upd-overlay').classList.contains('hidden'),
       }));
     })()`);
-    // ⑤ 「立即更新」→ 跳下载链接（无插件兜底路径）
+    // ⑤ 「立即更新」无插件 → 受阻提示（不擅自跳浏览器）→ 用户确认才跳
     const jump = await evalExpr(cdp, `(() => {
       let opened = null;
       window.open = (u) => { opened = u; return null; };
       document.getElementById('upd-now').click();
-      return { opened, closed: document.getElementById('upd-overlay').classList.contains('hidden') };
+      const blockOpen = !document.getElementById('upd-block-overlay').classList.contains('hidden');
+      document.getElementById('upd-block-yes').click();
+      return { blockOpen, opened, closed: document.getElementById('upd-overlay').classList.contains('hidden') };
     })()`);
     // ⑤b 插件路径（真机）：有 Capacitor.TbUpdater 时走应用内后台下载，不弹浏览器
     const capFlow = await evalExpr(cdp, `(() => {
@@ -2667,12 +2669,12 @@ try {
       && !!captured.body.device_id && Array.isArray(captured.body.apps)
       && dialog2.closed && dialog2.reopen === false
       && dialog3.reopen === true
-      && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
+      && jump.blockOpen && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
       && capFlow.capArgs && capFlow.capArgs.url.endsWith('/apks/fake.apk') && capFlow.opened === null && /下载/.test(capFlow.meta)
       && appsFlow.sent === 2 && appsFlow.names === 'A,B'
       && appsOff.sent === 0
       && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
-    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内下载+浏览器兜底）/应用列表同意采集', updOk ? 'PASS' : 'FAIL',
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内下载·受阻询问后跳浏览器）/应用列表默认开可关', updOk ? 'PASS' : 'FAIL',
       { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, payload: pl });
   } catch (e) {
     record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });

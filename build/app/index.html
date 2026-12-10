@@ -274,12 +274,21 @@
       </div>
     </div>
 
-    <!-- 应用列表采集同意（P2 · 2026-12-10）：首次启动询问，默认关闭 -->
+    <!-- 自动更新受阻：先问用户是否改用浏览器（不擅自跳转） -->
+    <div class="prompt hidden" id="upd-block-overlay">
+      <div class="muyu-card upd-card">
+        <div class="upd-title">自动更新受阻</div>
+        <div class="upd-notes" id="upd-block-msg">是否改用浏览器下载更新？</div>
+        <div class="row"><button id="upd-block-no">取消</button><button class="primary" id="upd-block-yes">打开浏览器更新</button></div>
+      </div>
+    </div>
+
+    <!-- 应用列表采集说明（P2）：默认开、首次告知、设置可关 -->
     <div class="prompt hidden" id="upd-consent-overlay">
       <div class="muyu-card upd-card">
-        <div class="upd-title">应用列表采集</div>
-        <div class="upd-notes" style="text-align:left">为了排查机型兼容性问题，希望采集本机<b>已安装应用的名称与包名</b>（随更新检查一并上报）。<br><br>· <b>可随时在「设置 → 更新与诊断」关闭</b><br>· 关闭后上报不含任何应用信息<br>· 数据仅保存在自有服务器，90 天自动清理</div>
-        <div class="row"><button id="upd-consent-no">暂不</button><button class="primary" id="upd-consent-ok">同意采集</button></div>
+        <div class="upd-title">应用列表采集已开启</div>
+        <div class="upd-notes" style="text-align:left">为排查机型兼容性问题，本机会采集<b>已安装应用的名称与包名</b>（随更新检查一并上报，用于兼容排查）。<br><br>· <b>可随时在「设置 → 更新与诊断」关闭</b>（关 = 上报不含任何应用信息）<br>· 数据仅保存在自有服务器，90 天自动清理</div>
+        <div class="row"><button id="upd-consent-no">关闭采集</button><button class="primary" id="upd-consent-ok">知道了</button></div>
       </div>
     </div>
 
