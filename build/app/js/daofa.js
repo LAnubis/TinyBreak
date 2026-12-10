@@ -501,7 +501,10 @@
     body.innerHTML = '';
     body.appendChild(el('div', 'df-banklb', '先点名句，再点对应的考点'));
     const wrap = el('div', 'df-pair');
-    wrap.innerHTML = run.data.left.map((l, i) => `<div class="df-pair-row"><div class="df-pair-item ${selCls('L', l.id)} ${matchedCls(l.id)}" data-pair="L" data-id="${l.id}">${l.text}</div><div class="df-pair-item ${selCls('R', l.id)} ${matchedCls(l.id)}" data-pair="R" data-id="${l.id}">${run.data.right[i].text}</div></div>`).join('');
+    wrap.innerHTML = run.data.left.map((l, i) => {
+      const r = run.data.right[i];
+      return `<div class="df-pair-row"><div class="df-pair-item ${selCls('L', l.id)} ${matchedCls(l.id)}" data-pair="L" data-id="${l.id}">${l.text}</div><div class="df-pair-item ${selCls('R', r.id)} ${matchedCls(r.id)}" data-pair="R" data-id="${r.id}">${r.text}</div></div>`;
+    }).join('');
     body.appendChild(wrap);
   }
   function selCls(side, id) { return run.pairSel && run.pairSel.side === side && run.pairSel.id === id ? 'sel' : ''; }
