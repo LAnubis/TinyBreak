@@ -22,3 +22,5 @@ server/deploy/win/server.js
 server/deploy/win/package.json
 server/deploy/win/package-lock.json
 server/deploy/win/public/
+server/deploy/win/config.env
+server/deploy/win/node_modules/

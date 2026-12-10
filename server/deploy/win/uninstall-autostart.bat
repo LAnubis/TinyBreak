@@ -1,6 +1,6 @@
 @echo off
-rem ═══ 移除开机自启 + 停止服务 ═══
-schtasks /delete /tn "TinyBreakUpdate" /f
-taskkill /f /im node.exe >nul 2>&1
-echo [OK] 已移除自启并停止 node 进程。
+rem === Remove autostart and stop ONLY this service (not other node apps) ===
+del "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\TinyBreakUpdate.vbs" 2>nul
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { $_.CommandLine -like '*server.js*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
+echo [OK] Autostart removed and TinyBreak service stopped.
 pause
