@@ -232,6 +232,21 @@ app.post('/admin/api/password', adminAuth, (req, res) => {
   if (np !== String(b.confirm || '')) return res.status(400).json({ ok: false, error: '两次输入的新密码不一致' });
   TOKEN = hmac(np);
   settingsSet.run('admin_token', TOKEN);
+  /* 同步写回 config.env：网页改的密码与配置文件永远一致
+     （此前两处各存一份，迁移/覆盖 data 目录时会出现"密码不对"） */
+  try {
+    const envPath = path.join(__dirname, 'config.env');
+    if (fs.existsSync(envPath)) {
+      const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+      let replaced = false;
+      const out = lines.map((l) => {
+        if (/^ADMIN_PASSWORD=/.test(l)) { replaced = true; return 'ADMIN_PASSWORD=' + np; }
+        return l;
+      });
+      if (!replaced) out.push('ADMIN_PASSWORD=' + np);
+      fs.writeFileSync(envPath, out.join('\r\n') + '\r\n');
+    }
+  } catch (e) { /* 只读介质等忽略：数据库令牌仍然生效 */ }
   res.setHeader('Set-Cookie', `${COOKIE}=${TOKEN}; HttpOnly; Path=/; SameSite=Strict; Max-Age=2592000`);
   res.json({ ok: true });
 });

@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { rmSync } from 'node:fs';
+import { rmSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const PORT = 3123;
@@ -124,7 +124,15 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: 'new-pass-123' }),
   });
   const oldCookie = await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } });
-  check('改密码', badPw.status === 400 && pw1.ok === true && relogin.status === 200 && oldCookie.status === 401);} catch (e) {
+  /* 改密后 config.env 应被同步写回（若存在） */
+  const envSynced = (() => {
+    try {
+      const p = path.join(cwd, 'config.env');
+      if (!existsSync(p)) return true;
+      return readFileSync(p, 'utf8').includes('ADMIN_PASSWORD=new-pass-123');
+    } catch (e) { return false; }
+  })();
+  check('改密码', badPw.status === 400 && pw1.ok === true && relogin.status === 200 && oldCookie.status === 401 && envSynced);} catch (e) {
   check('异常', false, String(e));
 }
 
