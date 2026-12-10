@@ -102,8 +102,11 @@ function safeEq(a, b) {
 }
 const settingsGet = db.prepare(`SELECT v FROM settings WHERE k = ?`);
 const settingsSet = db.prepare(`INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`);
-/* Token 优先用库里存的（后台改过密码），否则用启动环境变量推导 */
-let TOKEN = (settingsGet.get('admin_token') || {}).v || hmac(ADMIN_PASSWORD);
+/* Token 优先用库里存的（后台改过密码），否则用启动环境变量推导；
+   两者不一致时以库为准（后台改密优先），可用 reset-password 重置回 config.env */
+const savedToken = (settingsGet.get('admin_token') || {}).v;
+let TOKEN = savedToken || hmac(ADMIN_PASSWORD);
+console.log('管理鉴权：' + (savedToken ? '数据库中修改过的密码（config.env 不生效；忘了就跑 reset-password）' : 'config.env 的 ADMIN_PASSWORD'));
 function adminAuth(req, res, next) {
   if (req.cookies[COOKIE] === TOKEN) return next();
   return res.status(401).json({ ok: false, error: '未登录' });
