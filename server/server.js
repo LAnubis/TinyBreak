@@ -256,20 +256,21 @@ fs.mkdirSync(CHUNK_DIR, { recursive: true });
 const chunkUpload = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => {
-      const sid = String(req.body.session_id || '').replace(/[^\w-]/g, '');
+      /* session_id / index 走 URL 查询参数：与 multipart 字段顺序无关 */
+      const sid = String(req.query.session_id || (req.body || {}).session_id || '').replace(/[^\w-]/g, '');
       if (!sid) return cb(new Error('缺少 session_id'));
       const dir = path.join(CHUNK_DIR, sid);
       fs.mkdirSync(dir, { recursive: true });
       cb(null, dir);
     },
-    filename: (req, file, cb) => cb(null, String(Number(req.body.index) || 0).padStart(5, '0')),
+    filename: (req, file, cb) => cb(null, String(Number(req.query.index ?? (req.body || {}).index) || 0).padStart(5, '0')),
   }),
   limits: { fileSize: 32 * 1024 * 1024 },
 });
 app.post('/admin/api/releases/chunk', adminAuth, (req, res) => {
   chunkUpload.single('chunk')(req, res, (err) => {
     if (err) return res.status(400).json({ ok: false, error: String(err.message || err) });
-    res.json({ ok: true, index: Number(req.body.index) || 0 });
+    res.json({ ok: true, index: Number(req.query.index) || 0 });
   });
 });
 app.post('/admin/api/releases/complete', adminAuth, (req, res) => {

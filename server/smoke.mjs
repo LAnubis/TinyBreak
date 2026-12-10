@@ -79,9 +79,8 @@ try {
   for (let i = 0; i < 3; i++) {
     const part = big.subarray(i * 2 * 1024 * 1024, Math.min(big.length, (i + 1) * 2 * 1024 * 1024));
     const f2 = new FormData();
-    f2.append('session_id', sid); f2.append('index', String(i));
     f2.append('chunk', new Blob([part]), 'c');
-    const rr = await fetch(`${BASE}/admin/api/releases/chunk`, { method: 'POST', headers: { Cookie: cookie }, body: f2 });
+    const rr = await fetch(`${BASE}/admin/api/releases/chunk?session_id=${sid}&index=${i}`, { method: 'POST', headers: { Cookie: cookie }, body: f2 });
     if (!rr.ok) throw new Error('chunk ' + i + ' HTTP ' + rr.status);
   }
   const doneJ = await (await fetch(`${BASE}/admin/api/releases/complete`, {
