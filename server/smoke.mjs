@@ -91,6 +91,21 @@ try {
   const dlBuf = Buffer.from(await dl2.arrayBuffer());
   check('分片上传', doneJ.ok === true && dlBuf.length === big.length && dlBuf.equals(big), `sha=${String(doneJ.sha256).slice(0, 8)}`);
 
+  // 11. 编辑版本：改名/日志/强制 → 生效；删除版本 → 记录与 APK 文件俱灭
+  const ov2 = await (await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } })).json();
+  const rel = ov2.releases.find((r) => r.version_code === 777);
+  const upd = await (await fetch(`${BASE}/admin/api/releases/${rel.id}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ version_name: '7.78', notes: '改过了', force_update: true }),
+  })).json();
+  const ov3 = await (await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } })).json();
+  const after = ov3.releases.find((r) => r.id === rel.id);
+  const del = await (await fetch(`${BASE}/admin/api/releases/${rel.id}`, { method: 'DELETE', headers: { Cookie: cookie }, body: '{}' })).json();
+  const gone = await fetch(`${BASE}/apks/chunked-test.apk`);
+  const ov4 = await (await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } })).json();
+  check('编辑/删除版本', upd.ok === true && after.version_name === '7.78' && after.force_update === 1
+    && del.ok === true && gone.status === 404 && !ov4.releases.some((r) => r.id === rel.id));
+
   // 11. 后台改密码：错旧密码拒绝 → 正确改 → 新密码登录 OK、旧 Cookie 失效
   const badPw = await fetch(`${BASE}/admin/api/password`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie },

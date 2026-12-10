@@ -340,6 +340,31 @@ app.post('/admin/api/releases', adminAuth, (req, res) => {
   });
 });
 
+/* 编辑版本（更新日志/版本名/强制开关；version_code 不可改——版本比较基准） */
+app.put('/admin/api/releases/:id', adminAuth, (req, res) => {
+  const id = Number(req.params.id) | 0;
+  const b = req.body || {};
+  const row = db.prepare(`SELECT * FROM releases WHERE id = ?`).get(id);
+  if (!row) return res.status(404).json({ ok: false, error: '版本不存在' });
+  db.prepare(`UPDATE releases SET version_name = ?, notes = ?, force_update = ? WHERE id = ?`).run(
+    String(b.version_name ?? row.version_name).slice(0, 30),
+    String(b.notes ?? row.notes).slice(0, 2000),
+    b.force_update ? 1 : 0,
+    id
+  );
+  res.json({ ok: true });
+});
+/* 删除版本：删记录 + APK 文件（无其它版本引用同名文件时才删文件） */
+app.delete('/admin/api/releases/:id', adminAuth, (req, res) => {
+  const id = Number(req.params.id) | 0;
+  const row = db.prepare(`SELECT * FROM releases WHERE id = ?`).get(id);
+  if (!row) return res.status(404).json({ ok: false, error: '版本不存在' });
+  db.prepare(`DELETE FROM releases WHERE id = ?`).run(id);
+  const used = db.prepare(`SELECT COUNT(*) c FROM releases WHERE file_name = ?`).get(row.file_name).c;
+  if (!used) { try { fs.rmSync(path.join(APK_DIR, row.file_name), { force: true }); } catch (e) { /* 忽略 */ } }
+  res.json({ ok: true });
+});
+
 app.get('/admin/api/overview', adminAuth, (req, res) => {
   const releases = db.prepare(`SELECT * FROM releases ORDER BY version_code DESC LIMIT 20`).all();
   const devices = db.prepare(`SELECT * FROM devices ORDER BY last_seen DESC LIMIT 200`).all();

@@ -57,6 +57,9 @@
   .modal { background: #fff; border-radius: 20px; padding: 22px; width: min(720px, 100%); max-height: 86vh; overflow: auto; }
   .hidden { display: none !important; }
   .mono { font-family: Consolas, monospace; font-size: 11px; color: #5b6b80; word-break: break-all; }
+  .mini { padding: 5px 12px; font-size: 11px; border-radius: 999px; background: #eef2f7; color: #2c3e55; border: 0; cursor: pointer; font-weight: 800; }
+  .mini.danger { background: #fdeeee; color: #c23b28; }
+  .mini.primary { background: #2f6fdb; color: #fff; }
 </style>
 </head>
 <body>
@@ -109,8 +112,8 @@
     </div>
 
     <div class="card">
-      <h2>已发布版本</h2>
-      <table><thead><tr><th>版本</th><th>文件</th><th>大小</th><th>SHA256</th><th>发布时间</th><th></th></tr></thead>
+      <h2>已发布版本 <span class="muted">（编辑更新日志 / 删除版本）</span></h2>
+      <table><thead><tr><th>版本</th><th>文件</th><th>大小</th><th>SHA256</th><th>发布时间</th><th>操作</th></tr></thead>
       <tbody id="rel-list"></tbody></table>
     </div>
 
@@ -149,6 +152,24 @@
   </div>
 </div>
 
+<!-- 版本编辑 -->
+<div class="overlay hidden" id="rel-overlay">
+  <div class="modal">
+    <div class="row"><h2 id="rel-edit-title" style="margin:0">编辑版本</h2><button style="margin-left:auto" id="rel-close">关闭</button></div>
+    <div class="row" style="margin-top:12px">
+      <div style="flex:1;min-width:150px"><div class="muted">versionName</div><input type="text" id="rel-vn"></div>
+      <div style="min-width:110px"><div class="muted">强制更新</div>
+        <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="rel-force"> 是</label>
+      </div>
+    </div>
+    <div style="margin-top:10px"><div class="muted">更新日志</div><textarea id="rel-notes"></textarea></div>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="rel-save">保存</button>
+      <span class="muted" id="rel-msg"></span>
+    </div>
+  </div>
+</div>
+
 <script>
   const $ = (id) => document.getElementById(id);
   let apkFile = null;
@@ -169,7 +190,10 @@
       <tr><td><b>${r.version_name}</b> <span class="tag">${r.version_code}</span>${r.force_update ? ' <span class="tag warn">强制</span>' : ''}</td>
       <td class="mono">${r.file_name}</td><td>${(r.size / 1048576).toFixed(1)}MB</td>
       <td class="mono">${r.sha256.slice(0, 16)}…</td><td>${r.created_at}</td>
-      <td><a href="/apks/${r.file_name}" target="_blank">下载</a></td></tr>`).join('') || '<tr><td colspan="6" class="muted">还没有发布过版本</td></tr>';
+      <td><a class="mini" href="/apks/${r.file_name}" target="_blank">下载</a>
+          <button class="mini" onclick="editRel(${r.id})">编辑</button>
+          <button class="mini danger" onclick="delRel(${r.id}, '${r.version_name}')">删除</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">还没有发布过版本</td></tr>';
+    window.__releases = d.releases;
     $('dev-list').innerHTML = d.devices.map((v) => `
       <tr class="click" data-id="${v.device_id}">
         <td class="mono">${v.device_id.slice(0, 12)}…</td>
@@ -203,6 +227,39 @@
     } catch (e) { $('login-msg').textContent = '✗ ' + e.message; }
   };
   $('logout-btn').onclick = async () => { await api('/admin/logout', { method: 'POST', body: '{}' }); location.reload(); };
+
+  /* ── 版本编辑 / 删除 ── */
+  let editingId = null;
+  window.editRel = (id) => {
+    const r = (window.__releases || []).find((x) => x.id === id);
+    if (!r) return;
+    editingId = id;
+    $('rel-vn').value = r.version_name;
+    $('rel-notes').value = r.notes || '';
+    $('rel-force').checked = !!r.force_update;
+    $('rel-msg').textContent = '';
+    $('rel-edit-title').textContent = `编辑版本 v${r.version_name}（code ${r.version_code}）`;
+    $('rel-overlay').classList.remove('hidden');
+  };
+  $('rel-close').onclick = () => $('rel-overlay').classList.add('hidden');
+  $('rel-save').onclick = async () => {
+    try {
+      await api('/admin/api/releases/' + editingId, {
+        method: 'PUT',
+        body: JSON.stringify({ version_name: $('rel-vn').value, notes: $('rel-notes').value, force_update: $('rel-force').checked }),
+      });
+      $('rel-msg').textContent = '✓ 已保存';
+      refresh();
+      setTimeout(() => $('rel-overlay').classList.add('hidden'), 600);
+    } catch (e) { $('rel-msg').textContent = '✗ ' + e.message; }
+  };
+  window.delRel = async (id, name) => {
+    if (!confirm(`确定删除版本 v${name} 吗？\n删除后已装该版本的用户将不再收到此更新提示，APK 文件一并删除。`)) return;
+    try {
+      await api('/admin/api/releases/' + id, { method: 'DELETE', body: '{}' });
+      refresh();
+    } catch (e) { alert('删除失败：' + e.message); }
+  };
   $('pw-save').onclick = async () => {
     if (!$('pw-old').value || !$('pw-new').value) return $('pw-msg').textContent = '✗ 请填写完整';
     try {
@@ -270,14 +327,22 @@
   async function uploadChunked(file, meta, onProgress) {
     const sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     const total = Math.max(1, Math.ceil(file.size / CHUNK));
+    let doneBytes = 0;
     for (let i = 0; i < total; i++) {
       const blob = file.slice(i * CHUNK, Math.min(file.size, (i + 1) * CHUNK));
       const form = new FormData();
       form.append('chunk', blob);
-      const frac = (f) => onProgress(
-        Math.round(((i + f) / total) * 100),
-        `正在上传第 ${i + 1}/${total} 片 · ${(((i + f) * CHUNK) / 1048576).toFixed(1)}MB / ${(file.size / 1048576).toFixed(1)}MB`
-      );
+      /* 进度单调不减：浏览器 upload 进度事件本身会抖动回退（实测 0.2→0.1→0.5），
+         用片内最大值收敛 + 已完成字节累加，显示值只增不减 */
+      let chunkMax = 0;
+      const frac = (f) => {
+        chunkMax = Math.max(chunkMax, Math.min(1, f));
+        const bytes = Math.min(file.size, doneBytes + chunkMax * blob.size);
+        onProgress(
+          Math.min(99, Math.round((bytes / file.size) * 100)),
+          `正在上传第 ${i + 1}/${total} 片 · ${(bytes / 1048576).toFixed(1)}MB / ${(file.size / 1048576).toFixed(1)}MB`
+        );
+      };
       frac(0);   // 片开始就给反馈，不再长时间停在"准备上传"
       const url = `/admin/api/releases/chunk?session_id=${encodeURIComponent(sid)}&index=${i}`;
       let done = false, lastErr = '';
@@ -287,10 +352,11 @@
           done = true;
         } catch (e) {
           lastErr = e.message;
-          if (attempt < 3) { onProgress(Math.round(((i) / total) * 100), `第 ${i + 1} 片失败（${lastErr}），重试 ${attempt}/3…`); await new Promise((r) => setTimeout(r, 800 * attempt)); }
+          if (attempt < 3) { onProgress(Math.min(99, Math.round((doneBytes / file.size) * 100)), `第 ${i + 1} 片失败（${lastErr}），重试 ${attempt}/3…`); await new Promise((r) => setTimeout(r, 800 * attempt)); }
         }
       }
       if (!done) throw new Error(`第 ${i + 1}/${total} 片上传失败（已重试 3 次）：${lastErr}`);
+      doneBytes += blob.size;
     }
     onProgress(99, '合并分片并校验…');
     return await xhrSend('/admin/api/releases/complete', JSON.stringify({
