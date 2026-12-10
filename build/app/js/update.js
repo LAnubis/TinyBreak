@@ -25,7 +25,10 @@
     installId: '',
     dismissVersion: 0,     // 「暂不」时的版本
     dismissDate: '',       // 以及当天日期（同版本每天最多弹一次）
+    appsAsked: false,      // 应用列表采集：是否问过
+    appsConsent: false,    // 是否同意采集（设置可改）
   };
+  let appsCache = null;    // 本次启动已采集的应用列表（避免反复查 PackageManager）
 
   function todayStr() {
     const d = new Date();
@@ -60,14 +63,26 @@
       os,
       locale: navigator.language || '',
       screen: `${screen.width}x${screen.height}`,
-      apps: [],   // P2：原生插件采集（需用户同意）
+      apps: appsCache || [],   // 同意后由 collectApps 注入（P2 原生采集）
     };
+  }
+
+  /* 应用列表采集（P2）：仅在用户同意后调用原生插件；浏览器无插件恒为空 */
+  async function collectApps() {
+    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TbUpdater;
+    if (!st.appsConsent || !plugin || !plugin.getInstalledApps) return [];
+    try {
+      const r = await plugin.getInstalledApps();
+      appsCache = (r && r.apps) || [];
+    } catch (e) { appsCache = []; }
+    return appsCache;
   }
 
   let lastResult = null;
   async function checkNow(force) {
     if (!st.enabled && !force) return { skipped: true };
     try {
+      await collectApps();   // 同意则带上应用列表（每启动只查一次）
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
       const r = await fetch(st.server.replace(/\/+$/, '') + '/api/checkin', {
@@ -165,6 +180,7 @@
   function renderSettings() {
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('update-toggle', st.enabled ? '开' : '关');
+    set('apps-toggle', st.appsConsent ? '开' : '关');
     try {
       const host = new URL(st.server).host;
       set('update-server-name', host + ' ›');
@@ -214,6 +230,27 @@
       const ov = document.getElementById('upd-privacy-overlay');
       if (ov) ov.classList.remove('hidden');
     });
+    on('row-update-apps', () => {
+      st.appsConsent = !st.appsConsent;
+      st.appsAsked = true;
+      if (!st.appsConsent) appsCache = null;
+      save();
+      renderSettings();
+      showToast(st.appsConsent ? '已开启应用列表采集（用于机型兼容排查）' : '已关闭应用列表采集，上报不含应用信息');
+    });
+    on('upd-consent-ok', () => {
+      st.appsAsked = true; st.appsConsent = true;
+      save(); renderSettings();
+      const ov = document.getElementById('upd-consent-overlay');
+      if (ov) ov.classList.add('hidden');
+      showToast('已开启应用列表采集');
+    });
+    on('upd-consent-no', () => {
+      st.appsAsked = true; st.appsConsent = false;
+      save(); renderSettings();
+      const ov = document.getElementById('upd-consent-overlay');
+      if (ov) ov.classList.add('hidden');
+    });
     on('upd-privacy-close', () => {
       const ov = document.getElementById('upd-privacy-overlay');
       if (ov) ov.classList.add('hidden');
@@ -228,6 +265,16 @@
     save();
     renderSettings();
     setTimeout(() => { if (st.enabled && !document.hidden) checkNow(); }, CHECK_DELAY_MS);
+    /* 应用列表采集同意弹窗（P2）：首次启动且有原生插件时问一次，更新弹窗在开则顺延 */
+    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TbUpdater;
+    if (!st.appsAsked && plugin && plugin.getInstalledApps) {
+      setTimeout(() => {
+        const updOv = document.getElementById('upd-overlay');
+        if (updOv && !updOv.classList.contains('hidden')) return;
+        const ov = document.getElementById('upd-consent-overlay');
+        if (ov) ov.classList.remove('hidden');
+      }, 5000);
+    }
   }
   function init() {
     bindUI();
@@ -239,8 +286,10 @@
     _live: st,                    // 测试钩子：直接改 dismissDate 等
     payload,
     checkNow,
+    collectApps,
     setEnabled: (b) => { st.enabled = !!b; save(); renderSettings(); },
     setServer: (u) => { st.server = String(u); save(); renderSettings(); },
+    setAppsConsent: (b) => { st.appsAsked = true; st.appsConsent = !!b; if (!b) appsCache = null; save(); renderSettings(); },
     dismissToday,
     lastResult: () => lastResult,
   };

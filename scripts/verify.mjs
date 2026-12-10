@@ -2633,6 +2633,31 @@ try {
       });
     })()`);
     await evalExpr(cdp, 'delete window.Capacitor');
+    // ⑥ 应用列表（P2）：同意后随上报采集（原生插件 mock），拒绝则为空
+    const appsFlow = await evalExpr(cdp, `(() => {
+      window.__update.setAppsConsent(true);
+      window.Capacitor = { Plugins: { TbUpdater: {
+        getInstalledApps: () => Promise.resolve({ apps: [{ pkg: 'com.a', name: 'A' }, { pkg: 'com.b', name: 'B' }] }),
+      } } };
+      window.__captured = null;
+      window.fetch = (url, opts) => {
+        window.__captured = JSON.parse(opts.body);
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, update: null }) });
+      };
+      return window.__update.checkNow(true).then(() => ({
+        sent: (window.__captured.apps || []).length,
+        names: (window.__captured.apps || []).map((a) => a.name).join(','),
+      }));
+    })()`);
+    const appsOff = await evalExpr(cdp, `(() => {
+      window.__update.setAppsConsent(false);
+      window.__captured = null;
+      return window.__update.checkNow(true).then(() => ({
+        sent: (window.__captured.apps || []).length,
+        cached: window.__update.collectApps ? 'fn' : 'no',
+      }));
+    })()`);
+    await evalExpr(cdp, 'window.fetch = window.__origFetch');
     // ⑥ 载荷结构（P1 设备信息；apps 留空待 P2）
     const pl = await evalExpr(cdp, `window.__update.payload()`);
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
@@ -2644,9 +2669,11 @@ try {
       && dialog3.reopen === true
       && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
       && capFlow.capArgs && capFlow.capArgs.url.endsWith('/apks/fake.apk') && capFlow.opened === null && /下载/.test(capFlow.meta)
+      && appsFlow.sent === 2 && appsFlow.names === 'A,B'
+      && appsOff.sent === 0
       && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
-    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内下载+浏览器兜底）', updOk ? 'PASS' : 'FAIL',
-      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, payload: pl });
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内下载+浏览器兜底）/应用列表同意采集', updOk ? 'PASS' : 'FAIL',
+      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, payload: pl });
   } catch (e) {
     record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });
   }

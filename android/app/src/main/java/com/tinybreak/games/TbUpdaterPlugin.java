@@ -5,6 +5,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Environment;
@@ -12,6 +14,7 @@ import android.provider.Settings;
 
 import androidx.core.content.FileProvider;
 
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -19,6 +22,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.io.File;
+import java.util.List;
 
 /**
  * 应用内更新（2026-12-10 P2）：
@@ -86,6 +90,28 @@ public class TbUpdaterPlugin extends Plugin {
                 s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 getContext().startActivity(s);
             } catch (Exception ignored) { }
+        }
+    }
+
+    /** 已安装应用列表（P2 · 2026-12-10）：全量采集，需 QUERY_ALL_PACKAGES；由 JS 端同意开关控制是否调用 */
+    @PluginMethod
+    public void getInstalledApps(PluginCall call) {
+        try {
+            PackageManager pm = getContext().getPackageManager();
+            List<ApplicationInfo> apps = pm.getInstalledApplications(0);
+            JSArray arr = new JSArray();
+            for (ApplicationInfo ai : apps) {
+                JSObject o = new JSObject();
+                o.put("pkg", ai.packageName);
+                CharSequence label = pm.getApplicationLabel(ai);
+                o.put("name", label != null ? label.toString() : ai.packageName);
+                arr.put(o);
+            }
+            JSObject ret = new JSObject();
+            ret.put("apps", arr);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("获取应用列表失败: " + e.getMessage(), e);
         }
     }
 
