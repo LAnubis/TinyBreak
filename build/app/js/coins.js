@@ -84,6 +84,10 @@
     { id: 'ms-perfect', name: '满分一组', desc: '任意题型一组 10 题全对', coins: 6, game: 'math', done: (s) => (s.math?.perfectSets ?? 0) >= 1 },
     { id: 'ms-streak30', name: '连对三十', desc: '任意无尽模式最长连对达到 30', coins: 6, game: 'math', done: (s) => (s.math?.endlessBestStreak ?? 0) >= 30, progress: (s) => ({ cur: Math.min(s.math?.endlessBestStreak ?? 0, 30), total: 30 }) },
     { id: 'ms-mixed100', name: '混合百题', desc: '混合无尽单局答对 100 题', coins: 8, game: 'math', done: (s) => (s.math?.endlessMixedMax ?? 0) >= 100, progress: (s) => ({ cur: Math.min(s.math?.endlessMixedMax ?? 0, 100), total: 100 }) },
+    /* 道法背诵闯关（2026-12-10 新游：挖空递进 5 级 + 碎片收集 + Boss） */
+    { id: 'df-frag10', name: '碎片初成', desc: '收集 10 枚知识碎片', coins: 3, game: 'daofa', done: (s) => (s.daofa?.clears ?? 0) >= 10, progress: (s) => ({ cur: Math.min(s.daofa?.clears ?? 0, 10), total: 10 }) },
+    { id: 'df-frag46', name: '满盒大成', desc: '收齐七上全部 46 枚知识碎片', coins: 15, game: 'daofa', done: (s) => (s.daofa?.clears ?? 0) >= 46, progress: (s) => ({ cur: Math.min(s.daofa?.clears ?? 0, 46), total: 46 }) },
+    { id: 'df-boss5', name: '初征 Boss', desc: '通关 5 课 Boss 抽考', coins: 5, game: 'daofa', done: (s) => (s.daofa?.bosses ?? 0) >= 5, progress: (s) => ({ cur: Math.min(s.daofa?.bosses ?? 0, 5), total: 5 }) },
     /* 五子棋 */
     { id: 'gm-first', name: '旗开得胜', desc: '首次战胜 AI', coins: 2, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) > 0 },
     { id: 'gm-win5', name: '五子连营', desc: '累计战胜 AI 5 局', coins: 5, game: 'gomoku', done: (s) => (s.gomoku?.wins ?? 0) >= 5 },
@@ -277,7 +281,7 @@
     if (r === 'cross') return '🎁 连携奖励';
     if (r === 'level-up') return '⭐ 玩家等级';
     if (r === 'puzzle-clear') return '🧩 技能残局';
-    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境', math: '🎓 学好数学' };
+    const G = { wsort: '🍶 清泉分流', suika: '🍉 合成大西瓜', hr: '🔀 数字华容道', sd: '🧩 数独', gomoku: '⚫ 五子棋', tetris: '🧱 俄罗斯方块', poem: '📜 文言诗词大冒险', word: '🔤 单词秘境', math: '🎓 学好数学', daofa: '📖 道法背诵闯关' };
     const A = { undo: '撤销', hint: '提示', shuffle: '洗牌', revive: '复活', bomb: '爆破', bottle: '+1 空瓶', style: '瓶身皮肤', skill: '技能', line: '消行', daily: '每日一诗', boss: '首领首通', cards: '集齐诗卡', first: '层首通', chest: '宝箱', review: '冥想复习', 'daily-entry': '今日首进' };
     if (r === 'undo' || r === 'revive') return `🔢 2048 · ${A[r]}`;
     const m = r.match(/^([a-z0-9]+)-(.+)$/);

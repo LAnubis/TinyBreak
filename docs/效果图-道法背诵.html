@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>道法背诵闯关 · 效果图（首页入口 / 菜单 / 课程地图 / 挖空递进 / 排序合成 / 快问快答）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1230px; overflow-x: hidden; }
+  body { background: #0c0f18; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; flex-wrap: wrap; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; background: #221d15; color: #f0e6d2; position: relative; overflow: hidden; flex: none; border-radius: 8px; }
+  .frame.app { background: #131724; color: #eef2f7; }
+  .vlabel { position: absolute; top: 10px; right: 12px; font-size: 11px; color: #e8b96a; background: rgba(232,185,106,.13); padding: 3px 10px; border-radius: 999px; z-index: 9; }
+  .frame.app .vlabel { color: #2ee6c6; background: rgba(46,230,198,.12); }
+  .kai { font-family: "KaiTi", "STKaiti", "楷体", "Songti SC", serif; }
+  /* ── 通用顶栏 ── */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 18px 18px 0; }
+  .back { width: 38px; height: 38px; border-radius: 12px; background: rgba(240,230,210,.08); display: flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
+  .game-title { font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+  .sec-lb { margin: 13px 18px 7px; font-size: 10.5px; color: #b7a888; letter-spacing: 2px; display: flex; justify-content: space-between; }
+  .paper { background: linear-gradient(160deg, #f4ead2, #ead9b8); color: #2c2418; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .seal { display: inline-flex; width: 22px; height: 22px; border-radius: 5px; background: #b5402f; color: #f7e9d8; font-size: 13px; font-weight: 800; align-items: center; justify-content: center; flex: none; }
+  .star { color: #e8b96a; letter-spacing: 1px; font-size: 11px; }
+  .progress { height: 6px; border-radius: 999px; background: rgba(240,230,210,.14); overflow: hidden; }
+  .progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#c9973f,#e8b96a); }
+  /* ── 帧1 · 首页（App 壳） ── */
+  .chips { margin: 16px 14px 0; display: flex; gap: 8px; }
+  .chip { padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.06); color: #9aa4b6; }
+  .chip.on { background: #2ee6c6; color: #0c2b2c; }
+  .home-card { margin: 13px 14px 0; border-radius: 18px; padding: 15px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); display: flex; gap: 13px; align-items: center; }
+  .home-card .em { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 25px; background: rgba(181,64,47,.18); flex: none; }
+  .home-card .t1 { font-size: 15px; font-weight: 800; }
+  .home-card .t2 { font-size: 10.5px; color: #8b95a7; margin-top: 3px; line-height: 1.5; }
+  .home-card .go { margin-left: auto; flex: none; background: #b5402f; color: #f7e9d8; border-radius: 999px; padding: 7px 13px; font-size: 11px; font-weight: 800; }
+  .home-card.soon { opacity: .55; }
+  .home-card.soon .go { background: rgba(255,255,255,.1); color: #9aa4b6; }
+  .tag { display: inline-block; font-size: 9px; padding: 1px 7px; border-radius: 999px; background: rgba(232,185,106,.2); color: #e8b96a; margin-left: 6px; vertical-align: 2px; }
+  /* ── 帧2 · 菜单 ── */
+  .hero { margin: 18px 18px 0; background: linear-gradient(155deg, rgba(181,64,47,.22), rgba(232,185,106,.10)); border: 1px solid rgba(232,185,106,.25); border-radius: 20px; padding: 22px 18px; text-align: center; position: relative; overflow: hidden; }
+  .hero .brush { position: absolute; inset: auto -20px -30px auto; font-size: 120px; opacity: .07; }
+  .hero .seal-big { width: 54px; height: 54px; border-radius: 10px; background: #b5402f; color: #f7e9d8; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 4px 14px rgba(181,64,47,.4); }
+  .hero h1 { font-size: 26px; font-weight: 900; margin-top: 10px; letter-spacing: 4px; color: #f3e7cd; }
+  .hero .sub { font-size: 10.5px; color: #c9b78f; letter-spacing: 3px; margin-top: 6px; }
+  .mode-card { margin: 11px 18px 0; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(232,185,106,.16); background: rgba(240,230,210,.05); }
+  .mode-card .em { font-size: 22px; flex: none; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(232,185,106,.12); }
+  .mode-card .t1 { font-size: 14px; font-weight: 800; }
+  .mode-card .t2 { font-size: 10px; color: #b7a888; margin-top: 3px; line-height: 1.5; }
+  .mode-card .go { margin-left: auto; flex: none; background: #c9973f; color: #2c2418; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; }
+  .review-bar { margin: 12px 18px 0; border-radius: 14px; padding: 11px 14px; background: rgba(181,64,47,.16); border: 1px solid rgba(181,64,47,.35); display: flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 700; color: #eec6a8; }
+  .review-bar .go { margin-left: auto; background: #b5402f; color: #f7e9d8; padding: 5px 11px; border-radius: 999px; font-size: 10.5px; }
+  .rec-card { margin: 11px 18px 0; display: flex; gap: 8px; }
+  .rec { flex: 1; background: rgba(240,230,210,.05); border: 1px solid rgba(232,185,106,.14); border-radius: 13px; padding: 9px 5px; text-align: center; }
+  .rec .lb { font-size: 9px; color: #b7a888; }
+  .rec .v { font-size: 16px; font-weight: 900; color: #e8b96a; margin-top: 3px; }
+  /* ── 帧3 · 课程地图 ── */
+  .unit-banner { margin: 13px 18px 0; border-radius: 14px; padding: 12px 15px; background: linear-gradient(120deg, rgba(181,64,47,.28), rgba(181,64,47,.08)); border: 1px solid rgba(181,64,47,.4); display: flex; align-items: center; gap: 10px; }
+  .unit-banner .ut { font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+  .unit-banner .up { font-size: 9.5px; color: #d8b892; margin-top: 3px; }
+  .unit-banner .uu { margin-left: auto; font-size: 12px; font-weight: 800; color: #e8b96a; }
+  .lesson { margin: 10px 18px 0; border-radius: 15px; padding: 12px 14px; background: rgba(240,230,210,.05); border: 1px solid rgba(232,185,106,.14); }
+  .lesson .row1 { display: flex; align-items: center; gap: 9px; }
+  .lesson .no { width: 34px; height: 34px; border-radius: 10px; background: rgba(232,185,106,.14); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex: none; }
+  .lesson .lt { font-size: 13.5px; font-weight: 800; letter-spacing: 1px; }
+  .lesson .lm { font-size: 9px; color: #b7a888; margin-top: 2px; }
+  .lesson .frac { margin-left: auto; text-align: right; }
+  .lesson .frac .f1 { font-size: 12px; font-weight: 900; color: #e8b96a; }
+  .lesson .frac .f2 { font-size: 8.5px; color: #b7a888; margin-top: 1px; }
+  .lesson .progress { margin-top: 9px; }
+  .lesson.done .no { background: rgba(181,64,47,.3); color: #f2c9a5; }
+  .lesson.lock { opacity: .45; }
+  /* ── 帧4 · 挖空递进 ── */
+  .hud2 { margin: 13px 14px 0; display: flex; align-items: center; gap: 8px; }
+  .hud2 .cell { background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.16); border-radius: 12px; padding: 7px 11px; text-align: center; flex: none; }
+  .hud2 .cell .lb { font-size: 8.5px; color: #b7a888; }
+  .hud2 .cell .v { font-size: 15px; font-weight: 900; color: #f0e2c2; margin-top: 1px; }
+  .ladder { margin: 11px 14px 0; display: flex; align-items: center; gap: 5px; }
+  .lg { flex: 1; height: 22px; border-radius: 8px; background: rgba(240,230,210,.07); font-size: 8.5px; color: #b7a888; display: flex; align-items: center; justify-content: center; }
+  .lg.ok { background: rgba(201,151,63,.3); color: #f0d9a5; }
+  .lg.now { background: #c9973f; color: #2c2418; font-weight: 800; }
+  .lg-arrow { color: #8a7a5c; font-size: 9px; }
+  .q-paper { margin: 13px 14px 0; padding: 16px 16px; }
+  .q-paper .qt { font-size: 13px; font-weight: 800; color: #7a2a1e; letter-spacing: 1px; }
+  .q-paper .qa { margin-top: 10px; font-size: 13.5px; line-height: 2.15; color: #2c2418; }
+  .blank { display: inline-block; min-width: 62px; border-bottom: 2px solid #b5402f; text-align: center; color: #b5402f; font-weight: 800; padding: 0 4px; }
+  .blank.filled { background: rgba(181,64,47,.12); border-radius: 5px 5px 0 0; }
+  .bank-lb { margin: 13px 18px 4px; font-size: 9.5px; color: #b7a888; letter-spacing: 2px; }
+  .word-bank { margin: 6px 14px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .wchip { padding: 8px 14px; border-radius: 11px; background: rgba(240,230,210,.08); border: 1px solid rgba(232,185,106,.22); font-size: 12px; font-weight: 700; color: #f0e2c2; }
+  .wchip.used { opacity: .3; text-decoration: line-through; }
+  .tools { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; }
+  .tool { flex: 1; height: 46px; border-radius: 14px; background: rgba(240,230,210,.07); border: 1px solid rgba(232,185,106,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #e8dcc0; font-weight: 700; }
+  .tool .ico { font-size: 15px; }
+  .tool.main { background: #c9973f; color: #2c2418; border-color: transparent; }
+  /* ── 帧5 · 排序合成 ── */
+  .slot-row { margin: 14px 14px 0; display: flex; flex-direction: column; gap: 9px; }
+  .slot { height: 58px; border-radius: 13px; border: 1.5px dashed rgba(232,185,106,.35); background: rgba(240,230,210,.04); display: flex; align-items: center; gap: 10px; padding: 0 13px; }
+  .slot .n { width: 26px; height: 26px; border-radius: 8px; background: rgba(232,185,106,.16); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex: none; }
+  .slot .txt { font-size: 13px; font-weight: 700; color: #f0e2c2; }
+  .slot.filled { border-style: solid; border-color: rgba(232,185,106,.45); background: rgba(232,185,106,.1); }
+  .slot.empty .txt { color: #7d6f55; font-size: 11px; font-weight: 400; }
+  .slot .pop { margin-left: auto; font-size: 10px; color: #b7a888; }
+  .mixed-row { margin: 16px 14px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .mchip { padding: 11px 15px; border-radius: 13px; background: rgba(181,64,47,.18); border: 1px solid rgba(181,64,47,.4); font-size: 12px; font-weight: 800; color: #f2c9a5; }
+  .mchip.sel { background: #b5402f; color: #f7e9d8; box-shadow: 0 4px 14px rgba(181,64,47,.4); }
+  .submit { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; }
+  .submit .s1 { flex: 2; height: 48px; border-radius: 15px; background: linear-gradient(135deg,#c9973f,#b5822f); color: #2c2418; font-size: 14px; font-weight: 900; letter-spacing: 3px; display: flex; align-items: center; justify-content: center; }
+  .submit .s2 { flex: 1; height: 48px; border-radius: 15px; background: rgba(240,230,210,.07); border: 1px solid rgba(232,185,106,.2); color: #e8dcc0; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  /* ── 帧6 · 快问快答 ── */
+  .timer-wrap { margin: 13px 14px 0; }
+  .timer-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .timer-top .lb { font-size: 9.5px; color: #b7a888; letter-spacing: 2px; }
+  .timer-top .v { font-size: 17px; font-weight: 900; color: #e8b96a; }
+  .combo { margin: 11px 14px 0; display: flex; gap: 8px; }
+  .combo .cb { flex: 1; border-radius: 12px; padding: 9px 6px; text-align: center; background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.16); }
+  .combo .cb .lb { font-size: 8.5px; color: #b7a888; }
+  .combo .cb .v { font-size: 17px; font-weight: 900; color: #f0e2c2; margin-top: 2px; }
+  .combo .cb.hot { background: rgba(181,64,47,.22); border-color: rgba(181,64,47,.5); }
+  .combo .cb.hot .v { color: #f2a08c; }
+  .q-paper .qt2 { font-size: 14.5px; font-weight: 800; line-height: 1.8; color: #2c2418; }
+  .opts { margin: 13px 14px 0; display: flex; flex-direction: column; gap: 9px; }
+  .opt { border-radius: 13px; padding: 13px 14px; background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.18); font-size: 12.5px; font-weight: 700; color: #f0e2c2; display: flex; gap: 10px; align-items: center; line-height: 1.55; }
+  .opt .ab { width: 24px; height: 24px; border-radius: 8px; background: rgba(232,185,106,.16); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex: none; }
+  .opt.right { background: rgba(96,178,110,.18); border-color: rgba(96,178,110,.55); }
+  .opt.right .ab { background: #60b26e; color: #10240f; }
+  .feedback { margin: 12px 14px 0; border-radius: 12px; padding: 10px 13px; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; line-height: 1.6; }
+  .feedback.hit { background: rgba(96,178,110,.15); color: #a5d9ae; }
+</style>
+</head>
+<body>
+
+<!-- ═══ 帧 1 · 首页新入口（App 壳） ═══ -->
+<div class="frame app">
+  <div class="vlabel">① 首页 · 新增「道法」分类</div>
+  <div class="topbar"><div class="game-title">碎片小盒</div><div style="margin-left:auto;font-size:11px;color:#8b95a7;margin-top:26px">🪙 1,286</div></div>
+  <div class="chips">
+    <div class="chip">全部</div><div class="chip">语文</div><div class="chip">数学</div><div class="chip">英语</div><div class="chip on">道法</div><div class="chip">游戏</div>
+  </div>
+  <div class="home-card">
+    <div class="em">📖</div>
+    <div><div class="t1">道法背诵闯关<span class="tag">推荐</span></div><div class="t2">七上 1–10 课 · 挖空背诵 · 全文默写</div></div>
+    <div class="go">开始</div>
+  </div>
+  <div class="home-card soon">
+    <div class="em">📗</div>
+    <div><div class="t1">道法背诵闯关 · 后续内容</div><div class="t2">11 课以后 / 下册 · 清单补充后自动开放</div></div>
+    <div class="go">待补</div>
+  </div>
+  <div style="margin:26px 18px 0;font-size:10px;color:#6d7688;line-height:1.9">
+    每卡沿用现有「已玩 N 盘」角标与青少年模式过滤<br>
+    分类芯片新增「道法」一枚，语文/数学/英语/游戏不动
+  </div>
+</div>
+
+<!-- ═══ 帧 2 · 游戏菜单 ═══ -->
+<div class="frame">
+  <div class="vlabel">② 菜单 · 四模式 + 复习中心</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">道法背诵闯关</div></div>
+  <div class="hero">
+    <div class="brush kai">背</div>
+    <div class="seal-big kai">道</div>
+    <h1 class="kai">道法背诵闯关</h1>
+    <div class="sub">七年级上册 · 3 单元 10 课 · 全文背诵</div>
+  </div>
+  <div class="mode-card">
+    <div class="em">🗺️</div>
+    <div><div class="t1">闯关背诵<span class="tag">主线</span></div><div class="t2">挖空递进 5 级 · 熟读 → 挖空 → 默写</div></div>
+    <div class="go">继续</div>
+  </div>
+  <div class="mode-card">
+    <div class="em">🧩</div>
+    <div><div class="t1">排序合成</div><div class="t2">把打乱的要点拼回正确顺序</div></div>
+    <div class="go">去玩</div>
+  </div>
+  <div class="mode-card">
+    <div class="em">⚡</div>
+    <div><div class="t1">快问快答</div><div class="t2">限时四选一 · 连击加分</div></div>
+    <div class="go">去玩</div>
+  </div>
+  <div class="mode-card">
+    <div class="em">📜</div>
+    <div><div class="t1">名句配对</div><div class="t2">22 组名句 ↔ 考点连线</div></div>
+    <div class="go">去玩</div>
+  </div>
+  <div class="review-bar"><span>⏰</span>今日待复习 5 张 · 错题本 7 道<div class="go">去复习</div></div>
+  <div class="rec-card">
+    <div class="rec"><div class="lb">🧩 知识碎片</div><div class="v">23 / 50</div></div>
+    <div class="rec"><div class="lb">🐲 Boss 通关</div><div class="v">6 / 10</div></div>
+    <div class="rec"><div class="lb">🔥 完全掌握</div><div class="v">14 题</div></div>
+  </div>
+</div>
+
+<!-- ═══ 帧 3 · 课程地图 ═══ -->
+<div class="frame">
+  <div class="vlabel">③ 课程地图 · 单元 → 课</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">闯关背诵</div></div>
+  <div class="unit-banner">
+    <div class="seal kai">壹</div>
+    <div><div class="ut kai">第一单元 · 少年有梦</div><div class="up">3 课 · 碎片 8/10 · Boss ★★★</div></div>
+    <div class="uu">80%</div>
+  </div>
+  <div class="lesson done">
+    <div class="row1"><div class="no">1</div><div><div class="lt kai">开启初中生活</div><div class="lm">2 框 · 5 题 · Boss ✓</div></div>
+    <div class="frac"><div class="f1">5 / 5</div><div class="f2"><span class="star">★★★</span></div></div></div>
+    <div class="progress"><i style="width:100%"></i></div>
+  </div>
+  <div class="lesson">
+    <div class="row1"><div class="no">2</div><div><div class="lt kai">正确认识自我</div><div class="lm">2 框 · 8 题 · Boss 未打</div></div>
+    <div class="frac"><div class="f1">3 / 8</div><div class="f2"><span class="star">★★</span>☆☆</div></div></div>
+    <div class="progress"><i style="width:38%"></i></div>
+  </div>
+  <div class="lesson">
+    <div class="row1"><div class="no">3</div><div><div class="lt kai">梦想始于当下</div><div class="lm">2 框 · 5 题 · Boss 未打</div></div>
+    <div class="frac"><div class="f1">0 / 5</div><div class="f2"><span class="star">★</span>☆☆☆</div></div></div>
+    <div class="progress"><i style="width:0%"></i></div>
+  </div>
+  <div class="unit-banner" style="opacity:.75">
+    <div class="seal kai">贰</div>
+    <div><div class="ut kai">第二单元 · 成长的时空</div><div class="up">4 课 · 碎片 12/18</div></div>
+    <div class="uu">67%</div>
+  </div>
+  <div class="lesson lock">
+    <div class="row1"><div class="no">8</div><div><div class="lt kai">生命可贵</div><div class="lm">第三单元 · 3 框 · 5 题</div></div>
+    <div class="frac"><div class="f1">未解锁</div><div class="f2">前课通关开</div></div></div>
+    <div class="progress"><i style="width:0%"></i></div>
+  </div>
+  <div class="tools">
+    <div class="tool"><span class="ico">🃏</span>错题本 7</div>
+    <div class="tool"><span class="ico">⏰</span>今日复习 5</div>
+    <div class="tool main"><span class="ico">📖</span>继续第 2 课</div>
+  </div>
+</div>
+
+<!-- ═══ 帧 4 · 挖空递进（核心） ═══ -->
+<div class="frame">
+  <div class="vlabel">④ 挖空递进 · Lv3 挖 60%</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">2.1 认识自己 · 题 2</div></div>
+  <div class="hud2">
+    <div class="cell"><div class="lb">递进等级</div><div class="v">3 / 5</div></div>
+    <div class="cell"><div class="lb">本卡正确率</div><div class="v">92%</div></div>
+    <div class="cell"><div class="lb">碎片</div><div class="v">1 / 2</div></div>
+    <div class="cell" style="flex:1"><div class="lb">掌握度</div><div class="v" style="font-size:13px;color:#e8b96a">★★★☆☆</div></div>
+  </div>
+  <div class="ladder">
+    <div class="lg ok">熟读</div><div class="lg-arrow">›</div>
+    <div class="lg ok">挖 30%</div><div class="lg-arrow">›</div>
+    <div class="lg now">挖 60%</div><div class="lg-arrow">›</div>
+    <div class="lg">骨架</div><div class="lg-arrow">›</div>
+    <div class="lg">默写</div>
+  </div>
+  <div class="q-paper paper">
+    <div class="qt kai">✔ 2. 怎样正确认识自己？（2）</div>
+    <div class="qa kai">通过<span class="blank filled">他人的评价</span>来认识自己。<br>
+    ① 意义：<span class="blank">＿＿</span>是我们认识自己的一面镜子，有助于我们形成对自己更为<span class="blank">＿＿</span>、完整、清晰的认识。</div>
+  </div>
+  <div class="bank-lb">词库 · 点词填空</div>
+  <div class="word-bank">
+    <div class="wchip used">他人的评价</div>
+    <div class="wchip">客观</div>
+    <div class="wchip">全面</div>
+    <div class="wchip">生活实践</div>
+    <div class="wchip">自我分析</div>
+    <div class="wchip">成熟</div>
+  </div>
+  <div class="tools">
+    <div class="tool"><span class="ico">💡</span>口诀提示</div>
+    <div class="tool"><span class="ico">📜</span>看原文</div>
+    <div class="tool"><span class="ico">🃏</span>加入错题</div>
+    <div class="tool main"><span class="ico">✓</span>提交</div>
+  </div>
+</div>
+
+<!-- ═══ 帧 5 · 排序合成 ═══ -->
+<div class="frame">
+  <div class="vlabel">⑤ 排序合成 · 数字桩 3 步</div>
+  <div class="topbar"><div class="back">‹</div><div class="game-title">1.2 规划初中生活</div></div>
+  <div class="q-paper paper" style="margin-top:13px">
+    <div class="qt kai">✔ 2. 怎样做好初中生活规划？</div>
+    <div class="qa kai" style="font-size:12px;line-height:1.9">把下面 3 个步骤按教材顺序排好——点卡片放进右侧空位。</div>
+  </div>
+  <div class="sec-lb"><span>正确顺序</span><span>数字桩：3 步</span></div>
+  <div class="slot-row">
+    <div class="slot filled"><div class="n">1</div><div class="txt kai">先确定个人发展目标</div><div class="pop">点出×</div></div>
+    <div class="slot empty"><div class="n">2</div><div class="txt">等待放入…</div></div>
+    <div class="slot empty"><div class="n">3</div><div class="txt">等待放入…</div></div>
+  </div>
+  <div class="bank-lb">被打乱的步骤</div>
+  <div class="mixed-row">
+    <div class="mchip sel kai">持之以恒，落实在每一天</div>
+    <div class="mchip kai">制订切实可行的行动方案</div>
+  </div>
+  <div class="feedback hit" style="position:absolute;left:14px;right:14px;bottom:76px">🧩 集齐 3 块碎片可合成完整答案，收录进「知识盒」</div>
+  <div class="submit">
+    <div class="s1">合 成</div>
+    <div class="s2">打乱重来</div>
+  </div>
+</div>
+
+<!-- ═══ 帧 6 · 快问快答 ═══ -->
+<div class="frame">
+  <div class="vlabel">⑥ 快问快答 · 限时连击</div>
+  <div class="timer-wrap" style="margin-top:48px">
+    <div class="timer-top"><span class="lb">⏱ 本题倒计时</span><span class="v">00:12</span></div>
+    <div class="progress" style="margin-top:5px"><i style="width:55%;background:linear-gradient(90deg,#b5402f,#e8b96a)"></i></div>
+  </div>
+  <div class="combo">
+    <div class="cb"><div class="lb">得分</div><div class="v">2,150</div></div>
+    <div class="cb hot"><div class="lb">连击</div><div class="v">×4 🔥</div></div>
+    <div class="cb"><div class="lb">正确率</div><div class="v">90%</div></div>
+  </div>
+  <div class="q-paper paper">
+    <div class="qt2">下列哪一项<b>不属于</b>初中生活带来的「新的机会」？</div>
+  </div>
+  <div class="opts">
+    <div class="opt"><div class="ab">A</div>富有挑战的课程和学习任务</div>
+    <div class="opt"><div class="ab">B</div>丰富多彩的社团活动</div>
+    <div class="opt"><div class="ab">C</div>各种各样的社会实践</div>
+    <div class="opt right"><div class="ab">D</div>家庭、学校、社会寄予我们更高的期望</div>
+  </div>
+  <div class="feedback hit">✓ 对！D 属于「新的要求」——四条排比：越来越上进 / 踏实 / 包容 / 坚强</div>
+</div>
+
+</body>
+</html>

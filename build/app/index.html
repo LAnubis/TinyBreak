@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/poem.css?v=2.1">
 <link rel="stylesheet" href="css/word.css?v=2.1">
 <link rel="stylesheet" href="css/math.css?v=2.1">
+<link rel="stylesheet" href="css/daofa.css?v=2.1">
 </head>
 <body>
 <div id="app">
@@ -90,6 +91,7 @@
         <button class="chip" data-cat="yu">语文</button>
         <button class="chip" data-cat="shu">数学</button>
         <button class="chip" data-cat="ying">英语</button>
+        <button class="chip" data-cat="daofa">道法</button>
         <button class="chip" data-cat="you">游戏</button>
       </div>
       <div class="grid2" id="game-grid"></div>
@@ -1193,6 +1195,26 @@
     <div class="prompt hidden" id="wdg-ov"></div>
   </div>
 
+  <!-- ═══════ 道法背诵闯关 · 菜单/地图页 ═══════ -->
+  <div id="view-daofa" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="df-back" aria-label="返回">‹</button>
+      <div class="game-title">道法背诵闯关</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="df-coin">0</span></div>
+    </header>
+    <div id="df-body"></div>
+  </div>
+
+  <!-- ═══════ 道法背诵闯关 · 对局页（挖空/排序/快答/配对/Boss 动态渲染） ═══════ -->
+  <div id="view-daofagame" class="hidden">
+    <header class="game-top">
+      <button class="icon-btn" id="dfg-back" aria-label="返回">‹</button>
+      <div class="game-title" id="dfg-title">背诵</div>
+      <div class="coin-pill"><span class="coin-dot"></span><span id="dfg-coin">0</span></div>
+    </header>
+    <div id="dfg-body"></div>
+  </div>
+
   <!-- 未成年人保护模式弹层（C1 设置密码 / C2 管理面板 / C4 退出验证） -->
   <div class="prompt hidden" id="guardian-dialog">
     <div class="big" id="gd-title"></div>
@@ -1235,6 +1257,8 @@
 <script src="js/poem.js?v=2.1"></script>
 <script src="js/word-data.js?v=2.1"></script>
 <script src="js/word.js?v=2.1"></script>
+<script src="js/daofa-data.js?v=2.1"></script>
+<script src="js/daofa.js?v=2.1"></script>
 <script src="js/game2048.js?v=2.1"></script>
 <script src="js/huarong.js?v=2.1"></script>
 <script src="js/gomoku.js?v=2.1"></script>

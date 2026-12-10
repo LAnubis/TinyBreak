@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════════════════════════
+ * 道法背诵闯关 · 国风水墨主题
+ * 深墨底 #221d15 / 宣纸 #f4ead2→#ead9b8 / 朱砂 #b5402f / 鎏金 #c9973f·#e8b96a
+ * 标题与名句用楷体（.kai），UI 数字用系统黑体
+ * ═══════════════════════════════════════════════════════════════ */
+
+#view-daofa, #view-daofagame { background: #221d15; color: #f0e6d2; }
+#view-daofa .kai, #view-daofagame .kai { font-family: "KaiTi", "STKaiti", "楷体", "Songti SC", "SimSun", serif; }
+
+/* ── 通用：宣纸卡 / 印章 / 进度 ── */
+.df-paper { background: linear-gradient(160deg, #f4ead2, #ead9b8); color: #2c2418; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+.df-seal { display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #b5402f; color: #f7e9d8; font-size: 14px; font-weight: 800; align-items: center; justify-content: center; flex: none; }
+.df-star { color: #e8b96a; letter-spacing: 1px; font-size: 11px; }
+.df-bar { height: 6px; border-radius: 999px; background: rgba(240,230,210,.14); overflow: hidden; }
+.df-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#c9973f,#e8b96a); }
+.df-scroll { overflow-y: auto; padding: 0 0 20px; }
+
+/* ── 菜单页 ── */
+.df-hero { margin: 16px 18px 0; background: linear-gradient(155deg, rgba(181,64,47,.22), rgba(232,185,106,.10)); border: 1px solid rgba(232,185,106,.25); border-radius: 20px; padding: 20px 18px; text-align: center; position: relative; overflow: hidden; }
+.df-hero .brush { position: absolute; right: -16px; bottom: -30px; font-size: 120px; opacity: .07; }
+.df-hero .seal-big { width: 54px; height: 54px; border-radius: 10px; background: #b5402f; color: #f7e9d8; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 4px 14px rgba(181,64,47,.4); }
+.df-hero h1 { font-size: 26px; font-weight: 900; margin-top: 10px; letter-spacing: 4px; color: #f3e7cd; }
+.df-hero .sub { font-size: 10.5px; color: #c9b78f; letter-spacing: 3px; margin-top: 6px; }
+.df-mode { margin: 11px 18px 0; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(232,185,106,.16); background: rgba(240,230,210,.05); cursor: pointer; }
+.df-mode .em { font-size: 22px; flex: none; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(232,185,106,.12); }
+.df-mode .t1 { font-size: 14px; font-weight: 800; }
+.df-mode .t2 { font-size: 10px; color: #b7a888; margin-top: 3px; line-height: 1.5; }
+.df-mode .go { margin-left: auto; flex: none; background: #c9973f; color: #2c2418; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; }
+.df-review { margin: 12px 18px 0; border-radius: 14px; padding: 11px 14px; background: rgba(181,64,47,.16); border: 1px solid rgba(181,64,47,.35); display: flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 700; color: #eec6a8; cursor: pointer; }
+.df-review .go { margin-left: auto; background: #b5402f; color: #f7e9d8; padding: 5px 11px; border-radius: 999px; font-size: 10.5px; }
+.df-recs { margin: 11px 18px 0; display: flex; gap: 8px; }
+.df-rec { flex: 1; background: rgba(240,230,210,.05); border: 1px solid rgba(232,185,106,.14); border-radius: 13px; padding: 9px 5px; text-align: center; }
+.df-rec .lb { font-size: 9px; color: #b7a888; }
+.df-rec .v { font-size: 16px; font-weight: 900; color: #e8b96a; margin-top: 3px; }
+
+/* ── 课程地图 ── */
+.df-unit { margin: 13px 18px 0; border-radius: 14px; padding: 12px 15px; background: linear-gradient(120deg, rgba(181,64,47,.28), rgba(181,64,47,.08)); border: 1px solid rgba(181,64,47,.4); display: flex; align-items: center; gap: 10px; }
+.df-unit .ut { font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+.df-unit .up { font-size: 9.5px; color: #d8b892; margin-top: 3px; }
+.df-unit .uu { margin-left: auto; font-size: 12px; font-weight: 800; color: #e8b96a; }
+.df-lesson { margin: 10px 18px 0; border-radius: 15px; padding: 12px 14px; background: rgba(240,230,210,.05); border: 1px solid rgba(232,185,106,.14); cursor: pointer; }
+.df-lesson .row1 { display: flex; align-items: center; gap: 9px; }
+.df-lesson .no { width: 34px; height: 34px; border-radius: 10px; background: rgba(232,185,106,.14); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex: none; }
+.df-lesson .lt { font-size: 13.5px; font-weight: 800; letter-spacing: 1px; }
+.df-lesson .lm { font-size: 9px; color: #b7a888; margin-top: 2px; }
+.df-lesson .frac { margin-left: auto; text-align: right; }
+.df-lesson .frac .f1 { font-size: 12px; font-weight: 900; color: #e8b96a; }
+.df-lesson .frac .f2 { font-size: 8.5px; color: #b7a888; margin-top: 1px; }
+.df-lesson .df-bar { margin-top: 9px; }
+.df-lesson.done .no { background: rgba(181,64,47,.3); color: #f2c9a5; }
+.df-lesson.lock { opacity: .45; }
+.df-section { margin: 9px 18px 0; border-radius: 13px; padding: 10px 13px; background: rgba(240,230,210,.04); border: 1px solid rgba(232,185,106,.1); cursor: pointer; }
+.df-section .srow { display: flex; align-items: center; gap: 8px; }
+.df-section .sno { font-size: 11px; font-weight: 900; color: #e8b96a; flex: none; }
+.df-section .st { font-size: 12.5px; font-weight: 700; }
+.df-section .sd { margin-left: auto; font-size: 10px; color: #b7a888; }
+.df-qitem { margin: 7px 18px 0; border-radius: 12px; padding: 10px 13px; background: rgba(240,230,210,.04); border: 1px solid rgba(232,185,106,.1); display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.df-qitem .qn { font-size: 10px; color: #b7a888; flex: none; }
+.df-qitem .qt { font-size: 12.5px; font-weight: 700; flex: 1; line-height: 1.5; }
+.df-qitem .qstars { font-size: 10px; flex: none; }
+.df-qitem.key { border-left: 3px solid #b5402f; }
+
+/* ── 对局页 HUD ── */
+.df-hud { margin: 13px 14px 0; display: flex; align-items: center; gap: 8px; }
+.df-hud .cell { background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.16); border-radius: 12px; padding: 7px 11px; text-align: center; flex: none; }
+.df-hud .cell .lb { font-size: 8.5px; color: #b7a888; }
+.df-hud .cell .v { font-size: 15px; font-weight: 900; color: #f0e2c2; margin-top: 1px; }
+.df-ladder { margin: 11px 14px 0; display: flex; align-items: center; gap: 5px; }
+.df-lg { flex: 1; height: 22px; border-radius: 8px; background: rgba(240,230,210,.07); font-size: 8.5px; color: #b7a888; display: flex; align-items: center; justify-content: center; }
+.df-lg.ok { background: rgba(201,151,63,.3); color: #f0d9a5; }
+.df-lg.now { background: #c9973f; color: #2c2418; font-weight: 800; }
+.df-lg-arrow { color: #8a7a5c; font-size: 9px; }
+
+/* ── 挖空递进 ── */
+.df-qpaper { margin: 13px 14px 0; padding: 16px 16px; }
+.df-qpaper .qt { font-size: 13px; font-weight: 800; color: #7a2a1e; letter-spacing: 1px; }
+.df-qpaper .qa { margin-top: 10px; font-size: 13.5px; line-height: 2.2; color: #2c2418; }
+.df-qpaper .qa .pt { display: block; margin-top: 4px; }
+.df-blank { display: inline-block; min-width: 58px; border-bottom: 2px solid #b5402f; text-align: center; color: #b5402f; font-weight: 800; padding: 0 5px; margin: 0 2px; border-radius: 4px 4px 0 0; }
+.df-blank.filled { background: rgba(181,64,47,.12); }
+.df-blank.cur { box-shadow: 0 0 0 2px rgba(181,64,47,.5); }
+.df-banklb { margin: 13px 18px 4px; font-size: 9.5px; color: #b7a888; letter-spacing: 2px; }
+.df-bank { margin: 6px 14px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.df-wchip { padding: 8px 14px; border-radius: 11px; background: rgba(240,230,210,.08); border: 1px solid rgba(232,185,106,.22); font-size: 12px; font-weight: 700; color: #f0e2c2; cursor: pointer; }
+.df-wchip.used { opacity: .3; text-decoration: line-through; pointer-events: none; }
+.df-wchip.wrong { background: rgba(181,64,47,.25); border-color: rgba(181,64,47,.6); }
+
+/* ── 排序合成 ── */
+.df-slot { margin: 14px 14px 0; display: flex; flex-direction: column; gap: 9px; }
+.df-slotbox { min-height: 52px; border-radius: 13px; border: 1.5px dashed rgba(232,185,106,.35); background: rgba(240,230,210,.04); display: flex; align-items: center; gap: 10px; padding: 9px 13px; }
+.df-slotbox .n { width: 26px; height: 26px; border-radius: 8px; background: rgba(232,185,106,.16); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex: none; }
+.df-slotbox .txt { font-size: 13px; font-weight: 700; color: #f0e2c2; line-height: 1.5; }
+.df-slotbox.filled { border-style: solid; border-color: rgba(232,185,106,.45); background: rgba(232,185,106,.1); }
+.df-slotbox.empty .txt { color: #7d6f55; font-size: 11px; font-weight: 400; }
+.df-slotbox.cur { box-shadow: 0 0 0 2px rgba(232,185,106,.4); }
+.df-mixed { margin: 16px 14px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.df-mchip { padding: 11px 15px; border-radius: 13px; background: rgba(181,64,47,.18); border: 1px solid rgba(181,64,47,.4); font-size: 12px; font-weight: 800; color: #f2c9a5; cursor: pointer; line-height: 1.5; }
+.df-mchip.used { opacity: .3; pointer-events: none; }
+
+/* ── 快问快答 ── */
+.df-timer { margin: 15px 14px 0; }
+.df-timer .top { display: flex; justify-content: space-between; align-items: baseline; }
+.df-timer .lb { font-size: 9.5px; color: #b7a888; letter-spacing: 2px; }
+.df-timer .v { font-size: 17px; font-weight: 900; color: #e8b96a; }
+.df-combo { margin: 11px 14px 0; display: flex; gap: 8px; }
+.df-combo .cb { flex: 1; border-radius: 12px; padding: 9px 6px; text-align: center; background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.16); }
+.df-combo .cb .lb { font-size: 8.5px; color: #b7a888; }
+.df-combo .cb .v { font-size: 17px; font-weight: 900; color: #f0e2c2; margin-top: 2px; }
+.df-combo .cb.hot { background: rgba(181,64,47,.22); border-color: rgba(181,64,47,.5); }
+.df-combo .cb.hot .v { color: #f2a08c; }
+.df-opts { margin: 13px 14px 0; display: flex; flex-direction: column; gap: 9px; }
+.df-opt { border-radius: 13px; padding: 13px 14px; background: rgba(240,230,210,.06); border: 1px solid rgba(232,185,106,.18); font-size: 12.5px; font-weight: 700; color: #f0e2c2; display: flex; gap: 10px; align-items: center; line-height: 1.55; cursor: pointer; }
+.df-opt .ab { width: 24px; height: 24px; border-radius: 8px; background: rgba(232,185,106,.16); color: #e8b96a; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex: none; }
+.df-opt.right { background: rgba(96,178,110,.18); border-color: rgba(96,178,110,.55); }
+.df-opt.right .ab { background: #60b26e; color: #10240f; }
+.df-opt.wrong { background: rgba(181,64,47,.2); border-color: rgba(181,64,47,.55); }
+
+/* ── 名句配对 ── */
+.df-pair { margin: 12px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+.df-pair-row { display: flex; gap: 8px; align-items: stretch; }
+.df-pair-item { flex: 1; border-radius: 12px; padding: 10px 11px; background: rgba(240,230,210,.05); border: 1px solid rgba(232,185,106,.16); font-size: 12px; color: #f0e2c2; cursor: pointer; line-height: 1.5; text-align: center; display: flex; align-items: center; justify-content: center; }
+.df-pair-item.sel { border-color: #c9973f; background: rgba(201,151,63,.18); }
+.df-pair-item.matched { border-color: rgba(96,178,110,.5); background: rgba(96,178,110,.15); pointer-events: none; }
+.df-pair-item.wrong { border-color: rgba(181,64,47,.6); background: rgba(181,64,47,.2); }
+
+/* ── 底部动作条 ── */
+.df-tools { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; }
+.df-tool { flex: 1; height: 46px; border-radius: 14px; background: rgba(240,230,210,.07); border: 1px solid rgba(232,185,106,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #e8dcc0; font-weight: 700; cursor: pointer; }
+.df-tool .ico { font-size: 15px; }
+.df-tool.main { background: #c9973f; color: #2c2418; border-color: transparent; }
+.df-submit { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; }
+.df-submit .s1 { flex: 2; height: 48px; border-radius: 15px; background: linear-gradient(135deg,#c9973f,#b5822f); color: #2c2418; font-size: 14px; font-weight: 900; letter-spacing: 3px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.df-submit .s2 { flex: 1; height: 48px; border-radius: 15px; background: rgba(240,230,210,.07); border: 1px solid rgba(232,185,106,.2); color: #e8dcc0; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* ── 反馈 ── */
+.df-fb { margin: 12px 14px 0; border-radius: 12px; padding: 10px 13px; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; line-height: 1.6; }
+.df-fb.hit { background: rgba(96,178,110,.15); color: #a5d9ae; }
+.df-fb.miss { background: rgba(181,64,47,.18); color: #f2a08c; }

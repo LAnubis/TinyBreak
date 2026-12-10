@@ -272,7 +272,7 @@ try {
     // 分类芯片筛选（首页方案 B）
     const chipCounts = await evalExpr(cdp, `(() => {
       const out = {};
-      for (const cat of ['all', 'yu', 'shu', 'ying', 'you']) {
+      for (const cat of ['all', 'yu', 'shu', 'ying', 'daofa', 'you']) {
         document.querySelector('#game-chips [data-cat="' + cat + '"]').click();
         out[cat] = document.querySelectorAll('#game-grid [data-game]').length;
       }
@@ -461,7 +461,7 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 11 && chipCounts.yu === 1 && chipCounts.shu === 3 && chipCounts.ying === 1 && chipCounts.you === 6
+    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 12 && chipCounts.yu === 1 && chipCounts.shu === 3 && chipCounts.ying === 1 && chipCounts.daofa === 1 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 15 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
@@ -2494,6 +2494,73 @@ try {
     record('math', 'math', '学好数学', 'FAIL', { error: String(e) });
   }
 
+  /* ── 道法背诵闯关（第 12 款，国风水墨 · 七上道法全文背诵） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    await sleep(150);
+    await click(cdp, '#row-daofa');
+    await sleep(250);
+    const dfEntry = await evalExpr(cdp, `({
+      visible: !document.getElementById('view-daofa').classList.contains('hidden'),
+      menuLen: (document.getElementById('df-body').innerHTML || '').length,
+      modes: document.querySelectorAll('#df-body .df-mode').length,
+    })`);
+    const dfPack = await evalExpr(cdp, `(() => { const c = window.DaofaPack.counts; return { u: c.units, l: c.lessons, s: c.sections, q: c.questions, c: c.quotes }; })()`);
+    await click(cdp, '#df-body [data-go="map"]');
+    await sleep(200);
+    const dfMap = await evalExpr(cdp, `({ units: document.querySelectorAll('#df-body .df-unit').length, lessons: document.querySelectorAll('#df-body .df-lesson').length })`);
+    // 挖空递进 5 级 → 碎片入盒（Lv4 自评后需重进题到 Lv5 默写）
+    await evalExpr(cdp, 'window.__daofa.reset()');
+    const dfCloze = await evalExpr(cdp, `(() => {
+      const qid = window.DaofaPack.questions[0].id;
+      window.__daofa.startCloze(qid);
+      for (let i = 0; i < 4; i++) window.__daofa.answerCorrect();
+      window.__daofa.startCloze(qid);
+      window.__daofa.answerCorrect();
+      const p = window.__daofa.state.progress[qid];
+      return { lv: p.lv, frag: window.__daofa.snapshot().fragments };
+    })()`);
+    // 答错进错题本
+    const dfWrong = await evalExpr(cdp, `(() => {
+      const qid = window.DaofaPack.questions[1].id;
+      window.__daofa.startCloze(qid);
+      window.__daofa.answerCorrect();
+      window.__daofa.answerWrong();
+      return { wrong: window.__daofa.state.wrong.includes(qid), n: window.__daofa.state.wrong.length };
+    })()`);
+    const dfTypes = await evalExpr(cdp, 'window.__daofa.types()');
+    const dfAudit = await evalExpr(cdp, 'window.__daofa.distractorAudit(50)');
+    // Boss 通关发币（测试接口直驱，规避导航状态残留）
+    const dfBossW0 = await evalExpr(cdp, 'window.Coins.state.wallet');
+    await evalExpr(cdp, 'window.__daofa.startBoss(window.DaofaPack.units[0].lessons[0].id)');
+    await sleep(150);
+    const dfBossType = await evalExpr(cdp, 'window.__daofa.snapshot().runType');
+    for (let i = 0; i < 3; i++) { await evalExpr(cdp, 'window.__daofa.answerCorrect()'); await sleep(40); }
+    await sleep(250);
+    const dfBoss = await evalExpr(cdp, `({ coins: window.Coins.state.wallet - ${dfBossW0}, cleared: window.__daofa.snapshot().bossCleared })`);
+    // 持久化
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await sleep(250);
+    await cdp.send('Page.reload');
+    await waitFor(cdp, '!!window.__gamebox && !!window.__daofa', 15000);
+    await sleep(300);
+    const dfPersist = await evalExpr(cdp, '({ frag: window.__daofa.snapshot().fragments })');
+
+    const dfOk = dfEntry.visible && dfEntry.menuLen > 200 && dfEntry.modes >= 3
+      && dfPack.u === 3 && dfPack.l === 10 && dfPack.s === 20 && dfPack.q === 46 && dfPack.c === 22
+      && dfMap.units === 3 && dfMap.lessons === 10
+      && dfCloze.lv === 5 && dfCloze.frag === 1
+      && dfWrong.wrong === true
+      && dfTypes.every((t) => t.ok)
+      && dfAudit.bad === 0
+      && dfBossType === 'boss' && dfBoss.cleared >= 1 && dfBoss.coins > 0
+      && dfPersist.frag >= 1;
+    record('daofa', 'daofa', '道法背诵闯关：数据完整性(3/10/20/46/22)/入口菜单/课程地图/挖空递进 5 级入盒/答错错题本/四题型自检/干扰项审计/Boss 通关发币/持久化', dfOk ? 'PASS' : 'FAIL',
+      { entry: dfEntry, pack: dfPack, map: dfMap, cloze: dfCloze, wrong: dfWrong, types: dfTypes, audit: dfAudit, boss: dfBoss, persist: dfPersist });
+  } catch (e) {
+    record('daofa', 'daofa', '道法背诵闯关', 'FAIL', { error: String(e) });
+  }
+
   /* ── muyu（2026-12-09 电子木鱼：首页组件/自动敲击累积/手动点鱼+1/弹窗统计/持久化） ── */
   try {
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
@@ -2752,7 +2819,7 @@ try {
       rowText: (document.getElementById('guardian-state') || {}).textContent || '',
     }))()`);
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")');   // 收尾回 hub 面板，不给后续用例留坑
-    const ok = gdReject && gdManage.rows === 11 && gdManage.exit
+    const ok = gdReject && gdManage.rows === 12 && gdManage.exit
       && gdDraftOnly
       && gdHidden.badge && !gdHidden.home.includes('word') && !gdHidden.home.includes('suika')
       && gdHidden.dailyGame !== 'word' && gdHidden.dailyGame !== 'suika'

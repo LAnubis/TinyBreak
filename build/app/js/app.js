@@ -41,11 +41,12 @@
     if (name === 'huaronggame') window.Huarong.layout(true);
     if (name === 'suikagame' && window.GameSuika) window.GameSuika.resize();
     // 第 70 轮：离开游戏视图收单对局时长（中途退出也计一局）
-    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame', 'mathgame', 'mathtype']);
+    const GAME_VIEWS = new Set(['game', 'huaronggame', 'sudokugame', 'gomokugame', 'tetrisgame', 'suikagame', 'wsortgame', 'poemgame', 'wordgame', 'mathgame', 'mathtype', 'daofagame']);
     if (!GAME_VIEWS.has(name) && window.Coins && window.Coins.playEndCurrent) window.Coins.playEndCurrent();
     if (name !== 'game' && name !== 'huaronggame') renderHub();
     if (name === 'poem' && window.GamePoem) window.GamePoem.render();
     if (name === 'word' && window.GameWord) window.GameWord.render();
+    if (name === 'daofa' && window.GameDaofa) window.GameDaofa.render();
     if (name === 'math' && window.GameMath) window.GameMath.renderMenu();
     if (name === 'mathtypes' && window.GameMath) window.GameMath.renderTypesGrid();
     // 第 115 轮：离开蓝天大战即暂停（原先 rAF 常驻、子弹声在后台/返回后持续——用户反馈）
@@ -97,6 +98,7 @@
     { cat: 'yu', name: '语文' },
     { cat: 'shu', name: '数学' },
     { cat: 'ying', name: '英语' },
+    { cat: 'daofa', name: '道法' },
     { cat: 'you', name: '游戏' },
   ];
   let achDetail = null;
@@ -259,6 +261,7 @@
     { id: 'poem', go: 'poem', cat: 'yu', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
     { id: 'math', go: 'math', cat: 'shu', em: '🎓', name: '学好数学', desc: '限时冲关 + 二十类题型', tag: '推荐' },
     { id: 'word', go: 'word', cat: 'ying', em: '🔤', name: '单词秘境', desc: '小学、初中、高中 · 闯关背词', tag: '推荐' },
+    { id: 'daofa', go: 'daofa', cat: 'daofa', em: '📖', name: '道法背诵闯关', desc: '七上 1–10 课 · 挖空背诵 · 全文默写', tag: '推荐' },
     { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
     { id: 'suika', go: 'suika', cat: 'you', em: '🍉', name: '合成大西瓜', desc: '物理堆叠 · 两两合成', tag: '最热' },
     { id: 'sudoku', go: 'sudoku', cat: 'shu', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
@@ -297,6 +300,7 @@
       case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 关 · 诗卡 ${g.cards | 0}` : '五模式 · 飞花令 · 收诗卡';
       case 'math': return (g.bestLevel | 0) > 0 ? `🏆 最高第 ${g.bestLevel} 关 · 训练 ${Object.keys(g.typeSets || {}).length} 类` : '限时冲关 · 二十类题型训练';
       case 'word': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 层 · 掌握 ${((window.GameWord && window.GameWord.state && Object.values(window.GameWord.state.mastery).filter((m) => m.lv >= 3).length) || 0)} 词` : '四档词库 · 竖版战斗 · 错词本';
+      case 'daofa': return (g.clears | 0) > 0 ? `🏆 碎片 ${g.clears} · Boss ${g.bosses | 0}` : '挖空递进 5 级 · 排序 · 快答 · 名句';
       default: return '';
     }
   }
@@ -1428,6 +1432,9 @@
     },
     onGameEnd() { renderHub(); },
   });
+
+  /* ── 道法背诵闯关（第 12 款） ── */
+  if (window.GameDaofa) window.GameDaofa.init();
 
   window.GameAirfight.init({
     onGameStart() { window.Coins.markLastGame('airfight'); renderHub(); },
