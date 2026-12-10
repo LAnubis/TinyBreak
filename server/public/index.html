@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碎片小盒 · 更新服务管理台</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #2c3e55;
+    background:
+      linear-gradient(rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,111,219,.05) 1px, transparent 1px),
+      linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+    background-size: 26px 26px, 26px 26px, 100% 100%;
+    min-height: 100vh; padding: 24px 16px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card { background: #fff; border: 1.5px solid #dce7f2; border-radius: 18px; padding: 20px; box-shadow: 3px 3px 0 rgba(40,70,110,.08); margin-bottom: 16px; }
+  h1 { font-size: 20px; color: #1c3c66; display: flex; align-items: center; gap: 10px; }
+  h1 .logo { width: 38px; height: 38px; border-radius: 12px; background: #2f6fdb; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  h2 { font-size: 15px; color: #1c3c66; margin: 18px 0 10px; }
+  .muted { color: #7a8ba6; font-size: 12px; }
+  input, textarea, button { font: inherit; }
+  input[type=text], input[type=password], input[type=number], textarea {
+    border: 1.5px solid #dce7f2; border-radius: 12px; padding: 10px 12px; font-size: 14px; width: 100%; background: #fff;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  button {
+    border: 0; border-radius: 999px; padding: 11px 22px; font-size: 14px; font-weight: 800;
+    cursor: pointer; background: #eef2f7; color: #2c3e55;
+  }
+  button.primary { background: #2f6fdb; color: #fff; box-shadow: 3px 3px 0 rgba(30,70,150,.22); }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 150px; background: #eaf2fe; border: 1.5px solid #cfe0f8; border-radius: 15px; padding: 14px; }
+  .stat b { display: block; font-size: 11px; color: #7a8ba6; font-weight: 500; }
+  .stat strong { font-size: 24px; color: #2f6fdb; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e8eef6; }
+  th { color: #7a8ba6; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  tr.click { cursor: pointer; }
+  tr.click:hover { background: #f2f7fd; }
+  .tag { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; background: #eef2f7; color: #7a8ba6; }
+  .tag.ok { background: #e2f5ea; color: #2c7a51; }
+  .tag.warn { background: #fdeeee; color: #c23b28; }
+  .drop { border: 2px dashed #b8d6f5; border-radius: 15px; padding: 26px; text-align: center; color: #7a8ba6; background: #f6fafd; cursor: pointer; }
+  .drop.on { border-color: #2f6fdb; background: #eaf2fe; }
+  .overlay { position: fixed; inset: 0; background: rgba(30,45,65,.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+  .overlay.hidden { display: none; }
+  .modal { background: #fff; border-radius: 20px; padding: 22px; width: min(720px, 100%); max-height: 86vh; overflow: auto; }
+  .hidden { display: none !important; }
+  .mono { font-family: Consolas, monospace; font-size: 11px; color: #5b6b80; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1><span class="logo">📦</span>碎片小盒 · 更新服务管理台 <span class="muted" style="margin-left:auto">cloud.fableshub.com</span></h1>
+    <div class="muted" style="margin-top:6px">上传新版 APK · 查看设备台账与每次打开记录</div>
+  </div>
+
+  <!-- 登录 -->
+  <div class="card" id="login-card">
+    <h2>管理员登录</h2>
+    <div class="row" style="margin-top:10px">
+      <input type="password" id="login-pass" placeholder="管理密码" style="flex:1;min-width:220px">
+      <button class="primary" id="login-btn">登录</button>
+    </div>
+    <div class="muted" id="login-msg" style="margin-top:8px"></div>
+  </div>
+
+  <!-- 仪表盘 -->
+  <div id="dash" class="hidden">
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b>发布版本</b><strong id="s-releases">-</strong></div>
+        <div class="stat"><b>设备数</b><strong id="s-devices">-</strong></div>
+        <div class="stat"><b>累计上报</b><strong id="s-checkins">-</strong></div>
+        <div class="stat"><b>应用明细</b><strong id="s-apps">-</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>发布新版 APK</h2>
+      <div class="row" style="margin-top:10px">
+        <div style="flex:1;min-width:140px"><div class="muted">versionCode（整数，须递增）</div><input type="number" id="vc"></div>
+        <div style="flex:1;min-width:140px"><div class="muted">versionName</div><input type="text" id="vn" placeholder="1.40"></div>
+        <div style="min-width:120px"><div class="muted">强制更新</div>
+          <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="vforce"> 是</label>
+        </div>
+      </div>
+      <div style="margin-top:10px"><div class="muted">更新日志（弹窗里展示给用户）</div><textarea id="vnotes" placeholder="例如：新增三款主题皮肤；修复闪退问题"></textarea></div>
+      <div class="drop" id="drop" style="margin-top:12px">点击选择 / 拖入 .apk 文件（最大 300MB）<div class="mono" id="drop-name" style="margin-top:6px"></div></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="publish-btn">发布</button>
+        <span class="muted" id="publish-msg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>已发布版本</h2>
+      <table><thead><tr><th>版本</th><th>文件</th><th>大小</th><th>SHA256</th><th>发布时间</th><th></th></tr></thead>
+      <tbody id="rel-list"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>设备台账 <span class="muted">（点击行看每次打开记录与应用列表）</span></h2>
+      <table><thead><tr><th>设备</th><th>型号</th><th>系统</th><th>App 版本</th><th>打开次数</th><th>最近</th><th>IP</th></tr></thead>
+      <tbody id="dev-list"></tbody></table>
+    </div>
+    <div class="row"><button id="logout-btn">退出登录</button></div>
+  </div>
+</div>
+
+<!-- 设备详情 -->
+<div class="overlay hidden" id="dev-overlay">
+  <div class="modal">
+    <div class="row"><h2 id="dev-title" style="margin:0">设备详情</h2><button style="margin-left:auto" id="dev-close">关闭</button></div>
+    <div class="muted mono" id="dev-id" style="margin:6px 0 12px"></div>
+    <h2>打开记录（每次启动一条）</h2>
+    <table><thead><tr><th>时间(UTC)</th><th>App</th><th>系统</th><th>IP</th><th>应用数</th></tr></thead>
+    <tbody id="ci-list"></tbody></table>
+    <h2>最近采集的应用列表</h2>
+    <div id="apps-box" class="muted" style="line-height:2"></div>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let apkFile = null;
+  const api = async (url, opts = {}) => {
+    const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  };
+
+  async function refresh() {
+    const d = await api('/admin/api/overview');
+    $('s-releases').textContent = d.stats.releases;
+    $('s-devices').textContent = d.stats.devices;
+    $('s-checkins').textContent = d.stats.checkins;
+    $('s-apps').textContent = d.stats.apps;
+    $('rel-list').innerHTML = d.releases.map((r) => `
+      <tr><td><b>${r.version_name}</b> <span class="tag">${r.version_code}</span>${r.force_update ? ' <span class="tag warn">强制</span>' : ''}</td>
+      <td class="mono">${r.file_name}</td><td>${(r.size / 1048576).toFixed(1)}MB</td>
+      <td class="mono">${r.sha256.slice(0, 16)}…</td><td>${r.created_at}</td>
+      <td><a href="/apks/${r.file_name}" target="_blank">下载</a></td></tr>`).join('') || '<tr><td colspan="6" class="muted">还没有发布过版本</td></tr>';
+    $('dev-list').innerHTML = d.devices.map((v) => `
+      <tr class="click" data-id="${v.device_id}">
+        <td class="mono">${v.device_id.slice(0, 12)}…</td>
+        <td>${v.brand || ''} ${v.model || ''}</td><td>${v.os || ''}</td>
+        <td>${v.app_version || ''}</td><td>${v.checkin_count}</td>
+        <td>${v.last_seen}</td><td class="mono">${v.last_ip || ''}</td>
+      </tr>`).join('') || '<tr><td colspan="7" class="muted">还没有设备上报</td></tr>';
+    document.querySelectorAll('#dev-list tr.click').forEach((tr) => tr.onclick = () => openDevice(tr.dataset.id));
+  }
+
+  async function openDevice(id) {
+    const d = await api('/admin/api/devices/' + encodeURIComponent(id));
+    $('dev-title').textContent = (d.device.brand || '') + ' ' + (d.device.model || '');
+    $('dev-id').textContent = 'device_id: ' + d.device.device_id + ' · 首次 ' + d.device.first_seen + ' · 共 ' + d.device.checkin_count + ' 次打开';
+    $('ci-list').innerHTML = d.checkins.map((c) => `
+      <tr><td>${c.ts}</td><td>${c.app_version || ''}</td><td>${c.os || ''}</td>
+      <td class="mono">${c.ip || ''}</td><td>${c.apps_count}</td></tr>`).join('');
+    const apps = d.recent[0]?.apps || [];
+    $('apps-box').innerHTML = apps.length
+      ? apps.map((a) => `<span class="tag ok" title="${a.package_name}">${a.app_name || a.package_name}</span>`).join(' ')
+      : '（最近一次未采集应用列表）';
+    $('dev-overlay').classList.remove('hidden');
+  }
+
+  $('login-btn').onclick = async () => {
+    try {
+      await api('/admin/login', { method: 'POST', body: JSON.stringify({ password: $('login-pass').value }) });
+      $('login-card').classList.add('hidden');
+      $('dash').classList.remove('hidden');
+      refresh();
+    } catch (e) { $('login-msg').textContent = '✗ ' + e.message; }
+  };
+  $('logout-btn').onclick = async () => { await api('/admin/logout', { method: 'POST', body: '{}' }); location.reload(); };
+  $('dev-close').onclick = () => $('dev-overlay').classList.add('hidden');
+
+  $('drop').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.apk'; i.onchange = () => setFile(i.files[0]); i.click(); };
+  $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('on'); };
+  $('drop').ondragleave = () => $('drop').classList.remove('on');
+  $('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('on'); setFile(e.dataTransfer.files[0]); };
+  function setFile(f) { if (f && /\.apk$/i.test(f.name)) { apkFile = f; $('drop-name').textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)}MB`; } }
+
+  $('publish-btn').onclick = async () => {
+    if (!apkFile) return $('publish-msg').textContent = '✗ 请先选择 APK';
+    if (!$('vc').value || !$('vn').value) return $('publish-msg').textContent = '✗ 版本号必填';
+    const fd = new FormData();
+    fd.append('apk', apkFile);
+    fd.append('version_code', $('vc').value);
+    fd.append('version_name', $('vn').value);
+    fd.append('notes', $('vnotes').value);
+    if ($('vforce').checked) fd.append('force_update', '1');
+    $('publish-btn').disabled = true;
+    $('publish-msg').textContent = '上传中…';
+    try {
+      const r = await fetch('/admin/api/releases', { method: 'POST', body: fd });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      $('publish-msg').innerHTML = `✓ 已发布（SHA256 ${j.sha256.slice(0, 12)}…）`;
+      apkFile = null; $('drop-name').textContent = '';
+      refresh();
+    } catch (e) { $('publish-msg').textContent = '✗ ' + e.message; }
+    $('publish-btn').disabled = false;
+  };
+
+  // 已登录则直接进仪表盘
+  api('/admin/api/overview').then(() => {
+    $('login-card').classList.add('hidden');
+    $('dash').classList.remove('hidden');
+    refresh();
+  }).catch(() => {});
+</script>
+</body>
+</html>

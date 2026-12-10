@@ -230,6 +230,7 @@ try {
     await evalExpr(cdp, `(() => {
       if (window.__muyu && window.__muyu.closeOfflinePopup) window.__muyu.closeOfflinePopup();
       const ov = document.getElementById('muyu-overlay'); if (ov) ov.classList.add('hidden');
+      if (window.__update) window.__update.setEnabled(false);   // 关更新检查：默认开会真发请求，破坏"零外部请求"断言
       return true;
     })()`);
     await sleep(300);
@@ -2560,6 +2561,77 @@ try {
       { home: muyuHome, afterTick: muyuTick, after: muyuAfter, persist: muyuPersist, offline: { grant: off, ui: offUi, totalAfter: offTotal, small: offSmall, closed: offClosed } }, { screenshots: [muyuShot] });
   } catch (e) {
     record('muyu', 'muyu', '电子木鱼', 'FAIL', { error: String(e) });
+  }
+
+  /* ── update（2026-12-10 自建更新服务：静默上报/更新弹窗/每日一次/开关即零请求） ── */
+  try {
+    await evalExpr(cdp, 'window.__gamebox.showView("hub")');
+    // ① 关闭状态：checkNow 跳过、零 fetch
+    const offState = await evalExpr(cdp, `(() => {
+      window.__fetchCalls = 0;
+      const orig = window.fetch;
+      window.__origFetch = orig;
+      window.fetch = (...a) => { window.__fetchCalls++; return orig(...a); };
+      return window.__update.checkNow().then((r) => ({ r, calls: window.__fetchCalls }));
+    })()`);
+    // ② mock fetch：捕获上报载荷 + 假装服务端给了新版
+    const mockFlow = await evalExpr(cdp, `(() => {
+      window.__update._live.dismissVersion = 0; window.__update._live.dismissDate = '';
+      window.__update._live.enabled = true;
+      window.__captured = null;
+      window.fetch = (url, opts) => {
+        window.__captured = { url: String(url), body: JSON.parse(opts.body) };
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, update: {
+          available: true, version_code: 999, version_name: '9.99', notes: '测试更新日志',
+          url: 'https://cloud.fableshub.com/apks/fake.apk', sha256: 'a'.repeat(64), size: 12345678, force: false } }) });
+      };
+      return window.__update.checkNow(true);
+    })()`);
+    await sleep(150);
+    const dialog1 = await evalExpr(cdp, `(() => {
+      const ov = document.getElementById('upd-overlay');
+      return { open: !ov.classList.contains('hidden'),
+        title: document.getElementById('upd-title').textContent,
+        notes: document.getElementById('upd-notes').textContent };
+    })()`);
+    const captured = await evalExpr(cdp, 'window.__captured');
+    // ③ 「暂不」→ 今日同版本自动提醒不再弹（手动「立即检查」不受限，故此处用自动语义）
+    await evalExpr(cdp, `document.getElementById('upd-later').click()`);
+    const dialog2 = await evalExpr(cdp, `(() => {
+      const closed = document.getElementById('upd-overlay').classList.contains('hidden');
+      return window.__update.checkNow().then((r) => ({
+        closed, again: r, reopen: !document.getElementById('upd-overlay').classList.contains('hidden'),
+      }));
+    })()`);
+    // ④ 跨天（回拨日期）→ 再弹
+    const dialog3 = await evalExpr(cdp, `(() => {
+      window.__update._live.dismissDate = '2000-01-01';
+      return window.__update.checkNow().then(() => ({
+        reopen: !document.getElementById('upd-overlay').classList.contains('hidden'),
+      }));
+    })()`);
+    // ⑤ 「立即更新」→ 跳下载链接
+    const jump = await evalExpr(cdp, `(() => {
+      let opened = null;
+      window.open = (u) => { opened = u; return null; };
+      document.getElementById('upd-now').click();
+      return { opened, closed: document.getElementById('upd-overlay').classList.contains('hidden') };
+    })()`);
+    // ⑥ 载荷结构（P1 设备信息；apps 留空待 P2）
+    const pl = await evalExpr(cdp, `window.__update.payload()`);
+    await evalExpr(cdp, 'window.fetch = window.__origFetch');
+    const updOk = offState.r.skipped === true && offState.calls === 0
+      && mockFlow.update === true && dialog1.open && dialog1.title.includes('9.99') && dialog1.notes === '测试更新日志'
+      && captured && /\/api\/checkin$/.test(captured.url) && captured.body.version_code === 14
+      && !!captured.body.device_id && Array.isArray(captured.body.apps)
+      && dialog2.closed && dialog2.reopen === false
+      && dialog3.reopen === true
+      && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
+      && pl.version_code === 14 && pl.apps.length === 0 && /^Android/.test(pl.os);
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新跳下载', updOk ? 'PASS' : 'FAIL',
+      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, payload: pl });
+  } catch (e) {
+    record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });
   }
 
   /* ── guardian（未成年人保护模式：设密两遍/开关隐藏/错密码拒退/退出清密/重启持久） ── */

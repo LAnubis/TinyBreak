@@ -1,0 +1,284 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  碎片小盒 TinyBreak · 自建更新服务（P1 · 2026-12-10）
+ * ═══════════════════════════════════════════════════════════════
+ *  职责：
+ *  · POST /api/checkin    设备每次启动上报（append-only 流水）+ 回包告知新版
+ *  · GET  /api/latest     版本清单（备用）
+ *  · /apks/*.apk          安装包下载（Nginx 也可直连磁盘，这里兜底）
+ *  · /admin               管理后台（传 APK / 设备台账 / 上报时间线）
+ *
+ *  运行：ADMIN_PASSWORD=xxx node server.js（端口 PORT，缺省 3000）
+ *  数据：data/update.db（SQLite 单文件）+ data/apks/（安装包）
+ */
+'use strict';
+
+const express = require('express');
+const multer = require('multer');
+const crypto = require('crypto');
+const path = require('path');
+const fs = require('fs');
+/* 零原生依赖：Node 内置 sqlite（Node 22+/24；无需 node-gyp 编译） */
+const { DatabaseSync } = require('node:sqlite');
+
+const PORT = Number(process.env.PORT || 3000);
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const DATA_DIR = path.join(__dirname, 'data');
+const APK_DIR = path.join(DATA_DIR, 'apks');
+const DB_PATH = path.join(DATA_DIR, 'update.db');
+const COOKIE = 'tb_admin';
+const RETENTION_DAYS = Number(process.env.RETENTION_DAYS || 90);
+
+fs.mkdirSync(APK_DIR, { recursive: true });
+const db = new DatabaseSync(DB_PATH);
+db.exec('PRAGMA journal_mode = WAL');
+
+/* ── 数据模型（4 表） ──────────────────────────────────────────
+   releases    你每传一次 APK 一行
+   devices     一台设备一行（冗余最新信息便于列表）
+   checkins    每次打开 App 一行流水（append-only，用户要求的"同设备多条"）
+   device_apps 每次 checkin 的已装应用明细（挂 checkin_id）           */
+db.exec(`
+CREATE TABLE IF NOT EXISTS releases (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  version_code INTEGER NOT NULL UNIQUE,
+  version_name TEXT NOT NULL,
+  notes TEXT DEFAULT '',
+  file_name TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  force_update INTEGER DEFAULT 0,
+  created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS devices (
+  device_id TEXT PRIMARY KEY,
+  first_seen TEXT DEFAULT (datetime('now')),
+  last_seen TEXT DEFAULT (datetime('now')),
+  brand TEXT, model TEXT, os TEXT, locale TEXT,
+  app_version TEXT, app_version_code INTEGER,
+  last_ip TEXT, checkin_count INTEGER DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS checkins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  device_id TEXT NOT NULL,
+  ts TEXT DEFAULT (datetime('now')),
+  app_version TEXT, app_version_code INTEGER,
+  os TEXT, brand TEXT, model TEXT, locale TEXT, screen TEXT,
+  ip TEXT, apps_count INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS device_apps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  checkin_id INTEGER NOT NULL,
+  package_name TEXT NOT NULL,
+  app_name TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_checkins_device ON checkins(device_id, ts DESC);
+CREATE INDEX IF NOT EXISTS idx_apps_checkin ON device_apps(checkin_id);
+`);
+
+const latestRelease = db.prepare(
+  `SELECT * FROM releases ORDER BY version_code DESC LIMIT 1`
+);
+const upsertDevice = db.prepare(`
+  INSERT INTO devices (device_id, brand, model, os, locale, app_version, app_version_code, last_ip, checkin_count)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
+  ON CONFLICT(device_id) DO UPDATE SET
+    last_seen = datetime('now'), brand = excluded.brand, model = excluded.model, os = excluded.os,
+    locale = excluded.locale, app_version = excluded.app_version, app_version_code = excluded.app_version_code,
+    last_ip = excluded.last_ip, checkin_count = checkin_count + 1
+`);
+const insertCheckin = db.prepare(`
+  INSERT INTO checkins (device_id, app_version, app_version_code, os, brand, model, locale, screen, ip, apps_count)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`);
+const insertApp = db.prepare(`INSERT INTO device_apps (checkin_id, package_name, app_name) VALUES (?, ?, ?)`);
+
+/* ── 管理端鉴权：静态 HMAC Cookie（改密码即失效） ── */
+const TOKEN = crypto.createHmac('sha256', 'tinybreak-salt').update(ADMIN_PASSWORD).digest('hex');
+function adminAuth(req, res, next) {
+  if (req.cookies[COOKIE] === TOKEN) return next();
+  return res.status(401).json({ ok: false, error: '未登录' });
+}
+function parseCookies(req, res, next) {
+  req.cookies = {};
+  (req.headers.cookie || '').split(';').forEach((p) => {
+    const i = p.indexOf('=');
+    if (i > 0) req.cookies[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
+  });
+  next();
+}
+
+/* ── 简易限流（每 IP 每分钟 60 次） ── */
+const hits = new Map();
+function rateLimit(req, res, next) {
+  const ip = req.ip || 'x';
+  const now = Date.now();
+  const bucket = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  bucket.push(now);
+  hits.set(ip, bucket);
+  if (bucket.length > 60) return res.status(429).json({ ok: false, error: '太频繁' });
+  next();
+}
+
+const app = express();
+app.set('trust proxy', true);
+app.use(express.json({ limit: '1mb' }));
+app.use(parseCookies);
+app.use('/admin', express.static(path.join(__dirname, 'public')));
+app.use('/apks', express.static(APK_DIR, { maxAge: '7d', immutable: true }));
+
+/* ═══ 1. 设备上报（App 端唯一接口：上报 + 查新版，二合一） ═══ */
+app.post('/api/checkin', rateLimit, (req, res) => {
+  const b = req.body || {};
+  const deviceId = String(b.device_id || '').slice(0, 80);
+  if (!deviceId) return res.status(400).json({ ok: false, error: '缺少 device_id' });
+
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const row = {
+    device_id: deviceId,
+    brand: String(b.brand || '').slice(0, 60),
+    model: String(b.model || '').slice(0, 60),
+    os: String(b.os || '').slice(0, 60),
+    locale: String(b.locale || '').slice(0, 20),
+    app_version: String(b.app_version || '').slice(0, 20),
+    app_version_code: Number(b.version_code || 0) | 0,
+    screen: String(b.screen || '').slice(0, 20),
+    ip,
+  };
+  const apps = Array.isArray(b.apps) ? b.apps.slice(0, 2000) : [];
+
+  const tx = () => {
+    db.exec('BEGIN');
+    try {
+      upsertDevice.run(row.device_id, row.brand, row.model, row.os, row.locale, row.app_version, row.app_version_code, ip);
+      const { lastInsertRowid } = insertCheckin.run(row.device_id, row.app_version, row.app_version_code, row.os, row.brand, row.model, row.locale, row.screen, ip, apps.length);
+      for (const a of apps) {
+        insertApp.run(lastInsertRowid, String(a.pkg || '').slice(0, 120), String(a.name || '').slice(0, 120));
+      }
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
+  };
+  tx();
+
+  // 回包：有无新版（仅版本落后时给）
+  const rel = latestRelease.get();
+  const update = rel && rel.version_code > row.app_version_code
+    ? {
+        available: true,
+        version_code: rel.version_code,
+        version_name: rel.version_name,
+        notes: rel.notes,
+        url: `${req.protocol}://${req.get('host')}/apks/${rel.file_name}`,
+        sha256: rel.sha256,
+        size: rel.size,
+        force: !!rel.force_update,
+      }
+    : null;
+  res.json({ ok: true, update });
+});
+
+/* ═══ 2. 版本清单（备用） ═══ */
+app.get('/api/latest', rateLimit, (req, res) => {
+  const rel = latestRelease.get();
+  if (!rel) return res.json({ ok: true, update: null });
+  res.json({
+    ok: true,
+    update: {
+      version_code: rel.version_code,
+      version_name: rel.version_name,
+      notes: rel.notes,
+      url: `${req.protocol}://${req.get('host')}/apks/${rel.file_name}`,
+      sha256: rel.sha256,
+      size: rel.size,
+      force: !!rel.force_update,
+    },
+  });
+});
+
+/* ═══ 3. 管理后台 API ═══ */
+app.post('/admin/login', (req, res) => {
+  const pass = String((req.body || {}).password || '');
+  const ok = crypto.timingSafeEqual(
+    Buffer.from(crypto.createHmac('sha256', 'tinybreak-salt').update(pass).digest('hex')),
+    Buffer.from(TOKEN)
+  );
+  if (!ok) return res.status(401).json({ ok: false, error: '密码错误' });
+  res.setHeader('Set-Cookie', `${COOKIE}=${TOKEN}; HttpOnly; Path=/; SameSite=Strict; Max-Age=2592000`);
+  res.json({ ok: true });
+});
+app.post('/admin/logout', adminAuth, (req, res) => {
+  res.setHeader('Set-Cookie', `${COOKIE}=; HttpOnly; Path=/; Max-Age=0`);
+  res.json({ ok: true });
+});
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: APK_DIR,
+    filename: (req, file, cb) => {
+      const safe = String(file.originalname || 'app.apk').replace(/[^\w.\-]/g, '_');
+      cb(null, safe);
+    },
+  }),
+  limits: { fileSize: 300 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => cb(null, /\.apk$/i.test(file.originalname || '')),
+});
+
+app.post('/admin/api/releases', adminAuth, upload.single('apk'), (req, res) => {
+  try {
+    const f = req.file;
+    if (!f) return res.status(400).json({ ok: false, error: '缺少 .apk 文件' });
+    const sha256 = crypto.createHash('sha256').update(fs.readFileSync(f.path)).digest('hex');
+    const versionCode = Number(req.body.version_code) | 0;
+    const versionName = String(req.body.version_name || '').slice(0, 30);
+    if (!versionCode || !versionName) return res.status(400).json({ ok: false, error: 'version_code / version_name 必填' });
+    db.prepare(`
+      INSERT INTO releases (version_code, version_name, notes, file_name, size, sha256, force_update)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(version_code) DO UPDATE SET
+        version_name = excluded.version_name, notes = excluded.notes,
+        file_name = excluded.file_name, size = excluded.size, sha256 = excluded.sha256,
+        force_update = excluded.force_update, created_at = datetime('now')
+    `).run(versionCode, versionName, String(req.body.notes || '').slice(0, 2000),
+      f.filename, f.size, sha256, req.body.force_update ? 1 : 0);
+    res.json({ ok: true, sha256, file: f.filename, size: f.size });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e.message || e) });
+  }
+});
+
+app.get('/admin/api/overview', adminAuth, (req, res) => {
+  const releases = db.prepare(`SELECT * FROM releases ORDER BY version_code DESC LIMIT 20`).all();
+  const devices = db.prepare(`SELECT * FROM devices ORDER BY last_seen DESC LIMIT 200`).all();
+  const stats = {
+    releases: db.prepare(`SELECT COUNT(*) c FROM releases`).get().c,
+    devices: db.prepare(`SELECT COUNT(*) c FROM devices`).get().c,
+    checkins: db.prepare(`SELECT COUNT(*) c FROM checkins`).get().c,
+    apps: db.prepare(`SELECT COUNT(*) c FROM device_apps`).get().c,
+  };
+  res.json({ ok: true, releases, devices, stats });
+});
+
+app.get('/admin/api/devices/:id', adminAuth, (req, res) => {
+  const dev = db.prepare(`SELECT * FROM devices WHERE device_id = ?`).get(req.params.id);
+  if (!dev) return res.status(404).json({ ok: false, error: '设备不存在' });
+  const checkins = db.prepare(`SELECT * FROM checkins WHERE device_id = ? ORDER BY ts DESC LIMIT 100`).all(req.params.id);
+  // 应用明细：只取最近 3 次 checkin（防爆），并算与上一次的增减
+  const detailed = checkins.slice(0, 3).map((c) => ({
+    ...c,
+    apps: db.prepare(`SELECT package_name, app_name FROM device_apps WHERE checkin_id = ? ORDER BY app_name`).all(c.id),
+  }));
+  res.json({ ok: true, device: dev, checkins, recent: detailed });
+});
+
+/* ── 流水清理（启动时 + 每 24h）：明细只留 N 天，devices 档案保留 ── */
+function cleanup() {
+  try {
+    const n = db.prepare(`DELETE FROM device_apps WHERE checkin_id IN (SELECT id FROM checkins WHERE ts < datetime('now', ?))`).run(`-${RETENTION_DAYS} days`);
+    const m = db.prepare(`DELETE FROM checkins WHERE ts < datetime('now', ?)`).run(`-${RETENTION_DAYS} days`);
+    if (m.changes) console.log(`[cleanup] 清理 ${m.changes} 条过期流水 / ${n.changes} 条应用明细`);
+  } catch (e) { console.error('[cleanup]', e.message); }
+}
+cleanup();
+setInterval(cleanup, 24 * 3600 * 1000);
+
+app.listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（管理后台 /admin）`));

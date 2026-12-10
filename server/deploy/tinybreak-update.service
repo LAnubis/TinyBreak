@@ -1,0 +1,16 @@
+[Unit]
+Description=TinyBreak Update Server (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/tinybreak-update
+ExecStart=/usr/bin/node server.js
+Environment=PORT=3000
+EnvironmentFile=/etc/tinybreak-update/env
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
