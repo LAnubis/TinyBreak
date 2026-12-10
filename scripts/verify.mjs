@@ -2530,6 +2530,21 @@ try {
     })()`);
     const dfTypes = await evalExpr(cdp, 'window.__daofa.types()');
     const dfAudit = await evalExpr(cdp, 'window.__daofa.distractorAudit(50)');
+    // Boss 混合题型结构（挖空/排序/快答各 1）
+    const dfBossStruct = await evalExpr(cdp, `(() => { const b = window.__daofa.boss(window.DaofaPack.units[0].lessons[0].id); return { n: b.length, types: b.map((x) => x.type) }; })()`);
+    // 间隔复习：答错 reviewAt 未来 + stage=1；复习答对升级 stage（1→2 天）
+    const dfReview = await evalExpr(cdp, `(() => {
+      const qid = window.DaofaPack.questions[3].id;
+      window.__daofa.startCloze(qid);
+      window.__daofa.answerCorrect();
+      window.__daofa.answerWrong();
+      const p1 = window.__daofa.state.progress[qid];
+      const afterWrong = { future: p1.reviewAt > Date.now(), stage: p1.reviewStage };
+      window.__daofa.startCloze(qid);
+      window.__daofa.answerCorrect();
+      const p2 = window.__daofa.state.progress[qid];
+      return { afterWrong, afterCorrectStage: p2.reviewStage };
+    })()`);
     // Boss 通关发币（测试接口直驱，规避导航状态残留）
     const dfBossW0 = await evalExpr(cdp, 'window.Coins.state.wallet');
     await evalExpr(cdp, 'window.__daofa.startBoss(window.DaofaPack.units[0].lessons[0].id)');
@@ -2553,10 +2568,12 @@ try {
       && dfWrong.wrong === true
       && dfTypes.every((t) => t.ok)
       && dfAudit.bad === 0
+      && dfBossStruct.n === 3 && dfBossStruct.types.includes('cloze') && dfBossStruct.types.includes('order') && dfBossStruct.types.includes('quiz')
+      && dfReview.afterWrong.future === true && dfReview.afterWrong.stage === 1 && dfReview.afterCorrectStage === 2
       && dfBossType === 'boss' && dfBoss.cleared >= 1 && dfBoss.coins > 0
       && dfPersist.frag >= 1;
-    record('daofa', 'daofa', '道法背诵闯关：数据完整性(3/10/20/46/22)/入口菜单/课程地图/挖空递进 5 级入盒/答错错题本/四题型自检/干扰项审计/Boss 通关发币/持久化', dfOk ? 'PASS' : 'FAIL',
-      { entry: dfEntry, pack: dfPack, map: dfMap, cloze: dfCloze, wrong: dfWrong, types: dfTypes, audit: dfAudit, boss: dfBoss, persist: dfPersist });
+    record('daofa', 'daofa', '道法背诵闯关：数据完整性(3/10/20/46/22)/入口菜单/课程地图/挖空递进 5 级入盒/答错错题本/四题型自检/干扰项审计/Boss 混合题型(挖空·排序·快答)/1-2-7 天间隔复习/Boss 通关发币/持久化', dfOk ? 'PASS' : 'FAIL',
+      { entry: dfEntry, pack: dfPack, map: dfMap, cloze: dfCloze, wrong: dfWrong, types: dfTypes, audit: dfAudit, bossStruct: dfBossStruct, review: dfReview, boss: dfBoss, persist: dfPersist });
   } catch (e) {
     record('daofa', 'daofa', '道法背诵闯关', 'FAIL', { error: String(e) });
   }

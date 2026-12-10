@@ -57,7 +57,7 @@
     if (window.Coins.commitStats) window.Coins.commitStats();
   }
   function prog(qid) {
-    if (!S.progress[qid]) S.progress[qid] = { lv: 0, stars: 0, wrong: 0, last: 0 };
+    if (!S.progress[qid]) S.progress[qid] = { lv: 0, stars: 0, wrong: 0, last: 0, reviewAt: 0, reviewStage: 0 };
     return S.progress[qid];
   }
   function fragmentCount() { return Object.values(S.progress).filter((p) => p.lv >= 5).length; }
@@ -71,6 +71,19 @@
   function tokenize(text) { return text.split(/([。，、；：！？])/).filter((s) => s.length); }
   function kwCandidates(text) { return tokenize(text).filter((t) => t.length > 1 && !/^[。，、；：！？]$/.test(t) && isKw(t)); }
   function addToWrong(qid) { if (!S.wrong.includes(qid)) S.wrong.unshift(qid); if (S.wrong.length > 200) S.wrong = S.wrong.slice(0, 200); }
+  const DAY = 86400000;
+  // 答错：重置间隔为第 1 档（1 天后复习），入错题本
+  function markWrong(qid) { const p = prog(qid); p.wrong++; p.reviewStage = 1; p.reviewAt = Date.now() + CONFIG.reviewGap[0] * DAY; addToWrong(qid); }
+  // 答对：间隔升级（1→2→7 天）；满 3 档或已入盒（lv≥5）移出错题本
+  function markCorrect(qid) {
+    S.stats.correct++;
+    const p = prog(qid);
+    if (S.wrong.includes(qid)) {
+      p.reviewStage = (p.reviewStage | 0) + 1;
+      if (p.reviewStage >= 3 || p.lv >= 5) S.wrong = S.wrong.filter((id) => id !== qid);
+      else p.reviewAt = Date.now() + CONFIG.reviewGap[Math.min(p.reviewStage - 1, 2)] * DAY;
+    }
+  }
 
   /* ── 题型生成 ── */
   // 挖空：把题拆成 point → token，选 30%/60%/80% 候选关键词挖掉
@@ -125,11 +138,20 @@
     const right = shuffle(picked.map((q) => ({ id: q.id, text: q.point })));
     return { left, right, pairs: picked.length };
   }
-  // Boss：随机抽本课 3 题（当前为快答题；混合题型后续轮次丰富）
+  // Boss：每课随机 3 题，混合题型（挖空/排序/快答各 1）
   function makeBoss(lessonId) {
     const lessonQ = QS.filter((q) => `u${q.unitNo}l${q.lessonNo}` === lessonId);
-    const picked = pickN(lessonQ, CONFIG.bossQuestions);
-    return picked.map((q) => ({ type: 'quiz', qid: q.id, data: makeQuiz(q), done: false, right: false }));
+    const pool = lessonQ.length ? lessonQ : QS;
+    const orderable = pool.filter((q) => q.points.length >= 2);
+    const q1 = pickN(pool, 1)[0];
+    const q2 = (orderable.length ? pickN(orderable, 1)[0] : q1);
+    const rest = pool.filter((q) => q.id !== q1.id && q.id !== q2.id);
+    const q3 = rest.length ? pickN(rest, 1)[0] : (pool.find((q) => q.id !== q1.id) || q1);
+    return [
+      { type: 'cloze', qid: q1.id, data: makeCloze(q1, 3), fills: [], curBlank: 0, done: false, right: false },
+      { type: 'order', qid: q2.id, data: makeOrder(q2), picks: [], curBlank: 0, done: false, right: false },
+      { type: 'quiz', qid: q3.id, data: makeQuiz(q3), done: false, right: false },
+    ];
   }
 
   /* ── 导航状态 ── */
@@ -238,10 +260,16 @@
   function cnNo(n) { return '壹贰叁肆伍陆柒捌玖拾'[n - 1] || n; }
   function findSection(id) { for (const u of UNITS) for (const l of u.lessons) for (const s of l.sections) if (s.id === id) return s; return null; }
 
-  /* ── 复习队列 ── */
+  /* ── 复习队列（1/2/7 天间隔） ── */
   function todayReview() {
+    const now = Date.now();
     const qids = [];
-    for (const id of S.wrong) if (!qids.includes(id)) qids.push(id);
+    // 到期的错题（reviewAt ≤ now）
+    for (const id of S.wrong) {
+      const p = S.progress[id];
+      if (p && (p.reviewAt | 0) <= now) qids.push(id);
+    }
+    // 未掌握题（lv 1~4，作为背诵进行中的巩固）
     for (const id of Object.keys(S.progress)) {
       const p = S.progress[id];
       if (p.lv > 0 && p.lv < 5 && !qids.includes(id)) qids.push(id);
@@ -316,7 +344,7 @@
     if (run.level === 1) {
       paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai">${q.points.map((pt) => `<span class="pt">${pt}</span>`).join('')}</div>`;
     } else if (run.level === 4) {
-      paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai">${q.points.map((pt) => `<span class="pt">${skeleton(pt)}</span>`).join('')}</div>`;
+      paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai">${q.points.map((pt, i) => `<span class="pt">${i + 1}. ${skeleton(pt)}</span>`).join('')}</div>`;
     } else if (run.level === 5) {
       paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai" style="color:#8a7a5c">心中默背全文，然后点下方核对</div>`;
     } else {
@@ -357,7 +385,7 @@
   function skeleton(pt) {
     const toks = tokenize(pt).filter((t) => t.length > 1 && !/^[。，、；：！？]$/.test(t));
     const head = toks.find((t) => isKw(t));
-    return head ? `${head.slice(0, 2)}…… ` : '…… ';
+    return head ? `${head.slice(0, 4)}……` : '……';
   }
   function ladderHtml(lv) {
     const names = ['熟读', '挖 30%', '挖 60%', '骨架', '默写'];
@@ -382,11 +410,12 @@
     p.lv = run.level; p.last = Date.now();
     if (run.level >= 5) { p.stars = Math.min(3, p.stars + 1); }
     else p.stars = Math.max(p.stars, Math.round(run.level / 5 * 3));
-    if (S.wrong.includes(run.qid)) S.wrong = S.wrong.filter((id) => id !== run.qid);
+    S.stats.answered++;
+    markCorrect(run.qid);
     save();
     backToNav();
   }
-  function clozeForgot() { addToWrong(run.qid); const p = prog(run.qid); p.wrong++; save(); backToNav(); }
+  function clozeForgot() { markWrong(run.qid); save(); backToNav(); }
   function clozeSubmit() {
     const q = Q_BY_ID.get(run.qid);
     const blanks = run.data.blanks;
@@ -396,9 +425,8 @@
     const wrongIdx = [];
     for (let i = 0; i < blanks.length; i++) if (run.fills[i] !== blanks[i]) { allRight = false; wrongIdx.push(i); }
     if (allRight) {
-      S.stats.correct++;
+      markCorrect(run.qid);
       p.lv = run.level; p.last = Date.now(); p.stars = Math.max(p.stars, Math.round(run.level / 5 * 3));
-      if (S.wrong.includes(run.qid)) S.wrong = S.wrong.filter((id) => id !== run.qid);
       save();
       window.__gamebox && window.__gamebox.showToast('✓ 全对！进入下一级');
       run.level = Math.min(5, run.level + 1);
@@ -406,7 +434,7 @@
       run.curBlank = 0; run.fills = [];
       renderGame();
     } else {
-      p.wrong++; addToWrong(run.qid); save();
+      markWrong(run.qid); save();
       // 标红错空 + 重试
       run.tries++;
       run.data.wrongIdx = wrongIdx;
@@ -445,11 +473,10 @@
     S.stats.answered++;
     const right = run.orderPicks.join() === run.data.ordered.join();
     if (right) {
-      S.stats.correct++;
+      markCorrect(run.qid);
       const p = prog(run.qid); p.stars = Math.min(3, p.stars + 1); p.last = Date.now(); p.lv = Math.max(p.lv, 1);
-      if (S.wrong.includes(run.qid)) S.wrong = S.wrong.filter((id) => id !== run.qid);
       save(); window.__gamebox && window.__gamebox.showToast('✓ 顺序正确，碎片 +1');
-    } else { addToWrong(run.qid); save(); window.__gamebox && window.__gamebox.showToast('✗ 顺序不对，再排一次'); }
+    } else { markWrong(run.qid); save(); window.__gamebox && window.__gamebox.showToast('✗ 顺序不对，再排一次'); }
     backToNav();
   }
 
@@ -484,10 +511,9 @@
     S.stats.answered++;
     const right = opt === run.data.answer;
     if (right) {
-      S.stats.correct++;
+      markCorrect(run.qid);
       const p = prog(run.qid); p.stars = Math.min(3, p.stars + 1); p.lv = Math.max(p.lv, 1); p.last = Date.now();
-      if (S.wrong.includes(run.qid)) S.wrong = S.wrong.filter((id) => id !== run.qid);
-    } else { addToWrong(run.qid); const p = prog(run.qid); p.wrong++; }
+    } else { markWrong(run.qid); }
     save();
     const opts = $('#dfg-body').querySelectorAll('.df-opt');
     opts[run.data.answer].classList.add('right');
@@ -531,11 +557,47 @@
     body.appendChild(el('div', 'df-hud', `<div class="cell"><div class="lb">第几题</div><div class="v">${run.bossIdx + 1}/${CONFIG.bossQuestions}</div></div><div class="cell"><div class="lb">已答对</div><div class="v">${run.bossCorrect}</div></div><div class="cell" style="flex:1"><div class="lb">Boss 血条</div><div class="df-bar"><i style="width:${(run.bossCorrect / CONFIG.bossQuestions) * 100}%"></i></div></div>`));
     const q = Q_BY_ID.get(cur.qid);
     const paper = el('div', 'df-qpaper df-paper');
-    paper.innerHTML = `<div class="qt kai">${q.title}</div><div class="qa kai" style="font-size:12px;color:#8a7a5c">选出正确表述</div>`;
-    body.appendChild(paper);
-    const opts = el('div', 'df-opts');
-    opts.innerHTML = cur.data.options.map((o, i) => `<div class="df-opt" data-boss-opt="${i}"><div class="ab">${'ABCD'[i]}</div>${o.text}</div>`).join('');
-    body.appendChild(opts);
+    if (cur.type === 'cloze') {
+      paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai">${clozeSegHtml(cur.data.segments, cur.fills, cur.curBlank)}</div>`;
+      body.appendChild(paper);
+      body.appendChild(el('div', 'df-banklb', '点词填空（再点空位可切换）'));
+      const bank = el('div', 'df-bank');
+      bank.innerHTML = cur.data.bank.map((w, i) => `<div class="df-wchip ${cur.fills.includes(w) ? 'used' : ''}" data-boss-wi="${i}">${w}</div>`).join('');
+      body.appendChild(bank);
+    } else if (cur.type === 'order') {
+      paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai" style="font-size:12px">把 ${q.points.length} 条要点按顺序排好</div>`;
+      body.appendChild(paper);
+      const slots = el('div', 'df-slot');
+      slots.innerHTML = cur.data.ordered.map((_, i) => `<div class="df-slotbox ${cur.picks[i] != null ? 'filled' : 'empty'} ${i === cur.curBlank ? 'cur' : ''}" data-boss-slot="${i}"><div class="n">${i + 1}</div><div class="txt">${cur.picks[i] != null ? q.points[cur.picks[i]] : '等待放入…'}</div></div>`).join('');
+      body.appendChild(slots);
+      const mixed = el('div', 'df-mixed');
+      mixed.innerHTML = cur.data.shuffled.map((oi) => `<div class="df-mchip ${cur.picks.includes(oi) ? 'used' : ''}" data-boss-oi="${oi}">${q.points[oi]}</div>`).join('');
+      body.appendChild(mixed);
+    } else {
+      paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai" style="font-size:12px;color:#8a7a5c">选出正确表述</div>`;
+      body.appendChild(paper);
+      const opts = el('div', 'df-opts');
+      opts.innerHTML = cur.data.options.map((o, i) => `<div class="df-opt" data-boss-opt="${i}"><div class="ab">${'ABCD'[i]}</div>${o.text}</div>`).join('');
+      body.appendChild(opts);
+    }
+    const submit = el('div', 'df-submit');
+    if (cur.done) submit.innerHTML = `<div class="s1" data-act="boss-next">下一题</div>`;
+    else if (cur.type === 'quiz') submit.innerHTML = `<div class="s2">点选项作答</div>`;
+    else submit.innerHTML = `<div class="s1" data-act="boss-submit">提交</div>`;
+    body.appendChild(submit);
+  }
+  // Boss 挖空/排序题的空位渲染（复用主挖空的分段结构，空位用 data-boss-blank）
+  function clozeSegHtml(segments, fills, curBlank) {
+    let bi = 0;
+    return segments.map((toks) => {
+      const s = toks.map((t) => {
+        if (!t.blank) return t.t;
+        const idx = bi++;
+        const filled = fills[idx] != null;
+        return `<span class="df-blank ${filled ? 'filled' : ''} ${idx === curBlank ? 'cur' : ''}" data-boss-blank="${idx}">${filled ? fills[idx] : '？'}</span>`;
+      }).join('');
+      return `<span class="pt">${s}</span>`;
+    }).join('');
   }
   function bossAnswer(opt) {
     const cur = run.boss[run.bossIdx];
@@ -545,7 +607,18 @@
     if (cur.right) run.bossCorrect++;
     S.stats.answered++;
     if (cur.right) S.stats.correct++;
-    bossNext();
+    renderGame();
+  }
+  function bossSubmit() {
+    const cur = run.boss[run.bossIdx];
+    if (!cur || cur.done) return;
+    if (cur.type === 'cloze') cur.right = cur.fills.length === cur.data.blanks.length && cur.data.blanks.every((b, i) => cur.fills[i] === b);
+    else if (cur.type === 'order') cur.right = cur.picks.length === cur.data.ordered.length && cur.picks.join() === cur.data.ordered.join();
+    cur.done = true;
+    if (cur.right) run.bossCorrect++;
+    S.stats.answered++;
+    if (cur.right) S.stats.correct++;
+    renderGame();
   }
   function bossNext() {
     run.bossIdx++;
@@ -594,6 +667,14 @@
       if (opt) { quizAnswer(Number(opt.dataset.opt)); return; }
       const pi = e.target.closest('[data-pair]');
       if (pi) { pairClick(pi.dataset.pair, pi.dataset.id); return; }
+      const bw = e.target.closest('[data-boss-wi]');
+      if (bw) { const cur = run.boss[run.bossIdx]; const wi = Number(bw.dataset.bossWi); if (cur && cur.type === 'cloze' && !cur.done && cur.fills[cur.curBlank] == null) { cur.fills[cur.curBlank] = cur.data.bank[wi]; cur.curBlank++; renderGame(); } return; }
+      const bb = e.target.closest('[data-boss-blank]');
+      if (bb) { const cur = run.boss[run.bossIdx]; if (cur && cur.type === 'cloze') { cur.curBlank = Number(bb.dataset.bossBlank); renderGame(); } return; }
+      const bsl = e.target.closest('[data-boss-slot]');
+      if (bsl) { const cur = run.boss[run.bossIdx]; if (cur && cur.type === 'order') { cur.curBlank = Number(bsl.dataset.bossSlot); renderGame(); } return; }
+      const bm = e.target.closest('[data-boss-oi]');
+      if (bm) { const cur = run.boss[run.bossIdx]; const oi = Number(bm.dataset.bossOi); if (cur && cur.type === 'order' && !cur.done && !cur.picks.includes(oi)) { cur.picks.push(oi); cur.curBlank = cur.picks.length; renderGame(); } return; }
       const bo = e.target.closest('[data-boss-opt]');
       if (bo) { bossAnswer(Number(bo.dataset.bossOpt)); return; }
       const act = e.target.closest('[data-act]');
@@ -607,6 +688,7 @@
         else if (a === 'cloze-submit') clozeSubmit();
         else if (a === 'order-submit') orderSubmit();
         else if (a === 'order-reset') orderReset();
+        else if (a === 'boss-submit') bossSubmit();
         else if (a === 'boss-next') bossNext();
       }
     });
@@ -658,7 +740,13 @@
       }
       if (run.type === 'quiz') { quizAnswer(run.data.answer); return true; }
       if (run.type === 'order') { run.orderPicks = run.data.ordered.slice(); orderSubmit(); return true; }
-      if (run.type === 'boss') { bossAnswer(run.boss[run.bossIdx].data.answer); return true; }
+      if (run.type === 'boss') {
+        const cur = run.boss[run.bossIdx];
+        if (cur.type === 'quiz') { bossAnswer(cur.data.answer); bossNext(); return true; }
+        if (cur.type === 'cloze') { cur.fills = cur.data.blanks.slice(); bossSubmit(); bossNext(); return true; }
+        if (cur.type === 'order') { cur.picks = cur.data.ordered.slice(); bossSubmit(); bossNext(); return true; }
+        return false;
+      }
       return false;
     },
     answerWrong() {
@@ -669,7 +757,13 @@
       }
       if (run.type === 'quiz') { quizAnswer(run.data.answer === 0 ? 1 : 0); return true; }
       if (run.type === 'order') { run.orderPicks = run.data.ordered.slice(); [run.orderPicks[0], run.orderPicks[1]] = [run.orderPicks[1], run.orderPicks[0]]; orderSubmit(); return true; }
-      if (run.type === 'boss') { bossAnswer(run.boss[run.bossIdx].data.answer === 0 ? 1 : 0); return true; }
+      if (run.type === 'boss') {
+        const cur = run.boss[run.bossIdx];
+        if (cur.type === 'quiz') { bossAnswer(cur.data.answer === 0 ? 1 : 0); bossNext(); return true; }
+        if (cur.type === 'cloze') { cur.fills = cur.data.blanks.slice(); if (cur.fills.length) cur.fills[0] = '__wrong__'; bossSubmit(); bossNext(); return true; }
+        if (cur.type === 'order') { cur.picks = cur.data.ordered.slice(); [cur.picks[0], cur.picks[1]] = [cur.picks[1], cur.picks[0]]; bossSubmit(); bossNext(); return true; }
+        return false;
+      }
       return false;
     },
     /** 四种题型自检 */
