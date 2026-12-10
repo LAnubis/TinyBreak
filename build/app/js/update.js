@@ -14,8 +14,8 @@
   'use strict';
   const KEY = 'tinybreak.update';
   const DEFAULT_SERVER = 'https://cloud.fableshub.com:9444';   // 家庭部署（DDNS）；设置里可改
-  const VERSION_CODE = 15;          // 发版时随 build.gradle versionCode 同步
-  const VERSION_NAME = '1.40';
+  const VERSION_CODE = 16;          // 发版时随 build.gradle versionCode 同步
+  const VERSION_NAME = '1.41';
   const CHECK_DELAY_MS = 2500;      // 启动后延迟上报（不卡首屏）
   const TIMEOUT_MS = 5000;
 
@@ -103,7 +103,7 @@
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('upd-title', `发现新版本 v${u.version_name}`);
     set('upd-notes', u.notes || '优化与问题修复');
-    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」跳转下载安装`);
+    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」后台下载，完成后自动安装`);
     document.getElementById('upd-later').style.display = u.force ? 'none' : '';
     ov.classList.remove('hidden');
   }
