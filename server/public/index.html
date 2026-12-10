@@ -110,6 +110,19 @@
       <table><thead><tr><th>设备</th><th>型号</th><th>系统</th><th>App 版本</th><th>打开次数</th><th>最近</th><th>IP</th></tr></thead>
       <tbody id="dev-list"></tbody></table>
     </div>
+    <div class="card">
+      <h2>修改管理密码</h2>
+      <div class="row" style="margin-top:10px">
+        <div style="flex:1;min-width:180px"><div class="muted">当前密码</div><input type="password" id="pw-old"></div>
+        <div style="flex:1;min-width:180px"><div class="muted">新密码（至少 6 位）</div><input type="password" id="pw-new"></div>
+        <div style="flex:1;min-width:180px"><div class="muted">确认新密码</div><input type="password" id="pw-confirm"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="pw-save">修改密码</button>
+        <span class="muted" id="pw-msg">修改后其它登录（含其它浏览器）会全部退出</span>
+      </div>
+    </div>
+
     <div class="row"><button id="logout-btn">退出登录</button></div>
   </div>
 </div>
@@ -181,6 +194,15 @@
     } catch (e) { $('login-msg').textContent = '✗ ' + e.message; }
   };
   $('logout-btn').onclick = async () => { await api('/admin/logout', { method: 'POST', body: '{}' }); location.reload(); };
+  $('pw-save').onclick = async () => {
+    if (!$('pw-old').value || !$('pw-new').value) return $('pw-msg').textContent = '✗ 请填写完整';
+    try {
+      await api('/admin/api/password', { method: 'POST', body: JSON.stringify({
+        old_password: $('pw-old').value, new_password: $('pw-new').value, confirm: $('pw-confirm').value }) });
+      $('pw-msg').textContent = '✓ 密码已修改（本页登录态已刷新）';
+      $('pw-old').value = $('pw-new').value = $('pw-confirm').value = '';
+    } catch (e) { $('pw-msg').textContent = '✗ ' + e.message; }
+  };
   $('dev-close').onclick = () => $('dev-overlay').classList.add('hidden');
 
   $('drop').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.apk'; i.onchange = () => setFile(i.files[0]); i.click(); };

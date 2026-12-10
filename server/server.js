@@ -23,7 +23,7 @@ const { DatabaseSync } = require('node:sqlite');
 
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const APK_DIR = path.join(DATA_DIR, 'apks');
 const DB_PATH = path.join(DATA_DIR, 'update.db');
 const COOKIE = 'tb_admin';
@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS device_apps (
   package_name TEXT NOT NULL,
   app_name TEXT
 );
+CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);
 CREATE INDEX IF NOT EXISTS idx_checkins_device ON checkins(device_id, ts DESC);
 CREATE INDEX IF NOT EXISTS idx_apps_checkin ON device_apps(checkin_id);
 `);
@@ -93,8 +94,16 @@ const insertCheckin = db.prepare(`
 `);
 const insertApp = db.prepare(`INSERT INTO device_apps (checkin_id, package_name, app_name) VALUES (?, ?, ?)`);
 
-/* ── 管理端鉴权：静态 HMAC Cookie（改密码即失效） ── */
-const TOKEN = crypto.createHmac('sha256', 'tinybreak-salt').update(ADMIN_PASSWORD).digest('hex');
+/* ── 管理端鉴权：静态 HMAC Cookie（改密码即换 Token，旧 Cookie 全失效） ── */
+const hmac = (pw) => crypto.createHmac('sha256', 'tinybreak-salt').update(String(pw)).digest('hex');
+function safeEq(a, b) {
+  const ba = Buffer.from(String(a)), bb = Buffer.from(String(b));
+  return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+const settingsGet = db.prepare(`SELECT v FROM settings WHERE k = ?`);
+const settingsSet = db.prepare(`INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`);
+/* Token 优先用库里存的（后台改过密码），否则用启动环境变量推导 */
+let TOKEN = (settingsGet.get('admin_token') || {}).v || hmac(ADMIN_PASSWORD);
 function adminAuth(req, res, next) {
   if (req.cookies[COOKIE] === TOKEN) return next();
   return res.status(401).json({ ok: false, error: '未登录' });
@@ -198,11 +207,19 @@ app.get('/api/latest', rateLimit, (req, res) => {
 /* ═══ 3. 管理后台 API ═══ */
 app.post('/admin/login', (req, res) => {
   const pass = String((req.body || {}).password || '');
-  const ok = crypto.timingSafeEqual(
-    Buffer.from(crypto.createHmac('sha256', 'tinybreak-salt').update(pass).digest('hex')),
-    Buffer.from(TOKEN)
-  );
-  if (!ok) return res.status(401).json({ ok: false, error: '密码错误' });
+  if (!safeEq(hmac(pass), TOKEN)) return res.status(401).json({ ok: false, error: '密码错误' });
+  res.setHeader('Set-Cookie', `${COOKIE}=${TOKEN}; HttpOnly; Path=/; SameSite=Strict; Max-Age=2592000`);
+  res.json({ ok: true });
+});
+/* 修改管理密码（后台画面用）：校验旧密码 → 换 Token 入库 → 重新发 Cookie（旧登录全失效） */
+app.post('/admin/api/password', adminAuth, (req, res) => {
+  const b = req.body || {};
+  if (!safeEq(hmac(String(b.old_password || '')), TOKEN)) return res.status(400).json({ ok: false, error: '当前密码错误' });
+  const np = String(b.new_password || '');
+  if (np.length < 6) return res.status(400).json({ ok: false, error: '新密码至少 6 位' });
+  if (np !== String(b.confirm || '')) return res.status(400).json({ ok: false, error: '两次输入的新密码不一致' });
+  TOKEN = hmac(np);
+  settingsSet.run('admin_token', TOKEN);
   res.setHeader('Set-Cookie', `${COOKIE}=${TOKEN}; HttpOnly; Path=/; SameSite=Strict; Max-Age=2592000`);
   res.json({ ok: true });
 });

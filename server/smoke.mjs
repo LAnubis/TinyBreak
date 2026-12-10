@@ -2,12 +2,17 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { rmSync } from 'node:fs';
+import path from 'node:path';
 
 const PORT = 3123;
 const BASE = `http://127.0.0.1:${PORT}`;
+const cwd = fileURLToPath(new URL('.', import.meta.url));
+const smokeData = path.join(cwd, 'data-smoke');
+rmSync(smokeData, { recursive: true, force: true });   // 一次性数据目录：每次冒烟全新库
 const server = spawn(process.execPath, ['server.js'], {
-  cwd: fileURLToPath(new URL('.', import.meta.url)),
-  env: { ...process.env, PORT: String(PORT), ADMIN_PASSWORD: 'smoke-pass' },
+  cwd,
+  env: { ...process.env, PORT: String(PORT), ADMIN_PASSWORD: 'smoke-pass', DATA_DIR: smokeData },
   stdio: 'ignore',
 });
 await sleep(1200);
@@ -67,6 +72,21 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device_id: 'burst', version_code: 1 }),
   })));
   check('限流放行', burst.every((r) => r.status === 200));
+
+  // 10. 后台改密码：错旧密码拒绝 → 正确改 → 新密码登录 OK、旧 Cookie 失效
+  const badPw = await fetch(`${BASE}/admin/api/password`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ old_password: 'wrong', new_password: 'new-pass-123', confirm: 'new-pass-123' }),
+  });
+  const pw1 = await (await fetch(`${BASE}/admin/api/password`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ old_password: 'smoke-pass', new_password: 'new-pass-123', confirm: 'new-pass-123' }),
+  })).json();
+  const relogin = await fetch(`${BASE}/admin/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: 'new-pass-123' }),
+  });
+  const oldCookie = await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } });
+  check('改密码', badPw.status === 400 && pw1.ok === true && relogin.status === 200 && oldCookie.status === 401);
 } catch (e) {
   check('异常', false, String(e));
 }
