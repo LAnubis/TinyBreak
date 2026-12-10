@@ -96,14 +96,19 @@ try {
   const rel = ov2.releases.find((r) => r.version_code === 777);
   const upd = await (await fetch(`${BASE}/admin/api/releases/${rel.id}`, {
     method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie },
-    body: JSON.stringify({ version_name: '7.78', notes: '改过了', force_update: true }),
+    body: JSON.stringify({ version_code: 778, version_name: '7.78', notes: '改过了', force_update: true }),
   })).json();
   const ov3 = await (await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } })).json();
   const after = ov3.releases.find((r) => r.id === rel.id);
+  const clash = await fetch(`${BASE}/admin/api/releases/${rel.id}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ version_code: 999 }),   // 与 999 撞码应拒绝
+  });
   const del = await (await fetch(`${BASE}/admin/api/releases/${rel.id}`, { method: 'DELETE', headers: { Cookie: cookie }, body: '{}' })).json();
   const gone = await fetch(`${BASE}/apks/chunked-test.apk`);
   const ov4 = await (await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } })).json();
-  check('编辑/删除版本', upd.ok === true && after.version_name === '7.78' && after.force_update === 1
+  check('编辑/删除版本', upd.ok === true && after.version_code === 778 && after.version_name === '7.78' && after.force_update === 1
+    && clash.status === 400
     && del.ok === true && gone.status === 404 && !ov4.releases.some((r) => r.id === rel.id));
 
   // 11. 后台改密码：错旧密码拒绝 → 正确改 → 新密码登录 OK、旧 Cookie 失效

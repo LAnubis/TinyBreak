@@ -343,13 +343,19 @@ app.post('/admin/api/releases', adminAuth, (req, res) => {
   });
 });
 
-/* 编辑版本（更新日志/版本名/强制开关；version_code 不可改——版本比较基准） */
+/* 编辑版本（更新日志/版本名/版本Code/强制开关）——versionCode 允许改，
+   修正"1.41 填成 141"这类录入错误；与其它版本撞码则拒绝 */
 app.put('/admin/api/releases/:id', adminAuth, (req, res) => {
   const id = Number(req.params.id) | 0;
   const b = req.body || {};
   const row = db.prepare(`SELECT * FROM releases WHERE id = ?`).get(id);
   if (!row) return res.status(404).json({ ok: false, error: '版本不存在' });
-  db.prepare(`UPDATE releases SET version_name = ?, notes = ?, force_update = ? WHERE id = ?`).run(
+  const newCode = b.version_code != null ? (Number(b.version_code) | 0) : row.version_code;
+  if (!newCode || newCode < 1) return res.status(400).json({ ok: false, error: 'version_code 必须是正整数' });
+  const clash = db.prepare(`SELECT id FROM releases WHERE version_code = ? AND id != ?`).get(newCode, id);
+  if (clash) return res.status(400).json({ ok: false, error: 'version_code 与其它版本重复' });
+  db.prepare(`UPDATE releases SET version_code = ?, version_name = ?, notes = ?, force_update = ? WHERE id = ?`).run(
+    newCode,
     String(b.version_name ?? row.version_name).slice(0, 30),
     String(b.notes ?? row.notes).slice(0, 2000),
     b.force_update ? 1 : 0,

@@ -94,13 +94,14 @@
       <h2>发布新版 APK</h2>
       <div class="row" style="margin-top:10px">
         <div style="flex:1;min-width:140px"><div class="muted">versionCode（整数，须递增）</div><input type="number" id="vc"></div>
-        <div style="flex:1;min-width:140px"><div class="muted">versionName</div><input type="text" id="vn" placeholder="1.40"></div>
+        <div style="flex:1;min-width:140px"><div class="muted">versionName</div><input type="text" id="vn" placeholder="1.41"></div>
         <div style="min-width:120px"><div class="muted">强制更新</div>
           <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="vforce"> 是</label>
         </div>
       </div>
       <div style="margin-top:10px"><div class="muted">更新日志（弹窗里展示给用户）</div><textarea id="vnotes" placeholder="例如：新增三款主题皮肤；修复闪退问题"></textarea></div>
       <div class="drop" id="drop" style="margin-top:12px">点击选择 / 拖入 .apk 文件（最大 300MB）<div class="mono" id="drop-name" style="margin-top:6px"></div></div>
+      <div class="muted" id="vc-hint" style="margin-top:6px"></div>
       <div class="progress-wrap hidden" id="progress-wrap">
         <div class="progress-bar-bg"><i id="progress-bar"></i></div>
         <div class="progress-text" id="progress-text">准备上传…</div>
@@ -157,11 +158,13 @@
   <div class="modal">
     <div class="row"><h2 id="rel-edit-title" style="margin:0">编辑版本</h2><button style="margin-left:auto" id="rel-close">关闭</button></div>
     <div class="row" style="margin-top:12px">
+      <div style="min-width:130px"><div class="muted">versionCode（整数）</div><input type="number" id="rel-vc"></div>
       <div style="flex:1;min-width:150px"><div class="muted">versionName</div><input type="text" id="rel-vn"></div>
       <div style="min-width:110px"><div class="muted">强制更新</div>
         <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="rel-force"> 是</label>
       </div>
     </div>
+    <div class="muted" style="margin-top:6px">⚠️ versionCode 是更新判断的唯一基准，必须与 APK 真实版本一致（如 v1.41 = 16，不是 141）</div>
     <div style="margin-top:10px"><div class="muted">更新日志</div><textarea id="rel-notes"></textarea></div>
     <div class="row" style="margin-top:12px">
       <button class="primary" id="rel-save">保存</button>
@@ -201,6 +204,11 @@
         <td>${v.app_version || ''}</td><td>${v.checkin_count}</td>
         <td>${v.last_seen}</td><td class="mono">${v.last_ip || ''}</td>
       </tr>`).join('') || '<tr><td colspan="7" class="muted">还没有设备上报</td></tr>';
+    /* 发布提示：versionCode 参照（更新判断只认整数 code，勿把 1.41 填成 141） */
+    const maxCode = Math.max(0, ...d.releases.map((r) => r.version_code));
+    $('vc-hint').textContent = maxCode
+      ? `当前最高 versionCode = ${maxCode} · 新版请填更大的整数；⚠️ v1.41 的真实 code 是 16，不是 141`
+      : 'versionCode 填 APK 的真实版本号（如 v1.41 = 16）';
     document.querySelectorAll('#dev-list tr.click').forEach((tr) => tr.onclick = () => openDevice(tr.dataset.id));
   }
 
@@ -234,11 +242,12 @@
     const r = (window.__releases || []).find((x) => x.id === id);
     if (!r) return;
     editingId = id;
+    $('rel-vc').value = r.version_code;
     $('rel-vn').value = r.version_name;
     $('rel-notes').value = r.notes || '';
     $('rel-force').checked = !!r.force_update;
     $('rel-msg').textContent = '';
-    $('rel-edit-title').textContent = `编辑版本 v${r.version_name}（code ${r.version_code}）`;
+    $('rel-edit-title').textContent = `编辑版本 v${r.version_name}`;
     $('rel-overlay').classList.remove('hidden');
   };
   $('rel-close').onclick = () => $('rel-overlay').classList.add('hidden');
@@ -246,7 +255,7 @@
     try {
       await api('/admin/api/releases/' + editingId, {
         method: 'PUT',
-        body: JSON.stringify({ version_name: $('rel-vn').value, notes: $('rel-notes').value, force_update: $('rel-force').checked }),
+        body: JSON.stringify({ version_code: $('rel-vc').value, version_name: $('rel-vn').value, notes: $('rel-notes').value, force_update: $('rel-force').checked }),
       });
       $('rel-msg').textContent = '✓ 已保存';
       refresh();
