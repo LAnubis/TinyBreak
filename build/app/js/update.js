@@ -112,10 +112,45 @@
     if (ov) ov.classList.add('hidden');
   }
   function doUpdate() {
-    if (pendingUpdate && pendingUpdate.url) {
-      try { window.open(pendingUpdate.url, '_blank'); } catch (e) { /* 忽略 */ }
+    if (!pendingUpdate) return;
+    const u = pendingUpdate;
+    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TbUpdater;
+    const meta = document.getElementById('upd-meta');
+    const setMeta = (t) => { if (meta) meta.textContent = t; };
+    const btnNow = document.getElementById('upd-now');
+    /* 浏览器/无插件环境兜底：跳浏览器下载 */
+    if (!plugin) {
+      try { window.open(u.url, '_blank'); } catch (e) { /* 忽略 */ }
+      closeUpdateDialog();
+      return;
     }
-    closeUpdateDialog();
+    /* P2 应用内后台下载（DownloadManager）：关掉弹窗也继续下，下完自动弹安装 */
+    const name = `TinyBreak-v${u.version_name}-release.apk`;
+    setMeta('已开始后台下载…');
+    if (btnNow) { btnNow.disabled = true; btnNow.textContent = '下载中…'; }
+    plugin.downloadAndInstall({ url: u.url, name }).then((r) => {
+      const id = r && r.downloadId;
+      const timer = setInterval(async () => {
+        try {
+          const q = await plugin.query({ downloadId: id });
+          if (!q || q.status == null) return;
+          if (q.status === 8) {                    // DownloadManager.STATUS_SUCCESSFUL
+            clearInterval(timer);
+            setMeta('下载完成，正在打开安装程序…');
+          } else if (q.status === 16) {            // STATUS_FAILED
+            clearInterval(timer);
+            setMeta('下载失败，请重试');
+            if (btnNow) { btnNow.disabled = false; btnNow.textContent = '立即更新'; }
+          } else if (q.total > 0) {
+            const pct = Math.floor((q.bytes / q.total) * 100);
+            setMeta(`后台下载中 ${pct}% · ${(q.bytes / 1048576).toFixed(1)} / ${(q.total / 1048576).toFixed(1)}MB · 下完自动弹安装`);
+          }
+        } catch (e) { /* 忽略 */ }
+      }, 700);
+    }).catch(() => {
+      setMeta('下载启动失败，已改用浏览器下载');
+      try { window.open(u.url, '_blank'); } catch (e) { /* 忽略 */ }
+    });
   }
   function dismissToday() {
     if (pendingUpdate) {

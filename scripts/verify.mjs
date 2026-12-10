@@ -2610,13 +2610,29 @@ try {
         reopen: !document.getElementById('upd-overlay').classList.contains('hidden'),
       }));
     })()`);
-    // ⑤ 「立即更新」→ 跳下载链接
+    // ⑤ 「立即更新」→ 跳下载链接（无插件兜底路径）
     const jump = await evalExpr(cdp, `(() => {
       let opened = null;
       window.open = (u) => { opened = u; return null; };
       document.getElementById('upd-now').click();
       return { opened, closed: document.getElementById('upd-overlay').classList.contains('hidden') };
     })()`);
+    // ⑤b 插件路径（真机）：有 Capacitor.TbUpdater 时走应用内后台下载，不弹浏览器
+    const capFlow = await evalExpr(cdp, `(() => {
+      let opened = null, capArgs = null;
+      window.open = (u) => { opened = u; return null; };
+      window.Capacitor = { Plugins: { TbUpdater: {
+        downloadAndInstall: (a) => { capArgs = a; return Promise.resolve({ downloadId: 42 }); },
+        query: () => Promise.resolve({ status: 8, bytes: 10, total: 10 }),
+      } } };
+      return window.__update.checkNow(true).then(() => {
+        document.getElementById('upd-now').click();
+        return new Promise((r) => setTimeout(() => r({
+          opened, capArgs, meta: document.getElementById('upd-meta').textContent,
+        }), 300));
+      });
+    })()`);
+    await evalExpr(cdp, 'delete window.Capacitor');
     // ⑥ 载荷结构（P1 设备信息；apps 留空待 P2）
     const pl = await evalExpr(cdp, `window.__update.payload()`);
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
@@ -2627,9 +2643,10 @@ try {
       && dialog2.closed && dialog2.reopen === false
       && dialog3.reopen === true
       && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
+      && capFlow.capArgs && capFlow.capArgs.url.endsWith('/apks/fake.apk') && capFlow.opened === null && /下载/.test(capFlow.meta)
       && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
-    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新跳下载', updOk ? 'PASS' : 'FAIL',
-      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, payload: pl });
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内下载+浏览器兜底）', updOk ? 'PASS' : 'FAIL',
+      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, payload: pl });
   } catch (e) {
     record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });
   }

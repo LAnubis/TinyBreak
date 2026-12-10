@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <external-path name="my_images" path="." />
-    <cache-path name="my_cache_images" path="." />
+    <files-path name="files" path="." />
+    <cache-path name="cache" path="." />
+    <external-path name="external_files" path="." />
+    <!-- 更新包下载目录（app 专属外部存储，安装授权用） -->
+    <external-files-path name="tb_updates" path="Download/" />
 </paths>

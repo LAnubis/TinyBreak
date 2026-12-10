@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(TbUpdaterPlugin.class);   // 应用内更新（下载+安装）——须在 super 之前注册
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // 关闭 WebView 系统按键音（2026-12-10 用户反馈：敲木鱼连点时的系统触摸音像"咚咚"声）。
