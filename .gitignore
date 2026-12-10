@@ -14,3 +14,11 @@ taptmp/
 # 更新服务运行数据（SQLite/安装包，不入库）
 server/data/
 server/data-smoke/
+# 家庭部署包的证书与迁移数据（敏感/体积大，不入库）
+server/deploy/win/certs/
+server/deploy/win/data/
+# 部署包内由源码复制的副本（由组包步骤生成，避免双份漂移）
+server/deploy/win/server.js
+server/deploy/win/package.json
+server/deploy/win/package-lock.json
+server/deploy/win/public/

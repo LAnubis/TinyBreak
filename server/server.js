@@ -407,7 +407,19 @@ function cleanup() {
 cleanup();
 setInterval(cleanup, 24 * 3600 * 1000);
 
-const srv = app.listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（管理后台 /admin）`));
+const srv = (() => {
+  /* 家庭部署：无 nginx 时 Node 直接扛 HTTPS（certs/ 下放证书即启用）；
+     有 nginx 反代时保持 HTTP，由 nginx 终结 TLS */
+  const keyPath = process.env.HTTPS_KEY || path.join(__dirname, 'certs', 'key.pem');
+  const certPath = process.env.HTTPS_CERT || path.join(__dirname, 'certs', 'cert.pem');
+  if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+    const https = require('node:https');
+    console.log('TLS：使用本地证书直连 HTTPS');
+    return https.createServer({ key: fs.readFileSync(keyPath), cert: fs.readFileSync(certPath) }, app)
+      .listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（HTTPS · 管理后台 /admin）`));
+  }
+  return app.listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（管理后台 /admin）`));
+})();
 /* Node 18+ 默认 requestTimeout=300s：慢网上传 40MB+ 超 5 分钟会被服务端直接掐线
    （用户侧表现即 "Failed to fetch"）——放宽到 15 分钟，大文件慢速上传不掉线 */
 srv.requestTimeout = 900000;

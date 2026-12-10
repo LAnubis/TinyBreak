@@ -13,7 +13,7 @@
 (() => {
   'use strict';
   const KEY = 'tinybreak.update';
-  const DEFAULT_SERVER = 'https://cloud.fableshub.com';
+  const DEFAULT_SERVER = 'https://cloud.fableshub.com:9444';   // 家庭部署（DDNS）；设置里可改
   const VERSION_CODE = 15;          // 发版时随 build.gradle versionCode 同步
   const VERSION_NAME = '1.40';
   const CHECK_DELAY_MS = 2500;      // 启动后延迟上报（不卡首屏）
