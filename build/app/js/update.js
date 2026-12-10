@@ -14,8 +14,8 @@
   'use strict';
   const KEY = 'tinybreak.update';
   const DEFAULT_SERVER = 'https://cloud.fableshub.com';
-  const VERSION_CODE = 14;          // 发版时随 build.gradle versionCode 同步
-  const VERSION_NAME = '1.39';
+  const VERSION_CODE = 15;          // 发版时随 build.gradle versionCode 同步
+  const VERSION_NAME = '1.40';
   const CHECK_DELAY_MS = 2500;      // 启动后延迟上报（不卡首屏）
   const TIMEOUT_MS = 5000;
 

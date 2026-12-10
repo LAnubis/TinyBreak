@@ -2622,12 +2622,12 @@ try {
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
     const updOk = offState.r.skipped === true && offState.calls === 0
       && mockFlow.update === true && dialog1.open && dialog1.title.includes('9.99') && dialog1.notes === '测试更新日志'
-      && captured && /\/api\/checkin$/.test(captured.url) && captured.body.version_code === 14
+      && captured && /\/api\/checkin$/.test(captured.url) && captured.body.version_code === pl.version_code
       && !!captured.body.device_id && Array.isArray(captured.body.apps)
       && dialog2.closed && dialog2.reopen === false
       && dialog3.reopen === true
       && jump.opened && jump.opened.endsWith('/apks/fake.apk') && jump.closed
-      && pl.version_code === 14 && pl.apps.length === 0 && /^Android/.test(pl.os);
+      && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
     record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新跳下载', updOk ? 'PASS' : 'FAIL',
       { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, payload: pl });
   } catch (e) {

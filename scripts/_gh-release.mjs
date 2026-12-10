@@ -1,26 +1,26 @@
-/* 一次性：为 v1.39 创建 GitHub Release 并上传 APK。token 走环境变量 GH_TOKEN。 */
+/* 一次性：为 v1.40 创建 GitHub Release 并上传 APK。token 走环境变量 GH_TOKEN。 */
 const TOKEN = process.env.GH_TOKEN;
 if (!TOKEN) { console.error('缺 GH_TOKEN'); process.exit(1); }
 const H = { Authorization: `Basic ${Buffer.from(`x-access-token:${TOKEN}`).toString('base64')}`, 'User-Agent': 'TinyBreak-Build', Accept: 'application/vnd.github+json' };
 const body = {
-  tag_name: 'v1.39',
+  tag_name: 'v1.40',
   target_commitish: 'master',
-  name: 'v1.39 正式版（新皮肤三款 + 游戏自带画布）',
+  name: 'v1.40 正式版（自建更新服务 + 敲木鱼静音）',
   body: [
-    '## 碎片小盒 TinyBreak v1.39',
+    '## 碎片小盒 TinyBreak v1.40',
     '',
-    '- **新主题皮肤三款**：墨竹书简（竹绿米白）/ 落日熔金（深梅夕阳 · 暗色）/ 敦煌沙金（沙金朱砂）——主题皮肤 15 款可选',
-    '- **游戏自带画布**：清泉分流「深潭清泉」、2048「深空棋盘」、数独「墨蓝书房」——游戏画面底色归游戏自己管，浅色主题下数字块/瓶子不再隐身，切换皮肤对局画面恒定',
-    '- 数字块/瓶身改固定饱和色阶与深描边玻璃，任意底色清晰；圆角统一审计修复（2048 模式说明条）',
-    '- README 界面预览更新（新主题实机图）；自检 23 项全绿',
+    '- **自建更新服务**：App 启动后静默上报设备信息（每次打开一条记录）；有新版弹窗提醒「立即更新 / 暂不」（暂不=同版本每天最多提醒一次）；设置新增「更新与诊断」——更新检查开关（关闭即零网络请求）/ 立即检查 / 服务端地址可改（官方或自建）/ 上报内容说明',
+    '- **敲木鱼静音**：关闭 WebView 系统按键音，点击木鱼/按钮不再有系统触摸音（游戏内音效不受影响）',
+    '- 管理台 https://cloud.fableshub.com/admin（传 APK 发版 / 设备台账 / 上报时间线 / 修改密码）',
+    '- 自检 24 项全绿',
     '',
-    '**安装**：下载 `TinyBreak-v1.39-release.apk` 直接安装（Android 8.0+）。完全离线、零广告、零内购。',
+    '**安装**：下载 `TinyBreak-v1.40-release.apk` 直接安装（Android 8.0+）。从本版起支持应用内更新提醒。',
   ].join('\n'),
 };
 const rel = await (await fetch('https://api.github.com/repos/LAnubis/TinyBreak/releases', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
 if (!rel.id) { console.error('release 失败', JSON.stringify(rel).slice(0, 300)); process.exit(1); }
 console.log('release:', rel.id, rel.html_url);
 const fs = await import('node:fs');
-const apk = fs.readFileSync('dist/TinyBreak-v1.39-release.apk');
-const up = await (await fetch(`https://uploads.github.com/repos/LAnubis/TinyBreak/releases/${rel.id}/assets?name=TinyBreak-v1.39-release.apk`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/vnd.android.package-archive' }, body: apk })).json();
+const apk = fs.readFileSync('dist/TinyBreak-v1.40-release.apk');
+const up = await (await fetch(`https://uploads.github.com/repos/LAnubis/TinyBreak/releases/${rel.id}/assets?name=TinyBreak-v1.40-release.apk`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/vnd.android.package-archive' }, body: apk })).json();
 console.log('asset:', up.name, up.size, up.state, up.browser_download_url);
