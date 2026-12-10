@@ -131,6 +131,15 @@ function rateLimit(req, res, next) {
 
 const app = express();
 app.set('trust proxy', true);
+/* CORS（2026-12-10 真机实测：WebView 里 fetch 跨域被拦致 "Failed to fetch"）：
+   /api/* 对所有来源开放（上报接口无需凭据）；管理台本身同域不受影响 */
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
 app.use(parseCookies);
 app.use('/admin', express.static(path.join(__dirname, 'public')));
@@ -240,14 +249,55 @@ const upload = multer({
   fileFilter: (req, file, cb) => cb(null, /\.apk$/i.test(file.originalname || '')),
 });
 
-app.post('/admin/api/releases', adminAuth, upload.single('apk'), (req, res) => {
-  try {
-    const f = req.file;
-    if (!f) return res.status(400).json({ ok: false, error: '缺少 .apk 文件' });
-    const sha256 = crypto.createHash('sha256').update(fs.readFileSync(f.path)).digest('hex');
-    const versionCode = Number(req.body.version_code) | 0;
-    const versionName = String(req.body.version_name || '').slice(0, 30);
+/* ═══ 分片上传（2026-12-10）：慢网长连接会被路径设备掐断（~300s 一断），
+   改为 2MB 级分片、每片独立请求 + 失败重试，单片耗时远低于任何超时。 ═══ */
+const CHUNK_DIR = path.join(DATA_DIR, 'chunks');
+fs.mkdirSync(CHUNK_DIR, { recursive: true });
+const chunkUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => {
+      const sid = String(req.body.session_id || '').replace(/[^\w-]/g, '');
+      if (!sid) return cb(new Error('缺少 session_id'));
+      const dir = path.join(CHUNK_DIR, sid);
+      fs.mkdirSync(dir, { recursive: true });
+      cb(null, dir);
+    },
+    filename: (req, file, cb) => cb(null, String(Number(req.body.index) || 0).padStart(5, '0')),
+  }),
+  limits: { fileSize: 32 * 1024 * 1024 },
+});
+app.post('/admin/api/releases/chunk', adminAuth, (req, res) => {
+  chunkUpload.single('chunk')(req, res, (err) => {
+    if (err) return res.status(400).json({ ok: false, error: String(err.message || err) });
+    res.json({ ok: true, index: Number(req.body.index) || 0 });
+  });
+});
+app.post('/admin/api/releases/complete', adminAuth, (req, res) => {
+  (async () => {
+    const b = req.body || {};
+    const sid = String(b.session_id || '').replace(/[^\w-]/g, '');
+    const total = Number(b.total) | 0;
+    const dir = path.join(CHUNK_DIR, sid);
+    if (!sid || !total || !fs.existsSync(dir)) return res.status(400).json({ ok: false, error: '会话无效或分片缺失' });
+    const versionCode = Number(b.version_code) | 0;
+    const versionName = String(b.version_name || '').slice(0, 30);
     if (!versionCode || !versionName) return res.status(400).json({ ok: false, error: 'version_code / version_name 必填' });
+    const file_name = String(b.file_name || 'app.apk').replace(/[^\w.\-]/g, '_');
+    const outPath = path.join(APK_DIR, file_name);
+    const hash = crypto.createHash('sha256');
+    const out = fs.createWriteStream(outPath);
+    let size = 0;
+    for (let i = 0; i < total; i++) {
+      const p = path.join(dir, String(i).padStart(5, '0'));
+      if (!fs.existsSync(p)) { out.destroy(); return res.status(400).json({ ok: false, error: `第 ${i + 1} 片缺失` }); }
+      const buf = fs.readFileSync(p);
+      hash.update(buf); size += buf.length;
+      out.write(buf);
+    }
+    /* 必须等写流落盘完成再响应（否则下载到半截文件） */
+    await new Promise((resolve, reject) => { out.on('finish', resolve); out.on('error', reject); out.end(); });
+    fs.rmSync(dir, { recursive: true, force: true });
+    const sha256 = hash.digest('hex');
     db.prepare(`
       INSERT INTO releases (version_code, version_name, notes, file_name, size, sha256, force_update)
       VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -255,12 +305,38 @@ app.post('/admin/api/releases', adminAuth, upload.single('apk'), (req, res) => {
         version_name = excluded.version_name, notes = excluded.notes,
         file_name = excluded.file_name, size = excluded.size, sha256 = excluded.sha256,
         force_update = excluded.force_update, created_at = datetime('now')
-    `).run(versionCode, versionName, String(req.body.notes || '').slice(0, 2000),
-      f.filename, f.size, sha256, req.body.force_update ? 1 : 0);
-    res.json({ ok: true, sha256, file: f.filename, size: f.size });
-  } catch (e) {
-    res.status(500).json({ ok: false, error: String(e.message || e) });
-  }
+    `).run(versionCode, versionName, String(b.notes || '').slice(0, 2000), file_name, size, sha256, b.force_update ? 1 : 0);
+    res.json({ ok: true, sha256, file: file_name, size });
+  })().catch((e) => res.status(500).json({ ok: false, error: String(e.message || e) }));
+});
+
+app.post('/admin/api/releases', adminAuth, (req, res) => {
+  upload.single('apk')(req, res, (err) => {
+    if (err) {
+      const tooBig = err.code === 'LIMIT_FILE_SIZE';
+      return res.status(tooBig ? 413 : 400).json({ ok: false, error: tooBig ? '文件超过 300MB 上限' : String(err.message || err) });
+    }
+    try {
+      const f = req.file;
+      if (!f) return res.status(400).json({ ok: false, error: '缺少 .apk 文件' });
+      const sha256 = crypto.createHash('sha256').update(fs.readFileSync(f.path)).digest('hex');
+      const versionCode = Number(req.body.version_code) | 0;
+      const versionName = String(req.body.version_name || '').slice(0, 30);
+      if (!versionCode || !versionName) return res.status(400).json({ ok: false, error: 'version_code / version_name 必填' });
+      db.prepare(`
+        INSERT INTO releases (version_code, version_name, notes, file_name, size, sha256, force_update)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(version_code) DO UPDATE SET
+          version_name = excluded.version_name, notes = excluded.notes,
+          file_name = excluded.file_name, size = excluded.size, sha256 = excluded.sha256,
+          force_update = excluded.force_update, created_at = datetime('now')
+      `).run(versionCode, versionName, String(req.body.notes || '').slice(0, 2000),
+        f.filename, f.size, sha256, req.body.force_update ? 1 : 0);
+      res.json({ ok: true, sha256, file: f.filename, size: f.size });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: String(e.message || e) });
+    }
+  });
 });
 
 app.get('/admin/api/overview', adminAuth, (req, res) => {
@@ -293,9 +369,21 @@ function cleanup() {
     const n = db.prepare(`DELETE FROM device_apps WHERE checkin_id IN (SELECT id FROM checkins WHERE ts < datetime('now', ?))`).run(`-${RETENTION_DAYS} days`);
     const m = db.prepare(`DELETE FROM checkins WHERE ts < datetime('now', ?)`).run(`-${RETENTION_DAYS} days`);
     if (m.changes) console.log(`[cleanup] 清理 ${m.changes} 条过期流水 / ${n.changes} 条应用明细`);
+    // 过期分片会话（>24h 未完成）
+    for (const d of fs.readdirSync(CHUNK_DIR)) {
+      const p = path.join(CHUNK_DIR, d);
+      try {
+        if (Date.now() - fs.statSync(p).mtimeMs > 24 * 3600 * 1000) fs.rmSync(p, { recursive: true, force: true });
+      } catch (e) { /* 忽略 */ }
+    }
   } catch (e) { console.error('[cleanup]', e.message); }
 }
 cleanup();
 setInterval(cleanup, 24 * 3600 * 1000);
 
-app.listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（管理后台 /admin）`));
+const srv = app.listen(PORT, () => console.log(`TinyBreak 更新服务已启动 :${PORT}（管理后台 /admin）`));
+/* Node 18+ 默认 requestTimeout=300s：慢网上传 40MB+ 超 5 分钟会被服务端直接掐线
+   （用户侧表现即 "Failed to fetch"）——放宽到 15 分钟，大文件慢速上传不掉线 */
+srv.requestTimeout = 900000;
+srv.headersTimeout = 120000;
+srv.keepAliveTimeout = 65000;

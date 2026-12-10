@@ -73,7 +73,26 @@ try {
   })));
   check('限流放行', burst.every((r) => r.status === 200));
 
-  // 10. 后台改密码：错旧密码拒绝 → 正确改 → 新密码登录 OK、旧 Cookie 失效
+  // 10. 分片上传：5MB 分 3 片 + complete → 发布成功且字节完全一致
+  const big = Buffer.alloc(5 * 1024 * 1024, 7);
+  const sid = 'smoke-chunk-1';
+  for (let i = 0; i < 3; i++) {
+    const part = big.subarray(i * 2 * 1024 * 1024, Math.min(big.length, (i + 1) * 2 * 1024 * 1024));
+    const f2 = new FormData();
+    f2.append('session_id', sid); f2.append('index', String(i));
+    f2.append('chunk', new Blob([part]), 'c');
+    const rr = await fetch(`${BASE}/admin/api/releases/chunk`, { method: 'POST', headers: { Cookie: cookie }, body: f2 });
+    if (!rr.ok) throw new Error('chunk ' + i + ' HTTP ' + rr.status);
+  }
+  const doneJ = await (await fetch(`${BASE}/admin/api/releases/complete`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ session_id: sid, total: 3, file_name: 'chunked-test.apk', version_code: 777, version_name: '7.77', notes: '分片测试' }),
+  })).json();
+  const dl2 = await fetch(`${BASE}/apks/chunked-test.apk`);
+  const dlBuf = Buffer.from(await dl2.arrayBuffer());
+  check('分片上传', doneJ.ok === true && dlBuf.length === big.length && dlBuf.equals(big), `sha=${String(doneJ.sha256).slice(0, 8)}`);
+
+  // 11. 后台改密码：错旧密码拒绝 → 正确改 → 新密码登录 OK、旧 Cookie 失效
   const badPw = await fetch(`${BASE}/admin/api/password`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie },
     body: JSON.stringify({ old_password: 'wrong', new_password: 'new-pass-123', confirm: 'new-pass-123' }),
@@ -86,8 +105,7 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: 'new-pass-123' }),
   });
   const oldCookie = await fetch(`${BASE}/admin/api/overview`, { headers: { Cookie: cookie } });
-  check('改密码', badPw.status === 400 && pw1.ok === true && relogin.status === 200 && oldCookie.status === 401);
-} catch (e) {
+  check('改密码', badPw.status === 400 && pw1.ok === true && relogin.status === 200 && oldCookie.status === 401);} catch (e) {
   check('异常', false, String(e));
 }
 
