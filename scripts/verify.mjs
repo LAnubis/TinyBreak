@@ -272,7 +272,7 @@ try {
     // 分类芯片筛选（首页方案 B）
     const chipCounts = await evalExpr(cdp, `(() => {
       const out = {};
-      for (const cat of ['all', 'yu', 'shu', 'ying', 'daofa', 'you']) {
+      for (const cat of ['all', 'xuexi', 'you']) {
         document.querySelector('#game-chips [data-cat="' + cat + '"]').click();
         out[cat] = document.querySelectorAll('#game-grid [data-game]').length;
       }
@@ -461,7 +461,7 @@ try {
     await click(cdp, '[data-tab="hub"]');
     await sleep(150);
 
-    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 12 && chipCounts.yu === 1 && chipCounts.shu === 3 && chipCounts.ying === 1 && chipCounts.daofa === 1 && chipCounts.you === 6
+    const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 12 && chipCounts.xuexi === 6 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
       && hub.skinCards === 15 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3

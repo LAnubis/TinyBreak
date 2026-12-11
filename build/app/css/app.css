@@ -434,6 +434,14 @@ html, body {
   font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
   box-shadow: 0 2px 6px rgba(239, 68, 68, .4);
 }
+/* 学习类卡片科目角标（2026-12-11 分类改版）：右上角青绿标签 */
+.game-card .cat-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 9px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(46, 230, 198, .14); color: #2ee6c6;
+  border: 1px solid rgba(46, 230, 198, .32);
+  font-weight: 700;
+}
 .card-badge.inline {
   position: static; display: inline-block; min-width: 15px; height: 15px;
   font-size: 10px; line-height: 15px; vertical-align: middle; box-shadow: none;

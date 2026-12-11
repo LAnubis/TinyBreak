@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>分类改版 · 三方案对比（学习/游戏两大类 vs 二级科目 vs 单行滚动）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { width: 1230px; overflow-x: hidden; }
+  body { background: #0c0f18; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; flex-wrap: wrap; gap: 15px; padding: 15px; }
+  .frame { width: 390px; height: 844px; background: #131724; color: #eef2f7; position: relative; overflow: hidden; flex: none; border-radius: 8px; }
+  .vlabel { position: absolute; top: 10px; right: 12px; font-size: 11px; color: #2ee6c6; background: rgba(46,230,198,.12); padding: 3px 10px; border-radius: 999px; z-index: 9; }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 18px 18px 0; }
+  .app-name { font-size: 17px; font-weight: 900; letter-spacing: 1px; }
+  .app-sub { font-size: 8px; color: #8b95a7; letter-spacing: 2px; margin-top: 2px; }
+  .topbar .coin { margin-left: auto; font-size: 11px; color: #8b95a7; }
+  /* 分类芯片 */
+  .chips { margin: 14px 18px 0; display: flex; gap: 8px; }
+  .chip { padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.06); color: #9aa4b6; white-space: nowrap; flex: none; }
+  .chip.on { background: #2ee6c6; color: #0c2b2c; }
+  .chips.scroll { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg,#000 82%,transparent); mask-image: linear-gradient(90deg,#000 82%,transparent); }
+  .chips.scroll::-webkit-scrollbar { display: none; }
+  .subchips { margin: 10px 18px 0; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg,#000 80%,transparent); mask-image: linear-gradient(90deg,#000 80%,transparent); }
+  .subchips::-webkit-scrollbar { display: none; }
+  .subchip { padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.05); color: #9aa4b6; white-space: nowrap; flex: none; }
+  .subchip.on { background: rgba(46,230,198,.15); color: #2ee6c6; border: 1px solid rgba(46,230,198,.4); }
+  /* 卡片 */
+  .grid { margin: 12px 18px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { position: relative; border-radius: 16px; padding: 13px 13px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+  .card .em { font-size: 22px; }
+  .card .nm { font-size: 13px; font-weight: 800; margin-top: 6px; }
+  .card .ds { font-size: 9px; color: #8b95a7; margin-top: 3px; line-height: 1.5; }
+  .card .tag { position: absolute; top: 10px; right: 10px; font-size: 9px; padding: 1px 7px; border-radius: 999px; background: rgba(46,230,198,.14); color: #2ee6c6; }
+  .card .badge { position: absolute; top: 10px; right: 10px; font-size: 9px; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.1); color: #cdd6e4; }
+  .note { margin: 14px 18px 0; font-size: 10px; color: #6d7688; line-height: 1.8; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ 帧 ① 方案 1 · 学习/游戏两大类 + 卡片科目角标（推荐） ═══ -->
+<div class="frame">
+  <div class="vlabel">① 方案一 · 学习/游戏两大类</div>
+  <div class="topbar"><div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div><div class="coin">🪙 1,286</div></div>
+  <div class="chips">
+    <div class="chip">全部</div><div class="chip on">学习</div><div class="chip">游戏</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="em">📜</div><div class="nm">文言诗词大冒险</div><div class="ds">小学·初中·高中</div><div class="tag">语文</div></div>
+    <div class="card"><div class="em">🎓</div><div class="nm">学好数学</div><div class="ds">限时冲关+二十类</div><div class="tag">数学</div></div>
+    <div class="card"><div class="em">🔤</div><div class="nm">单词秘境</div><div class="ds">四档词库·闯关</div><div class="tag">英语</div></div>
+    <div class="card"><div class="em">📖</div><div class="nm">道法背诵闯关</div><div class="ds">挖空递进·全文背诵</div><div class="tag">道法</div></div>
+    <div class="card"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="ds">四档难度</div><div class="tag">数学</div></div>
+    <div class="card"><div class="em">🔀</div><div class="nm">数字华容道</div><div class="ds">滑块归位</div><div class="tag">数学</div></div>
+    <div class="card"><div class="em">⚗️</div><div class="nm">物理实验</div><div class="ds">敬请期待</div><div class="tag">物理</div></div>
+    <div class="card"><div class="em">🧪</div><div class="nm">化学元素</div><div class="ds">敬请期待</div><div class="tag">化学</div></div>
+  </div>
+  <div class="note">学习科目全部收进「学习」一大类，卡片右上角带<b style="color:#2ee6c6">科目角标</b>。分类条固定「全部 / 学习 / 游戏」3 个，永不撑出；后期加物理/化学/历史…只在卡片加角标，零结构改动。</div>
+</div>
+
+<!-- ═══ 帧 ② 方案 2 · 学习/游戏两大类 + 学习内二级科目横滑 ═══ -->
+<div class="frame">
+  <div class="vlabel">② 方案二 · 大类 + 二级科目</div>
+  <div class="topbar"><div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div><div class="coin">🪙 1,286</div></div>
+  <div class="chips">
+    <div class="chip">全部</div><div class="chip on">学习</div><div class="chip">游戏</div>
+  </div>
+  <div class="subchips">
+    <div class="subchip">全部</div><div class="subchip on">数学</div><div class="subchip">语文</div><div class="subchip">英语</div><div class="subchip">道法</div><div class="subchip">物理</div><div class="subchip">化学</div><div class="subchip">历史</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="em">🎓</div><div class="nm">学好数学</div><div class="ds">限时冲关+二十类</div></div>
+    <div class="card"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="ds">四档难度</div></div>
+    <div class="card"><div class="em">🔀</div><div class="nm">数字华容道</div><div class="ds">滑块归位</div></div>
+  </div>
+  <div class="note">大类下再按科目细分：选「学习」浮出<b style="color:#2ee6c6">第二行科目</b>（横向滑动，右侧渐隐提示更多）。科目再多也只占第二行横滑，主分类条始终 3 个。</div>
+</div>
+
+<!-- ═══ 帧 ③ 方案 3 · 单行横向滚动（最小改动） ═══ -->
+<div class="frame">
+  <div class="vlabel">③ 方案三 · 单行横滑</div>
+  <div class="topbar"><div><div class="app-name">碎片小盒</div><div class="app-sub">TINYBREAK · 离线小游戏合集</div></div><div class="coin">🪙 1,286</div></div>
+  <div class="chips scroll">
+    <div class="chip">全部</div><div class="chip on">数学</div><div class="chip">语文</div><div class="chip">英语</div><div class="chip">道法</div><div class="chip">游戏</div><div class="chip">物理</div><div class="chip">化学</div><div class="chip">历史</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="em">🎓</div><div class="nm">学好数学</div><div class="ds">限时冲关+二十类</div></div>
+    <div class="card"><div class="em">🧩</div><div class="nm">数独 9×9</div><div class="ds">四档难度</div></div>
+    <div class="card"><div class="em">🔀</div><div class="nm">数字华容道</div><div class="ds">滑块归位</div></div>
+  </div>
+  <div class="note">保持单行，所有分类<b style="color:#2ee6c6">横向滑动</b>（右侧渐隐提示还有更多）。改动最小，但科目一多要找某个分类得来回滑。</div>
+</div>
+
+</body>
+</html>
