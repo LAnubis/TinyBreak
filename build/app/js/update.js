@@ -118,7 +118,7 @@
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('upd-title', `发现新版本 v${u.version_name}`);
     set('upd-notes', u.notes || '优化与问题修复');
-    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」后台下载，完成后自动安装`);
+    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」后台下载（本窗口自动关闭），完成后自动安装`);
     document.getElementById('upd-later').style.display = u.force ? 'none' : '';
     ov.classList.remove('hidden');
   }
@@ -126,53 +126,31 @@
     const ov = document.getElementById('upd-overlay');
     if (ov) ov.classList.add('hidden');
   }
-  /* 自动更新受阻：不擅自打开浏览器——先问用户（2026-12-10 拍板） */
-  function showBlocked(reason) {
-    const ov = document.getElementById('upd-block-overlay');
-    const msg = document.getElementById('upd-block-msg');
-    if (msg) msg.textContent = reason + '。是否改用浏览器下载更新？';
-    if (ov) ov.classList.remove('hidden');
-  }
+  /* 更新全程后台：下载启动即关提示画面，后台 DownloadManager 继续，完成自动安装；受阻/失败仅 toast，绝不跳浏览器 */
   function doUpdate() {
     if (!pendingUpdate) return;
     const u = pendingUpdate;
     const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TbUpdater;
-    const meta = document.getElementById('upd-meta');
-    const setMeta = (t) => { if (meta) meta.textContent = t; };
-    const btnNow = document.getElementById('upd-now');
-    /* 无插件（浏览器预览/受控环境）：不自动跳浏览器，提示用户选择 */
     if (!plugin) {
-      showBlocked('当前环境不支持应用内下载');
+      showToast('当前环境不支持应用内下载');
+      closeUpdateDialog();
       return;
     }
-    /* P2 应用内后台下载（DownloadManager）：关掉弹窗也继续下，下完自动弹安装 */
     const name = `TinyBreak-v${u.version_name}-release.apk`;
-    setMeta('已开始后台下载…');
-    if (btnNow) { btnNow.disabled = true; btnNow.textContent = '下载中…'; }
+    closeUpdateDialog();   // 关闭提示画面，后台下载继续
+    showToast('已在后台下载更新，完成后自动安装');
     plugin.downloadAndInstall({ url: u.url, name }).then((r) => {
       const id = r && r.downloadId;
       const timer = setInterval(async () => {
         try {
           const q = await plugin.query({ downloadId: id });
           if (!q || q.status == null) return;
-          if (q.status === 8) {                    // DownloadManager.STATUS_SUCCESSFUL
-            clearInterval(timer);
-            setMeta('下载完成，正在打开安装程序…');
-          } else if (q.status === 16) {            // STATUS_FAILED
-            clearInterval(timer);
-            setMeta('下载失败');
-            if (btnNow) { btnNow.disabled = false; btnNow.textContent = '立即更新'; }
-            showBlocked('应用内下载失败');
-          } else if (q.total > 0) {
-            const pct = Math.floor((q.bytes / q.total) * 100);
-            setMeta(`后台下载中 ${pct}% · ${(q.bytes / 1048576).toFixed(1)} / ${(q.total / 1048576).toFixed(1)}MB · 下完自动弹安装`);
-          }
+          if (q.status === 8) { clearInterval(timer); }            // 成功 → 原生自动调起安装器
+          else if (q.status === 16) { clearInterval(timer); showToast('更新下载失败，可在设置中重试'); }
         } catch (e) { /* 忽略 */ }
       }, 700);
     }).catch(() => {
-      setMeta('下载启动受阻');
-      if (btnNow) { btnNow.disabled = false; btnNow.textContent = '立即更新'; }
-      showBlocked('应用内更新被阻止');
+      showToast('更新下载启动受阻，可在设置中重试');
     });
   }
   function dismissToday() {
@@ -266,18 +244,6 @@
     on('upd-later', dismissToday);
     on('upd-now', doUpdate);
     on('upd-close', dismissToday);
-    on('upd-block-no', () => {
-      const ov = document.getElementById('upd-block-overlay');
-      if (ov) ov.classList.add('hidden');
-    });
-    on('upd-block-yes', () => {
-      const ov = document.getElementById('upd-block-overlay');
-      if (ov) ov.classList.add('hidden');
-      if (pendingUpdate && pendingUpdate.url) {
-        try { window.open(pendingUpdate.url, '_blank'); } catch (e) { /* 忽略 */ }
-      }
-      closeUpdateDialog();
-    });
   }
 
   function boot() {
