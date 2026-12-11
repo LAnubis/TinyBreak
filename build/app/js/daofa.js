@@ -405,7 +405,18 @@
     run.level = 2; run.data = makeCloze(Q_BY_ID.get(run.qid), 2); run.curBlank = 0; run.fills = [];
     renderGame();
   }
-  function clozePeek() { const q = Q_BY_ID.get(run.qid); window.__gamebox && window.__gamebox.showToast(q.points.join('\n')); }
+  function clozePeek() {
+    const q = Q_BY_ID.get(run.qid);
+    const box = $('#df-peek');
+    if (!box) return;
+    box.innerHTML = `<div class="df-peek-card">
+      <div class="df-peek-title kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div>
+      <div class="df-peek-body kai">${q.points.map((pt) => `<p>${pt}</p>`).join('')}</div>
+      <div class="df-peek-actions"><button class="df-peek-close">关 闭</button></div>
+    </div>`;
+    box.classList.remove('hidden');
+  }
+  function closePeek() { const box = $('#df-peek'); if (box) box.classList.add('hidden'); }
   function clozeClear() { run.fills = []; run.curBlank = 0; renderGame(); }
   function clozeRecall() {
     const p = prog(run.qid);
@@ -703,6 +714,10 @@
     });
     const gback = $('#dfg-back');
     if (gback) gback.addEventListener('click', () => { clearInterval(quizTimer); window.__gamebox.showView('daofa'); renderNav(); });
+    const peek = $('#df-peek');
+    if (peek) peek.addEventListener('click', (e) => {
+      if (e.target === peek || e.target.closest('.df-peek-close')) closePeek();
+    });
   }
 
   /* ── 初始化（由 app.js 在 TBStorage 就绪后调用，保证 load 能读到 IndexedDB 存档） ── */
