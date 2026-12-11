@@ -125,6 +125,8 @@
 
 /* ── 底部动作条 ── */
 .df-tools { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; gap: 8px; }
+.df-tools.solo { justify-content: center; }
+.df-tools.solo .df-tool { flex: none; width: 62%; font-size: 15px; letter-spacing: 2px; }
 .df-tool { flex: 1; height: 46px; border-radius: 14px; background: rgba(240,230,210,.07); border: 1px solid rgba(232,185,106,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #e8dcc0; font-weight: 700; cursor: pointer; }
 .df-tool .ico { font-size: 15px; }
 .df-tool.main { background: #c9973f; color: #2c2418; border-color: transparent; }

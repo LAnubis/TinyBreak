@@ -339,7 +339,9 @@
       <div class="cell"><div class="lb">本卡错误</div><div class="v">${p.wrong} 次</div></div>
       <div class="cell" style="flex:1"><div class="lb">掌握度</div><div class="v" style="color:#e8b96a">${'★'.repeat(Math.max(1, Math.min(5, p.lv)))}${'☆'.repeat(Math.max(0, 5 - Math.max(1, Math.min(5, p.lv))))}</div></div>`;
     body.appendChild(hud);
-    body.appendChild(el('div', 'df-ladder', ladderHtml(run.level)));
+    const ladder = el('div', 'df-ladder');
+    ladder.innerHTML = ladderHtml(run.level);
+    body.appendChild(ladder);
     const paper = el('div', 'df-qpaper df-paper');
     if (run.level === 1) {
       paper.innerHTML = `<div class="qt kai">${q.key ? '✔' : ''} ${q.no}. ${q.title}</div><div class="qa kai">${q.points.map((pt) => `<span class="pt">${pt}</span>`).join('')}</div>`;
@@ -357,7 +359,7 @@
       bank.innerHTML = run.data.bank.map((w, i) => `<div class="df-wchip" data-wi="${i}">${w}</div>`).join('');
       body.appendChild(bank);
     }
-    const tools = el('div', 'df-tools');
+    const tools = el('div', 'df-tools' + (run.level === 1 ? ' solo' : ''));
     if (run.level === 1) tools.innerHTML = `<div class="df-tool main" data-act="cloze-start"><span class="ico">▶</span>开始背诵</div>`;
     else if (run.level === 4 || run.level === 5) {
       tools.innerHTML = `<div class="df-tool" data-act="cloze-peek"><span class="ico">📜</span>核对原文</div><div class="df-tool main" data-act="cloze-recall"><span class="ico">✓</span>我背出来了</div><div class="df-tool" data-act="cloze-forgot"><span class="ico">✗</span>没背出来</div>`;
@@ -554,7 +556,9 @@
   function renderBoss(body) {
     const cur = run.boss[run.bossIdx];
     body.innerHTML = '';
-    body.appendChild(el('div', 'df-hud', `<div class="cell"><div class="lb">第几题</div><div class="v">${run.bossIdx + 1}/${CONFIG.bossQuestions}</div></div><div class="cell"><div class="lb">已答对</div><div class="v">${run.bossCorrect}</div></div><div class="cell" style="flex:1"><div class="lb">Boss 血条</div><div class="df-bar"><i style="width:${(run.bossCorrect / CONFIG.bossQuestions) * 100}%"></i></div></div>`));
+    const hud = el('div', 'df-hud');
+    hud.innerHTML = `<div class="cell"><div class="lb">第几题</div><div class="v">${run.bossIdx + 1}/${CONFIG.bossQuestions}</div></div><div class="cell"><div class="lb">已答对</div><div class="v">${run.bossCorrect}</div></div><div class="cell" style="flex:1"><div class="lb">Boss 血条</div><div class="df-bar"><i style="width:${(run.bossCorrect / CONFIG.bossQuestions) * 100}%"></i></div></div>`;
+    body.appendChild(hud);
     const q = Q_BY_ID.get(cur.qid);
     const paper = el('div', 'df-qpaper df-paper');
     if (cur.type === 'cloze') {
