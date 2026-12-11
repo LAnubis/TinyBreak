@@ -150,6 +150,8 @@
     <tbody id="ci-list"></tbody></table>
     <h2>最近采集的应用列表</h2>
     <div id="apps-box" class="muted" style="line-height:2"></div>
+    <h2>游戏数据（玩了几次 · 总时长 · 最后玩）</h2>
+    <div id="games-box" class="muted" style="line-height:2"></div>
   </div>
 </div>
 
@@ -223,6 +225,12 @@
     $('apps-box').innerHTML = apps.length
       ? apps.map((a) => `<span class="tag ok" title="${a.package_name}">${a.app_name || a.package_name}</span>`).join(' ')
       : '（最近一次未采集应用列表）';
+    const games = d.recent[0]?.games || [];
+    const fmtSec = (s) => s >= 3600 ? `${Math.floor(s / 3600)}时${Math.round((s % 3600) / 60)}分` : `${Math.round(s / 60)}分`;
+    const fmtAt = (t) => t ? new Date(t).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '-';
+    $('games-box').innerHTML = games.length
+      ? games.map((g) => `<span class="tag ok">${g.game_name || g.game_id} · ${g.plays} 次 · ${fmtSec(g.seconds || 0)} · ${fmtAt(g.last_at)}</span>`).join(' ')
+      : '（最近一次未上报游戏数据）';
     $('dev-overlay').classList.remove('hidden');
   }
 
