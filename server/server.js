@@ -72,9 +72,19 @@ CREATE TABLE IF NOT EXISTS device_apps (
   package_name TEXT NOT NULL,
   app_name TEXT
 );
+CREATE TABLE IF NOT EXISTS device_games (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  checkin_id INTEGER NOT NULL,
+  game_id TEXT NOT NULL,
+  game_name TEXT,
+  plays INTEGER DEFAULT 0,
+  seconds INTEGER DEFAULT 0,
+  last_at INTEGER DEFAULT 0
+);
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);
 CREATE INDEX IF NOT EXISTS idx_checkins_device ON checkins(device_id, ts DESC);
 CREATE INDEX IF NOT EXISTS idx_apps_checkin ON device_apps(checkin_id);
+CREATE INDEX IF NOT EXISTS idx_games_checkin ON device_games(checkin_id);
 `);
 
 const latestRelease = db.prepare(
@@ -93,6 +103,7 @@ const insertCheckin = db.prepare(`
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 const insertApp = db.prepare(`INSERT INTO device_apps (checkin_id, package_name, app_name) VALUES (?, ?, ?)`);
+const insertGame = db.prepare(`INSERT INTO device_games (checkin_id, game_id, game_name, plays, seconds, last_at) VALUES (?, ?, ?, ?, ?, ?)`);
 
 /* ── 管理端鉴权：静态 HMAC Cookie（改密码即换 Token，旧 Cookie 全失效） ── */
 const hmac = (pw) => crypto.createHmac('sha256', 'tinybreak-salt').update(String(pw)).digest('hex');
@@ -167,6 +178,7 @@ app.post('/api/checkin', rateLimit, (req, res) => {
     ip,
   };
   const apps = Array.isArray(b.apps) ? b.apps.slice(0, 2000) : [];
+  const games = Array.isArray(b.games) ? b.games.slice(0, 200) : [];
 
   const tx = () => {
     db.exec('BEGIN');
@@ -175,6 +187,9 @@ app.post('/api/checkin', rateLimit, (req, res) => {
       const { lastInsertRowid } = insertCheckin.run(row.device_id, row.app_version, row.app_version_code, row.os, row.brand, row.model, row.locale, row.screen, ip, apps.length);
       for (const a of apps) {
         insertApp.run(lastInsertRowid, String(a.pkg || '').slice(0, 120), String(a.name || '').slice(0, 120));
+      }
+      for (const g of games) {
+        insertGame.run(lastInsertRowid, String(g.id || '').slice(0, 40), String(g.name || '').slice(0, 60), Number(g.plays || 0) | 0, Number(g.seconds || 0) | 0, Number(g.last_at || 0));
       }
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
@@ -409,6 +424,7 @@ app.get('/admin/api/devices/:id', adminAuth, (req, res) => {
   const detailed = checkins.slice(0, 3).map((c) => ({
     ...c,
     apps: db.prepare(`SELECT package_name, app_name FROM device_apps WHERE checkin_id = ? ORDER BY app_name`).all(c.id),
+    games: db.prepare(`SELECT game_id, game_name, plays, seconds, last_at FROM device_games WHERE checkin_id = ? ORDER BY plays DESC`).all(c.id),
   }));
   res.json({ ok: true, device: dev, checkins, recent: detailed });
 });

@@ -2742,6 +2742,16 @@ try {
       }));
     })()`);
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
+    // ⑥b 游戏数据上报（gamesConsent）：开→上报玩了几次/总时长/最后玩时间，关→空
+    const gamesFlow = await evalExpr(cdp, `(() => {
+      const g = window.Coins.gameStats('2048');
+      g.playCount = 3; g.totalPlayMs = 120000; g.playLog = [{ ms: 40000, at: 1700000000000 }];
+      window.__update.setGamesConsent(true);
+      const on = window.__update.payload().games;
+      window.__update.setGamesConsent(false);
+      const off = window.__update.payload().games;
+      return { on, off };
+    })()`);
     // ⑥ 载荷结构（P1 设备信息；apps 留空待 P2）
     const pl = await evalExpr(cdp, `window.__update.payload()`);
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
@@ -2755,9 +2765,11 @@ try {
       && capFlow.capArgs && capFlow.capArgs.url.endsWith('/apks/fake.apk') && capFlow.opened === null && capFlow.closed
       && appsFlow.sent === 2 && appsFlow.names === 'A,B'
       && appsOff.sent === 0
-      && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
-    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内后台下载·关弹窗不跳浏览器）/应用列表默认开可关', updOk ? 'PASS' : 'FAIL',
-      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, payload: pl });
+      && gamesFlow.off.length === 0
+      && gamesFlow.on.some((g) => g.id === '2048' && g.plays === 3 && g.seconds === 120 && g.last_at === 1700000000000)
+      && Array.isArray(pl.games) && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内后台下载·关弹窗不跳浏览器）/应用列表默认开可关/游戏数据单独开关', updOk ? 'PASS' : 'FAIL',
+      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, gamesFlow, payload: pl });
   } catch (e) {
     record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });
   }

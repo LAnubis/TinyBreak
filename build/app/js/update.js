@@ -27,8 +27,16 @@
     dismissDate: '',       // 以及当天日期（同版本每天最多弹一次）
     appsAsked: false,      // 应用列表采集：是否告知过（首次说明页）
     appsConsent: true,     // 默认开、设置可手动关（2026-12-10 用户拍板）
+    gamesConsent: true,    // 游戏数据上报：默认开、可单独关（2026-12-11 用户拍板）
   };
   let appsCache = null;    // 本次启动已采集的应用列表（避免反复查 PackageManager）
+
+  // 游戏 id → 中文名（上报游戏数据时带名字，服务端免维护映射）
+  const GAME_NAMES = {
+    '2048': '2048', poem: '文言诗词大冒险', math: '学好数学', word: '单词秘境', daofa: '道法背诵闯关',
+    suika: '合成大西瓜', sudoku: '数独 9×9', gomoku: '五子棋', huarong: '数字华容道', wsort: '清泉分流',
+    tetris: '俄罗斯方块', airfight: '蓝天大战',
+  };
 
   function todayStr() {
     const d = new Date();
@@ -49,6 +57,21 @@
   }
 
   /* ── 上报载荷（WebView 能拿到的设备信息；应用列表属 P2 原生插件） ── */
+  /* 游戏数据：玩了几次 + 总时长(秒) + 最后玩时间；gamesConsent 关闭则不上报 */
+  function gameStatsList() {
+    if (!st.gamesConsent) return [];
+    const stats = (window.Coins && window.Coins.state && window.Coins.state.stats) || {};
+    const games = [];
+    for (const [id, g] of Object.entries(stats)) {
+      if (!g || typeof g !== 'object') continue;
+      const plays = g.playCount | 0;
+      if (plays <= 0) continue;
+      const log = Array.isArray(g.playLog) ? g.playLog : [];
+      const lastAt = log.length ? (Number(log[log.length - 1].at) || 0) : 0;
+      games.push({ id, name: GAME_NAMES[id] || id, plays, seconds: Math.round((g.totalPlayMs | 0) / 1000), last_at: lastAt });
+    }
+    return games;
+  }
   function payload() {
     const ua = navigator.userAgent || '';
     const os = (ua.match(/Android\s+([\d.]+)/) || [])[0] || 'Android ?';
@@ -64,6 +87,7 @@
       locale: navigator.language || '',
       screen: `${screen.width}x${screen.height}`,
       apps: appsCache || [],   // 同意后由 collectApps 注入（P2 原生采集）
+      games: gameStatsList(),  // 同意后上报游戏数据（玩了几次/总时长/最后玩时间）
     };
   }
 
@@ -167,6 +191,7 @@
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('update-toggle', st.enabled ? '开' : '关');
     set('apps-toggle', st.appsConsent ? '开' : '关');
+    set('games-toggle', st.gamesConsent ? '开' : '关');
     try {
       const host = new URL(st.server).host;
       set('update-server-name', host + ' ›');
@@ -224,6 +249,12 @@
       renderSettings();
       showToast(st.appsConsent ? '已开启应用列表采集（用于机型兼容排查）' : '已关闭应用列表采集，上报不含应用信息');
     });
+    on('row-update-games', () => {
+      st.gamesConsent = !st.gamesConsent;
+      save();
+      renderSettings();
+      showToast(st.gamesConsent ? '已开启游戏数据上报（玩了几次/总时长）' : '已关闭游戏数据上报');
+    });
     on('upd-consent-ok', () => {
       st.appsAsked = true; st.appsConsent = true;
       save(); renderSettings();
@@ -276,6 +307,7 @@
     setEnabled: (b) => { st.enabled = !!b; save(); renderSettings(); },
     setServer: (u) => { st.server = String(u); save(); renderSettings(); },
     setAppsConsent: (b) => { st.appsAsked = true; st.appsConsent = !!b; if (!b) appsCache = null; save(); renderSettings(); },
+    setGamesConsent: (b) => { st.gamesConsent = !!b; save(); renderSettings(); },
     dismissToday,
     lastResult: () => lastResult,
   };
