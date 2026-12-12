@@ -1860,6 +1860,7 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); border: 1.5px solid var(--btn-ghost-border);
 }
 .skin-btn.ghost { opacity: .85; }
+.skin-btn.ghost[data-countdown] { opacity: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .skin-btn[data-act="buy"], .skin-btn[data-act="use"] {
   background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; box-shadow: var(--accent-glow);
 }
@@ -1882,6 +1883,21 @@ html, body {
   background: var(--btn-ghost-bg); color: var(--btn-ghost-ink); border: 1px solid var(--btn-ghost-border);
 }
 .about { text-align: center; font-size: 9.5px; color: var(--text-dim); line-height: 1.9; margin: 14px 0 4px; }
+/* 排行：跟随系统皮肤；统计内容可滚动，底部导航保持原位。 */
+.ranking-head { margin: 4px 0 13px; }
+.ranking-head small { color: var(--text-dim); font-size: 10px; letter-spacing: 1px; }
+.ranking-head h2 { margin: 2px 0 0; font-size: 25px; }
+.ranking-switch { display: flex; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--panel-border); background: var(--panel-bg); margin-bottom: 12px; }
+.ranking-switch button, .ranking-filters button { font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--text); }
+.ranking-switch button { flex: 1; border: 0; border-radius: 10px; background: transparent; min-height: 38px; }
+.ranking-switch button.on { background: var(--accent-bg); color: var(--accent-ink); }
+.ranking-section-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 7px; font-size: 14px; font-weight: 900; }
+.ranking-section-title small { color: var(--text-dim); font-size: 11px; }
+.ranking-filters { display: flex; gap: 6px; margin-bottom: 8px; }
+.ranking-filters button { flex: none; min-height: 34px; padding: 5px 12px; border: 1px solid var(--panel-border); border-radius: 999px; background: var(--panel-bg); }
+.ranking-filters button.on { background: var(--accent-bg); color: var(--accent-ink); }
+#panel-ranking .ss-box { text-align: left; }
+.ranking-number { flex: none; display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 3px; border-radius: 8px; background: var(--badge-bg); color: var(--badge-ink); font-size: 12px; font-weight: 800; }
 /* 统计子页 */
 .subpage-top { padding: 10px 12px; margin: 0 0 11px; display: flex; align-items: center; gap: 10px; }
 .subpage-title { font-size: 15px; font-weight: 900; letter-spacing: 1px; }

@@ -1,11 +1,57 @@
 package com.tinybreak.games;
 
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+
+    private boolean repaintOnFocus;
+
+    @Override
+    public void onPause() {
+        repaintOnFocus = true;
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (hasWindowFocus()) restoreWebViewFrame();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) restoreWebViewFrame();
+        else repaintOnFocus = true;
+    }
+
+    private void restoreWebViewFrame() {
+        if (!repaintOnFocus || getBridge() == null) return;
+        WebView webView = getBridge().getWebView();
+        if (webView == null) return;
+        repaintOnFocus = false;
+        // Wait for focus after keyguard dismissal, then request a fresh frame without reloading the game.
+        webView.postOnAnimation(() -> {
+            if (isFinishing() || isDestroyed() || !webView.isAttachedToWindow() || !hasWindowFocus()) {
+                repaintOnFocus = true;
+                return;
+            }
+            webView.requestLayout();
+            webView.postInvalidateOnAnimation();
+            View decor = getWindow().getDecorView();
+            decor.postInvalidateOnAnimation();
+            webView.postVisualStateCallback(0, new WebView.VisualStateCallback() {
+                @Override
+                public void onComplete(long requestId) {
+                    if (webView.isAttachedToWindow() && hasWindowFocus()) webView.postInvalidateOnAnimation();
+                }
+            });
+        });
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

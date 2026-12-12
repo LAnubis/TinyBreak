@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="p">
+<html lang="zh-CN" data-skin="garden">
 <head>
   <!-- 主题防闪烁（2026-12-09）：存档在 IndexedDB（异步就绪），首帧前同步读 localStorage 镜像，
        按上次选择的主题渲染，消除「先默认主题→再切换」的黑白闪屏 -->
@@ -105,7 +105,7 @@
 
     <!-- 面板：皮肤（第 109 轮：四分类标签页整合） -->
     <section class="panel hidden" id="panel-skins">
-      <div class="sec-title"><span>皮肤商店</span><span class="sec-more" id="skin-wallet"></span></div>
+      <div class="subpage-top"><button class="icon-btn" id="skins-back" aria-label="返回">‹</button><div class="subpage-title">主题皮肤</div><span class="sec-more" id="skin-wallet"></span></div>
       <!-- 收藏馆摘要（第 107 轮） -->
       <div id="collection-summary"></div>
       <div class="chip-row" id="skin-tabs">
@@ -142,23 +142,20 @@
       <div class="setting-row" id="row-update-apps"><span>📱 应用列表采集</span><span class="badge" id="apps-toggle">关</span></div>
       <div class="setting-row" id="row-update-games"><span>🎮 游戏数据上报</span><span class="badge" id="games-toggle">开</span></div>
       <div class="setting-row" id="row-update-privacy"><span>📋 上报内容说明</span><span class="sec-more">›</span></div>
-      <!-- 第 93 轮：统计收成双入口（游戏统计独立页 + 金币统计双标签） -->
-      <div class="sec-title" style="margin: 16px 2px 8px;"><span>📊 统计</span></div>
-      <div class="setting-row" id="row-stats"><span>🎮 游戏统计</span><span class="sec-more" id="row-stats-sum">暂无记录 ›</span></div>
-      <div class="setting-row" id="row-costats"><span>💰 金币统计</span><span class="sec-more" id="row-costats-sum">收 0 · 用 0 ›</span></div>
       <div class="about">
-        碎片小盒 TinyBreak v1.47 · 离线小游戏合集<br>
+        碎片小盒 TinyBreak v1.48 · 离线小游戏合集<br>
         规则与金币机制见 docs/ 产品方向讨论 · 皮肤纯视觉
       </div>
     </section>
 
-    <!-- 面板：游戏统计（第 93 轮独立页） -->
-    <section class="panel hidden" id="panel-stats">
-      <div class="subpage-top">
-        <button class="icon-btn" id="stats-back" aria-label="返回">‹</button>
-        <div class="subpage-title">游戏统计</div>
-        <div class="coin-pill"><span class="coin-dot"></span><span id="stats-coin">0</span></div>
+    <!-- 排行：本机游戏记录与纪念币账本共用底栏入口 -->
+    <section class="panel hidden" id="panel-ranking">
+      <div class="ranking-head"><small>TINYBREAK / <span id="ranking-caption">我的游玩记录</span></small><h2>排行</h2></div>
+      <div class="ranking-switch" role="group" aria-label="统计类型">
+        <button type="button" data-ranking="stats" class="on" aria-pressed="true">游戏统计</button>
+        <button type="button" data-ranking="coins" aria-pressed="false">纪念币统计</button>
       </div>
+      <section id="panel-stats" aria-label="游戏统计">
       <!-- 第 111 轮：2×2 四格汇总（最常玩/玩得最久 自首页迁入） -->
       <div class="stat-sum">
         <div class="ss-box"><div class="ss-k">总盘数</div><div class="ss-v" id="ss-count">0 盘</div></div>
@@ -166,30 +163,37 @@
         <div class="ss-box"><div class="ss-k">🏅 最常玩</div><div class="ss-v" id="ss-top">—</div><div class="ss-sub" id="ss-top-sub">按盘数最多</div></div>
         <div class="ss-box"><div class="ss-k">⏱ 玩得最久</div><div class="ss-v" id="ss-long">—</div><div class="ss-sub" id="ss-long-sub">按累计时长</div></div>
       </div>
-      <div id="stats-rows"></div>
-    </section>
-
-    <!-- 面板：金币统计（第 93 轮双标签） -->
-    <section class="panel hidden" id="panel-coins">
-      <div class="subpage-top">
-        <button class="icon-btn" id="coins-back" aria-label="返回">‹</button>
-        <div class="subpage-title">金币统计</div>
-        <div class="coin-pill"><span class="coin-dot"></span><span id="coins-coin">0</span></div>
+      <div class="ranking-section-title">我的游戏排行 <small>仅统计本机</small></div>
+      <div class="ranking-filters" role="group" aria-label="游戏排行排序">
+        <button type="button" data-stat-sort="count" class="on" aria-pressed="true">按局数</button>
+        <button type="button" data-stat-sort="totalMs" aria-pressed="false">按时长</button>
       </div>
-      <div class="coin-tabs">
-        <button class="ctab on" id="coin-tab-out">支出 · 消耗</button>
-        <button class="ctab" id="coin-tab-in">收入 · 收益</button>
+      <div id="stats-rows"></div>
+      </section>
+
+      <section class="hidden" id="panel-coins" aria-label="纪念币统计">
+      <div class="stat-sum">
+        <div class="ss-box"><div class="ss-k">当前余额</div><div class="ss-v" id="coins-coin">0</div></div>
+        <div class="ss-box"><div class="ss-k">记录内收入</div><div class="ss-v" id="ranking-income">0</div></div>
+        <div class="ss-box"><div class="ss-k">记录内支出</div><div class="ss-v" id="ranking-expense">0</div></div>
+        <div class="ss-box"><div class="ss-k">统计范围</div><div class="ss-v" id="ranking-period">—</div></div>
+      </div>
+      <div class="ranking-section-title">收入与支出 <small>按来源汇总</small></div>
+      <div class="ranking-filters" role="group" aria-label="纪念币收支分类">
+        <button type="button" class="ctab on" id="coin-tab-in" aria-pressed="true">收入</button>
+        <button type="button" class="ctab" id="coin-tab-out" aria-pressed="false">支出</button>
       </div>
       <div class="coin-sum" id="coin-sum"></div>
       <div id="coin-rows"></div>
       <!-- 周报卡片（第 108 轮）；第 111 轮修复：弹层移出本面板，见 tabbar 后全局层 -->
       <button class="dc-btn" id="weekly-btn" style="width:100%;margin-top:10px;padding:12px;">🧾 生成本周战报</button>
+      </section>
     </section>
 
     <nav class="tabbar" id="tabbar">
       <button class="tab on" data-tab="hub"><span class="ico">🏠</span>大厅</button>
       <button class="tab" data-tab="achievements"><span class="ico">🏆</span>成就<span class="tab-badge hidden" id="ach-tab-badge"></span></button>
-      <button class="tab" data-tab="skins"><span class="ico">🎨</span>皮肤</button>
+      <button class="tab" data-tab="ranking"><span class="ico">📊</span>排行</button>
       <button class="tab" data-tab="settings"><span class="ico">⚙️</span>设置</button>
     </nav>
     <!-- 本周战报弹层（第 111 轮修复）：原先挂在 #panel-coins 内，父面板隐藏导致首页点「战报」无反应；

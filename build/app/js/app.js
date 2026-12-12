@@ -24,12 +24,9 @@
   function showView(name) {
     if (name !== 'wsortgame' && !$('#view-wsortgame').classList.contains('hidden')) window.GameWsort.pause();
     if (name === 'hub') window.TBAudio.stopAll();
-    // 退出任何视图都清干净：技能特效/瞄准态/提示条/皮肤试用（第 51/53 轮）
+    // 退出视图清除技能特效和提示条；皮肤试用由独立倒计时管理。
     try {
-      if (window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
-        window.Coins.endTrial();
-        renderSkins();
-      }
+      window.Coins.syncSkinTrial();
       $('#toast')?.classList.add('hidden');
       window.GameGomoku && window.GameGomoku.clearFx && window.GameGomoku.clearFx();
     } catch (e) { /* 忽略 */ }
@@ -427,14 +424,8 @@
     if (afr) {
       $('#airfight-info').textContent = afr.bestScore > 0 ? `最高 ${afr.bestScore.toLocaleString('en-US')} 分 · 三星 ${afr.threeStars} 关` : '最高 0 分';
     }
-    // 统计入口摘要（第 93 轮）
     renderDaily();
     renderPlayerLevel();
-    let gCount = 0, gMs = 0;
-    for (const d of visibleDefs()) { const st = window.Coins.playStats(d.id); gCount += st.count; gMs += st.totalMs; }
-    $('#row-stats-sum').textContent = gCount ? `${visibleDefs().length} 款 · ${gCount} 盘 · ${fmtDurMin(gMs)} ›` : '暂无记录 ›';
-    const cs = window.Coins.coinSummary();
-    $('#row-costats-sum').textContent = `收 ${cs.totalIn.toLocaleString('en-US')} · 用 ${cs.totalOut.toLocaleString('en-US')} ›`;
     // 第 111 轮：首页「最常玩/玩得最久」统计带撤下（信息移入设置-游戏统计页）
     // 每日签到（第 56 轮手动签到；第 110 轮首页并进「今日三件」卡，设置页保留 7 天点阵）
     const di = window.Coins.dailyInfo();
@@ -567,6 +558,17 @@
       `<div class="col-hint">集齐套装解锁成就：机库满员 · 诗卡收藏家</div>`;
   }
 
+  let skinCountdownTimer;
+  function updateSkinCountdown() {
+    clearTimeout(skinCountdownTimer);
+    const btn = $('#skin-list [data-countdown]');
+    const remain = window.Coins.skinTrialRemaining();
+    if (!btn || !remain) return;
+    btn.textContent = `试用 ${Math.floor(remain / 60)}:${String(remain % 60).padStart(2, '0')}`;
+    skinCountdownTimer = setTimeout(updateSkinCountdown, 250);
+  }
+  window.addEventListener('tinybreak-skin-trial-end', renderSkins);
+
   function renderSkins() {
     renderAfSkins();
     renderCollection();
@@ -576,7 +578,7 @@
     const fruitTab = document.querySelector('#skin-tabs [data-skin="fruit"]');
     if (planeTab) planeTab.classList.toggle('hidden', !!(window.Guardian && window.Guardian.isGameHidden('airfight')));
     if (fruitTab) fruitTab.classList.toggle('hidden', !!(window.Guardian && window.Guardian.isGameHidden('suika')));
-    $('#skin-hint').textContent = '「试用」即整肤预览；不点【使用】就离开，会自动恢复原主题。皮肤只改变视觉，不影响玩法数值。';
+    $('#skin-hint').textContent = '免费皮肤可直接使用。付费皮肤可免费试用 1 分钟，切换页面也能体验，到时自动恢复原主题。';
     const list = $('#skin-list');
     list.innerHTML = '';
     for (const skin of window.Coins.SKINS) {
@@ -595,7 +597,7 @@
       card.innerHTML = `
         <div class="skin-preview pv-${skin.id}"><i></i><i></i><i></i><i></i></div>
         <div class="skin-meta">
-          <div class="game-name">${skin.name}</div>
+          <div class="game-name">${skin.name}${skin.id === window.Coins.DEFAULT_SKIN ? ' <span class="badge">默认</span>' : ''}</div>
           <div class="game-desc">${skin.desc}</div>
         </div>`;
       const row = document.createElement('div');
@@ -607,21 +609,25 @@
         b.disabled = true;
         row.appendChild(b);
       } else if (isFree) {
-        // 免费三件套：无按钮，点卡即用
-        const tag = document.createElement('span');
-        tag.className = 'badge';
-        tag.textContent = '免费 · 点卡即用';
-        row.appendChild(tag);
+        const use = document.createElement('button');
+        use.className = 'skin-btn';
+        use.dataset.act = 'use';
+        use.textContent = '免费使用';
+        row.appendChild(use);
       } else {
-        // 试用：整肤预览，焦点离开恢复
+        // 试用期间按钮显示剩余时间；同一款不反复重置计时。
         const trial = document.createElement('button');
         trial.className = 'skin-btn ghost';
         trial.dataset.act = 'trial';
         trial.textContent = '试用';
+        if (window.Coins.inTrial() === skin.id) {
+          trial.dataset.countdown = '';
+          trial.disabled = true;
+        }
         trial.addEventListener('click', () => {
-          window.Coins.trialSkin(skin.id);
+          if (!window.Coins.trialSkin(skin.id)) return;
           renderSkins();
-          showToast(`👀 试用中：${skin.name}（不点「使用」离开即恢复）`);
+          showToast(`试用中：${skin.name} · 1 分钟`);
         });
         row.appendChild(trial);
         if (owned) {
@@ -647,6 +653,7 @@
       card.appendChild(row);
       list.appendChild(card);
     }
+    updateSkinCountdown();
   }
 
   /** 两段确认兑换（防误触，与重开按钮同原则） */
@@ -692,6 +699,22 @@
     return h > 0 ? `${h} 小时 ${mm} 分` : `${m} 分`;
   }
   /* ── 游戏统计独立页（第 93 轮；第 111 轮：四格汇总 + 列表按时长降序 + 占比条） ── */
+  let rankingPane = 'stats';
+  let statSort = 'count';
+  let skinBackTab = 'settings';
+  function renderRanking() {
+    for (const b of document.querySelectorAll('[data-ranking]')) {
+      const selected = b.dataset.ranking === rankingPane;
+      b.classList.toggle('on', selected);
+      b.setAttribute('aria-pressed', selected);
+    }
+    $('#ranking-caption').textContent = rankingPane === 'stats' ? '我的游玩记录' : '我的纪念币账本';
+    $('#panel-stats').classList.toggle('hidden', rankingPane !== 'stats');
+    $('#panel-coins').classList.toggle('hidden', rankingPane !== 'coins');
+    if (rankingPane === 'stats') renderPlayStats();
+    else renderCoinStats();
+  }
+
   function renderPlayStats() {
     const box = $('#stats-rows');
     if (!box) return;
@@ -711,23 +734,27 @@
     $('#ss-top-sub').textContent = top && top.st.count ? `${top.st.count} 盘 · 按盘数最多` : '按盘数最多';
     $('#ss-long').textContent = long && long.st.totalMs ? `${long.def.em} ${long.def.name}` : '—';
     $('#ss-long-sub').textContent = long && long.st.totalMs ? `${fmtDurMin(long.st.totalMs)} · 按累计时长` : '按累计时长';
-    $('#stats-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
-    // 列表按累计时长降序（最长的在最上面），占比条相对最长游戏满格
+    for (const b of document.querySelectorAll('[data-stat-sort]')) {
+      const selected = b.dataset.statSort === statSort;
+      b.classList.toggle('on', selected);
+      b.setAttribute('aria-pressed', selected);
+    }
+    const tie = statSort === 'count' ? 'totalMs' : 'count';
     const sorted = visibleDefs().map((d) => ({ def: d, st: window.Coins.playStats(d.id) }))
-      .sort((a, b) => b.st.totalMs - a.st.totalMs);
-    const maxMs = sorted.length ? sorted[0].st.totalMs : 0;
-    for (const { def: d, st } of sorted) {
+      .sort((a, b) => b.st[statSort] - a.st[statSort] || b.st[tie] - a.st[tie]);
+    const max = sorted[0]?.st[statSort] || 0;
+    for (const [index, { def: d, st }] of sorted.entries()) {
       const row = document.createElement('div');
       row.className = 'ps-row';
       row.dataset.game = d.id;
       const avg = st.count ? Math.round(st.totalMs / st.count) : 0;
       const when = (at) => new Date(at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
       row.innerHTML =
-        `<div class="ps-head"><span class="ps-em">${d.em}</span><div class="ps-mid"><div class="ps-name">${d.name}</div>` +
+        `<div class="ps-head"><span class="ranking-number">${st.count || st.totalMs ? index + 1 : '—'}</span><div class="ps-mid"><div class="ps-name">${d.em} ${d.name}</div>` +
         `<div class="ps-badge">${gameBadgeBase(d.id)}</div></div>` +
         `<div class="ps-right"><div class="ps-cnt">${st.count ? st.count + ' 盘' : '暂无记录'}</div>` +
         `<div class="ps-dur">${st.count ? `共 ${fmtDur(st.totalMs)} · 均 ${fmtDur(avg)}` : '点行看流水'}</div></div><span class="ps-arrow">›</span></div>` +
-        (st.count ? `<div class="ps-bar"><i style="width:${maxMs ? Math.max(4, Math.round((st.totalMs / maxMs) * 100)) : 0}%"></i></div>` : '') +
+        (st.count ? `<div class="ps-bar"><i style="width:${max ? Math.round((st[statSort] / max) * 100) : 0}%"></i></div>` : '') +
         `<div class="ps-log hidden">${st.log.length ? st.log.slice().reverse().map((e) => `用时 <b>${fmtDur(e.ms)}</b> · ${when(e.at)}`).join('<br>') : '暂无流水'}</div>`;
       row.addEventListener('click', () => row.querySelector('.ps-log').classList.toggle('hidden'));
       box.appendChild(row);
@@ -735,15 +762,20 @@
   }
 
   /* ── 金币统计（第 93 轮）：双标签（支出/收入），来源归组 + 占比条 ── */
-  let coinTab = 'out';
+  let coinTab = 'in';
   function renderCoinStats() {
     const sum = window.Coins.coinSummary();
-    $('#coins-coin').textContent = (window.Coins.state.wallet | 0).toLocaleString('en-US');
+    $('#coins-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
+    $('#ranking-income').textContent = sum.totalIn.toLocaleString('en-US');
+    $('#ranking-expense').textContent = sum.totalOut.toLocaleString('en-US');
+    $('#ranking-period').textContent = sum.nIn + sum.nOut ? `近 ${sum.days} 天` : '暂无记录';
     const sBox = $('#coin-sum');
     const rBox = $('#coin-rows');
     const isOut = coinTab === 'out';
     $('#coin-tab-out').classList.toggle('on', isOut);
     $('#coin-tab-in').classList.toggle('on', !isOut);
+    $('#coin-tab-out').setAttribute('aria-pressed', isOut);
+    $('#coin-tab-in').setAttribute('aria-pressed', !isOut);
     const total = isOut ? sum.totalOut : sum.totalIn;
     const count = isOut ? sum.nOut : sum.nIn;
     sBox.innerHTML =
@@ -922,32 +954,36 @@
 
   function switchTab(name) {
     if (name === 'hub') window.TBAudio.stopAll();
-    // 焦点离开皮肤店 → 结束试用、恢复原主题（第 53 轮）
-    if (name !== 'skins' && window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
-      window.Coins.endTrial();
-      renderSkins();
-    }
-    for (const id of ['hub', 'achievements', 'skins', 'settings', 'stats', 'coins']) {
+    window.Coins.syncSkinTrial();
+    if (name === 'ranking') rankingPane = 'stats';
+    for (const id of ['hub', 'achievements', 'skins', 'settings', 'ranking']) {
       $('#panel-' + id).classList.toggle('hidden', id !== name);
     }
     // 第 109 轮：hub 用渐变 hero 头（F 案），其余页保留原头
     const hd = document.querySelector('#view-hub > header');
     if (hd) hd.classList.toggle('hidden', name === 'hub');
-    // 统计子页归属「设置」底栏（第 93 轮）
-    const tabName = (name === 'stats' || name === 'coins') ? 'settings' : name;
+    const tabName = name === 'skins' ? skinBackTab : name;
     for (const tab of document.querySelectorAll('#tabbar .tab')) {
       tab.classList.toggle('on', tab.dataset.tab === tabName);
     }
     if (name === 'skins' || name === 'hub' || name === 'achievements') renderHub();
     if (name === 'settings') renderHub();
-    if (name === 'stats') renderPlayStats();
-    if (name === 'coins') renderCoinStats();
+    if (name === 'ranking') {
+      $('#panel-ranking').scrollTop = 0;
+      renderRanking();
+    }
   }
 
   /* ── 事件绑定（首页卡片由 #game-grid 委托处理，见上） ── */
-  // 第 93 轮：统计双入口 + 子页返回 + 金币双标签
-  $('#row-stats').addEventListener('click', () => switchTab('stats'));
-  $('#row-costats').addEventListener('click', () => switchTab('coins'));
+  for (const b of document.querySelectorAll('[data-ranking]')) b.addEventListener('click', () => {
+    rankingPane = b.dataset.ranking;
+    renderRanking();
+  });
+  for (const b of document.querySelectorAll('[data-stat-sort]')) b.addEventListener('click', () => {
+    statSort = b.dataset.statSort;
+    renderPlayStats();
+  });
+  $('#skins-back').addEventListener('click', () => switchTab(skinBackTab));
   // 第 108 轮：果园图鉴 / 技能残局 / 周报
   $('#suika-book-open').addEventListener('click', () => { renderFruitBook(); showView('fruitbook'); });
   $('#fb-back').addEventListener('click', () => showView('suika'));
@@ -964,7 +1000,7 @@
   });
   // 第 110 轮：首页头部去掉冗余 ⚙️（设置已在底栏 tab + 外层面头），给 Lv 进度条留宽度
   // 第 110 轮：收藏馆从首页横幅降级为头部小徽章（点进皮肤店，那里有完整收藏摘要）
-  $('#btn-collection')?.addEventListener('click', () => { switchTab('skins'); showSkinTab('app'); });
+  $('#btn-collection')?.addEventListener('click', () => { skinBackTab = 'hub'; switchTab('skins'); showSkinTab('app'); });
   // 第 110 轮：首页头部签到胶囊（7 天点阵留设置页）
   $('#hub-sign')?.addEventListener('click', () => {
     const r = window.Coins.claimDaily();
@@ -972,8 +1008,6 @@
     else showToast('今日已签过了 ✓');
     renderHub();
   });
-  $('#stats-back').addEventListener('click', () => switchTab('settings'));
-  $('#coins-back').addEventListener('click', () => switchTab('settings'));
   $('#coin-tab-out').addEventListener('click', () => { coinTab = 'out'; renderCoinStats(); });
   $('#coin-tab-in').addEventListener('click', () => { coinTab = 'in'; renderCoinStats(); });
   $('#btn-modes-back').addEventListener('click', () => showView('hub'));
@@ -1204,7 +1238,7 @@
     if (window.Guardian.isEnabled()) guardianManage();
     else guardianSetup();
   });
-  $('#row-to-skins').addEventListener('click', () => switchTab('skins'));
+  $('#row-to-skins').addEventListener('click', () => { skinBackTab = 'settings'; switchTab('skins'); showSkinTab('app'); });
   $('#ach-tabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.chip');
     if (!btn) return;

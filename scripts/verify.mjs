@@ -762,7 +762,7 @@ try {
     const reviveBtn2 = await evalExpr(cdp, "document.getElementById('btn-revive')?.textContent ?? null");
     const reviveLimitOk = reviveBtn2 === null;
 
-    // 皮肤试用（第 53 轮）：兑换区测试期也展示；试用即整肤、焦点离开恢复
+    // 皮肤：跨页保留，使用时钟模拟到期，校验不把试用写入永久主题。
     const trialCheck = await evalExpr(cdp, `(() => {
       try {
         window.Coins.setTestUnlock(false);
@@ -770,13 +770,34 @@ try {
         window.__gamebox.switchTab('skins');
         const buyBtns = document.querySelectorAll('#skin-list [data-act="buy"]').length;
         const before = document.documentElement.dataset.skin;
+        const wallet = window.Coins.state.wallet;
+        const owned = window.Coins.state.ownedSkins.join(',');
         document.querySelector('#skin-list [data-act="trial"]').click();
         const during = document.documentElement.dataset.skin;
-        window.__gamebox.switchTab('hub');                 // 焦点离开 → 恢复
+        const initialLabel = document.querySelector('#skin-list [data-countdown]')?.textContent;
+        window.__gamebox.switchTab('hub');
+        const across = document.documentElement.dataset.skin;
+        const now = Date.now;
+        try {
+          const startedAt = now();
+          Date.now = () => startedAt + 20_000;
+          window.__gamebox.switchTab('skins');
+          var midLabel = document.querySelector('#skin-list [data-countdown]')?.textContent;
+          Date.now = () => startedAt + 60_001;
+          document.dispatchEvent(new Event('visibilitychange'));
+        } finally { Date.now = now; }
         const after = document.documentElement.dataset.skin;
-        return { ok: buyBtns === 13 && during !== before && after === before, buyBtns, before, during, after };
+        const first = document.querySelector('#skin-list .game-name')?.textContent;
+        const ok = buyBtns === 12 && /周末花房.*默认/.test(first) && window.Coins.FREE_SKINS.length === 6 &&
+          during !== before && across === during && after === before && initialLabel === '试用 1:00' && midLabel === '试用 0:40' &&
+          !document.querySelector('#skin-list [data-countdown]') && localStorage.getItem('tinybreak.skin') === before &&
+          wallet === window.Coins.state.wallet && owned === window.Coins.state.ownedSkins.join(',');
+        return { ok, buyBtns, first, initialLabel, midLabel, before, during, across, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
+    await evalExpr(cdp, `window.__gamebox.switchTab('skins'); document.querySelector('#skin-list [data-act="trial"]').click(); document.querySelector('#skin-list [data-countdown]').scrollIntoView({ block: 'center' });`);
+    shots.push(await shot(cdp, 'skin-trial-countdown.png'));
+    await evalExpr(cdp, `window.Coins.endTrial(); window.__gamebox.switchTab('hub');`);
     // 今日挑战 + 连携奖励（第 107 轮）：全新档案下总账精确 = 挑战 8 + 连携 5 = 13
     const dcFlow = await evalExpr(cdp, `(async () => {
       const C = window.Coins;
@@ -1579,8 +1600,16 @@ try {
     await sleep(3200);
     const skClosedMs = await evalExpr(cdp, 'window.Coins.playEnd()');
     await evalExpr(cdp, 'window.__gamebox.showView("hub")');
-    await evalExpr(cdp, 'window.__gamebox.switchTab("settings")');
-    await evalExpr(cdp, 'window.__gamebox.switchTab("stats")');
+    await click(cdp, '#tabbar [data-tab="settings"]');
+    const rankingMoved = await evalExpr(cdp, `!document.querySelector('#tabbar [data-tab="skins"]') && !document.querySelector('#row-stats, #row-costats') && !!document.querySelector('#row-to-skins')`);
+    await shot(cdp, 'ranking-settings.png');
+    await click(cdp, '#row-to-skins');
+    await click(cdp, '#skins-back');
+    const rankingSkinBack = await evalExpr(cdp, `!document.getElementById('panel-settings').classList.contains('hidden')`);
+    await click(cdp, '#tabbar [data-tab="ranking"]');
+    const rankingDefault = await evalExpr(cdp, `document.querySelector('[data-ranking="stats"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#tabbar [data-tab="ranking"].on') !== null && [...document.querySelectorAll('#stats-rows .ps-row')].map(r => window.Coins.playStats(r.dataset.game).count).every((n, i, all) => !i || all[i - 1] >= n)`);
+    await shot(cdp, 'ranking-games.png');
+    await click(cdp, '[data-stat-sort="totalMs"]');
     await sleep(150);
     // 第 111 轮：首页统计带撤下，最常玩/玩得最久迁入游戏统计页（2×2 四格）+ 列表按时长降序
     const skPlay = await evalExpr(cdp, `(() => {
@@ -1599,7 +1628,9 @@ try {
     })()`);
     skShots.push(await shot(cdp, '25-play-stats.png'));
     // 第 93 轮：金币统计双标签（支出/收入 归组占比）
-    await evalExpr(cdp, 'window.__gamebox.switchTab("coins")');
+    await click(cdp, '[data-ranking="coins"]');
+    const rankingCoinActive = await evalExpr(cdp, `document.querySelector('[data-ranking="coins"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#tabbar [data-tab="ranking"].on') !== null && document.getElementById('panel-stats').classList.contains('hidden') && document.getElementById('coins-coin').textContent === window.Coins.state.wallet.toLocaleString('en-US')`);
+    await click(cdp, '#coin-tab-out');
     await sleep(150);
     const coOut = await evalExpr(cdp, `(() => ({ rows: document.querySelectorAll('#coin-rows .coin-row').length, sum: (document.getElementById('coin-sum')||{}).textContent || '', out: document.getElementById('coin-tab-out').classList.contains('on') }))()`);
     await evalExpr(cdp, `document.getElementById('coin-tab-in').click()`);
@@ -1610,7 +1641,7 @@ try {
     const coOk = coOut.rows >= 1 && coOut.out && coIn.rows >= 1 && coIn.inn
       && coOut.sum.includes('累计消耗') && coIn.sum.includes('累计收益');
     const skPlayOk = skClosedMs >= 3000 && skPlay.rows === skPlay.gameCount && skPlay.stats.count >= 1 && skPlay.stats.totalMs >= 3000
-      && coOk
+      && coOk && rankingMoved && rankingSkinBack && rankingDefault && rankingCoinActive
       && skPlay.sorted && skPlay.homeBandGone && skPlay.sum.includes('最常玩') && skPlay.sum.includes('玩得最久');
     await evalExpr(cdp, 'window.__gamebox.switchTab("hub")'); // 恢复大厅面板，避免污染后续用例起点
 
@@ -2179,11 +2210,30 @@ try {
         return p && ((p.genre === 'wenyan') === false);   // 当前分类=诗词（每日题分类隔离）
       });
       const q = pool[dayNo % pool.length];
-      window.__poem.dailyAnswer(q.options.indexOf(q.answer));
+      [...document.querySelectorAll('#pd-daily-opts button')].find((b) => b.textContent.trim() === q.answer.trim()).click();
       return { has: /每日一诗/.test(boxText), wallet: window.Coins.state.wallet };
     })()`);
     const pmDailyOk = pmDaily.has && pmDaily.wallet === w7 + 5;
     // 9.5) 文言卷（第 117 轮）：文言轨道冒烟（题目确为文言篇目、20 题制）
+    const pmOptionPositions = await evalExpr(cdp, `(() => {
+      const byId = new Map(window.PoemPack.questions.map(q => [q.id, q]));
+      return ['mixed', 'wen-mixed'].map(track => {
+        const counts = [0, 0, 0, 0];
+        let valid = true;
+        for (let run = 0; run < 8; run++) {
+          window.__poem.startLevel(track, 0);
+          for (const q of window.__poem.questions()) {
+            if (!q.options || q.options.length !== 4 || q.type === 'order') continue;
+            const source = byId.get(q.id);
+            const slot = q.options.indexOf(q.answer);
+            valid &&= slot >= 0 && q.answer === source.answer && q.options !== source.options &&
+              JSON.stringify(q.options.slice().sort()) === JSON.stringify(source.options.slice().sort());
+            if (slot >= 0) counts[slot]++;
+          }
+        }
+        return { track, counts, ok: valid && counts.every(n => n > 0) && counts[0] < counts.reduce((a,b) => a+b, 0) / 2 };
+      });
+    })()`);
     const pmWen = await evalExpr(cdp, `(() => {
       const lv = window.PoemPack.levels.filter((l) => l.track === 'wen-mixed');
       if (!lv.length) return { ok: false, why: 'no wen-mixed levels' };
@@ -2247,7 +2297,9 @@ try {
     pmShots.push(await shot(cdp, '65-poem-boss.png'));
     const w8 = await evalExpr(cdp, 'window.Coins.state.wallet');
     for (let r = 0; r < 3; r++) {
-      for (const i of [0, 1, 2]) await evalExpr(cdp, `window.__poem.bossToggle(${i})`);
+      for (const i of await evalExpr(cdp, 'window.__poem.bossCorrectIndices()')) {
+        await evalExpr(cdp, `window.__poem.bossToggle(${i})`);
+      }
       await evalExpr(cdp, 'window.__poem.bossSubmit()');
       await sleep(250);
       await click(cdp, '#fb-next');
@@ -2264,7 +2316,7 @@ try {
     const ok = pmData.errs.length === 0 && pmEntry.view && pmEntry.start && pmEntry.landing && pmEntry.cardTab === '诗卡' && pmEntry.linear
       && pmStart.game && pmStart.snap.lives === 5
       && pmTypes.size >= 8
-      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmWen.ok && pmDetailOk && pmFilterOk && pmBossOk;
+      && pmFb.open && pmWinOk && pmVaryOk && pmPersistOk && pmHintOk && pmReviveOk && pmDailyOk && pmOptionPositions.every(t => t.ok) && pmWen.ok && pmDetailOk && pmFilterOk && pmBossOk;
     record('poem', 'poem', '诗书闯关：题库/入口/章节地图/5 题/讲解/结算/存档/提示复活计费/每日/飞花令', ok ? 'PASS' : 'FAIL',
       {
         data: pmData,
@@ -2280,6 +2332,7 @@ try {
         revive: { ok: pmReviveOk, reviveCost: w6 - w5, fail2: pmFail2 },
         daily: { ok: pmDailyOk, walletDelta: pmDaily.wallet - w7 },
         wenyan: pmWen,
+        optionPositions: pmOptionPositions,
         detail: { ok: pmDetailOk, ...pmDetail },
         filter: { ok: pmFilterOk, ...pmFilter },
         boss: { ok: pmBossOk, remain: pmBossStart.snap.boss?.remain, wins: pmBossEnd.snap.boss?.roundWins, walletDelta: w9 - w8, text: pmBossEnd.text },

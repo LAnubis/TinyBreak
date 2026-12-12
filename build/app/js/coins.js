@@ -46,7 +46,7 @@
     /* 全局（成就页置顶） */
     { id: 'games-10', name: '初见门径', desc: '累计完成 10 盘游戏', coins: 2, game: 'global', done: (s) => s.games >= 10, progress: (s) => ({ cur: Math.min(s.games | 0, 10), total: 10 }) },
     { id: 'games-100', name: '百盘老手', desc: '累计完成 100 盘游戏', coins: 15, game: 'global', done: (s) => s.games >= 100, progress: (s) => ({ cur: Math.min(s.games | 0, 100), total: 100 }) },
-    { id: 'skin-2', name: '换新装', desc: '解锁 6 款皮肤', coins: 3, game: 'global', done: (s) => s.skinsOwned >= 6, progress: (s) => ({ cur: Math.min(s.skinsOwned | 0, 6), total: 6 }) },
+    { id: 'skin-2', name: '换新装', desc: '在免费皮肤之外再解锁 1 款', coins: 3, game: 'global', done: (s) => s.skinsOwned > FREE_SKINS.length, progress: (s) => ({ cur: Number(s.skinsOwned > FREE_SKINS.length), total: 1 }) },
     { id: 'sign-7', name: '七日之约', desc: '累计签到 7 天', coins: 5, game: 'global', done: (s) => s.dailyClaims >= 7, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 7), total: 7 }) },
     { id: 'sign-30', name: '月度之约', desc: '累计签到 30 天', coins: 30, game: 'global', done: (s) => s.dailyClaims >= 30, progress: (s) => ({ cur: Math.min(s.dailyClaims | 0, 30), total: 30 }) },
     { id: 'wealth-5000', name: '小有积蓄', desc: '累计获得 1000 金币', coins: 10, game: 'global', done: (s) => s.totalEarned >= 1000 },
@@ -157,28 +157,30 @@
   /** 皮肤注册表：加新皮肤 = 这里加一项 + app.css 加一段主题
    *  第 54 轮：C/A/H 免费置顶；第 全局改版轮：P/J 补入免费五件套（免兑换、免使用键，点卡即换）；其余 ≤50 金币 */
   const SKINS = [
-    { id: 'p', name: '纸艺文具铺', desc: 'Paper Studio · 默认主题（2026-12-09 改版）', price: 0 },
-    { id: 'j', name: '糖果玩具盒', desc: 'Candy Toy Box · 亮色糖果', price: 0 },
-    { id: 'k', name: '极光玻璃', desc: 'Aurora Glass · 深色极光', price: 25 },
-    { id: 'c', name: '玻璃拟态', desc: 'Glass Aurora · 极光渐变', price: 0 },
-    { id: 'a', name: '暗色质感', desc: 'Midnight Neon · 经典暗色', price: 0 },
-    { id: 'h', name: '樱花奶昔', desc: 'Sakura Milkshake · 樱花淡粉', price: 0 },
-    { id: 'b', name: '明亮糖果', desc: 'Candy Pop · 轻快全年龄', price: 20 },
-    { id: 'd', name: '水墨丹青', desc: 'Ink Wash · 宣纸墨韵', price: 25 },
-    { id: 'e', name: '赛博霓虹', desc: 'Cyber Neon · 暗夜紫电', price: 35 },
-    { id: 'f', name: '森林晨雾', desc: 'Forest Mist · 青葱自然', price: 40 },
-    { id: 'g', name: '奶油慕斯', desc: 'Cream Mousse · 暖奶油淡彩', price: 45 },
-    { id: 'i', name: '天空汽水', desc: 'Sky Soda · 晴空淡蓝', price: 50 },
-    { id: 'l', name: '墨竹书简', desc: 'Ink Bamboo · 竹绿米白（2026-12-09）', price: 30 },
-    { id: 'm', name: '落日熔金', desc: 'Sunset Gold · 深梅夕阳（2026-12-09）', price: 35 },
-    { id: 'n', name: '敦煌沙金', desc: 'Dunhuang Sand · 沙金朱砂（2026-12-09）', price: 40 },
+    { id: 'p', name: '纸艺文具铺', desc: '纸白底色 · 手帐质感', price: 0 },
+    { id: 'j', name: '糖果玩具盒', desc: '亮色糖果 · 玩具积木', price: 0 },
+    { id: 'k', name: '极光玻璃', desc: '深色玻璃 · 极光流光', price: 25 },
+    { id: 'c', name: '玻璃拟态', desc: '半透明玻璃 · 极光渐变', price: 0 },
+    { id: 'a', name: '暗色质感', desc: '暗蓝底色 · 青色点缀', price: 0 },
+    { id: 'h', name: '樱花奶昔', desc: '樱花淡粉 · 柔和奶白', price: 0 },
+    { id: 'b', name: '明亮糖果', desc: '明亮糖果 · 轻快配色', price: 20 },
+    { id: 'd', name: '水墨丹青', desc: '宣纸白 · 水墨黑', price: 25 },
+    { id: 'e', name: '赛博霓虹', desc: '暗夜紫 · 霓虹蓝', price: 35 },
+    { id: 'f', name: '森林晨雾', desc: '森林绿 · 晨雾白', price: 40 },
+    { id: 'g', name: '奶油慕斯', desc: '暖奶油 · 柔和淡彩', price: 45 },
+    { id: 'i', name: '天空汽水', desc: '晴空蓝 · 清新淡彩', price: 50 },
+    { id: 'l', name: '墨竹书简', desc: '竹叶绿 · 书简米白', price: 30 },
+    { id: 'm', name: '落日熔金', desc: '深梅紫 · 夕阳橙', price: 35 },
+    { id: 'n', name: '敦煌沙金', desc: '暖沙金 · 朱砂红', price: 40 },
     { id: 'tech', name: '晶格终端', desc: '深蓝电路 · 电子青', price: 25 },
     { id: 'orbit', name: '轨道实验室', desc: '银白仪表 · 钴蓝', price: 25 },
     { id: 'ceramic', name: '雨后青瓷', desc: '釉青 · 瓷白', price: 25 },
-    { id: 'garden', name: '周末花房', desc: '燕麦纸 · 叶绿与陶红', price: 25 },
+    { id: 'garden', name: '周末花房', desc: '燕麦纸 · 叶绿与陶红', price: 0 },
     // 后续皮肤在此追加
   ];
-  const FREE_SKINS = ['p', 'j', 'c', 'a', 'h'];   // 免费五件套（含 2026-12-09 改版默认主题）：点卡即用，无需按钮
+  const DEFAULT_SKIN = 'garden';
+  SKINS.sort((a, b) => Number(b.id === DEFAULT_SKIN) - Number(a.id === DEFAULT_SKIN) || a.price - b.price);
+  const FREE_SKINS = SKINS.filter(s => s.price === 0).map(s => s.id);
 
   /** ★ 测试期开关：true = 全部皮肤免购买解锁。第 53 轮起默认 false
    *  （测试期也展示金币兑换区；任意皮肤可用「试用」预览）。 */
@@ -189,8 +191,8 @@
   const state = {
     wallet: 0,
     totalEarned: 0,
-    activeSkin: 'p',               // 默认皮肤：纸艺文具铺（2026-12-09 全局 UI 改版）
-    ownedSkins: ['p', 'j', 'a', 'c', 'h'],   // 免费五件套（P/J/A/C/H）
+    activeSkin: DEFAULT_SKIN,
+    ownedSkins: [...FREE_SKINS],
     lastDailyDate: '',   // 'YYYY-MM-DD'
     dailyStreak: 0,      // 连签序号（0 = 第一天）
     stats: { games: 0, maxTile: 0, bestScore: 0, levelsCleared: 0, dailyPlayed: 0, dailyClaims: 0, skinsOwned: 2 },
@@ -216,11 +218,10 @@
       const s = JSON.parse(raw);
       if (typeof s.wallet === 'number') state.wallet = s.wallet;
       if (typeof s.totalEarned === 'number') state.totalEarned = s.totalEarned;
-      if (Array.isArray(s.ownedSkins) && s.ownedSkins.includes('a')) state.ownedSkins = s.ownedSkins;
+      if (Array.isArray(s.ownedSkins)) state.ownedSkins = [...new Set([...FREE_SKINS, ...s.ownedSkins])];
       if (typeof s.activeSkin === 'string' && state.ownedSkins.includes(s.activeSkin)) state.activeSkin = s.activeSkin;
       // 旧默认 A 视为未显式选择 → 迁移到新默认 C 玻璃拟态
       if (state.activeSkin === 'a' && !(s.activeSkin === 'a' && Array.isArray(s.ownedSkins) && s.ownedSkins.length > 2)) state.activeSkin = 'c';
-      if (Array.isArray(s.ownedSkins) && s.ownedSkins.length) state.ownedSkins = Array.from(new Set([...s.ownedSkins, 'p', 'j', 'a', 'c']));
       if (typeof s.lastDailyDate === 'string') state.lastDailyDate = s.lastDailyDate;
       if (typeof s.dailyStreak === 'number') state.dailyStreak = s.dailyStreak;
       if (s.stats && typeof s.stats === 'object') Object.assign(state.stats, s.stats);
@@ -314,22 +315,36 @@
     return { rows: { in: sort(groups.in), out: sort(groups.out) }, totalIn, totalOut, nIn, nOut, days };
   }
 
-  /** ★ 皮肤试用（第 53 轮）：试用=整肤预览；不点「使用」则焦点离开即恢复原主题 */
+  const SKIN_TRIAL_MS = 60_000;
   let trialSkinId = null;
+  let trialDeadline = 0;
+  let trialTimer;
   function trialSkin(skinId) {
     if (!SKINS.some((s) => s.id === skinId)) return false;
+    if (trialSkinId === skinId && trialDeadline > Date.now()) return false;
+    clearTimeout(trialTimer);
     trialSkinId = skinId;
+    trialDeadline = Date.now() + SKIN_TRIAL_MS;
     document.documentElement.dataset.skin = skinId;
+    trialTimer = setTimeout(syncSkinTrial, SKIN_TRIAL_MS);
     return true;
   }
   function endTrial() {
     if (!trialSkinId) return false;
+    clearTimeout(trialTimer);
     trialSkinId = null;
-    document.documentElement.dataset.skin = state.activeSkin;
-    mirrorSkin(state.activeSkin);
+    trialDeadline = 0;
+    applySkin();
+    window.dispatchEvent(new Event('tinybreak-skin-trial-end'));
     return true;
   }
+  function syncSkinTrial() {
+    if (trialSkinId && trialDeadline <= Date.now()) endTrial();
+  }
+  function skinTrialRemaining() { return Math.max(0, Math.ceil((trialDeadline - Date.now()) / 1000)); }
   function inTrial() { return trialSkinId; }
+  document.addEventListener('visibilitychange', syncSkinTrial);
+  window.addEventListener('pageshow', syncSkinTrial);
 
   function owns(skinId) { return testUnlockAllSkins || state.ownedSkins.includes(skinId); }
 
@@ -345,7 +360,9 @@
   function setSkin(skinId) {
     if (!owns(skinId)) return false;
     state.activeSkin = skinId;
+    clearTimeout(trialTimer);
     trialSkinId = null;
+    trialDeadline = 0;
     save();
     document.documentElement.dataset.skin = skinId;
     mirrorSkin(skinId);
@@ -658,6 +675,9 @@
     claimGameFinish,
     claimAchievement,
     FREE_SKINS,
+    DEFAULT_SKIN,
+    skinTrialRemaining,
+    syncSkinTrial,
     setTestUnlock,
     isTestUnlock,
     trialSkin,

@@ -42,6 +42,21 @@
     }
     return trackPool._c[tid];
   }
+  function shuffled(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function withShuffledOptions(q) {
+    return q && q.type !== 'order' && Array.isArray(q.options)
+      ? { ...q, options: shuffled(q.options) }
+      : q;
+  }
+
   function buildRunQuestions(track, level) {
     const pool = trackPool(track);
     const recents = (state.recentQ && state.recentQ[track]) || [];
@@ -78,7 +93,7 @@
     const r = (state.recentQ[track] || []).concat(out.map((q) => q.id));
     state.recentQ[track] = r.slice(-400);
     save();
-    return out;
+    return out.map(withShuffledOptions);
   }
   /* 飞花令轮次也随机关抽（从该模式全部 BOSS 轮次池抽 3 轮，选项顺序再洗） */
   function bossRoundsFor(track, idx) {
@@ -91,8 +106,7 @@
       const picked = [];
       const copy = pool.slice();
       while (picked.length < 3 && copy.length) {
-        const r = JSON.parse(JSON.stringify(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]));
-        r.options = r.options.slice().sort(() => Math.random() - 0.5);
+        const r = copy.splice(Math.floor(Math.random() * copy.length), 1)[0];
         picked.push(r);
       }
       return picked;
@@ -382,10 +396,19 @@
     const dayNo = Math.floor(Date.now() / 86400000);
     return pool[dayNo % pool.length];
   }
+  let dailyDisplay = null;
+  function displayedDailyQuestion() {
+    const q = dailyQuestion();
+    const day = todayStr();
+    if (dailyDisplay?.id !== q?.id || dailyDisplay?.day !== day) {
+      dailyDisplay = { id: q?.id, day, question: withShuffledOptions(q) };
+    }
+    return dailyDisplay?.question;
+  }
   function renderDaily() {
     const box = $('#poem-pane-daily');
     if (!box) return;
-    const q = dailyQuestion();
+    const q = displayedDailyQuestion();
     const p = q && POEM_BY_ID.get(q.poemId);
     const rec = state.daily[todayStr()] || {};
     box.innerHTML = `
@@ -399,15 +422,14 @@
     if (q && !rec.done) {
       q.options.forEach((o, i) => {
         const b = el(`<button class="pm-opt" data-i="${i}">${o}</button>`);
-        b.addEventListener('click', () => dailyAnswer(i));
+        b.addEventListener('click', () => dailyAnswer(i, q));
         opts.appendChild(b);
       });
     }
     const cardBtn = box.querySelector('#pd-daily-card');
     if (cardBtn) cardBtn.addEventListener('click', () => showDetail(q.poemId));
   }
-  function dailyAnswer(i) {
-    const q = dailyQuestion();
+  function dailyAnswer(i, q = displayedDailyQuestion()) {
     if (!q || state.daily[todayStr()]) return;
     const correct = q.options[i] === q.answer;
     state.stats.answered++;
@@ -479,7 +501,7 @@
     if (rounds && rounds.length === CONFIG.bossRounds) {
       run.mode = 'boss';
       run.questions = [];
-      run.boss = { rounds, ri: 0, selected: [], roundWins: 0, deadline: 0, timer: null, remain: CONFIG.bossSeconds };
+      run.boss = { rounds: rounds.map((r) => ({ ...r, options: shuffled(r.options) })), ri: 0, selected: [], roundWins: 0, deadline: 0, timer: null, remain: CONFIG.bossSeconds };
     } else {
       run.mode = 'normal';
       run.boss = null;
@@ -1069,6 +1091,7 @@
     settle: () => settle(true),
     startBoss: (track, idx, rounds) => startLevel(track, idx, rounds),
     bossToggle: (i) => bossToggle(i),
+    bossCorrectIndices: () => run.boss?.rounds[run.boss.ri]?.options.flatMap((o, i) => o.has ? [i] : []) || [],
     bossSubmit: () => bossSubmit(),
     dailyAnswer: (i) => dailyAnswer(i),
     unlockCard: (id) => { const r = unlockCard(id); save(); return r; },
