@@ -122,6 +122,11 @@
       <h2>设备台账 <span class="muted">（点击行看每次打开记录与应用列表）</span></h2>
       <table><thead><tr><th>设备</th><th>型号</th><th>系统</th><th>App 版本</th><th>打开次数</th><th>最近</th><th>IP</th></tr></thead>
       <tbody id="dev-list"></tbody></table>
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <button class="mini" id="dev-prev">‹ 上一页</button>
+        <span class="muted" id="dev-page-info">-</span>
+        <button class="mini" id="dev-next">下一页 ›</button>
+      </div>
     </div>
     <div class="card">
       <h2>修改管理密码</h2>
@@ -199,6 +204,19 @@
           <button class="mini" onclick="editRel(${r.id})">编辑</button>
           <button class="mini danger" onclick="delRel(${r.id}, '${r.version_name}')">删除</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">还没有发布过版本</td></tr>';
     window.__releases = d.releases;
+    /* 发布提示：versionCode 参照（更新判断只认整数 code，勿把 1.41 填成 141） */
+    const maxCode = Math.max(0, ...d.releases.map((r) => r.version_code));
+    $('vc-hint').textContent = maxCode
+      ? `当前最高 versionCode = ${maxCode} · 新版请填更大的整数；⚠️ v1.41 的真实 code 是 16，不是 141`
+      : 'versionCode 填 APK 的真实版本号（如 v1.41 = 16）';
+    await loadDevices(devPage);
+  }
+
+  /* 设备列表分页 */
+  let devPage = 1;
+  async function loadDevices(page) {
+    const d = await api('/admin/api/devices?page=' + page + '&limit=20');
+    devPage = d.page;
     $('dev-list').innerHTML = d.devices.map((v) => `
       <tr class="click" data-id="${v.device_id}">
         <td class="mono">${v.device_id.slice(0, 12)}…</td>
@@ -206,32 +224,34 @@
         <td>${v.app_version || ''}</td><td>${v.checkin_count}</td>
         <td>${v.last_seen}</td><td class="mono">${v.last_ip || ''}</td>
       </tr>`).join('') || '<tr><td colspan="7" class="muted">还没有设备上报</td></tr>';
-    /* 发布提示：versionCode 参照（更新判断只认整数 code，勿把 1.41 填成 141） */
-    const maxCode = Math.max(0, ...d.releases.map((r) => r.version_code));
-    $('vc-hint').textContent = maxCode
-      ? `当前最高 versionCode = ${maxCode} · 新版请填更大的整数；⚠️ v1.41 的真实 code 是 16，不是 141`
-      : 'versionCode 填 APK 的真实版本号（如 v1.41 = 16）';
+    $('dev-page-info').textContent = `第 ${d.page} / ${d.pages} 页 · 共 ${d.total} 台`;
+    $('dev-prev').disabled = d.page <= 1;
+    $('dev-next').disabled = d.page >= d.pages;
     document.querySelectorAll('#dev-list tr.click').forEach((tr) => tr.onclick = () => openDevice(tr.dataset.id));
   }
 
   async function openDevice(id) {
-    const d = await api('/admin/api/devices/' + encodeURIComponent(id));
-    $('dev-title').textContent = (d.device.brand || '') + ' ' + (d.device.model || '');
-    $('dev-id').textContent = 'device_id: ' + d.device.device_id + ' · 首次 ' + d.device.first_seen + ' · 共 ' + d.device.checkin_count + ' 次打开';
-    $('ci-list').innerHTML = d.checkins.map((c) => `
-      <tr><td>${c.ts}</td><td>${c.app_version || ''}</td><td>${c.os || ''}</td>
-      <td class="mono">${c.ip || ''}</td><td>${c.apps_count}</td></tr>`).join('');
-    const apps = d.recent[0]?.apps || [];
-    $('apps-box').innerHTML = apps.length
-      ? apps.map((a) => `<span class="tag ok" title="${a.package_name}">${a.app_name || a.package_name}</span>`).join(' ')
-      : '（最近一次未采集应用列表）';
-    const games = d.recent[0]?.games || [];
-    const fmtSec = (s) => s >= 3600 ? `${Math.floor(s / 3600)}时${Math.round((s % 3600) / 60)}分` : `${Math.round(s / 60)}分`;
-    const fmtAt = (t) => t ? new Date(t).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '-';
-    $('games-box').innerHTML = games.length
-      ? games.map((g) => `<span class="tag ok">${g.game_name || g.game_id} · ${g.plays} 次 · ${fmtSec(g.seconds || 0)} · ${fmtAt(g.last_at)}</span>`).join(' ')
-      : '（最近一次未上报游戏数据）';
-    $('dev-overlay').classList.remove('hidden');
+    try {
+      const d = await api('/admin/api/devices/' + encodeURIComponent(id));
+      $('dev-title').textContent = (d.device.brand || '') + ' ' + (d.device.model || '');
+      $('dev-id').textContent = 'device_id: ' + d.device.device_id + ' · 首次 ' + d.device.first_seen + ' · 共 ' + d.device.checkin_count + ' 次打开';
+      $('ci-list').innerHTML = d.checkins.map((c) => `
+        <tr><td>${c.ts}</td><td>${c.app_version || ''}</td><td>${c.os || ''}</td>
+        <td class="mono">${c.ip || ''}</td><td>${c.apps_count}</td></tr>`).join('');
+      const apps = d.recent[0]?.apps || [];
+      $('apps-box').innerHTML = apps.length
+        ? apps.map((a) => `<span class="tag ok" title="${a.package_name}">${a.app_name || a.package_name}</span>`).join(' ')
+        : '（最近一次未采集应用列表）';
+      const games = d.recent[0]?.games || [];
+      const fmtSec = (s) => s >= 3600 ? `${Math.floor(s / 3600)}时${Math.round((s % 3600) / 60)}分` : `${Math.round(s / 60)}分`;
+      const fmtAt = (t) => t ? new Date(t).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '-';
+      $('games-box').innerHTML = games.length
+        ? games.map((g) => `<span class="tag ok">${g.game_name || g.game_id} · ${g.plays} 次 · ${fmtSec(g.seconds || 0)} · ${fmtAt(g.last_at)}</span>`).join(' ')
+        : '（最近一次未上报游戏数据）';
+      $('dev-overlay').classList.remove('hidden');
+    } catch (e) {
+      alert('打开设备详情失败：' + e.message);
+    }
   }
 
   $('login-btn').onclick = async () => {
@@ -287,6 +307,8 @@
     } catch (e) { $('pw-msg').textContent = '✗ ' + e.message; }
   };
   $('dev-close').onclick = () => $('dev-overlay').classList.add('hidden');
+  $('dev-prev').onclick = () => loadDevices(Math.max(1, devPage - 1));
+  $('dev-next').onclick = () => loadDevices(devPage + 1);
 
   $('drop').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.apk'; i.onchange = () => setFile(i.files[0]); i.click(); };
   $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('on'); };

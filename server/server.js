@@ -406,14 +406,24 @@ app.delete('/admin/api/releases/:id', adminAuth, (req, res) => {
 
 app.get('/admin/api/overview', adminAuth, (req, res) => {
   const releases = db.prepare(`SELECT * FROM releases ORDER BY version_code DESC LIMIT 20`).all();
-  const devices = db.prepare(`SELECT * FROM devices ORDER BY last_seen DESC LIMIT 200`).all();
+  const devices = db.prepare(`SELECT * FROM devices ORDER BY last_seen DESC LIMIT 20`).all();
+  const devicesTotal = db.prepare(`SELECT COUNT(*) c FROM devices`).get().c;
   const stats = {
     releases: db.prepare(`SELECT COUNT(*) c FROM releases`).get().c,
-    devices: db.prepare(`SELECT COUNT(*) c FROM devices`).get().c,
+    devices: devicesTotal,
     checkins: db.prepare(`SELECT COUNT(*) c FROM checkins`).get().c,
     apps: db.prepare(`SELECT COUNT(*) c FROM device_apps`).get().c,
   };
-  res.json({ ok: true, releases, devices, stats });
+  res.json({ ok: true, releases, devices, devices_total: devicesTotal, stats });
+});
+
+/* 设备列表分页（2026-12-12）：?page=N&limit=M */
+app.get('/admin/api/devices', adminAuth, (req, res) => {
+  const page = Math.max(1, Number(req.query.page || 1) | 0);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit || 20) | 0));
+  const total = db.prepare(`SELECT COUNT(*) c FROM devices`).get().c;
+  const devices = db.prepare(`SELECT * FROM devices ORDER BY last_seen DESC LIMIT ? OFFSET ?`).all(limit, (page - 1) * limit);
+  res.json({ ok: true, devices, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
 });
 
 app.get('/admin/api/devices/:id', adminAuth, (req, res) => {
