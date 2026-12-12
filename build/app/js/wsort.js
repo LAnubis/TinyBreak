@@ -306,7 +306,21 @@
     setTimeout(() => el.classList.remove('sealing'), 700);
   }
   function elapsed() {
-    return S.started && !S.over ? Date.now() - S.startTs : S.elapsedMs;
+    return S.started && !S.over && S.startTs ? Date.now() - S.startTs : S.elapsedMs;
+  }
+  function pause() {
+    if (!S.started || S.over || !S.startTs) return;
+    S.elapsedMs = elapsed();
+    S.startTs = 0;
+    persist();
+  }
+  function campaignInProgress() {
+    return S.started && !S.over && !S.workshop && (S.levelIndex > 0 || S.moves > 0 || S.undosUsed > 0 || S.hintsUsed > 0 || S.extraBottles > 0);
+  }
+  function resumeCampaign() {
+    S.startTs = Date.now() - S.elapsedMs;
+    render();
+    S.hooks.onGameStart?.();
   }
 
   /* ═══════ 玩法流程 ═══════ */
@@ -511,7 +525,7 @@
       moves: S.moves, par: S.par,
       undosUsed: S.undosUsed, hintsUsed: S.hintsUsed, extraBottles: S.extraBottles,
       over: S.over, won: S.won, started: S.started,
-      elapsedMs: S.elapsedMs, coinsEarned: S.coinsEarned, sealedCount: S.sealedCount,
+      elapsedMs: elapsed(), coinsEarned: S.coinsEarned, sealedCount: S.sealedCount,
     };
   }
   function restoreState(s) {
@@ -528,7 +542,7 @@
     S.won = !!s.won;
     S.started = !!s.started;
     S.elapsedMs = s.elapsedMs | 0;
-    S.startTs = S.started && !s.over ? Date.now() - S.elapsedMs : 0;
+    S.startTs = 0;
     S.coinsEarned = s.coinsEarned | 0;
     S.sealedCount = s.sealedCount | 0;
     S.sel = -1;
@@ -605,6 +619,9 @@
       document.addEventListener('visibilitychange', () => { if (!document.hidden) persist(); });
     },
     newGame,
+    pause,
+    campaignInProgress,
+    resumeCampaign,
     currentLevel() { return S.levelIndex; },
     tap,
     pour,

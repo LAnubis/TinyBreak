@@ -428,7 +428,22 @@ try {
         const off = window.TBAudio.enabled === false;
         document.getElementById('row-audio').click();
         const on = window.TBAudio.enabled === true;
-        return { ok: has && off && on };
+        const originalPlay = HTMLMediaElement.prototype.play;
+        let plays = 0;
+        HTMLMediaElement.prototype.play = () => { plays++; return Promise.resolve(); };
+        let tags, names;
+        try {
+          window.__gamebox.showView('hub');
+          window.__gamebox.switchTab('hub');
+          document.getElementById('muyu-widget').click();
+          document.getElementById('muyu-fishbtn').click();
+          document.getElementById('muyu-close').click();
+          window.TBAudio.play('tap');
+          const cards = [...document.querySelectorAll('#game-grid .tag')].filter((el) => el.textContent === '推荐');
+          tags = cards.map((el) => { const s = getComputedStyle(el); return [s.backgroundImage, s.backgroundColor, s.color, s.padding].join('/'); });
+          names = ['poem', 'daofa'].map((id) => document.querySelector('#row-' + id + ' .nm').firstChild.textContent);
+        } finally { HTMLMediaElement.prototype.play = originalPlay; }
+        return { ok: has && off && on && plays === 0 && tags.length === 4 && new Set(tags).size === 1 && names.join('/') === '学好语文/道法修行', plays, tags, names };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
     // 退出清场（第 51 轮）：技能特效/横幅/瞄准态随视图切换清除
@@ -1670,14 +1685,29 @@ try {
     await evalExpr(cdp, `window.__wsort.setupLevel({ bottles: [[0,1],[1,0]] })`);
     const wsDead = await evalExpr(cdp, 'window.__wsort.checkDead()');
     // 存档：flush + reload 保留盘面与关卡
-    await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 7, bottles: [[0,0,1,1],[1,1,0,0],[]], par: 3 })`);
+    await evalExpr(cdp, `window.__wsort.setupLevel({ levelIndex: 2, bottles: [[0,0],[1,1,0,0],[1,1]], par: 3, moves: 1 })`);
     const wsBeforeReload = await evalExpr(cdp, 'window.__wsort.snapshot()');
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, '!!window.__wsort && !!window.__gamebox', 15000);
     await sleep(300);
     const wsAfterReload = await evalExpr(cdp, 'window.__wsort.snapshot()');
-    const wsPersistOk = wsAfterReload.levelIndex === 7 && JSON.stringify(wsAfterReload.bottles) === JSON.stringify(wsBeforeReload.bottles);
+    const wsPersistOk = wsAfterReload.levelIndex === 2 && JSON.stringify(wsAfterReload.bottles) === JSON.stringify(wsBeforeReload.bottles);
+    await click(cdp, '#row-wsort');
+    await click(cdp, '#wsort-start');
+    await waitFor(cdp, "!document.getElementById('lvlp-dialog').classList.contains('hidden')");
+    const wsPromptTitle = await evalExpr(cdp, "document.getElementById('lvlp-title').textContent");
+    wsShots.push(await shot(cdp, 'wsort-continue.png'));
+    await click(cdp, '#lvlp-cancel');
+    const wsCancel = await evalExpr(cdp, "!document.getElementById('view-wsort').classList.contains('hidden')");
+    await click(cdp, '#wsort-start');
+    await click(cdp, '#lvlp-continue');
+    const wsContinued = await evalExpr(cdp, `({ visible: !document.getElementById('view-wsortgame').classList.contains('hidden'), ...window.__wsort.snapshot() })`);
+    await click(cdp, '#ws-back');
+    await click(cdp, '#wsort-start');
+    await click(cdp, '#lvlp-restart');
+    const wsRestarted = await evalExpr(cdp, `(() => { const s = window.__wsort.snapshot(); return s.levelIndex === 2 && s.moves === 0 && JSON.stringify(s.bottles) === JSON.stringify(window.__wsort.buildLevel(2).bottles); })()`);
+    const wsResumeOk = wsPromptTitle.includes('第 3 关') && wsCancel && wsContinued.visible && wsContinued.levelIndex === 2 && wsContinued.moves === 1 && JSON.stringify(wsContinued.bottles) === JSON.stringify(wsBeforeReload.bottles) && wsRestarted;
     // （瓶身皮肤已于 2026-12-09 彻底移除，兑换测试段退役）
 
     // 无尽工坊（第 107 轮）：200 关解锁 → 随机可解关 + 工坊计数
@@ -1703,7 +1733,7 @@ try {
       && wsWinOk && wsUndo.moves === 0 && wsUndo.undos === 1 && wsUndo.wallet === wsW1
       && wsHint && wsHint.length === 2
       && wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20
-      && wsDead === true && wsPersistOk;
+      && wsDead === true && wsPersistOk && wsResumeOk;
     record('wsort', 'wsort', '清泉分流：倒水排序/整段倒出/道具计费/死局/通关金币/存档', ok ? 'PASS' : 'FAIL',
       {
         menu: wsMenu,
@@ -1719,6 +1749,7 @@ try {
         addBottle: { ok: wsBottleAdd.n === wsB0 + 1 && wsBottleAdd.wallet === wsW2 - 20, ...wsBottleAdd },
         deadEnd: { ok: wsDead === true },
         persist: { ok: wsPersistOk, level: wsAfterReload.levelIndex },
+        resume: { ok: wsResumeOk, title: wsPromptTitle, canceled: wsCancel, continued: wsContinued.visible, moves: wsContinued.moves, restarted: wsRestarted },
       }, { screenshots: wsShots });
   } catch (e) {
     record('wsort', 'wsort', '清泉分流', 'FAIL', { error: String(e) });

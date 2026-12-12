@@ -34,7 +34,13 @@
   };
 
   const pool = {};
+  const active = new Set();
   let enabled = true;
+
+  function stopAll() {
+    for (const node of active) node.pause();
+    active.clear();
+  }
 
   for (const [name, file] of Object.entries(FILES)) {
     const a = new Audio('audio/' + file);
@@ -44,16 +50,23 @@
   }
 
   function play(name, opts) {
-    if (!enabled || !pool[name]) return;
+    const hub = document.getElementById('view-hub');
+    const home = document.getElementById('panel-hub');
+    if (!enabled || !pool[name] || (hub && home && !hub.classList.contains('hidden') && !home.classList.contains('hidden'))) return;
     try {
       const node = pool[name].cloneNode(true);
       if (opts && opts.rate) node.playbackRate = Math.min(4, Math.max(0.25, opts.rate));
-      node.play().catch(() => { /* 自动播放限制等静默 */ });
+      const release = () => active.delete(node);
+      active.add(node);
+      node.addEventListener('ended', release, { once: true });
+      node.addEventListener('error', release, { once: true });
+      node.play().catch(release);
     } catch (e) { /* 忽略 */ }
   }
 
   window.TBAudio = {
     play,
+    stopAll,
     get enabled() { return enabled; },
     setEnabled(v) {
       enabled = !!v;

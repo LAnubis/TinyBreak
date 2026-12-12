@@ -22,6 +22,8 @@
 
   /* ── 视图切换：view-<name> 通用切换 ── */
   function showView(name) {
+    if (name !== 'wsortgame' && !$('#view-wsortgame').classList.contains('hidden')) window.GameWsort.pause();
+    if (name === 'hub') window.TBAudio.stopAll();
     // 退出任何视图都清干净：技能特效/瞄准态/提示条/皮肤试用（第 51/53 轮）
     try {
       if (window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
@@ -255,10 +257,10 @@
 
   /* ── 首页方案 B：分类芯片 + 双列卡片 + 最近在玩（分类改版：学习/游戏两大类 + 学习类卡片科目角标） ── */
   const GAME_DEFS = [
-    { id: 'poem', go: 'poem', cat: 'xuexi', sub: '语文', em: '📜', name: '文言诗词大冒险', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
+    { id: 'poem', go: 'poem', cat: 'xuexi', sub: '语文', em: '📜', name: '学好语文', desc: '小学、初中、高中 · 课标内容', tag: '推荐' },
     { id: 'math', go: 'math', cat: 'xuexi', sub: '数学', em: '🎓', name: '学好数学', desc: '限时冲关 + 二十类题型', tag: '推荐' },
     { id: 'word', go: 'word', cat: 'xuexi', sub: '英语', em: '🔤', name: '单词秘境', desc: '小学、初中、高中 · 闯关背词', tag: '推荐' },
-    { id: 'daofa', go: 'daofa', cat: 'xuexi', sub: '道法', em: '📖', name: '道法背诵闯关', desc: '七上 1–10 课 · 挖空背诵 · 全文默写', tag: '推荐' },
+    { id: 'daofa', go: 'daofa', cat: 'xuexi', sub: '道法', em: '📖', name: '道法修行', desc: '七上 1–10 课 · 挖空背诵 · 全文默写', tag: '推荐' },
     { id: 'sudoku', go: 'sudoku', cat: 'xuexi', sub: '数学', em: '🧩', name: '数独 9×9', desc: '四档难度 · 逻辑推理' },
     { id: 'huarong', go: 'huarong', cat: 'xuexi', sub: '数学', em: '🔀', name: '数字华容道', desc: '滑块归位 · 双纪录' },
     { id: '2048', go: 'modes', cat: 'you', em: '🔢', name: '2048', desc: '经典合成 · 闯关 12 关' },
@@ -919,6 +921,7 @@
   }
 
   function switchTab(name) {
+    if (name === 'hub') window.TBAudio.stopAll();
     // 焦点离开皮肤店 → 结束试用、恢复原主题（第 53 轮）
     if (name !== 'skins' && window.Coins && window.Coins.endTrial && window.Coins.inTrial()) {
       window.Coins.endTrial();
@@ -1059,11 +1062,19 @@
   // ── 清泉分流（第 75 轮） ──
   $('#ws-menu-back').addEventListener('click', () => showView('hub'));
   $('#ws-back').addEventListener('click', () => showView('wsort'));
-  $('#wsort-start').addEventListener('click', () => {
-    const rec = window.GameWsort.records();
-    window.GameWsort.newGame(rec.bestLevel | 0);
+  $('#wsort-start').addEventListener('click', async () => {
+    if (pendingLvlp) return;
+    const game = window.GameWsort;
+    if (game.campaignInProgress()) {
+      const level = game.currentLevel();
+      const choice = await levelPrompt(`继续第 ${level + 1} 关？`, '继续会保留当前棋盘；重新开始只重置本关。');
+      if (choice === 'cancel' || $('#view-wsort').classList.contains('hidden')) return;
+      if (choice === 'continue') game.resumeCampaign();
+      else game.newGame(level);
+    } else {
+      game.newGame(game.records().bestLevel | 0);
+    }
     showView('wsortgame');
-    renderHub();
   });
   $('#ws-start-workshop').addEventListener('click', () => {
     const rec = window.GameWsort.records();

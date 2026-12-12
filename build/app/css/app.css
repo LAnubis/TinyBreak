@@ -670,14 +670,6 @@ html, body {
   display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
   background: var(--badge-bg); color: var(--badge-ink); vertical-align: 2px;
 }
-/* 「推荐」标：固定亮橙金渐变（不随皮肤变量走，任何皮肤下都醒目） */
-.game-card[data-game="poem"] .tag {
-  background: linear-gradient(135deg, #FF8A1E, #FF3B30);
-  color: #FFF8E7; font-weight: 800; letter-spacing: 1px;
-  border: 1px solid rgba(255, 255, 255, .38);
-  box-shadow: 0 2px 8px rgba(255, 96, 32, .5);
-  vertical-align: 3px; padding: 2px 8px;
-}
 .game-card.gc-continue {
   grid-column: span 2; display: flex; align-items: center; gap: 12px;
   background: var(--accent-bg); color: var(--accent-ink); border-color: transparent;
