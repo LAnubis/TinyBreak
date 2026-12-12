@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/app.css?v=2.1">
 <link rel="stylesheet" href="css/poem.css?v=2.1">
 <link rel="stylesheet" href="css/word.css?v=2.1">
+<link rel="stylesheet" href="css/word-train.css">
 <link rel="stylesheet" href="css/math.css?v=2.1">
 <link rel="stylesheet" href="css/daofa.css?v=2.1">
 </head>
@@ -146,7 +147,7 @@
       <div class="setting-row" id="row-stats"><span>🎮 游戏统计</span><span class="sec-more" id="row-stats-sum">暂无记录 ›</span></div>
       <div class="setting-row" id="row-costats"><span>💰 金币统计</span><span class="sec-more" id="row-costats-sum">收 0 · 用 0 ›</span></div>
       <div class="about">
-        碎片小盒 TinyBreak v1.46 · 离线小游戏合集<br>
+        碎片小盒 TinyBreak v1.47 · 离线小游戏合集<br>
         规则与金币机制见 docs/ 产品方向讨论 · 皮肤纯视觉
       </div>
     </section>
@@ -1140,7 +1141,7 @@
   </div>
 
   <!-- ═══════ 单词秘境 · 地图页（四档 × 30 层） ═══════ -->
-  <div id="view-word" class="hidden">
+  <div id="view-word" class="wd-train-map hidden">
     <div class="wd-top">
       <header class="game-top">
         <button class="icon-btn" id="wd-back" aria-label="返回">‹</button>
@@ -1148,9 +1149,11 @@
         <div class="coin-pill"><span class="coin-dot"></span><span id="wd-coin">0</span></div>
       </header>
       <div class="wd-tier chips" id="wd-tiers"></div>
+      <div class="wd-train-intro"><small>单词秘境 · 北境支线</small><strong>极光词语列车</strong><span>答对单词，向下一站进发</span></div>
     </div>
     <div class="wd-map" id="wd-map"></div>
     <div class="wd-side-btns">
+      <button class="wd-side wd-depart" id="wd-depart">发车</button>
       <button class="wd-side" id="wd-btn-wrong">📖 错词本 <span id="wd-wrong-n">0</span></button>
       <button class="wd-side" id="wd-btn-learn">📊 学习记录</button>
       <button class="wd-side" id="wd-btn-equip">🛡 装备</button>
@@ -1158,20 +1161,23 @@
     <div class="prompt hidden" id="wd-ov"></div>
   </div>
 
-  <!-- ═══════ 单词秘境 · 战斗页（竖版：怪在上、主角在下） ═══════ -->
+  <!-- ═══════ 单词秘境 · 极光词语列车答题页 ═══════ -->
   <div id="view-wordgame" class="hidden">
     <header class="game-top">
       <button class="icon-btn" id="wdg-back" aria-label="返回">‹</button>
       <div class="game-title" id="wdg-title">小学 · 第 1 层</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="wdg-coin">0</span></div>
     </header>
-    <div class="wd-stage" id="wdg-stage">
-      <div class="wd-mob-wrap">
-        <div class="wd-name" id="wdg-mob-name"></div>
-        <div class="wd-hp"><i id="wdg-mob-hp"></i></div>
+    <div class="wd-stage wd-train-stage train-tunnel" id="wdg-stage">
+      <div class="wd-train-scene" aria-hidden="true">
+        <div class="wd-train-track"></div>
+        <div class="wd-train-engine"><i class="wd-train-wheel"></i><i class="wd-train-wheel"></i><i class="wd-train-wheel"></i><i class="wd-train-wheel"></i><i class="wd-train-wheel"></i></div>
+        <div class="wd-signals"><span class="wd-signal"></span><span class="wd-signal"></span><span class="wd-signal"></span></div>
       </div>
-      <img class="wd-mob" id="wdg-mob" src="" alt="">
-      <img class="wd-hero" id="wdg-hero" src="img/word/word-hero-idle.png" alt="">
+      <div class="wd-mob-wrap">
+        <div class="wd-name" id="wdg-route-name"></div>
+        <div class="wd-hp"><i id="wdg-route-progress"></i></div>
+      </div>
       <div class="wd-hero-wrap">
         <div class="wd-hearts" id="wdg-hearts"></div>
         <div class="wd-hp-text" id="wdg-hero-hp-text"></div>

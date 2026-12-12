@@ -1,0 +1,255 @@
+/* 单词秘境 · 北境支线。置于 word.css 后；沿用既有地图节点、题卡与关内 HUD。 */
+#view-word.wd-train-map {
+  background:
+    linear-gradient(180deg, #10172f16 50%, #10172f66 100%),
+    url('../img/word/train-map.svg') center center / cover no-repeat #14243f;
+}
+#view-word.wd-train-map .wd-top {
+  background: linear-gradient(180deg, #111c34ed 48%, #14233ce3 78%, #14233c00);
+}
+.wd-train-intro {
+  display: grid;
+  position: relative;
+  gap: 2px;
+  padding: 3px 16px 9px;
+  color: #d4e1f2;
+  text-shadow: 0 2px 8px #10172f, 0 1px 3px #090f20;
+  pointer-events: none;
+}
+.wd-train-intro small { color: #a9dacd; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.wd-train-intro strong { color: #fff0d8; font-size: clamp(20px, 6.2vw, 29px); letter-spacing: .09em; }
+.wd-train-intro span { font-size: 11px; }
+:is(.wd-train-map .wd-map, .wd-map.wd-map-train) { isolation: isolate; }
+:is(.wd-train-map, .wd-map-train) .wd-path { z-index: 0; overflow: visible; }
+:is(.wd-train-map, .wd-map-train) :is(.wd-rail-bed, .wd-rail-ties, .wd-rail-line, .wd-rail-inner) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+:is(.wd-train-map, .wd-map-train) .wd-rail-bed { stroke: #111d34; stroke-width: 16; stroke-linecap: round; }
+/* 4 道：道床、枕木、钢轨、钢轨内缘。只有 3 道时也能看到枕木。 */
+:is(.wd-train-map, .wd-map-train) .wd-rail-ties { stroke: #b49a80; stroke-width: 13; stroke-dasharray: 2 9; }
+:is(.wd-train-map, .wd-map-train) .wd-rail-line { stroke: #adc0cf; stroke-width: 7; stroke-linecap: round; opacity: .86; }
+:is(.wd-train-map, .wd-map-train) .wd-rail-inner { stroke: #45526a; stroke-width: 3.5; stroke-linecap: round; }
+:is(.wd-train-map, .wd-map-train) .wd-node {
+  background: #1a2940f5;
+  color: #d7e4ef;
+  padding: 2px;
+  border-color: #8a9eb0a1;
+  box-shadow: 0 4px 11px #0a132ca1;
+}
+:is(.wd-train-map, .wd-map-train) .wd-node.cur {
+  background: #3a3449;
+  border-color: #ffd18b;
+  box-shadow: 0 0 15px #ffc5755c, 0 3px 10px #090e20;
+}
+:is(.wd-train-map, .wd-map-train) .wd-node.done { opacity: .88; border-color: #6bb4b9; }
+:is(.wd-train-map, .wd-map-train) .wd-node.done .wd-ico { color: #97edce; }
+:is(.wd-train-map, .wd-map-train) .wd-node.lock { opacity: .73; }
+:is(.wd-train-map, .wd-map-train) :is(.wd-node.boss, .wd-node.chest):not(.lock) { border-color: #c79a6c; }
+.wd-train-map-mark {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  width: clamp(60px, 19vw, 92px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #091328b3);
+}
+#view-word.wd-train-map .wd-side-btns {
+  z-index: 5;
+  bottom: 0;
+  gap: 5px;
+  padding: 10px 8px;
+  background: linear-gradient(180deg, #152139eb, #131d32);
+  border-top: 1px solid #556882;
+}
+#view-word.wd-train-map .wd-side { min-width: 0; padding-inline: 2px; font-size: clamp(10px, 3vw, 12.5px); }
+#view-word.wd-train-map .wd-depart {
+  border-color: #f3be81;
+  background: linear-gradient(180deg, #ffde9c 0%, #edb16d 100%);
+  color: #2f2336;
+  box-shadow: inset 0 1px 0 #fff1c2, 0 3px 9px #0b132b;
+}
+#view-word.wd-train-map .wd-depart:disabled { opacity: .56; }
+
+/* 关内分层：远景/雪岩贴片 → 信号灯与车灯光锥 → 枕木/铁轨 → 列车 → HUD。 */
+.wd-stage.wd-train-stage {
+  --wd-train-duration: 880ms;
+  --wd-train-background: url('../img/word/train-tunnel.svg');
+  --wd-train-depth: #151f36;
+  --wd-track-level: 21%;
+  --wd-train-step-size: 4.25%;
+  --wd-signal-lit: #ffdf9e;
+  isolation: isolate;
+  height: clamp(210px, 65vw, 292px);
+  background: #151f36;
+  border-color: #526a83;
+  box-shadow: 0 5px 18px #080e2040;
+}
+.wd-train-stage.train-bridge {
+  --wd-train-background: url('../img/word/train-bridge.svg');
+  --wd-train-depth: #142845;
+  --wd-signal-lit: #b1f8ed;
+}
+.wd-train-stage.train-station {
+  --wd-train-background: url('../img/word/train-station.svg');
+  --wd-train-depth: #26203b;
+  --wd-signal-lit: #ffe6b2;
+}
+.wd-train-scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #10172f9c 0%, transparent 24%, transparent 74%, var(--wd-train-depth) 100%),
+    var(--wd-train-background) center 70% / cover no-repeat var(--wd-train-depth);
+}
+.wd-train-scene::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: linear-gradient(90deg, #0f1a3426, transparent 22%, transparent 79%, #10172f33);
+}
+.wd-train-track {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: var(--wd-track-level);
+  left: 0;
+  height: 19px;
+  overflow: hidden;
+  background: linear-gradient(#273246 0 2px, #8a9cb1 2px 4px, #3b465c 4px 6px, #2e3248b3 6px 11px, #9aa8ba 11px 13px, #111b31 13px 16px, transparent 16px);
+  filter: drop-shadow(0 4px 3px #0c162a91);
+}
+.wd-train-track::before {
+  content: '';
+  position: absolute;
+  inset: 4px -72px 0 0;
+  background: repeating-linear-gradient(106deg, transparent 0 14px, #a48a72 14px 17px, #101d35 17px 19px, transparent 19px 24px);
+  opacity: .68;
+  clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 100%);
+}
+.wd-train-track::after {
+  content: '';
+  position: absolute;
+  inset: 10px 0 auto;
+  height: 3px;
+  background: linear-gradient(#67798b 0 1px, #a3b1bf 1px 2px, #26374e 2px);
+}
+.wd-train-engine {
+  position: absolute;
+  z-index: 3;
+  left: calc(5% + clamp(0, var(--wd-train-step, 0), 3) * var(--wd-train-step-size));
+  bottom: calc(var(--wd-track-level) + 6px);
+  width: min(77%, 334px);
+  aspect-ratio: 360 / 130;
+  background: url('../img/word/train-engine.svg') center / contain no-repeat;
+  transition: left var(--wd-train-duration) cubic-bezier(.35, 0, .23, 1);
+}
+.wd-train-engine::before {
+  content: '';
+  position: absolute;
+  top: 37%;
+  left: 91%;
+  width: 48%;
+  height: 42%;
+  background: linear-gradient(90deg, #ffd48b71, #ffd48b00);
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 52%);
+  opacity: .66;
+  transition: opacity .25s;
+}
+.wd-train-wheel {
+  position: absolute;
+  left: var(--wd-wheel-x);
+  top: 83.077%;
+  width: 4.6%;
+  aspect-ratio: 1;
+  /* 车身图已画轮毂；动时叠加辐条，停止后退回静态轮。 */
+  background: repeating-conic-gradient(#c39a71 0 6deg, transparent 6deg 45deg);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.wd-train-wheel:nth-child(1) { --wd-wheel-x: 10.556%; }
+.wd-train-wheel:nth-child(2) { --wd-wheel-x: 28.611%; }
+.wd-train-wheel:nth-child(3) { --wd-wheel-x: 49.444%; }
+.wd-train-wheel:nth-child(4) { --wd-wheel-x: 66.111%; }
+.wd-train-wheel:nth-child(5) { --wd-wheel-x: 82.778%; }
+.wd-signals {
+  position: absolute;
+  z-index: 1;
+  right: 8%;
+  bottom: calc(var(--wd-track-level) + 17px);
+  width: 37%;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.wd-signal {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: clamp(75px, 24vw, 105px);
+  background: linear-gradient(90deg, #202b42, #78879b 48%, #3d4d63 60%, #192943) center bottom / 3px 100% no-repeat;
+}
+.wd-signal::before, .wd-signal::after { position: absolute; content: ''; }
+.wd-signal::before {
+  inset: 0 0 auto;
+  height: 19px;
+  border-radius: 5px;
+  border: 1px solid #8291a3;
+  background: #1d293f;
+  box-shadow: 0 2px 4px #10182c;
+}
+.wd-signal::after {
+  top: 4px;
+  left: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #866e69;
+  box-shadow: 0 7px 0 #46556a;
+  transition: background-color .24s, box-shadow .24s;
+}
+.wd-signal.on::after {
+  background: var(--wd-signal-lit, #ffdf9e);
+  box-shadow: 0 0 5px 1px var(--wd-signal-lit, #ffdf9e), 0 0 16px 3px var(--wd-signal-lit, #ffdf9e), 0 7px 0 #59606d;
+}
+.wd-train-stage .wd-mob-wrap {
+  padding: 6px 9px 7px;
+  border: 1px solid #7186a074;
+  border-radius: 10px;
+  background: #121e35dc;
+}
+.wd-train-stage .wd-mob-wrap .wd-hp { height: 6px; }
+.wd-train-stage .wd-mob-wrap .wd-hp i { background: linear-gradient(90deg, #d39060, #ffdc9a); }
+.wd-train-stage .wd-room-tag { color: #f9dda4; border-color: #ecba795e; }
+
+.wd-stage.train-moving .wd-train-engine { animation: wd-train-depart var(--wd-train-duration, 880ms) ease-in-out; }
+.wd-stage.train-moving .wd-train-engine::before { opacity: 1; }
+.wd-stage.train-moving .wd-train-wheel { animation: wd-train-spin var(--wd-train-duration, 880ms) linear; }
+.wd-stage.train-moving .wd-train-track::before { animation: wd-train-track-shift var(--wd-train-duration, 880ms) ease-in-out; }
+@keyframes wd-train-depart {
+  0%, 100% { transform: translate(0, 0); }
+  46% { transform: translate(4.5%, -1.4%); }
+  74% { transform: translate(2.5%, 0); }
+}
+@keyframes wd-train-spin {
+  0% { transform: translate(-50%, -50%) rotate(0); opacity: 0; }
+  13%, 84% { opacity: .94; }
+  100% { transform: translate(-50%, -50%) rotate(2turn); opacity: 0; }
+}
+@keyframes wd-train-track-shift { from { transform: translateX(0); } to { transform: translateX(-72px); } }
+@media (max-width: 350px) {
+  .wd-train-stage .wd-hero-wrap, .wd-train-stage .wd-mob-wrap { left: 8px; right: 8px; }
+  .wd-train-stage .wd-room-tag { padding-inline: 7px; }
+  #view-word.wd-train-map .wd-side-btns { gap: 4px; padding-inline: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-stage.train-moving :is(.wd-train-engine, .wd-train-wheel), .wd-stage.train-moving .wd-train-track::before { animation: none; }
+  .wd-train-engine, .wd-train-engine::before, .wd-signal::after, .wd-train-stage .wd-mob-wrap .wd-hp i { transition: none; }
+}

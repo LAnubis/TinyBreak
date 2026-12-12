@@ -298,7 +298,7 @@
       case 'airfight': return (g.bestScore | 0) > 0 ? `🏆 最高 ${g.bestScore.toLocaleString('en-US')} 分` : '竖版弹幕 · 无尽+闯关';
       case 'poem': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 关 · 诗卡 ${g.cards | 0}` : '五模式 · 飞花令 · 收诗卡';
       case 'math': return (g.bestLevel | 0) > 0 ? `🏆 最高第 ${g.bestLevel} 关 · 训练 ${Object.keys(g.typeSets || {}).length} 类` : '限时冲关 · 二十类题型训练';
-      case 'word': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 层 · 掌握 ${((window.GameWord && window.GameWord.state && Object.values(window.GameWord.state.mastery).filter((m) => m.lv >= 3).length) || 0)} 词` : '四档词库 · 竖版战斗 · 错词本';
+      case 'word': return (g.clears | 0) > 0 ? `🏆 已过 ${g.clears} 层 · 掌握 ${((window.GameWord && window.GameWord.state && Object.values(window.GameWord.state.mastery).filter((m) => m.lv >= 3).length) || 0)} 词` : '四档词库 · 极光列车 · 错词本';
       case 'daofa': return (g.clears | 0) > 0 ? `🏆 碎片 ${g.clears} · Boss ${g.bosses | 0}` : '挖空递进 5 级 · 排序 · 快答 · 名句';
       default: return '';
     }

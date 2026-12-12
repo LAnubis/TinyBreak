@@ -418,7 +418,7 @@ try {
     await sleep(150);
     const skinsFromSettings = await evalExpr(cdp, "document.querySelectorAll('#skin-list .skin-card').length");
     const skinsPanelVisible = await evalExpr(cdp, "!document.getElementById('panel-skins').classList.contains('hidden')");
-    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 15 && skinsPanelVisible;
+    const settingsOk = settingsRow.exists && settingsRow.visible && settingsRow.skinName.length > 0 && skinsFromSettings === 19 && skinsPanelVisible;
     // 音效层 + 设置开关（第 47 轮）
     const audioCheck = await evalExpr(cdp, `(() => {
       try {
@@ -478,7 +478,7 @@ try {
 
     const ok = hub.panelVisible && hub.gameCards === chipCounts.all && chipCounts.all === 12 && chipCounts.xuexi === 6 && chipCounts.you === 6
       && dailyFit.ok && homeG1Ok && wkOvOk
-      && hub.skinCards === 15 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
+      && hub.skinCards === 19 && hub.tabs === 4 && settingsOk && viewsPadOk.ok && audioCheck.ok && cleanCheck.ok
       && achHome.globalRows === 6 && achHome.gameCards === hub.gameCards && achDetailCount === 9 && achClaim.ok && badgeCheck.ok && modesVisible && modeCards === 3
       && inGame && snap.size === 4 && snap.tilesCount === 2 && tiles === 2 && cells === 16 && snap.score === 0;
     record('render', 'render', '大厅 C 案（迷你身份条+挑战主横幅+本周战绩+签到/收藏徽章）/分类芯片+双列卡片/成就七标签/模式选择/进入 2048', ok ? 'PASS' : 'FAIL',
@@ -714,18 +714,25 @@ try {
     const skinPersistOk = afterReload.wallet === wGranted - 20 && afterReload.owned.includes('b') && afterReload.theme === 'b';
     await evalExpr(cdp, `window.__gamebox.setSkin('a')`);   // 还原默认主题
 
-    // 测试期口径（第 27 轮）：全皮肤免购买可切换（现 9 套）
+    // 测试专用：免购买切换所有皮肤，并为新增皮肤保存真实渲染截图。
     await evalExpr(cdp, 'window.Coins.setTestUnlock(true)');
     const skinCycle = await evalExpr(cdp, `(() => {
       const out = [];
-      for (const id of ['a','b','c','d','e','f','g','h','i']) {
+      for (const { id } of window.Coins.SKINS) {
         window.__gamebox.setSkin(id);
         out.push({ id, applied: window.__gamebox.activeSkin() === id, owned: window.Coins.owns(id) });
       }
       window.__gamebox.setSkin('a');
       return out;
     })()`);
-    const skinsOk = skinCycle.every((s) => s.applied && s.owned);
+    const skinsOk = skinCycle.length === 19 && skinCycle.every((s) => s.applied && s.owned);
+    await evalExpr(cdp, `window.__gamebox.showView('hub'); window.__gamebox.switchTab('hub'); document.getElementById('panel-hub').scrollTop = 0`);
+    for (const id of ['tech', 'orbit', 'ceramic', 'garden']) {
+      await evalExpr(cdp, `window.__gamebox.setSkin('${id}')`);
+      await sleep(100);
+      await shot(cdp, `skin-${id}.png`);
+    }
+    await evalExpr(cdp, `window.__gamebox.setSkin('a')`);
 
     // 失败「后悔一步」：真实点击兑换 → 扣 200 → 恢复终局前盘面 → 每盘限 1 次
     const aliveBoard = [[2, 2, 4, 2], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 2]];
@@ -767,7 +774,7 @@ try {
         const during = document.documentElement.dataset.skin;
         window.__gamebox.switchTab('hub');                 // 焦点离开 → 恢复
         const after = document.documentElement.dataset.skin;
-        return { ok: buyBtns === 9 && during !== before && after === before, buyBtns, before, during, after };
+        return { ok: buyBtns === 13 && during !== before && after === before, buyBtns, before, during, after };
       } catch (e) { return { ok: false, error: String(e) }; }
     })()`);
     // 今日挑战 + 连携奖励（第 107 轮）：全新档案下总账精确 = 挑战 8 + 连携 5 = 13
@@ -2307,6 +2314,24 @@ try {
         ovText: ov && !ov.classList.contains('hidden') ? ov.textContent.replace(/\\s+/g, ' ').trim().slice(0, 24) : null,
       };
     })()`);
+    await click(cdp, '#wdg-prey-ok');
+    const wdShots = [await shot(cdp, 'word-train-in-run.png')];
+    await cdp.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, width: 320 });
+    const narrowTrain = await evalExpr(cdp, `(() => { const v = document.getElementById('view-wordgame'); const r = document.querySelector('.wd-train-engine').getBoundingClientRect(); return v.scrollWidth <= v.clientWidth + 1 && r.width > 100 && r.left >= 0 && r.right <= 320; })()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', VIEWPORT);
+    const wdInput = await evalExpr(cdp, `(() => {
+      const q = window.__word.q();
+      const buttons = [...document.querySelectorAll('#wdg-quiz button')];
+      if (q.type === 'spell') {
+        for (const letter of q.answer) buttons.find(b => b.matches('.wd-tile') && !b.disabled && b.textContent === letter)?.click();
+      } else buttons[q.answer].click();
+      return q.type;
+    })()`);
+    await waitFor(cdp, `document.querySelector('#wdg-stage.train-moving .wd-signal.on') && window.__word.snapshot().totalQ === 1`);
+    wdShots.push(await shot(cdp, 'word-train-moving.png'));
+    await click(cdp, '#wdg-back');
+    await sleep(250);
+    wdShots.push(await shot(cdp, 'word-train-map.png'));
     const wdBattle = await evalExpr(cdp, `(async () => {
       window.__word.battle('primary', 1);
       await new Promise((r) => setTimeout(r, 120));
@@ -2325,7 +2350,7 @@ try {
     const wdLearn = await evalExpr(cdp, `window.__word.learning()`);
     const wdBoss = await evalExpr(cdp, `window.__word.bosses()`);
     const wdOk = wdMap.visible && wdMap.nodes === 30 && wdMap.chips.length === 4
-      && wdRealClick.view && (wdRealClick.quizText || wdRealClick.ovVisible)
+      && wdRealClick.view && wdRealClick.ovVisible && !!wdInput && narrowTrain
       && wdBattle.q0 && wdBattle.before.mobHp != null
       && wdBattle.before.floorQuestions === 20 && wdBattle.before.failWrongs === 5
       && wdBattle.after1.mobHp < wdBattle.before.mobHp
@@ -2338,8 +2363,8 @@ try {
       && wdLearn && wdLearn.ladder.length === 7 && wdLearn.ladder.includes(wdLearn.title) && wdLearn.ladder.includes('单词大师')
       && wdBoss && wdBoss.length === 3 && wdBoss.every((b, i) => wdBoss.findIndex((x) => x.name === b.name) === i)
       && wdTypes.some((t) => t.type === 'meaning') && wdTypes.some((t) => t.type === 'fill') && wdTypes.some((t) => t.type === 'spell');
-    record('word', 'word', '单词秘境：四档 30 层地图/真实点击出题/每层 20 题 5 命/竖版战斗/干扰项近义审计/学习记录与称号阶梯/BOSS 多样化/三题型结构', wdOk ? 'PASS' : 'FAIL',
-      { map: wdMap, realClick: wdRealClick, battle: wdBattle, types: wdTypes, distractorAudit: wdAudit, learning: wdLearn, bosses: wdBoss });
+    record('word', 'word', '单词秘境：四档 30 站/上车预习/答对列车与信号灯动效/每站 20 题 5 次容错/错词本/三类重点路段', wdOk ? 'PASS' : 'FAIL',
+      { map: wdMap, realClick: wdRealClick, inputType: wdInput, battle: wdBattle, types: wdTypes, distractorAudit: wdAudit, learning: wdLearn, bosses: wdBoss }, { screenshots: wdShots });
   } catch (e) {
     record('word', 'word', '单词秘境', 'FAIL', { error: String(e) });
   }
@@ -2967,7 +2992,8 @@ try {
     steps.push({ nav: '文言诗词流程（入口选类→答题→返回→选择页→主页）', ok: pmNavEntry && pmNavGame && pmNavBack && pmNavLanding && pmNavHub, entry: pmNavEntry, game: pmNavGame, back: pmNavBack, landing: pmNavLanding, hub: pmNavHub });
     await click(cdp, '#row-word'); await sleep(200);
     const wdNavMap = await evalExpr(cdp, "!document.getElementById('view-word').classList.contains('hidden')");
-    await click(cdp, '#wd-map .wd-node.cur'); await sleep(220);
+    await click(cdp, '#wd-map .wd-node.cur');
+    await waitFor(cdp, "!document.getElementById('view-wordgame').classList.contains('hidden')");
     const wdNavGame = await evalExpr(cdp, "!document.getElementById('view-wordgame').classList.contains('hidden')");
     // 模态弹层开着时头部返回键被遮挡（正确行为）——走弹层出口「回地图」，否则走返回键
     const wdOvOpen = await evalExpr(cdp, "!document.getElementById('wdg-ov').classList.contains('hidden')");

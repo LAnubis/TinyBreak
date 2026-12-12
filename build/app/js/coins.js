@@ -172,6 +172,10 @@
     { id: 'l', name: '墨竹书简', desc: 'Ink Bamboo · 竹绿米白（2026-12-09）', price: 30 },
     { id: 'm', name: '落日熔金', desc: 'Sunset Gold · 深梅夕阳（2026-12-09）', price: 35 },
     { id: 'n', name: '敦煌沙金', desc: 'Dunhuang Sand · 沙金朱砂（2026-12-09）', price: 40 },
+    { id: 'tech', name: '晶格终端', desc: '深蓝电路 · 电子青', price: 25 },
+    { id: 'orbit', name: '轨道实验室', desc: '银白仪表 · 钴蓝', price: 25 },
+    { id: 'ceramic', name: '雨后青瓷', desc: '釉青 · 瓷白', price: 25 },
+    { id: 'garden', name: '周末花房', desc: '燕麦纸 · 叶绿与陶红', price: 25 },
     // 后续皮肤在此追加
   ];
   const FREE_SKINS = ['p', 'j', 'c', 'a', 'h'];   // 免费五件套（含 2026-12-09 改版默认主题）：点卡即用，无需按钮
