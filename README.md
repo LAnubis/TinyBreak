@@ -18,30 +18,32 @@
 |---|---|
 | 🔢 **2048** | 经典合成 · 12 关闯关 · 娱乐技能制 |
 | 🍉 **合成大西瓜** | 物理堆叠两两合成 · 9 模式 · 果园图鉴 · 水果皮肤 |
-| 📜 **文言诗词大冒险** | 诗词 / 文言文双卷：诗词五模式 × 50 关 × 20 题 · 8 种题型 · 挖字回忆飞花令 · 606 篇卡片图鉴 |
+| 📜 **学好语文** | 诗词 / 文言文双卷：诗词五模式 × 50 关 × 20 题 · 8 种题型 · 挖字回忆飞花令 · 606 篇卡片图鉴 |
 | 🍶 **清泉分流** | 倒水排序 · 200 关 + 无尽工坊 · 可解保证 |
 | ⚫ **五子棋** | 三档 AI · 同机双人 · 技能对战 · 10 残局 |
 | ✈️ **蓝天大战** | 竖版弹幕 · 无尽 + 20 关闯关 · 9 皮肤 · 道具系统 |
 | 🧩 **数独 9×9** | 四档难度 · 题库唯一解 |
 | 🔀 **数字华容道** | 3×3/4×4/5×5 · 步数与用时双纪录 |
 | 🎓 **学好数学** | 限时闯关（黑数配对消蓝色目标 · 跨关时间池 · 无尽冲关）+ 二十类题型训练（v1 基础十类 + v2 进阶十类） |
-| 📖 **道法背诵闯关** | 七上道法 1–10 课全文背诵 · 挖空递进 5 级（熟读→挖空→默写）· 排序 / 快答 / 名句配对 · 每课 Boss 抽考 · 错题本 1-2-7 天间隔复习 |
+| 📖 **道法修行** | 七上道法 1–10 课全文背诵 · 挖空递进 5 级（熟读→挖空→默写）· 排序 / 快答 / 名句配对 · 每课 Boss 抽考 · 错题本 1-2-7 天间隔复习 |
 | 🔤 **单词秘境** | 四档词库（小学/初中/高中/混合）· 30 层竖版战斗 · **9198 词** · 错词本 / 称号 / 单词卡收集 |
 | 🧱 **俄罗斯方块** | 经典无尽 / 马拉松 15 级通关 / 限时挑战 2 分钟 · 消行金币 |
 
 ## 🖼 界面预览
 
-| 首页 | 设置 | 电子木鱼弹卡 |
-|---|---|---|
-| <img src="build/selftest/shots/ui2-hub.png" width="280"> | <img src="build/selftest/shots/ui2-settings.png" width="280"> | <img src="build/selftest/shots/muyu-popup.png" width="280"> |
+v1.46 实拍：首页、清泉分流续玩提示与游戏对局。
 
-| 2048 | 合成大西瓜 | 文言诗词大冒险 |
+| 新版首页 | 清泉分流 · 继续或重开 | 电子木鱼 |
 |---|---|---|
-| <img src="build/selftest/shots/02-game.png" width="280"> | <img src="build/selftest/shots/22-suika-game.png" width="280"> | <img src="build/selftest/shots/62-poem-quiz.png" width="280"> |
+| <img src="docs/screenshots/v1.46/home.png" width="280" alt="新版首页：全部、学习、游戏分类"> | <img src="docs/screenshots/v1.46/wsort-continue.png" width="280" alt="清泉分流：继续第 3 关、重新开始或取消"> | <img src="docs/screenshots/v1.46/muyu.png" width="280" alt="电子木鱼弹窗"> |
 
-| 清泉分流 | 五子棋 | 蓝天大战 |
+| 2048 | 合成大西瓜 | 学好语文 · 诗词答题 |
 |---|---|---|
-| <img src="build/selftest/shots/31-wsort-pour-anim.png" width="280"> | <img src="build/selftest/shots/19-gomoku-game.png" width="280"> | <img src="build/selftest/shots/40-airfight.png" width="280"> |
+| <img src="docs/screenshots/v1.46/2048.png" width="280" alt="2048 对局"> | <img src="docs/screenshots/v1.46/suika.png" width="280" alt="合成大西瓜对局"> | <img src="docs/screenshots/v1.46/chinese-quiz.png" width="280" alt="学好语文诗词答题"> |
+
+| 清泉分流 · 对局 | 五子棋 | 蓝天大战 |
+|---|---|---|
+| <img src="build/selftest/shots/31-wsort-pour-anim.png" width="280" alt="清泉分流倒水"> | <img src="docs/screenshots/v1.46/gomoku.png" width="280" alt="五子棋对局"> | <img src="docs/screenshots/v1.46/airfight.png" width="280" alt="蓝天大战对局"> |
 
 | 数独 9×9 | 数字华容道 | 学好数学 |
 |---|---|---|
