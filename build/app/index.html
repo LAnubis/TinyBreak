@@ -28,6 +28,9 @@
 <link rel="stylesheet" href="css/word-train.css">
 <link rel="stylesheet" href="css/math.css?v=2.1">
 <link rel="stylesheet" href="css/daofa.css?v=2.1">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/ui-motion.css">
+<link rel="stylesheet" href="css/game-back.css">
 </head>
 <body>
 <div id="app">
@@ -139,21 +142,20 @@
       <div class="setting-row" id="row-update-check"><span>🔄 更新检查</span><span class="badge" id="update-toggle">开</span></div>
       <div class="setting-row" id="row-update-now"><span>⚡ 立即检查更新</span><span class="sec-more">›</span></div>
       <div class="setting-row" id="row-update-server"><span>🌐 服务端地址</span><span class="sec-more" id="update-server-name">cloud.fableshub.com ›</span></div>
-      <div class="setting-row" id="row-update-apps"><span>📱 应用列表采集</span><span class="badge" id="apps-toggle">关</span></div>
-      <div class="setting-row" id="row-update-games"><span>🎮 游戏数据上报</span><span class="badge" id="games-toggle">开</span></div>
-      <div class="setting-row" id="row-update-privacy"><span>📋 上报内容说明</span><span class="sec-more">›</span></div>
+      <button type="button" class="setting-row settings-detail-row" id="row-update-privacy" aria-haspopup="dialog"><span>📋 隐私说明</span><span class="sec-more">›</span></button>
+      <button type="button" class="setting-row settings-detail-row" id="row-about" aria-haspopup="dialog"><span>ℹ️ 关于我们</span><span class="sec-more">›</span></button>
       <div class="about">
-        碎片小盒 TinyBreak v1.48 · 离线小游戏合集<br>
+        碎片小盒 TinyBreak v1.51 · 离线小游戏合集<br>
         规则与金币机制见 docs/ 产品方向讨论 · 皮肤纯视觉
       </div>
     </section>
 
-    <!-- 排行：本机游戏记录与纪念币账本共用底栏入口 -->
+    <!-- 排行：本机游戏记录与金币账本共用底栏入口 -->
     <section class="panel hidden" id="panel-ranking">
       <div class="ranking-head"><small>TINYBREAK / <span id="ranking-caption">我的游玩记录</span></small><h2>排行</h2></div>
       <div class="ranking-switch" role="group" aria-label="统计类型">
         <button type="button" data-ranking="stats" class="on" aria-pressed="true">游戏统计</button>
-        <button type="button" data-ranking="coins" aria-pressed="false">纪念币统计</button>
+        <button type="button" data-ranking="coins" aria-pressed="false">金币统计</button>
       </div>
       <section id="panel-stats" aria-label="游戏统计">
       <!-- 第 111 轮：2×2 四格汇总（最常玩/玩得最久 自首页迁入） -->
@@ -171,19 +173,20 @@
       <div id="stats-rows"></div>
       </section>
 
-      <section class="hidden" id="panel-coins" aria-label="纪念币统计">
+      <section class="hidden" id="panel-coins" aria-label="金币统计">
       <div class="stat-sum">
         <div class="ss-box"><div class="ss-k">当前余额</div><div class="ss-v" id="coins-coin">0</div></div>
-        <div class="ss-box"><div class="ss-k">记录内收入</div><div class="ss-v" id="ranking-income">0</div></div>
-        <div class="ss-box"><div class="ss-k">记录内支出</div><div class="ss-v" id="ranking-expense">0</div></div>
+        <div class="ss-box"><div class="ss-k">累计收入</div><div class="ss-v" id="ranking-income">0</div></div>
+        <div class="ss-box"><div class="ss-k">累计支出</div><div class="ss-v" id="ranking-expense">0</div></div>
         <div class="ss-box"><div class="ss-k">统计范围</div><div class="ss-v" id="ranking-period">—</div></div>
       </div>
       <div class="ranking-section-title">收入与支出 <small>按来源汇总</small></div>
-      <div class="ranking-filters" role="group" aria-label="纪念币收支分类">
+      <div class="ranking-filters" role="group" aria-label="金币收支分类">
         <button type="button" class="ctab on" id="coin-tab-in" aria-pressed="true">收入</button>
         <button type="button" class="ctab" id="coin-tab-out" aria-pressed="false">支出</button>
       </div>
       <div class="coin-sum" id="coin-sum"></div>
+      <div class="ps-log hidden" id="ranking-ledger-note">累计收支包含历史总额；下方分项仅统计仍保留的流水。</div>
       <div id="coin-rows"></div>
       <!-- 周报卡片（第 108 轮）；第 111 轮修复：弹层移出本面板，见 tabbar 后全局层 -->
       <button class="dc-btn" id="weekly-btn" style="width:100%;margin-top:10px;padding:12px;">🧾 生成本周战报</button>
@@ -279,21 +282,31 @@
       </div>
     </div>
 
-    <!-- 应用列表采集说明（P2）：默认开、首次告知、设置可关 -->
-    <div class="prompt hidden" id="upd-consent-overlay">
-      <div class="muyu-card upd-card">
-        <div class="upd-title">应用列表采集已开启</div>
-        <div class="upd-notes" style="text-align:left">为排查机型兼容性问题，本机会采集<b>已安装应用的名称与包名</b>（随更新检查一并上报，用于兼容排查）。<br><br>· <b>可随时在「设置 → 更新与诊断」关闭</b>（关 = 上报不含任何应用信息）<br>· 数据仅保存在自有服务器，90 天自动清理</div>
-        <div class="row"><button id="upd-consent-no">关闭采集</button><button class="primary" id="upd-consent-ok">知道了</button></div>
+    <div class="prompt hidden" id="upd-privacy-overlay" role="dialog" aria-modal="true" aria-labelledby="upd-privacy-title">
+      <div class="muyu-card upd-card settings-detail-card">
+        <div class="upd-title" id="upd-privacy-title">隐私说明</div>
+        <div class="settings-detail-body">
+          <p>游戏与学习内容支持离线使用，进度保存在本机。检查更新时会发送随机安装 ID、设备型号、系统版本、语言、屏幕信息和 App 版本，服务器会记录请求 IP。</p>
+          <p>关闭「更新检查」可停止自动联网。手动点「立即检查更新」仍会发起一次请求。以下两项可单独控制，关闭后不随更新检查发送相应数据。</p>
+          <button type="button" class="setting-row settings-detail-row" id="row-update-apps" role="switch" aria-checked="false"><span>📱 应用列表采集</span><span class="badge" id="apps-toggle">关</span></button>
+          <p>开启后上报已安装应用的名称和包名，用于兼容性排查。</p>
+          <button type="button" class="setting-row settings-detail-row" id="row-update-games" role="switch" aria-checked="false"><span>🎮 游戏数据上报</span><span class="badge" id="games-toggle">关</span></button>
+          <p>开启后上报玩过的游戏、次数、累计时长和最近游玩时间。</p>
+        </div>
+        <div class="row"><button class="primary" id="upd-privacy-close">关闭</button></div>
       </div>
     </div>
 
-    <!-- 上报内容说明 -->
-    <div class="prompt hidden" id="upd-privacy-overlay">
-      <div class="muyu-card upd-card">
-        <div class="upd-title">上报内容说明</div>
-        <div class="upd-notes" style="text-align:left">每次打开应用时后台静默上报一次：<br>· 设备标识（随机生成的安装 ID，非设备真实序列号）<br>· 品牌 / 型号 / 系统版本 / 语言 / 屏幕<br>· 当前 App 版本与公网 IP<br><br>若开启「<b>应用列表采集</b>」（默认关、首次会询问），额外上报已安装应用的名称与包名，用于机型兼容排查——可随时在设置关闭。<br><br>用途：更新提醒与兼容性排查。<b>关闭「更新检查」即零网络请求</b>；数据仅保存在自有服务器，90 天后自动清理明细。</div>
-        <div class="row"><button class="primary" id="upd-privacy-close">知道了</button></div>
+    <div class="prompt hidden" id="about-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <div class="muyu-card upd-card settings-detail-card">
+        <div class="upd-title" id="about-title">关于我们</div>
+        <div class="settings-detail-body">
+          <p>碎片小盒（TinyBreak）把休闲小游戏和学习闯关装进同一个小盒。等车时玩一局，休息时背几个单词，或读一首喜欢的诗，不必专门腾出一大段时间。</p>
+          <p>游戏和学习内容支持离线使用，进度保存在本机。你可以在设置里管理更新检查与数据上报。</p>
+          <p><b>打开小盒，把几分钟留给自己。</b></p>
+          <div class="settings-project-links"><a href="https://github.com/LAnubis/TinyBreak" target="_blank" rel="noopener noreferrer">GitHub 项目主页 ↗</a><a href="https://github.com/LAnubis/TinyBreak/releases" target="_blank" rel="noopener noreferrer">更新记录与安装包 ↗</a></div>
+        </div>
+        <div class="row"><button class="primary" id="about-close">关闭</button></div>
       </div>
     </div>
   </div>
@@ -301,7 +314,7 @@
   <!-- ═══════ 2048 模式选择（方块卡片） ═══════ -->
   <div id="view-modes" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="btn-modes-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="btn-modes-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">2048</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="modes-coin">0</span></div>
     </header>
@@ -345,7 +358,7 @@
   <!-- ═══════ 2048 游戏 ═══════ -->
   <div id="view-game" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="btn-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="btn-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">2048</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="coin-pill-value">0</span></div>
     </header>
@@ -387,7 +400,7 @@
   <!-- ═══════ 数字华容道 · 尺寸选择 ═══════ -->
   <div id="view-huarong" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="hr-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="hr-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">数字华容道</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="hr-menu-coin">0</span></div>
     </header>
@@ -422,7 +435,7 @@
   <!-- ═══════ 数字华容道 · 游戏 ═══════ -->
   <div id="view-huaronggame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="hr-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="hr-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">数字华容道</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="hr-coin">0</span></div>
     </header>
@@ -453,7 +466,7 @@
   <!-- ═══════ 数独 · 难度选择 ═══════ -->
   <div id="view-sudoku" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="sd-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="sd-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">数独 9×9</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="sd-menu-coin">0</span></div>
     </header>
@@ -495,7 +508,7 @@
   <!-- ═══════ 数独 · 游戏 ═══════ -->
   <div id="view-sudokugame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="sd-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="sd-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">数独</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="sd-coin">0</span></div>
     </header>
@@ -528,7 +541,7 @@
   <!-- ═══════ 学好数学 · 菜单 ═══════ -->
   <div id="view-math" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="mth-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="mth-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">学好数学</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="mth-menu-coin">0</span></div>
     </header>
@@ -571,7 +584,7 @@
   <!-- ═══════ 学好数学 · 限时闯关 ═══════ -->
   <div id="view-mathgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="mth-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="mth-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">限时闯关</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="mth-game-coin">0</span></div>
     </header>
@@ -614,7 +627,7 @@
   <!-- ═══════ 学好数学 · 题型训练选择 ═══════ -->
   <div id="view-mathtypes" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="mth-types-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="mth-types-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title" id="mth-types-title">题型训练</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="mth-types-coin">0</span></div>
     </header>
@@ -628,7 +641,7 @@
   <!-- ═══════ 学好数学 · 题型对局 ═══════ -->
   <div id="view-mathtype" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="mth-type-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="mth-type-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title" id="mth-type-title">题型</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="mth-type-coin">0</span></div>
     </header>
@@ -658,7 +671,7 @@
   <!-- ═══════ 五子棋 · 选模式 ═══════ -->
   <div id="view-gomoku" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="gm-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="gm-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">五子棋</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="gm-menu-coin">0</span></div>
     </header>
@@ -739,7 +752,7 @@
   <!-- ═══════ 五子棋 · 游戏 ═══════ -->
   <div id="view-gomokugame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="gm-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="gm-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">五子棋</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="gm-coin">0</span></div>
     </header>
@@ -786,7 +799,7 @@
   <!-- ═══════ 俄罗斯方块 · 选难度 ═══════ -->
   <div id="view-tetris" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="tt-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="tt-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">俄罗斯方块</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="tt-menu-coin">0</span></div>
     </header>
@@ -821,7 +834,7 @@
   <!-- ═══════ 俄罗斯方块 · 游戏 ═══════ -->
   <div id="view-tetrisgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="tt-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="tt-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">俄罗斯方块</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="tt-coin">0</span></div>
     </header>
@@ -862,7 +875,7 @@
   <!-- ═══════ 合成大西瓜 · 菜单 ═══════ -->
   <div id="view-suika" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="suika-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="suika-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">合成大西瓜</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="suika-menu-coin">0</span></div>
     </header>
@@ -907,7 +920,7 @@
   <!-- ═══════ 果园图鉴（第 108 轮） ═══════ -->
   <div id="view-fruitbook" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="fb-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="fb-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">果园图鉴</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="fb-coin">0</span></div>
     </header>
@@ -921,7 +934,7 @@
   <!-- ═══════ 合成大西瓜 · 游戏 ═══════ -->
   <div id="view-suikagame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="suika-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="suika-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">合成大西瓜</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="suika-coin">0</span></div>
     </header>
@@ -951,7 +964,7 @@
   <!-- ═══════ 清泉分流 · 菜单（第 75 轮：倒水排序） ═══════ -->
   <div id="view-wsort" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="ws-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="ws-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">清泉分流</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="ws-menu-coin">0</span></div>
     </header>
@@ -980,7 +993,7 @@
   <!-- ═══════ 清泉分流 · 游戏 ═══════ -->
   <div id="view-wsortgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="ws-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="ws-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">清泉分流</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="ws-coin">0</span></div>
     </header>
@@ -1021,7 +1034,7 @@
   <!-- ═══════ 蓝天大战 · 菜单（第 97 轮：竖版飞行射击） ═══════ -->
   <div id="view-airfight" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="af-menu-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="af-menu-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">蓝天大战</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="af-menu-coin">0</span></div>
     </header>
@@ -1050,7 +1063,7 @@
   <!-- ═══════ 蓝天大战 · 游戏 ═══════ -->
   <div id="view-airfightgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="af-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="af-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">蓝天大战</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="af-coin">0</span></div>
     </header>
@@ -1085,7 +1098,7 @@
   <!-- ═══════ 诗书闯关（第 10 款 · P0）：章节/地图/诗卡/每日 ═══════ -->
   <div id="view-poem" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="poem-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="poem-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">文言诗词大冒险</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="poem-coin">0</span></div>
     </header>
@@ -1127,7 +1140,7 @@
   <!-- ═══════ 诗书闯关 · 答题页（含飞花令 BOSS） ═══════ -->
   <div id="view-poemgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="pm-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="pm-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title" id="pm-title">第 1 关</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="pm-coin">0</span></div>
     </header>
@@ -1148,7 +1161,7 @@
   <div id="view-word" class="wd-train-map hidden">
     <div class="wd-top">
       <header class="game-top">
-        <button class="icon-btn" id="wd-back" aria-label="返回">‹</button>
+        <button type="button" class="icon-btn game-back" id="wd-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
         <div class="game-title">单词秘境</div>
         <div class="coin-pill"><span class="coin-dot"></span><span id="wd-coin">0</span></div>
       </header>
@@ -1168,7 +1181,7 @@
   <!-- ═══════ 单词秘境 · 极光词语列车答题页 ═══════ -->
   <div id="view-wordgame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="wdg-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="wdg-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title" id="wdg-title">小学 · 第 1 层</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="wdg-coin">0</span></div>
     </header>
@@ -1197,7 +1210,7 @@
   <!-- ═══════ 道法背诵闯关 · 菜单/地图页 ═══════ -->
   <div id="view-daofa" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="df-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="df-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title">道法背诵闯关</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="df-coin">0</span></div>
     </header>
@@ -1207,7 +1220,7 @@
   <!-- ═══════ 道法背诵闯关 · 对局页（挖空/排序/快答/配对/Boss 动态渲染） ═══════ -->
   <div id="view-daofagame" class="hidden">
     <header class="game-top">
-      <button class="icon-btn" id="dfg-back" aria-label="返回">‹</button>
+      <button type="button" class="icon-btn game-back" id="dfg-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
       <div class="game-title" id="dfg-title">背诵</div>
       <div class="coin-pill"><span class="coin-dot"></span><span id="dfg-coin">0</span></div>
     </header>
@@ -1272,6 +1285,8 @@
 <script src="js/math-types.js?v=2.1"></script>
 <script src="js/math-types2.js?v=2.1"></script>
 <script src="js/math.js?v=2.1"></script>
+<script src="js/ui-motion.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/app.js?v=2.1"></script>
 </body>
 </html>

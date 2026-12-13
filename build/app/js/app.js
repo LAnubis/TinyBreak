@@ -569,6 +569,11 @@
   }
   window.addEventListener('tinybreak-skin-trial-end', renderSkins);
 
+  function animateSkinSelection(id, select) {
+    if (window.TBUIMotion) window.TBUIMotion.switchSkin(id, select);
+    else select();
+  }
+
   function renderSkins() {
     renderAfSkins();
     renderCollection();
@@ -588,11 +593,11 @@
       const isFree = window.Coins.FREE_SKINS.includes(skin.id);
       card.className = 'skin-card' + (active ? ' active' : '') + (isFree && !active ? ' clickable' : '');
       if (isFree && !active) {
-        card.addEventListener('click', () => {
+        card.addEventListener('click', () => animateSkinSelection(skin.id, () => {
           window.Coins.setSkin(skin.id);
           renderHub();
           showToast(`已切换主题：${skin.name}`);
-        });
+        }));
       }
       card.innerHTML = `
         <div class="skin-preview pv-${skin.id}"><i></i><i></i><i></i><i></i></div>
@@ -624,22 +629,22 @@
           trial.dataset.countdown = '';
           trial.disabled = true;
         }
-        trial.addEventListener('click', () => {
+        trial.addEventListener('click', () => animateSkinSelection(skin.id, () => {
           if (!window.Coins.trialSkin(skin.id)) return;
           renderSkins();
           showToast(`试用中：${skin.name} · 1 分钟`);
-        });
+        }));
         row.appendChild(trial);
         if (owned) {
           const use = document.createElement('button');
           use.className = 'skin-btn';
           use.dataset.act = 'use';
           use.textContent = '使用';
-          use.addEventListener('click', () => {
+          use.addEventListener('click', () => animateSkinSelection(skin.id, () => {
             window.Coins.setSkin(skin.id);
             renderHub();
             showToast(`已切换主题：${skin.name}`);
-          });
+          }));
           row.appendChild(use);
         } else {
           const buy = document.createElement('button');
@@ -662,12 +667,15 @@
       delete btn.dataset.armed;
       const res = window.Coins.buySkin(skin.id);
       if (res.ok) {
-        window.Coins.setSkin(skin.id);
-        showToast(`已兑换并切换：${skin.name}（-${skin.price.toLocaleString('en-US')} 金币）`);
+        animateSkinSelection(skin.id, () => {
+          window.Coins.setSkin(skin.id);
+          renderHub();
+          showToast(`已兑换并切换：${skin.name}（-${skin.price.toLocaleString('en-US')} 金币）`);
+        });
       } else {
         showToast(res.reason);
+        renderHub();
       }
-      renderHub();
     } else {
       btn.dataset.armed = '1';
       btn.textContent = `确认兑换 ${skin.price.toLocaleString('en-US')}？`;
@@ -708,7 +716,7 @@
       b.classList.toggle('on', selected);
       b.setAttribute('aria-pressed', selected);
     }
-    $('#ranking-caption').textContent = rankingPane === 'stats' ? '我的游玩记录' : '我的纪念币账本';
+    $('#ranking-caption').textContent = rankingPane === 'stats' ? '我的游玩记录' : '我的金币账本';
     $('#panel-stats').classList.toggle('hidden', rankingPane !== 'stats');
     $('#panel-coins').classList.toggle('hidden', rankingPane !== 'coins');
     if (rankingPane === 'stats') renderPlayStats();
@@ -766,9 +774,14 @@
   function renderCoinStats() {
     const sum = window.Coins.coinSummary();
     $('#coins-coin').textContent = window.Coins.state.wallet.toLocaleString('en-US');
-    $('#ranking-income').textContent = sum.totalIn.toLocaleString('en-US');
-    $('#ranking-expense').textContent = sum.totalOut.toLocaleString('en-US');
+    const lifetimeIncome = Math.max(sum.totalIn, window.Coins.state.totalEarned || 0);
+    $('#ranking-income').textContent = lifetimeIncome.toLocaleString('en-US');
+    // 钱包从 0 起步，所有入账都计入 totalEarned；差额可恢复累计支出，不能恢复来源明细。
+    const lifetimeExpense = Math.max(sum.totalOut, (window.Coins.state.totalEarned || 0) - window.Coins.state.wallet);
+    $('#ranking-expense').textContent = lifetimeExpense.toLocaleString('en-US');
+    $('#ranking-ledger-note').classList.toggle('hidden', lifetimeIncome === sum.totalIn && lifetimeExpense === sum.totalOut);
     $('#ranking-period').textContent = sum.nIn + sum.nOut ? `近 ${sum.days} 天` : '暂无记录';
+    // 老版本若已经覆盖了流水，只显示可核实的累计收入，不伪造分项。
     const sBox = $('#coin-sum');
     const rBox = $('#coin-rows');
     const isOut = coinTab === 'out';
@@ -792,7 +805,7 @@
         `<span class="cr-amt ${isOut ? 'out' : 'in'}">${isOut ? '-' : '+'}${g.total.toLocaleString('en-US')}</span></div>` +
         `<div class="cr-meta"><span>${g.count} 次 · 均 ${Math.round(g.total / g.count)} 币</span><span>占 ${pct.toFixed(1)}%</span></div>` +
         `<div class="cr-bar"><i class="${isOut ? 'out' : 'in'}" style="width:${pct.toFixed(1)}%"></i></div></div>`;
-    }).join('') || '<div class="ps-log">暂无流水</div>';
+    }).join('') || `<div class="ps-log">${isOut ? '暂无可显示的支出明细' : '暂无可显示的收入明细'}</div>`;
   }
 
   /* 连携奖励等引擎侧弹提示（第 107 轮） */
@@ -1511,9 +1524,11 @@
   /* 离线回归礼：离开 ≥4 小时回来领取 */
   const rb = window.Coins.claimReturnBonus();
   if (rb) showToast(`🎁 离线回归礼 +${rb.amount} 金币`);
+  window.TBIntro?.init();
   }).catch((e) => {
     console.error('存储初始化失败：', e);
     window.Coins.init();   // 兜底：内存模式仍可玩（仅不落盘）
+    window.TBIntro?.init({ autoPlay: false });
   });
 
   /* 第 74 轮：屏幕方向锁定——AndroidManifest android:screenOrientation="portrait" 为主，

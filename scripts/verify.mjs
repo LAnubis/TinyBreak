@@ -935,12 +935,13 @@ try {
     const stars1 = await evalExpr(cdp, 'window.__gamebox.coins.levels[0] | 0');
     const progress1 = await evalExpr(cdp, 'window.__gamebox.coins.levelProgress');
     const coinsBox = await evalExpr(cdp, "document.getElementById('game-coins').textContent");
+    const resultMotion = await evalExpr(cdp, `document.querySelectorAll('#overlay .tb-motion-star').length === 3 || matchMedia('(prefers-reduced-motion: reduce)').matches`);
     shots.push(await shot(cdp, '11-level-win.png'));
     await click(cdp, '#overlay-actions button:first-child');   // 下一关
     await sleep(250);
     const afterNext = await evalExpr(cdp, 'window.__game2048.snapshot()');
     const levelWinOk = l1Start.levelIndex === 0 && lvCtx.includes('共 12 关') && lvCtx.includes('+2')
-      && scoreHidden && coinsMonotonic
+      && scoreHidden && coinsMonotonic && resultMotion
       && !l1Ov.hidden && l1Ov.text.includes('关卡通过') && l1Ov.text.includes('★★★')
       && stars1 === 3 && progress1 === 1 && (wL1 - wL0) === 3 && coinsBox === '+3' && afterNext.levelIndex === 1;
 
@@ -1198,13 +1199,20 @@ try {
     const solvedStr = '53467891267219534819834256785976142342685379171392485696153728428741963534528617' + '0';
     await evalExpr(cdp, `window.__sudoku.setupPuzzle('${solvedStr}', 'easy')`);
     const wW0 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
+    await evalExpr(cdp, `window.__sdLedgerBefore = window.Coins.state.coinLog?.at(-1)`);
     await click(cdp, '#sd-board .sd-cell[data-i="80"]');
     await click(cdp, '#sd-pad [data-d="9"]');
     await sleep(400);
     const sdWinOv = await evalExpr(cdp, "(()=>{const o=document.getElementById('sd-overlay');return {hidden:o.classList.contains('hidden'), text:o.textContent, timeMs: window.__sudoku.snapshot().elapsedMs}})()");
     const wW1 = await evalExpr(cdp, 'window.__gamebox.coins.wallet');
     const sdStats = await evalExpr(cdp, 'JSON.parse(JSON.stringify(window.__gamebox.coins.stats.sudoku))');
-    const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 5
+    const sdWinLedger = await evalExpr(cdp, `(() => {
+      const log = window.Coins.state.coinLog || [];
+      return log.slice(log.indexOf(window.__sdLedgerBefore) + 1);
+    })()`);
+    const sdBonus = sdWinLedger.filter((e) => ['cross', 'level-up'].includes(e.r)).reduce((sum, e) => sum + e.d, 0);
+    const winOk = !sdWinOv.hidden && sdWinOv.text.includes('数独完成') && (wW1 - wW0) === 5 + sdBonus
+      && sdWinLedger.some((e) => e.r === 'record' && e.d === 5)
       && sdStats.clearedEasy === 1
       && sdWinOv.timeMs > 0;   // 结算用时回归（同华容道时序修复）
     shots.push(await shot(cdp, '17-sudoku-win.png'));
@@ -2254,6 +2262,12 @@ try {
       document.getElementById('pd-close').click();
       return { py, verticalOff, pyOff };
     })()`);
+    await evalExpr(cdp, `window.GamePoem.showDetail('jingyesi'); document.getElementById('pd-flip').click()`);
+    await waitFor(cdp, `document.getElementById('pd-flip').getAttribute('aria-expanded') === 'true' && !document.getElementById('pd-flip').hasAttribute('aria-disabled')`);
+    pmShots.push(await shot(cdp, 'poem-card-flipped.png'));
+    await evalExpr(cdp, `document.getElementById('pd-flip').click()`);
+    await waitFor(cdp, `document.getElementById('pd-flip').getAttribute('aria-expanded') === 'false' && !document.getElementById('pd-flip').hasAttribute('aria-disabled')`);
+    await evalExpr(cdp, `document.getElementById('pd-close').click()`);
     const pmDetailOk = pmDetail.py === 4 && pmDetail.verticalOff && pmDetail.pyOff === 0;
     // 7.6) DEF-01 回归（2026-12-09 QA）：诗卡筛选条必须渲染且可筛
     //      （曾因两个并列顶层节点被 el() 只取首个而丢弃，筛选条从未渲染、每次进卡页报 TypeError）
@@ -2864,7 +2878,46 @@ try {
     // ⑥ 载荷结构（P1 设备信息；apps 留空待 P2）
     const pl = await evalExpr(cdp, `window.__update.payload()`);
     await evalExpr(cdp, 'window.fetch = window.__origFetch');
-    const updOk = offState.r.skipped === true && offState.calls === 0
+    await evalExpr(cdp, `window.__gamebox.showView('hub'); window.__gamebox.switchTab('settings');`);
+    await click(cdp, '#row-update-privacy');
+    await shot(cdp, 'privacy-settings.png');
+    await click(cdp, '#row-update-apps');
+    await click(cdp, '#row-update-games');
+    const privacy = await evalExpr(cdp, `(() => {
+      const app = document.querySelector('#row-update-apps'); const game = document.querySelector('#row-update-games');
+      return app.closest('#upd-privacy-overlay:not(.hidden)') !== null && game.closest('#upd-privacy-overlay') !== null &&
+        app.getAttribute('aria-checked') === 'true' && game.getAttribute('aria-checked') === 'true' && !document.querySelector('#upd-consent-overlay');
+    })()`);
+    await click(cdp, '#row-update-apps');
+    await click(cdp, '#row-update-games');
+    await click(cdp, '#upd-privacy-close');
+    await click(cdp, '#row-about');
+    await shot(cdp, 'settings-about.png');
+    const about = await evalExpr(cdp, `!document.querySelector('#about-overlay').classList.contains('hidden') && [...document.querySelectorAll('#about-overlay a')].map(x => x.href).join('|') === 'https://github.com/LAnubis/TinyBreak|https://github.com/LAnubis/TinyBreak/releases'`);
+    await click(cdp, '#about-close');
+    const timeoutFlow = await evalExpr(cdp, `(async () => {
+      const original = { fetch: window.fetch, setTimeout: window.setTimeout, clearTimeout: window.clearTimeout };
+      let limit, abort, cleared = 0;
+      try {
+        window.setTimeout = (fn, ms) => { abort = fn; limit = ms; return 987654; };
+        window.clearTimeout = (id) => { if (id === 987654) cleared++; else original.clearTimeout(id); };
+        window.fetch = async (_url, { signal }) => ({ ok: true, json: async () => {
+          if (limit <= 13000) {
+            abort();
+            if (signal.aborted) throw new DOMException('signal is aborted without reason', 'AbortError');
+          }
+          return { ok: true, update: null };
+        } });
+        const slowManual = await window.__update.checkNow(true);
+        const manualLimit = limit;
+        const slowAuto = await window.__update.checkNow();
+        const autoLimit = limit;
+        window.fetch = async () => ({ ok: false, status: 503 });
+        const unavailable = await window.__update.checkNow(true);
+        return { ok: slowManual.update === false && manualLimit === 20000 && autoLimit === 12000 && /超时（12 秒）/.test(slowAuto.error) && /HTTP 503/.test(unavailable.error) && cleared === 3, manualLimit, autoLimit, slowManual, slowAuto, unavailable, cleared };
+      } finally { Object.assign(window, original); }
+    })()`);
+    const updOk = timeoutFlow.ok && privacy && about && offState.r.skipped === true && offState.calls === 0
       && mockFlow.update === true && dialog1.open && dialog1.title.includes('9.99') && dialog1.notes === '测试更新日志'
       && captured && /\/api\/checkin$/.test(captured.url) && captured.body.version_code === pl.version_code
       && !!captured.body.device_id && Array.isArray(captured.body.apps)
@@ -2877,8 +2930,8 @@ try {
       && gamesFlow.off.length === 0
       && gamesFlow.on.some((g) => g.id === '2048' && g.plays === 3 && g.seconds === 120 && g.last_at === 1700000000000)
       && Array.isArray(pl.games) && pl.version_code > 0 && pl.apps.length === 0 && /^Android/.test(pl.os);
-    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内后台下载·关弹窗不跳浏览器）/应用列表默认开可关/游戏数据单独开关', updOk ? 'PASS' : 'FAIL',
-      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, gamesFlow, payload: pl });
+    record('update', 'update', '自建更新服务：开关即零请求/上报载荷/新版弹窗/暂不每日一次/立即更新（应用内后台下载·关弹窗不跳浏览器）/隐私页双开关/关于我们入口', updOk ? 'PASS' : 'FAIL',
+      { off: offState, mock: mockFlow, dialog1, captured, dialog2, dialog3, jump, capFlow, appsFlow, appsOff, gamesFlow, timeoutFlow, payload: pl });
   } catch (e) {
     record('update', 'update', '自建更新服务', 'FAIL', { error: String(e) });
   }
@@ -3055,9 +3108,28 @@ try {
     await click(cdp, '#wd-back'); await sleep(150);
     const wdNavHub = await evalExpr(cdp, "!document.getElementById('view-hub').classList.contains('hidden')");
     steps.push({ nav: '单词秘境流程（地图→战斗→弹层出口/返回→地图→主页）', ok: wdNavMap && wdNavGame && wdNavBack && wdNavHub, map: wdNavMap, game: wdNavGame, ovOpen: wdOvOpen, back: wdNavBack, hub: wdNavHub });
-    const ok = steps.every((s) => s.ok);
-    record('navigation', 'navigation', '全部返回键导航回归（16 条路径）', ok ? 'PASS' : 'FAIL',
-      { steps }, { note: '真机刘海屏安全区曾挡住 2048 选玩法页返回键' });
+    await cdp.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, width: 320 });
+    const backStyle = await evalExpr(cdp, `(() => {
+      const buttons = [...document.querySelectorAll('#app .game-top > .game-back')];
+      const palettes = new Set(), errors = [];
+      for (const b of buttons) {
+        const view = b.closest('[id^="view-"]');
+        const hidden = view.classList.contains('hidden');
+        view.classList.remove('hidden');
+        try {
+          const r = b.getBoundingClientRect();
+          const title = b.parentElement.querySelector('.game-title')?.getBoundingClientRect();
+          const s = getComputedStyle(b);
+          palettes.add([s.backgroundColor, s.borderTopColor, s.color].join('/'));
+          if (r.width !== 44 || r.height !== 44 || r.left < 0 || r.right > innerWidth || (title && r.right > title.left + 1) || !b.querySelector('svg path') || b.getAttribute('aria-label') !== '返回') errors.push({ id: b.id, w: r.width, h: r.height, left: r.left, right: r.right, title: title?.left });
+        } finally { view.classList.toggle('hidden', hidden); }
+      }
+      return { count: buttons.length, palettes: palettes.size, errors };
+    })()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', VIEWPORT);
+    const ok = steps.every((s) => s.ok) && backStyle.count === 27 && backStyle.palettes === 12 && backStyle.errors.length === 0;
+    record('navigation', 'navigation', '返回键导航与样式：16 条路径、27 个按钮、12 套游戏配色', ok ? 'PASS' : 'FAIL',
+      { steps, backStyle }, { note: '320px 窄屏检测 44px 点击区域及标题避让' });
   } catch (e) {
     record('navigation', 'navigation', '导航回归', 'FAIL', { error: String(e) });
   }
@@ -3141,6 +3213,68 @@ try {
     record('release-policy', 'storage', '数据策略（升级保留/卸载重装全新）', verCheck.ok ? 'PASS' : 'FAIL', verCheck, {});
   } catch (e) {
     record('release-policy', 'storage', '数据策略', 'FAIL', { error: String(e) });
+  }
+  /* ── 品牌开屏 + 金币账本冷启动 ── */
+  try {
+    const beforeLedger = await evalExpr(cdp, `(async () => {
+      window.Coins.earn(17, 'verify-ledger');
+      window.Coins.spend(6, 'verify-ledger');
+      window.__update.setEnabled(true);
+      await window.TBStorage.flush();
+      const sum = window.Coins.coinSummary();
+      return { income: sum.totalIn, expense: sum.totalOut, nIn: sum.nIn, nOut: sum.nOut };
+    })()`);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    const normal = 'http://127.0.0.1:8322/index.html?seed=42';
+    const launchMock = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+      const orig = window.fetch;
+      window.__startupChecks = [];
+      window.fetch = (url, opt) => {
+        if (!String(url).endsWith('/api/checkin')) return orig(url, opt);
+        window.__startupChecks.push(!!document.getElementById('tbi-overlay'));
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, update: {available: true, version_code: 999, version_name: '9.99', size: 1024} }) });
+      };
+    })()` });
+    await cdp.send('Page.navigate', { url: normal });
+    await waitFor(cdp, `location.search === '?seed=42' && !!document.querySelector('#tbi-overlay[data-style="space"]') && window.__startupChecks.length === 1 && window.__update.lastResult()?.update?.available`);
+    const queued = await evalExpr(cdp, `(() => {
+      const button = document.getElementById('tbi-skip');
+      const style = getComputedStyle(button), box = button.getBoundingClientRect();
+      return window.__startupChecks[0] && document.getElementById('upd-overlay').classList.contains('hidden') && style.fontSize === '10px' && style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopWidth === '0px' && box.width === 44 && box.height === 44;
+    })()`);
+    await waitFor(cdp, 'window.TBIntro.getState().active?.elapsedMs >= 2650');
+    const introShots = [await shot(cdp, 'intro-space-startup.png')];
+    await click(cdp, '#tbi-skip');
+    const skipped = await evalExpr(cdp, `window.TBIntro.getState().lastResult?.reason === 'skipped' && !document.getElementById('app').inert && !document.getElementById('upd-overlay').classList.contains('hidden')`);
+    await click(cdp, '#upd-later');
+    await evalExpr(cdp, 'window.__update.setEnabled(false); window.__muyu.closeOfflinePopup(); void 0');
+    await click(cdp, '#tabbar [data-tab="ranking"]');
+    await click(cdp, '[data-ranking="coins"]');
+    const ledger = await evalExpr(cdp, `(() => {
+      const sum = window.Coins.coinSummary();
+      return { income: sum.totalIn, expense: sum.totalOut, nIn: sum.nIn, nOut: sum.nOut,
+        name: document.querySelector('[data-ranking="coins"]').textContent.trim(), rows: document.querySelectorAll('#coin-rows .coin-row').length };
+    })()`);
+    await shot(cdp, 'coin-ledger-after-reload.png');
+    for (const style of ['fold', 'tech']) {
+      await click(cdp, '#tabbar [data-tab="settings"]');
+      if (await evalExpr(cdp, `document.querySelector('#tbi-settings-toggle').getAttribute('aria-expanded') === 'false'`)) await click(cdp, '#tbi-settings-toggle');
+      await click(cdp, `input[name="tinybreak-intro-style"][value="${style}"]`);
+      await click(cdp, '#tbi-preview');
+      await waitFor(cdp, `!!document.querySelector('#tbi-overlay[data-style="${style}"]')`);
+      await waitFor(cdp, 'window.TBIntro.getState().active?.elapsedMs >= 2750');
+      introShots.push(await shot(cdp, `intro-${style}.png`));
+      await click(cdp, '#tbi-skip');
+    }
+    await evalExpr(cdp, 'window.TBStorage.flush()');
+    await cdp.send('Page.reload');
+    await waitFor(cdp, `!!document.querySelector('#tbi-overlay[data-style="tech"]') && !!window.__muyu?.booted()`);
+    const replayed = await evalExpr(cdp, `window.TBIntro.getState().active?.preview === false && window.__startupChecks.length === 0`);
+    await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: launchMock.identifier });
+    const ok = queued && skipped && replayed && ledger.name === '金币统计' && ledger.rows > 0 && ['income','expense','nIn','nOut'].every(key => ledger[key] === beforeLedger[key]);
+    record('branding-ledger', 'branding-ledger', '星空默认、重开复播、开屏同步检查新版及金币流水恢复', ok ? 'PASS' : 'FAIL', { queued, skipped, replayed, beforeLedger, ledger }, { screenshots: introShots });
+  } catch (e) {
+    record('branding-ledger', 'branding-ledger', '三款开屏与金币流水恢复', 'FAIL', { error: String(e) });
   }
 } catch (e) {
   report.fatalError = String(e);

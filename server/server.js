@@ -18,6 +18,7 @@ const multer = require('multer');
 const crypto = require('crypto');
 const path = require('path');
 const fs = require('fs');
+const { isIPv4 } = require('node:net');
 /* 零原生依赖：Node 内置 sqlite（Node 22+/24；无需 node-gyp 编译） */
 const { DatabaseSync } = require('node:sqlite');
 
@@ -156,6 +157,20 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: '1mb' }));
 app.use(parseCookies);
+// 公开下载页和后台独立；下载入口实时读取最新版本，不写死 APK 文件名。
+app.get('/', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(path.join(__dirname, 'public', 'download.html'));
+});
+app.get('/download/latest', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const release = latestRelease.get();
+  const name = release?.file_name;
+  if (!name || path.basename(name) !== name || !/\.apk$/i.test(name) || !fs.existsSync(path.join(APK_DIR, name))) {
+    return res.status(404).type('text/plain').send('暂无可下载的安装包，请稍后再试。');
+  }
+  res.redirect(302, `/apks/${encodeURIComponent(name)}`);
+});
 app.use('/admin', express.static(path.join(__dirname, 'public')));
 app.use('/apks', express.static(APK_DIR, { maxAge: '7d', immutable: true }));
 
@@ -165,7 +180,9 @@ app.post('/api/checkin', rateLimit, (req, res) => {
   const deviceId = String(b.device_id || '').slice(0, 80);
   if (!deviceId) return res.status(400).json({ ok: false, error: '缺少 device_id' });
 
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const address = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const ipv4 = address.replace(/^::ffff:/i, '');
+  const ip = isIPv4(ipv4) ? ipv4 : '';
   const row = {
     device_id: deviceId,
     brand: String(b.brand || '').slice(0, 60),
@@ -215,6 +232,7 @@ app.post('/api/checkin', rateLimit, (req, res) => {
 
 /* ═══ 2. 版本清单（备用） ═══ */
 app.get('/api/latest', rateLimit, (req, res) => {
+  res.set('Cache-Control', 'no-store');
   const rel = latestRelease.get();
   if (!rel) return res.json({ ok: true, update: null });
   res.json({

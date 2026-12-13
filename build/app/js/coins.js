@@ -218,6 +218,8 @@
       const s = JSON.parse(raw);
       if (typeof s.wallet === 'number') state.wallet = s.wallet;
       if (typeof s.totalEarned === 'number') state.totalEarned = s.totalEarned;
+      // 流水原本已保存；启动时也要恢复，否则排行每次重开都会显示空账本。
+      state.coinLog = Array.isArray(s.coinLog) ? s.coinLog.filter((e) => e && Number.isFinite(e.t) && Number.isFinite(e.d) && e.d !== 0 && typeof e.r === 'string').slice(-COIN_LOG_MAX) : [];
       if (Array.isArray(s.ownedSkins)) state.ownedSkins = [...new Set([...FREE_SKINS, ...s.ownedSkins])];
       if (typeof s.activeSkin === 'string' && state.ownedSkins.includes(s.activeSkin)) state.activeSkin = s.activeSkin;
       // 旧默认 A 视为未显式选择 → 迁移到新默认 C 玻璃拟态

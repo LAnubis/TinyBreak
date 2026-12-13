@@ -355,7 +355,8 @@
   /* ── 诗卡详情 ── */
   let detailVertical = true;
   let detailPinyin = false;
-  function showDetail(poemId) {
+  const DETAIL_HALF_FLIP_MS = 280;
+  function showDetail(poemId, reading = false) {
     const p = POEM_BY_ID.get(poemId);
     const box = $('#poem-detail');
     if (!p || !box) return;
@@ -363,26 +364,90 @@
     const useVertical = detailVertical && !detailPinyin;
     const linesHtml = p.lines.map((l, i) =>
       `<div class="pd-line">${l}${detailPinyin && p.pinyinLines && p.pinyinLines[i] ? `<div class="pd-py">${p.pinyinLines[i]}</div>` : ''}</div>`).join('');
+    const identity = `<div class="pd-title">《${p.title}》</div>
+      <div class="pd-author">${p.dynasty} · ${p.author}</div>`;
     box.innerHTML = `
-      <div class="pd-card">
-        <div class="pd-title">《${p.title}》</div>
-        <div class="pd-author">${p.dynasty} · ${p.author}</div>
-        <div class="pd-theme">${(p.theme || []).map((t) => `<span class="pd-tag">${t}</span>`).join('')}</div>
-        <div class="pd-lines${useVertical ? ' vertical' : ''}" id="pd-lines">${linesHtml}</div>
-        <div class="pd-tools">
-          <button class="pm-chip${detailVertical ? ' on' : ''}" id="pd-vertical">${detailVertical ? '竖排' : '横排'}</button>
-          <button class="pm-chip${detailPinyin ? ' on' : ''}" id="pd-pinyin">拼音 ${detailPinyin ? '开' : '关'}</button>
+      <div class="pd-detail-frame">
+        <div class="pd-flip-controls">
+          <button type="button" class="pm-btn primary" id="pd-flip" aria-controls="pd-reading" aria-expanded="${reading}">${reading ? '翻回封面' : '翻面读原文'}</button>
+          <button type="button" class="pm-btn" id="pd-close">合上诗卡</button>
         </div>
-        <div class="pd-sec"><b>注释</b>${(p.notes || []).map((n) => `<div class="pd-note">${n.word}：${n.gloss}</div>`).join('')}</div>
-        <div class="pd-sec"><b>译文</b><div>${p.translation || ''}</div></div>
-        <div class="pd-sec"><b>赏析</b><div>${p.appreciation || ''}</div></div>
-        ${(p.variants || []).length ? `<div class="pd-sec pd-var"><b>异文</b><div>${p.variants.join('；')}（仅注不考）</div></div>` : ''}
-        <div class="row"><button class="pm-btn primary" id="pd-close">合上诗卡</button></div>
+        <div class="pd-card pd-turn-sheet">
+          <div class="pd-cover"${reading ? ' hidden' : ''}>
+            <span class="pd-cover-seal">${p.genre === 'wenyan' ? '文言卡片' : '诗卡'}</span>
+            ${identity}
+          </div>
+          <div id="pd-reading"${reading ? '' : ' hidden'}>
+            ${identity}
+            <div class="pd-theme">${(p.theme || []).map((t) => `<span class="pd-tag">${t}</span>`).join('')}</div>
+            <div class="pd-lines${useVertical ? ' vertical' : ''}" id="pd-lines">${linesHtml}</div>
+            <div class="pd-tools">
+              <button class="pm-chip${detailVertical ? ' on' : ''}" id="pd-vertical">${detailVertical ? '竖排' : '横排'}</button>
+              <button class="pm-chip${detailPinyin ? ' on' : ''}" id="pd-pinyin">拼音 ${detailPinyin ? '开' : '关'}</button>
+            </div>
+            <div class="pd-sec"><b>注释</b>${(p.notes || []).map((n) => `<div class="pd-note">${n.word}：${n.gloss}</div>`).join('')}</div>
+            <div class="pd-sec"><b>译文</b><div>${p.translation || ''}</div></div>
+            <div class="pd-sec"><b>赏析</b><div>${p.appreciation || ''}</div></div>
+            ${(p.variants || []).length ? `<div class="pd-sec pd-var"><b>异文</b><div>${p.variants.join('；')}（仅注不考）</div></div>` : ''}
+          </div>
+        </div>
       </div>`;
     box.classList.remove('hidden');
-    $('#pd-vertical').addEventListener('click', () => { detailVertical = !detailVertical; showDetail(poemId); });
-    $('#pd-pinyin').addEventListener('click', () => { detailPinyin = !detailPinyin; showDetail(poemId); });
-    $('#pd-close').addEventListener('click', () => box.classList.add('hidden'));
+    if (!reading) box.scrollTop = 0;
+    const sheet = box.querySelector('.pd-turn-sheet');
+    const front = sheet.querySelector('.pd-cover');
+    const back = sheet.querySelector('#pd-reading');
+    const flip = box.querySelector('#pd-flip');
+    let turn;
+    function showFace(next) {
+      reading = next;
+      front.hidden = reading;
+      back.hidden = !reading;
+      flip.setAttribute('aria-expanded', String(reading));
+      flip.textContent = reading ? '翻回封面' : '翻面读原文';
+    }
+    flip.addEventListener('click', async () => {
+      if (turn) return; // 一次只完成一次翻面，按钮保持可聚焦
+      const next = !reading;
+      const noMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!sheet.animate || noMotion()) { showFace(next); return; }
+      const edge = next ? 90 : -90;
+      const rotate = (a, b, easing) => sheet.animate([
+        { transform: `rotateY(${a}deg)` }, { transform: `rotateY(${b}deg)` },
+      ], { duration: DETAIL_HALF_FLIP_MS, easing, fill: 'forwards' });
+      flip.setAttribute('aria-disabled', 'true');
+      try {
+        turn = rotate(0, edge, 'ease-in');
+        await turn.finished;
+        if (!sheet.isConnected || box.classList.contains('hidden')) return;
+        // 侧到 90° 才换面；只给可见的一面排版，长文也不会撑高封面。
+        showFace(next);
+        turn.cancel();
+        if (!noMotion()) {
+          turn = rotate(-edge, 0, 'ease-out');
+          await turn.finished;
+        }
+      } catch (_) { /* 合上详情时取消翻面 */ }
+      finally {
+        if (turn) turn.cancel();
+        turn = null;
+        flip.removeAttribute('aria-disabled');
+      }
+    });
+    function updateReading(event) {
+      if (turn) return;
+      const id = event.currentTarget.id;
+      if (id === 'pd-vertical') detailVertical = !detailVertical;
+      else detailPinyin = !detailPinyin;
+      showDetail(poemId, reading);
+      box.querySelector(`#${id}`).focus({ preventScroll: true });
+    }
+    box.querySelector('#pd-vertical').addEventListener('click', updateReading);
+    box.querySelector('#pd-pinyin').addEventListener('click', updateReading);
+    box.querySelector('#pd-close').addEventListener('click', () => {
+      if (turn) turn.cancel();
+      box.classList.add('hidden');
+    });
   }
 
   /* ── 每日一诗（分类隔离：诗词出诗词题、文言文出文言题） ── */

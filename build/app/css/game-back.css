@@ -1,0 +1,39 @@
+/* 游戏标题栏返回键：与游戏配色绑定，不跟随大厅皮肤。 */
+#app .game-top > .game-back {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--game-back-border);
+  border-radius: 11px;
+  background: var(--game-back-face);
+  color: var(--game-back-ink);
+  box-shadow: none;
+  cursor: pointer;
+}
+.game-back svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.game-back:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:where(#view-modes, #view-game) { --game-back-face: #303055; --game-back-border: #53568b; --game-back-ink: #c2b8ff; }
+:where(#view-suika, #view-suikagame, #view-fruitbook) { --game-back-face: #f9ffea; --game-back-border: #b1ca93; --game-back-ink: #346744; }
+:where(#view-gomoku, #view-gomokugame) { --game-back-face: #ffefd2; --game-back-border: #cba77a; --game-back-ink: #734b30; }
+:where(#view-sudoku, #view-sudokugame) { --game-back-face: #343b46; --game-back-border: #9b8251; --game-back-ink: #f4d598; }
+:where(#view-huarong, #view-huaronggame) { --game-back-face: #f8fcff; --game-back-border: #9cb8d4; --game-back-ink: #285a8d; }
+:where(#view-tetris, #view-tetrisgame) { --game-back-face: #2d294a; --game-back-border: #6b619f; --game-back-ink: #d4baff; }
+:where(#view-wsort, #view-wsortgame) { --game-back-face: #1c4652; --game-back-border: #42838a; --game-back-ink: #91f1df; }
+:where(#view-airfight, #view-airfightgame) { --game-back-face: #14334c; --game-back-border: #477e9c; --game-back-ink: #a4e5ff; }
+:where(#view-poem, #view-poemgame) { --game-back-face: #fff6e8; --game-back-border: #bd8b75; --game-back-ink: #8d3728; }
+:where(#view-math, #view-mathgame, #view-mathtypes, #view-mathtype) { --game-back-face: #f8fcff; --game-back-border: #aac6e2; --game-back-ink: #2b5d97; }
+:where(#view-word, #view-wordgame) { --game-back-face: #34364a; --game-back-border: #a48563; --game-back-ink: #ffe1a7; }
+:where(#view-daofa, #view-daofagame) { --game-back-face: #413429; --game-back-border: #8e7146; --game-back-ink: #ffdc96; }

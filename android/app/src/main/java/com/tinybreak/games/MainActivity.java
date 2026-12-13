@@ -25,8 +25,15 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) restoreWebViewFrame();
-        else repaintOnFocus = true;
+        if (hasFocus) {
+            restoreWebViewFrame();
+            if (getBridge() != null) {
+                com.getcapacitor.PluginHandle updater = getBridge().getPlugin("TbUpdater");
+                if (updater != null && updater.getInstance() instanceof TbUpdaterPlugin) {
+                    ((TbUpdaterPlugin) updater.getInstance()).checkPendingInstall();
+                }
+            }
+        } else repaintOnFocus = true;
     }
 
     private void restoreWebViewFrame() {

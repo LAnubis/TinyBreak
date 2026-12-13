@@ -3,7 +3,7 @@
  *  更新与诊断（2026-12-10 · 自建更新服务 P1）
  * ═══════════════════════════════════════════════════════════════
  *  设计定稿：
- *  · 不进启动路径：首屏渲染完 2.5s 后台静默上报（5s 超时放弃，失败静默）
+ *  · 启动时并行检查更新，不阻塞开屏（12 秒超时，失败静默且不重试）
  *  · 上报与查新版二合一（POST /api/checkin），每次打开上报一次（append-only 流水）
  *  · 有新版 → 弹窗「立即更新 / 暂不」；暂不 = 同一版本每天最多弹一次
  *  · 默认开、可关闭；关 = 真·零外部请求；服务端地址可改（官方 / 自建）
@@ -14,10 +14,10 @@
   'use strict';
   const KEY = 'tinybreak.update';
   const DEFAULT_SERVER = 'https://cloud.fableshub.com:9444';   // 家庭部署（DDNS）；设置里可改
-  const VERSION_CODE = 23;          // 发版时随 build.gradle versionCode 同步
-  const VERSION_NAME = '1.48';
-  const CHECK_DELAY_MS = 2500;      // 启动后延迟上报（不卡首屏）
-  const TIMEOUT_MS = 5000;
+  const VERSION_CODE = 26;          // 发版时随 build.gradle versionCode 同步
+  const VERSION_NAME = '1.51';
+  const AUTO_CHECK_TIMEOUT_MS = 12000;  // 后台启动检查：慢网多留一点时间，失败不重试
+  const MANUAL_CHECK_TIMEOUT_MS = 20000;
 
   const st = {
     enabled: true,
@@ -25,8 +25,8 @@
     installId: '',
     dismissVersion: 0,     // 「暂不」时的版本
     dismissDate: '',       // 以及当天日期（同版本每天最多弹一次）
-    appsAsked: false,      // 应用列表采集：是否告知过（首次说明页）
-    appsConsent: true,     // 默认开、设置可手动关（2026-12-10 用户拍板）
+    appsAsked: false,      // 沿用旧存档字段：是否已明确选择
+    appsConsent: false,    // 不弹补充说明后，未选择的用户不采集应用列表
     gamesConsent: true,    // 游戏数据上报：默认开、可单独关（2026-12-11 用户拍板）
   };
   let appsCache = null;    // 本次启动已采集的应用列表（避免反复查 PackageManager）
@@ -47,6 +47,7 @@
     try {
       const raw = window.TBStorage.get(KEY);
       if (raw) Object.assign(st, JSON.parse(raw));
+      if (!st.appsAsked) st.appsConsent = false;
     } catch (e) { /* 忽略 */ }
     if (!st.installId) {
       st.installId = (crypto.randomUUID ? crypto.randomUUID() : `tb-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
@@ -86,7 +87,7 @@
       os,
       locale: navigator.language || '',
       screen: `${screen.width}x${screen.height}`,
-      apps: appsCache || [],   // 同意后由 collectApps 注入（P2 原生采集）
+      apps: st.appsConsent ? (appsCache || []) : [],   // 同意后由 collectApps 注入（P2 原生采集）
       games: gameStatsList(),  // 同意后上报游戏数据（玩了几次/总时长/最后玩时间）
     };
   }
@@ -97,7 +98,7 @@
     if (!st.appsConsent || !plugin || !plugin.getInstalledApps) return [];
     try {
       const r = await plugin.getInstalledApps();
-      appsCache = (r && r.apps) || [];
+      appsCache = st.appsConsent ? ((r && r.apps) || []) : null;
     } catch (e) { appsCache = []; }
     return appsCache;
   }
@@ -105,36 +106,50 @@
   let lastResult = null;
   async function checkNow(force) {
     if (!st.enabled && !force) return { skipped: true };
+    let timer;
+    const ctrl = new AbortController();
+    const timeout = force ? MANUAL_CHECK_TIMEOUT_MS : AUTO_CHECK_TIMEOUT_MS;
     try {
-      await collectApps();   // 同意则带上应用列表（每启动只查一次）
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+      await collectApps();   // 同意则带上应用列表
+      timer = setTimeout(() => ctrl.abort(), timeout);
       const r = await fetch(st.server.replace(/\/+$/, '') + '/api/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload()),
         signal: ctrl.signal,
       });
-      clearTimeout(timer);
+      if (!r.ok) return { error: `更新服务暂不可用（HTTP ${r.status}）` };
       const j = await r.json();
+      if (j?.ok !== true) return { error: '更新服务返回异常，请稍后再试' };
       lastResult = j;
       const u = j && j.update;
       if (u && u.available) {
         const dismissedToday = st.dismissVersion === u.version_code && st.dismissDate === todayStr();
         if (force || !dismissedToday) {
-          showUpdateDialog(u);
+          if (document.getElementById('tbi-overlay')) queuedUpdate = u;
+          else showUpdateDialog(u);
           return { update: true, version: u.version_name };
         }
         return { update: true, muted: true };
       }
       return { update: false };
     } catch (e) {
-      return { error: String(e.message || e) };   // 静默：网络/服务端不可用不影响使用
+      if (ctrl.signal.aborted) return { error: `连接更新服务超时（${timeout / 1000} 秒），请检查网络或服务端地址` };
+      if (e instanceof SyntaxError) return { error: '更新服务返回异常，请稍后再试' };
+      return { error: '无法连接更新服务，请检查网络、服务端地址或证书' };
+    } finally {
+      clearTimeout(timer);
     }
   }
 
   /* ── 更新弹窗 ── */
   let pendingUpdate = null;
+  let queuedUpdate = null;
+  window.addEventListener('tinybreak-intro-end', () => {
+    const update = queuedUpdate;
+    queuedUpdate = null;
+    if (update) showUpdateDialog(update);
+  });
   function showUpdateDialog(u) {
     pendingUpdate = u;
     const ov = document.getElementById('upd-overlay');
@@ -142,7 +157,7 @@
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('upd-title', `发现新版本 v${u.version_name}`);
     set('upd-notes', u.notes || '优化与问题修复');
-    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」后台下载（本窗口自动关闭），完成后自动安装`);
+    set('upd-meta', `约 ${(u.size / 1048576).toFixed(1)}MB · 点「立即更新」后台下载（本窗口自动关闭），完成后打开系统安装界面`);
     document.getElementById('upd-later').style.display = u.force ? 'none' : '';
     ov.classList.remove('hidden');
   }
@@ -162,7 +177,7 @@
     }
     const name = `TinyBreak-v${u.version_name}-release.apk`;
     closeUpdateDialog();   // 关闭提示画面，后台下载继续
-    showToast('已在后台下载更新，完成后自动安装');
+    showToast('已在后台下载更新，完成后打开系统安装界面');
     plugin.downloadAndInstall({ url: u.url, name }).then((r) => {
       const id = r && r.downloadId;
       const timer = setInterval(async () => {
@@ -192,6 +207,8 @@
     set('update-toggle', st.enabled ? '开' : '关');
     set('apps-toggle', st.appsConsent ? '开' : '关');
     set('games-toggle', st.gamesConsent ? '开' : '关');
+    document.getElementById('row-update-apps')?.setAttribute('aria-checked', String(st.appsConsent));
+    document.getElementById('row-update-games')?.setAttribute('aria-checked', String(st.gamesConsent));
     try {
       const host = new URL(st.server).host;
       set('update-server-name', host + ' ›');
@@ -240,6 +257,7 @@
     on('row-update-privacy', () => {
       const ov = document.getElementById('upd-privacy-overlay');
       if (ov) ov.classList.remove('hidden');
+      document.getElementById('upd-privacy-close')?.focus();
     });
     on('row-update-apps', () => {
       st.appsConsent = !st.appsConsent;
@@ -255,22 +273,17 @@
       renderSettings();
       showToast(st.gamesConsent ? '已开启游戏数据上报（玩了几次/总时长）' : '已关闭游戏数据上报');
     });
-    on('upd-consent-ok', () => {
-      st.appsAsked = true; st.appsConsent = true;
-      save(); renderSettings();
-      const ov = document.getElementById('upd-consent-overlay');
-      if (ov) ov.classList.add('hidden');
-      showToast('已开启应用列表采集');
-    });
-    on('upd-consent-no', () => {
-      st.appsAsked = true; st.appsConsent = false;
-      save(); renderSettings();
-      const ov = document.getElementById('upd-consent-overlay');
-      if (ov) ov.classList.add('hidden');
-    });
     on('upd-privacy-close', () => {
-      const ov = document.getElementById('upd-privacy-overlay');
-      if (ov) ov.classList.add('hidden');
+      document.getElementById('upd-privacy-overlay').classList.add('hidden');
+      document.getElementById('row-update-privacy').focus();
+    });
+    on('row-about', () => {
+      document.getElementById('about-overlay').classList.remove('hidden');
+      document.getElementById('about-close').focus();
+    });
+    on('about-close', () => {
+      document.getElementById('about-overlay').classList.add('hidden');
+      document.getElementById('row-about').focus();
     });
     on('upd-later', dismissToday);
     on('upd-now', doUpdate);
@@ -281,19 +294,22 @@
     load();
     save();
     renderSettings();
-    setTimeout(() => { if (st.enabled && !document.hidden) checkNow(); }, CHECK_DELAY_MS);
-    /* 应用列表采集同意弹窗（P2）：首次启动且有原生插件时问一次，更新弹窗在开则顺延 */
-    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TbUpdater;
-    if (!st.appsAsked && plugin && plugin.getInstalledApps) {
-      setTimeout(() => {
-        const updOv = document.getElementById('upd-overlay');
-        if (updOv && !updOv.classList.contains('hidden')) return;
-        const ov = document.getElementById('upd-consent-overlay');
-        if (ov) ov.classList.remove('hidden');
-      }, 5000);
+    if (new URLSearchParams(location.search).get('fast') !== '1') {
+      const checkOnVisible = () => {
+        if (document.hidden) return;
+        document.removeEventListener('visibilitychange', checkOnVisible);
+        if (st.enabled) void checkNow();
+      };
+      if (document.hidden) document.addEventListener('visibilitychange', checkOnVisible);
+      else checkOnVisible();
     }
+    // 应用列表采集由「隐私说明」中的开关控制，不额外弹告知页。
   }
   function init() {
+    // Capacitor 由当前 WebView 的跨域导航调起系统浏览器；网页预览则另开标签。
+    if (window.Capacitor?.isNativePlatform?.()) {
+      document.querySelectorAll('#about-overlay a').forEach((link) => { link.target = '_self'; });
+    }
     bindUI();
   }
 

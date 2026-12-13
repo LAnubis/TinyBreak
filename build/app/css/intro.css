@@ -1,0 +1,130 @@
+/* Theme-native controls for the optional brand intro. */
+#tbi-settings .tbi-setting-row {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  color: var(--text);
+}
+
+#tbi-settings [hidden] { display: none; }
+
+.tbi-setting-value { text-align: right; }
+
+.tbi-settings-options {
+  margin: -2px 0 9px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-card);
+  background: var(--panel-bg);
+  color: var(--text);
+}
+
+.tbi-settings-options fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tbi-settings-options legend { padding: 0; font-size: 13px; font-weight: 800; }
+
+.tbi-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tbi-choice input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-solid); }
+.tbi-choice small, .tbi-help { font-size: 12px; color: var(--text-dim); }
+.tbi-motion { border-top: 1px solid var(--panel-border); }
+.tbi-help { margin: 0 0 7px; line-height: 1.45; }
+
+.tbi-preview {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--btn-ghost-border);
+  border-radius: var(--radius-btn);
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#tbi-settings button:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+/* Mirror the width of #app; only this stage fades, leaving the real hub in place. */
+#tbi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: none;
+  isolation: isolate;
+  --tbi-ink: #eff5ff;
+  --tbi-sub-ink: #c0cee5;
+  --tbi-skip-fill: #141e35;
+  --tbi-skip-ink: #f4f7ff;
+  --tbi-skip-border: #526583;
+  --tbi-focus: #a8d2ff;
+  font-family: inherit;
+}
+
+.tbi-stage, .tbi-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tbi-stage { pointer-events: none; }
+.tbi-stage > svg { display: block; }
+
+#tbi-overlay[data-style="fold"] {
+  --tbi-ink: #21314b;
+  --tbi-sub-ink: #42608e;
+  --tbi-skip-fill: #fffaf2;
+  --tbi-skip-ink: #21314b;
+  --tbi-skip-border: #b9c8dd;
+  --tbi-focus: #356ac2;
+}
+
+#tbi-overlay[data-style="fold"] .tbi-stage {
+  background: radial-gradient(ellipse at 50% 43%, #fff 0%, #fffcf5 59%, #fffaf4 100%);
+}
+
+#tbi-overlay[data-style="tech"] .tbi-stage {
+  background:
+    linear-gradient(90deg, #74d9ff14 1px, transparent 1px) center / 26px 26px,
+    linear-gradient(#74d9ff14 1px, transparent 1px) center / 26px 26px,
+    radial-gradient(ellipse at 50% 46%, #123b54, #071322 85%);
+}
+
+#tbi-overlay[data-style="space"] .tbi-stage {
+  background: radial-gradient(ellipse at 54% 46%, #26275b 0%, #151940 44%, #060b25 94%);
+}
+
+.tbi-wordmark { fill: var(--tbi-ink); }
+.tbi-wordmark text + text { fill: var(--tbi-sub-ink); }
+.tbi-scene-hint { font-size: 11px; letter-spacing: 3px; }
+
+#tbi-skip {
+  position: absolute;
+  top: max(36px, calc(env(safe-area-inset-top, 0px) + 8px));
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
+  /* 只显示角落里的小字，保留透明的触摸范围。 */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tbi-skip-ink);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#tbi-skip:focus-visible { outline: 2px solid var(--tbi-focus); outline-offset: 2px; }
+
+@media (max-height: 500px) {
+  #tbi-skip { top: max(8px, env(safe-area-inset-top, 0px)); }
+}
