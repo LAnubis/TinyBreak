@@ -3238,14 +3238,13 @@ try {
     await cdp.send('Page.navigate', { url: normal });
     await waitFor(cdp, `location.search === '?seed=42' && !!document.querySelector('#tbi-overlay[data-style="space"]') && window.__startupChecks.length === 1 && window.__update.lastResult()?.update?.available`);
     const queued = await evalExpr(cdp, `(() => {
-      const button = document.getElementById('tbi-skip');
-      const style = getComputedStyle(button), box = button.getBoundingClientRect();
-      return window.__startupChecks[0] && document.getElementById('upd-overlay').classList.contains('hidden') && style.fontSize === '10px' && style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopWidth === '0px' && box.width === 44 && box.height === 44;
+      const overlay = document.getElementById('tbi-overlay');
+      return window.__startupChecks[0] && document.getElementById('upd-overlay').classList.contains('hidden') && !!overlay && !overlay.querySelector('button') && !overlay.textContent.includes('跳过');
     })()`);
     await waitFor(cdp, 'window.TBIntro.getState().active?.elapsedMs >= 2650');
     const introShots = [await shot(cdp, 'intro-space-startup.png')];
-    await click(cdp, '#tbi-skip');
-    const skipped = await evalExpr(cdp, `window.TBIntro.getState().lastResult?.reason === 'skipped' && !document.getElementById('app').inert && !document.getElementById('upd-overlay').classList.contains('hidden')`);
+    await waitFor(cdp, `!document.getElementById('tbi-overlay')`);
+    const completed = await evalExpr(cdp, `window.TBIntro.getState().lastResult?.reason === 'completed' && !document.getElementById('app').inert && !document.getElementById('upd-overlay').classList.contains('hidden')`);
     await click(cdp, '#upd-later');
     await evalExpr(cdp, 'window.__update.setEnabled(false); window.__muyu.closeOfflinePopup(); void 0');
     await click(cdp, '#tabbar [data-tab="ranking"]');
@@ -3264,15 +3263,15 @@ try {
       await waitFor(cdp, `!!document.querySelector('#tbi-overlay[data-style="${style}"]')`);
       await waitFor(cdp, 'window.TBIntro.getState().active?.elapsedMs >= 2750');
       introShots.push(await shot(cdp, `intro-${style}.png`));
-      await click(cdp, '#tbi-skip');
+      await waitFor(cdp, `!document.getElementById('tbi-overlay')`);
     }
     await evalExpr(cdp, 'window.TBStorage.flush()');
     await cdp.send('Page.reload');
     await waitFor(cdp, `!!document.querySelector('#tbi-overlay[data-style="tech"]') && !!window.__muyu?.booted()`);
     const replayed = await evalExpr(cdp, `window.TBIntro.getState().active?.preview === false && window.__startupChecks.length === 0`);
     await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: launchMock.identifier });
-    const ok = queued && skipped && replayed && ledger.name === '金币统计' && ledger.rows > 0 && ['income','expense','nIn','nOut'].every(key => ledger[key] === beforeLedger[key]);
-    record('branding-ledger', 'branding-ledger', '星空默认、重开复播、开屏同步检查新版及金币流水恢复', ok ? 'PASS' : 'FAIL', { queued, skipped, replayed, beforeLedger, ledger }, { screenshots: introShots });
+    const ok = queued && completed && replayed && ledger.name === '金币统计' && ledger.rows > 0 && ['income','expense','nIn','nOut'].every(key => ledger[key] === beforeLedger[key]);
+    record('branding-ledger', 'branding-ledger', '星空默认、重开复播、开屏同步检查新版及金币流水恢复', ok ? 'PASS' : 'FAIL', { queued, completed, replayed, beforeLedger, ledger }, { screenshots: introShots });
   } catch (e) {
     record('branding-ledger', 'branding-ledger', '三款开屏与金币流水恢复', 'FAIL', { error: String(e) });
   }

@@ -66,10 +66,7 @@
   isolation: isolate;
   --tbi-ink: #eff5ff;
   --tbi-sub-ink: #c0cee5;
-  --tbi-skip-fill: #141e35;
-  --tbi-skip-ink: #f4f7ff;
-  --tbi-skip-border: #526583;
-  --tbi-focus: #a8d2ff;
+  outline: none;
   font-family: inherit;
 }
 
@@ -80,10 +77,6 @@
 #tbi-overlay[data-style="fold"] {
   --tbi-ink: #21314b;
   --tbi-sub-ink: #42608e;
-  --tbi-skip-fill: #fffaf2;
-  --tbi-skip-ink: #21314b;
-  --tbi-skip-border: #b9c8dd;
-  --tbi-focus: #356ac2;
 }
 
 #tbi-overlay[data-style="fold"] .tbi-stage {
@@ -104,27 +97,3 @@
 .tbi-wordmark { fill: var(--tbi-ink); }
 .tbi-wordmark text + text { fill: var(--tbi-sub-ink); }
 .tbi-scene-hint { font-size: 11px; letter-spacing: 3px; }
-
-#tbi-skip {
-  position: absolute;
-  top: max(36px, calc(env(safe-area-inset-top, 0px) + 8px));
-  right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
-  /* 只显示角落里的小字，保留透明的触摸范围。 */
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--tbi-skip-ink);
-  font: inherit;
-  font-size: 10px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-#tbi-skip:focus-visible { outline: 2px solid var(--tbi-focus); outline-offset: 2px; }
-
-@media (max-height: 500px) {
-  #tbi-skip { top: max(8px, env(safe-area-inset-top, 0px)); }
-}

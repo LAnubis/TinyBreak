@@ -77,7 +77,7 @@
         </fieldset>
         <label class="tbi-choice tbi-motion"><input id="tbi-reduced-motion" type="checkbox"><span>减少动态效果</span></label>
         <p class="tbi-help" id="tbi-system-note" hidden>已遵循系统的减少动态效果设置。</p>
-        <p class="tbi-help">每次启动时播放，可跳过，全程无声。</p>
+        <p class="tbi-help">每次启动时播放，全程无声，播完自动进入大厅。</p>
         <button id="tbi-preview" type="button" class="tbi-preview">预览并返回大厅</button>
       </div>`;
     const anchor = panel.querySelector('#row-to-skins');
@@ -261,10 +261,10 @@
     layer.dataset.motion = reducedMotion ? 'reduced' : 'full';
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-modal', 'true');
+    layer.tabIndex = -1;
     layer.setAttribute('aria-label', `碎片小盒开屏：${STYLES[style].name}`);
     layer.innerHTML = `<div class="tbi-stage" aria-hidden="true"><svg viewBox="0 0 390 844" focusable="false">
-      ${reducedMotion ? logo(style === 'fold' ? 156 : 134) : art}${wordmark}</svg></div>
-      <button type="button" id="tbi-skip">跳过<span aria-hidden="true"> ›</span></button>`;
+      ${reducedMotion ? logo(style === 'fold' ? 156 : 134) : art}${wordmark}</svg></div>`;
     const stage = layer.querySelector('.tbi-stage');
     const svg = stage.querySelector('svg');
     const word = svg.querySelector('.tbi-wordmark');
@@ -278,16 +278,9 @@
         if (hint) opacity(hint, smooth(range(time, 280, 860)) * (1 - range(time, 1960, 2560)));
       }
     };
-    const skipButton = layer.querySelector('#tbi-skip');
     const onKey = event => {
-      if (event.key === 'Escape' || event.key === 'Tab') {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (event.key === 'Escape') finish('skipped');
-        else skipButton.focus({ preventScroll: true });
-      } else if (event.target !== skipButton || !['Enter', ' '].includes(event.key)) {
-        event.stopImmediatePropagation();
-      }
+      if (event.key === 'Tab') event.preventDefault();
+      event.stopImmediatePropagation();
     };
     const run = { style, preview: isPreview, reducedMotion, duration, elapsedMs: 0, layer, app,
       onKey, previousFocus: document.activeElement, wasInert: app.inert, raf: 0, timer: 0 };
@@ -295,8 +288,7 @@
     draw(0);
     document.body.appendChild(layer);
     app.inert = true;
-    skipButton.addEventListener('click', () => finish('skipped'));
-    skipButton.focus({ preventScroll: true });
+    layer.focus({ preventScroll: true });
     document.addEventListener('keydown', onKey, true);
     const start = performance.now();
     const tick = now => {
@@ -346,5 +338,5 @@
     syncSettings();
     if (motionQuery.matches && active && !active.reducedMotion) finish('motion-reduced');
   });
-  window.TBIntro = Object.freeze({ init, preview, skip: () => finish('skipped'), getState, setPreferences });
+  window.TBIntro = Object.freeze({ init, preview, getState, setPreferences });
 })();
