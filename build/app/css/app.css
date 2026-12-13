@@ -1843,6 +1843,9 @@ html, body {
   background: var(--accent-bg); color: var(--accent-ink); box-shadow: var(--accent-glow);
 }
 .ach-state { font-size: 9px; color: var(--text-dim); }
+.ach-bulk-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+#ach-claim-all { min-height: 44px; }
+#ach-claim-all:disabled { opacity: .5; box-shadow: none; cursor: default; transform: none; }
 
 /* ── 皮肤商店 ── */
 #collection-summary { padding: 13px 15px; }

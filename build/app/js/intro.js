@@ -315,13 +315,19 @@
   }
 
   function init({ autoPlay = true } = {}) {
-    preferences = readPreferences();
-    mountSettings();
-    syncSettings();
-    if (!autoPlay || new URLSearchParams(location.search).get('fast') === '1' || firstPlayed) return false;
-    if (!play(preferences.style, false)) return false;
-    firstPlayed = true;
-    return true;
+    const root = document.documentElement;
+    try {
+      preferences = readPreferences();
+      mountSettings();
+      syncSettings();
+      if (!autoPlay || root.dataset.introTimedOut === 'true' || new URLSearchParams(location.search).get('fast') === '1' || firstPlayed) return false;
+      if (!play(preferences.style, false)) return false;
+      firstPlayed = true;
+      return true;
+    } finally {
+      // 同一个任务内先挂上不透明的开屏，再解除对真实大厅的遮挡。
+      root.classList.remove('tb-starting');
+    }
   }
 
   function getState() {

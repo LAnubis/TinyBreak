@@ -5,7 +5,19 @@
        按上次选择的主题渲染，消除「先默认主题→再切换」的黑白闪屏 -->
   <script>
     try { var __skin = localStorage.getItem('tinybreak.skin'); if (__skin) document.documentElement.dataset.skin = __skin; } catch (e) { /* 隐私模式等静默 */ }
+    // 首次绘制前挡住大厅。开屏挂载后接管；初始化异常时兜底放行，不再迟播。
+    if (new URLSearchParams(location.search).get('fast') !== '1') {
+      document.documentElement.classList.add('tb-starting');
+      setTimeout(() => {
+        const root = document.documentElement;
+        if (root.classList.contains('tb-starting')) {
+          root.dataset.introTimedOut = 'true';
+          root.classList.remove('tb-starting');
+        }
+      }, 6000);
+    }
   </script>
+  <style>html.tb-starting { background: #101521; } html.tb-starting #app { visibility: hidden; }</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -102,6 +114,7 @@
     <!-- 面板：成就（按游戏分标签） -->
     <section class="panel hidden" id="panel-achievements">
       <div class="sec-title"><span>成就殿堂</span><span class="sec-more" id="ach-total"></span></div>
+      <div class="ach-bulk-row"><button type="button" class="ach-claim" id="ach-claim-all" disabled>一键领取</button></div>
       <div class="chip-row" id="ach-tabs"></div>
       <div id="ach-list"></div>
     </section>
@@ -145,7 +158,7 @@
       <button type="button" class="setting-row settings-detail-row" id="row-update-privacy" aria-haspopup="dialog"><span>📋 隐私说明</span><span class="sec-more">›</span></button>
       <button type="button" class="setting-row settings-detail-row" id="row-about" aria-haspopup="dialog"><span>ℹ️ 关于我们</span><span class="sec-more">›</span></button>
       <div class="about">
-        碎片小盒 TinyBreak v1.52 · 离线小游戏合集<br>
+        碎片小盒 TinyBreak v1.53 · 离线小游戏合集<br>
         规则与金币机制见 docs/ 产品方向讨论 · 皮肤纯视觉
       </div>
     </section>

@@ -99,13 +99,35 @@
   ];
   let achDetail = null;
 
+  function claimableAchievements() {
+    const { ACHIEVEMENTS, state } = window.Coins;
+    const unlocked = new Set(state.unlocked || []);
+    const claimed = new Set(state.claimed || []);
+    const visibleGames = new Set(visibleDefs().map(({ id }) => id));
+    return ACHIEVEMENTS.filter(({ id, game }) => unlocked.has(id) && !claimed.has(id) && (game === 'global' || visibleGames.has(game)));
+  }
+
+  $('#ach-claim-all').addEventListener('click', () => {
+    let count = 0, coins = 0;
+    for (const { id } of claimableAchievements()) {
+      const result = window.Coins.claimAchievement(id);
+      if (result.ok) { count++; coins += result.coins; }
+    }
+    renderHub();
+    if (count) showToast(`已领取 ${count} 项成就奖励 · +${coins} 金币`);
+  });
+
   function renderAchList() {
     const A = window.Coins.ACHIEVEMENTS;
     const st = window.Coins.state;
     const unlocked = new Set(st.unlocked || []);
     const claimed = new Set(st.claimed || []);
     $('#ach-tabs').innerHTML = '';   // 旧分页芯片退役（改分层导航）
-    const unclaimed = A.filter((a) => unlocked.has(a.id) && !claimed.has(a.id)).length;
+    const eligible = claimableAchievements();
+    const unclaimed = eligible.length;
+    const bulk = $('#ach-claim-all');
+    bulk.disabled = unclaimed === 0;
+    bulk.textContent = unclaimed ? `一键领取（${unclaimed}）` : '一键领取';
     const suffix = unclaimed ? ` · ${unclaimed} 待领取` : '';
     const achCountEl = $('#ach-count');
     if (achCountEl) achCountEl.textContent = `${unlocked.size} / ${A.length} ›${suffix}`;

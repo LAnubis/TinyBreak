@@ -3214,6 +3214,31 @@ try {
   } catch (e) {
     record('release-policy', 'storage', '数据策略', 'FAIL', { error: String(e) });
   }
+  /* ── 成就批量领取：真实点击，按现有成就逐笔入账 ── */
+  try {
+    const before = await evalExpr(cdp, `(() => {
+      window.__gamebox.showView('hub'); window.__gamebox.switchTab('achievements');
+      const { state, ACHIEVEMENTS } = window.Coins;
+      for (const id of ['hr-10','gm-blast']) {
+        if (!state.unlocked.includes(id)) state.unlocked.push(id);
+      }
+      window.__gamebox.renderHub();
+      const expected = ACHIEVEMENTS.filter(a => state.unlocked.includes(a.id) && !state.claimed.includes(a.id));
+      return { wallet: state.wallet, expected: expected.map(a => a.id), sum: expected.reduce((n,a) => n + a.coins, 0) };
+    })()`);
+    const shots = [await shot(cdp, 'achievements-claim-all.png')];
+    await click(cdp, '#ach-claim-all');
+    const after = await evalExpr(cdp, `(() => {
+      const button = document.getElementById('ach-claim-all');
+      button.click(); // 已置灰，再点不重复发奖。
+      const s = window.Coins.state;
+      return { wallet: s.wallet, claimed: s.claimed.slice(), disabled: button.disabled, badgeHidden: document.getElementById('ach-tab-badge').classList.contains('hidden') };
+    })()`);
+    const ok = before.expected.length >= 2 && after.wallet - before.wallet === before.sum && before.expected.every(id => after.claimed.filter(x => x === id).length === 1) && after.disabled && after.badgeHidden;
+    record('achievement-bulk', 'achievement-bulk', '成就一键领取：批量入账、红点同步、无奖励时置灰', ok ? 'PASS' : 'FAIL', { before, after }, { screenshots: shots });
+  } catch (e) {
+    record('achievement-bulk', 'achievement-bulk', '成就一键领取', 'FAIL', { error: String(e) });
+  }
   /* ── 品牌开屏 + 金币账本冷启动 ── */
   try {
     const beforeLedger = await evalExpr(cdp, `(async () => {
@@ -3229,6 +3254,17 @@ try {
     const launchMock = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
       const orig = window.fetch;
       window.__startupChecks = [];
+      let storage;
+      Object.defineProperty(window, 'TBStorage', { configurable: true, get: () => storage, set(value) {
+        storage = value;
+        const init = value.init;
+        value.init = async function () {
+          // Simulate a cold IndexedDB startup and inspect the visible app before the intro can mount.
+          await new Promise(resolve => setTimeout(resolve, 350));
+          window.__hubBeforeIntro = getComputedStyle(document.getElementById('app')).visibility;
+          return init.call(this);
+        };
+      } });
       window.fetch = (url, opt) => {
         if (!String(url).endsWith('/api/checkin')) return orig(url, opt);
         window.__startupChecks.push(!!document.getElementById('tbi-overlay'));
@@ -3239,7 +3275,7 @@ try {
     await waitFor(cdp, `location.search === '?seed=42' && !!document.querySelector('#tbi-overlay[data-style="space"]') && window.__startupChecks.length === 1 && window.__update.lastResult()?.update?.available`);
     const queued = await evalExpr(cdp, `(() => {
       const overlay = document.getElementById('tbi-overlay');
-      return window.__startupChecks[0] && document.getElementById('upd-overlay').classList.contains('hidden') && !!overlay && !overlay.querySelector('button') && !overlay.textContent.includes('跳过');
+      return window.__hubBeforeIntro === 'hidden' && getComputedStyle(document.getElementById('app')).visibility === 'visible' && window.__startupChecks[0] && document.getElementById('upd-overlay').classList.contains('hidden') && !!overlay && !overlay.querySelector('button') && !overlay.textContent.includes('跳过');
     })()`);
     await waitFor(cdp, 'window.TBIntro.getState().active?.elapsedMs >= 2650');
     const introShots = [await shot(cdp, 'intro-space-startup.png')];
